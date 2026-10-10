@@ -1,0 +1,29 @@
+# PERP contract workspace. A nested Foundry project: the repository's root
+# foundry.toml does not see it and it does not see contracts/src or contracts/test.
+# Settings are explained in README.md. Run from the repository root:
+#   forge test --root contracts/perp --offline
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = []
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+remappings = ["@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/"]
+allow_paths = ["../../tutorial/contracts/lib/openzeppelin-contracts"]
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
+
+[fuzz]
+runs = 256
+# Forge resolves this against the directory the command is run from, not against --root.
+# The commands in README.md run from the repository root; without this line a failing fuzz
+# test would leave an untracked cache/ directory there.
+failure_persist_dir = "contracts/perp/cache/fuzz"
+
+[invariant]
+failure_persist_dir = "contracts/perp/cache/invariant"
