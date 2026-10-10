@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** in-progress (implemented on branch `ticket/perp-02`, 2026-10-10; becomes `done` when that branch is merged into the integration branch)
+**Status:** done
 
 **Test seam:** A Python reference model run from the command line, checked against the research prototype's own model where the construction is unchanged.
 
@@ -35,3 +35,13 @@ What was built: the reference model `perp_reference/` (`mining.py`, `shortcut.py
 How the expected values are independent of the model: every hash is rebuilt in the tests with web3's packed encoder from Solidity types; evaluation, the proof value, the final equation and which candidates are prime are compared with the research prototype's `prover/vdf.py`. Twelve one-line changes to `mining.py` (hint byte order, the 512-bit number cut to 256 bits, the position bit, zero allowed for the result or the proof, eight blocks, `T` left out of the prime, no canonical form, one forced low bit, swapped tree prefixes, repeats extending the digest, kinds sharing one set) each made the suite fail.
 
 Limits of this evidence: the model, the second encoder check and the description have one author; no independent implementation has reproduced the file. The vectors use the test modulus, whose factors are public, and validate nothing about the real modulus, the setup assumption or the primality bound, which remains arithmetic no cryptographer has reviewed. The byte order of the two-byte hint is not stated in the specification; the description fixes most significant byte first and the vector `hint-above-255` pins it.
+
+## Evidence (2026-10-10, merge into `integration/papertrade-agent`)
+
+Merge commit `de93ede` (branch `ticket/perp-02` at `2f3b79a` into `205bdbf`, no conflicts). The merge adds nine files and changes only this ticket. Re-run by the merger on the merged tree, from the repository root:
+
+- `$PY -B -m perp_reference check`: `"bytes": 207089, "sha256": "9400c4cb…891fdadc", "matches": true`, exit 0.
+- `$PY -B -m unittest discover -s tests -p 'test_perp_mining_reference.py' -v`: `Ran 55 tests in 3.448s`, `OK`.
+- `$PY -B -m unittest discover -s tests -p 'test_perp_*.py'`: `Ran 79 tests in 4.795s`, `OK`.
+- Read directly from `vectors.json`: the two four-leaf roots differ; the single-leaf proof has `"path": []` and position 0; all 84 listed primality rounds have `U` above 2^256; `proof-value-one` has `T` 100 and `pi` 1; `proof-above-half` has `raw` above half and `pi = N − raw`; `zero-result-and-proof` is refused with `result_out_of_range` and the six `shorter-for-longer-*` inputs with `candidate_not_prime` or `equation_not_satisfied`.
+- The three copies of the test modulus have the same sha256 (`0f8b512c…826e024`). The model imports only the standard library and pycryptodome's Keccak; nothing in it opens a network connection or loads a key.
