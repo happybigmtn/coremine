@@ -47,7 +47,9 @@ describes them. The program is written in C on the GMP library and shares no cod
   reads for itself is this machine's clock. Reading the epoch, recording the commitment, submitting the proof and
   collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Mining
   every epoch, with the proof of one built while the next is computed, is `keep_mining.py` (ticket 47, "Left
-  running" below). Relayers, aggregators and the benchmark verdict are later tickets (50, 75, 52).
+  running" below). Handing the commitment to an aggregator is `mine_through_aggregator.py` (ticket 50, "Through an
+  aggregator" below). The benchmark is `perp-miner benchmark` (ticket 52, "The benchmark" below). Relayers that
+  carry proofs are later tickets (187, 75).
 - **The release rule guards against an endpoint that lies, not against a wrong deadline.** The commitment deadline
   is an argument. A caller that passes a deadline earlier than the real one gets the result early.
 - **The codes of a withheld release are this program's own**, except `endpoints_disagree` (`interfaces.md`,
@@ -155,11 +157,72 @@ Checked by a local-chain script that reads this output and the chain:
     python -B -m unittest discover -s tests -p 'test_perp_miner_local_chain.py'      # about three minutes
     python -B scripts/perp_miner_local_chain.py                                      # one run, printed
 
+## Through an aggregator: no commitment transaction of the miner's own
+
+    python -B perp_miner/mine_through_aggregator.py --settings <chain settings file> --mine 0x<mine> \
+        --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \
+        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units>] [--payee 0x<address>] \
+        [--fallback-cutoff-seconds 300]
+
+`mine_through_aggregator.py` is `mine_epoch.py` with one step changed: the commitment is handed to an aggregator,
+which records it with many others in one `recordLeaves`. An aggregator is any party that does that. The reference
+one is `perp_services/aggregator.py`; the mine does not know it, and anyone starts another with no permission
+step. It cannot approve or reject work. It can fail to deliver, so nothing it answers is believed.
+
+- **What the aggregator is given.** The epoch, the commitment, and a statement of the tip and the payee, which it
+  cannot check. Never the work fingerprint or the result. The reference aggregator refuses a submission that
+  carries any other field.
+- **The path comes from the chain.** The miner looks for its commitment in the `LeavesRecorded` events of the
+  epoch through the endpoints of its settings file, takes its position from the list, rebuilds its path, and
+  checks both against the root the mine shows recorded (`rootRecorded` and `commitmentUnderRoot`). It asks the
+  aggregator for nothing after the commitment is taken, and the aggregator may be switched off once it has
+  posted. `committed` then carries `under_root: true`, the root, the position, the path, `path_from: "chain"`
+  and whether the block that recorded the root is settled by the rule of the settings file; when the fallback
+  cutoff is too near to wait for that, the path counts from the root's first inclusion and `settled` is false.
+- **A bare root.** An aggregator that records with `recordRoot` keeps its leaves to itself. No event lists the
+  commitment, so the miner asks that aggregator for the path, checks it against the recorded root in the same
+  way, and prints `warning` with the code `path_only_at_aggregator`: the path exists only where the aggregator
+  keeps it.
+- **The fallback cutoff.** If the commitment is not on the chain by the fallback cutoff (five minutes before the
+  commitment deadline unless `--fallback-cutoff-seconds` says otherwise), or no aggregator took it, the miner
+  prints `fallback`, hands the commitment to the next aggregator it was given, and records it itself with
+  `recordCommitment` if the sending address holds enough of the gas token. With no gas it prints `waiting` with
+  the code `commitment_not_recorded`, `needs: ["another_relayer", "gas"]` and the amount of the gas token that
+  would do, looks again at every block, and ends with `refused` and the same fields if the deadline passes.
+- **Aggregators in order.** `--aggregator` may be given several times. The commitment goes to the first that
+  takes it; the others are tried when one refuses or does not answer, and again at the fallback cutoff.
+- **The tip.** `--tip` is offered out of the reward; the default is none. Without `--payee`, a tip above zero
+  names the payee the first aggregator that answers publishes. An aggregator is paid only when a miner names it,
+  and its terms say whether it requires that. The tip is paid at collection, up to the whole reward.
+- **Before it computes** the miner prints one `relayer` step for each aggregator: its address, its terms as the
+  aggregator states them, the tip and the payee. `carried` is always `null`: whether a commitment is carried is
+  not known until the chain shows it.
+- **The proof and the collection** are the sending key's own transactions, as in `mine_epoch.py`. Carrying proofs
+  is the open relayer of ticket 187.
+- **Local chains only**, and an aggregator is spoken to only on this machine.
+
+The reference aggregator's calls, its policy file and its rules are at the head of `perp_services/aggregator.py`.
+In short: it takes a commitment for the epoch whose work window is open and answers at once; it posts on a
+schedule after the start of the epoch and a last time at its intake cutoff; it limits its intake by total bytes,
+total count and count for each source, never for each recipient, and drops exact duplicates; it publishes the
+schedule, the intake cutoff and the fallback cutoff in its terms; and when a start is due and nothing has started
+it sends `advance()` first, because a recording that would have to start an epoch is refused and undone.
+
+Checked by:
+
+    python -B -m unittest discover -s tests -p 'test_perp_aggregator.py'       # about three minutes
+    python -B scripts/perp_aggregator_local_chain.py                           # two miners through one aggregator
+
+The mine in those runs is the test contract `MineWithALeavesLimit`. HyperEVM's chain layer leaves the largest
+list of `recordLeaves` unset until it is measured on the chain, so a mine built over it refuses every list, and
+the reference aggregator does not start against such a mine.
+
 ## Left running: every epoch, with the proof of one built while the next is computed
 
     python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
         --sending-key-file <file> --dir <directory for saved values> \
-        [--epochs <n>] [--highest-gas-price <wei>] [--collections-per-call <n>] [--seconds-per-squaring <s>]
+        [--epochs <n>] [--highest-gas-price <wei>] [--collections-per-call <n>] [--seconds-per-squaring <s>] \
+        [--least-margin-percent <p>]
 
 `keep_mining.py` is `mine_epoch.py` kept going (ticket 47). Everything said above about local chains, keys, the
 version check, the comparison of endpoints and the release rule holds for it unchanged; it is the same code. It
@@ -255,6 +318,15 @@ commitment deadline.
   epoch up afresh, if enough of the work window remains by its measured speed (`skipped` when not). Nothing
   computed from the old seed is sent.
 - **Saved values** of an epoch are deleted when its claim is verified or its proof is given up.
+- **The margin of the first full epoch.** The benchmark's verdict is provisional, so the program measures the
+  real thing. When the first delay computation it made from beginning to end is finished, it prints
+  `speed_margin`: the seconds from starting the computing program to its result, by this machine's clock, and
+  what that leaves of the work window, in percent of the window. `below` says whether that is under
+  `--least-margin-percent` (10 unless given; a trial value). A machine of the reference speed leaves 20. After
+  the first report the step is printed again only for an epoch that is below the percentage. It is a report and
+  changes nothing the program does: an epoch whose computation does not finish in its window is `abandoned`
+  as before. The time is the clock's, so it includes whatever else the core was doing, the proof of the epoch
+  before among it when the two share a core. A computation that was resumed is not measured.
 - **The gas limit of `mine`.** A node's estimate comes out too low for a call whose items are skipped rather than
   failed. The limit is what the items before the last are expected to use, plus the least gas of an item and the
   reserve the mine keeps for each item still to report (both read from the mine), with 5% of headroom. The
@@ -269,7 +341,8 @@ what the transaction carried):
 
 | `step` | Fields | Meaning |
 |---|---|---|
-| `plan` | `proof_margin_seconds`, `collections_per_call`, `block_gas_limit`, `epochs`, `highest_gas_price`, `seconds_per_squaring` | What the run will go by |
+| `plan` | `proof_margin_seconds`, `collections_per_call`, `block_gas_limit`, `epochs`, `highest_gas_price`, `seconds_per_squaring`, `least_margin_percent` | What the run will go by |
+| `speed_margin` | `epoch`, `seconds_needed`, `work_window`, `margin_percent`, `least_margin_percent`, `below`, `first_full_epoch` | After the first computation made from beginning to end, and after any later one that is below the percentage: what it left of the work window |
 | `outstanding` | `epochs`, `looked_back` | Verified claims found uncollected at the start |
 | `submitted` | `action`, `nonce`, `gas`, `gas_price`, `highest_gas_price`, `reach_highest_at`, `replacements_planned`, `transaction`, and `proof_epoch`, `commitment_epoch`, `collections`, `start`, `seed`, `reason` as they apply | A transaction was handed to an endpoint; `sent` follows when the chain has included it |
 | `replaced` | `action`, `nonce`, `gas_price`, `highest_gas_price`, `transaction`, `replaces`, `replacements_left` | A pending transaction was sent again at the next price of its schedule |
@@ -282,7 +355,7 @@ what the transaction carried):
 | `unpaid_work` | `epoch`, `what`, `code`, `detail`, `proof_deadline`, and `highest_gas_price`, `last_gas_price`, `gas_price_seen`, `transactions` when a transaction carried it | The proof was not verified inside its window; the epoch earns nothing |
 | `collection_skipped` | `epoch`, `recipient`, `code` | The mine skipped a collection; it stays outstanding |
 
-`holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`,
+`speed_margin`, `holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`,
 `gas_price_above_highest`, `not_included` and `not_enough_work_window` are this program's own names and have no
 row in the specification's table yet.
 
@@ -307,8 +380,9 @@ estimate for it is 1,386 ns per squaring with proving between 0.09 and 0.13 of c
 
 so that machine completes one delay computation a window. The formula gives 2 from `k` = 1.6, 3 from `k` = 2.4
 and 10 from `k` = 8. The range across the supported processors is not measured: one processor has been, on one
-day, computing and then proving, not both at once. Ticket 52 measures the complete job, and ticket 178 the other
-platforms.
+day, computing and then proving, not both at once. The complete job, both at once on one core, is what
+`perp-miner benchmark` measures ("The benchmark" below, with the record of this same machine); ticket 178 covers
+the other platforms.
 
 ### Limits
 
@@ -339,6 +413,143 @@ scaled to short epochs: a work window and a proof window of 40 seconds for 3,600
 script paces the miner by holding back the computing program's result (`scripts/perp_miner_pace.py`), starts the
 epochs at a chosen lateness, and stands in for the fee market. What the three timing runs showed is in the
 ticket's file, `docs/tickets/perp/47-miner-proves-one-epoch-while-computing-the-next.md`.
+
+## The benchmark: can this machine meet the deadline
+
+    perp-miner benchmark --modulus 0x<256 bytes> --squarings <T> --dir <directory on a disk> \
+                         [--window <seconds>] [--seconds <duration>] [--cpu <number>] \
+                         [--rounds <R>] [--spacing <S>] [--digit-bits <k>]
+
+    perp-miner benchmark ... --seconds 60          # the one-minute form: the same verdict, provisional
+
+The benchmark does the complete sustained job of a miner left running, on one processor core: it computes one
+delay computation and saves its values while the delay computation before it is proved on the same core. It
+first computes the one that will be proved, alone (`prepared`). Then it starts the proof in a second thread and
+the next computation in the first, both kept to one core (`--cpu`, or the core the program happens to be on), and
+measures until both are done. It works on a statement of its own (chain 0, the zero address, epochs 0 and 1),
+reads no chain, loads no key, prints no value of either computation and deletes its saved values at the end.
+
+**The floor is given as arguments**: `--squarings`, the length `T` of one delay computation, and `--window`, the
+work window `W` in seconds (3,600 unless given). The floor is `W / T`: the most time one squaring may take, with
+the proving and everything else on the core counted in, for one delay computation an epoch to fit the window.
+`T` is not set (the specification's planning range is 1.84 to 1.91 billion), so a verdict is only as good as the
+`T` it was given.
+
+What it prints in the `benchmark` step:
+
+| Field | Meaning |
+|---|---|
+| `computing_ns_per_squaring` | `t`: the processor time of the computation, saving included, over its squarings, measured while the proof was built on the same core. `computing_alone_ns_per_squaring` is the same for the computation made alone before it |
+| `proving_fraction` | `h`: the processor time of building the proof (the search for the hint, the proof from the saved values, the check) over that of the computation it proves, at the full length `T` |
+| `proving_fraction_at_measured_length`, `proof_seconds`, `proof_multiplications` | The same fraction as measured at the length of this run, the processor time of the proof, and the multiplications and squarings it made |
+| `core_share` | The processor time of the two threads over the time that passed on the clock: 1 when they had the core to themselves, about a half when one other busy process shared it |
+| `workload_ns_per_squaring` | The time per squaring under the complete workload: `t × (1 + h) / core_share` |
+| `elapsed_ns_per_squaring`, `seconds`, `measured_squarings` | The time that passed on the clock from the start of the second computation until it and the proof were both done, over the squarings of the run. At the full length it equals `workload_ns_per_squaring` |
+| `floor_ns_per_squaring` | `W / T` |
+| `margin_percent` | `100 × (1 − workload / floor)`: what is left of the floor. Negative when the machine is too slow |
+| `verdict` | `clears_the_floor` when the workload is at or under the floor, `below_the_floor` otherwise |
+| `form`, `provisional` | `full` and `false` for the full-length run; `one_minute` for `--seconds 60` and `shortened` for any other duration, both `true` |
+
+The exit status is 0 for either verdict; 2 after `refused`.
+
+**The margin of the reference machine is 20.** By the calibration rule the reference machine needs `u` = 0.8 of
+the window, so against the `T` its own figures give it has a fifth of the floor left. A machine with a margin
+near zero misses the deadline whenever anything else takes the core for a moment, and a missed deadline earns
+nothing for that epoch.
+
+`perp-miner benchmark-rule --computing-ns <t> --proving-fraction <h> --squarings <T> [--window <W>]
+[--core-share <s>]` is the same arithmetic answered from its arguments, without measuring anything.
+
+### The full-length form and the one-minute form
+
+Without `--seconds` the run is the full length: `T` squarings alone and then `T` more beside the proof of the
+first, about two work windows on a machine near the floor. Nothing is scaled and the verdict is not provisional.
+
+With `--seconds` the same job is cut to a length that takes about that long in all, in whole spacings. A short
+proof is not a small copy of a long one: of its `T / k + w × 2 × 2^k` multiplications the second part is the same
+at every length (1,638,400 at the defaults), so the fraction measured on a short run is too high. The program
+therefore takes the measured time per multiplication of the short proof and the count a proof of the full length
+makes, and reports that as `proving_fraction`; the fraction as measured is beside it. **The verdict of every
+shortened run is provisional** (`"provisional": true`): the scaling is an estimate, a short run's saved values
+fit in the processor's cache where a full run's do not, and a minute says nothing of what the machine does in
+its worst hour. `--seconds 60` is the one-minute form of the specification. `keep_mining.py` checks the verdict
+against the real thing in its first full epoch (`speed_margin`, above).
+
+A duration too short for one proof at the spacing is refused (`invalid_field`, `seconds`); for runs of a few
+seconds pass a small spacing, for example `--spacing 64 --digit-bits 8`.
+
+### What the benchmark does not show
+
+- **One core, one moment.** It measures the core it ran on while it ran. Another process on that core, or on the
+  other hardware thread of the same physical core, shows in `core_share` or in `t`; the record below has a run
+  with a second process on the core.
+- **A thread, where the miner left running uses a process.** `keep_mining.py` builds a proof in a second
+  process, which the system may put on another core. The benchmark holds both to one core, which is the job the
+  calibration rule describes and the stricter of the two.
+- **The proving fraction covers building the proof**, not the reads of the chain, the transactions or the
+  program that drives them.
+- **Linux only.** Keeping to one core uses `sched_setaffinity`; the builds for other platforms are ticket 178.
+- **The test modulus** in every run recorded here. The time of the arithmetic depends on the size of the modulus
+  and not on its value, which is an expectation and has not been measured against the real modulus.
+
+### Calibrating `T`: the script and the record
+
+    python -B scripts/perp_miner_calibrate.py --out <record.json> [--seconds <duration>] [--one-minute yes] \
+        [--shared-seconds <duration>] [--cpu <number>] [--reference-machine "<statement>"]
+
+The length of the delay computation is fixed by measuring the published miner on the reference machine, one
+core of a 2015 desktop processor, doing the complete sustained job:
+
+    T = u × W / (t × (1 + h))        u = 0.8, W = 3,600 seconds, and u × (1 + h) must not exceed 1
+
+The script builds the miner, picks the least busy core, runs the benchmark on it with the core to itself, runs
+it twice more for `--shared-seconds` (alone, and with a second process that never yields pinned to the same
+core), and writes a record: the processor, every run as the benchmark printed it, `t`, `h` and the `T` the
+formula gives for that machine, and what sharing the core did to the verdict. A record that exists gains the
+machine as a further entry.
+
+**Whether a machine is the reference machine is a statement of the person running the script**
+(`--reference-machine`), because it cannot be read from the machine. Without it the record says that `T` remains
+unset and why, and the figure is that machine's own. With it, `T` is reported as measured only from a
+full-length run with the core to itself. In no case does the script write a configuration: fixing `T` for a
+deployment is a separate recorded decision.
+
+### The record so far: one machine, not the reference machine, and `T` unset
+
+`docs/research/perp-expansion/miner-calibration/record.json`, written by the script on 2026-10-11 with
+`--seconds 600 --one-minute yes --shared-seconds 60`. One machine was available: one core of an Intel Core
+i9-10850K (2020), Linux x86-64, gcc 16.2.1 `-O2`, GMP 6.3.0, the test modulus, the defaults `S` = 2,400 and
+`k` = 12, on processor 8, whose physical core was idle before the runs while the machine as a whole was running
+other jobs (load average 2 to 4). **It is not the reference machine, so `T` remains unset**; the record says so
+and why. Verdicts are against `T` = 1,900,000,000, a planning figure, which makes the floor 1,894.7 ns.
+
+| Run | Squarings measured | `t` | `h` at full length | `h` as measured | Core share | Workload | Margin | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| Ten minutes, core to itself | 232,605,600 | 1,224.3 ns | 0.1083 | 0.1116 | 0.9985 | 1,358.8 ns | 28.3% | clears the floor, provisional |
+| One minute, core to itself | 22,845,600 | 1,223.5 ns | 0.1026 | 0.1451 | 0.9985 | 1,351.0 ns | 28.7% | clears the floor, provisional |
+| One minute again, core to itself | 22,804,800 | 1,226.4 ns | 0.1030 | 0.1458 | 0.9986 | 1,354.6 ns | 28.5% | clears the floor, provisional |
+| One minute, a second process on the core | 22,742,400 | 1,217.0 ns | 0.1027 | 0.1455 | 0.5330 | 2,517.7 ns | −32.9% | below the floor, provisional |
+
+- **What the formula gives for this machine**: from the ten-minute run, `T` = 0.8 × 3,600 / (1,224.251572 ns ×
+  1.108255) = 2,122,668,221, with `u × (1 + h)` = 0.887. That is this machine's figure from a shortened run. It is
+  not the calibrated `T` and goes into no configuration.
+- **A second process on the core changes the verdict.** The same one-minute job on the same core went from
+  clearing the floor with 28.5% to spare to missing it by 32.9%: the two threads had 0.533 of the core in place
+  of 0.999, and the time per squaring of the workload rose from 1,354.6 to 2,517.7 ns. `t` and `h`, which are
+  processor time, did not move; the clock did. One busy neighbour on the core is enough to lose every epoch.
+- **The one-minute form agreed with the ten-minute run to within half a point of margin** here (28.5% and 28.7%
+  against 28.3%), with `h` scaled to 0.103 where the longer run gives 0.108. That is one machine on one day.
+- **No full-length run has been made**, on this machine or any other: the longest is these 232,605,600 squarings,
+  about an eighth of the planning length. The proving fraction at full length is therefore an estimate in every
+  row. Full-length runs on Intel, AMD and ARM processors are a gate before a mainnet proposal
+  (`deployment-and-gates.md`, section 6, gate 2), and the measurement on the reference machine is what fixes `T`
+  before a test-network deployment.
+
+### Checked by
+
+    python -B -m unittest discover -s tests -p 'test_perp_miner_benchmark.py'       # about two minutes
+    python -B -m unittest discover -s tests -p 'test_perp_miner_calibration.py'     # about one minute
+    python -B -m unittest discover -s tests -p 'test_perp_miner_speed_margin.py'    # about two minutes, local chains
 
 ## Running `perp-miner`
 
@@ -522,9 +733,10 @@ case `S = k = 8`. A wider spacing with the same digit width costs the same `T / 
 ## The spacing: a provisional choice
 
 **Defaults: a value saved every 2,400 squarings, digits of 12 bits. Both are provisional**, chosen from the
-measurements below on one machine at lengths far short of the real one. Ticket 52 measures the complete sustained
-job (computing one epoch while proving the previous one) and is where the choice is settled; `T` itself is not
-fixed yet.
+measurements below on one machine at lengths far short of the real one. The benchmark (ticket 52, above) measures
+the complete sustained job at these defaults, computing one epoch while proving the previous one, and the
+calibration record holds what it measured on that same machine. That does not settle the choice: it stays
+provisional until the full-length job has been run on the reference machine, and `T` itself is not fixed yet.
 
 ### What a full-length computation needs (arithmetic, not a measurement)
 
@@ -598,4 +810,4 @@ Its result, hint (89) and proof value equal the vector's, which the reference mo
   and digit width, for example `--spacing 64 --digit-bits 8`; the defaults are meant for the full length.
 - No full-length run has been made. The longest run is 2^30 squarings, a little over half the planned length.
 - These are timings of computing and then proving, one after the other, on a machine that was also running other
-  jobs. The sustained job with both at once is ticket 52's measurement.
+  jobs. The sustained job with both at once is the benchmark's measurement ("The benchmark" above).
