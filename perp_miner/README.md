@@ -1,0 +1,201 @@
+# Reference miner: one delay computation, saved, resumed and proved
+
+`perp-miner` is the open miner program of `docs/specs/prrp/token-and-mining.md`, section 4, as far as ticket 16
+takes it: given a seed, a mining epoch number, a recipient address and the fixed values of a mine, it computes the
+base, runs the delay computation on one processor core while saving intermediate values to disk, and builds the
+proof from the saved values. Stopped and started again, it goes on from the last saved value. It prints one JSON
+object per step.
+
+The constructions are those of the specification, byte for byte as `docs/specs/perp-mining-vectors/README.md`
+describes them. The program is written in C on the GMP library and shares no code with the Python reference model
+(`perp_reference/`), so its agreement with the published vectors is a second implementation agreeing with the first.
+
+## Status and limits
+
+- **Research code that nobody has reviewed.** It does not run in constant time. A passing check records implemented
+  behaviour; it is not readiness to deploy and authorizes no signing or use of capital.
+- **It reads no chain, loads no key and sends nothing.** Reading the epoch, delivering a commitment, submitting a
+  proof, collecting, sponsorship and the benchmark verdict are later tickets (40, 47, 50, 52). The commitment hash
+  is printed because it is one hash of the result; nothing is done with it.
+- **Checked only with the throwaway test modulus**, whose factors are public. That says nothing about the real
+  modulus or the setup assumption.
+- **One platform.** Built and checked on Linux on a 64-bit Intel processor. The builds for ARM and macOS and the
+  container image, and the faster arithmetic path, are ticket 178. The arithmetic here is GMP's general
+  multiplication and division (`mpn_sqr`, `mpn_mul_n`, `mpn_tdiv_qr`), the "standard open arithmetic library" of the
+  calibration rule, with nothing tuned.
+- **The spacing of saved values and the digit width are provisional choices** (below). Every run says so in its
+  first line (`"spacing_is_provisional": true`).
+- `T`, `R`, the epoch number and the chain number must be below 2^63. The specification allows 256 bits; no planned
+  value comes near.
+
+## Building and checking
+
+Needs `make`, a C compiler and GMP with its header.
+
+    make -C perp_miner                         # writes perp_miner/build/perp-miner
+    python -B -m unittest discover -s tests -p 'test_perp_miner.py'
+
+The check builds the program into a temporary directory and compares its output with every proof vector of
+`docs/specs/perp-mining-vectors/vectors.json` except `long-by-factors`, whose 2^30 squarings take about twenty
+minutes on one core; `PERP_MINER_LONG=1` adds it. For that run, and for anything long, set `TMPDIR` to a directory
+on a disk: the saved values of 2^30 squarings at the default spacing are 114,532,608 bytes.
+
+## Running
+
+    perp-miner run --chain-id 31337 --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> \
+                   --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes> --dir <directory for saved values>
+
+Optional: `--spacing <S>` (squarings between saved values, default 2,400), `--digit-bits <k>` (default 12; the
+spacing must be a multiple of it), `--report-every <squarings>` (how often a `saved` line is printed and the file is
+forced to disk, default 16,777,216, rounded up to a multiple of the spacing), `--hint-from <j>` (where the search
+for the hint starts, default 0; any passing hint is as good as another).
+
+Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated); 1 after `failed` (a file
+or memory problem on this machine).
+
+## Output
+
+One JSON object per line on standard output, in this order. Field names are stable; later tickets add steps and
+fields and do not rename these. Hashes, addresses and values modulo `N` are `0x` strings at the widths of the
+vector description (32, 20 and 256 bytes); counts are JSON numbers.
+
+| `step` | Fields | Meaning |
+|---|---|---|
+| `start` | `program`, `version`, `chain_id`, `mine`, `modulus_identifier`, `epoch`, `seed`, `recipient`, `squarings`, `rounds`, `spacing`, `spacing_is_provisional`, `digit_bits` | The statement as the program read it |
+| `base` | `h`, `g` | The hash `h` and the base `g` |
+| `resume` | `resumed`, `saved_value`, `squarings_done`, `discarded_saved_values` | Whether saved values were found, the number of the saved value the run goes on from (value `k` is `g` squared `k × spacing` times), the squarings it stands for, and how many saved values were discarded as damaged |
+| `saved` | `saved_values`, `squarings_done` | Printed every `--report-every` squarings: that many values are on disk, the base included |
+| `result` | `y`, `commitment`, `squarings_this_run`, `compute_seconds`, `saved_values`, `disk_bytes`, `saved_values_file` | The result in canonical form, the commitment hash `c`, the squarings and the time of this run, and the disk space the saved values use |
+| `prime` | `hint`, `prime` | The hint `j` and the prime `ℓ` it gives |
+| `proof` | `pi`, `verified`, `proof_seconds`, `proof_fraction_of_computing` | The proof value in canonical form; the time to build it, the search for the hint included; and that time as a fraction of the computing time |
+| `done` | | |
+| `refused` | `code`, `field`, `detail` | Ends the run. Codes: `invalid_field` (the code of `interfaces.md`, section 4), `proof_invalid` (the same list), and two the contract tickets have not named yet, taken from the reference model: `base_zero_or_one`, `no_hint_passes` |
+| `failed` | `what`, `detail` | Ends the run |
+
+`proof_fraction_of_computing` is `proof_seconds / (compute_seconds × squarings / squarings_this_run)`: the time to
+build the proof against the time the whole computation takes at the speed this run measured. For an uninterrupted
+run that is simply `proof_seconds / compute_seconds`. It is `null` when this run squared nothing.
+
+The program prints a proof only after checking it against the verifier's equation (`π^ℓ × g^(2^T mod ℓ)` is `y`
+or `N − y`); `verified` is always `true` in a `proof` line.
+
+## Saved values and resuming
+
+The saved values of one computation are one file in `--dir`, named `<h>-spacing-<S>.values`. `h` covers the chain,
+the mine, the modulus, the epoch, the seed, `T` and the recipient, so another seed or another recipient is another
+file, and a file is never used for a statement it does not belong to. The file is the saved values one after
+another, 256 bytes each, most significant byte first: value 0 is `g`, value `k` is `g` squared `k × S` times.
+The program deletes nothing: removing the files of an old seed or a finished epoch is for the caller (ticket 40).
+
+On start the program takes the last whole value in the file and trusts it only if squaring the value before it
+`S` times gives it again (and it is not 0 or 1, which square to themselves); otherwise it discards that value and
+tries the one before. The first value must be `g`. This costs `S` squarings per value examined and catches a value
+that was never fully written. It does not examine the rest of the file. A wrong value elsewhere would give a wrong
+proof, which the program detects with its own check and reports as `refused` with `proof_invalid`; the remedy is to
+delete the file and compute again, which the program does not do by itself.
+
+The file is forced to disk (`fsync`) at every `saved` line and at the end of the computation. A killed process
+loses at most the values written since the last `saved` line that are still in the program's own buffer; a machine
+that loses power can also lose what the system had not yet written, which is what the check above is for.
+
+One process per file: two runs of the same statement at the same spacing in the same directory at once are not
+guarded against.
+
+## How the proof is built from the saved values
+
+The proof value is `g^Q` with `Q = floor(2^T / ℓ)`. Take `Q` in digits of `k` bits (`--digit-bits`), which long
+division produces one at a time from `2^(k×i) mod ℓ`. With the spacing `S = k × w`, digit number `w×a + c`
+multiplies `(saved value a)^(2^(k×c))`, so
+
+    g^Q = product over c = 0 … w−1 of ( product over a of (saved value a)^(digit w×a+c) )^(2^(k×c))
+
+up to the last `T mod k` bits, which cost under `k` squarings and one small power of `g`. For each `c` the inner
+product is one multiplication per saved value, into one of `2^k` buckets by digit value, and then at most `2 × 2^k`
+multiplications to combine the buckets. The outer product costs `k` squarings per `c`. In all:
+
+    about  T / k  +  w × 2 × 2^k  multiplications,   with  T / S + 1  saved values
+
+So the spacing sets the disk space and the fixed cost `w × 2 × 2^k`, and the digit width sets the main cost `T / k`.
+The specification's planning figure, "a value saved every 8 squarings, about 13% of the time of computing", is the
+case `S = k = 8`. A wider spacing with the same digit width costs the same `T / k` and far less disk.
+
+## The spacing: a provisional choice
+
+**Defaults: a value saved every 2,400 squarings, digits of 12 bits. Both are provisional**, chosen from the
+measurements below on one machine at lengths far short of the real one. Ticket 52 measures the complete sustained
+job (computing one epoch while proving the previous one) and is where the choice is settled; `T` itself is not
+fixed yet.
+
+### What a full-length computation needs (arithmetic, not a measurement)
+
+Taking `T` = 1,900,000,000, inside the specification's planning range of 1.84 to 1.91 billion:
+
+| | Formula | At the defaults (`S` = 2,400, `k` = 12) |
+|---|---|---|
+| Saved values | `floor(T / S) + 1` | 791,667 |
+| Disk, one computation | 256 bytes each | 202,666,752 bytes (about 203 MB) |
+| Disk, proving one epoch while computing the next (ticket 47) | two files | 405,333,504 bytes (about 405 MB) |
+| Memory the program allocates | `2^k` buckets of 256 bytes | 1,048,576 bytes, plus a few kilobytes of working values |
+| Memory for the file while proving | the file is read `w` = 200 times, so it has to stay in the system's file cache to be read at memory speed | up to 202,666,752 bytes of file cache, which the system can reclaim |
+| Multiplications to prove | `T / k + w × 2 × 2^k` | 158,333,333 + 1,638,400 = 159,971,733 |
+
+While computing, the program holds one value and a write buffer; it does not read the file.
+
+The same arithmetic at other choices, for comparison (`T` = 1,900,000,000):
+
+| `S` | `k` | Saved values | Disk, one computation | Multiplications to prove |
+|---|---|---|---|---|
+| 8 | 8 | 237,500,001 | 60,800,000,256 bytes | 237,500,000 + 512 |
+| 8,192 | 8 | 231,934 | 59,375,104 bytes | 237,500,000 + 524,288 |
+| 2,400 | 12 | 791,667 | 202,666,752 bytes | 158,333,333 + 1,638,400 |
+| 8,196 | 12 | 231,821 | 59,346,176 bytes | 158,333,333 + 5,595,136 |
+| 1,400 | 14 | 1,357,143 | 347,428,608 bytes | 135,714,285 + 3,276,800 |
+| 1,600 | 16 | 1,187,501 | 304,000,256 bytes | 118,750,000 + 13,107,200 |
+
+The first row is the specification's "about 60.8 billion bytes".
+
+### Measurements
+
+2026-10-10, one core of an Intel Core i9-10850K (3.6 GHz, 2020; not the reference machine, which is a 2015
+desktop processor), Linux x86-64, gcc 16.2.1 `-O2`, GMP 6.3.0, the test modulus, saved values on a disk. The
+machine has 20 cores and was running other jobs (load average about 4). Each row is one run of
+`perp-miner run` with 2^25 = 33,554,432 squarings; nothing was repeated, so differences of a few percent between
+rows are within what one run can show.
+
+| `S` | `k` | Computing | Per squaring | Disk used | Proving | Fraction of computing |
+|---|---|---|---|---|---|---|
+| 8 | 8 | 51.058 s | 1,522 ns | 1,073,742,080 bytes | 6.947 s | 0.136 |
+| 2,400 | 8 | 41.806 s | 1,246 ns | 3,579,392 bytes | 6.639 s | 0.159 |
+| 8,192 | 8 | 42.079 s | 1,254 ns | 1,048,832 bytes | 6.815 s | 0.162 |
+| **2,400** | **12** | 41.952 s | 1,250 ns | 3,579,392 bytes | 5.416 s | **0.129** |
+| 8,196 | 12 | 41.942 s | 1,250 ns | 1,048,320 bytes | 7.824 s | 0.187 |
+| 1,400 | 14 | 41.959 s | 1,250 ns | 6,135,808 bytes | 5.853 s | 0.140 |
+| 1,600 | 16 | 43.870 s | 1,307 ns | 5,368,832 bytes | 9.837 s | 0.224 |
+
+The longest run, the vector `long-by-factors` reproduced by squaring at the defaults (`S` = 2,400, `k` = 12),
+2^30 = 1,073,741,824 squarings, same machine and day, uninterrupted:
+
+| Computing | Per squaring | Saved values | Disk used | Proving | Fraction of computing |
+|---|---|---|---|---|---|
+| 1,335.719 s | 1,244 ns | 447,393 | 114,532,608 bytes | 139.312 s | 0.104 |
+
+Its result, hint (89) and proof value equal the vector's, which the reference model made from the factors.
+
+### What the measurements do and do not show
+
+- At `S = k = 8`, the specification's planning case, the fraction was 0.136 against a planning figure of about
+  13%, but of a computation that itself took 22% longer than at the wider spacings, because it wrote a gigabyte
+  of saved values. Against the 42 seconds the computation takes at a wider spacing, the same 6.9 seconds of
+  proving are 0.166. With digits of 8 bits this program on this machine is therefore above the planning range of
+  9% to 13% for `h`, not inside it; that is a measurement with untuned arithmetic and is reported as it is.
+- Wider digits lower the main cost as the formula says, and raise the fixed cost. At 2^25 squarings the fixed
+  cost is still a large part of every row with `k` above 8 (at `S` = 1,600 and `k` = 16 it is 13,107,200 of about
+  15,200,000 multiplications), so this table cannot rank the wide digits for the full length. By the arithmetic
+  above the full-length cost keeps falling to `k` = 16; whether the time does, with 16 MB of buckets, is not
+  measured.
+- The fixed cost `w × 2 × 2^k` matters at short lengths and not at full length: at the defaults it is 1,638,400
+  multiplications whatever `T` is. For short computations (local chains with short epochs) pass a smaller spacing
+  and digit width, for example `--spacing 64 --digit-bits 8`; the defaults are meant for the full length.
+- No full-length run has been made. The longest run is 2^30 squarings, a little over half the planned length.
+- These are timings of computing and then proving, one after the other, on a machine that was also running other
+  jobs. The sustained job with both at once is ticket 52's measurement.
