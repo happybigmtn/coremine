@@ -47,7 +47,8 @@ describes them. The program is written in C on the GMP library and shares no cod
   reads for itself is this machine's clock. Reading the epoch, recording the commitment, submitting the proof and
   collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Mining
   every epoch, with the proof of one built while the next is computed, is `keep_mining.py` (ticket 47, "Left
-  running" below). Relayers, aggregators and the benchmark verdict are later tickets (50, 75, 52).
+  running" below). Handing the commitment to an aggregator is `mine_through_aggregator.py` (ticket 50, "Through an
+  aggregator" below). Relayers that carry proofs and the benchmark verdict are later tickets (187, 75, 52).
 - **The release rule guards against an endpoint that lies, not against a wrong deadline.** The commitment deadline
   is an argument. A caller that passes a deadline earlier than the real one gets the result early.
 - **The codes of a withheld release are this program's own**, except `endpoints_disagree` (`interfaces.md`,
@@ -154,6 +155,66 @@ Checked by a local-chain script that reads this output and the chain:
 
     python -B -m unittest discover -s tests -p 'test_perp_miner_local_chain.py'      # about three minutes
     python -B scripts/perp_miner_local_chain.py                                      # one run, printed
+
+## Through an aggregator: no commitment transaction of the miner's own
+
+    python -B perp_miner/mine_through_aggregator.py --settings <chain settings file> --mine 0x<mine> \
+        --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \
+        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units>] [--payee 0x<address>] \
+        [--fallback-cutoff-seconds 300]
+
+`mine_through_aggregator.py` is `mine_epoch.py` with one step changed: the commitment is handed to an aggregator,
+which records it with many others in one `recordLeaves`. An aggregator is any party that does that. The reference
+one is `perp_services/aggregator.py`; the mine does not know it, and anyone starts another with no permission
+step. It cannot approve or reject work. It can fail to deliver, so nothing it answers is believed.
+
+- **What the aggregator is given.** The epoch, the commitment, and a statement of the tip and the payee, which it
+  cannot check. Never the work fingerprint or the result. The reference aggregator refuses a submission that
+  carries any other field.
+- **The path comes from the chain.** The miner looks for its commitment in the `LeavesRecorded` events of the
+  epoch through the endpoints of its settings file, takes its position from the list, rebuilds its path, and
+  checks both against the root the mine shows recorded (`rootRecorded` and `commitmentUnderRoot`). It asks the
+  aggregator for nothing after the commitment is taken, and the aggregator may be switched off once it has
+  posted. `committed` then carries `under_root: true`, the root, the position, the path, `path_from: "chain"`
+  and whether the block that recorded the root is settled by the rule of the settings file; when the fallback
+  cutoff is too near to wait for that, the path counts from the root's first inclusion and `settled` is false.
+- **A bare root.** An aggregator that records with `recordRoot` keeps its leaves to itself. No event lists the
+  commitment, so the miner asks that aggregator for the path, checks it against the recorded root in the same
+  way, and prints `warning` with the code `path_only_at_aggregator`: the path exists only where the aggregator
+  keeps it.
+- **The fallback cutoff.** If the commitment is not on the chain by the fallback cutoff (five minutes before the
+  commitment deadline unless `--fallback-cutoff-seconds` says otherwise), or no aggregator took it, the miner
+  prints `fallback`, hands the commitment to the next aggregator it was given, and records it itself with
+  `recordCommitment` if the sending address holds enough of the gas token. With no gas it prints `waiting` with
+  the code `commitment_not_recorded`, `needs: ["another_relayer", "gas"]` and the amount of the gas token that
+  would do, looks again at every block, and ends with `refused` and the same fields if the deadline passes.
+- **Aggregators in order.** `--aggregator` may be given several times. The commitment goes to the first that
+  takes it; the others are tried when one refuses or does not answer, and again at the fallback cutoff.
+- **The tip.** `--tip` is offered out of the reward; the default is none. Without `--payee`, a tip above zero
+  names the payee the first aggregator that answers publishes. An aggregator is paid only when a miner names it,
+  and its terms say whether it requires that. The tip is paid at collection, up to the whole reward.
+- **Before it computes** the miner prints one `relayer` step for each aggregator: its address, its terms as the
+  aggregator states them, the tip and the payee. `carried` is always `null`: whether a commitment is carried is
+  not known until the chain shows it.
+- **The proof and the collection** are the sending key's own transactions, as in `mine_epoch.py`. Carrying proofs
+  is the open relayer of ticket 187.
+- **Local chains only**, and an aggregator is spoken to only on this machine.
+
+The reference aggregator's calls, its policy file and its rules are at the head of `perp_services/aggregator.py`.
+In short: it takes a commitment for the epoch whose work window is open and answers at once; it posts on a
+schedule after the start of the epoch and a last time at its intake cutoff; it limits its intake by total bytes,
+total count and count for each source, never for each recipient, and drops exact duplicates; it publishes the
+schedule, the intake cutoff and the fallback cutoff in its terms; and when a start is due and nothing has started
+it sends `advance()` first, because a recording that would have to start an epoch is refused and undone.
+
+Checked by:
+
+    python -B -m unittest discover -s tests -p 'test_perp_aggregator.py'       # about three minutes
+    python -B scripts/perp_aggregator_local_chain.py                           # two miners through one aggregator
+
+The mine in those runs is the test contract `MineWithALeavesLimit`. HyperEVM's chain layer leaves the largest
+list of `recordLeaves` unset until it is measured on the chain, so a mine built over it refuses every list, and
+the reference aggregator does not start against such a mine.
 
 ## Left running: every epoch, with the proof of one built while the next is computed
 
