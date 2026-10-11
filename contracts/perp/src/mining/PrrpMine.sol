@@ -4,9 +4,9 @@ pragma solidity ^0.8.30;
 import {TestnetRelease} from "../release/TestnetRelease.sol";
 
 /// @notice The mining contract: mining epochs that anyone can start, each with a seed fixed in a
-/// later block from the hash of its starting block, and the commitments and roots recorded
-/// during its work window
-/// (specification annex `token-and-mining.md`, sections 2, 3.1, 3.2 and 3.5).
+/// later block from the hash of its starting block, a budget stored for each epoch under the
+/// halving schedule, and the commitments and roots recorded during its work window
+/// (specification annex `token-and-mining.md`, sections 2, 3.1, 3.2, 3.3 and 3.5).
 ///
 /// The contract has no owner, role, pause or adjustable value. Its eight fixed values are
 /// constructor arguments kept in the contract's code, where no call can change them.
@@ -17,6 +17,13 @@ import {TestnetRelease} from "../release/TestnetRelease.sol";
 /// epoch, so that nothing done afterwards changes what the new seed depends on. The seed is then
 /// fixed by anyone in a later block, while the starting block's hash can still be read and
 /// before the commitment deadline. An epoch whose seed is not fixed in that time is void.
+///
+/// An era is `H` epochs whose seed was fixed; a void epoch is not counted, so an era has no fixed
+/// length in time. Starting an epoch also stores its budget: `B` halved once for each era
+/// completed before the place the epoch will take among seeded epochs if its seed is fixed, the
+/// remainder dropped each time, and zero from the seventy-seventh era on. A stored budget never
+/// changes. `currentEra` is the one read of the era that other contracts use. After the
+/// seventy-sixth era `emissionEnded` is true and the mine runs on as before.
 ///
 /// While an epoch's work window is open anyone records, for any recipient, a direct commitment
 /// (the fingerprint of a delay computation's result) or a root that covers many commitments.
@@ -36,6 +43,10 @@ contract PrrpMine is TestnetRelease {
     /// in the 256 blocks after it.
     uint256 public constant SEED_BLOCKS = 256;
 
+    /// @notice The last era whose epochs have a budget. An epoch assigned to a later era stores
+    /// a budget of zero.
+    uint256 public constant LAST_ERA = 76;
+
     /// @notice The kind byte of a record in the commitment digest: a direct commitment, a root.
     bytes1 public constant KIND_DIRECT = 0x00;
     bytes1 public constant KIND_ROOT = 0x01;
@@ -54,6 +65,7 @@ contract PrrpMine is TestnetRelease {
     /// @notice What the contract stores for one mining epoch. `seed` is zero while the epoch has
     /// no seed. `digest` is the commitment digest: it starts as the initial digest, every new
     /// direct commitment and root extends it, and it is frozen from the commitment deadline on.
+    /// `budget` is the epoch's stored budget in base units, set at the start and never changed.
     struct Epoch {
         uint256 startBlock;
         uint256 start;
@@ -63,6 +75,7 @@ contract PrrpMine is TestnetRelease {
         bytes32 prevDigest;
         bytes32 seed;
         bytes32 digest;
+        uint256 budget;
     }
 
     /// @notice The hash of the 256-byte encoding of `N`, by which hashes identify the modulus.
@@ -113,6 +126,7 @@ contract PrrpMine is TestnetRelease {
     event RootRecorded(uint256 indexed number, bytes32 indexed root, bytes32 digest);
 
     error ModulusNot256Bytes(uint256 length);
+    error ZeroEraLength();
     error BeforeEarliestStart(uint256 time, uint256 earliestStart);
     error WorkWindowOpen(uint256 number, uint256 commitDeadline);
     error EpochNotStarted(uint256 number);
@@ -151,6 +165,7 @@ contract PrrpMine is TestnetRelease {
             ),
             APPROVED_CONFIGURATION
         );
+        if (eraLength_ == 0) revert ZeroEraLength();
         uint256[8] memory words = abi.decode(modulus_, (uint256[8]));
         (_n0, _n1, _n2, _n3) = (words[0], words[1], words[2], words[3]);
         (_n4, _n5, _n6, _n7) = (words[4], words[5], words[6], words[7]);
@@ -224,6 +239,23 @@ contract PrrpMine is TestnetRelease {
         return State.Final;
     }
 
+    /// @notice The current era, the one value the FUN token, the airdrop claim and the exchange
+    /// read: 1 before any seed has been fixed, and afterwards the era of the most recently seeded
+    /// epoch. An epoch that has started and has no seed yet does not move it, so at a halving the
+    /// read is one epoch behind the budget just stored, until that epoch's seed is fixed.
+    function currentEra() external view returns (uint256) {
+        uint256 seeded = seededCount;
+        return seeded == 0 ? 1 : _eraOfPlace(seeded);
+    }
+
+    /// @notice `emission_ended`: whether the seventy-sixth era is complete, so that every epoch
+    /// started from now on stores a budget of zero. It is a report and nothing else: the mine
+    /// keeps running, epochs start, seeds are fixed and commitments are recorded as before, and
+    /// what earlier epochs stored stays as it is.
+    function emissionEnded() external view returns (bool) {
+        return seededCount / eraLength >= LAST_ERA;
+    }
+
     /// @notice Whether `startNextEpoch` would succeed in the executing block.
     function canStartNext() public view returns (bool) {
         uint256 number = latestEpoch;
@@ -259,6 +291,12 @@ contract PrrpMine is TestnetRelease {
             started.prevSeed = _epochs[lastSeeded].seed;
             started.prevDigest = _epochs[lastSeeded].digest;
         }
+        // The previous epoch's seed can no longer be fixed, so the count is settled: this epoch
+        // takes the next place among seeded epochs if its seed is fixed.
+        // Zero from the seventy-seventh era on is a rule of its own, not what halving leaves,
+        // so the shift is by 75 at most.
+        uint256 era = _eraOfPlace(seededCount + 1);
+        started.budget = era > LAST_ERA ? 0 : epochBudget >> (era - 1);
         emit EpochStarted(number, started.startBlock, started.start, started.commitDeadline, started.proofDeadline);
     }
 
@@ -332,6 +370,11 @@ contract PrrpMine is TestnetRelease {
         digest = keccak256(abi.encodePacked(stored.digest, kind, value));
         stored.digest = digest;
         return (true, digest);
+    }
+
+    /// The era of the epoch that takes `place` among seeded epochs, both counted from 1.
+    function _eraOfPlace(uint256 place) private view returns (uint256) {
+        return (place - 1) / eraLength + 1;
     }
 
     function _initialDigest(uint256 number) private view returns (bytes32) {
