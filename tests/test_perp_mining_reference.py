@@ -121,14 +121,14 @@ class BaseAndResultTests(unittest.TestCase):
         exact, _ = vdf.eval_real(g, 1000, N)
         self.assertEqual(mining.evaluate(MINE, g), vdf.canon(exact, N))
 
-    def test_commitment_binds_chain_contract_epoch_recipient_and_the_256_byte_result(self):
+    def test_work_fingerprint_binds_chain_contract_epoch_recipient_and_the_256_byte_result(self):
         y = mining.evaluate(MINE, mining.base(MINE, 7, self.SEED, RECIPIENT))
-        self.assertEqual(mining.commitment(MINE, 7, RECIPIENT, y),
+        self.assertEqual(mining.work_fingerprint(MINE, 7, RECIPIENT, y),
                          packed(['string', 'uint256', 'address', 'uint256', 'address', 'bytes'],
                                 ['PERP-commit', 31337, addr(ADDRESS), 7, addr(RECIPIENT), big(y)]))
 
-    def test_commitment_refuses_a_result_that_is_not_canonical(self):
-        self.assertEqual(refusal(self, mining.commitment, MINE, 7, RECIPIENT, N - 5), 'result_out_of_range')
+    def test_work_fingerprint_refuses_a_result_that_is_not_canonical(self):
+        self.assertEqual(refusal(self, mining.work_fingerprint, MINE, 7, RECIPIENT, N - 5), 'result_out_of_range')
 
 
 def leaf(c):
@@ -280,16 +280,19 @@ def mine_with(squarings):
     return Mine(31337, ADDRESS, N, squarings, 64)
 
 
+NO_TIP = (0, bytes(20))     # what a miner that offers no tip commits to (tests/test_perp_tip_reference.py has the rest)
+
+
 def submit(mine, proof, records, recipient=RECIPIENT, y=None, pi=None, hint=None, **membership):
     return mining.check_proof(mine, EPOCH, SEED, records, recipient,
                               big(proof.result) if y is None else y,
                               big(proof.proof) if pi is None else pi,
-                              proof.hint if hint is None else hint, **membership)
+                              proof.hint if hint is None else hint, *NO_TIP, **membership)
 
 
 def recorded(mine, proof, recipient=RECIPIENT):
     records = mining.Records(mine, EPOCH)
-    records.record_direct(mining.commitment(mine, EPOCH, recipient, proof.result))
+    records.record_direct(mining.commitment(mining.work_fingerprint(mine, EPOCH, recipient, proof.result), *NO_TIP))
     return records
 
 
@@ -316,7 +319,7 @@ class ProofTests(unittest.TestCase):
         self.assertIn(checked.z, (self.proof.result, N - self.proof.result))
 
     def test_checker_accepts_an_honest_proof_under_a_root_by_position_and_path(self):
-        c = mining.commitment(MINE, EPOCH, RECIPIENT, self.proof.result)
+        c = mining.commitment(mining.work_fingerprint(MINE, EPOCH, RECIPIENT, self.proof.result), *NO_TIP)
         others = [bytes([i]) * 32 for i in (1, 2, 3)]
         for order in ('position', 'size'):
             tree = mining.build_tree(others[:2] + [c] + others[2:], order=order)
@@ -356,8 +359,9 @@ class ProofTests(unittest.TestCase):
         # The prototype's first break: 0 = 0^l * g^q, with no work done. The commitment to zero is the
         # forger's to record, so only the range check stands in the way.
         records = recorded(MINE, self.proof)
-        records.record_direct(packed(['string', 'uint256', 'address', 'uint256', 'address', 'bytes'],
-                                     ['PERP-commit', 31337, addr(ADDRESS), EPOCH, addr(RECIPIENT), big(0)]))
+        records.record_direct(mining.commitment(
+            packed(['string', 'uint256', 'address', 'uint256', 'address', 'bytes'],
+                   ['PERP-commit', 31337, addr(ADDRESS), EPOCH, addr(RECIPIENT), big(0)]), *NO_TIP))
         self.assertTrue(vdf.weso_verify(self.proof.base, 0, 1000, 0, self.proof.prime, N))
         self.assertEqual(refusal(self, submit, MINE, self.proof, records, y=big(0), pi=big(0)),
                          'result_out_of_range')
@@ -430,7 +434,13 @@ def run_model(*args):
 
 
 class PublishedVectorTests(unittest.TestCase):
-    """Reads the committed file as a second builder would: from its bytes alone."""
+    """Reads the committed file as a second builder would: from its bytes alone.
+
+    The file was made when the work fingerprint was itself the recorded value, and its bytes are unchanged: what it
+    calls a commitment is the work fingerprint, and its records and trees are of work fingerprints. Its proofs are
+    replayed with the check of that time. Proofs under the commitment with tip terms are in the second file of the
+    directory, read by tests/test_perp_tip_reference.py.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -578,9 +588,9 @@ class PublishedVectorTests(unittest.TestCase):
                     records.record_root(raw(membership['root']))
                     membership = {'root': raw(membership['root']), 'position': membership['position'],
                                   'path': [raw(s) for s in membership['path']]}
-                checked = mining.check_proof(mine, case['epoch'], raw(case['seed']), records,
-                                             raw(case['recipient']), raw(case['result']['y']),
-                                             raw(case['proof']['pi']), case['prime']['hint'], **membership)
+                checked = mining.check_proof_before_tip_terms(
+                    mine, case['epoch'], raw(case['seed']), records, raw(case['recipient']),
+                    raw(case['result']['y']), raw(case['proof']['pi']), case['prime']['hint'], **membership)
                 g, y, pi = (number(case[a][b]) for a, b in (('base', 'g'), ('result', 'y'), ('proof', 'pi')))
                 ell = number(case['prime']['candidate'])
                 self.assertEqual(checked.prime, ell)
@@ -634,9 +644,9 @@ class PublishedVectorTests(unittest.TestCase):
                     membership = {'root': raw(membership['root']), 'position': membership['position'],
                                   'path': [raw(s) for s in membership['path']]}
                 self.assertFalse(entry['accepted'])
-                self.assertEqual(refusal(self, mining.check_proof, mine, entry['epoch'], raw(entry['seed']), records,
-                                         raw(entry['recipient']), raw(entry['y']), raw(entry['pi']), entry['hint'],
-                                         **membership), entry['refused'])
+                self.assertEqual(refusal(self, mining.check_proof_before_tip_terms, mine, entry['epoch'],
+                                         raw(entry['seed']), records, raw(entry['recipient']), raw(entry['y']),
+                                         raw(entry['pi']), entry['hint'], **membership), entry['refused'])
 
     def test_zero_result_and_proof_would_satisfy_the_bare_equation(self):
         entry = next(e for e in self.file['refused'] if e['name'] == 'zero-result-and-proof')

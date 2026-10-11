@@ -67,7 +67,7 @@ def round_json(ell: int, round_number: int) -> dict:
 def case_json(name, note, mine, seed, who, proof, method, rounds_listed, membership=None) -> dict:
     """One complete valid proof with every intermediate value, checked by the model before it is written."""
     records = Records(mine, EPOCH)
-    c = mining.commitment(mine, EPOCH, who, proof.result)
+    c = mining.work_fingerprint(mine, EPOCH, who, proof.result)
     if membership is None:
         records.record_direct(c)
         membership_json = {'kind': 'direct'}
@@ -76,7 +76,7 @@ def case_json(name, note, mine, seed, who, proof, method, rounds_listed, members
         records.record_root(membership['root'])
         membership_json = {'kind': 'root', 'root': hx(membership['root']), 'position': membership['position'],
                            'path': [hx(s) for s in membership['path']]}
-    checked = mining.check_proof(mine, EPOCH, seed, records, who, mining.value(proof.result),
+    checked = mining.check_proof_before_tip_terms(mine, EPOCH, seed, records, who, mining.value(proof.result),
                                  mining.value(proof.proof), proof.hint, **membership)
     steps = mining.base_steps(mine, EPOCH, seed, who)
     prime_input = mining.prime_input(mine, EPOCH, seed, who, proof.base, proof.result, proof.hint)
@@ -87,7 +87,7 @@ def case_json(name, note, mine, seed, who, proof, method, rounds_listed, members
                  'wide': num(steps.wide, 288), 'reduced': val(steps.reduced), 'squared': val(steps.squared),
                  'g': val(steps.base)},
         'result': {'y': val(proof.result), 'produced_by': method},
-        'commitment': {'hash_input': hx(mining.commitment_input(mine, EPOCH, who, proof.result)), 'c': hx(c)},
+        'commitment': {'hash_input': hx(mining.work_fingerprint_input(mine, EPOCH, who, proof.result)), 'c': hx(c)},
         'membership': membership_json,
         'prime': {'hint': proof.hint, 'hash_input': hx(prime_input), 'hash': hx(mining.keccak(prime_input)),
                   'candidate': num(proof.prime, 32)},
@@ -111,7 +111,7 @@ def refused_json(name, note, mine, seed, who, records, y, pi, hint, expect, memb
         book.record_root(r)
     membership = membership or {}
     try:
-        mining.check_proof(mine, EPOCH, seed, book, who, y, pi, hint, **membership)
+        mining.check_proof_before_tip_terms(mine, EPOCH, seed, book, who, y, pi, hint, **membership)
     except Refused as refused:
         reason = refused.reason
     else:
@@ -175,7 +175,7 @@ def build(modulus_file=MODULUS_FILE) -> dict:
             proofs.append(proof)
         if len(miners) == 4:
             break
-    commitments = [mining.commitment(mine, EPOCH, who, proof.result) for who, proof in zip(miners, proofs)]
+    commitments = [mining.work_fingerprint(mine, EPOCH, who, proof.result) for who, proof in zip(miners, proofs)]
     if mining.leaf_node(commitments[0]) < mining.leaf_node(commitments[1]):
         # Put the larger leaf of the first pair on the left, so that ordering by size must move it.
         for row in (miners, proofs, commitments):
@@ -279,7 +279,7 @@ def build(modulus_file=MODULUS_FILE) -> dict:
     refused.append(refused_json(
         'another-recipient', 'a valid result and proof presented for a recipient that did not compute them, with '
         'the commitment recorded and the best hint for that recipient', mine, seed_2, other,
-        {'direct': [mining.commitment(mine, EPOCH, other, honest.result)]}, y, pi,
+        {'direct': [mining.work_fingerprint(mine, EPOCH, other, honest.result)]}, y, pi,
         mining.find_hint(mine, EPOCH, seed_2, other, mining.base(mine, EPOCH, seed_2, other), honest.result),
         'equation_not_satisfied'))
 
@@ -291,7 +291,7 @@ def build(modulus_file=MODULUS_FILE) -> dict:
     short_y, short_pi = mining.value(short_proof.result), mining.value(short_proof.proof)
     for label, squarings in (('301', 301), ('600', 600), ('300-plus-prime-minus-1', 300 + short_proof.prime - 1)):
         longer = mine_of(squarings)
-        forged = {'direct': [mining.commitment(longer, EPOCH, who, short_proof.result)]}
+        forged = {'direct': [mining.work_fingerprint(longer, EPOCH, who, short_proof.result)]}
         note = (f'the valid proof for T = 300 presented where T = {label.replace("-", " ")}; the forger has '
                 'recorded the commitment')
         if squarings > 600:

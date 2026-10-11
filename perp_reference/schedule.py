@@ -70,6 +70,39 @@ def uncreated(epoch_budget: int, count: int) -> int:
     return epoch_budget - count * reward(epoch_budget, count)
 
 
+def split(epoch_budget: int, count: int, tip: int) -> tuple:
+    """What a collection creates for a claim that carries `tip`: (for the recipient, for the address to pay).
+    The address to pay receives the tip or the whole reward, whichever is smaller; the two sum to the reward."""
+    if tip < 0:
+        raise ValueError('a tip is not negative')
+    whole = reward(epoch_budget, count)
+    paid = min(tip, whole)
+    return whole - paid, paid
+
+
+# ---------------------------------------------------------------- the two figures a client shows with a tip
+
+DEFAULT_TIP_FLOOR_COUNT = 1000      # the default assumes at least this many verified claims
+HISTORY_EPOCHS = 24                 # m is the largest count among this many most recent final epochs
+
+
+def default_tip(epoch_budget: int, largest_recent_count: int) -> int:
+    """The most a client offers unless the user overrides: half the reward at max(1,000, m) verified claims, in one
+    division on base units, rounded down. m is zero when no epoch is final yet."""
+    if epoch_budget < 0 or largest_recent_count < 0:
+        raise ValueError('a budget and a count are not negative')
+    return epoch_budget // (2 * max(DEFAULT_TIP_FLOOR_COUNT, largest_recent_count))
+
+
+def break_even_count(epoch_budget: int, tip: int):
+    """The smallest count of verified claims at which the recipient receives nothing. A tip of zero has none."""
+    if epoch_budget < 0 or tip < 0:
+        raise ValueError('a budget and a tip are not negative')
+    if tip == 0:
+        return None
+    return epoch_budget // (tip + 1) + 1
+
+
 MINED_CEILING = lifetime_mined(FIRST_BUDGET, ERA_LENGTH)
 AIRDROP_CEILING = 15_350_877_192982456140344000      # one nineteenth of the mined ceiling, 5% of the largest supply
 LARGEST_SUPPLY = MINED_CEILING + AIRDROP_CEILING
