@@ -59,6 +59,9 @@ contract MineWithItsOwnConstantsSet is PrrpMine {
                 uint256(41_666_666666666666666666),
                 uint256(3),
                 uint256(8),
+                // the hint width and the longest path, which ticket 39 added to the fingerprint
+                uint256(16),
+                uint256(24),
                 uint256(1_000_000),
                 // the airdrop root, the ninth constructor value
                 bytes32(0)

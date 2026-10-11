@@ -3,8 +3,9 @@
 # Settings are explained in README.md. Run from the repository root:
 #   forge test --root contracts/perp --offline
 #
-# One build profile for each chain. A profile differs from the others in one thing only: the
-# directory that the import path `prrp-chain/` names, which holds that chain's PrrpChainLayer.
+# One build profile for each chain. A profile differs from the others in the directory that the
+# import path `prrp-chain/` names, which holds that chain's PrrpChainLayer, and in the directory
+# that `prrp-release/` names, which holds the approved configuration of the release being built.
 # The default profile is the HyperEVM build, so the command above and
 #   FOUNDRY_PROFILE=hyperevm forge test --root contracts/perp --offline
 # build the same thing. Every other setting is inherited from the default profile.
@@ -23,6 +24,7 @@ via_ir = false
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
     "prrp-chain/=src/chains/hyperevm/",
+    "prrp-release/=src/chains/hyperevm/releases/testnet/",
 ]
 allow_paths = ["../../tutorial/contracts/lib/openzeppelin-contracts"]
 fs_permissions = [
@@ -36,6 +38,27 @@ fs_permissions = [
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
     "prrp-chain/=src/chains/hyperevm/",
+    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+]
+
+# The release for the throwaway rehearsal: HyperEVM's layer with the rehearsal's approved
+# configuration, whose era is 72 seeded epochs. It differs from the build above in the directory
+# that `prrp-release/` names and in nothing else.
+[profile.hyperevm-rehearsal]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=src/chains/hyperevm/",
+    "prrp-release/=src/chains/hyperevm/releases/rehearsal/",
+]
+
+# Test only, not a release: the same sources over a stand-in for the Elysium layer, which lists
+# 31337 and 99801. It exists so that a test can show a build for one chain refusing the other
+# chain's number. The Elysium layer itself, under src/chains/, is ticket 193's.
+[profile.elysium-standin]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=test/chains/elysium-standin/",
+    "prrp-release/=src/chains/hyperevm/releases/testnet/",
 ]
 
 [fuzz]
