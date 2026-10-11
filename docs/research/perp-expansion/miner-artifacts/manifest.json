@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "source": {
     "file": "perp_miner/src/miner.c",
-    "sha256": "b907dd81729b7539d8801436055bde7c33f7f8511c81ae28542e15cd7d3c553c"
+    "sha256": "f00894d63219816e1cd32e2d5c22d69a4171ef64a5543c6ed58ffe26ab0baeba"
   },
   "build_script": {
     "file": "perp_miner/build_artifacts.py",
@@ -53,8 +53,8 @@
       "platform": "linux-x86_64",
       "target": "x86_64-linux-musl",
       "file": "artifacts/perp-miner-0.2.0-linux-x86_64",
-      "sha256": "4e28bd3a396630d2f99add4c0845e46da6d673685500d15e2892fa3c77af6897",
-      "bytes": 423536,
+      "sha256": "28293d5e2b669a24d5d6313e997ba05cf14fce80e0ae4767f740e6cd8d8c2c2c",
+      "bytes": 423968,
       "linking": "static",
       "arithmetic_path": "openssl_montgomery_assembly_mulx_adx where the processor has MULX and ADX, openssl_montgomery_assembly_without_mulx_adx where it has not",
       "arithmetic_paths_in_the_build": [
@@ -136,15 +136,15 @@
           "form": "one_minute",
           "provisional": true,
           "kept_to_one_core": true,
-          "measured_squarings": 58408800,
-          "seconds": 37.167415,
-          "computing_ns_per_squaring": 487.062277,
-          "computing_alone_ns_per_squaring": 486.94955,
-          "proving_fraction": 0.262947,
-          "core_share": 0.998084,
-          "workload_ns_per_squaring": 616.314516,
+          "measured_squarings": 51028800,
+          "seconds": 53.830472,
+          "computing_ns_per_squaring": 702.303672,
+          "computing_alone_ns_per_squaring": 608.468709,
+          "proving_fraction": 0.2596,
+          "core_share": 0.869705,
+          "workload_ns_per_squaring": 1017.151463,
           "floor_ns_per_squaring": 1894.736842,
-          "margin_percent": 67.472289,
+          "margin_percent": 46.317006,
           "verdict": "clears_the_floor",
           "timing_is_a_measurement_of_the_target_processor": true
         }
@@ -255,8 +255,8 @@
       "platform": "linux-aarch64",
       "target": "aarch64-linux-musl",
       "file": "artifacts/perp-miner-0.2.0-linux-aarch64",
-      "sha256": "b498e73f87d379b98ba8d60e4e8eadd4bb2d0a91d023297e7d732bf5f6a99325",
-      "bytes": 268168,
+      "sha256": "103c27755f4acff9fbdbbb0c0bb60ce7d72a6c993ab1ca5b996b4aea04e1e3ae",
+      "bytes": 268600,
       "linking": "static",
       "arithmetic_path": "openssl_montgomery_assembly_armv8",
       "arithmetic_paths_in_the_build": [
@@ -332,15 +332,15 @@
           "form": "one_minute",
           "provisional": true,
           "kept_to_one_core": true,
-          "measured_squarings": 7939200,
-          "seconds": 42.194239,
-          "computing_ns_per_squaring": 3499.381757,
-          "computing_alone_ns_per_squaring": 3278.549888,
-          "proving_fraction": 0.235603,
-          "core_share": 0.989923,
-          "workload_ns_per_squaring": 4367.862851,
+          "measured_squarings": 6240000,
+          "seconds": 43.430194,
+          "computing_ns_per_squaring": 4457.795865,
+          "computing_alone_ns_per_squaring": 4224.852706,
+          "proving_fraction": 0.231362,
+          "core_share": 0.994075,
+          "workload_ns_per_squaring": 5521.877339,
           "floor_ns_per_squaring": 1894.736842,
-          "margin_percent": -130.526095,
+          "margin_percent": -191.432415,
           "verdict": "below_the_floor",
           "timing_is_a_measurement_of_the_target_processor": false,
           "timing_label": "taken under processor emulation: it is not a measurement of the speed of the processor the artifact is built for"
@@ -353,8 +353,8 @@
       "platform": "macos-arm64",
       "target": "aarch64-macos",
       "file": "artifacts/perp-miner-0.2.0-macos-arm64",
-      "sha256": "aa2085762e41033bb502d9932dcd3ac25c1b9ddb0292bcaf7fb701430d78e3b2",
-      "bytes": 279688,
+      "sha256": "f93a11b91ae13949ac9c5141af8cc0d9af72d4796a5df1f7f0a82a7d691d6201",
+      "bytes": 279832,
       "linking": "GMP and the assembly static; the system library of macOS dynamic",
       "arithmetic_path": "openssl_montgomery_assembly_armv8",
       "arithmetic_paths_in_the_build": [
@@ -372,13 +372,13 @@
       "platform": "container-linux-amd64",
       "target": "linux/amd64",
       "file": "artifacts/perp-miner-0.2.0-image-linux-amd64.oci.tar",
-      "sha256": "6de48aa970c37f0ba7a39532000bf76105e8baf73bf0038e96c18ce207d2d1dd",
+      "sha256": "d7f0aec775ba3c1a67b6e111cffe0b271ea46e2236e92e3f26646cb28928063a",
       "bytes": 440320,
-      "image_manifest_digest": "sha256:37c93fdad86025ec3bc703c02b5feded9e766e566e8de80ff6a368bd75d3b8bb",
+      "image_manifest_digest": "sha256:69601aa8e02b6ec319294001f5e61dfcb917e7eaac4fed4f55ef7731f9ec1c2b",
       "image_reference": "prrp/miner:0.2.0",
       "holds": {
         "artifact": "perp-miner-0.2.0-linux-x86_64",
-        "sha256": "4e28bd3a396630d2f99add4c0845e46da6d673685500d15e2892fa3c77af6897"
+        "sha256": "28293d5e2b669a24d5d6313e997ba05cf14fce80e0ae4767f740e6cd8d8c2c2c"
       },
       "arithmetic_path": "openssl_montgomery_assembly_mulx_adx where the processor has MULX and ADX, openssl_montgomery_assembly_without_mulx_adx where it has not",
       "arithmetic_paths_in_the_build": [
@@ -391,7 +391,7 @@
       "status": "run",
       "run_on": "a container started with bubblewrap (bubblewrap 0.12.0) from a clean pull of the local index",
       "pulled": "127.0.0.1:<a free port>/prrp/miner:0.2.0",
-      "pulled_digest": "sha256:37c93fdad86025ec3bc703c02b5feded9e766e566e8de80ff6a368bd75d3b8bb",
+      "pulled_digest": "sha256:69601aa8e02b6ec319294001f5e61dfcb917e7eaac4fed4f55ef7731f9ec1c2b",
       "saved_values": "on a directory of this machine mounted at /data",
       "arithmetic": {
         "step": "arithmetic",
