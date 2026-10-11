@@ -4,7 +4,7 @@ pragma solidity ^0.8.30;
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
-import {TestnetRelease} from "../release/TestnetRelease.sol";
+import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 
 /// @notice PRRP: an 18-decimal token with no transfer fee, no rebase and no callback
 /// (specification annex `token-and-mining.md`, sections 1.1 to 1.3).
@@ -25,10 +25,12 @@ import {TestnetRelease} from "../release/TestnetRelease.sol";
 ///
 /// Balances, allowances, signature recovery and the signing domain come from OpenZeppelin
 /// Contracts v5.7.0 (MIT licence; the notice is kept with the library's sources).
-contract PrrpToken is ERC20, EIP712, TestnetRelease {
-    /// @notice The fingerprint of the constructor values this release approves for a public
+contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
+    /// @notice The fingerprint of the constructor values the chain layer approves for a public
     /// chain. Zero: nothing is approved yet, so a public chain refuses every deployment.
-    bytes32 public constant APPROVED_CONFIGURATION = bytes32(0);
+    function APPROVED_CONFIGURATION() public pure returns (bytes32) {
+        return _approvedConfiguration("PrrpToken");
+    }
 
     /// @notice The last era whose windows have a budget.
     uint256 public constant LAST_ERA = 76;
@@ -72,7 +74,7 @@ contract PrrpToken is ERC20, EIP712, TestnetRelease {
     ) ERC20("PRRP", "PRRP") EIP712("PRRP", "1") {
         _requireApprovedDeployment(
             keccak256(abi.encode(creator_, epochBudget_, workWindow_, eraLength_, earliestStart_)),
-            APPROVED_CONFIGURATION
+            APPROVED_CONFIGURATION()
         );
         if (creator_ == address(0)) revert ZeroCreator();
         if (workWindow_ == 0) revert ZeroWorkWindow();
