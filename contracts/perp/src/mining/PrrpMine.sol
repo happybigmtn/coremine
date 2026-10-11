@@ -6,8 +6,9 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// @notice The mining contract: mining epochs that start, and get their seed, as a side effect of
 /// any call, each seed fixed in a later block from the hash of the epoch's starting block, a
 /// budget stored for each epoch under the halving schedule, and the commitments and roots
-/// recorded during its work window (specification annex `token-and-mining.md`, sections 2, 3.1,
-/// 3.2, 3.3 and 3.5; annex `decentralized-operation.md`, sections 4.1 and 9.3).
+/// recorded during its work window, and the proofs checked during its proof window, each of which
+/// makes its recipient a verified claim (specification annex `token-and-mining.md`, sections 2
+/// and 3.1 to 3.6; annex `decentralized-operation.md`, sections 3.1, 4.1 and 9.3).
 ///
 /// The contract has no owner, role, pause or adjustable value. Its eight fixed values are
 /// constructor arguments kept in the contract's code, where no call can change them.
@@ -45,8 +46,17 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// check what a commitment commits to: any number of them, true or false, may exist for one
 /// recipient, none occupies a slot, and only a later proof gives one any effect.
 ///
-/// The labels in the hashes (`PERP-seed`, `PERP-digest`) are protocol bytes that published test
-/// vectors depend on. They are not a token name and must not be changed to match one.
+/// During an epoch's proof window anyone submits, for any recipient, the result of its delay
+/// computation with a proof value and a hint, and the relay tip and payee its commitment was made
+/// with. The mine alone decides: it computes the base, the work fingerprint and the commitment
+/// itself, looks for the commitment among the epoch's records, tests the candidate prime and
+/// checks the proof with the chain's built-in modular exponentiation. A recipient that passes
+/// becomes a verified claim of that epoch, at most once, kept in one storage slot. Paying a claim
+/// is not done here.
+///
+/// The labels in the hashes (`PERP-seed`, `PERP-digest`, `PERP-base`, `PERP-commit`, `PERP-prime`,
+/// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
+/// a token name and must not be changed to match one.
 contract PrrpMine is PrrpChainLayer {
     /// @notice The fingerprint of the constructor values the chain layer approves for a public
     /// chain. Zero: nothing is approved yet, so a public chain refuses every deployment.
@@ -74,6 +84,18 @@ contract PrrpMine is PrrpChainLayer {
     /// @notice The longest path of a commitment under a root, in sibling hashes. A list given to
     /// `recordLeaves` therefore never holds more than two to the power of this many commitments.
     uint256 public constant MAX_PATH = 24;
+
+    /// @notice The largest number the 88 bits of a stored claim's tip hold. `B` is below it on
+    /// every deployment meant for use, where the largest tip is therefore `B`.
+    uint256 public constant TIP_BITS_LIMIT = type(uint88).max;
+
+    /// The length in bytes of a value modulo `N`.
+    uint256 private constant VALUE_BYTES = 256;
+    /// The address of the chain's built-in modular exponentiation.
+    uint256 private constant MODEXP = 0x05;
+    /// Where the tip and the address to pay begin in the word that holds a claim.
+    uint256 private constant CLAIM_TIP_SHIFT = 8;
+    uint256 private constant CLAIM_PAID_TO_SHIFT = 96;
 
     /// @notice The states of section 3.2. `NotStarted` is the mine before epoch 1, and any epoch
     /// number not yet reached.
@@ -103,11 +125,37 @@ contract PrrpMine is PrrpChainLayer {
         MalformedReply
     }
 
+    /// @notice What the mine holds for a recipient in an epoch: nothing, or a verified claim.
+    enum ClaimState {
+        None,
+        Verified
+    }
+
+    /// @notice One proof submission (section 3.6). `result` is `y` and `proofValue` is `π`, each
+    /// exactly 256 bytes, most significant byte first, in canonical form. `tip` and `payee` are
+    /// the terms the commitment was made with. For a commitment recorded directly `underRoot` is
+    /// false and the last three fields are not read; for one under a root they are the root, the
+    /// leaf's position and the sibling hashes from the leaf upward.
+    struct Proof {
+        uint256 number;
+        address recipient;
+        bytes result;
+        bytes proofValue;
+        uint16 hint;
+        uint256 tip;
+        address payee;
+        bool underRoot;
+        bytes32 root;
+        uint256 position;
+        bytes32[] path;
+    }
+
     /// @notice What the contract reports for one mining epoch. `startBlock` is the chain
     /// layer's reference number of the starting block. `seed` is zero while the epoch has no
     /// seed. `digest` is the commitment digest: it starts as the initial digest, every new
     /// direct commitment and root extends it, and it is frozen from the commitment deadline on.
     /// `budget` is the epoch's stored budget in base units, set at the start and never changed.
+    /// `count` is the number of verified claims.
     struct Epoch {
         uint64 startBlock;
         uint64 start;
@@ -118,14 +166,17 @@ contract PrrpMine is PrrpChainLayer {
         bytes32 seed;
         bytes32 digest;
         uint256 budget;
+        uint256 count;
     }
 
     /// What the contract stores for one mining epoch: the fields of `Epoch` without the two
     /// deadlines, which are the start plus `W` and plus `W + P`. The starting block's reference
-    /// number and the start are 64 bits each and share a storage slot.
+    /// number and the start are 64 bits each and share a storage slot with the count of
+    /// verified claims.
     struct StoredEpoch {
         uint64 startBlock;
         uint64 start;
+        uint64 count;
         bytes32 prevSeed;
         bytes32 prevDigest;
         bytes32 seed;
@@ -170,6 +221,9 @@ contract PrrpMine is PrrpChainLayer {
     mapping(uint256 number => StoredEpoch) private _epochs;
     mapping(uint256 number => mapping(bytes32 commitment => bool)) private _commitments;
     mapping(uint256 number => mapping(bytes32 root => bool)) private _roots;
+    /// A claim is one word, written once: from the lowest bit, 8 bits of state, 88 bits of tip
+    /// and the 160 bits of the address to pay. Zero is "no claim".
+    mapping(uint256 number => mapping(address recipient => uint256)) private _claims;
 
     event EpochStarted(
         uint256 indexed number, uint256 startBlock, uint256 start, uint256 commitDeadline, uint256 proofDeadline
@@ -186,6 +240,11 @@ contract PrrpMine is PrrpChainLayer {
     /// such call, a repeat included, so that a miner can rebuild its path from the chain alone:
     /// the position of `commitments[i]` is `i`.
     event LeavesRecorded(uint256 indexed number, bytes32 indexed root, bytes32[] commitments);
+    /// `recipient` has a verified claim for epoch `number`: the tip it offered, the address the
+    /// tip is to be paid to, and the sender of the proof.
+    event ClaimVerified(
+        uint256 indexed number, address indexed recipient, uint256 tip, address paidTo, address submitter
+    );
 
     error ModulusNot256Bytes(uint256 length);
     error ZeroEraLength();
@@ -200,6 +259,31 @@ contract PrrpMine is PrrpChainLayer {
     /// A list given to `recordLeaves` was empty or longer than the chain layer's limit. While
     /// the layer's limit is not set, every list is refused.
     error LeafCountOutOfRange(uint256 count, uint256 limit);
+    /// The recipient already has a verified claim for the epoch.
+    error ClaimAlreadyVerified(uint256 number, address recipient);
+    /// A proof arrived while the epoch was not in its proof window.
+    error NotInProofWindow(uint256 number, State state);
+    /// `tip_above_maximum`: the tip is above `maxTip()`, the first-era budget `B`.
+    error TipAboveMaximum(uint256 tip, uint256 maximum);
+    /// The result, or the proof value, is not exactly 256 bytes.
+    error ResultNot256Bytes(uint256 length);
+    error ProofValueNot256Bytes(uint256 length);
+    /// The result is not above one, or is above `(N - 1) / 2`.
+    error ResultOutOfRange();
+    /// The proof value is zero, or is above `(N - 1) / 2`.
+    error ProofValueOutOfRange();
+    /// `commitment_missing`: the commitment the mine computed from the result, the tip and the
+    /// payee is not recorded directly for the epoch, or the root, position and path supplied do
+    /// not place it under a recorded root of the epoch.
+    error CommitmentMissing(uint256 number, bytes32 commitment);
+    /// The base the mine computed is zero or one.
+    error BaseZeroOrOne();
+    /// The candidate prime the hint gives failed a round of the primality test.
+    error CandidateNotPrime(uint256 candidate);
+    /// The proof value does not connect the base to the result.
+    error ProofEquationNotSatisfied();
+    /// The chain's built-in modular exponentiation failed or returned another length.
+    error BuiltInOperationFailed();
 
     constructor(
         bytes memory modulus_,
@@ -246,7 +330,7 @@ contract PrrpMine is PrrpChainLayer {
     // ------------------------------------------------------------------ reads
 
     /// @notice `N` as exactly 256 bytes, most significant byte first.
-    function modulus() external view returns (bytes memory) {
+    function modulus() public view returns (bytes memory) {
         return abi.encodePacked(_n0, _n1, _n2, _n3, _n4, _n5, _n6, _n7);
     }
 
@@ -293,6 +377,27 @@ contract PrrpMine is PrrpChainLayer {
         reported.seed = stored.seed;
         reported.digest = stored.digest;
         reported.budget = stored.budget;
+        reported.count = stored.count;
+    }
+
+    /// @notice The largest relay tip a proof may carry: the first-era budget `B`. A local
+    /// deployment whose `B` does not fit the 88 bits of a stored tip takes no tip that does not
+    /// fit them either, so that no stored tip is ever cut short.
+    function maxTip() public view returns (uint256) {
+        return epochBudget < TIP_BITS_LIMIT ? epochBudget : TIP_BITS_LIMIT;
+    }
+
+    /// @notice The claim of `recipient` for epoch `number`: its state, the relay tip it offered
+    /// and the address the tip is to be paid to. All zero when there is no claim.
+    function claim(uint256 number, address recipient)
+        external
+        view
+        returns (ClaimState state, uint256 tip, address paidTo)
+    {
+        uint256 stored = _claims[number][recipient];
+        state = ClaimState(uint8(stored));
+        tip = uint88(stored >> CLAIM_TIP_SHIFT);
+        paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
     }
 
     /// @notice Whether `commitment` is recorded as a direct commitment of epoch `number`.
@@ -418,7 +523,298 @@ contract PrrpMine is PrrpChainLayer {
         emit LeavesRecorded(number, root, commitments);
     }
 
+    /// @notice Submit a proof for `proof.recipient` in epoch `proof.number`. Anyone may call, for
+    /// any recipient, while the epoch's proof window is open. The mine performs the checks of
+    /// section 3.6 in order and refuses on the first failure; a refusal fails the whole call and
+    /// undoes the advance it carried. A proof that passes makes the recipient a verified claim of
+    /// the epoch and adds one to the epoch's count. The address to pay is the payee when that is
+    /// not the zero address; otherwise the sender of this call when the tip is above zero;
+    /// otherwise the zero address.
+    ///
+    /// The call runs advance first, with one check ahead of it: a recipient that already has a
+    /// verified claim is refused after that one storage read. Nothing can tell the two orders
+    /// apart, because a refused call leaves nothing of its advance behind; a late copy of a proof
+    /// only costs its sender less.
+    function prove(Proof calldata proof) external {
+        if (_claims[proof.number][proof.recipient] != 0) revert ClaimAlreadyVerified(proof.number, proof.recipient);
+        _advance();
+        _verify(proof, msg.sender);
+    }
+
     // ------------------------------------------------------------------ internals
+
+    /// Steps 1 to 10 of section 3.6 for a recipient that has no claim yet, after advance.
+    /// `submitter` is the sender of the proving transaction.
+    function _verify(Proof calldata proof, address submitter) private {
+        uint256 number = proof.number;
+        State state = stateOf(number);
+        if (state != State.ProofWindow) revert NotInProofWindow(number, state);
+        // Tested here, before the tip is stored in 88 bits: `maximum` fits them.
+        uint256 tip = proof.tip;
+        uint256 maximum = maxTip();
+        if (tip > maximum) revert TipAboveMaximum(tip, maximum);
+
+        _checkProof(proof);
+
+        address paidTo = proof.payee;
+        if (paidTo == address(0) && tip != 0) paidTo = submitter;
+        _claims[number][proof.recipient] = uint256(ClaimState.Verified) | (tip << CLAIM_TIP_SHIFT)
+            | (uint256(uint160(paidTo)) << CLAIM_PAID_TO_SHIFT);
+        _epochs[number].count += 1;
+        emit ClaimVerified(number, proof.recipient, tip, paidTo, submitter);
+    }
+
+    /// Steps 2 to 9 of section 3.6 after the tip: the two values' lengths and ranges, the
+    /// commitment, the base, the candidate prime and its test, and the proof equation.
+    function _checkProof(Proof calldata proof) private view {
+        if (proof.result.length != VALUE_BYTES) revert ResultNot256Bytes(proof.result.length);
+        if (proof.proofValue.length != VALUE_BYTES) revert ProofValueNot256Bytes(proof.proofValue.length);
+        bytes memory y = proof.result;
+        bytes memory pi = proof.proofValue;
+        bytes memory n = modulus();
+        bytes memory half = _half();
+        if (_below(y, 2) || _greater(y, half)) revert ResultOutOfRange();
+        if (_below(pi, 1) || _greater(pi, half)) revert ProofValueOutOfRange();
+
+        _requireCommitted(proof, y);
+
+        bytes32 seed = _epochs[proof.number].seed;
+        bytes memory g = _base(proof.number, seed, proof.recipient, n, half);
+        uint256 prime = _candidatePrime(proof.number, seed, proof.recipient, g, y, proof.hint);
+        _requirePrime(prime);
+        // q = 2^T mod l, a = pi^l mod N, b = g^q mod N, z = a * b mod N.
+        bytes memory a = _modexp(pi, abi.encodePacked(prime), n);
+        bytes memory b = _modexp(g, abi.encodePacked(_modexpWord(2, squarings, prime)), n);
+        bytes memory z = _modexp(_product(a, b), hex"01", n);
+        if (!_equal(z, y) && !_equal(z, _minus(n, y))) revert ProofEquationNotSatisfied();
+    }
+
+    /// Step 3: the work fingerprint `w` from the epoch, the recipient and the result, the
+    /// commitment `c` from `w`, the tip and the payee, and `c` on record for the epoch, directly
+    /// or under a recorded root by the position and path supplied.
+    function _requireCommitted(Proof calldata proof, bytes memory y) private view {
+        uint256 number = proof.number;
+        bytes32 fingerprint =
+            keccak256(abi.encodePacked("PERP-commit", block.chainid, address(this), number, proof.recipient, y));
+        bytes32 commitment = keccak256(abi.encodePacked("PRRP-tip", fingerprint, proof.tip, proof.payee));
+        if (proof.underRoot) {
+            (bool readable, bytes32 root) = _rootOfPath(commitment, proof.position, proof.path);
+            if (readable && root == proof.root && _roots[number][root]) return;
+        } else if (_commitments[number][commitment]) {
+            return;
+        }
+        revert CommitmentMissing(number, commitment);
+    }
+
+    /// Step 4, the base `g` of section 3.4: a hash of the statement expanded to nine blocks, the
+    /// 288 bytes reduced and squared modulo `N`, in canonical form. No part comes from the caller.
+    function _base(uint256 number, bytes32 seed, address recipient, bytes memory n, bytes memory half)
+        private
+        view
+        returns (bytes memory g)
+    {
+        bytes32 h = keccak256(
+            abi.encodePacked("PERP-base", block.chainid, address(this), modulusId, number, seed, squarings, recipient)
+        );
+        bytes memory wide = new bytes(288);
+        for (uint256 i = 0; i < 9; i++) {
+            bytes32 part = keccak256(abi.encodePacked(h, i));
+            assembly ("memory-safe") {
+                mstore(add(add(wide, 0x20), shl(5, i)), part)
+            }
+        }
+        // The built-in operation reduces the 288 bytes modulo N before it squares them.
+        g = _modexp(wide, hex"02", n);
+        if (_greater(g, half)) g = _minus(n, g);
+        if (_below(g, 2)) revert BaseZeroOrOne();
+    }
+
+    /// Step 5: the hash of the whole statement and the hint, with its top bit and its two lowest
+    /// bits set.
+    function _candidatePrime(
+        uint256 number,
+        bytes32 seed,
+        address recipient,
+        bytes memory g,
+        bytes memory y,
+        uint16 hint
+    ) private view returns (uint256) {
+        bytes memory statement =
+            abi.encodePacked("PERP-prime", block.chainid, address(this), modulusId, number, seed, squarings, recipient);
+        return uint256(keccak256(abi.encodePacked(statement, g, y, hint))) | (1 << 255) | 3;
+    }
+
+    /// Step 6: `R` rounds of the Miller-Rabin test, numbered from 0. Because the two lowest bits
+    /// of the candidate are one, each round is a single check: the round's test value raised to
+    /// `(l - 1) / 2` modulo `l` is 1 or `l - 1`.
+    function _requirePrime(uint256 prime) private view {
+        uint256 rounds = primalityRounds;
+        // The top bit of the candidate is set, so the subtraction does not wrap.
+        uint256 last = prime - 1;
+        uint256 exponent = prime >> 1;
+        for (uint256 round = 0; round < rounds; round++) {
+            uint256 power = _modexpWord(_testValue(prime, round), exponent, prime);
+            if (power != 1 && power != last) revert CandidateNotPrime(prime);
+        }
+    }
+
+    /// The test value of one round for a candidate `l`: `2 + (U mod (l - 3))`, where `U` is the
+    /// 512-bit number made of `hash("PERP-mr" ‖ l ‖ round ‖ 0x00)` and the same hash with a last
+    /// byte of `0x01`, never cut to 256 bits. `internal` only so that a test can compare it with
+    /// the published vectors; no contract under `src/` calls it from outside this one.
+    function _testValue(uint256 prime, uint256 round) internal pure returns (uint256 testValue) {
+        uint256 high;
+        uint256 low;
+        assembly ("memory-safe") {
+            // The label, the candidate, the round and a last byte: 7 + 32 + 32 + 1 bytes.
+            let input := mload(0x40)
+            mstore(input, "PERP-mr")
+            mstore(add(input, 7), prime)
+            mstore(add(input, 39), round)
+            mstore8(add(input, 71), 0x00)
+            high := keccak256(input, 72)
+            mstore8(add(input, 71), 0x01)
+            low := keccak256(input, 72)
+        }
+        // U = high * 2^256 + low, and 2^256 is congruent to 2^256 - range modulo range. The top
+        // bit of the candidate is set, so the range is not zero and nothing here wraps but the
+        // subtraction from zero, which is meant to.
+        unchecked {
+            uint256 range = prime - 3;
+            testValue = 2 + addmod(mulmod(high, 0 - range, range), low, range);
+        }
+    }
+
+    /// The built-in modular exponentiation with a modulus of 256 bytes: it must succeed and
+    /// return exactly 256 bytes.
+    function _modexp(bytes memory base, bytes memory exponent, bytes memory modulus_)
+        private
+        view
+        returns (bytes memory result)
+    {
+        bytes memory input =
+            abi.encodePacked(base.length, exponent.length, modulus_.length, base, exponent, modulus_);
+        result = new bytes(VALUE_BYTES);
+        bool answered;
+        uint256 size;
+        assembly ("memory-safe") {
+            answered := staticcall(gas(), MODEXP, add(input, 0x20), mload(input), add(result, 0x20), VALUE_BYTES)
+            size := returndatasize()
+        }
+        if (!answered || size != VALUE_BYTES) revert BuiltInOperationFailed();
+    }
+
+    /// The built-in modular exponentiation on three 32-byte numbers.
+    function _modexpWord(uint256 base, uint256 exponent, uint256 modulus_) private view returns (uint256 result) {
+        bool answered;
+        uint256 size;
+        assembly ("memory-safe") {
+            let input := mload(0x40)
+            mstore(input, 0x20)
+            mstore(add(input, 0x20), 0x20)
+            mstore(add(input, 0x40), 0x20)
+            mstore(add(input, 0x60), base)
+            mstore(add(input, 0x80), exponent)
+            mstore(add(input, 0xa0), modulus_)
+            answered := staticcall(gas(), MODEXP, input, 0xc0, 0, 0x20)
+            size := returndatasize()
+            result := mload(0)
+        }
+        if (!answered || size != 0x20) revert BuiltInOperationFailed();
+    }
+
+    /// `(N - 1) / 2` as 256 bytes: `N`, which is odd, halved with the remainder dropped.
+    function _half() private view returns (bytes memory) {
+        return abi.encodePacked(
+            _n0 >> 1,
+            (_n0 << 255) | (_n1 >> 1),
+            (_n1 << 255) | (_n2 >> 1),
+            (_n2 << 255) | (_n3 >> 1),
+            (_n3 << 255) | (_n4 >> 1),
+            (_n4 << 255) | (_n5 >> 1),
+            (_n5 << 255) | (_n6 >> 1),
+            (_n6 << 255) | (_n7 >> 1)
+        );
+    }
+
+    // The functions below read numbers of exactly 256 bytes, most significant byte first, as
+    // eight words. Every loop runs eight times.
+
+    /// Whether `x` is below `bound`, a number that fits one word.
+    function _below(bytes memory x, uint256 bound) private pure returns (bool below) {
+        assembly ("memory-safe") {
+            let upper := 0
+            for { let at := 0x20 } lt(at, 0x100) { at := add(at, 0x20) } { upper := or(upper, mload(add(x, at))) }
+            below := and(iszero(upper), lt(mload(add(x, 0x100)), bound))
+        }
+    }
+
+    /// Whether `x` is above `y`.
+    function _greater(bytes memory x, bytes memory y) private pure returns (bool greater) {
+        assembly ("memory-safe") {
+            for { let at := 0x20 } lt(at, 0x120) { at := add(at, 0x20) } {
+                let a := mload(add(x, at))
+                let b := mload(add(y, at))
+                if iszero(eq(a, b)) {
+                    greater := gt(a, b)
+                    break
+                }
+            }
+        }
+    }
+
+    function _equal(bytes memory x, bytes memory y) private pure returns (bool) {
+        return keccak256(x) == keccak256(y);
+    }
+
+    /// `x - y`, for `x` not below `y`.
+    function _minus(bytes memory x, bytes memory y) private pure returns (bytes memory difference) {
+        difference = new bytes(VALUE_BYTES);
+        assembly ("memory-safe") {
+            let borrow := 0
+            for { let at := 0x100 } gt(at, 0) { at := sub(at, 0x20) } {
+                let a := mload(add(x, at))
+                let b := mload(add(y, at))
+                mstore(add(difference, at), sub(sub(a, b), borrow))
+                borrow := or(lt(a, b), and(eq(a, b), borrow))
+            }
+        }
+    }
+
+    /// `x * y` as 512 bytes, for two numbers of 256 bytes: the schoolbook product over words.
+    /// The EVM multiplies modulo a number of one word at most, so the product is formed here and
+    /// the built-in operation reduces it modulo `N`.
+    function _product(bytes memory x, bytes memory y) private pure returns (bytes memory product) {
+        product = new bytes(2 * VALUE_BYTES);
+        assembly ("memory-safe") {
+            // Word `i` of a number, counted from zero at the least significant, lies `i` words
+            // before its last word.
+            let lastOfX := add(x, 0x100)
+            let lastOfY := add(y, 0x100)
+            let lastOfProduct := add(product, 0x200)
+            for { let i := 0 } lt(i, 8) { i := add(i, 1) } {
+                let a := mload(sub(lastOfX, shl(5, i)))
+                let carry := 0
+                for { let j := 0 } lt(j, 8) { j := add(j, 1) } {
+                    let b := mload(sub(lastOfY, shl(5, j)))
+                    // The two words of a * b.
+                    let low := mul(a, b)
+                    let wrapped := mulmod(a, b, not(0))
+                    let high := sub(sub(wrapped, low), lt(wrapped, low))
+                    // Add what the place holds and the carry; the sum never passes two words.
+                    let at := sub(lastOfProduct, shl(5, add(i, j)))
+                    let held := mload(at)
+                    low := add(low, held)
+                    high := add(high, lt(low, held))
+                    low := add(low, carry)
+                    high := add(high, lt(low, carry))
+                    mstore(at, low)
+                    carry := high
+                }
+                mstore(sub(lastOfProduct, shl(5, add(i, 8))), carry)
+            }
+        }
+    }
 
     /// What advance would do in the executing block. With `L` the latest epoch, the first of
     /// these that applies and nothing else: if `L` has no seed and its seed can still be fixed
