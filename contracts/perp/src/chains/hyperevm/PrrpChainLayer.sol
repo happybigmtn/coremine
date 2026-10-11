@@ -2,6 +2,7 @@
 pragma solidity ^0.8.30;
 
 import {PrrpChainRules, ChainKind} from "../common/PrrpChainRules.sol";
+import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 
 /// @notice The chain layer of HyperEVM's test network: everything a PRRP contract needs to know
 /// about the chain it runs on (specification annex `decentralized-operation.md`, section 10.1).
@@ -12,7 +13,12 @@ import {PrrpChainRules, ChainKind} from "../common/PrrpChainRules.sol";
 ///   separate, separately reviewed build.
 /// - Block reference and hash: the ordinary block number and block hash, which on HyperEVM are
 ///   the chain's own. A hash stays readable for 256 blocks.
-/// - Approved configurations: none yet. Later tickets supply each contract's fingerprint.
+/// - Approved configurations: the mine's and the token's, which are the fingerprints of the
+///   release being built. A release is one directory under `releases/` beside this file, chosen
+///   at build time by the import path `prrp-release/`: `testnet` for the test-network release
+///   and `rehearsal` for the throwaway rehearsal, which differs in the era length alone. Both
+///   are placeholders until the computation length is calibrated. Every other contract: none
+///   yet; later tickets supply each one's fingerprint.
 /// - The figures of a mining call with several items (the least and the most gas of an item,
 ///   the largest number of items, and the reserve kept back for each item still to report) are
 ///   set from the measurement of ticket 38, which is of the built mine on a local node priced
@@ -40,7 +46,9 @@ abstract contract PrrpChainLayer is PrrpChainRules {
         return ChainKind.Unlisted;
     }
 
-    function _approvedConfiguration(bytes32) internal pure virtual override returns (bytes32) {
+    function _approvedConfiguration(bytes32 contractName) internal pure virtual override returns (bytes32) {
+        if (contractName == "PrrpMine") return PrrpApprovedRelease.MINE;
+        if (contractName == "PrrpToken") return PrrpApprovedRelease.TOKEN;
         return bytes32(0);
     }
 
