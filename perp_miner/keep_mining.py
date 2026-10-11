@@ -842,7 +842,7 @@ class Mining(Run):
                     code=self.skipped(logs, COLLECTION_SKIPPED, epoch) or 'not_collected')
                 continue
             self.outstanding.discard(epoch)
-            paid = [decode(['uint256', 'uint256', 'address', 'address'], data) for topics, data in logs
+            paid = [decode(['uint256', 'uint256', 'address'], data) for topics, data in logs
                     if topics[0] == COLLECTED and int.from_bytes(topics[1], 'big') == epoch]
             to_recipient, tip_paid = paid[0][:2] if paid else (None, None)
             say('collected', epoch=epoch, recipient=self.recipient,

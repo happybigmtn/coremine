@@ -166,8 +166,9 @@ class OneEpochTests(LocalChainCase):
         epoch = self.chain.epoch(self.mine, 1)
         self.assertEqual((epoch['budget'], epoch['count']), (BUDGET, 1))
         (verified,) = self.chain.logs(self.mine, CLAIM_VERIFIED)
-        tip, paid_to, _ = decode(['uint256', 'address', 'address'], bytes.fromhex(verified['data'][2:]))
-        self.assertEqual((int(verified['topics'][2], 16), tip, paid_to), (int(self.recipient, 16), 0, ZERO_ADDRESS))
+        tip, _ = decode(['uint256', 'address'], bytes.fromhex(verified['data'][2:]))
+        self.assertEqual((int(verified['topics'][2], 16), tip, int(verified['topics'][3], 16)),
+                         (int(self.recipient, 16), 0, int(ZERO_ADDRESS, 16)))
         self.assertEqual(self.chain.claim(self.mine, 1, self.recipient), (2, 0, ZERO_ADDRESS))
         self.assertEqual(self.chain.balance_of(self.shared.token, self.recipient), 1_000_000_000_000_000_000_001)
         (collected,) = self.miner.named('collected')

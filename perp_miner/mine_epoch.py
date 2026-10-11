@@ -464,7 +464,7 @@ class Run:
                          try_again_at=proof_deadline)
             self.pause()
         receipt = self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
-        paid = [decode(['uint256', 'uint256', 'address', 'address'], bytes.fromhex(log['data'][2:]))[1]
+        paid = [decode(['uint256', 'uint256', 'address'], bytes.fromhex(log['data'][2:]))[1]
                 for log in (receipt or {}).get('logs', ()) if bytes.fromhex(log['topics'][0][2:]) == COLLECTED]
         (state, _, _), (balance,) = self.read([
             ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],

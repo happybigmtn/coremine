@@ -123,6 +123,10 @@ contract PrrpMine is PrrpChainLayer {
     /// every deployment meant for use, where the largest tip is therefore `B`.
     uint256 public constant TIP_BITS_LIMIT = type(uint88).max;
 
+    /// @notice The largest number of entries one page of `claims` holds. Each entry is one read
+    /// of storage, so the work of a page is bounded whatever the caller asks for.
+    uint256 public constant MAX_CLAIMS_PAGE = 100;
+
     /// The length in bytes of a value modulo `N`.
     uint256 private constant VALUE_BYTES = 256;
     /// The address of the chain's built-in modular exponentiation.
@@ -165,6 +169,13 @@ contract PrrpMine is PrrpChainLayer {
         None,
         Verified,
         Collected
+    }
+
+    /// @notice One entry of `claims`: what `claim` returns for one epoch.
+    struct Claim {
+        ClaimState state;
+        uint256 tip;
+        address paidTo;
     }
 
     /// @notice One proof submission (section 3.6). `result` is `y` and `proofValue` is `π`, each
@@ -295,19 +306,22 @@ contract PrrpMine is PrrpChainLayer {
     /// the position of `commitments[i]` is `i`.
     event LeavesRecorded(uint256 indexed number, bytes32 indexed root, bytes32[] commitments);
     /// `recipient` has a verified claim for epoch `number`: the tip it offered, the address the
-    /// tip is to be paid to, and the sender of the proof.
+    /// tip is to be paid to, and the sender of the proof. The address to pay is a topic, so that
+    /// a relayer finds the claims whose tip is owed to it by a filtered query.
     event ClaimVerified(
-        uint256 indexed number, address indexed recipient, uint256 tip, address paidTo, address submitter
+        uint256 indexed number, address indexed recipient, uint256 tip, address indexed paidTo, address submitter
     );
     /// The reward of `recipient` for epoch `number` was collected by `caller`: `toRecipient` was
     /// created for the recipient and `tipPaid` for `paidTo`, the address stored with the claim.
-    /// The two sum to the reward. An amount of zero was not created.
+    /// The two sum to the reward. An amount of zero was not created. Both addresses that can be
+    /// paid are topics: every payment to an address is in the events that name it as `recipient`
+    /// and in those that name it as `paidTo`.
     event Collected(
         uint256 indexed number,
         address indexed recipient,
         uint256 toRecipient,
         uint256 tipPaid,
-        address paidTo,
+        address indexed paidTo,
         address caller
     );
 
@@ -532,6 +546,32 @@ contract PrrpMine is PrrpChainLayer {
         state = ClaimState(uint8(stored));
         tip = uint88(stored >> CLAIM_TIP_SHIFT);
         paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
+    }
+
+    /// @notice The claims of `recipient` for the epochs from `firstEpoch` on, one entry for each
+    /// epoch in the order of the epochs: entry `i` is what `claim(firstEpoch + i, recipient)`
+    /// returns. A page ends with the latest epoch, so it is empty when `firstEpoch` is after it,
+    /// and holds at most `MAX_CLAIMS_PAGE` entries however many are asked for: a client reads on
+    /// from the epoch after the last entry it received until a page comes back empty.
+    function claims(address recipient, uint256 firstEpoch, uint256 count)
+        external
+        view
+        returns (Claim[] memory page)
+    {
+        uint256 last = latestEpoch;
+        if (firstEpoch > last) return page;
+        uint256 left = last - firstEpoch + 1;
+        if (count > left) count = left;
+        if (count > MAX_CLAIMS_PAGE) count = MAX_CLAIMS_PAGE;
+        page = new Claim[](count);
+        for (uint256 i = 0; i < count; i++) {
+            uint256 stored = _claims[firstEpoch + i][recipient];
+            page[i] = Claim(
+                ClaimState(uint8(stored)),
+                uint88(stored >> CLAIM_TIP_SHIFT),
+                address(uint160(stored >> CLAIM_PAID_TO_SHIFT))
+            );
+        }
     }
 
     /// @notice Whether `commitment` is recorded as a direct commitment of epoch `number`.
