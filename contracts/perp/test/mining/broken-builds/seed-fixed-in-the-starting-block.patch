@@ -1,0 +1,11 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -1222,6 +1222,8 @@
+         (due, startingBlockHash, skipped, reason) = _plan();
+         if (due == Step.StartEpoch) {
+             _startNextEpoch(latestEpoch);
++            uint256 started = latestEpoch;
++            _fixSeed(started, _epochs[started], _blockHashAt(_blockReference() - 1));
+         } else if (due == Step.FixSeed) {
+             uint256 number = latestEpoch;
+             _fixSeed(number, _epochs[number], startingBlockHash);
