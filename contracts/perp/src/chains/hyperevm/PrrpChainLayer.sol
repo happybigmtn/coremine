@@ -122,4 +122,8 @@ abstract contract PrrpChainLayer is PrrpChainRules {
     function _liquidationMaxPositions() internal pure virtual override returns (uint256) {
         return NOT_SET;
     }
+
+    function _collectionMaxClaimRecords() internal pure virtual override returns (uint256) {
+        return NOT_SET;
+    }
 }
