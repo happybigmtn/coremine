@@ -1,0 +1,38 @@
+{
+  "schema": "prrp-chain-settings/1",
+  "name": "Local chain",
+  "chain_id": 31337,
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8545",
+      "operator": "the user (a local development node)",
+      "trusted": true
+    }
+  ],
+  "gas_token": {"symbol": "ETH", "decimals": 18},
+  "block_kinds": [
+    {"name": "only", "gas_limit": 30000000, "interval_seconds": null}
+  ],
+  "address_uses_one_block_kind_at_a_time": false,
+  "pending_transactions_per_address": null,
+  "stuck_transaction_replacement": {
+    "method": "same_sender_and_nonce_at_a_higher_gas_price",
+    "least_gas_price_increase_percent": 10,
+    "seconds_before_first_replacement": null
+  },
+  "signing_block_max_age_seconds": 15,
+  "settled": {"rule": "block_count", "blocks": 1, "used_for": "accounting_only"},
+  "miner": {
+    "start_wait_seconds": {"min": 0, "max": 0},
+    "proof_margin_seconds": 900
+  },
+  "event_query_max_block_range": 10000,
+  "provenance": {
+    "endpoints": "A placeholder for a node the user starts; a tool or a test that starts its own node on a free port writes a copy of this file with that address.",
+    "block_kinds": "The default of a local development node, which produces a block when asked.",
+    "settled": "1 block on a local chain (relayer-and-services.md, section 9).",
+    "signing_block_max_age_seconds": "The trial value of the public chains, so that a local run meets the same refusal.",
+    "miner": "No wait on a local chain; the proof margin of the public chains.",
+    "event_query_max_block_range": "A convenience; a local node sets no limit."
+  }
+}
