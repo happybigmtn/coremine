@@ -37,8 +37,12 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// Balances, allowances, signature recovery and the signing domain come from OpenZeppelin
 /// Contracts v5.7.0 (MIT licence; the notice is kept with the library's sources).
 contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
-    /// @notice The fingerprint of the constructor values the chain layer approves for a public
-    /// chain. Zero: nothing is approved yet, so a public chain refuses every deployment.
+    /// @notice The fingerprint of the schedule the release's chain layer approves for a public
+    /// chain number: the hash of `B`, `W`, `H`, `t0` and the airdrop root, each as 32 bytes in
+    /// that order. They are the five values the token shares with the approved mining
+    /// configuration, so a token on a public chain carries the mine's or is not deployed. The
+    /// creator is not part of it: it is the address of a mine that does not exist until it is
+    /// deployed, and no release can name it in advance. Zero would mean that nothing is approved.
     function APPROVED_CONFIGURATION() public pure returns (bytes32) {
         return _approvedConfiguration("PrrpToken");
     }
@@ -111,7 +115,7 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
         bytes32 airdropRoot_
     ) ERC20("PRRP", "PRRP") EIP712("PRRP", "1") {
         _requireApprovedDeployment(
-            keccak256(abi.encode(creator_, epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_)),
+            keccak256(abi.encode(epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_)),
             APPROVED_CONFIGURATION()
         );
         if (creator_ == address(0)) revert ZeroCreator();

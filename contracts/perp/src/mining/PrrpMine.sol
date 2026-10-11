@@ -85,8 +85,11 @@ import {PrrpToken} from "../token/PrrpToken.sol";
 /// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
 /// a token name and must not be changed to match one.
 contract PrrpMine is PrrpChainLayer {
-    /// @notice The fingerprint of the constructor values the chain layer approves for a public
-    /// chain. Zero: nothing is approved yet, so a public chain refuses every deployment.
+    /// @notice The fingerprint of the one complete mining configuration that the release's chain
+    /// layer approves for a public chain number: the hash of the modulus identifier, `T`, `W`,
+    /// `P`, `B`, `H`, `R`, the hint width, the longest path, `t0` and the airdrop root, each as
+    /// 32 bytes in that order. The constructor refuses every other set of values there. Zero
+    /// would mean that nothing is approved, and a public chain would refuse every deployment.
     function APPROVED_CONFIGURATION() public pure returns (bytes32) {
         return _approvedConfiguration("PrrpMine");
     }
@@ -107,6 +110,10 @@ contract PrrpMine is PrrpChainLayer {
     /// @notice The kind byte of a record in the commitment digest: a direct commitment, a root.
     bytes1 public constant KIND_DIRECT = 0x00;
     bytes1 public constant KIND_ROOT = 0x01;
+
+    /// @notice The width of a proof's hint in bits: the hint is the two bytes that follow the
+    /// statement in the hash that gives the candidate prime.
+    uint256 public constant HINT_BITS = 16;
 
     /// @notice The longest path of a commitment under a root, in sibling hashes. A list given to
     /// `recordLeaves` therefore never holds more than two to the power of this many commitments.
@@ -401,6 +408,8 @@ contract PrrpMine is PrrpChainLayer {
                     epochBudget_,
                     eraLength_,
                     primalityRounds_,
+                    HINT_BITS,
+                    MAX_PATH,
                     earliestStart_,
                     airdropRoot_
                 )
