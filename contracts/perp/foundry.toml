@@ -9,6 +9,11 @@
 # The default profile is the HyperEVM build, so the command above and
 #   FOUNDRY_PROFILE=hyperevm forge test --root contracts/perp --offline
 # build the same thing. Every other setting is inherited from the default profile.
+#
+# Two settings follow the chain for the tests alone and reach no contract under src/:
+# `prrp-chain-facts/` names the directory that tells a test the public chain number of the build
+# it runs in, and `no_match_path` leaves out the test files that are statements about the other
+# chain's layer.
 [profile.default]
 src = "src"
 test = "test"
@@ -25,7 +30,9 @@ remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
     "prrp-chain/=src/chains/hyperevm/",
     "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
+no_match_path = "test/chains/elysium/*"
 allow_paths = ["../../tutorial/contracts/lib/openzeppelin-contracts"]
 fs_permissions = [
     { access = "read", path = "./test/fixtures" },
@@ -39,6 +46,7 @@ remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
     "prrp-chain/=src/chains/hyperevm/",
     "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 
 # The release for the throwaway rehearsal: HyperEVM's layer with the rehearsal's approved
@@ -49,17 +57,40 @@ remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
     "prrp-chain/=src/chains/hyperevm/",
     "prrp-release/=src/chains/hyperevm/releases/rehearsal/",
+    "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 
-# Test only, not a release: the same sources over a stand-in for the Elysium layer, which lists
-# 31337 and 99801. It exists so that a test can show a build for one chain refusing the other
-# chain's number. The Elysium layer itself, under src/chains/, is ticket 193's.
-[profile.elysium-standin]
+# The Elysium build: the same sources over Elysium's chain layer, which lists 31337 and 99801 and
+# reads the block reference and the block hash from the built-in contract at 0x64. The mine's
+# gas constants of this layer are not set (ticket 214), so under this profile only the tests of
+# the layer itself are run, test/chains/elysium/. They place the stand-in for the built-in
+# contract at 0x64 themselves.
+[profile.elysium]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=test/chains/elysium-standin/",
-    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "prrp-chain/=src/chains/elysium/",
+    "prrp-release/=src/chains/elysium/releases/testnet/",
+    "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
+match_path = "test/chains/elysium/*"
+no_match_path = "test/chains/HyperEvmChainLayer.t.sol"
+
+# Test only, not a release: the Elysium layer with five of the mine's gas constants set to test
+# values (HyperEVM's figures, which say nothing about Elysium), so that the tests of the calls
+# that carry several items can run, and with a constructor that places the stand-in for the
+# built-in contract at 0x64 on forge's local chain, where a whole test run cannot otherwise be
+# given one. The whole suite is run under it:
+#   python -B scripts/perp_chain_layer_suite_runs.py
+# It leaves out the statements about the HyperEVM layer and the one test file that states the
+# Elysium layer's constants as built.
+[profile.elysium-test-values]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=test/chains/elysium-test-values/",
+    "prrp-release/=src/chains/elysium/releases/testnet/",
+    "prrp-chain-facts/=test/chains/facts/elysium/",
+]
+no_match_path = "test/chains/{HyperEvmChainLayer.t.sol,elysium/ElysiumLayerAsBuilt.t.sol}"
 
 [fuzz]
 runs = 256

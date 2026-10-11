@@ -12,6 +12,7 @@ import {
     MineWhoseItemsNeedFiveMillionGas,
     FrameGas
 } from "./ManyItems.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Entry points that carry several items (specification annex `token-and-mining.md`,
 /// section 3.8; annex `decentralized-operation.md`, section 9.2; the specification's property 8:
@@ -412,7 +413,15 @@ contract PrrpMineManyItemsTest is ManyItems {
         vm.warp(PROOFS_OPEN);
 
         uint256[4] memory ranOut;
-        for (uint256 gasGiven = 1_200_000; gasGiven >= 150_000; gasGiven -= 7_000) {
+        // The sweep ends at the least amount of its steps with which the call, which also carries
+        // the start of the epoch that is due here, still completes; given less it runs out of gas
+        // and fails as a whole. Over the HyperEVM layer that is 150,000 on the local node. Over
+        // the Elysium layer the block reference is read by a call to the stand-in at `0x64`,
+        // which takes more gas than reading the block number, and the call given 150,000 fails,
+        // so the sweep ends one step higher. That is the stand-in's cost on the local node and
+        // says nothing about gas on Elysium.
+        uint256 leastGas = PUBLIC_CHAIN == 998 ? 150_000 : 157_000;
+        for (uint256 gasGiven = 1_200_000; gasGiven >= leastGas; gasGiven -= 7_000) {
             uint256 state = miningVm.snapshotState();
             (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, gasGiven);
             require(succeeded, "the call does not fail");

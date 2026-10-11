@@ -4,6 +4,7 @@ pragma solidity ^0.8.30;
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {vm} from "../Vm.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice The two key cheatcodes these tests need beyond the shared `Vm.sol`. The keys are
 /// throwaway numbers written in this file; no real key is loaded.
@@ -347,7 +348,7 @@ contract PrrpTokenTest {
     }
 
     function testNoConfigurationIsApprovedForAPublicChainYet() public {
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(address(this), B, W, H, T0, bytes32(0));
         vm.chainId(999);
