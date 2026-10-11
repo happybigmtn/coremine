@@ -1,10 +1,37 @@
-# Reference miner: one delay computation, saved, resumed and proved
+# Reference miner: one delay computation, saved, resumed, committed and proved
 
-`perp-miner` is the open miner program of `docs/specs/prrp/token-and-mining.md`, section 4, as far as ticket 16
-takes it: given a seed, a mining epoch number, a recipient address and the fixed values of a mine, it computes the
-base, runs the delay computation on one processor core while saving intermediate values to disk, and builds the
-proof from the saved values. Stopped and started again, it goes on from the last saved value. It prints one JSON
-object per step.
+`perp-miner` is the open miner program of `docs/specs/prrp/token-and-mining.md`, section 4, as far as tickets 16
+and 183 take it: given a seed, a mining epoch number, a recipient address and the fixed values of a mine, it
+computes the base, runs the delay computation on one processor core while saving intermediate values to disk,
+forms the commitment with a relay tip and a payee, and builds the proof from the saved values. Stopped and started
+again, it goes on from the last saved value. It prints one JSON object per step.
+
+## What a miner gives away, and when
+
+**Only the commitment is given to a relayer before the commitment deadline.** With it go the epoch number and a
+statement of the tip and the payee, which the relayer cannot check. **A relayer that asks for more is asking for
+the means to take the reward**: the result `y`, the work fingerprint `w`, the proof value, and any saved
+intermediate value are each enough.
+
+Why. The commitment is `c = hash("PRRP-tip" ‖ w ‖ tip ‖ payee)`, and `w = hash("PERP-commit" ‖ chain number ‖
+mining contract address ‖ epoch ‖ recipient ‖ y)` is a hash of public values and `y`. The proof check binds `y` to
+`w` and not to the tip. Whoever holds `w` or `y` while commitments are still accepted can record a second
+commitment over the same work, with the tip set to the whole reward and itself as payee, and prove against that
+one once the miner's proof is public. A saved value gives `y` by squaring, and the proof value comes with `y`.
+`c` reveals none of them, and once the deadline has passed nothing more can be recorded.
+
+So, before the commitment deadline, nothing this program prints is computed from the result except `c`:
+
+- `run` computes and commits. It prints the commitment and never the result, whatever it is given.
+- `prove` is the request for the result and the proof. It gives them only when the release rule below allows it,
+  and otherwise refuses, names the condition that failed and says when to ask again.
+- The file of saved values holds what must not be shown. The program prints its path, never its contents. Do not
+  copy it to another machine, attach it to a report or put its directory on a shared disk before the deadline.
+- The base `g`, which the program does print, is saved value 0. Anyone computes it from the public statement; it
+  is not derived from the result.
+
+The program writes no log, opens no connection and starts no other program. What it prints goes to standard
+output; keeping that output away from others until the deadline is for whoever runs it.
 
 The constructions are those of the specification, byte for byte as `docs/specs/perp-mining-vectors/README.md`
 describes them. The program is written in C on the GMP library and shares no code with the Python reference model
@@ -15,8 +42,17 @@ describes them. The program is written in C on the GMP library and shares no cod
 - **Research code that nobody has reviewed.** It does not run in constant time. A passing check records implemented
   behaviour; it is not readiness to deploy and authorizes no signing or use of capital.
 - **It reads no chain, loads no key and sends nothing.** Reading the epoch, delivering a commitment, submitting a
-  proof, collecting, sponsorship and the benchmark verdict are later tickets (40, 47, 50, 52). The commitment hash
-  is printed because it is one hash of the result; nothing is done with it.
+  proof, collecting and the benchmark verdict are later tickets (40, 47, 50, 52). What the release rule needs to
+  know of the chain (the commitment deadline, and what each endpoint reports) is passed in by the caller; the
+  comparison of endpoints that supplies it is `perp_services/endpoint_comparison.py` (ticket 190), and ticket 40
+  joins the two. The one thing the program reads for itself is this machine's clock.
+- **The release rule guards against an endpoint that lies, not against a wrong deadline.** The commitment deadline
+  is an argument. A caller that passes a deadline earlier than the real one gets the result early.
+- **The codes of a withheld release are this program's own**, except `endpoints_disagree` (`interfaces.md`,
+  section 4) and `endpoint_not_trusted` (ticket 190's): `deadline_not_reached`, `boundary_not_settled`,
+  `clock_behind` and `no_boundary_block` have no row in the specification's table yet.
+- **How the wait is derived from the hash is this program's reading.** The specification says the wait is derived
+  from `hash(recipient ‖ epoch number)` and gives the range; the encoding and the reduction are stated below.
 - **Checked only with the throwaway test modulus**, whose factors are public. That says nothing about the real
   modulus or the setup assumption.
 - **One platform.** Built and checked on Linux on a 64-bit Intel processor. The builds for ARM and macOS and the
@@ -35,9 +71,13 @@ Needs `make`, a C compiler and GMP with its header.
     make -C perp_miner                         # writes perp_miner/build/perp-miner
     python -B -m unittest discover -s tests -p 'test_perp_miner.py'
 
-The check builds the program into a temporary directory and compares its output with every proof vector of
+    python -B -m unittest discover -s tests -p 'test_perp_miner_tip_terms.py'
+
+The first check builds the program into a temporary directory and compares its output with every proof vector of
 `docs/specs/perp-mining-vectors/vectors.json` except `long-by-factors`, whose 2^30 squarings take about twenty
-minutes on one core; `PERP_MINER_LONG=1` adds it. For that run, and for anything long, set `TMPDIR` to a directory
+minutes on one core; `PERP_MINER_LONG=1` adds it. The second compares the commitment, the default tip and the
+break-even count with `tip-vectors.json`, searches everything the program prints before the deadline for the
+result, the fingerprint, the proof value and every saved value, and tests each rule about time. For that run, and for anything long, set `TMPDIR` to a directory
 on a disk: the saved values of 2^30 squarings at the default spacing are 114,532,608 bytes.
 
 ## Running
@@ -45,13 +85,31 @@ on a disk: the saved values of 2^30 squarings at the default spacing are 114,532
     perp-miner run --chain-id 31337 --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> \
                    --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes> --dir <directory for saved values>
 
+Tip terms, both optional: `--tip <base units>` (the relay tip in PRRP base units, a whole number in decimal,
+default 0) and `--payee 0x<20 bytes>` (the address the tip is paid to, default the zero address). A tip of zero
+with the zero address offers nothing; a tip above zero with the zero address is paid to whoever submits the proof.
+`--budget <base units>` (the budget of the epoch) makes the `terms` step report the break-even count. The mine
+refuses a proof whose tip is above the first-era budget; this program does not know that budget and does not check.
+
+`run` stops after the commitment. To get the result and the proof, after the commitment deadline:
+
+    perp-miner prove <the same arguments> --commit-deadline <unix seconds> --settled-blocks <k> \
+                     --boundary-report <number>:0x<hash>:<timestamp>:<latest> [--boundary-report ...] \
+                     [--trusted-endpoint yes]
+
+`prove` finishes the computation if it is not finished, prints the same steps as `run`, and then applies the
+release rule. Give one `--boundary-report` for each endpoint (at most 16): the number, hash and timestamp of the
+block that endpoint shows at or after the deadline, and the number of the latest block it shows.
+`--settled-blocks` is the setting of the chain's settings file for a settled block. `prove` takes no clock: it
+reads this machine's.
+
 Optional: `--spacing <S>` (squarings between saved values, default 2,400), `--digit-bits <k>` (default 12; the
 spacing must be a multiple of it), `--report-every <squarings>` (how often a `saved` line is printed and the file is
 forced to disk, default 16,777,216, rounded up to a multiple of the spacing), `--hint-from <j>` (where the search
 for the hint starts, default 0; any passing hint is as good as another).
 
-Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated); 1 after `failed` (a file
-or memory problem on this machine).
+Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated, or the release rule
+withholds the result); 1 after `failed` (a file or memory problem on this machine).
 
 ## Output
 
@@ -62,14 +120,16 @@ vector description (32, 20 and 256 bytes); counts are JSON numbers.
 | `step` | Fields | Meaning |
 |---|---|---|
 | `start` | `program`, `version`, `chain_id`, `mine`, `modulus_identifier`, `epoch`, `seed`, `recipient`, `squarings`, `rounds`, `spacing`, `spacing_is_provisional`, `digit_bits` | The statement as the program read it |
+| `terms` | `tip`, `payee`, `paid_to`, `budget`, `break_even_count` | The terms the commitment will carry, before any commitment exists. Amounts are base units as decimal strings. `paid_to` is `nobody`, `payee` or `whoever_submits_the_proof`. `budget` and `break_even_count` are `null` unless `--budget` was given; the count is also `null` for a tip of zero |
 | `base` | `h`, `g` | The hash `h` and the base `g` |
 | `resume` | `resumed`, `saved_value`, `squarings_done`, `discarded_saved_values` | Whether saved values were found, the number of the saved value the run goes on from (value `k` is `g` squared `k × spacing` times), the squarings it stands for, and how many saved values were discarded as damaged |
 | `saved` | `saved_values`, `squarings_done` | Printed every `--report-every` squarings: that many values are on disk, the base included |
-| `result` | `y`, `commitment`, `squarings_this_run`, `compute_seconds`, `saved_values`, `disk_bytes`, `saved_values_file` | The result in canonical form, the commitment hash `c`, the squarings and the time of this run, and the disk space the saved values use |
-| `prime` | `hint`, `prime` | The hint `j` and the prime `ℓ` it gives |
-| `proof` | `pi`, `verified`, `proof_seconds`, `proof_fraction_of_computing` | The proof value in canonical form; the time to build it, the search for the hint included; and that time as a fraction of the computing time |
+| `result` | `commitment`, `squarings_this_run`, `compute_seconds`, `saved_values`, `disk_bytes`, `saved_values_file` | The commitment `c` with the tip and the payee of `terms`, the squarings and the time of this run, and the disk space the saved values use. The result itself is not here: `run` ends after this step |
+| `release` | `y`, `fingerprint`, `tip`, `payee`, `commit_deadline`, `clock`, `boundary_block`, `boundary_hash`, `boundary_timestamp`, `endpoints` | Only from `prove`, and only when the release rule allows: the result in canonical form, the work fingerprint `w`, the terms a proof submission carries, and what the rule was answered from, this machine's clock included |
+| `prime` | `hint`, `prime` | Only from `prove`, after `release`: the hint `j` and the prime `ℓ` it gives |
+| `proof` | `pi`, `verified`, `proof_seconds`, `proof_fraction_of_computing` | Only from `prove`, after `release`: the proof value in canonical form; the time to build it, the search for the hint included; and that time as a fraction of the computing time |
 | `done` | | |
-| `refused` | `code`, `field`, `detail` | Ends the run. Codes: `invalid_field` (the code of `interfaces.md`, section 4), `proof_invalid` (the same list), and two the contract tickets have not named yet, taken from the reference model: `base_zero_or_one`, `no_hint_passes` |
+| `refused` | `code`, `field`, `detail`; from the release rule also `try_again`, `try_again_at` | Ends the run. Codes: `invalid_field` (the code of `interfaces.md`, section 4), `proof_invalid` (the same list), two the contract tickets have not named yet, taken from the reference model: `base_zero_or_one`, `no_hint_passes`, and the codes of the release rule below |
 | `failed` | `what`, `detail` | Ends the run |
 
 `proof_fraction_of_computing` is `proof_seconds / (compute_seconds × squarings / squarings_this_run)`: the time to
@@ -78,6 +138,82 @@ run that is simply `proof_seconds / compute_seconds`. It is `null` when this run
 
 The program prints a proof only after checking it against the verifier's equation (`π^ℓ × g^(2^T mod ℓ)` is `y`
 or `N − y`); `verified` is always `true` in a `proof` line.
+
+## The release rule
+
+A proof contains the result, so handing one to a relayer or to the chain is a disclosure. `prove` releases the
+result and the proof only when all of these hold; the rule is one pure function (`release_rule` in
+`src/miner.c`), and `release-rule` answers it from arguments alone, the clock included:
+
+    perp-miner release-rule --commit-deadline <unix seconds> --clock <unix seconds> --settled-blocks <k> \
+                            [--boundary-report <number>:0x<hash>:<timestamp>:<latest>]... [--trusted-endpoint yes]
+
+It prints `{"step":"release_rule","release":true|false,"code","field","detail","try_again","try_again_at"}`; the
+last five are `null` when the answer is to release. The conditions, in the order they are examined, with the code
+of the first that fails:
+
+| Condition | Code when it fails | `try_again` |
+|---|---|---|
+| Some endpoint has reported a block | `no_boundary_block` | `next_block` |
+| With one endpoint, the user has marked it as trusted (`--trusted-endpoint yes`) | `endpoint_not_trusted` | `when_endpoints_change`: add a second endpoint or mark this one |
+| With two or more, every endpoint reports the same number, hash and timestamp. Marking as trusted excuses nothing here | `endpoints_disagree` | `next_block` |
+| The block's timestamp is at or after the commitment deadline: it is the *boundary block* | `deadline_not_reached` | `next_block` |
+| The boundary block is settled by the setting passed in: at every endpoint, `latest − number + 1 ≥ --settled-blocks`, the count `perp_services/endpoint_comparison.py` uses for the settings file's `block_count` rule | `boundary_not_settled` | `next_block` |
+| This machine's own clock reads at or after the deadline | `clock_behind` | `when_clock_reaches_deadline`, with the deadline in `try_again_at` |
+
+Without the second and third an endpoint could show an invented block dated after the deadline while the real
+deadline is still open, receive the proof, and record a commitment of its own over the same work. Without the last
+a set of endpoints that all lie could do the same. An endpoint that is one block ahead of another cannot be told
+from one that invents a block, so a disagreement just after the deadline is expected and passes at the next block.
+
+The program runs once and does not wait: `try_again` says when the caller should ask again. `prove` computes the
+commitment before it applies the rule, so a refused `prove` has still printed `result`.
+
+## The tip
+
+    perp-miner tip --budget <base units> [--largest-count <m>] [--tip <base units>]
+
+prints `{"step":"tip","budget","largest_count","default_tip","tip","tip_is_above_default","break_even_count"}`,
+amounts as decimal strings.
+
+- **The default largest tip** is `floor(budget(n) / (2 × max(1,000, m)))` base units, `m` being the largest count
+  of verified claims in any of the last 24 final epochs and zero when there are none. One division, on base units,
+  rounding down. In the first era with no history: 20,833,333,333,333,333,333 base units, 20.833333333333333333
+  PRRP. The caller supplies the budget and `m`; this program reads no chain.
+- **The break-even count** is `floor(budget(n) / (tip + 1)) + 1`, for `--tip` or, without it, for the default: the
+  smallest count of verified claims at which the tip takes the whole reward and the recipient receives nothing. At
+  the default with no history it is 2,000. A tip of zero has none (`null`).
+
+The default is a ceiling on what is offered, not a tip that `run` applies: `run` commits to the `--tip` it is
+given and to zero when given none, and does not refuse a tip above the default. `tip_is_above_default` says when a
+tip is; holding an offer to the ceiling unless the user overrides is for the caller that picks the relayer
+(ticket 40 onward). History is not a lower bound on a reward: more claims than `m` make every reward smaller.
+
+## The two rules about time
+
+Both are pure functions that the later miner tickets call (`wait_seconds` and `send_proof_now` in `src/miner.c`),
+each with a command that answers from its arguments alone.
+
+**The wait rule.** When a start is due and no epoch has started, or an epoch is still without a seed, a miner with
+gas waits before it sends, so that the miners do not all send at once:
+
+    perp-miner wait-rule --recipient 0x<20 bytes> --epoch <n> [--least <seconds>] [--most <seconds>]
+
+prints `{"step":"wait_rule","recipient","epoch","least","most","wait_seconds"}`. The wait is
+`least + (hash(recipient ‖ epoch number) mod (most − least + 1))` whole seconds: Keccak-256 of the recipient's 20
+bytes followed by the epoch number as 32 bytes, most significant byte first, read as one 256-bit number. It is the
+same for the same recipient and epoch, lies in `least … most` with both ends included, and differs between
+recipients. The range defaults to 0 to 30 seconds, HyperEVM's setting; Elysium's is 0 to 10. The range of a chain
+comes from its settings file (ticket 190).
+
+**The proof-margin rule.** A ready proof is not held back to share a transaction beyond a margin:
+
+    perp-miner proof-margin-rule --now <unix seconds> --proof-deadline <unix seconds> [--margin <seconds>]
+
+prints `{"step":"proof_margin_rule","seconds_left","margin","send_now"}`. `send_now` is `true` exactly when
+`proof-deadline − now` is at or below the margin: the proof is then sent at once, in a transaction of its own.
+The margin defaults to 900 seconds, 15 minutes, until it is measured for each chain. The rule says when; sending
+is ticket 40.
 
 ## Saved values and resuming
 
