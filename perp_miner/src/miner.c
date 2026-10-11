@@ -22,6 +22,7 @@
  * Research code. It does not run in constant time, and a passing check authorizes no deployment or signing.
  */
 #define _GNU_SOURCE                     /* sched_setaffinity and sched_getcpu: the benchmark keeps to one core */
+#define _DARWIN_C_SOURCE                /* the same declarations as on Linux where the system is macOS */
 #include <errno.h>
 #include <fcntl.h>
 #include <gmp.h>
@@ -37,6 +38,9 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#if defined(__x86_64__)
+#include <cpuid.h>
+#endif
 
 #if GMP_LIMB_BITS != 64 || GMP_NAIL_BITS != 0
 #error "this program is written for 64-bit limbs"
@@ -386,11 +390,120 @@ static int send_proof_now(int64_t seconds_left, uint64_t margin) {
 
 typedef mp_limb_t Value[NL];            /* least significant limb first, always below N */
 static mp_limb_t MODULUS[NL];
+static mp_limb_t RADIX_SQUARED[NL];     /* 2^(2 * 2048) modulo N */
+static mp_limb_t MINUS_INVERSE;         /* -1 / N modulo 2^64 */
 
+static void value_from_mpz(Value out, const mpz_t number);
+
+/* The arithmetic path of the delay computation. Every path squares in Montgomery form and gives the same numbers.
+ *
+ * A build from the Makefile has one: GMP's limb routines (mpn_sqr, mpn_addmul_1). The published builds
+ * (build_artifacts.py defines PRRP_MONTGOMERY_ASSEMBLY and links OpenSSL's crypto/bn/asm) add OpenSSL's Montgomery
+ * multiplication in assembly and use it: on Intel and AMD processors the routine written for MULX and ADX where
+ * the processor has both and the one for the plain multiply instruction where it has not, on ARM the armv8
+ * routine. None uses vector instructions, and there is no path for AVX-512 IFMA: a processor that has it runs the
+ * path of one that has not. PERP_MINER_ARITHMETIC in the environment chooses a slower path, for checking it:
+ * `no_mulx_adx` or `gmp`. */
+enum { PATH_GMP, PATH_ASSEMBLY, PATH_ASSEMBLY_MULX_ADX, PATH_ASSEMBLY_ARMV8 };
+static const char *const PATH_NAMES[] = {"montgomery_squaring_on_gmp_limb_routines",
+                                         "openssl_montgomery_assembly_without_mulx_adx",
+                                         "openssl_montgomery_assembly_mulx_adx", "openssl_montgomery_assembly_armv8"};
+static int PATH = -1;
+static int HAS_MULX_AND_ADX = -1, HAS_AVX512_IFMA = -1;        /* -1: not a question for this processor */
+
+#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+/* rp = ap * bp / 2^(64 num) modulo np, below np for ap and bp below np; rp may be ap or bp. *n0 is -1 / np modulo
+ * 2^64. Returns 0 only for a num it does not serve. */
+int bn_mul_mont(mp_limb_t *rp, const mp_limb_t *ap, const mp_limb_t *bp, const mp_limb_t *np, const mp_limb_t *n0,
+                int num);
+#if defined(__x86_64__)
+unsigned int OPENSSL_ia32cap_P[10];     /* the assembly reads word 2: leaf 7 of CPUID, register EBX */
+#else
+unsigned int OPENSSL_armv8_rsa_neonized = 0;    /* read by the assembly only above 32 limbs */
+#endif
+#endif
+
+static void refuse(const char *code, const char *field, const char *detail);
+
+static void choose_arithmetic(void) {
+    const char *asked = getenv("PERP_MINER_ARITHMETIC");
+    if (PATH >= 0) return;
+#if defined(__x86_64__)
+    unsigned int a = 0, b = 0, c = 0, d = 0;
+    __get_cpuid_count(7, 0, &a, &b, &c, &d);
+    HAS_MULX_AND_ADX = (b >> 8 & 1) && (b >> 19 & 1);
+    HAS_AVX512_IFMA = b >> 21 & 1;
+#endif
+    PATH = PATH_GMP;
+#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+#if defined(__x86_64__)
+    PATH = HAS_MULX_AND_ADX && !(asked && !strcmp(asked, "no_mulx_adx")) ? PATH_ASSEMBLY_MULX_ADX : PATH_ASSEMBLY;
+    OPENSSL_ia32cap_P[2] = PATH == PATH_ASSEMBLY_MULX_ADX ? b : 0;
+    if (asked && !strcmp(asked, "no_mulx_adx")) asked = NULL;
+#else
+    PATH = PATH_ASSEMBLY_ARMV8;
+#endif
+#endif
+    if (asked && !strcmp(asked, "gmp")) PATH = PATH_GMP;
+    else if (asked && *asked)
+        refuse("invalid_field", "PERP_MINER_ARITHMETIC", "a slower path this build has: gmp, or no_mulx_adx");
+}
+
+/* The modulus in the forms the arithmetic uses. N is odd: check_statement() refuses any other. */
+static void set_modulus(const mpz_t modulus) {
+    mpz_t radix;
+    choose_arithmetic();
+    value_from_mpz(MODULUS, modulus);
+    mp_limb_t inverse = MODULUS[0];                 /* correct to three bits; each step doubles them */
+    for (int i = 0; i < 5; i++) inverse *= 2 - MODULUS[0] * inverse;
+    MINUS_INVERSE = -inverse;
+    mpz_init_set_ui(radix, 1);
+    mpz_mul_2exp(radix, radix, 2 * 8 * VALUE_BYTES);
+    mpz_mod(radix, radix, modulus);
+    value_from_mpz(RADIX_SQUARED, radix);
+    mpz_clear(radix);
+}
+
+/* One squaring by GMP's general multiplication and division: the proof and its small powers use it. */
 static void square(Value x) {
     mp_limb_t wide[2 * NL], quotient[NL + 1];
     mpn_sqr(wide, x, NL);
     mpn_tdiv_qr(quotient, x, 0, wide, 2 * NL, MODULUS, NL);
+}
+
+/* out = wide / 2^2048 modulo N, for wide below N * 2^2048 (Montgomery's reduction, one limb at a time). Each step
+ * adds the multiple of N that clears the lowest limb left; the limb that step carries out is kept in the place
+ * it cleared and all of them are added at the end. The sum is below 2 N, so one subtraction leaves it below N. */
+static void reduce(Value out, mp_limb_t wide[2 * NL]) {
+    for (int i = 0; i < NL; i++) wide[i] = mpn_addmul_1(wide + i, MODULUS, NL, wide[i] * MINUS_INVERSE);
+    if (mpn_add_n(out, wide + NL, wide, NL) || mpn_cmp(out, MODULUS, NL) >= 0) mpn_sub_n(out, out, MODULUS, NL);
+}
+
+/* x squared `count` times: the path of the delay computation. x goes into Montgomery form (x * 2^2048 modulo N),
+ * where a squaring is one product and one reduction with no division, and comes back out at the end, so what is
+ * saved and compared is the same number as before. */
+static void square_many(Value x, uint64_t count) {
+    mp_limb_t wide[2 * NL];
+    if (count == 0) return;
+#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+    if (PATH != PATH_GMP) {
+        static const Value one = {1};
+        int served = bn_mul_mont(x, x, RADIX_SQUARED, MODULUS, &MINUS_INVERSE, NL);
+        while (count-- > 0) served &= bn_mul_mont(x, x, x, MODULUS, &MINUS_INVERSE, NL);
+        served &= bn_mul_mont(x, x, one, MODULUS, &MINUS_INVERSE, NL);
+        if (!served) fail("multiply with the assembly this build was linked with");
+        return;
+    }
+#endif
+    mpn_mul_n(wide, x, RADIX_SQUARED, NL);
+    reduce(x, wide);
+    while (count-- > 0) {
+        mpn_sqr(wide, x, NL);
+        reduce(x, wide);
+    }
+    memcpy(wide, x, sizeof(Value));
+    memset(wide + NL, 0, sizeof(Value));
+    reduce(x, wide);
 }
 
 static void value_from_mpz(Value out, const mpz_t number) {
@@ -460,7 +573,7 @@ static uint64_t store_open(Store *store, const Statement *st, const uint8_t h[32
     for (; store->count >= 2; store->count--, discarded++) {
         store_read(descriptor, store->count - 2, x);
         store_read(descriptor, store->count - 1, last);
-        for (uint64_t i = 0; i < st->spacing; i++) square(x);
+        square_many(x, st->spacing);
         /* Zero and one square to themselves, so a pair of them agrees and proves nothing. */
         if (memcmp(x, last, sizeof(Value)) == 0 && above_one(x)) break;
     }
@@ -503,8 +616,10 @@ static void compute(const Statement *st, Store *store, Value x, uint64_t done) {
     uint64_t report = (st->report_every + st->spacing - 1) / st->spacing * st->spacing;
     if (store->count == 0) store_append(store, x);
     while (done < st->squarings) {
-        square(x);
-        done++;
+        uint64_t next = (done / st->spacing + 1) * st->spacing;       /* the next saved value, or the end */
+        if (next > st->squarings) next = st->squarings;
+        square_many(x, next - done);
+        done = next;
         if (done % st->spacing == 0) {
             store_append(store, x);
             if (done % report == 0 && done < st->squarings) {
@@ -884,7 +999,7 @@ static int run(int argc, char **argv, int prove) {
     mpz_t g, y, ell, proof;
     parse(argc, argv, &st, prove ? &chain : NULL);
     mpz_inits(g, y, ell, proof, NULL);
-    value_from_mpz(MODULUS, st.modulus);
+    set_modulus(st.modulus);
     emit("{\"step\":\"start\",\"program\":\"perp-miner\",\"version\":\"%s\",\"chain_id\":%" PRIu64
          ",\"mine\":\"%s\",\"modulus_identifier\":\"%s\",\"epoch\":%" PRIu64 ",\"seed\":\"%s\",\"recipient\":\"%s\""
          ",\"squarings\":%" PRIu64 ",\"rounds\":%" PRIu64 ",\"spacing\":%" PRIu64
@@ -1222,9 +1337,10 @@ static int benchmark_command(int argc, char **argv) {
     check_statement(&st, modulus);
     if (window == 0) refuse("invalid_field", "window", "positive");
     if (seconds_text && seconds == 0) refuse("invalid_field", "seconds", "positive");
-    value_from_mpz(MODULUS, st.modulus);
+    set_modulus(st.modulus);
 
     /* One core for everything that follows, the proving thread included: it inherits the choice. */
+#if defined(__linux__)
     uint64_t cpu = cpu_text ? parse_number("cpu", cpu_text) : (uint64_t)sched_getcpu();
     cpu_set_t only;
     CPU_ZERO(&only);
@@ -1232,6 +1348,15 @@ static int benchmark_command(int argc, char **argv) {
     CPU_SET(cpu, &only);
     if (sched_setaffinity(0, sizeof only, &only) != 0)
         refuse("invalid_field", "cpu", "this process may not run on that processor");
+    const int one_core = 1;
+#else
+    /* A system that cannot keep a process to one core (macOS). The two threads may run on two cores: the time per
+     * squaring and the proving fraction are still each thread's own processor time, but a neighbour on the core
+     * no longer shows in the core share, so the verdict is provisional at any length and the step says why. */
+    uint64_t cpu = 0;
+    const int one_core = 0;
+    if (cpu_text) refuse("invalid_field", "cpu", "this system cannot keep a process to one processor core");
+#endif
 
     /* The computation that is proved (epoch 0) and the one computed beside its proof (epoch 1). */
     Statement before = st, after = st;
@@ -1248,7 +1373,7 @@ static int benchmark_command(int argc, char **argv) {
         /* The job takes about 2 n squarings and n / k + fixed multiplications: choose n to fill the duration. */
         memcpy(x, base, sizeof(Value));
         double started = processor_seconds();
-        for (int i = 0; i < PROBE_SQUARINGS; i++) square(x);
+        square_many(x, PROBE_SQUARINGS);
         double each = (processor_seconds() - started) / PROBE_SQUARINGS;
         double fits = ((double)seconds / each - fixed) / (2.0 + 1.0 / (double)k);
         if (fits < (double)st.spacing)
@@ -1324,11 +1449,46 @@ static int benchmark_command(int argc, char **argv) {
          ",\"computing_alone_ns_per_squaring\":%.6f,\"proving_fraction\":%.6f"
          ",\"proving_fraction_at_measured_length\":%.6f,\"proof_seconds\":%.6f"
          ",\"proof_multiplications\":%" PRIu64 ",\"core_share\":%.6f,\"workload_ns_per_squaring\":%.6f"
-         ",\"floor_ns_per_squaring\":%.6f,\"margin_percent\":%.6f,\"verdict\":\"%s\"}",
-         form, full ? "false" : "true", cpu, length, window, measured, elapsed, 1e9 * elapsed / (double)measured,
-         computing_ns, alone_ns, fraction, at_this_length, report.processor_seconds, report.multiplications, share,
-         v.workload_ns, v.floor_ns, v.margin_percent, verdict_name(&v));
+         ",\"floor_ns_per_squaring\":%.6f,\"margin_percent\":%.6f,\"verdict\":\"%s\",\"kept_to_one_core\":%s}",
+         form, full && one_core ? "false" : "true", cpu, length, window, measured, elapsed,
+         1e9 * elapsed / (double)measured, computing_ns, alone_ns, fraction, at_this_length, report.processor_seconds,
+         report.multiplications, share, v.workload_ns, v.floor_ns, v.margin_percent, verdict_name(&v),
+         one_core ? "true" : "false");
     emit("{\"step\":\"done\"}");
+    return 0;
+}
+
+/* arithmetic: the arithmetic path this run would use for the delay computation (choose_arithmetic), the paths
+ * this build has, and what of this processor bears on the choice. */
+static int arithmetic_command(void) {
+    static const char *const answers[] = {"null", "false", "true"};
+    choose_arithmetic();
+    printf("{\"step\":\"arithmetic\",\"program\":\"perp-miner\",\"version\":\"%s\",\"delay_computation\":\"%s\""
+           ",\"paths_in_this_build\":[",
+           VERSION, PATH_NAMES[PATH]);
+#if defined(PRRP_MONTGOMERY_ASSEMBLY) && defined(__x86_64__)
+    printf("\"%s\",\"%s\",", PATH_NAMES[PATH_ASSEMBLY_MULX_ADX], PATH_NAMES[PATH_ASSEMBLY]);
+#elif defined(PRRP_MONTGOMERY_ASSEMBLY)
+    printf("\"%s\",", PATH_NAMES[PATH_ASSEMBLY_ARMV8]);
+#endif
+    printf("\"%s\"],\"proof\":\"gmp_multiplication_and_division\",\"gmp\":\"%s\",\"openssl\":", PATH_NAMES[PATH_GMP],
+           gmp_version);
+#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+    printf("\"%s\"", PRRP_MONTGOMERY_ASSEMBLY);
+#else
+    printf("null");
+#endif
+    emit(",\"limb_bits\":%d,\"uses_vector_instructions\":false,\"processor\":\"%s\""
+         ",\"processor_has_mulx_and_adx\":%s,\"processor_has_avx512_ifma\":%s}",
+         GMP_LIMB_BITS,
+#if defined(__x86_64__)
+         "x86_64",
+#elif defined(__aarch64__)
+         "aarch64",
+#else
+         "other",
+#endif
+         answers[HAS_MULX_AND_ADX + 1], answers[HAS_AVX512_IFMA + 1]);
     return 0;
 }
 
@@ -1342,12 +1502,13 @@ int main(int argc, char **argv) {
     if (!strcmp(command, "release-rule")) return release_command(argc - 2, argv + 2);
     if (!strcmp(command, "benchmark")) return benchmark_command(argc - 2, argv + 2);
     if (!strcmp(command, "benchmark-rule")) return benchmark_rule_command(argc - 2, argv + 2);
+    if (!strcmp(command, "arithmetic")) return arithmetic_command();
     if (!strcmp(command, "version")) {      /* what a release's compatibility manifest names this program by */
         emit("{\"step\":\"version\",\"program\":\"perp-miner\",\"version\":\"%s\"}", VERSION);
         return 0;
     }
     refuse("invalid_field", "command",
            "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule|benchmark|benchmark-rule"
-           " --name value ... | version");
+           " --name value ... | version | arithmetic");
     return 2;
 }
