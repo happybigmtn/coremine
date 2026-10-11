@@ -59,9 +59,9 @@ contract PrrpTokenPropertiesTest {
     function setUp() public {
         vm.chainId(31337);
         vm.warp(T0 - 500);
-        token = new PrrpToken(address(this), B, W, H, T0);
+        token = new PrrpToken(address(this), B, W, H, T0, bytes32(0));
         greedy = new GreedyCreator();
-        greedyToken = new PrrpToken(address(greedy), B, W, H, T0);
+        greedyToken = new PrrpToken(address(greedy), B, W, H, T0, bytes32(0));
         greedy.aim(greedyToken);
     }
 

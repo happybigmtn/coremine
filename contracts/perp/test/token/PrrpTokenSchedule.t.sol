@@ -41,7 +41,7 @@ contract PrrpTokenScheduleTest {
         vm.chainId(31337);
         vm.warp(T0 - 1000);
         mine = new AskingCreator();
-        token = new PrrpToken(address(mine), B, W, H, T0);
+        token = new PrrpToken(address(mine), B, W, H, T0, bytes32(0));
         mine.aim(token);
     }
 
@@ -134,7 +134,7 @@ contract PrrpTokenScheduleTest {
     /// Slots after the seventy-sixth era add nothing even when the budget halved 76 times is not
     /// yet zero. B = 2^90 + 0x123456789abcdef, H = 2: B halved 76 times is 16,384.
     function testSlotsAfterTheSeventySixthEraAddNothingEvenForALargeBudget() public {
-        PrrpToken large = new PrrpToken(address(mine), 1237940039367365804115611119, 10, 2, T0);
+        PrrpToken large = new PrrpToken(address(mine), 1237940039367365804115611119, 10, 2, T0, bytes32(0));
         vm.warp(T0 + 10);
         require(large.minedCeiling() == 1237940039367365804115611119, "1 slot");
         vm.warp(T0 + 30);
@@ -157,7 +157,7 @@ contract PrrpTokenScheduleTest {
         uint256 eraLength = uint256(era) % 7 + 1;
         budget = budget >> 16; // room for the sum of all slots
         uint256 slots = uint256(windows) % 700;
-        PrrpToken any = new PrrpToken(address(mine), budget, 250, eraLength, T0);
+        PrrpToken any = new PrrpToken(address(mine), budget, 250, eraLength, T0, bytes32(0));
         vm.warp(T0 + slots * 250 + uint256(part) % 250);
 
         uint256 expected;

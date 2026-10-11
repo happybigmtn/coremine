@@ -7,11 +7,22 @@ import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 
 /// @notice PRRP: an 18-decimal token with no transfer fee, no rebase and no callback
-/// (specification annex `token-and-mining.md`, sections 1.1 to 1.3).
+/// (specification annex `token-and-mining.md`, sections 1.1 to 1.4).
+///
+/// PRRP is created in two ways only, each with its own lifetime counter that destroying PRRP
+/// never lowers, so total supply is always `minedTotal + airdroppedTotal` less what was destroyed.
 ///
 /// One address, given to the constructor, can create mined PRRP: the mining contract. No function
 /// changes it, and the token has no owner, role, pause or blocklist. Everything it creates is
-/// counted in `minedTotal`, which destroying PRRP never lowers.
+/// counted in `minedTotal`.
+///
+/// Anyone can have the airdrop entitlement of a listed address created for that address, once, by
+/// a Merkle proof (`claimAirdrop`). The list is the root `airdropRoot`, a constructor value kept
+/// in the token's code that no function changes, so no key and no distributor is involved. Claims
+/// are accepted from `earliestStart` while the mining contract reports the first era; from the
+/// first seeded epoch of the second era every claim is refused and what was not claimed is never
+/// created. Everything claimed is counted in `airdroppedTotal`, which never passes
+/// `AIRDROP_CEILING`. The mining contract has no part in this path beyond reporting its era.
 ///
 /// The token enforces the emission schedule by its own clock, whatever its creator asks for. Time
 /// since `earliestStart` (`t0`) is cut into work windows of `workWindow` (`W`) seconds. Window `i`,
@@ -34,6 +45,12 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
 
     /// @notice The last era whose windows have a budget.
     uint256 public constant LAST_ERA = 76;
+    /// @notice The lifetime ceiling of `airdroppedTotal`: 15,350,877.192982456140344 PRRP, one
+    /// nineteenth of the largest mined supply of the schedule meant for use. It is the same on
+    /// every deployment, whatever `epochBudget` and `eraLength` the constructor is given.
+    uint256 public constant AIRDROP_CEILING = 15_350_877_192982456140344000;
+    /// @notice The most sibling hashes the path of an airdrop claim may have.
+    uint256 public constant AIRDROP_LONGEST_PATH = 32;
 
     /// @notice The only address that can create mined PRRP.
     address public immutable creator;
@@ -48,6 +65,13 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
 
     /// @notice Everything the creator has ever created. Destroying PRRP does not lower it.
     uint256 public minedTotal;
+
+    /// @notice The Merkle root of the list of airdrop entitlements. No function changes it.
+    bytes32 public immutable airdropRoot;
+    /// @notice Everything ever created by airdrop claims. Destroying PRRP does not lower it.
+    uint256 public airdroppedTotal;
+    /// @notice Whether the airdrop entitlement of each account has been created.
+    mapping(address account => bool) public airdropClaimed;
 
     /// @notice The next nonce a signed approval by each holder must carry.
     mapping(address holder => uint256) public nonces;
@@ -64,16 +88,30 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
     error MintAboveCeiling(uint256 minedTotalAfter, uint256 ceiling);
     error PermitExpired(uint256 deadline);
     error PermitSignerMismatch(address signer, address owner);
+    /// `airdrop_already_claimed`: the entitlement of this account has been created.
+    /// `airdrop_closed`: the earliest start has not come, or the second era has begun.
+    error AirdropClosed();
+    error AirdropAlreadyClaimed(address account);
+    /// `airdrop_not_entitled`: the leaf of this account and amount is not under the root by the
+    /// position and path supplied.
+    error AirdropNotEntitled();
+    /// The claim would take the airdropped total past its ceiling. No list whose entitlements sum
+    /// to the ceiling or less can cause it, and the specification names no code for it.
+    error AirdropAboveCeiling(uint256 amount, uint256 remaining);
+
+    /// @notice The airdrop entitlement of `account`, `amount`, was created.
+    event AirdropClaimed(address indexed account, uint256 amount);
 
     constructor(
         address creator_,
         uint256 epochBudget_,
         uint256 workWindow_,
         uint256 eraLength_,
-        uint256 earliestStart_
+        uint256 earliestStart_,
+        bytes32 airdropRoot_
     ) ERC20("PRRP", "PRRP") EIP712("PRRP", "1") {
         _requireApprovedDeployment(
-            keccak256(abi.encode(creator_, epochBudget_, workWindow_, eraLength_, earliestStart_)),
+            keccak256(abi.encode(creator_, epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_)),
             APPROVED_CONFIGURATION()
         );
         if (creator_ == address(0)) revert ZeroCreator();
@@ -87,6 +125,7 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
         workWindow = workWindow_;
         eraLength = eraLength_;
         earliestStart = earliestStart_;
+        airdropRoot = airdropRoot_;
     }
 
     /// @notice The most mined PRRP that may ever have been created by the current time.
@@ -110,6 +149,28 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
         _mint(to, amount);
     }
 
+    /// @notice Create the airdrop entitlement of `account`: exactly `amount`, for `account` and
+    /// nobody else, once. Anyone may call, and the caller receives nothing. `position` and `path`
+    /// place the leaf of `account` and `amount` under `airdropRoot`.
+    ///
+    /// The checks run in this order: the time is at or after `earliestStart`; the mine reports
+    /// the first era; `account` has not claimed; the leaf is under the root; the airdropped total
+    /// stays within `AIRDROP_CEILING`.
+    function claimAirdrop(address account, uint256 amount, uint256 position, bytes32[] calldata path) external {
+        if (block.timestamp < earliestStart) revert AirdropClosed();
+        if (!_mineReportsFirstEra()) revert AirdropClosed();
+        if (airdropClaimed[account]) revert AirdropAlreadyClaimed(account);
+        if (_airdropRootFrom(account, amount, position, path) != airdropRoot) revert AirdropNotEntitled();
+        // The counter never passes the ceiling, so the subtraction cannot underflow, and an amount
+        // of any size is compared without an addition that could overflow.
+        uint256 remaining = AIRDROP_CEILING - airdroppedTotal;
+        if (amount > remaining) revert AirdropAboveCeiling(amount, remaining);
+        airdropClaimed[account] = true;
+        airdroppedTotal += amount;
+        _mint(account, amount);
+        emit AirdropClaimed(account, amount);
+    }
+
     /// @notice Destroy `amount` of the caller's own PRRP. Nobody can destroy another holder's.
     function burn(uint256 amount) external {
         _burn(msg.sender, amount);
@@ -131,6 +192,37 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
     /// @notice The EIP-712 domain separator signed approvals are bound to.
     function DOMAIN_SEPARATOR() external view returns (bytes32) {
         return _domainSeparatorV4();
+    }
+
+    /// @dev Whether the mining contract's `currentEra()` answers 1: the one read the token makes
+    /// of its creator. The mine reports 1 before any seed has been fixed and afterwards the era of
+    /// the most recently seeded epoch. The read cannot change state, and a creator that fails to
+    /// answer, or answers with anything but one word, has not reported the first era.
+    function _mineReportsFirstEra() private view returns (bool) {
+        (bool answered, bytes memory answer) = creator.staticcall(abi.encodeWithSignature("currentEra()"));
+        return answered && answer.length == 32 && abi.decode(answer, (uint256)) == 1;
+    }
+
+    /// @dev The root that the leaf of `account` and `amount` reaches by `position` and `path`, the
+    /// sibling hashes from the leaf upward. Bit `k` of the position says whether the node held at
+    /// level `k` is the left one (0) or the right one (1). Zero, which is the root of no list,
+    /// when the path has more than 32 siblings or the position has a bit beyond the path.
+    ///
+    /// A leaf is hashed with the prefix 0x00 and an inner node with 0x01. Without them an inner
+    /// node whose left child is the label and an account would be, byte for byte, a leaf.
+    function _airdropRootFrom(address account, uint256 amount, uint256 position, bytes32[] calldata path)
+        private
+        pure
+        returns (bytes32 node)
+    {
+        uint256 siblings = path.length;
+        if (siblings > AIRDROP_LONGEST_PATH || position >> siblings != 0) return bytes32(0);
+        node = keccak256(abi.encodePacked(bytes1(0x00), "PRRP-airdrop", account, amount));
+        for (uint256 level = 0; level < siblings; level++) {
+            node = (position >> level) & 1 == 0
+                ? keccak256(abi.encodePacked(bytes1(0x01), node, path[level]))
+                : keccak256(abi.encodePacked(bytes1(0x01), path[level], node));
+        }
     }
 
     /// @dev `B + (B >> 1) + ... + (B >> (count - 1))`: the budgets of one window from each of the

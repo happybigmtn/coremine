@@ -33,7 +33,7 @@ contract PrrpTokenTest {
     function setUp() public {
         vm.chainId(31337);
         vm.warp(T0);
-        token = new PrrpToken(address(this), B, W, H, T0);
+        token = new PrrpToken(address(this), B, W, H, T0, bytes32(0));
     }
 
     function testTransferMovesExactlyTheStatedAmount() public {
@@ -330,28 +330,28 @@ contract PrrpTokenTest {
 
     function testConstructorRefusesAZeroWorkWindowEraLengthOrCreator() public {
         vm.expectRevert(PrrpToken.ZeroWorkWindow.selector);
-        new PrrpToken(address(this), B, 0, H, T0);
+        new PrrpToken(address(this), B, 0, H, T0, bytes32(0));
         vm.expectRevert(PrrpToken.ZeroEraLength.selector);
-        new PrrpToken(address(this), B, W, 0, T0);
+        new PrrpToken(address(this), B, W, 0, T0, bytes32(0));
         vm.expectRevert(PrrpToken.ZeroCreator.selector);
-        new PrrpToken(address(0), B, W, H, T0);
+        new PrrpToken(address(0), B, W, H, T0, bytes32(0));
     }
 
     /// A budget so large that the sum of the schedule would not fit in 256 bits.
     function testConstructorRefusesAScheduleWhoseSumWouldOverflow() public {
         vm.expectRevert(PrrpToken.ScheduleTooLarge.selector);
-        new PrrpToken(address(this), 1 << 254, W, 2, T0);
+        new PrrpToken(address(this), 1 << 254, W, 2, T0, bytes32(0));
         vm.expectRevert(PrrpToken.ScheduleTooLarge.selector);
-        new PrrpToken(address(this), type(uint256).max, W, 1, T0);
-        new PrrpToken(address(this), (1 << 254) - 1, W, 2, T0);
+        new PrrpToken(address(this), type(uint256).max, W, 1, T0, bytes32(0));
+        new PrrpToken(address(this), (1 << 254) - 1, W, 2, T0, bytes32(0));
     }
 
     function testNoConfigurationIsApprovedForAPublicChainYet() public {
         vm.chainId(998);
         vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
-        new PrrpToken(address(this), B, W, H, T0);
+        new PrrpToken(address(this), B, W, H, T0, bytes32(0));
         vm.chainId(999);
         vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
-        new PrrpToken(address(this), B, W, H, T0);
+        new PrrpToken(address(this), B, W, H, T0, bytes32(0));
     }
 }
