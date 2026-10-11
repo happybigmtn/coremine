@@ -66,7 +66,7 @@ contract PrrpMineErasPropertiesTest {
             table.push(vm.parseJsonUint(vectors, string.concat(".eras[", eraVm.toString(row), "].budget")));
         }
         require(table[0] == B && table[75] == 1, "the published table: B first, one base unit last");
-        mine = new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        mine = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         codeAtStart = address(mine).codehash;
         knownEra = 1;
         vm.roll(500);

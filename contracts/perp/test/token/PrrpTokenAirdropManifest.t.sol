@@ -47,7 +47,7 @@ contract PrrpTokenAirdropManifestTest {
         vm.roll(500);
         vm.warp(T0);
         PrrpMine mine =
-            new PrrpMine(vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n"), 1000, W, 1000, B, H, 8, T0);
+            new PrrpMine(vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n"), 1000, W, 1000, B, H, 8, T0, bytes32(0));
         token = new PrrpToken(address(mine), B, W, H, T0, airdropVm.parseJsonBytes32(manifest, ".root"));
         leaves = vm.parseJsonUint(manifest, ".totals.leaves");
     }

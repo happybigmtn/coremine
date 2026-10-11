@@ -50,7 +50,7 @@ contract PrrpMineCommitmentsTest {
     function setUp() public {
         vm.chainId(31337);
         bytes memory modulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
-        PrrpMine built = new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        PrrpMine built = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         vm.etch(VECTOR_MINE, address(built).code);
         mine = PrrpMine(VECTOR_MINE);
         vm.roll(FIRST_BLOCK);
@@ -467,7 +467,7 @@ VectorsVm constant vectorsVm = VectorsVm(address(uint160(uint256(keccak256("hevm
 /// on the chain. Nothing of the mine is changed; only that one answer of the layer is replaced.
 contract MineWithALeavesLimit is PrrpMine {
     constructor(bytes memory modulus_, uint256[7] memory values)
-        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6])
+        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6], bytes32(0))
     {}
 
     function _recordLeavesMaxLeaves() internal pure virtual override returns (uint256) {
@@ -690,7 +690,7 @@ contract PrrpMineLeavesTest {
 
     function testWhileTheChainLayerSetsNoLimitEveryListIsRefused() public {
         // The HyperEVM build as it is: the constant is not set until it is measured on the chain.
-        PrrpMine unset = new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        PrrpMine unset = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         require(unset.maxLeaves() == 0, "not set");
         unset.advance();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);

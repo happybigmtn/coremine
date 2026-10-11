@@ -20,7 +20,7 @@ contract MineOnALayerTheTestSets is PrrpMine {
     mapping(uint256 blockReference => bytes32) private _layerHashes;
 
     constructor(bytes memory modulus_, uint256[7] memory values)
-        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6])
+        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6], bytes32(0))
     {}
 
     function setLayerReference(uint256 blockReference) external {

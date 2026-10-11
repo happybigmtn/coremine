@@ -48,7 +48,7 @@ contract PrrpMineAdvanceGasTest {
     function setUp() public {
         vm.chainId(31337);
         bytes memory modulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
-        mine = new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 8, T0);
+        mine = new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 8, T0, bytes32(0));
         vm.roll(500);
         vm.warp(T0);
     }

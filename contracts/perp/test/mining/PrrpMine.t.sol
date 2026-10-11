@@ -48,7 +48,7 @@ contract PrrpMineTest {
     function setUp() public {
         vm.chainId(31337);
         modulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
-        PrrpMine built = new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        PrrpMine built = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         vm.etch(VECTOR_MINE, address(built).code);
         mine = PrrpMine(VECTOR_MINE);
         vm.roll(FIRST_BLOCK);
@@ -72,7 +72,7 @@ contract PrrpMineTest {
     }
 
     function testAnyValuesAreAcceptedOnALocalChain() public {
-        PrrpMine other = new PrrpMine(modulus, 1, 7, 9, 5, 2, 0, 0);
+        PrrpMine other = new PrrpMine(modulus, 1, 7, 9, 5, 2, 0, 0, bytes32(0));
         require(other.workWindow() == 7 && other.proofWindow() == 9, "a proof window that differs from W");
         require(other.squarings() == 1 && other.primalityRounds() == 0, "T = 1 and R = 0");
         require(other.epochBudget() == 5 && other.eraLength() == 2 && other.earliestStart() == 0, "B, H and t0");
@@ -81,16 +81,16 @@ contract PrrpMineTest {
     function testAModulusThatIsNot256BytesIsRefused() public {
         bytes memory short = new bytes(255);
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.ModulusNot256Bytes.selector, 255));
-        new PrrpMine(short, T, W, P, B, H, R, T0);
+        new PrrpMine(short, T, W, P, B, H, R, T0, bytes32(0));
     }
 
     function testAPublicChainRefusesTheMineWhileNoConfigurationIsApproved() public {
         vm.chainId(998);
         vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
-        new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         vm.chainId(999);
         vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
-        new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
     }
 
     // ------------------------------------------------------------------ starting

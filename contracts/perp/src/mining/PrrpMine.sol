@@ -2,16 +2,23 @@
 pragma solidity ^0.8.30;
 
 import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
+import {PrrpToken} from "../token/PrrpToken.sol";
 
 /// @notice The mining contract: mining epochs that start, and get their seed, as a side effect of
 /// any call, each seed fixed in a later block from the hash of the epoch's starting block, a
 /// budget stored for each epoch under the halving schedule, and the commitments and roots
 /// recorded during its work window, and the proofs checked during its proof window, each of which
-/// makes its recipient a verified claim (specification annex `token-and-mining.md`, sections 2
-/// and 3.1 to 3.6; annex `decentralized-operation.md`, sections 3.1, 4.1 and 9.3).
+/// makes its recipient a verified claim, and the reward of each verified claim, which anyone
+/// collects once the epoch is final (specification annex `token-and-mining.md`, sections 1.5, 2
+/// and 3.1 to 3.7; annex `decentralized-operation.md`, sections 3.1, 4.1, 4.2 and 9.3).
 ///
 /// The contract has no owner, role, pause or adjustable value. Its eight fixed values are
 /// constructor arguments kept in the contract's code, where no call can change them.
+///
+/// The constructor creates the PRRP token, so each names the other from the first block: the
+/// token is built with this contract as its only mining creator and with the same `B`, `W`, `H`
+/// and `t0`, and `token` here is the address that creation returned. No call changes either.
+/// The ninth constructor value, the root of the airdrop list, is handed to the token unread.
 ///
 /// Epochs are numbered from 1 in the order they start. Epoch `n + 1` may start once the
 /// commitment deadline of epoch `n` has passed, or at once if epoch `n` is void. Starting stores
@@ -51,8 +58,14 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// with. The mine alone decides: it computes the base, the work fingerprint and the commitment
 /// itself, looks for the commitment among the epoch's records, tests the candidate prime and
 /// checks the proof with the chain's built-in modular exponentiation. A recipient that passes
-/// becomes a verified claim of that epoch, at most once, kept in one storage slot. Paying a claim
-/// is not done here.
+/// becomes a verified claim of that epoch, at most once, kept in one storage slot.
+///
+/// An epoch is final once its proof deadline has passed: its count of verified claims can no
+/// longer change, and no transaction makes it so. From then on anyone collects the reward of a
+/// verified claim, once. The reward is the epoch's stored budget divided by its count, the
+/// remainder dropped. The token creates the claim's relay tip, or the whole reward if that is
+/// smaller, for the address stored with the claim, and the rest for the recipient. The sender
+/// of a collection receives nothing for sending it, and an uncollected reward never expires.
 ///
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`, `PERP-base`, `PERP-commit`, `PERP-prime`,
 /// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
@@ -125,10 +138,12 @@ contract PrrpMine is PrrpChainLayer {
         MalformedReply
     }
 
-    /// @notice What the mine holds for a recipient in an epoch: nothing, or a verified claim.
+    /// @notice What the mine holds for a recipient in an epoch: nothing, a verified claim whose
+    /// reward has not been collected, or one whose reward has been.
     enum ClaimState {
         None,
-        Verified
+        Verified,
+        Collected
     }
 
     /// @notice One proof submission (section 3.6). `result` is `y` and `proofValue` is `π`, each
@@ -201,6 +216,10 @@ contract PrrpMine is PrrpChainLayer {
     /// @notice `t0`: the earliest time at which epoch 1 may start.
     uint256 public immutable earliestStart;
 
+    /// @notice The PRRP token, which this contract's constructor created and which names this
+    /// contract as the only address that can create mined PRRP.
+    PrrpToken public immutable token;
+
     // `N`, most significant word first.
     uint256 private immutable _n0;
     uint256 private immutable _n1;
@@ -221,8 +240,9 @@ contract PrrpMine is PrrpChainLayer {
     mapping(uint256 number => StoredEpoch) private _epochs;
     mapping(uint256 number => mapping(bytes32 commitment => bool)) private _commitments;
     mapping(uint256 number => mapping(bytes32 root => bool)) private _roots;
-    /// A claim is one word, written once: from the lowest bit, 8 bits of state, 88 bits of tip
-    /// and the 160 bits of the address to pay. Zero is "no claim".
+    /// A claim is one word: from the lowest bit, 8 bits of state, 88 bits of tip and the 160
+    /// bits of the address to pay. Zero is "no claim". It is written when the claim is verified,
+    /// and once more, in its state only, when its reward is collected.
     mapping(uint256 number => mapping(address recipient => uint256)) private _claims;
 
     event EpochStarted(
@@ -244,6 +264,17 @@ contract PrrpMine is PrrpChainLayer {
     /// tip is to be paid to, and the sender of the proof.
     event ClaimVerified(
         uint256 indexed number, address indexed recipient, uint256 tip, address paidTo, address submitter
+    );
+    /// The reward of `recipient` for epoch `number` was collected by `caller`: `toRecipient` was
+    /// created for the recipient and `tipPaid` for `paidTo`, the address stored with the claim.
+    /// The two sum to the reward. An amount of zero was not created.
+    event Collected(
+        uint256 indexed number,
+        address indexed recipient,
+        uint256 toRecipient,
+        uint256 tipPaid,
+        address paidTo,
+        address caller
     );
 
     error ModulusNot256Bytes(uint256 length);
@@ -284,6 +315,13 @@ contract PrrpMine is PrrpChainLayer {
     error ProofEquationNotSatisfied();
     /// The chain's built-in modular exponentiation failed or returned another length.
     error BuiltInOperationFailed();
+    /// A collection arrived before the epoch's proof deadline, or for an epoch that is void or
+    /// has not started.
+    error EpochNotFinal(uint256 number, State state);
+    /// The recipient has no verified claim for the epoch.
+    error NoVerifiedClaim(uint256 number, address recipient);
+    /// The reward of the recipient for the epoch has been collected.
+    error AlreadyCollected(uint256 number, address recipient);
 
     constructor(
         bytes memory modulus_,
@@ -293,7 +331,8 @@ contract PrrpMine is PrrpChainLayer {
         uint256 epochBudget_,
         uint256 eraLength_,
         uint256 primalityRounds_,
-        uint256 earliestStart_
+        uint256 earliestStart_,
+        bytes32 airdropRoot_
     ) {
         if (modulus_.length != 256) revert ModulusNot256Bytes(modulus_.length);
         bytes32 id = keccak256(modulus_);
@@ -307,7 +346,8 @@ contract PrrpMine is PrrpChainLayer {
                     epochBudget_,
                     eraLength_,
                     primalityRounds_,
-                    earliestStart_
+                    earliestStart_,
+                    airdropRoot_
                 )
             ),
             APPROVED_CONFIGURATION()
@@ -325,6 +365,24 @@ contract PrrpMine is PrrpChainLayer {
         eraLength = eraLength_;
         primalityRounds = primalityRounds_;
         earliestStart = earliestStart_;
+        token = _createToken(epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_);
+    }
+
+    /// The token this deployment is bound to: created here, with this contract as its only
+    /// mining creator and with this contract's `B`, `W`, `H` and `t0`. The token refuses a work
+    /// window of zero, a schedule too large to sum and, on a public chain, a configuration its
+    /// chain layer does not approve; this deployment then fails as a whole.
+    ///
+    /// `virtual` only so that a test of something else can build a mine without this token, as
+    /// the chain layer's answers are. No contract under `src/` overrides it.
+    function _createToken(
+        uint256 epochBudget_,
+        uint256 workWindow_,
+        uint256 eraLength_,
+        uint256 earliestStart_,
+        bytes32 airdropRoot_
+    ) internal virtual returns (PrrpToken) {
+        return new PrrpToken(address(this), epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_);
     }
 
     // ------------------------------------------------------------------ reads
@@ -385,6 +443,18 @@ contract PrrpMine is PrrpChainLayer {
     /// fit them either, so that no stored tip is ever cut short.
     function maxTip() public view returns (uint256) {
         return epochBudget < TIP_BITS_LIMIT ? epochBudget : TIP_BITS_LIMIT;
+    }
+
+    /// @notice Whether epoch `number` is final, and if it is, the reward of each of its verified
+    /// claims: its stored budget divided by its count, the remainder dropped, and zero for an
+    /// epoch with no verified claim. An epoch is final from its proof deadline on, by the clock
+    /// alone. A void epoch and an epoch not yet started are never final. The reward is zero
+    /// while the epoch is not final, because its count can still grow.
+    function rewardOf(uint256 number) external view returns (bool isFinal, uint256 reward) {
+        if (stateOf(number) != State.Final) return (false, 0);
+        StoredEpoch storage stored = _epochs[number];
+        uint256 count = stored.count;
+        return (true, count == 0 ? 0 : stored.budget / count);
     }
 
     /// @notice The claim of `recipient` for epoch `number`: its state, the relay tip it offered
@@ -539,6 +609,36 @@ contract PrrpMine is PrrpChainLayer {
         if (_claims[proof.number][proof.recipient] != 0) revert ClaimAlreadyVerified(proof.number, proof.recipient);
         _advance();
         _verify(proof, msg.sender);
+    }
+
+    /// @notice Collect the reward of `recipient` for epoch `number`. Anyone may call, for any
+    /// recipient that has a verified claim, once the epoch is final; the caller receives nothing.
+    /// With `R` the epoch's stored budget divided by its count of verified claims, the remainder
+    /// dropped, and `paid` the smaller of the claim's tip and `R`, the claim is marked collected
+    /// and the token creates `R - paid` for the recipient and `paid` for the address stored with
+    /// the claim, each only when it is above zero. When `R` is zero the token is not called.
+    ///
+    /// The call runs advance first. A collection that is refused, or one of whose creations the
+    /// token refuses, fails as a whole: nothing is created, the claim stays as it was, and the
+    /// advance the call carried is undone with it.
+    function collect(uint256 number, address recipient) external {
+        _advance();
+        State state = stateOf(number);
+        if (state != State.Final) revert EpochNotFinal(number, state);
+        uint256 stored = _claims[number][recipient];
+        if (uint8(stored) == uint8(ClaimState.None)) revert NoVerifiedClaim(number, recipient);
+        if (uint8(stored) != uint8(ClaimState.Verified)) revert AlreadyCollected(number, recipient);
+        _claims[number][recipient] = (stored & ~uint256(type(uint8).max)) | uint256(ClaimState.Collected);
+
+        StoredEpoch storage epoch_ = _epochs[number];
+        // The recipient's own claim is counted, so the count is not zero.
+        uint256 reward = epoch_.budget / epoch_.count;
+        uint256 tip = uint88(stored >> CLAIM_TIP_SHIFT);
+        uint256 paid = tip < reward ? tip : reward;
+        address paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
+        if (reward != paid) token.mint(recipient, reward - paid);
+        if (paid != 0) token.mint(paidTo, paid);
+        emit Collected(number, recipient, reward - paid, paid, paidTo, msg.sender);
     }
 
     // ------------------------------------------------------------------ internals
