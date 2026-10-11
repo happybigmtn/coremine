@@ -242,13 +242,11 @@ abstract contract ProofVectors {
         for (uint256 i = 0; i < logs.length; i++) {
             if (logs[i].topics[0] != CLAIM_VERIFIED) continue;
             found++;
-            require(logs[i].emitter == address(mine) && logs[i].topics.length == 3, "the mine's event");
+            require(logs[i].emitter == address(mine) && logs[i].topics.length == 4, "the mine's event");
             require(logs[i].topics[1] == bytes32(EPOCH), "ClaimVerified names the epoch");
             require(logs[i].topics[2] == bytes32(uint256(uint160(recipient))), "the recipient");
-            require(
-                keccak256(logs[i].data) == keccak256(abi.encode(tip, paidTo, submitter)),
-                "the tip, the address to pay and the submitter"
-            );
+            require(logs[i].topics[3] == bytes32(uint256(uint160(paidTo))), "the address to pay");
+            require(keccak256(logs[i].data) == keccak256(abi.encode(tip, submitter)), "the tip and the submitter");
         }
         require(found == 1, "ClaimVerified is emitted once");
     }

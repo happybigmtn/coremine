@@ -188,7 +188,7 @@ abstract contract MineEntry is ManyItems {
     ) private view returns (Outcome memory outcome) {
         uint256 found;
         for (uint256 i = 0; i < logs.length; i++) {
-            if (logs[i].emitter != address(mine) || logs[i].topics.length != 3) continue;
+            if (logs[i].emitter != address(mine) || logs[i].topics.length < 3) continue;
             if (logs[i].topics[1] != bytes32(number) || logs[i].topics[2] != second) continue;
             if (logs[i].topics[0] == doneEvent) {
                 outcome.done = true;
