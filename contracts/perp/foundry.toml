@@ -29,6 +29,7 @@ fs_permissions = [
     { access = "read", path = "./test/fixtures" },
     { access = "read", path = "../../docs/specs/prrp-emission-vectors" },
     { access = "read", path = "../../docs/specs/perp-mining-vectors" },
+    { access = "read", path = "../../perp_services/chains" },
 ]
 
 [profile.hyperevm]

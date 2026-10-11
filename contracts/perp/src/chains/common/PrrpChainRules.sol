@@ -48,11 +48,20 @@ abstract contract PrrpChainRules {
     function _blockHashAt(uint256 blockReference) internal view virtual returns (bytes32);
 
     /// @notice The mine's constants: the least and the most gas given to one mining item, the
-    /// largest number of items in one mining batch and of leaves in one `recordLeaves`.
+    /// largest number of items in one mining batch, the gas a mining batch keeps back for each
+    /// item it has still to report, and the largest number of leaves in one `recordLeaves`.
     function _miningItemMinGas() internal pure virtual returns (uint256);
     function _miningItemMaxGas() internal pure virtual returns (uint256);
     function _miningBatchMaxItems() internal pure virtual returns (uint256);
+    function _miningBatchReserveGas() internal pure virtual returns (uint256);
     function _recordLeavesMaxLeaves() internal pure virtual returns (uint256);
+
+    /// @notice The chain's rule for the gas a call hands on: the most that a call made with
+    /// `gasLeft` gas remaining is certain to hand on to the contract it calls, after the chain
+    /// has held back its share and charged for the call itself. A contract that gives a call a
+    /// counted amount of gas asks for no more than this, since asking for more hands on less
+    /// than was asked for and says nothing.
+    function _callGasHandedOn(uint256 gasLeft) internal pure virtual returns (uint256);
 
     /// @notice The exchange's constants: the gas escrow of a position, in the gas token's base
     /// units; the least and the most gas given to one batch element; the largest number of
@@ -90,11 +99,12 @@ abstract contract PrrpChainRules {
         }
     }
 
-    /// @notice The mine's own four constants, checked together by the mine's constructor.
+    /// @notice The mine's own five constants, checked together by the mine's constructor.
     function _requireMiningConstants() internal view {
         _requireChainConstant("mining item minimum gas", _miningItemMinGas());
         _requireChainConstant("mining item maximum gas", _miningItemMaxGas());
         _requireChainConstant("mining batch maximum items", _miningBatchMaxItems());
+        _requireChainConstant("mining batch reserve gas", _miningBatchReserveGas());
         _requireChainConstant("recordLeaves maximum leaves", _recordLeavesMaxLeaves());
     }
 }
