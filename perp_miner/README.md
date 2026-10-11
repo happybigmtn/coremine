@@ -27,6 +27,13 @@ So, before the commitment deadline, nothing this program prints is computed from
   and otherwise refuses, names the condition that failed and says when to ask again.
 - The file of saved values holds what must not be shown. The program prints its path, never its contents. Do not
   copy it to another machine, attach it to a report or put its directory on a shared disk before the deadline.
+  Until the commitment deadline it is as secret as the result: its last value is the result itself, or fewer
+  than one spacing of squarings from it, and whoever reads it can commit with a payee of their own and prove
+  first. `mine_epoch.py`, `mine_through_aggregator.py` and `keep_mining.py` make the directory with mode 0700,
+  start `perp-miner` with a umask that makes the file 0600, and refuse a directory that another account can
+  enter or that the user does not own. `perp-miner` run by hand does none of this: it makes the directory and
+  the file with the modes the umask of the shell leaves, 0755 and 0644 under the usual one. Set `umask 077`
+  first, or give it a directory that is already 0700.
 - The base `g`, which the program does print, is saved value 0. Anyone computes it from the public statement; it
   is not derived from the result.
 
@@ -137,7 +144,13 @@ wait rule and the release rule), the chain's settings file and the comparison of
 - **Reads and transactions.** Every read of the mine goes through the comparison of endpoints at the latest block
   all of them have; while they disagree the program waits and says so. A transaction is simulated first
   (`eth_estimateGas`), and one the mine would refuse is not sent. It is handed to the first endpoint that takes it
-  and awaited there. Not built here: replacing a pending transaction at a higher gas price, comparing a receipt
+  and awaited there. When no receipt has come after `--receipt-seconds` the program prints `sent_unconfirmed`
+  with `sent_unknown` and goes on waiting for the receipt: a commitment's until the commitment deadline, a
+  proof's until the proof deadline. If the deadline passes and the chain shows neither the receipt nor what the
+  transaction was for, the run ends with `sent_unconfirmed` and `sent_unknown`, never with `commitment_missing`
+  or `proof_invalid`, which are said only of a transaction whose receipt was read. A hand-over to which an
+  endpoint gave no answer is treated the same way: the endpoint may hold the transaction, which is waited for by
+  the hash computed here. Not built here: replacing a pending transaction at a higher gas price, comparing a receipt
   across endpoints at a settled block (what follows a transaction is read through the comparison instead), and the
   proof-margin rule, which has nothing to decide for a single proof sent as soon as it is released.
   `keep_mining.py` has the first and the last.
@@ -207,7 +220,9 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   not known until the chain shows it.
 - **The proof and the collection** are the sending key's own transactions, as in `mine_epoch.py`. Carrying proofs
   is the open relayer of ticket 187.
-- **Local chains only**, and an aggregator is spoken to only on this machine.
+- **Local chains only**, and an aggregator is spoken to only on this machine: the call goes to the loopback
+  address its URL names, through no proxy from the environment (`http_proxy` and the like are not used), and a
+  redirect is not followed.
 
 The reference aggregator's calls, its policy file and its rules are at the head of `perp_services/aggregator.py`.
 In short: it takes a commitment for the epoch whose work window is open and answers at once; it posts on a
@@ -320,6 +335,13 @@ commitment deadline.
   highest price, the proof is reported as `unpaid_work` with the code `gas_price_above_highest`, the bids and the
   price the endpoint reports, and the program goes on. The pending transaction keeps its nonce: later transactions
   wait behind it and are included after it, which is how one sending key behaves on a chain and is not hidden here.
+  That holds while an endpoint still shows the transaction. Once its replacements are used up the program asks
+  every endpoint at every look whether it counts a waiting transaction of the sender at that nonce and whether
+  it shows any of the bids by its hash; when none does, on the chain or waiting, the transaction will get no
+  receipt, and the program lets it go (`dropped`): its nonce is free for the next transaction, and
+  a commitment, proof, start, seed or collection it carried is sent again while its window is open. An endpoint
+  that does not answer leaves the transaction pending. A hand-over to which no endpoint answered is held as
+  pending too (`sent` with `sent_unconfirmed`), by the hash computed here.
 - **Seed checks.** The latest epoch's seed is read at every look, and the starting block's hash and the seed are
   read again just before a commitment is sent and just before a proof is sent. When either has changed the
   program stops the computation, prints `seed_changed`, deletes the saved values of the old seed and takes the
@@ -354,7 +376,8 @@ what the transaction carried):
 | `outstanding` | `epochs`, `looked_back` | Verified claims found uncollected at the start |
 | `submitted` | `action`, `nonce`, `gas`, `gas_price`, `highest_gas_price`, `reach_highest_at`, `replacements_planned`, `transaction`, and `proof_epoch`, `commitment_epoch`, `collections`, `start`, `seed`, `reason` as they apply | A transaction was handed to an endpoint; `sent` follows when the chain has included it |
 | `replaced` | `action`, `nonce`, `gas_price`, `highest_gas_price`, `transaction`, `replaces`, `replacements_left` | A pending transaction was sent again at the next price of its schedule |
-| `not_sent` | `action`, `code`, `reason`, `sent` | A call the mine would refuse, or one that no endpoint took |
+| `dropped` | `action`, `nonce`, `code`, `sent`, `transactions`, `detail`, and the parts it carried | A pending transaction whose replacements are used up and which no endpoint shows any more: its nonce is free again and its parts are sent again while their windows are open |
+| `not_sent` | `action`, `code`, `reason`, `sent` | A call the mine would refuse, or one that every endpoint answered by refusing |
 | `holding` | `epoch`, `held_for`, `not_past` | A released proof is held, for the `shared_call` or for the miner's `own_wait` before a start; never past `not_past`, the proof deadline less the margin |
 | `timing` | `epoch`, `proof_epoch`, `c`, `m`, `P`, `d`, `shares_a_call`, `sent`, `reason`, `seconds_per_squaring` | With every proof sent: the quantities of the condition, whether it held, and why the proof went now (`margin_reached`, `commitment_ready`, `start_due`, `no_shared_call`). `c` is the prediction, or the measured value when the commitment went in the same call |
 | `does_not_fit` | `block_gas_limit`, `proof_epoch`, `commitment_epoch`, `collections`, `sent`, `gas` | The composition wanted, and what was sent in its place |
@@ -363,7 +386,7 @@ what the transaction carried):
 | `unpaid_work` | `epoch`, `what`, `code`, `detail`, `proof_deadline`, and `highest_gas_price`, `last_gas_price`, `gas_price_seen`, `transactions` when a transaction carried it | The proof was not verified inside its window; the epoch earns nothing |
 | `collection_skipped` | `epoch`, `recipient`, `code` | The mine skipped a collection; it stays outstanding |
 
-`speed_margin`, `holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`,
+`speed_margin`, `holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`, `dropped`,
 `gas_price_above_highest`, `not_included` and `not_enough_work_window` are this program's own names and have no
 row in the specification's table yet.
 
@@ -401,7 +424,7 @@ the other platforms.
   read through the comparison of endpoints. A block replaced after a proof was included is noticed only for the
   latest epoch's seed; the program does not prove an epoch a second time because its proof's block was replaced.
 - **One sending key, one pending queue.** A transaction stuck at the user's highest price holds back the ones
-  after it.
+  after it for as long as an endpoint shows it; one that no endpoint shows any more is let go (`dropped`).
 - **The local node must price as the contracts were built**, at Cancun. Anvil 1.8.3 left at its default prices
   one call of the built-in modular exponentiation at 522,240 gas where Cancun prices it at 87,040 (2,048-bit base
   and modulus, 256-bit exponent). That is above the most gas the mine gives one item, so every proof in a `mine`

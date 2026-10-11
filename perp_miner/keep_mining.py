@@ -37,7 +37,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mine_epoch import (EPOCH_STARTED, FIX_SEED, PROOF, REFUSALS, SEED_PENDING, START_EPOCH, WORK_WINDOW,
-                        ZERO_ADDRESS, ZERO_WORD, Refused, Run, as_hex, options, say, selector)
+                        PRIVATE_UMASK, ZERO_ADDRESS, ZERO_WORD, Refused, Run, as_hex, options, private_directory,
+                        say, selector)
 from eth_abi import decode, encode
 from eth_utils import keccak
 from perp_services.chain_view import ChainViewError, RpcError
@@ -269,10 +270,10 @@ class Mining(Run):
                 seconds_needed=round(needed, 3))
             return
         self.taken += 1
-        os.makedirs(self.args.dir, exist_ok=True)
+        private_directory(self.args.dir)
         job.launched_at = self.clock()
         job.process = subprocess.Popen([str(self.args.computer), 'run', *self.statement(number, identity['seed'])],
-                                       stdout=subprocess.PIPE, text=True)
+                                       stdout=subprocess.PIPE, text=True, umask=PRIVATE_UMASK)
         threading.Thread(target=self.listen, args=(job.process, job.lines), daemon=True).start()
 
     @staticmethod
@@ -687,13 +688,24 @@ class Mining(Run):
         signed = self.account.sign_transaction(dict(
             to=bytes.fromhex(self.mine[2:]), data=as_hex(pending.data), value=0, chainId=self.settings.chain_id,
             nonce=pending.nonce, gas=pending.gas, gasPrice=price))
-        raw, problems = as_hex(signed.raw_transaction), []
+        raw, problems, no_answer = as_hex(signed.raw_transaction), [], False
         for endpoint in self.rpcs:
             try:
                 pending.bids.append((price, endpoint('eth_sendRawTransaction', [raw])))
                 return True
-            except (RpcError, OSError) as error:
+            except RpcError as error:       # the endpoint answered, and refused it
                 problems.append(str(error))
+            except OSError as error:        # no answer: the endpoint may hold it
+                no_answer = True
+                problems.append(str(error))
+        if no_answer:
+            # Not "nothing sent": the transaction is held as pending by the hash computed here, and looked for
+            # on the chain like any other.
+            pending.bids.append((price, as_hex(signed.hash)))
+            say('sent', action=pending.action, transaction=pending.bids[-1][1], block_number=None,
+                code='sent_unconfirmed', sent='sent_unknown', nonce=pending.nonce, gas_price=str(price),
+                reason=f'no answer to the hand-over: {problems}'[:300], **self.described(pending.parts))
+            return True
         say('not_sent', action=pending.action, code='unavailable', sent='nothing_sent', nonce=pending.nonce,
             gas_price=str(price), reason=f'no endpoint took the transaction: {problems}',
             **self.described(pending.parts))
@@ -721,6 +733,44 @@ class Mining(Run):
                     say('replaced', action=pending.action, nonce=pending.nonce, gas_price=str(price),
                         highest_gas_price=str(pending.highest), transaction=pending.bids[-1][1],
                         replaces=replaced, replacements_left=len(pending.schedule))
+            elif not pending.schedule and self.gone(pending):
+                self.dropped(pending)
+
+    def gone(self, pending):
+        """Whether no endpoint holds `pending` any more, on the chain or waiting. Asked only once its
+        replacements are used up: until then the next bid puts the transaction back. An endpoint holds it when
+        it counts a waiting transaction of the sender at this nonce, or shows one of the bids by its hash. An
+        endpoint that does not answer leaves it unknown, which is not gone."""
+        sender = self.account.address
+        try:
+            for endpoint in self.rpcs:
+                included = int(endpoint('eth_getTransactionCount', [sender, 'latest']), 16)
+                waiting = int(endpoint('eth_getTransactionCount', [sender, 'pending']), 16)
+                if included <= pending.nonce < waiting:
+                    return False
+                if any(endpoint('eth_getTransactionByHash', [transaction]) is not None
+                       for _, transaction in pending.bids):
+                    return False
+        except (RpcError, OSError, ValueError, TypeError):
+            return False
+        return True
+
+    def dropped(self, pending):
+        """Let go of a transaction that no endpoint shows: it will get no receipt. Its nonce is free again, so
+        that later transactions do not wait behind a gap, and what it carried is sent again while its window
+        is open."""
+        self.pending.remove(pending)
+        parts = pending.parts
+        self.starting.discard(parts.get('start'))
+        self.seeding.discard(parts.get('seed'))
+        if parts.get('proof') is not None and parts['proof'].proof_tx is pending:
+            parts['proof'].proof_tx = None
+        if parts.get('commitment') is not None and parts['commitment'].commit_tx is pending:
+            parts['commitment'].commit_tx = None
+        say('dropped', action=pending.action, nonce=pending.nonce, code='not_included', sent='sent_known',
+            transactions=[transaction for _, transaction in pending.bids],
+            detail='no endpoint shows the transaction on the chain or waiting; its nonce is free again',
+            **self.described(pending.parts))
 
     def landed(self, pending, receipt, price, transaction):
         block = int(receipt['blockNumber'], 16)

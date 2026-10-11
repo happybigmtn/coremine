@@ -164,7 +164,8 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
         if (block.timestamp < earliestStart) revert AirdropClosed();
         if (!_mineReportsFirstEra()) revert AirdropClosed();
         if (airdropClaimed[account]) revert AirdropAlreadyClaimed(account);
-        if (_airdropRootFrom(account, amount, position, path) != airdropRoot) revert AirdropNotEntitled();
+        (bool readable, bytes32 root) = _airdropRootFrom(account, amount, position, path);
+        if (!readable || root != airdropRoot) revert AirdropNotEntitled();
         // The counter never passes the ceiling, so the subtraction cannot underflow, and an amount
         // of any size is compared without an addition that could overflow.
         uint256 remaining = AIRDROP_CEILING - airdroppedTotal;
@@ -209,18 +210,21 @@ contract PrrpToken is ERC20, EIP712, PrrpChainLayer {
 
     /// @dev The root that the leaf of `account` and `amount` reaches by `position` and `path`, the
     /// sibling hashes from the leaf upward. Bit `k` of the position says whether the node held at
-    /// level `k` is the left one (0) or the right one (1). Zero, which is the root of no list,
-    /// when the path has more than 32 siblings or the position has a bit beyond the path.
+    /// level `k` is the left one (0) or the right one (1). Not `readable`, with no
+    /// root, when the path has more than 32 siblings or the position has a bit beyond the path:
+    /// said beside the root and not by a value of it, so that no compiled root, zero included,
+    /// can be reached by a path that was not read.
     ///
     /// A leaf is hashed with the prefix 0x00 and an inner node with 0x01. Without them an inner
     /// node whose left child is the label and an account would be, byte for byte, a leaf.
     function _airdropRootFrom(address account, uint256 amount, uint256 position, bytes32[] calldata path)
         private
         pure
-        returns (bytes32 node)
+        returns (bool readable, bytes32 node)
     {
         uint256 siblings = path.length;
-        if (siblings > AIRDROP_LONGEST_PATH || position >> siblings != 0) return bytes32(0);
+        if (siblings > AIRDROP_LONGEST_PATH || position >> siblings != 0) return (false, bytes32(0));
+        readable = true;
         node = keccak256(abi.encodePacked(bytes1(0x00), "PRRP-airdrop", account, amount));
         for (uint256 level = 0; level < siblings; level++) {
             node = (position >> level) & 1 == 0

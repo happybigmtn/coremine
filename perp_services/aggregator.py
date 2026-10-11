@@ -41,6 +41,14 @@ due and nothing has started the aggregator sends `advance()` first, and its `rec
 fixes the waiting seed and records. Whether a posting stands is read from the chain at every look; a list
 whose root the chain no longer shows is posted again.
 
+A transaction that was handed to the node, or may have been, is held by its hash until the chain shows what
+became of it: it is reported as sent with an unknown outcome, and nothing is sent in its place while the node
+still shows it. It is sent again only when the node shows neither a receipt nor the transaction. Nothing here
+replaces a pending transaction at a higher price.
+
+A request is served only when it names this machine as its host, carries no `Origin` (a browser page sends one;
+no miner does), and, for a submission, declares `Content-Type: application/json` and a length in decimal digits.
+
 LOCAL CHAINS ONLY. The program refuses a settings file whose chain number is not a local one or whose endpoints
 are not on this machine, before it reads the key file or opens a connection, and it listens on loopback only.
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
@@ -66,6 +74,8 @@ INTERFACE_VERSION = 1      # the mine's interface version this program was built
 LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 LISTEN_ON = '127.0.0.1'
 LARGEST_BODY = 1_024       # bytes of one submission; a longer one is not read
+REQUEST_SECONDS = 10       # how long one connection may take to send its request
+MOST_CONNECTIONS = 64      # connections served at one time; one more is closed unanswered
 NOTHING_SENT, SENT_KNOWN, SENT_UNKNOWN = 'nothing_sent', 'sent_known', 'sent_unknown'
 
 # The mine's states and the steps of advance, as `latest()` reports them.
@@ -159,29 +169,43 @@ def load_policy(path):
 
 
 class Batch:
-    """One list of commitments sent in one `recordLeaves`, in the order of the list."""
+    """One list of commitments sent in one `recordLeaves`, in the order of the list. `transaction` is set from
+    the moment the transaction is handed to the node; `block_number` once the chain shows it executed."""
 
     def __init__(self, commitments):
         self.commitments = commitments
         self.root = self.transaction = self.block_number = None
 
 
+class Sent:
+    """A transaction that was handed to the node, or may have been: its hash, and its receipt once there is one."""
+
+    def __init__(self, transaction, receipt=None):
+        self.transaction, self.receipt = transaction, receipt
+
+
 class Intake:
     """What is held for one epoch: the commitments in the order they were accepted, and the counts the bounds
     are tested against."""
 
-    def __init__(self, number):
+    def __init__(self, number, start=None):
         self.number = number
+        self.start = start         # which start of the epoch the commitments were taken for
         self.waiting = []          # accepted and in no list sent yet
         self.batches = []          # lists sent, with what the chain said of each
         self.known = set()         # every commitment accepted for the epoch
         self.by_source = {}        # source -> count
         self.bytes = 0
+        self.earlier = 0           # commitments taken for a start of the epoch that was replaced since
         self.points = 0            # how many points of the schedule have been served
+
+    def count(self):
+        """The commitments that stand against the bound on the count: those taken for the start that stands."""
+        return len(self.known) - self.earlier
 
     def reached(self, policy):
         """The bounds of the whole intake that leave no room for one more commitment."""
-        return [name for name, used in (('total_bytes', self.bytes), ('total_count', len(self.known)))
+        return [name for name, used in (('total_bytes', self.bytes), ('total_count', self.count()))
                 if used >= policy[name]]
 
 
@@ -221,7 +245,7 @@ class Aggregator:
         self.lock = threading.Lock()
         self.view = None           # what the loop last read from the chain
         self.intakes = {}          # epoch number -> Intake
-        self.advanced = set()      # epochs for whose start this aggregator has sent advance()
+        self.advanced = {}         # epoch number -> the advance() this aggregator sent for its start
         self.told = set()
 
     # ------------------------------------------------------------------ reads
@@ -237,10 +261,10 @@ class Aggregator:
     def look(self):
         """The latest epoch as the mine reports it, with the block the answer is from."""
         (answer,), block = self.read([('latest()', [], [], LATEST)])
-        number, _, start, commit_deadline, _, state, due = answer
+        number, seed, start, commit_deadline, _, state, due = answer
         start_block = number and self.read([('epoch(uint256)', ['uint256'], [number],
                                              ['uint64'] + ['uint256'] * 9)])[0][0][0]
-        return dict(number=number, start=start, commit_deadline=commit_deadline, state=state, due=due,
+        return dict(number=number, seed=seed, start=start, commit_deadline=commit_deadline, state=state, due=due,
                     start_block=start_block, block_number=block.block_number,
                     block_timestamp=block.block_timestamp)
 
@@ -343,7 +367,7 @@ class Aggregator:
             if policy['named_payee_required'] and payee != policy['payee']:
                 raise Refused('relayer_declined', 'this aggregator requires to be named as payee', **said,
                               payee=policy['payee'])
-            intake = self.intakes.setdefault(number, Intake(number))
+            intake = self.intakes.setdefault(number, Intake(number, started(view)))
             if commitment in intake.known:
                 raise Refused('duplicate', 'this aggregator already holds the commitment', **said,
                               identifier=as_hex(commitment))
@@ -351,7 +375,7 @@ class Aggregator:
                 raise Refused('relayer_limit_reached', 'this source has reached the number of commitments taken '
                               'from one source for an epoch', **said, limit='per_source',
                               per_source=policy['per_source'])
-            if len(intake.known) >= policy['total_count']:
+            if intake.count() >= policy['total_count']:
                 raise Refused('intake_full', 'the intake of the epoch has reached its count', **said,
                               limit='total_count')
             if intake.bytes + len(body) > policy['total_bytes']:
@@ -395,17 +419,36 @@ class Aggregator:
             self.view = view
             for number in [number for number in self.intakes if number < view['number'] - 1]:
                 del self.intakes[number]
+            held = self.intakes.get(view['number'])
+            if held is not None and replaced(held.start, started(view)):
+                # The epoch has another start than the one the commitments were taken for, so another seed. A
+                # miner's commitment for the old seed proves nothing and it sends another: what was taken
+                # before does not stand against the bounds any more. The lists already taken are still posted
+                # again when the chain no longer shows them, since a commitment cannot be checked here.
+                held.by_source, held.bytes, held.earlier = {}, 0, len(held.known)
+                say('start_replaced', epoch=view['number'], earlier=held.earlier,
+                    detail='the epoch has another start than the one its commitments were taken for; they no '
+                           'longer count against the bounds of the intake')
+            if held is not None:
+                held.start = started(view)
         number = view['number']
         if view['due'] == START_EPOCH:
             # A recording that would have to start the epoch is refused and undone: the start is sent first,
             # by itself, and the recording follows in a later block.
-            if self.policy['starts_epochs'] and number + 1 not in self.advanced:
-                if self.send('advance', selector('advance()'), epoch=number + 1) is not None:
-                    self.advanced.add(number + 1)
+            if self.policy['starts_epochs']:
+                earlier = self.advanced.get(number + 1)
+                # While the chain or the node still shows the advance() sent for this start, none is sent in
+                # its place. One that neither shows (dropped, or in a block that was replaced) is sent again.
+                if earlier is None or self.outcome(earlier) is None:
+                    sent = self.send('advance', selector('advance()'), epoch=number + 1)
+                    self.advanced.pop(number + 1, None)
+                    if sent is not None and (sent.receipt is None or sent.receipt['status'] == '0x1'):
+                        self.advanced[number + 1] = sent.transaction
             return
         intake = self.intakes.get(number)
         if intake is None or not self.open(view) or view['block_number'] <= view['start_block']:
             return
+        self.settle(intake)
         self.confirm(intake)
         with self.lock:
             points = self.points(view)
@@ -435,12 +478,45 @@ class Aggregator:
                 with self.lock:
                     batch.root = batch.transaction = batch.block_number = None
 
+    def outcome(self, transaction):
+        """What the chain shows of a transaction sent earlier: its receipt; 'pending' while the node shows the
+        transaction and no receipt; None when it shows neither, so that nothing stands in the way of another."""
+        receipt = self.rpc('eth_getTransactionReceipt', [transaction])
+        if receipt is not None:
+            return receipt
+        return 'pending' if self.rpc('eth_getTransactionByHash', [transaction]) is not None else None
+
+    def settle(self, intake):
+        """Read what became of every list that was sent and not yet seen on the chain."""
+        for batch in intake.batches:
+            if batch.transaction is None or batch.block_number is not None:
+                continue
+            outcome = self.outcome(batch.transaction)
+            if outcome == 'pending':
+                continue
+            if outcome is not None and outcome['status'] == '0x1':
+                self.posted(intake, batch, outcome)
+                continue
+            say('posting_gone', epoch=intake.number, root=None, transaction=batch.transaction,
+                detail='the node shows no such transaction; the list is posted again' if outcome is None
+                else 'the chain refused the transaction; the list is posted again')
+            with self.lock:
+                batch.transaction = None
+
     def post(self, intake, batch):
         data = selector('recordLeaves(uint256,bytes32[])') + encode(['uint256', 'bytes32[]'],
                                                                     [intake.number, batch.commitments])
-        receipt = self.send('record_leaves', data, epoch=intake.number, commitments=len(batch.commitments))
-        if receipt is None or receipt['status'] != '0x1':
+        sent = self.send('record_leaves', data, epoch=intake.number, commitments=len(batch.commitments))
+        if sent is None:
             return
+        if sent.receipt is None:
+            # Handed to the node, outcome unknown: held by its hash, and not sent again while the node shows it.
+            with self.lock:
+                batch.transaction = sent.transaction
+        elif sent.receipt['status'] == '0x1':
+            self.posted(intake, batch, sent.receipt)
+
+    def posted(self, intake, batch, receipt):
         root = next((log['topics'][2] for log in receipt['logs']
                      if log['topics'][0] == as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))), None)
         with self.lock:
@@ -449,9 +525,18 @@ class Aggregator:
         say('posted', epoch=intake.number, root=root, commitments=len(batch.commitments),
             transaction=batch.transaction, block_number=batch.block_number)
 
+    def not_sent(self, action, error, said):
+        reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
+        reason = reason if type(reason) is str else '0x'
+        code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'unavailable')
+        if self.once(action, said.get('epoch'), code):
+            say('not_sent', action=action, code=code, sent=NOTHING_SENT, detail=str(error)[:200], **said)
+
     def send(self, action, data, **said):
-        """Send one transaction to the mine and wait for it. Returns its receipt; None when nothing was sent or
-        the chain does not show it. A call the chain would refuse is not sent."""
+        """Send one transaction to the mine and wait for it. Returns None when nothing was sent: a call the chain
+        would refuse is not sent. Otherwise a `Sent` with the transaction's hash, and its receipt if the chain
+        showed one in time. From the moment the bytes are handed to the node the answer is never "nothing sent":
+        a hand-over that fails on the way, or a receipt that cannot be read, leaves the outcome unknown."""
         sender, rpc = self.account.address, self.rpc
         try:
             gas = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': as_hex(data)}, 'pending']), 16)
@@ -459,25 +544,33 @@ class Aggregator:
                 to=bytes.fromhex(self.mine[2:]), data=as_hex(data), value=0, chainId=self.settings.chain_id,
                 nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
                 gas=gas * 5 // 4 + 100_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
-            transaction = rpc('eth_sendRawTransaction', [as_hex(signed.raw_transaction)])
         except (RpcError, OSError) as error:
-            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-            reason = reason if type(reason) is str else '0x'
-            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'unavailable')
-            if self.once(action, said.get('epoch'), code):
-                say('not_sent', action=action, code=code, sent=NOTHING_SENT, detail=str(error)[:200], **said)
+            self.not_sent(action, error, said)
             return None
+        transaction = as_hex(signed.hash)        # known here, whatever becomes of the node's answer
+        try:
+            rpc('eth_sendRawTransaction', [as_hex(signed.raw_transaction)])
+        except RpcError as error:
+            self.not_sent(action, error, said)   # the node answered, and refused the transaction
+            return None
+        except OSError as error:
+            say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
+                sent=SENT_UNKNOWN, detail=f'no answer to the hand-over: {error}'[:200], **said)
+            return Sent(transaction)
         end = time.time() + self.args.receipt_seconds
         while time.time() < end:
-            receipt = rpc('eth_getTransactionReceipt', [transaction])
+            try:
+                receipt = rpc('eth_getTransactionReceipt', [transaction])
+            except (RpcError, OSError):
+                receipt = None
             if receipt is not None:
                 say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
                     code='executed' if receipt['status'] == '0x1' else 'refused_on_chain', sent=SENT_KNOWN, **said)
-                return receipt
+                return Sent(transaction, receipt)
             time.sleep(self.args.poll_seconds)
         say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
             sent=SENT_UNKNOWN, **said)
-        return None
+        return Sent(transaction)
 
     # ------------------------------------------------------------------ serving
 
@@ -485,6 +578,24 @@ class Aggregator:
         aggregator = self
 
         class Handler(BaseHTTPRequestHandler):
+            timeout = REQUEST_SECONDS      # of the socket: a connection that sends nothing does not hold a thread
+
+            def local(self):
+                """Refuse a request a miner on this machine would not make: one that names another host (a
+                name made to resolve to this machine), or one sent by a page in a browser, which carries an
+                `Origin`."""
+                try:
+                    host = urlsplit('//' + (self.headers.get('Host') or '')).hostname
+                except ValueError:
+                    host = None
+                field = 'origin' if self.headers.get('Origin') is not None else None if host in LOCAL_HOSTS else 'host'
+                if field is None:
+                    return True
+                self.answer(dict(code='invalid_field', sent=NOTHING_SENT, field=field,
+                                 detail='this aggregator answers a program on this machine that names it by a '
+                                        'loopback address, and no page in a browser'), 403)
+                return False
+
             def answer(self, body, status=200):
                 reply = json.dumps(body).encode()
                 self.send_response(status)
@@ -494,6 +605,8 @@ class Aggregator:
                 self.wfile.write(reply)
 
             def do_GET(self):
+                if not self.local():
+                    return
                 try:
                     parts = self.path.strip('/').split('/')
                     if parts == ['terms']:
@@ -506,13 +619,29 @@ class Aggregator:
                 self.answer(dict(code='invalid_field', sent=NOTHING_SENT, field='path'), 404)
 
             def do_POST(self):
+                self.close_connection = True
+                if not self.local():
+                    return
                 try:
                     if self.path.rstrip('/') != '/commitments':
                         return self.answer(dict(code='invalid_field', sent=NOTHING_SENT, field='path'), 404)
-                    length = int(self.headers.get('Content-Length') or 0)
+                    kind = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower()
+                    if kind != 'application/json':
+                        # A page in a browser can send any other body to another origin without asking first.
+                        raise Refused('invalid_field', 'a submission declares Content-Type: application/json',
+                                      field='content-type')
+                    declared = (self.headers.get('Content-Length') or '').strip()
+                    if not declared.isascii() or not declared.isdigit() or len(declared) > 8:
+                        raise Refused('invalid_field', 'Content-Length is a whole number in decimal digits',
+                                      field='content-length')
+                    length = int(declared)
                     if length > LARGEST_BODY:
                         raise Refused('invalid_field', f'a submission is at most {LARGEST_BODY} bytes', field='body')
-                    answer = aggregator.submit(self.rfile.read(length), self.client_address[0])
+                    try:
+                        body = self.rfile.read(length)
+                    except OSError:
+                        return                   # the body did not come in time; the connection is closed
+                    answer = aggregator.submit(body, self.client_address[0])
                 except Refused as refusal:
                     answer = refusal.fields
                 say('submission', source=self.client_address[0],
@@ -522,7 +651,23 @@ class Aggregator:
             def log_message(self, *args):
                 pass
 
-        server = ThreadingHTTPServer((LISTEN_ON, self.args.port), Handler)
+        class Server(ThreadingHTTPServer):
+            """At most MOST_CONNECTIONS at one time; one more is closed unanswered."""
+            daemon_threads = True
+            slots = threading.BoundedSemaphore(MOST_CONNECTIONS)
+
+            def process_request(self, request, client_address):
+                if not self.slots.acquire(blocking=False):
+                    return self.shutdown_request(request)
+                super().process_request(request, client_address)
+
+            def process_request_thread(self, request, client_address):
+                try:
+                    super().process_request_thread(request, client_address)
+                finally:
+                    self.slots.release()
+
+        server = Server((LISTEN_ON, self.args.port), Handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         return server
 
@@ -546,6 +691,19 @@ class Aggregator:
         finally:
             server.shutdown()
             server.server_close()
+
+
+def started(view):
+    """Which start of its epoch a view shows: the starting block, the starting time and the seed."""
+    return view.get('start_block'), view.get('start'), view.get('seed')
+
+
+def replaced(held, shown):
+    """Whether `shown` is another start than `held`. A seed that was waiting and is now fixed is the same
+    start; another starting block or time, or a fixed seed that changed or is waiting again, is not."""
+    if held is None:
+        return False
+    return held[:2] != shown[:2] or (held[2] not in (None, bytes(32)) and held[2] != shown[2])
 
 
 def path_in(commitments, position):

@@ -51,13 +51,26 @@ LONGEST_PATH = 24
 FALLBACK_CUTOFF_SECONDS = 300      # docs/specs/prrp/relayer-and-services.md, section 9
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """An aggregator that answers with a redirect is not followed anywhere: the answer counts as none."""
+
+    def redirect_request(self, request, fp, code, msg, headers, newurl):
+        return None
+
+
+# The connection goes to the address the URL names and nowhere else: no proxy from the environment
+# (http_proxy and the like would send a loopback call to another machine) and no redirect.
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+LARGEST_ANSWER = 1 << 20           # bytes of an aggregator's answer that are read
+
+
 def ask(url, path, body=None):
     """One call to an aggregator; its JSON answer, or a refusal `unavailable` made here when none came."""
     request = urllib.request.Request(url.rstrip('/') + path, data=None if body is None else json.dumps(body).encode(),
                                      headers={'Content-Type': 'application/json'})
     try:
-        with urllib.request.urlopen(request, timeout=5) as reply:
-            answer = json.loads(reply.read())
+        with DIRECT.open(request, timeout=5) as reply:
+            answer = json.loads(reply.read(LARGEST_ANSWER))
     except (OSError, ValueError, urllib.error.URLError) as error:
         return dict(code='unavailable', sent='nothing_sent', detail=f'no answer: {type(error).__name__}')
     return answer if type(answer) is dict else dict(code='unavailable', sent='nothing_sent', detail='not an object')

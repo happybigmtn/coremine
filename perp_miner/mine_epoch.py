@@ -96,6 +96,29 @@ def selector(signature):
     return keccak(text=signature)[:4]
 
 
+def private_directory(path):
+    """Make the directory for saved values one that only this user can enter, or refuse it.
+
+    A saved value gives the result by squaring, so before the commitment deadline the file is as secret as the
+    result: another account that reads it can commit with its own payee and prove first. The directory is made
+    with mode 0700. One that exists and that another account can enter, or that this user does not own, is
+    refused; a file in it that others can read is closed to them. The computing program is started with a
+    umask that makes its file 0600.
+    """
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    status = os.stat(path)
+    if status.st_uid != os.getuid() or status.st_mode & 0o077:
+        raise Refused('invalid_field', f'{path} can be entered by another account or is not this user\'s: the '
+                      'saved values in it give the result, so the directory must be this user\'s with mode 0700',
+                      field='dir', mode=oct(status.st_mode & 0o777))
+    for entry in os.scandir(path):
+        if entry.is_file(follow_symlinks=False) and entry.stat(follow_symlinks=False).st_mode & 0o077:
+            os.chmod(entry.path, 0o600)
+
+
+PRIVATE_UMASK = 0o077      # of the computing program: the file of saved values is made 0600
+
+
 def as_hex(data):
     return '0x' + bytes(data).hex()
 
@@ -238,9 +261,9 @@ class Run:
 
     def compute(self, number, seed):
         """Compute and commit: the computing program's steps are printed as it prints them. Returns its `result`."""
-        os.makedirs(self.args.dir, exist_ok=True)
+        private_directory(self.args.dir)
         process = subprocess.Popen([str(self.args.computer), 'run', *self.statement(number, seed)],
-                                   stdout=subprocess.PIPE, text=True)
+                                   stdout=subprocess.PIPE, text=True, umask=PRIVATE_UMASK)
         result = None
         for line in process.stdout:
             step = json.loads(line)
@@ -267,7 +290,7 @@ class Run:
         done = subprocess.run([str(self.args.computer), 'prove', *self.statement(number, seed),
                                '--commit-deadline', str(commit_deadline),
                                '--settled-blocks', str(self.settings.settled.blocks), *reports, *trusted],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, umask=PRIVATE_UMASK)
         steps = {step['step']: step for step in map(json.loads, done.stdout.splitlines())}
         if 'failed' in steps:
             raise Refused('unavailable', f'the computing program failed: {steps["failed"]["what"]}')
@@ -275,9 +298,15 @@ class Run:
 
     # ------------------------------------------------------------------ transactions of the sending key
 
-    def send(self, action, signature, types=(), values=()):
-        """Send one transaction to the mine and wait for it. Returns its receipt; None when the chain no longer
-        shows it. A call the chain would refuse is not sent: the run ends with the mine's reason."""
+    def send(self, action, signature, types=(), values=(), until=None):
+        """Send one transaction to the mine and wait for it. Returns its receipt; None when the chain has not
+        shown one, and then the outcome is unknown and `self.unconfirmed` holds the transaction's hash. A call
+        the chain would refuse is not sent: the run ends with the mine's reason.
+
+        The receipt is waited for `--receipt-seconds`; when none has come the program says so, as sent with an
+        unknown outcome, and goes on waiting until the clock reaches `until`, the deadline after which the
+        transaction is of no use. A hand-over to which no answer came is not "nothing sent": the endpoint may
+        hold the transaction, which is then waited for by the hash computed here."""
         data = as_hex(selector(signature) + encode(list(types), list(values)))
         sender, rpc = self.account.address, self.rpcs[0]
         try:
@@ -291,27 +320,48 @@ class Run:
             to=bytes.fromhex(self.mine[2:]), data=data, value=0, chainId=self.settings.chain_id,
             nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
             gas=2 * gas + 200_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
-        raw, transaction, problems = as_hex(signed.raw_transaction), None, []
+        raw, transaction, problems, no_answer = as_hex(signed.raw_transaction), None, [], False
         for endpoint in self.rpcs:      # the first endpoint that takes it
             try:
                 transaction = endpoint('eth_sendRawTransaction', [raw])
                 break
-            except (RpcError, OSError) as error:
+            except RpcError as error:   # the endpoint answered, and refused it
+                problems.append(str(error))
+            except OSError as error:    # no answer: the endpoint may hold it
+                no_answer = True
                 problems.append(str(error))
         if transaction is None:
-            raise Refused('unavailable', f'no endpoint took the transaction: {problems}', action=action)
-        end = self.clock() + self.args.receipt_seconds
-        while self.clock() < end:
-            receipt = rpc('eth_getTransactionReceipt', [transaction])
+            if not no_answer:
+                raise Refused('unavailable', f'no endpoint took the transaction: {problems}', action=action)
+            transaction = as_hex(signed.hash)
+        self.unconfirmed = None
+        end, told = self.clock() + self.args.receipt_seconds, False
+        while True:
+            try:
+                receipt = rpc('eth_getTransactionReceipt', [transaction])
+            except (RpcError, OSError):
+                receipt = None
             if receipt is not None:
                 executed = receipt['status'] == '0x1'
                 say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
                     code='executed' if executed else 'refused_on_chain', sent='sent_known')
                 return receipt
+            now = self.clock()
+            if now >= end and not told:
+                told = True
+                say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
+                    sent='sent_unknown', waited_for_until=until)
+            if now >= max(end, until or 0):
+                break
             self.pause()
-        say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
-            sent='sent_unknown')
+        self.unconfirmed = transaction
         return None
+
+    def unknown(self, what):
+        """The refusal that ends a run whose last transaction the chain has not shown: sent, outcome unknown."""
+        return Refused('sent_unconfirmed', f'{what}, and the chain has shown no receipt of the transaction that '
+                       'was sent for it: its outcome is not known', sent='sent_unknown',
+                       transaction=self.unconfirmed)
 
     # ------------------------------------------------------------------ starting an epoch and fixing its seed
 
@@ -396,10 +446,12 @@ class Run:
                  bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], self.tip, self.payee,
                  *membership)
         del released
-        self.send('prove', f'prove({PROOF})', [PROOF], [proof])
+        receipt = self.send('prove', f'prove({PROOF})', [PROOF], [proof], until=proof_deadline)
         state, tip, paid_to = self.call('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
                                         ['uint8', 'uint256', 'address'])
         if state == 0:
+            if receipt is None:
+                raise self.unknown('the mine holds no verified claim for the recipient')
             raise Refused('proof_invalid', 'the mine holds no verified claim for the recipient', sent='sent_known')
         say('proved', epoch=number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
 
@@ -419,6 +471,8 @@ class Run:
              ['uint8', 'uint256', 'address']),
             ('balanceOf(address)', ['address'], [self.recipient], ['uint256'], self.token)])[0]
         if state != 2:
+            if receipt is None:
+                raise self.unknown('the reward is not collected')
             raise Refused('refused_on_chain', 'the reward is not collected', sent='sent_known')
         say('collected', epoch=number, recipient=self.recipient, reward=str(reward),
             tip_paid=str(paid[0]) if paid else None, recipient_balance=str(balance))
@@ -426,13 +480,15 @@ class Run:
     def commit(self, number, identity, result, commit_deadline):
         """Put the commitment on the chain and confirm it is there. Returns how a proof names it: whether it is
         under a root, the root, the position and the path; or AGAIN when the seed changed meanwhile."""
-        self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
-                  [number, bytes.fromhex(result['commitment'][2:])])
+        receipt = self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
+                            [number, bytes.fromhex(result['commitment'][2:])], until=commit_deadline)
         recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
                               [number, bytes.fromhex(result['commitment'][2:])], ['bool'])
         if not recorded:
             if self.seed_changed(number, identity, result):
                 return AGAIN
+            if receipt is None:
+                raise self.unknown('the commitment is not on the chain')
             raise Refused('commitment_missing', 'the commitment is not on the chain', sent='sent_known')
         say('committed', epoch=number, commitment=result['commitment'], tip=str(self.tip), payee=self.payee,
             under_root=False)
