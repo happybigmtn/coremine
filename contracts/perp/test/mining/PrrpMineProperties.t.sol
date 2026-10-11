@@ -14,8 +14,9 @@ import {miningVm} from "./MiningVm.sol";
 ///    seeded epochs rises by exactly one when it is; no repeated call changes either.
 ///
 /// A sequence is 96 steps drawn from one fuzzed number. A step moves time, moves the block
-/// number, starts the next epoch, fixes a seed (of the latest epoch or of any epoch number), or
-/// sends the mine arbitrary call data; every call comes from a different address. After each
+/// number, sends `advance()` (which starts the next epoch or fixes the waiting seed), records a
+/// commitment or a root for any epoch number (which run advance first), or sends the mine
+/// arbitrary call data; every call comes from a different address. After each
 /// step the test compares the mine with what it recorded before the step. The rules are restated
 /// here from the specification's wording, with literal test values.
 ///
@@ -107,14 +108,24 @@ contract PrrpMinePropertiesTest {
             } else if (kind == 6) {
                 vm.roll(miningVm.getBlockNumber() + amount % 300);
             } else if (kind < 10) {
-                vm.prank(caller);
-                (bool started,) = address(mine).call(abi.encodeCall(PrrpMine.startNextEpoch, ()));
+                _advance(caller);
                 // One starting block in six has a hash the node returns as zero.
-                if (started) miningVm.setBlockhash(miningVm.getBlockNumber(), amount % 6 == 0 ? bytes32(0) : bytes32(r | 1));
-            } else if (kind < 14) {
-                _fix(caller, knownEpochs);
+                if (mine.latestEpoch() != knownEpochs) {
+                    miningVm.setBlockhash(miningVm.getBlockNumber(), amount % 6 == 0 ? bytes32(0) : bytes32(r | 1));
+                }
+            } else if (kind < 13) {
+                _advance(caller);
+            } else if (kind == 13) {
+                vm.prank(caller);
+                (bool ok,) = address(mine).call(
+                    abi.encodeCall(PrrpMine.recordCommitment, (amount % (knownEpochs + 2), bytes32(r)))
+                );
+                ok;
             } else if (kind == 14) {
-                _fix(caller, amount % (knownEpochs + 2));
+                vm.prank(caller);
+                (bool ok,) =
+                    address(mine).call(abi.encodeCall(PrrpMine.recordRoot, (amount % (knownEpochs + 2), bytes32(r))));
+                ok;
             } else {
                 vm.prank(caller);
                 (bool ok,) = address(mine).call(abi.encodePacked(bytes4(uint32(amount)), r, amount));
@@ -125,12 +136,12 @@ contract PrrpMinePropertiesTest {
         }
     }
 
-    function _fix(address caller, uint256 number) internal {
-        if (knownSeed[number] != bytes32(0)) reachedRepeats++;
+    function _advance(address caller) internal {
+        if (knownSeed[knownEpochs] != bytes32(0)) reachedRepeats++;
         vm.prank(caller);
-        (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.fixSeed, (number)));
-        // Property 5: a repeated call for a seeded epoch succeeds.
-        if (knownSeed[number] != bytes32(0)) require(ok, "a repeated call for a seeded epoch succeeds");
+        (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+        // Property 5: a repeated call for a seeded epoch succeeds. So does every other advance.
+        require(ok, "advance succeeds whatever there is to do");
     }
 
     function _checkAgainstThePreviousStep() internal {
@@ -185,6 +196,7 @@ contract PrrpMinePropertiesTest {
         }
 
         require(newlySeeded <= 1, "one seed at most in a step");
+        require(newlySeeded + (epochs - knownEpochs) <= 1, "a start and a seed in one call");
         require(mine.seededCount() == knownCount + newlySeeded, "the count rises by one exactly when a seed is fixed");
         require(mine.seededCount() == seeded, "the count is the number of epochs with a seed");
         knownEpochs = epochs;

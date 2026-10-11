@@ -95,16 +95,16 @@ contract PrrpMineTest {
 
     // ------------------------------------------------------------------ starting
 
-    function testAStartBeforeTheEarliestStartIsRefused() public {
+    function testAdvanceBeforeTheEarliestStartStartsNothing() public {
         vm.warp(T0 - 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.BeforeEarliestStart.selector, T0 - 1, T0));
         vm.prank(ANYONE);
-        mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.Nothing, "nothing is due before t0");
+        require(mine.latestEpoch() == 0, "no epoch started");
     }
 
     function testAnyoneCanStartEpochOneFromTheEarliestStart() public {
         vm.prank(ANYONE);
-        require(mine.startNextEpoch() == 1, "the first epoch is number 1");
+        require(_start() == 1, "the first epoch is number 1");
         require(mine.latestEpoch() == 1, "one epoch started");
 
         PrrpMine.Epoch memory epoch = mine.epoch(1);
@@ -116,7 +116,7 @@ contract PrrpMineTest {
 
     function testTheStartIsAnnouncedWithItsBlockAndDeadlines() public {
         miningVm.recordLogs();
-        mine.startNextEpoch();
+        mine.advance();
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
         require(logs.length == 1 && logs[0].emitter == address(mine), "one event from the mine");
         require(logs[0].topics[0] == keccak256("EpochStarted(uint256,uint256,uint256,uint256,uint256)"), "EpochStarted");
@@ -127,25 +127,26 @@ contract PrrpMineTest {
         );
     }
 
-    function testAStartWhileThePreviousWorkWindowIsOpenIsRefused() public {
+    function testNoEpochStartsWhileThePreviousWorkWindowIsOpen() public {
         _startAndFixSeed(HASH_ONE);
 
         vm.warp(T0 + 999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.WorkWindowOpen.selector, 1, T0 + 1000));
         vm.prank(SOMEONE_ELSE);
-        mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.Nothing, "nothing is due in the work window");
+        require(mine.latestEpoch() == 1, "epoch 2 has not started");
 
         vm.warp(T0 + 1000);
         vm.prank(SOMEONE_ELSE);
-        require(mine.startNextEpoch() == 2, "epoch 2 starts at the commitment deadline of epoch 1");
+        require(_start() == 2, "epoch 2 starts at the commitment deadline of epoch 1");
     }
 
-    function testAStartWhileThePreviousSeedCanStillBeFixedIsRefused() public {
-        mine.startNextEpoch();
+    function testNoEpochStartsWhileThePreviousSeedCanStillBeFixed() public {
+        _start();
+        miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 256);
         vm.warp(T0 + 999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.WorkWindowOpen.selector, 1, T0 + 1000));
-        mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.FixSeed, "the waiting seed is fixed and nothing else");
+        require(mine.latestEpoch() == 1, "epoch 2 has not started");
     }
 
     function testDeadlinesAreSetAtTheStartAndALateStartOfTheNextEpochLeavesThemUnchanged() public {
@@ -154,7 +155,7 @@ contract PrrpMineTest {
         // Epoch 2 is started 700 seconds after the commitment deadline of epoch 1.
         vm.warp(T0 + 1700);
         vm.roll(FIRST_BLOCK + 40);
-        mine.startNextEpoch();
+        _start();
 
         PrrpMine.Epoch memory first = mine.epoch(1);
         require(first.start == T0, "start of epoch 1 unchanged");
@@ -170,7 +171,7 @@ contract PrrpMineTest {
         // Nothing later moves them either.
         vm.warp(T0 + 9000);
         vm.roll(FIRST_BLOCK + 900);
-        mine.startNextEpoch();
+        _start();
         second = mine.epoch(2);
         require(second.commitDeadline == T0 + 2700 && second.proofDeadline == T0 + 3700, "deadlines of epoch 2 fixed");
     }
@@ -178,11 +179,11 @@ contract PrrpMineTest {
     // ------------------------------------------------------------------ the seed
 
     function testTheFirstSeedIsThePublishedVector() public {
-        mine.startNextEpoch();
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 1);
         vm.prank(ANYONE);
-        mine.fixSeed(1);
+        _fix();
 
         // vectors.json, epochs[0]: chain 31337, this mine address, epoch 1, starting-block hash HASH_ONE.
         PrrpMine.Epoch memory first = mine.epoch(1);
@@ -215,103 +216,90 @@ contract PrrpMineTest {
         require(second.digest == DIGEST_TWO, "published initial digest of epoch 2");
     }
 
-    function testFixingIsRefusedInTheStartingBlock() public {
-        mine.startNextEpoch();
+    function testNoSeedIsFixedInTheStartingBlock() public {
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
-        mine.fixSeed(1);
+        require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do in the starting block");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed in the starting block");
     }
 
-    function testFixingIsAcceptedInTheLastSecondBeforeTheCommitmentDeadlineAndRefusedAtIt() public {
-        mine.startNextEpoch();
+    function testTheSeedIsFixedInTheLastSecondBeforeTheCommitmentDeadlineAndNotAtIt() public {
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 1);
 
         uint256 beforeDeadline = miningVm.snapshotState();
         vm.warp(T0 + 999);
-        mine.fixSeed(1);
+        _fix();
         require(mine.epoch(1).seed == SEED_ONE, "fixed one second before the commitment deadline");
         miningVm.revertToState(beforeDeadline);
 
         vm.warp(T0 + 1000);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 1 is void: advance starts epoch 2 instead");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed at the commitment deadline");
     }
 
-    function testFixingIsAcceptedInTheLastBlockThatReadsTheHashAndRefusedInTheNext() public {
-        mine.startNextEpoch();
+    function testTheSeedIsFixedInTheLastBlockThatReadsTheHashAndNotInTheNext() public {
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
 
         uint256 early = miningVm.snapshotState();
         vm.roll(FIRST_BLOCK + 256);
-        mine.fixSeed(1);
+        _fix();
         require(mine.epoch(1).seed == SEED_ONE, "fixed 256 blocks after the starting block");
         miningVm.revertToState(early);
 
         vm.roll(FIRST_BLOCK + 257);
         require(blockhash(FIRST_BLOCK) == bytes32(0), "the local node no longer returns the starting block's hash");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 1 is void: advance starts epoch 2 instead");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed once the hash is gone");
     }
 
-    function testAZeroBlockHashIsRefused() public {
-        mine.startNextEpoch();
+    function testAZeroBlockHashFixesNoSeed() public {
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, bytes32(0));
         vm.roll(FIRST_BLOCK + 1);
         require(blockhash(FIRST_BLOCK) == bytes32(0), "the node returns a zero hash for the starting block");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.StartingBlockHashZero.selector, 1));
-        mine.fixSeed(1);
+        require(mine.advance() == PrrpMine.Step.Nothing, "advance does nothing and does not fail");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed from a zero hash");
-    }
-
-    function testFixingASeedForAnEpochNotStartedIsRefused() public {
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochNotStarted.selector, 1));
-        mine.fixSeed(1);
-        mine.startNextEpoch();
-        vm.roll(FIRST_BLOCK + 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochNotStarted.selector, 2));
-        mine.fixSeed(2);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochNotStarted.selector, 0));
-        mine.fixSeed(0);
     }
 
     // ------------------------------------------------------------------ void epochs
 
     function testAnEpochWhoseSeedIsNeverFixedIsVoidAndAcceptsNoSeedAfterwards() public {
-        mine.startNextEpoch();
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 2);
         vm.warp(T0 + 1000);
 
         require(mine.stateOf(1) == PrrpMine.State.Void, "void at the commitment deadline");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
+        // Advance does not fix the void epoch's seed, though the hash is still readable: it
+        // starts epoch 2.
+        require(_start() == 2, "epoch 2 starts");
+        require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed for the void epoch");
 
-        // Still void, and still refused, long after: also once epoch 2 exists.
+        // Still void long after, whatever advance does for later epochs.
         vm.warp(T0 + 5000);
-        mine.startNextEpoch();
         vm.roll(FIRST_BLOCK + 3);
+        require(_start() == 3, "epoch 3 starts");
+        vm.roll(FIRST_BLOCK + 4);
+        mine.advance();
         require(mine.stateOf(1) == PrrpMine.State.Void, "void for good");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
         require(mine.epoch(1).seed == bytes32(0), "a void epoch has no seed");
     }
 
     function testAVoidEpochLetsTheNextEpochStartAtOnce() public {
-        mine.startNextEpoch();
+        _start();
         // 257 blocks pass in five seconds: the hash is gone long before the commitment deadline.
         vm.roll(FIRST_BLOCK + 256);
         vm.warp(T0 + 5);
-        require(!mine.canStartNext(), "not void yet: the next epoch cannot start");
+        require(!_startIsDue(), "not void yet: the next epoch cannot start");
         vm.roll(FIRST_BLOCK + 257);
         require(mine.stateOf(1) == PrrpMine.State.Void, "void once the hash is gone");
-        require(mine.canStartNext(), "the next epoch can start");
+        require(_startIsDue(), "the next epoch can start");
 
         vm.prank(ANYONE);
-        require(mine.startNextEpoch() == 2, "epoch 2 starts 995 seconds before epoch 1's commitment deadline");
+        require(_start() == 2, "epoch 2 starts 995 seconds before epoch 1's commitment deadline");
         PrrpMine.Epoch memory second = mine.epoch(2);
         require(second.start == T0 + 5 && second.commitDeadline == T0 + 1005, "epoch 2 has its own window");
 
@@ -319,7 +307,7 @@ contract PrrpMineTest {
         // Reference model: seed(mine, 2, zero, initial_digest(mine, 0), HASH_TWO).
         miningVm.setBlockhash(FIRST_BLOCK + 257, HASH_TWO);
         vm.roll(FIRST_BLOCK + 258);
-        mine.fixSeed(2);
+        _fix();
         require(
             mine.epoch(2).seed == 0x1a869ceb20e96185b349d7a42f9de02948b1b31ea453f5f390d4ee3d3ff455d8,
             "seed of epoch 2 after a void epoch 1"
@@ -329,7 +317,7 @@ contract PrrpMineTest {
     function testAHaltLongerThanTheWorkWindowVoidsTheEpochThoughFewBlocksPassed() public {
         _startAndFixSeed(HASH_ONE);
         vm.warp(T0 + 1000);
-        mine.startNextEpoch();
+        _start();
         uint256 startBlock = miningVm.getBlockNumber();
         miningVm.setBlockhash(startBlock, HASH_TWO);
 
@@ -339,18 +327,17 @@ contract PrrpMineTest {
         vm.warp(T0 + 2200);
         require(blockhash(startBlock) == HASH_TWO, "the starting block's hash is still readable");
         require(mine.stateOf(2) == PrrpMine.State.Void, "void: the commitment deadline passed during the halt");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 2));
-        mine.fixSeed(2);
-        require(mine.seededCount() == 1, "the void epoch is not counted");
 
-        // Epoch 3 copies, at its start, the seed and digest of epoch 1, the last seeded epoch.
-        require(mine.startNextEpoch() == 3, "epoch 3 starts");
+        // Advance starts epoch 3 and leaves the void epoch without a seed. Epoch 3 copies, at its
+        // start, the seed and digest of epoch 1, the last seeded epoch.
+        require(_start() == 3, "epoch 3 starts");
+        require(mine.epoch(2).seed == bytes32(0) && mine.seededCount() == 1, "the void epoch is not counted");
         PrrpMine.Epoch memory third = mine.epoch(3);
         require(third.prevSeed == SEED_ONE, "previous seed copied from epoch 1");
         require(third.prevDigest == DIGEST_ONE, "previous digest copied from epoch 1");
         miningVm.setBlockhash(startBlock + 3, HASH_TWO);
         vm.roll(startBlock + 4);
-        mine.fixSeed(3);
+        _fix();
         // Reference model: seed(mine, 3, SEED_ONE, initial_digest(mine, 1), HASH_TWO).
         require(
             mine.epoch(3).seed == 0xb2599e5e11fa621501237d64e3295e8b179af46a693dba0f761fa4985297e8e0,
@@ -369,7 +356,7 @@ contract PrrpMineTest {
     }
 
     function testAnEpochWithoutASeedIsSeedPendingUntilEitherLimitAndVoidFromIt() public {
-        mine.startNextEpoch();
+        _start();
         // The starting block itself.
         _expectLatest(1, bytes32(0), T0, T0 + 1000, T0 + 2000, PrrpMine.State.SeedPending, false);
 
@@ -412,7 +399,7 @@ contract PrrpMineTest {
     function testTheReadFollowsTheLatestEpochWhileAnEarlierOneIsStillInItsProofWindow() public {
         _startAndFixSeed(HASH_ONE);
         vm.warp(T0 + 1000);
-        mine.startNextEpoch();
+        _start();
         _expectLatest(2, bytes32(0), T0 + 1000, T0 + 2000, T0 + 3000, PrrpMine.State.SeedPending, false);
         require(mine.stateOf(1) == PrrpMine.State.ProofWindow, "epoch 1 is in its proof window");
         require(mine.stateOf(3) == PrrpMine.State.NotStarted, "epoch 3 is not started");
@@ -421,14 +408,14 @@ contract PrrpMineTest {
     // ------------------------------------------------------------------ the count of seeded epochs
 
     function testTheCountRisesByExactlyOneWhenASeedIsFirstFixed() public {
-        mine.startNextEpoch();
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 1);
         require(mine.seededCount() == 0, "nothing seeded yet");
 
         miningVm.recordLogs();
         vm.prank(ANYONE);
-        mine.fixSeed(1);
+        mine.advance();
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
 
         require(mine.seededCount() == 1, "one seeded epoch");
@@ -443,21 +430,22 @@ contract PrrpMineTest {
         require(mine.seededCount() == 2, "two seeded epochs");
     }
 
-    function testASecondAndAHundredthCallToFixTheSameSeedSucceedAndChangeNothing() public {
+    function testASecondAndAHundredthAdvanceForASeededEpochSucceedAndChangeNothing() public {
         _startAndFixSeed(HASH_ONE);
         bytes32 stored = keccak256(abi.encode(mine.epoch(1)));
 
         for (uint256 call = 2; call <= 100; call++) {
-            // Later blocks, later times and other block hashes make no difference: the calls run
-            // through the work window (to call 33), the proof window (to call 66) and after it.
+            // Later blocks, later times and other block hashes make no difference. The calls run
+            // through the work window, in which advance has nothing else to do; from the
+            // commitment deadline on it starts epoch 2, which the next test covers.
             miningVm.setBlockhash(FIRST_BLOCK, bytes32(call));
             vm.roll(FIRST_BLOCK + call * 2);
-            vm.warp(T0 + call * 30);
+            vm.warp(T0 + call * 9);
 
             miningVm.recordLogs();
             miningVm.record();
             vm.prank(address(uint160(0xC000 + call)));
-            mine.fixSeed(1);
+            require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do");
             (, bytes32[] memory written) = miningVm.accesses(address(mine));
 
             require(written.length == 0, "a repeated call writes no storage");
@@ -469,16 +457,20 @@ contract PrrpMineTest {
         require(mine.latestEpoch() == 1, "still one epoch");
     }
 
-    function testARepeatedCallForAnEarlierSeededEpochChangesNothingOnceLaterEpochsExist() public {
+    function testFurtherAdvancesChangeNoSeededEpochOnceLaterEpochsExist() public {
         _startAndFixSeed(HASH_ONE);
         vm.warp(T0 + 1000);
         _startAndFixSeed(HASH_TWO);
         bytes32 second = keccak256(abi.encode(mine.epoch(2)));
 
+        // Were either seed computed again, these hashes would give other ones.
+        miningVm.setBlockhash(FIRST_BLOCK, HASH_TWO);
+        miningVm.setBlockhash(FIRST_BLOCK + 1, HASH_ONE);
+        vm.roll(FIRST_BLOCK + 9);
         miningVm.recordLogs();
         miningVm.record();
-        mine.fixSeed(1);
-        mine.fixSeed(2);
+        mine.advance();
+        mine.advance();
         (, bytes32[] memory written) = miningVm.accesses(address(mine));
 
         require(written.length == 0 && miningVm.getRecordedLogs().length == 0, "nothing written, nothing emitted");
@@ -487,24 +479,23 @@ contract PrrpMineTest {
     }
 
     function testAVoidEpochNeverAddsToTheCount() public {
-        mine.startNextEpoch();
+        _start();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
         vm.roll(FIRST_BLOCK + 1);
         vm.warp(T0 + 1000);
-
-        for (uint256 attempt = 0; attempt < 5; attempt++) {
-            vm.roll(FIRST_BLOCK + 2 + attempt);
-            vm.warp(T0 + 1000 + attempt * 700);
-            vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-            mine.fixSeed(1);
-            require(mine.seededCount() == 0, "a void epoch is not counted");
-        }
+        require(mine.stateOf(1) == PrrpMine.State.Void && mine.seededCount() == 0, "a void epoch is not counted");
 
         _startAndFixSeed(HASH_TWO);
         require(mine.seededCount() == 1, "only the seeded epoch is counted");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
-        require(mine.seededCount() == 1, "the void epoch still is not");
+
+        // The void epoch's starting block still has a readable hash, and no later call uses it.
+        for (uint256 attempt = 0; attempt < 5; attempt++) {
+            vm.roll(FIRST_BLOCK + 3 + attempt);
+            vm.warp(T0 + 1000 + attempt * 200);
+            mine.advance();
+            require(mine.epoch(1).seed == bytes32(0), "the void epoch has no seed");
+            require(mine.seededCount() == 1, "the void epoch still is not counted");
+        }
     }
 
     // ------------------------------------------------------------------ helpers
@@ -512,10 +503,27 @@ contract PrrpMineTest {
     /// Start the next epoch in the current block, give that block the hash `startingBlockHash`,
     /// move one block on and fix the seed. Time does not move.
     function _startAndFixSeed(bytes32 startingBlockHash) internal returns (uint256 number) {
-        number = mine.startNextEpoch();
+        number = _start();
         miningVm.setBlockhash(miningVm.getBlockNumber(), startingBlockHash);
         vm.roll(miningVm.getBlockNumber() + 1);
-        mine.fixSeed(number);
+        _fix();
+    }
+
+    /// Send `advance()` where a start is due, and return the number of the epoch it started.
+    function _start() internal returns (uint256 number) {
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        return mine.latestEpoch();
+    }
+
+    /// Send `advance()` where the latest epoch's seed is waiting.
+    function _fix() internal {
+        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
+    }
+
+    /// Whether advance would start the next epoch in the executing block.
+    function _startIsDue() internal view returns (bool) {
+        (,,,,,, PrrpMine.Step due) = mine.latest();
+        return due == PrrpMine.Step.StartEpoch;
     }
 
     struct Latest {
@@ -525,7 +533,7 @@ contract PrrpMineTest {
         uint256 commitDeadline;
         uint256 proofDeadline;
         PrrpMine.State state;
-        bool nextCanStart;
+        PrrpMine.Step due;
     }
 
     function _expectLatest(
@@ -538,7 +546,7 @@ contract PrrpMineTest {
         bool nextCanStart
     ) internal view {
         Latest memory read;
-        (read.number, read.seed, read.start, read.commitDeadline, read.proofDeadline, read.state, read.nextCanStart) =
+        (read.number, read.seed, read.start, read.commitDeadline, read.proofDeadline, read.state, read.due) =
             mine.latest();
         require(read.number == number, "latest: number");
         require(read.seed == seed, "latest: seed");
@@ -546,8 +554,8 @@ contract PrrpMineTest {
         require(read.commitDeadline == commitDeadline, "latest: commitment deadline");
         require(read.proofDeadline == proofDeadline, "latest: proof deadline");
         require(read.state == state, "latest: state");
-        require(read.nextCanStart == nextCanStart, "latest: whether the next epoch can start");
+        require((read.due == PrrpMine.Step.StartEpoch) == nextCanStart, "latest: whether the next epoch can start");
         require(mine.stateOf(number) == state, "stateOf agrees");
-        require(mine.canStartNext() == nextCanStart, "canStartNext agrees");
+        require(_startIsDue() == nextCanStart, "the read of what is due agrees");
     }
 }

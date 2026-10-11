@@ -162,34 +162,36 @@ contract PrrpMineChainLayerTest {
     // ------------------------------------------------------------------ block reference and hash
 
     function testAnEpochsStartingBlockIsTheLayersReference() public {
-        mine.startNextEpoch();
+        mine.advance();
         require(mine.epoch(1).startBlock == 9_000_000, "the layer's reference, not the node's block 500");
     }
 
     function testTheSeedFollowsTheLayersHashOfTheLayersReference() public {
-        mine.startNextEpoch();
+        mine.advance();
         // The node's own number does not move and the node's own hashes are other values.
         miningVm.setBlockhash(NODE_BLOCK - 1, HASH_TWO);
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
         mine.setLayerReference(LAYER_BLOCK + 1);
 
-        mine.fixSeed(1);
+        mine.advance();
         require(mine.epoch(1).seed == SEED_ONE, "the published seed for the hash the layer gave");
         require(mine.seededCount() == 1, "counted");
     }
 
     function testTheSeedIsNotAvailableWhileTheLayersReferenceHasNotMoved() public {
-        mine.startNextEpoch();
+        mine.advance();
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
         vm.roll(NODE_BLOCK + 5);
         miningVm.setBlockhash(NODE_BLOCK, HASH_ONE);
 
+        require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do in the layer's starting block");
+        require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed");
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
-        mine.fixSeed(1);
+        mine.recordCommitment(1, bytes32(uint256(1)));
     }
 
     function testAnEpochIsVoidWhenTheLayersReferenceHasMovedPastTheReadableHashes() public {
-        mine.startNextEpoch();
+        mine.advance();
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
 
         // 256 of the layer's blocks later the seed can still be fixed, however far the node's
@@ -203,17 +205,19 @@ contract PrrpMineChainLayerTest {
         mine.setLayerReference(LAYER_BLOCK + 257);
         require(mine.stateOf(1) == PrrpMine.State.Void, "void at 257 layer blocks");
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
-        mine.fixSeed(1);
+        mine.recordCommitment(1, bytes32(uint256(1)));
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 2 instead of fixing a seed");
+        require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed for the void epoch");
     }
 
-    function testAZeroHashFromTheLayerIsRefusedWhateverTheNodeWouldAnswer() public {
-        mine.startNextEpoch();
+    function testAZeroHashFromTheLayerFixesNoSeedWhateverTheNodeWouldAnswer() public {
+        mine.advance();
         vm.roll(NODE_BLOCK + 1);
         miningVm.setBlockhash(NODE_BLOCK, HASH_ONE);
         mine.setLayerReference(LAYER_BLOCK + 1);
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.StartingBlockHashZero.selector, 1));
-        mine.fixSeed(1);
+        require(mine.advance() == PrrpMine.Step.Nothing, "advance fixes nothing and does not fail");
+        require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed from the layer's zero hash");
     }
 
     // ------------------------------------------------------------------ the mine's own constants

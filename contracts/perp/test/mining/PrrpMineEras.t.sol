@@ -113,8 +113,6 @@ contract PrrpMineErasTest {
         PrrpMine.Epoch memory stored = mine.epoch(void_);
         require(stored.seed == bytes32(0) && stored.budget == B, "the void epoch keeps its budget and has no seed");
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, void_));
-        mine.fixSeed(void_);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, void_));
         mine.recordCommitment(void_, bytes32(uint256(1)));
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, void_));
         mine.recordRoot(void_, bytes32(uint256(1)));
@@ -131,7 +129,8 @@ contract PrrpMineErasTest {
         require(mine.stateOf(void_) == PrrpMine.State.Void, "void once the hash can no longer be read");
 
         // The next epoch starts at once, inside the void epoch's work window.
-        uint256 after_ = mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        uint256 after_ = mine.latestEpoch();
         require(mine.epoch(after_).budget == HALF_B, "the budget the void epoch would have had");
         require(mine.currentEra() == 1, "still the first era");
         _fixSeed(after_);
@@ -153,20 +152,20 @@ contract PrrpMineErasTest {
 
     // ------------------------------------------------------------------ repeated calls
 
-    function testAHundredCallsToFixOneSeedCountOnceAndLeaveTheEraWhereItWas() public {
+    function testAHundredAdvancesForOneSeededEpochCountItOnceAndLeaveTheEraWhereItWas() public {
         // An era of one seeded epoch: a call that counted again would move the era at once.
         mine = _mine(B, 1);
         uint256 number = _startNext();
         _fixSeed(number);
         require(mine.seededCount() == 1 && mine.currentEra() == 1, "one seeded epoch, the first era");
 
-        // The calls run through the work window (to call 33), the proof window (to call 66) and
-        // after it, each from another address in another block.
+        // The calls run through the work window, each from another address in another block.
+        // From the commitment deadline on advance starts the next epoch, as below.
         for (uint256 call = 2; call <= 100; call++) {
             vm.roll(miningVm.getBlockNumber() + 1);
-            vm.warp(T0 + call * 30);
+            vm.warp(T0 + call * 9);
             vm.prank(address(uint160(0xC000 + call)));
-            mine.fixSeed(number);
+            require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do for a seeded epoch");
             require(mine.seededCount() == 1, "the count stays at one");
             require(mine.currentEra() == 1, "the era read is unchanged by a repeat");
             require(!mine.emissionEnded(), "and so is the report that emission has ended");
@@ -211,11 +210,11 @@ contract PrrpMineErasTest {
         }
         require(mine.currentEra() == 3, "two halvings have happened");
 
-        // Long after every window has closed, and after repeated calls for every epoch.
+        // Long after every window has closed, and after further calls.
         vm.warp(T0 + 1_000_000);
         vm.roll(miningVm.getBlockNumber() + 10_000);
         for (uint256 number = 1; number <= 7; number++) {
-            if (number != 3) mine.fixSeed(number);
+            mine.advance();
             require(mine.stateOf(number) == (number == 3 ? PrrpMine.State.Void : PrrpMine.State.Final), "final or void");
             require(mine.epoch(number).budget == expected[number - 1], "unchanged once final");
         }
@@ -418,14 +417,16 @@ contract PrrpMineErasTest {
         uint256 latest = mine.latestEpoch();
         if (latest != 0) vm.warp(mine.epoch(latest).commitDeadline);
         vm.roll(miningVm.getBlockNumber() + 1);
-        return mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        return mine.latestEpoch();
     }
 
     /// Give the starting block of the latest epoch a hash, move one block on and fix the seed.
     function _fixSeed(uint256 number) internal {
+        require(number == mine.latestEpoch(), "only the latest epoch can receive a seed");
         miningVm.setBlockhash(miningVm.getBlockNumber(), keccak256(abi.encode("starting block", number)));
         vm.roll(miningVm.getBlockNumber() + 1);
-        mine.fixSeed(number);
+        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
     }
 
     /// One field of every row of a section of the vector file, in the file's order. The section's
