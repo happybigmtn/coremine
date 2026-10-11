@@ -51,6 +51,8 @@ LATEST = ['uint256', 'bytes32', 'uint256', 'uint256', 'uint256', 'uint8', 'uint8
 EPOCH = ['uint64', 'uint64', 'uint256', 'uint256', 'bytes32', 'bytes32', 'bytes32', 'bytes32', 'uint256', 'uint256']
 PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
 EPOCH_STARTED = keccak(text='EpochStarted(uint256,uint256,uint256,uint256,uint256)')
+COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
+NOT_UNDER_A_ROOT = (False, bytes(32), 0, [])     # how a proof names a commitment recorded directly
 
 # The mine's refusals by the code of docs/specs/prrp/interfaces.md, section 4.
 REFUSALS = {keccak(text=signature)[:4]: code for signature, code in {
@@ -125,6 +127,7 @@ class Run:
         except (ComparisonError, ChainViewError, OSError) as error:
             raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
         self.rpcs = [http_rpc(endpoint.url) for endpoint in self.settings.endpoints]
+        self.tip, self.payee = 0, ZERO_ADDRESS     # the terms inside the commitment: no relayer, so no tip
         self.started = None       # the epoch this program started itself, whose seed it then fixes
         self.seed_sent = None     # the epoch for which it has sent that second advance
         self.waits = {}           # (what for, epoch) -> this machine's clock when the derived wait is over
@@ -229,7 +232,7 @@ class Run:
         return ['--chain-id', str(self.settings.chain_id), '--mine', self.mine, '--modulus', fixed['modulus'],
                 '--squarings', str(fixed['squarings']), '--rounds', str(fixed['rounds']), '--epoch', str(number),
                 '--seed', seed, '--recipient', self.recipient, '--dir', str(self.args.dir),
-                '--tip', '0', '--payee', ZERO_ADDRESS,
+                '--tip', str(self.tip), '--payee', self.payee,
                 *(['--spacing', str(self.args.spacing)] if self.args.spacing else []),
                 *(['--digit-bits', str(self.args.digit_bits)] if self.args.digit_bits else [])]
 
@@ -375,15 +378,9 @@ class Run:
         result = self.compute(number, identity['seed'])
         if self.seed_changed(number, identity, result):
             return AGAIN
-        self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
-                  [number, bytes.fromhex(result['commitment'][2:])])
-        recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
-                              [number, bytes.fromhex(result['commitment'][2:])], ['bool'])
-        if not recorded:
-            if self.seed_changed(number, identity, result):
-                return AGAIN
-            raise Refused('commitment_missing', 'the commitment is not on the chain', sent='sent_known')
-        say('committed', epoch=number, commitment=result['commitment'], tip='0', payee=ZERO_ADDRESS)
+        membership = self.commit(number, identity, result, commit_deadline)
+        if membership is AGAIN:
+            return AGAIN
 
         released = self.release(number, identity, commit_deadline, proof_deadline)
         # When the next epoch's start is due it is sent as advance(), never carried by a single prove,
@@ -396,8 +393,8 @@ class Run:
         if self.seed_changed(number, identity, result):
             return AGAIN
         proof = (number, self.recipient, bytes.fromhex(released['release']['y'][2:]),
-                 bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], 0, ZERO_ADDRESS, False,
-                 bytes(32), 0, [])
+                 bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], self.tip, self.payee,
+                 *membership)
         del released
         self.send('prove', f'prove({PROOF})', [PROOF], [proof])
         state, tip, paid_to = self.call('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
@@ -414,15 +411,32 @@ class Run:
             self.waiting('epoch_not_final', 'next_block', 'the proof deadline has not passed',
                          try_again_at=proof_deadline)
             self.pause()
-        self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
+        receipt = self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
+        paid = [decode(['uint256', 'uint256', 'address', 'address'], bytes.fromhex(log['data'][2:]))[1]
+                for log in (receipt or {}).get('logs', ()) if bytes.fromhex(log['topics'][0][2:]) == COLLECTED]
         (state, _, _), (balance,) = self.read([
             ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
              ['uint8', 'uint256', 'address']),
             ('balanceOf(address)', ['address'], [self.recipient], ['uint256'], self.token)])[0]
         if state != 2:
             raise Refused('refused_on_chain', 'the reward is not collected', sent='sent_known')
-        say('collected', epoch=number, recipient=self.recipient, reward=str(reward), tip_paid='0',
-            recipient_balance=str(balance))
+        say('collected', epoch=number, recipient=self.recipient, reward=str(reward),
+            tip_paid=str(paid[0]) if paid else None, recipient_balance=str(balance))
+
+    def commit(self, number, identity, result, commit_deadline):
+        """Put the commitment on the chain and confirm it is there. Returns how a proof names it: whether it is
+        under a root, the root, the position and the path; or AGAIN when the seed changed meanwhile."""
+        self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
+                  [number, bytes.fromhex(result['commitment'][2:])])
+        recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
+                              [number, bytes.fromhex(result['commitment'][2:])], ['bool'])
+        if not recorded:
+            if self.seed_changed(number, identity, result):
+                return AGAIN
+            raise Refused('commitment_missing', 'the commitment is not on the chain', sent='sent_known')
+        say('committed', epoch=number, commitment=result['commitment'], tip=str(self.tip), payee=self.payee,
+            under_root=False)
+        return NOT_UNDER_A_ROOT
 
     def seed_changed(self, number, identity, result):
         """Check the starting block and the seed against the chain again. If either changed, say so and discard
