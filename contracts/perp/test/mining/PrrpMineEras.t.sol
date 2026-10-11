@@ -2,6 +2,7 @@
 pragma solidity ^0.8.30;
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {MineThatCreatesNoToken} from "./TokenlessMine.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
 
@@ -292,7 +293,7 @@ contract PrrpMineErasTest {
     }
 
     function testTheBudgetAndTheEraAreDefinedForEveryCountOfSeededEpochs() public {
-        mine = _mine(type(uint256).max, 1);
+        mine = _mineWithoutAToken(type(uint256).max, 1);
         uint256[5] memory counts = [uint256(255), 256, 257, 1 << 128, type(uint256).max - 1];
         for (uint256 i = 0; i < counts.length; i++) {
             _setSeededCount(counts[i]);
@@ -301,7 +302,7 @@ contract PrrpMineErasTest {
             require(mine.epoch(_startNext()).budget == 0, "an epoch starts and stores zero");
         }
         // An era longer than any count: everything is the first era.
-        mine = _mine(B, type(uint256).max);
+        mine = _mineWithoutAToken(B, type(uint256).max);
         _setSeededCount(type(uint256).max - 1);
         require(mine.currentEra() == 1 && !mine.emissionEnded(), "the first era");
         require(mine.epoch(_startNext()).budget == B, "at the first budget");
@@ -309,7 +310,7 @@ contract PrrpMineErasTest {
 
     function testAnEraLengthOfZeroIsRefused() public {
         vm.expectRevert(PrrpMine.ZeroEraLength.selector);
-        new PrrpMine(modulus, T, W, P, B, 0, R, T0);
+        new PrrpMine(modulus, T, W, P, B, 0, R, T0, bytes32(0));
     }
 
     // ------------------------------------------------------------------ the published vectors
@@ -408,7 +409,14 @@ contract PrrpMineErasTest {
     // ------------------------------------------------------------------ helpers
 
     function _mine(uint256 firstBudget, uint256 eraLength) internal returns (PrrpMine) {
-        return new PrrpMine(modulus, T, W, P, firstBudget, eraLength, R, T0);
+        return new PrrpMine(modulus, T, W, P, firstBudget, eraLength, R, T0, bytes32(0));
+    }
+
+    /// A mine with a first budget or an era length beyond what the token's schedule can sum. The
+    /// token refuses such a schedule, and the mine's constructor creates the token, so these two
+    /// values are reached only on a mine built without it (`MineThatCreatesNoToken`).
+    function _mineWithoutAToken(uint256 firstBudget, uint256 eraLength) internal returns (PrrpMine) {
+        return new MineThatCreatesNoToken(modulus, [T, W, P, firstBudget, eraLength, R, T0]);
     }
 
     /// Move to the commitment deadline of the latest epoch and start the next one there, in a

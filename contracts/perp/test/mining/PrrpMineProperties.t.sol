@@ -53,7 +53,7 @@ contract PrrpMinePropertiesTest {
     function setUp() public {
         vm.chainId(31337);
         modulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
-        mine = new PrrpMine(modulus, T, W, P, B, H, R, T0);
+        mine = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         codeAtStart = address(mine).codehash;
         vm.roll(500);
         vm.warp(T0 - 100);

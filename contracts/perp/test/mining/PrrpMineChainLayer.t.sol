@@ -3,6 +3,7 @@ pragma solidity ^0.8.30;
 
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
 
@@ -13,7 +14,7 @@ contract MineOnASettableLayer is PrrpMine {
     mapping(uint256 blockReference => bytes32) private _layerHashes;
 
     constructor(bytes memory modulus_, uint256[7] memory values)
-        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6])
+        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6], bytes32(0))
     {}
 
     function setLayerReference(uint256 blockReference) external {
@@ -37,9 +38,13 @@ contract MineOnASettableLayer is PrrpMine {
 /// set, and every constant of the exchange left as the chain layer has it, which is not set.
 /// The approved configuration is the test values below with the test modulus; a test on that
 /// modulus never validates the setup assumption.
+///
+/// It creates no token. The token the mine's constructor creates is checked against its own
+/// approved configuration, which this stand-in cannot set from here, and on a public chain
+/// nothing is approved for it; what is tested here is what the mine itself requires.
 contract MineWithItsOwnConstantsSet is PrrpMine {
     constructor(bytes memory modulus_, uint256[7] memory values)
-        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6])
+        PrrpMine(modulus_, values[0], values[1], values[2], values[3], values[4], values[5], values[6], bytes32(0))
     {}
 
     function _approvedConfiguration(bytes32 contractName) internal pure override returns (bytes32) {
@@ -54,9 +59,15 @@ contract MineWithItsOwnConstantsSet is PrrpMine {
                 uint256(41_666_666666666666666666),
                 uint256(3),
                 uint256(8),
-                uint256(1_000_000)
+                uint256(1_000_000),
+                // the airdrop root, the ninth constructor value
+                bytes32(0)
             )
         );
+    }
+
+    function _createToken(uint256, uint256, uint256, uint256, bytes32) internal pure override returns (PrrpToken) {
+        return PrrpToken(address(0));
     }
 
     function _miningItemMinGas() internal pure virtual override returns (uint256) {

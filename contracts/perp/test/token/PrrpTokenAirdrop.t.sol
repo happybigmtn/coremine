@@ -43,7 +43,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         _readLists();
         vm.roll(FIRST_BLOCK);
         vm.warp(T0);
-        mine = new PrrpMine(vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n"), 1000, W, 1000, B, H, 8, T0);
+        mine = new PrrpMine(vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n"), 1000, W, 1000, B, H, 8, T0, bytes32(0));
     }
 
     // ------------------------------------------------------------------ a valid claim
