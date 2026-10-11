@@ -1,0 +1,11 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -1208,7 +1208,7 @@
+         // The executing block is not later than the starting block.
+         if (_blockReference() <= stored.startBlock) return (Step.Nothing, bytes32(0), false, reason);
+         bool usable;
+-        (usable, startingBlockHash, reason) = _readBlockHash(stored.startBlock);
++        (usable, startingBlockHash, reason) = _readBlockHash(stored.startBlock - 1);
+         if (!usable) return (Step.Nothing, bytes32(0), true, reason);
+         return (Step.FixSeed, startingBlockHash, false, reason);
+     }
