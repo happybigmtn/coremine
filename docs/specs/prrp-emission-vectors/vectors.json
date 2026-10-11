@@ -1,0 +1,1561 @@
+{
+ "format": "prrp-emission-vectors-v1",
+ "warning": "ARTIFICIAL INPUTS. Every address, holding, sibling and time in this file was made up for it. These vectors check that two implementations compute the same numbers and bytes. They say nothing about the real airdrop list, the snapshot or any deployment, and nothing about the real modulus, which this file does not use.",
+ "specification": "docs/specs/prrp/token-and-mining.md, sections 1.2, 1.3, 1.4, 3.3, 3.7 and 6",
+ "description": "docs/specs/prrp-emission-vectors/README.md",
+ "first_part": "docs/specs/perp-mining-vectors/vectors.json (format perp-mining-vectors-v1), unchanged",
+ "encodings": "every 0x string is bytes, most significant byte first; every amount of base units (B, budget, ceiling, reward, uncreated, held, amount and the like) is a decimal string; times, counts, places, eras, W, H and positions are JSON numbers, all below 2^53",
+ "refusal_reasons": "the names under \"refused\" are the reference model's own, not a contract's codes",
+ "constants": {
+  "base_units_per_prrp": "1000000000000000000",
+  "B": "41666666666666666666666",
+  "W": 3600,
+  "H": 3500,
+  "H_rehearsal": 72,
+  "last_era": 76,
+  "mined_ceiling": "291666666666666666666536000",
+  "airdrop_ceiling": "15350877192982456140344000",
+  "largest_supply": "307017543859649122806880000"
+ },
+ "eras": [
+  {
+   "era": 1,
+   "budget": "41666666666666666666666",
+   "created_in_era_at_most": "145833333333333333333331000",
+   "created_by_its_end": "145833333333333333333331000"
+  },
+  {
+   "era": 2,
+   "budget": "20833333333333333333333",
+   "created_in_era_at_most": "72916666666666666666665500",
+   "created_by_its_end": "218749999999999999999996500"
+  },
+  {
+   "era": 3,
+   "budget": "10416666666666666666666",
+   "created_in_era_at_most": "36458333333333333333331000",
+   "created_by_its_end": "255208333333333333333327500"
+  },
+  {
+   "era": 4,
+   "budget": "5208333333333333333333",
+   "created_in_era_at_most": "18229166666666666666665500",
+   "created_by_its_end": "273437499999999999999993000"
+  },
+  {
+   "era": 5,
+   "budget": "2604166666666666666666",
+   "created_in_era_at_most": "9114583333333333333331000",
+   "created_by_its_end": "282552083333333333333324000"
+  },
+  {
+   "era": 6,
+   "budget": "1302083333333333333333",
+   "created_in_era_at_most": "4557291666666666666665500",
+   "created_by_its_end": "287109374999999999999989500"
+  },
+  {
+   "era": 7,
+   "budget": "651041666666666666666",
+   "created_in_era_at_most": "2278645833333333333331000",
+   "created_by_its_end": "289388020833333333333320500"
+  },
+  {
+   "era": 8,
+   "budget": "325520833333333333333",
+   "created_in_era_at_most": "1139322916666666666665500",
+   "created_by_its_end": "290527343749999999999986000"
+  },
+  {
+   "era": 9,
+   "budget": "162760416666666666666",
+   "created_in_era_at_most": "569661458333333333331000",
+   "created_by_its_end": "291097005208333333333317000"
+  },
+  {
+   "era": 10,
+   "budget": "81380208333333333333",
+   "created_in_era_at_most": "284830729166666666665500",
+   "created_by_its_end": "291381835937499999999982500"
+  },
+  {
+   "era": 11,
+   "budget": "40690104166666666666",
+   "created_in_era_at_most": "142415364583333333331000",
+   "created_by_its_end": "291524251302083333333313500"
+  },
+  {
+   "era": 12,
+   "budget": "20345052083333333333",
+   "created_in_era_at_most": "71207682291666666665500",
+   "created_by_its_end": "291595458984374999999979000"
+  },
+  {
+   "era": 13,
+   "budget": "10172526041666666666",
+   "created_in_era_at_most": "35603841145833333331000",
+   "created_by_its_end": "291631062825520833333310000"
+  },
+  {
+   "era": 14,
+   "budget": "5086263020833333333",
+   "created_in_era_at_most": "17801920572916666665500",
+   "created_by_its_end": "291648864746093749999975500"
+  },
+  {
+   "era": 15,
+   "budget": "2543131510416666666",
+   "created_in_era_at_most": "8900960286458333331000",
+   "created_by_its_end": "291657765706380208333306500"
+  },
+  {
+   "era": 16,
+   "budget": "1271565755208333333",
+   "created_in_era_at_most": "4450480143229166665500",
+   "created_by_its_end": "291662216186523437499972000"
+  },
+  {
+   "era": 17,
+   "budget": "635782877604166666",
+   "created_in_era_at_most": "2225240071614583331000",
+   "created_by_its_end": "291664441426595052083303000"
+  },
+  {
+   "era": 18,
+   "budget": "317891438802083333",
+   "created_in_era_at_most": "1112620035807291665500",
+   "created_by_its_end": "291665554046630859374968500"
+  },
+  {
+   "era": 19,
+   "budget": "158945719401041666",
+   "created_in_era_at_most": "556310017903645831000",
+   "created_by_its_end": "291666110356648763020799500"
+  },
+  {
+   "era": 20,
+   "budget": "79472859700520833",
+   "created_in_era_at_most": "278155008951822915500",
+   "created_by_its_end": "291666388511657714843715000"
+  },
+  {
+   "era": 21,
+   "budget": "39736429850260416",
+   "created_in_era_at_most": "139077504475911456000",
+   "created_by_its_end": "291666527589162190755171000"
+  },
+  {
+   "era": 22,
+   "budget": "19868214925130208",
+   "created_in_era_at_most": "69538752237955728000",
+   "created_by_its_end": "291666597127914428710899000"
+  },
+  {
+   "era": 23,
+   "budget": "9934107462565104",
+   "created_in_era_at_most": "34769376118977864000",
+   "created_by_its_end": "291666631897290547688763000"
+  },
+  {
+   "era": 24,
+   "budget": "4967053731282552",
+   "created_in_era_at_most": "17384688059488932000",
+   "created_by_its_end": "291666649281978607177695000"
+  },
+  {
+   "era": 25,
+   "budget": "2483526865641276",
+   "created_in_era_at_most": "8692344029744466000",
+   "created_by_its_end": "291666657974322636922161000"
+  },
+  {
+   "era": 26,
+   "budget": "1241763432820638",
+   "created_in_era_at_most": "4346172014872233000",
+   "created_by_its_end": "291666662320494651794394000"
+  },
+  {
+   "era": 27,
+   "budget": "620881716410319",
+   "created_in_era_at_most": "2173086007436116500",
+   "created_by_its_end": "291666664493580659230510500"
+  },
+  {
+   "era": 28,
+   "budget": "310440858205159",
+   "created_in_era_at_most": "1086543003718056500",
+   "created_by_its_end": "291666665580123662948567000"
+  },
+  {
+   "era": 29,
+   "budget": "155220429102579",
+   "created_in_era_at_most": "543271501859026500",
+   "created_by_its_end": "291666666123395164807593500"
+  },
+  {
+   "era": 30,
+   "budget": "77610214551289",
+   "created_in_era_at_most": "271635750929511500",
+   "created_by_its_end": "291666666395030915737105000"
+  },
+  {
+   "era": 31,
+   "budget": "38805107275644",
+   "created_in_era_at_most": "135817875464754000",
+   "created_by_its_end": "291666666530848791201859000"
+  },
+  {
+   "era": 32,
+   "budget": "19402553637822",
+   "created_in_era_at_most": "67908937732377000",
+   "created_by_its_end": "291666666598757728934236000"
+  },
+  {
+   "era": 33,
+   "budget": "9701276818911",
+   "created_in_era_at_most": "33954468866188500",
+   "created_by_its_end": "291666666632712197800424500"
+  },
+  {
+   "era": 34,
+   "budget": "4850638409455",
+   "created_in_era_at_most": "16977234433092500",
+   "created_by_its_end": "291666666649689432233517000"
+  },
+  {
+   "era": 35,
+   "budget": "2425319204727",
+   "created_in_era_at_most": "8488617216544500",
+   "created_by_its_end": "291666666658178049450061500"
+  },
+  {
+   "era": 36,
+   "budget": "1212659602363",
+   "created_in_era_at_most": "4244308608270500",
+   "created_by_its_end": "291666666662422358058332000"
+  },
+  {
+   "era": 37,
+   "budget": "606329801181",
+   "created_in_era_at_most": "2122154304133500",
+   "created_by_its_end": "291666666664544512362465500"
+  },
+  {
+   "era": 38,
+   "budget": "303164900590",
+   "created_in_era_at_most": "1061077152065000",
+   "created_by_its_end": "291666666665605589514530500"
+  },
+  {
+   "era": 39,
+   "budget": "151582450295",
+   "created_in_era_at_most": "530538576032500",
+   "created_by_its_end": "291666666666136128090563000"
+  },
+  {
+   "era": 40,
+   "budget": "75791225147",
+   "created_in_era_at_most": "265269288014500",
+   "created_by_its_end": "291666666666401397378577500"
+  },
+  {
+   "era": 41,
+   "budget": "37895612573",
+   "created_in_era_at_most": "132634644005500",
+   "created_by_its_end": "291666666666534032022583000"
+  },
+  {
+   "era": 42,
+   "budget": "18947806286",
+   "created_in_era_at_most": "66317322001000",
+   "created_by_its_end": "291666666666600349344584000"
+  },
+  {
+   "era": 43,
+   "budget": "9473903143",
+   "created_in_era_at_most": "33158661000500",
+   "created_by_its_end": "291666666666633508005584500"
+  },
+  {
+   "era": 44,
+   "budget": "4736951571",
+   "created_in_era_at_most": "16579330498500",
+   "created_by_its_end": "291666666666650087336083000"
+  },
+  {
+   "era": 45,
+   "budget": "2368475785",
+   "created_in_era_at_most": "8289665247500",
+   "created_by_its_end": "291666666666658377001330500"
+  },
+  {
+   "era": 46,
+   "budget": "1184237892",
+   "created_in_era_at_most": "4144832622000",
+   "created_by_its_end": "291666666666662521833952500"
+  },
+  {
+   "era": 47,
+   "budget": "592118946",
+   "created_in_era_at_most": "2072416311000",
+   "created_by_its_end": "291666666666664594250263500"
+  },
+  {
+   "era": 48,
+   "budget": "296059473",
+   "created_in_era_at_most": "1036208155500",
+   "created_by_its_end": "291666666666665630458419000"
+  },
+  {
+   "era": 49,
+   "budget": "148029736",
+   "created_in_era_at_most": "518104076000",
+   "created_by_its_end": "291666666666666148562495000"
+  },
+  {
+   "era": 50,
+   "budget": "74014868",
+   "created_in_era_at_most": "259052038000",
+   "created_by_its_end": "291666666666666407614533000"
+  },
+  {
+   "era": 51,
+   "budget": "37007434",
+   "created_in_era_at_most": "129526019000",
+   "created_by_its_end": "291666666666666537140552000"
+  },
+  {
+   "era": 52,
+   "budget": "18503717",
+   "created_in_era_at_most": "64763009500",
+   "created_by_its_end": "291666666666666601903561500"
+  },
+  {
+   "era": 53,
+   "budget": "9251858",
+   "created_in_era_at_most": "32381503000",
+   "created_by_its_end": "291666666666666634285064500"
+  },
+  {
+   "era": 54,
+   "budget": "4625929",
+   "created_in_era_at_most": "16190751500",
+   "created_by_its_end": "291666666666666650475816000"
+  },
+  {
+   "era": 55,
+   "budget": "2312964",
+   "created_in_era_at_most": "8095374000",
+   "created_by_its_end": "291666666666666658571190000"
+  },
+  {
+   "era": 56,
+   "budget": "1156482",
+   "created_in_era_at_most": "4047687000",
+   "created_by_its_end": "291666666666666662618877000"
+  },
+  {
+   "era": 57,
+   "budget": "578241",
+   "created_in_era_at_most": "2023843500",
+   "created_by_its_end": "291666666666666664642720500"
+  },
+  {
+   "era": 58,
+   "budget": "289120",
+   "created_in_era_at_most": "1011920000",
+   "created_by_its_end": "291666666666666665654640500"
+  },
+  {
+   "era": 59,
+   "budget": "144560",
+   "created_in_era_at_most": "505960000",
+   "created_by_its_end": "291666666666666666160600500"
+  },
+  {
+   "era": 60,
+   "budget": "72280",
+   "created_in_era_at_most": "252980000",
+   "created_by_its_end": "291666666666666666413580500"
+  },
+  {
+   "era": 61,
+   "budget": "36140",
+   "created_in_era_at_most": "126490000",
+   "created_by_its_end": "291666666666666666540070500"
+  },
+  {
+   "era": 62,
+   "budget": "18070",
+   "created_in_era_at_most": "63245000",
+   "created_by_its_end": "291666666666666666603315500"
+  },
+  {
+   "era": 63,
+   "budget": "9035",
+   "created_in_era_at_most": "31622500",
+   "created_by_its_end": "291666666666666666634938000"
+  },
+  {
+   "era": 64,
+   "budget": "4517",
+   "created_in_era_at_most": "15809500",
+   "created_by_its_end": "291666666666666666650747500"
+  },
+  {
+   "era": 65,
+   "budget": "2258",
+   "created_in_era_at_most": "7903000",
+   "created_by_its_end": "291666666666666666658650500"
+  },
+  {
+   "era": 66,
+   "budget": "1129",
+   "created_in_era_at_most": "3951500",
+   "created_by_its_end": "291666666666666666662602000"
+  },
+  {
+   "era": 67,
+   "budget": "564",
+   "created_in_era_at_most": "1974000",
+   "created_by_its_end": "291666666666666666664576000"
+  },
+  {
+   "era": 68,
+   "budget": "282",
+   "created_in_era_at_most": "987000",
+   "created_by_its_end": "291666666666666666665563000"
+  },
+  {
+   "era": 69,
+   "budget": "141",
+   "created_in_era_at_most": "493500",
+   "created_by_its_end": "291666666666666666666056500"
+  },
+  {
+   "era": 70,
+   "budget": "70",
+   "created_in_era_at_most": "245000",
+   "created_by_its_end": "291666666666666666666301500"
+  },
+  {
+   "era": 71,
+   "budget": "35",
+   "created_in_era_at_most": "122500",
+   "created_by_its_end": "291666666666666666666424000"
+  },
+  {
+   "era": 72,
+   "budget": "17",
+   "created_in_era_at_most": "59500",
+   "created_by_its_end": "291666666666666666666483500"
+  },
+  {
+   "era": 73,
+   "budget": "8",
+   "created_in_era_at_most": "28000",
+   "created_by_its_end": "291666666666666666666511500"
+  },
+  {
+   "era": 74,
+   "budget": "4",
+   "created_in_era_at_most": "14000",
+   "created_by_its_end": "291666666666666666666525500"
+  },
+  {
+   "era": 75,
+   "budget": "2",
+   "created_in_era_at_most": "7000",
+   "created_by_its_end": "291666666666666666666532500"
+  },
+  {
+   "era": 76,
+   "budget": "1",
+   "created_in_era_at_most": "3500",
+   "created_by_its_end": "291666666666666666666536000"
+  }
+ ],
+ "budgets": [
+  {
+   "name": "era-1-first",
+   "note": "the first seeded epoch",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 0,
+   "place": 1,
+   "era": 1,
+   "budget": "41666666666666666666666"
+  },
+  {
+   "name": "era-1-last",
+   "note": "the last epoch of the first era",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 3499,
+   "place": 3500,
+   "era": 1,
+   "budget": "41666666666666666666666"
+  },
+  {
+   "name": "era-2-first",
+   "note": "the first epoch of the second era: B halved once",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 3500,
+   "place": 3501,
+   "era": 2,
+   "budget": "20833333333333333333333"
+  },
+  {
+   "name": "era-2-last",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 6999,
+   "place": 7000,
+   "era": 2,
+   "budget": "20833333333333333333333"
+  },
+  {
+   "name": "era-3-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 7000,
+   "place": 7001,
+   "era": 3,
+   "budget": "10416666666666666666666"
+  },
+  {
+   "name": "era-4-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 10500,
+   "place": 10501,
+   "era": 4,
+   "budget": "5208333333333333333333"
+  },
+  {
+   "name": "era-5-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 14000,
+   "place": 14001,
+   "era": 5,
+   "budget": "2604166666666666666666"
+  },
+  {
+   "name": "era-5-last",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 17499,
+   "place": 17500,
+   "era": 5,
+   "budget": "2604166666666666666666"
+  },
+  {
+   "name": "era-75-last",
+   "note": "two base units",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 262499,
+   "place": 262500,
+   "era": 75,
+   "budget": "2"
+  },
+  {
+   "name": "era-76-first",
+   "note": "one base unit",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 262500,
+   "place": 262501,
+   "era": 76,
+   "budget": "1"
+  },
+  {
+   "name": "era-76-last",
+   "note": "the last epoch that has a budget",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 265999,
+   "place": 266000,
+   "era": 76,
+   "budget": "1"
+  },
+  {
+   "name": "era-77-first",
+   "note": "zero from the seventy-seventh era on",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 266000,
+   "place": 266001,
+   "era": 77,
+   "budget": "0"
+  },
+  {
+   "name": "era-200",
+   "note": "a halving count far above the width of B",
+   "B": "41666666666666666666666",
+   "H": 3500,
+   "seeded_before": 696506,
+   "place": 696507,
+   "era": 200,
+   "budget": "0"
+  },
+  {
+   "name": "rehearsal-era-1-last",
+   "note": "an era of 72 epochs, the throwaway rehearsal",
+   "B": "41666666666666666666666",
+   "H": 72,
+   "seeded_before": 71,
+   "place": 72,
+   "era": 1,
+   "budget": "41666666666666666666666"
+  },
+  {
+   "name": "rehearsal-era-2-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 72,
+   "seeded_before": 72,
+   "place": 73,
+   "era": 2,
+   "budget": "20833333333333333333333"
+  },
+  {
+   "name": "rehearsal-era-5-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 72,
+   "seeded_before": 288,
+   "place": 289,
+   "era": 5,
+   "budget": "2604166666666666666666"
+  },
+  {
+   "name": "rehearsal-era-76-last",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 72,
+   "seeded_before": 5471,
+   "place": 5472,
+   "era": 76,
+   "budget": "1"
+  },
+  {
+   "name": "rehearsal-era-77-first",
+   "note": "",
+   "B": "41666666666666666666666",
+   "H": 72,
+   "seeded_before": 5472,
+   "place": 5473,
+   "era": 77,
+   "budget": "0"
+  },
+  {
+   "name": "large-budget-era-76-last",
+   "note": "B = 2^200, not a deployment value",
+   "B": "1606938044258990275541962092341162602522202993782792835301376",
+   "H": 72,
+   "seeded_before": 5471,
+   "place": 5472,
+   "era": 76,
+   "budget": "42535295865117307932921825928971026432"
+  },
+  {
+   "name": "large-budget-era-77-first",
+   "note": "B = 2^200: halving 76 times would leave 2^124, and the budget is zero all the same",
+   "B": "1606938044258990275541962092341162602522202993782792835301376",
+   "H": 72,
+   "seeded_before": 5472,
+   "place": 5473,
+   "era": 77,
+   "budget": "0"
+  }
+ ],
+ "reported_era": [
+  {
+   "H": 3500,
+   "seeded_count": 0,
+   "era_reported": 1,
+   "next_epoch_place": 1,
+   "next_epoch_era": 1,
+   "next_epoch_budget": "41666666666666666666666"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 1,
+   "era_reported": 1,
+   "next_epoch_place": 2,
+   "next_epoch_era": 1,
+   "next_epoch_budget": "41666666666666666666666"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 3499,
+   "era_reported": 1,
+   "next_epoch_place": 3500,
+   "next_epoch_era": 1,
+   "next_epoch_budget": "41666666666666666666666"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 3500,
+   "era_reported": 1,
+   "next_epoch_place": 3501,
+   "next_epoch_era": 2,
+   "next_epoch_budget": "20833333333333333333333"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 3501,
+   "era_reported": 2,
+   "next_epoch_place": 3502,
+   "next_epoch_era": 2,
+   "next_epoch_budget": "20833333333333333333333"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 7000,
+   "era_reported": 2,
+   "next_epoch_place": 7001,
+   "next_epoch_era": 3,
+   "next_epoch_budget": "10416666666666666666666"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 7001,
+   "era_reported": 3,
+   "next_epoch_place": 7002,
+   "next_epoch_era": 3,
+   "next_epoch_budget": "10416666666666666666666"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 265999,
+   "era_reported": 76,
+   "next_epoch_place": 266000,
+   "next_epoch_era": 76,
+   "next_epoch_budget": "1"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 266000,
+   "era_reported": 76,
+   "next_epoch_place": 266001,
+   "next_epoch_era": 77,
+   "next_epoch_budget": "0"
+  },
+  {
+   "H": 3500,
+   "seeded_count": 266001,
+   "era_reported": 77,
+   "next_epoch_place": 266002,
+   "next_epoch_era": 77,
+   "next_epoch_budget": "0"
+  },
+  {
+   "H": 72,
+   "seeded_count": 0,
+   "era_reported": 1,
+   "next_epoch_place": 1,
+   "next_epoch_era": 1,
+   "next_epoch_budget": "41666666666666666666666"
+  },
+  {
+   "H": 72,
+   "seeded_count": 72,
+   "era_reported": 1,
+   "next_epoch_place": 73,
+   "next_epoch_era": 2,
+   "next_epoch_budget": "20833333333333333333333"
+  },
+  {
+   "H": 72,
+   "seeded_count": 73,
+   "era_reported": 2,
+   "next_epoch_place": 74,
+   "next_epoch_era": 2,
+   "next_epoch_budget": "20833333333333333333333"
+  },
+  {
+   "H": 72,
+   "seeded_count": 5472,
+   "era_reported": 76,
+   "next_epoch_place": 5473,
+   "next_epoch_era": 77,
+   "next_epoch_budget": "0"
+  },
+  {
+   "H": 72,
+   "seeded_count": 5473,
+   "era_reported": 77,
+   "next_epoch_place": 5474,
+   "next_epoch_era": 77,
+   "next_epoch_budget": "0"
+  }
+ ],
+ "ceilings": [
+  {
+   "name": "long-before-start",
+   "note": "time zero",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 0,
+   "whole_windows": 0,
+   "ceiling": "0"
+  },
+  {
+   "name": "one-second-before-start",
+   "note": "before t0 the ceiling is zero",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1799999999,
+   "whole_windows": 0,
+   "ceiling": "0"
+  },
+  {
+   "name": "at-start",
+   "note": "no whole window has elapsed",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1800000000,
+   "whole_windows": 0,
+   "ceiling": "0"
+  },
+  {
+   "name": "one-second-short-of-a-window",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1800003599,
+   "whole_windows": 0,
+   "ceiling": "0"
+  },
+  {
+   "name": "one-window",
+   "note": "the first slot",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1800003600,
+   "whole_windows": 1,
+   "ceiling": "41666666666666666666666"
+  },
+  {
+   "name": "one-day",
+   "note": "24 slots",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1800086400,
+   "whole_windows": 24,
+   "ceiling": "999999999999999999999984"
+  },
+  {
+   "name": "one-second-short-of-the-first-halving",
+   "note": "3,499 slots",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1812599999,
+   "whole_windows": 3499,
+   "ceiling": "145791666666666666666664334"
+  },
+  {
+   "name": "slots-3499",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1812596400,
+   "whole_windows": 3499,
+   "ceiling": "145791666666666666666664334"
+  },
+  {
+   "name": "slots-3500",
+   "note": "the whole first era",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1812600000,
+   "whole_windows": 3500,
+   "ceiling": "145833333333333333333331000"
+  },
+  {
+   "name": "slots-3501",
+   "note": "one slot of the second era",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1812603600,
+   "whole_windows": 3501,
+   "ceiling": "145854166666666666666664333"
+  },
+  {
+   "name": "slots-6999",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1825196400,
+   "whole_windows": 6999,
+   "ceiling": "218729166666666666666663167"
+  },
+  {
+   "name": "slots-7000",
+   "note": "two whole eras",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1825200000,
+   "whole_windows": 7000,
+   "ceiling": "218749999999999999999996500"
+  },
+  {
+   "name": "slots-7001",
+   "note": "one slot of the third era",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1825203600,
+   "whole_windows": 7001,
+   "ceiling": "218760416666666666666663166"
+  },
+  {
+   "name": "slots-7001-and-a-half",
+   "note": "part of a window adds nothing",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 1825205400,
+   "whole_windows": 7001,
+   "ceiling": "218760416666666666666663166"
+  },
+  {
+   "name": "slots-265999",
+   "note": "one base unit short of the mined ceiling",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 2757596400,
+   "whole_windows": 265999,
+   "ceiling": "291666666666666666666535999"
+  },
+  {
+   "name": "slots-266000",
+   "note": "the end of the seventy-sixth era: the mined ceiling",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 2757600000,
+   "whole_windows": 266000,
+   "ceiling": "291666666666666666666536000"
+  },
+  {
+   "name": "slots-266001",
+   "note": "later slots add nothing",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 2757603600,
+   "whole_windows": 266001,
+   "ceiling": "291666666666666666666536000"
+  },
+  {
+   "name": "a-thousand-years-on",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 3500,
+   "t0": 1800000000,
+   "t": 33336000000,
+   "whole_windows": 8760000,
+   "ceiling": "291666666666666666666536000"
+  },
+  {
+   "name": "rehearsal-slots-72",
+   "note": "an era of 72 slots",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1800259200,
+   "whole_windows": 72,
+   "ceiling": "2999999999999999999999952"
+  },
+  {
+   "name": "rehearsal-slots-73",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1800262800,
+   "whole_windows": 73,
+   "ceiling": "3020833333333333333333285"
+  },
+  {
+   "name": "rehearsal-slots-217",
+   "note": "one slot after the third halving",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1800781200,
+   "whole_windows": 217,
+   "ceiling": "5255208333333333333333213"
+  },
+  {
+   "name": "rehearsal-slots-5472",
+   "note": "everything the rehearsal can mine",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1819699200,
+   "whole_windows": 5472,
+   "ceiling": "5999999999999999999997312"
+  },
+  {
+   "name": "rehearsal-slots-6000",
+   "note": "",
+   "B": "41666666666666666666666",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1821600000,
+   "whole_windows": 6000,
+   "ceiling": "5999999999999999999997312"
+  },
+  {
+   "name": "large-budget-slots-5473",
+   "note": "B = 2^200, not a deployment value: slots of the seventy-seventh era add nothing",
+   "B": "1606938044258990275541962092341162602522202993782792835301376",
+   "W": 3600,
+   "H": 72,
+   "t0": 1800000000,
+   "t": 1819702800,
+   "whole_windows": 5473,
+   "ceiling": "231399078373294599678039478755825126317026060733255282369495040"
+  }
+ ],
+ "rewards": [
+  {
+   "name": "first-era-1-claim",
+   "note": "one verified claim takes the whole budget",
+   "era": 1,
+   "budget": "41666666666666666666666",
+   "count": 1,
+   "reward": "41666666666666666666666",
+   "uncreated": "0",
+   "token_called": true
+  },
+  {
+   "name": "first-era-10-claims",
+   "note": "",
+   "era": 1,
+   "budget": "41666666666666666666666",
+   "count": 10,
+   "reward": "4166666666666666666666",
+   "uncreated": "6",
+   "token_called": true
+  },
+  {
+   "name": "first-era-1000-claims",
+   "note": "666 base units are never created",
+   "era": 1,
+   "budget": "41666666666666666666666",
+   "count": 1000,
+   "reward": "41666666666666666666",
+   "uncreated": "666",
+   "token_called": true
+  },
+  {
+   "name": "first-era-3-claims",
+   "note": "two base units are never created",
+   "era": 1,
+   "budget": "41666666666666666666666",
+   "count": 3,
+   "reward": "13888888888888888888888",
+   "uncreated": "2",
+   "token_called": true
+  },
+  {
+   "name": "second-era-1000-claims",
+   "note": "",
+   "era": 2,
+   "budget": "20833333333333333333333",
+   "count": 1000,
+   "reward": "20833333333333333333",
+   "uncreated": "333",
+   "token_called": true
+  },
+  {
+   "name": "era-67-1000-claims",
+   "note": "the budget is 564 base units, smaller than the count: every claim is marked collected, the token is not called and nothing is created",
+   "era": 67,
+   "budget": "564",
+   "count": 1000,
+   "reward": "0",
+   "uncreated": "564",
+   "token_called": false
+  },
+  {
+   "name": "era-76-2-claims",
+   "note": "a budget of one base unit and two verified claims",
+   "era": 76,
+   "budget": "1",
+   "count": 2,
+   "reward": "0",
+   "uncreated": "1",
+   "token_called": false
+  },
+  {
+   "name": "era-76-1-claim",
+   "note": "the last base unit",
+   "era": 76,
+   "budget": "1",
+   "count": 1,
+   "reward": "1",
+   "uncreated": "0",
+   "token_called": true
+  },
+  {
+   "name": "era-77-1-claim",
+   "note": "a budget of zero",
+   "era": 77,
+   "budget": "0",
+   "count": 1,
+   "reward": "0",
+   "uncreated": "0",
+   "token_called": false
+  }
+ ],
+ "airdrop": {
+  "label": "PRRP-airdrop",
+  "label_bytes": "0x505252502d61697264726f70",
+  "leaf_prefix": "0x00",
+  "inner_prefix": "0x01",
+  "longest_path": 32,
+  "entitlements": {
+   "note": "artificial holders in the order a snapshot might list them, not in address order; the remainder is (ceiling x held) mod total_held, so the fractional remainder is remainder / total_held",
+   "ceiling": "15350877192982456140344000",
+   "total_held": "262000000000000000000",
+   "holders": [
+    {
+     "account": "0x55709d003b8ba74e803f3e7d16629bce6e4d078c",
+     "held": "1000000000000000000",
+     "rounded_down": "58591134324360519619633",
+     "remainder": "154000000000000000000",
+     "left_over_unit": 1,
+     "amount": "58591134324360519619634"
+    },
+    {
+     "account": "0x9a730c3c4feb65d76d3c10d87ac0d90673aeac04",
+     "held": "250000000000000000000",
+     "rounded_down": "14647783581090129904908396",
+     "remainder": "248000000000000000000",
+     "left_over_unit": 1,
+     "amount": "14647783581090129904908397"
+    },
+    {
+     "account": "0x46b188238ee50bb1a2ce75b1a2d2e4db690d706f",
+     "held": "2000000000000000000",
+     "rounded_down": "117182268648721039239267",
+     "remainder": "46000000000000000000",
+     "left_over_unit": 0,
+     "amount": "117182268648721039239267"
+    },
+    {
+     "account": "0x4d1f97259e0405cbf273d1965c4dca065f985ae1",
+     "held": "1000000000000000000",
+     "rounded_down": "58591134324360519619633",
+     "remainder": "154000000000000000000",
+     "left_over_unit": 1,
+     "amount": "58591134324360519619634"
+    },
+    {
+     "account": "0x8dbba1950ddc251a3e8daf57aa600b25ab299e3e",
+     "held": "5000000000000000000",
+     "rounded_down": "292955671621802598098167",
+     "remainder": "246000000000000000000",
+     "left_over_unit": 1,
+     "amount": "292955671621802598098168"
+    },
+    {
+     "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+     "held": "2000000000000000000",
+     "rounded_down": "117182268648721039239267",
+     "remainder": "46000000000000000000",
+     "left_over_unit": 0,
+     "amount": "117182268648721039239267"
+    },
+    {
+     "account": "0x5b811bc0cd362ea39730ef46dc471f3e9afd1634",
+     "held": "1000000000000000000",
+     "rounded_down": "58591134324360519619633",
+     "remainder": "154000000000000000000",
+     "left_over_unit": 0,
+     "amount": "58591134324360519619633"
+    }
+   ],
+   "left_over": 4,
+   "sum": "15350877192982456140344000"
+  },
+  "trees": {
+   "builder_note": "leaves in ascending order of address; a last node without a partner goes up one level unchanged. This is the reference model's builder, not a rule of the token",
+   "one_leaf": {
+    "leaves": [
+     {
+      "account": "0x55709d003b8ba74e803f3e7d16629bce6e4d078c",
+      "amount": "15350877192982456140344000",
+      "hash_input": "0x00505252502d61697264726f7055709d003b8ba74e803f3e7d16629bce6e4d078c0000000000000000000000000000000000000000000cb2acb859186cb974aac0",
+      "leaf": "0xde4ee047cd8979cf519702e8815b99137eea27200e0ec3f292e7f349bfb7931c",
+      "position": 0,
+      "path": []
+     }
+    ],
+    "levels": [
+     [
+      "0xde4ee047cd8979cf519702e8815b99137eea27200e0ec3f292e7f349bfb7931c"
+     ]
+    ],
+    "root": "0xde4ee047cd8979cf519702e8815b99137eea27200e0ec3f292e7f349bfb7931c"
+   },
+   "seven_leaves": {
+    "leaves": [
+     {
+      "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+      "amount": "117182268648721039239267",
+      "hash_input": "0x00505252502d61697264726f7021bdbc9e69ff1736db7f72031c3d6d917d77c09e0000000000000000000000000000000000000000000018d076a8bdbe63202863",
+      "leaf": "0x69cfc034049104b18b1dbfe0991e7313a1e78da31d6f56b8d3f11e816b06fce6",
+      "position": 0,
+      "path": [
+       "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+       "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+       "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+      ]
+     },
+     {
+      "account": "0x46b188238ee50bb1a2ce75b1a2d2e4db690d706f",
+      "amount": "117182268648721039239267",
+      "hash_input": "0x00505252502d61697264726f7046b188238ee50bb1a2ce75b1a2d2e4db690d706f0000000000000000000000000000000000000000000018d076a8bdbe63202863",
+      "leaf": "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+      "position": 1,
+      "path": [
+       "0x69cfc034049104b18b1dbfe0991e7313a1e78da31d6f56b8d3f11e816b06fce6",
+       "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+       "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+      ]
+     },
+     {
+      "account": "0x4d1f97259e0405cbf273d1965c4dca065f985ae1",
+      "amount": "58591134324360519619634",
+      "hash_input": "0x00505252502d61697264726f704d1f97259e0405cbf273d1965c4dca065f985ae1000000000000000000000000000000000000000000000c683b545edf31901432",
+      "leaf": "0xedf493d3819d248cfe563b64ae09151ef3679885898d75e879ff35a19307e564",
+      "position": 2,
+      "path": [
+       "0xd1e74dd426bbd74404c5a8463623af4e89d7eb6a77c49d6936351a7c21467115",
+       "0xcce038f6b035b3a8ec2af070c991ae6ccbfc2a18b95ef9be84bb727542a74f24",
+       "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+      ]
+     },
+     {
+      "account": "0x55709d003b8ba74e803f3e7d16629bce6e4d078c",
+      "amount": "58591134324360519619634",
+      "hash_input": "0x00505252502d61697264726f7055709d003b8ba74e803f3e7d16629bce6e4d078c000000000000000000000000000000000000000000000c683b545edf31901432",
+      "leaf": "0xd1e74dd426bbd74404c5a8463623af4e89d7eb6a77c49d6936351a7c21467115",
+      "position": 3,
+      "path": [
+       "0xedf493d3819d248cfe563b64ae09151ef3679885898d75e879ff35a19307e564",
+       "0xcce038f6b035b3a8ec2af070c991ae6ccbfc2a18b95ef9be84bb727542a74f24",
+       "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+      ]
+     },
+     {
+      "account": "0x5b811bc0cd362ea39730ef46dc471f3e9afd1634",
+      "amount": "58591134324360519619633",
+      "hash_input": "0x00505252502d61697264726f705b811bc0cd362ea39730ef46dc471f3e9afd1634000000000000000000000000000000000000000000000c683b545edf31901431",
+      "leaf": "0x8921b3764b62e384d71a4bcc9aefee65b87fb724bb3072f02751b639371ed8cd",
+      "position": 4,
+      "path": [
+       "0xada2086475d3ce2dc726a5bf3bceb1a2eb7c62ccc8ff28bbd726171c555b4035",
+       "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63",
+       "0xf247f048e633529f54871c812b8878626034863bb26a84afe7844d71b7fe4d3d"
+      ]
+     },
+     {
+      "account": "0x8dbba1950ddc251a3e8daf57aa600b25ab299e3e",
+      "amount": "292955671621802598098168",
+      "hash_input": "0x00505252502d61697264726f708dbba1950ddc251a3e8daf57aa600b25ab299e3e000000000000000000000000000000000000000000003e0928a5da5bf7d064f8",
+      "leaf": "0xada2086475d3ce2dc726a5bf3bceb1a2eb7c62ccc8ff28bbd726171c555b4035",
+      "position": 5,
+      "path": [
+       "0x8921b3764b62e384d71a4bcc9aefee65b87fb724bb3072f02751b639371ed8cd",
+       "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63",
+       "0xf247f048e633529f54871c812b8878626034863bb26a84afe7844d71b7fe4d3d"
+      ]
+     },
+     {
+      "account": "0x9a730c3c4feb65d76d3c10d87ac0d90673aeac04",
+      "amount": "14647783581090129904908397",
+      "hash_input": "0x00505252502d61697264726f709a730c3c4feb65d76d3c10d87ac0d90673aeac040000000000000000000000000000000000000000000c1dc9f064a5f666b3b86d",
+      "leaf": "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63",
+      "position": 3,
+      "path": [
+       "0x6d74ff69ffa3e02f9c74f49b4809b8c1d64a0538091dd8ebdc4b2820a3ebad3c",
+       "0xf247f048e633529f54871c812b8878626034863bb26a84afe7844d71b7fe4d3d"
+      ]
+     }
+    ],
+    "levels": [
+     [
+      "0x69cfc034049104b18b1dbfe0991e7313a1e78da31d6f56b8d3f11e816b06fce6",
+      "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+      "0xedf493d3819d248cfe563b64ae09151ef3679885898d75e879ff35a19307e564",
+      "0xd1e74dd426bbd74404c5a8463623af4e89d7eb6a77c49d6936351a7c21467115",
+      "0x8921b3764b62e384d71a4bcc9aefee65b87fb724bb3072f02751b639371ed8cd",
+      "0xada2086475d3ce2dc726a5bf3bceb1a2eb7c62ccc8ff28bbd726171c555b4035",
+      "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63"
+     ],
+     [
+      "0xcce038f6b035b3a8ec2af070c991ae6ccbfc2a18b95ef9be84bb727542a74f24",
+      "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+      "0x6d74ff69ffa3e02f9c74f49b4809b8c1d64a0538091dd8ebdc4b2820a3ebad3c",
+      "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63"
+     ],
+     [
+      "0xf247f048e633529f54871c812b8878626034863bb26a84afe7844d71b7fe4d3d",
+      "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+     ],
+     [
+      "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1"
+     ]
+    ],
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1"
+   }
+  },
+  "accepted": [
+   {
+    "name": "one-leaf",
+    "note": "a root that is itself one leaf: empty path, position zero",
+    "root": "0xde4ee047cd8979cf519702e8815b99137eea27200e0ec3f292e7f349bfb7931c",
+    "account": "0x55709d003b8ba74e803f3e7d16629bce6e4d078c",
+    "amount": "15350877192982456140344000",
+    "position": 0,
+    "path": [],
+    "leaf": "0xde4ee047cd8979cf519702e8815b99137eea27200e0ec3f292e7f349bfb7931c",
+    "accepted": true
+   },
+   {
+    "name": "seven-leaves-first",
+    "note": "the lowest address of the tree of seven",
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1",
+    "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+    "amount": "117182268648721039239267",
+    "position": 0,
+    "path": [
+     "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+     "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+     "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+    ],
+    "leaf": "0x69cfc034049104b18b1dbfe0991e7313a1e78da31d6f56b8d3f11e816b06fce6",
+    "accepted": true
+   },
+   {
+    "name": "seven-leaves-last",
+    "note": "the highest address of the tree of seven, carried up one level: two siblings where the other leaves have three",
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1",
+    "account": "0x9a730c3c4feb65d76d3c10d87ac0d90673aeac04",
+    "amount": "14647783581090129904908397",
+    "position": 3,
+    "path": [
+     "0x6d74ff69ffa3e02f9c74f49b4809b8c1d64a0538091dd8ebdc4b2820a3ebad3c",
+     "0xf247f048e633529f54871c812b8878626034863bb26a84afe7844d71b7fe4d3d"
+    ],
+    "leaf": "0x9807efee2b6a6e392e07f56787e4c19d1e81732210e8bd91427c2eea09ce2b63",
+    "accepted": true
+   },
+   {
+    "name": "path-of-32-siblings",
+    "note": "the longest path, with arbitrary siblings; bits 0, 24, 26, 29 and 31 of the position are set",
+    "root": "0xf525211b363d99a8a1111c99d1a705c8c82c9b424b8d89c277494fe8797f1999",
+    "account": "0x9a730c3c4feb65d76d3c10d87ac0d90673aeac04",
+    "amount": "3000000000000000000",
+    "position": 2768240641,
+    "path": [
+     "0xc0147e7a22ef2d434b668094fe629a5588047392d87063721d37165fb00385ee",
+     "0x4cfd47270cc989cf16f43bee80b20d872844bd5fbae2589ddacb038326507736",
+     "0xc5ae2d66d605fec9af47e5aa598d751770ee6e572301c6f29872748f04e56374",
+     "0xce39b70c358feb0bae471bf9e4e3309905293e68319590af3234b89393f0ad31",
+     "0x3d238f50782f8e3c823036584dcc361d7afd7de2225acbeeb228ddf48490f00d",
+     "0x3958f07c69974b97277ce99f28dc31b29d61c9a9f31098d19d8e3f467c34bf0a",
+     "0xbbab538c78510fb2816a5938087c56ef0fc94cb2deef41dc5c48f347bad3c9af",
+     "0xdb00f44ae320b16b3153a6e63bf84f9effc013e1cc127ddd1b88a740bc5e1963",
+     "0x74458548bbcc64a2c3ef525521ab64acdb11b2b3a62210d6fb4b1ed99bd1c14b",
+     "0xc0b3c6ee7b8d13d4f15493178d0822861336c2f2e86abf93e1d6eb34c8dedb48",
+     "0x4015730c671588477ab9fe15a732f8fcd3dcca12a85b70a05ed6d14ca1c9b3f5",
+     "0x899a2caec88a5bd550d7700a59f24a32e0d4661101e768f93b34d3c6ff69ba90",
+     "0x8b90911db73d80cbbc0804f74f946067508da151246418a1072476d587ba1cc7",
+     "0xdfc4c48820ebd23a38e02880b22617784c768ef514cf7ea2b29f4dc0f7a41cb0",
+     "0xb68ec6eecde8464ced9d41d9966eaaa66fad43092f7134818f5cc84678805305",
+     "0x26fa2697b86d8eac2b0f0114ef6f68d604334e7c2fb9c5957612c6d455335319",
+     "0x1509995901cfbe1728e5ccda3387e45b4587cefea976666c6624a62265831252",
+     "0xc5517a2c204946db77f690d2b58f72e31ea8110e89fe053c7129f4c8bfb76fd2",
+     "0x3a9de88190a8907afd66f47d4f7e8bf162965b668a5669dbd9a5734df92d6df5",
+     "0x36fa0346335b5b5abfdce2323c51feced7440951e730a5b3a4a41de390f61bd4",
+     "0x99a5fe8ab18df7a018d3f4353da45bce91df48b0250b1e28d68796162f4283a2",
+     "0x281365d5096b0496e79347e5810bd50df65f3f6e4de536a94d67ce108f53373d",
+     "0xdb9d98eb62b8571996421291b07cadf56af9600ba3eacd47ddba131aa3a78e89",
+     "0xef8e0f9e1c1764e77c933e2d5a88b1372d897560e18a6824e08798d5f4b2d28a",
+     "0x2e5857d47a0f63f682a7efa8b70ae5d71fd974d430ac3431dc6724cc4bf77029",
+     "0x0a46f53d7fd0a4823f230ba8d4c50bbc192e39fff9284825a4f40a06f0fb3a35",
+     "0x3d18594fee2c875e3c6b70cd017ff89e7d1fec370e5b6c4652fc591172d76146",
+     "0x0eaa37ca5853b48fcbcda3c0d8fd8e7b70ba493db4c3e1f3d820241b227f3b8c",
+     "0xe594c70f5924825579867144df684ef4784300b52d4e5c403b6b61033f16f32a",
+     "0x24a37058f75fcdfce7c2d304b4acf298caf2d819bacb0d97a5944737e068533e",
+     "0xd9c64dc163b5a4b9ae25e68b71051e8c00eb384ddfbbe4b6976186d0cfc3dfb2",
+     "0xa79b6425c868abf074b0c8c8236b8d62b028b56c0a8768c169c234a4eebbc151"
+    ],
+    "leaf": "0xaca34efca46bf9cd9c690acffe6bd62d7efef93b127f02e00bbdeecf8a9bb042",
+    "accepted": true
+   }
+  ],
+  "refused": [
+   {
+    "name": "leaf-presented-as-inner-node",
+    "note": "the root has an inner node whose two children are, byte for byte, the label, this account and this amount; the claim would pass if leaves and inner nodes were hashed with one prefix",
+    "root": "0x702b80458988cd9833de5acdd9666cef28f3b250a1639b17b1e82f7a2cdbaca9",
+    "account": "0x46b188238ee50bb1a2ce75b1a2d2e4db690d706f",
+    "amount": "15350877192982456140344000",
+    "position": 0,
+    "path": [
+     "0x69cfc034049104b18b1dbfe0991e7313a1e78da31d6f56b8d3f11e816b06fce6"
+    ],
+    "inner_node_children": [
+     "0x505252502d61697264726f7046b188238ee50bb1a2ce75b1a2d2e4db690d706f",
+     "0x0000000000000000000000000000000000000000000cb2acb859186cb974aac0"
+    ],
+    "inner_node": "0x9551e806729c27e091b9b0c0fc529193e1cb6f18f4609d96f038be01a7e752c0",
+    "accepted": false,
+    "refused": "path_does_not_reach_root"
+   },
+   {
+    "name": "wrong-amount",
+    "note": "a listed account asking for one base unit more",
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1",
+    "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+    "amount": "117182268648721039239268",
+    "position": 0,
+    "path": [
+     "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+     "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+     "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+    ],
+    "accepted": false,
+    "refused": "path_does_not_reach_root"
+   },
+   {
+    "name": "wrong-position",
+    "note": "the right path read with the wrong position",
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1",
+    "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+    "amount": "117182268648721039239267",
+    "position": 1,
+    "path": [
+     "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+     "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+     "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+    ],
+    "accepted": false,
+    "refused": "path_does_not_reach_root"
+   },
+   {
+    "name": "path-of-33-siblings",
+    "note": "one sibling more than the longest path",
+    "root": "0xf525211b363d99a8a1111c99d1a705c8c82c9b424b8d89c277494fe8797f1999",
+    "account": "0x9a730c3c4feb65d76d3c10d87ac0d90673aeac04",
+    "amount": "3000000000000000000",
+    "position": 2768240641,
+    "path": [
+     "0xc0147e7a22ef2d434b668094fe629a5588047392d87063721d37165fb00385ee",
+     "0x4cfd47270cc989cf16f43bee80b20d872844bd5fbae2589ddacb038326507736",
+     "0xc5ae2d66d605fec9af47e5aa598d751770ee6e572301c6f29872748f04e56374",
+     "0xce39b70c358feb0bae471bf9e4e3309905293e68319590af3234b89393f0ad31",
+     "0x3d238f50782f8e3c823036584dcc361d7afd7de2225acbeeb228ddf48490f00d",
+     "0x3958f07c69974b97277ce99f28dc31b29d61c9a9f31098d19d8e3f467c34bf0a",
+     "0xbbab538c78510fb2816a5938087c56ef0fc94cb2deef41dc5c48f347bad3c9af",
+     "0xdb00f44ae320b16b3153a6e63bf84f9effc013e1cc127ddd1b88a740bc5e1963",
+     "0x74458548bbcc64a2c3ef525521ab64acdb11b2b3a62210d6fb4b1ed99bd1c14b",
+     "0xc0b3c6ee7b8d13d4f15493178d0822861336c2f2e86abf93e1d6eb34c8dedb48",
+     "0x4015730c671588477ab9fe15a732f8fcd3dcca12a85b70a05ed6d14ca1c9b3f5",
+     "0x899a2caec88a5bd550d7700a59f24a32e0d4661101e768f93b34d3c6ff69ba90",
+     "0x8b90911db73d80cbbc0804f74f946067508da151246418a1072476d587ba1cc7",
+     "0xdfc4c48820ebd23a38e02880b22617784c768ef514cf7ea2b29f4dc0f7a41cb0",
+     "0xb68ec6eecde8464ced9d41d9966eaaa66fad43092f7134818f5cc84678805305",
+     "0x26fa2697b86d8eac2b0f0114ef6f68d604334e7c2fb9c5957612c6d455335319",
+     "0x1509995901cfbe1728e5ccda3387e45b4587cefea976666c6624a62265831252",
+     "0xc5517a2c204946db77f690d2b58f72e31ea8110e89fe053c7129f4c8bfb76fd2",
+     "0x3a9de88190a8907afd66f47d4f7e8bf162965b668a5669dbd9a5734df92d6df5",
+     "0x36fa0346335b5b5abfdce2323c51feced7440951e730a5b3a4a41de390f61bd4",
+     "0x99a5fe8ab18df7a018d3f4353da45bce91df48b0250b1e28d68796162f4283a2",
+     "0x281365d5096b0496e79347e5810bd50df65f3f6e4de536a94d67ce108f53373d",
+     "0xdb9d98eb62b8571996421291b07cadf56af9600ba3eacd47ddba131aa3a78e89",
+     "0xef8e0f9e1c1764e77c933e2d5a88b1372d897560e18a6824e08798d5f4b2d28a",
+     "0x2e5857d47a0f63f682a7efa8b70ae5d71fd974d430ac3431dc6724cc4bf77029",
+     "0x0a46f53d7fd0a4823f230ba8d4c50bbc192e39fff9284825a4f40a06f0fb3a35",
+     "0x3d18594fee2c875e3c6b70cd017ff89e7d1fec370e5b6c4652fc591172d76146",
+     "0x0eaa37ca5853b48fcbcda3c0d8fd8e7b70ba493db4c3e1f3d820241b227f3b8c",
+     "0xe594c70f5924825579867144df684ef4784300b52d4e5c403b6b61033f16f32a",
+     "0x24a37058f75fcdfce7c2d304b4acf298caf2d819bacb0d97a5944737e068533e",
+     "0xd9c64dc163b5a4b9ae25e68b71051e8c00eb384ddfbbe4b6976186d0cfc3dfb2",
+     "0xa79b6425c868abf074b0c8c8236b8d62b028b56c0a8768c169c234a4eebbc151",
+     "0xbf3727762ef7328d1de14573e2ae3c6d61d8fea8f966d9f7fc1604756a250b08"
+    ],
+    "accepted": false,
+    "refused": "path_too_long"
+   },
+   {
+    "name": "position-not-below-two-to-the-path-length",
+    "note": "a position of 8 with a path of three siblings",
+    "root": "0xa747372f7cf0d21b092bb4c68b0deb962b916fbe051feaba51b17b4f48c9b6c1",
+    "account": "0x21bdbc9e69ff1736db7f72031c3d6d917d77c09e",
+    "amount": "117182268648721039239267",
+    "position": 8,
+    "path": [
+     "0x18736c6bfde84c5d6f78cb10403d504d88ed0c486153fe936c1b43844c5fc7f7",
+     "0x73fb67b704c0792356dbb47428dcacb4281565b307e3604abe91ec62486b5b30",
+     "0xbc428c238cce58b6912fd9b25da4725625f4fe14565870bbecc2c6b9efa13341"
+    ],
+    "accepted": false,
+    "refused": "position_out_of_range"
+   }
+  ]
+ }
+}
