@@ -4,8 +4,9 @@ pragma solidity ^0.8.30;
 import {TestnetRelease} from "../release/TestnetRelease.sol";
 
 /// @notice The mining contract: mining epochs that anyone can start, each with a seed fixed in a
-/// later block from the hash of its starting block
-/// (specification annex `token-and-mining.md`, sections 2, 3.1 and 3.2).
+/// later block from the hash of its starting block, and the commitments and roots recorded
+/// during its work window
+/// (specification annex `token-and-mining.md`, sections 2, 3.1, 3.2 and 3.5).
 ///
 /// The contract has no owner, role, pause or adjustable value. Its eight fixed values are
 /// constructor arguments kept in the contract's code, where no call can change them.
@@ -17,6 +18,13 @@ import {TestnetRelease} from "../release/TestnetRelease.sol";
 /// fixed by anyone in a later block, while the starting block's hash can still be read and
 /// before the commitment deadline. An epoch whose seed is not fixed in that time is void.
 ///
+/// While an epoch's work window is open anyone records, for any recipient, a direct commitment
+/// (the fingerprint of a delay computation's result) or a root that covers many commitments.
+/// Each new record extends the epoch's digest; a repeat under the same kind changes nothing; a
+/// value recorded under one kind never counts as recorded under the other. The contract does not
+/// check what a commitment commits to: any number of them, true or false, may exist for one
+/// recipient, none occupies a slot, and only a later proof gives one any effect.
+///
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`) are protocol bytes that published test
 /// vectors depend on. They are not a token name and must not be changed to match one.
 contract PrrpMine is TestnetRelease {
@@ -27,6 +35,10 @@ contract PrrpMine is TestnetRelease {
     /// @notice A seed can be fixed only while the chain still returns the starting block's hash:
     /// in the 256 blocks after it.
     uint256 public constant SEED_BLOCKS = 256;
+
+    /// @notice The kind byte of a record in the commitment digest: a direct commitment, a root.
+    bytes1 public constant KIND_DIRECT = 0x00;
+    bytes1 public constant KIND_ROOT = 0x01;
 
     /// @notice The states of section 3.2. `NotStarted` is the mine before epoch 1, and any epoch
     /// number not yet reached.
@@ -40,7 +52,8 @@ contract PrrpMine is TestnetRelease {
     }
 
     /// @notice What the contract stores for one mining epoch. `seed` is zero while the epoch has
-    /// no seed. `digest` is the commitment digest; nothing in this contract updates it yet.
+    /// no seed. `digest` is the commitment digest: it starts as the initial digest, every new
+    /// direct commitment and root extends it, and it is frozen from the commitment deadline on.
     struct Epoch {
         uint256 startBlock;
         uint256 start;
@@ -87,11 +100,17 @@ contract PrrpMine is TestnetRelease {
     /// The most recent epoch that has a seed; zero while none has.
     uint256 private _lastSeeded;
     mapping(uint256 number => Epoch) private _epochs;
+    mapping(uint256 number => mapping(bytes32 commitment => bool)) private _commitments;
+    mapping(uint256 number => mapping(bytes32 root => bool)) private _roots;
 
     event EpochStarted(
         uint256 indexed number, uint256 startBlock, uint256 start, uint256 commitDeadline, uint256 proofDeadline
     );
     event SeedFixed(uint256 indexed number, bytes32 seed);
+    /// A new direct commitment of epoch `number`, with the epoch's digest after it.
+    event CommitmentRecorded(uint256 indexed number, bytes32 indexed commitment, bytes32 digest);
+    /// A new root of epoch `number`, with the epoch's digest after it.
+    event RootRecorded(uint256 indexed number, bytes32 indexed root, bytes32 digest);
 
     error ModulusNot256Bytes(uint256 length);
     error BeforeEarliestStart(uint256 time, uint256 earliestStart);
@@ -102,6 +121,8 @@ contract PrrpMine is TestnetRelease {
     /// `epoch_void`.
     error EpochVoid(uint256 number);
     error StartingBlockHashZero(uint256 number);
+    /// A commitment or a root arrived at or after the epoch's commitment deadline.
+    error WorkWindowClosed(uint256 number, uint256 commitDeadline);
 
     constructor(
         bytes memory modulus_,
@@ -183,6 +204,16 @@ contract PrrpMine is TestnetRelease {
         return _epochs[number];
     }
 
+    /// @notice Whether `commitment` is recorded as a direct commitment of epoch `number`.
+    function commitmentRecorded(uint256 number, bytes32 commitment) external view returns (bool) {
+        return _commitments[number][commitment];
+    }
+
+    /// @notice Whether `root` is recorded as a root of epoch `number`.
+    function rootRecorded(uint256 number, bytes32 root) external view returns (bool) {
+        return _roots[number][root];
+    }
+
     /// @notice The state of epoch `number` at the executing block.
     function stateOf(uint256 number) public view returns (State) {
         if (number == 0 || number > latestEpoch) return State.NotStarted;
@@ -236,9 +267,41 @@ contract PrrpMine is TestnetRelease {
     /// and before the commitment deadline. For an epoch that already has its seed the call
     /// succeeds and changes nothing: it stores nothing, does not count again and emits no event.
     function fixSeed(uint256 number) external {
+        _fixSeedIfNone(number);
+    }
+
+    /// @notice Record a direct commitment for epoch `number`: the fingerprint of a delay
+    /// computation's result for some recipient. Anyone may call, for any recipient, while the
+    /// epoch's work window is open. A call that arrives while the epoch has no seed and the seed
+    /// can still be fixed fixes it first. Recording a commitment already recorded as a direct
+    /// commitment of this epoch succeeds and changes nothing.
+    function recordCommitment(uint256 number, bytes32 commitment) external {
+        (bool added, bytes32 digest) = _record(number, _commitments[number], KIND_DIRECT, commitment);
+        if (added) emit CommitmentRecorded(number, commitment, digest);
+    }
+
+    /// @notice Record a root for epoch `number`: the top of an aggregator's tree of commitments.
+    /// Same conditions as `recordCommitment`. A value recorded as a direct commitment does not
+    /// count as a root, and a root does not count as a direct commitment.
+    function recordRoot(uint256 number, bytes32 root) external {
+        (bool added, bytes32 digest) = _record(number, _roots[number], KIND_ROOT, root);
+        if (added) emit RootRecorded(number, root, digest);
+    }
+
+    // ------------------------------------------------------------------ internals
+
+    /// Whether an epoch without a seed can no longer get one: more than 256 blocks have passed
+    /// since its starting block, or its commitment deadline has been reached.
+    function _seedDeadlinePassed(Epoch storage stored) private view returns (bool) {
+        return block.number - stored.startBlock > SEED_BLOCKS || block.timestamp >= stored.commitDeadline;
+    }
+
+    /// The one rule by which a seed is stored, shared by `fixSeed` and the commitment entry
+    /// points. Returns the epoch with its seed fixed; does nothing when it already has one.
+    function _fixSeedIfNone(uint256 number) private returns (Epoch storage stored) {
         if (number == 0 || number > latestEpoch) revert EpochNotStarted(number);
-        Epoch storage stored = _epochs[number];
-        if (stored.seed != bytes32(0)) return;
+        stored = _epochs[number];
+        if (stored.seed != bytes32(0)) return stored;
         if (_seedDeadlinePassed(stored)) revert EpochVoid(number);
         if (block.number == stored.startBlock) revert SeedNotAvailable(number);
         bytes32 startingBlockHash = blockhash(stored.startBlock);
@@ -255,12 +318,20 @@ contract PrrpMine is TestnetRelease {
         emit SeedFixed(number, seed);
     }
 
-    // ------------------------------------------------------------------ internals
-
-    /// Whether an epoch without a seed can no longer get one: more than 256 blocks have passed
-    /// since its starting block, or its commitment deadline has been reached.
-    function _seedDeadlinePassed(Epoch storage stored) private view returns (bool) {
-        return block.number - stored.startBlock > SEED_BLOCKS || block.timestamp >= stored.commitDeadline;
+    /// Record `value` under one kind for epoch `number` and extend the epoch's digest with it.
+    /// `recorded` is that epoch's set of values of that kind. Nothing is accepted from the
+    /// commitment deadline on, a repeat included, so the digest is frozen there.
+    function _record(uint256 number, mapping(bytes32 value => bool) storage recorded, bytes1 kind, bytes32 value)
+        private
+        returns (bool added, bytes32 digest)
+    {
+        Epoch storage stored = _fixSeedIfNone(number);
+        if (block.timestamp >= stored.commitDeadline) revert WorkWindowClosed(number, stored.commitDeadline);
+        if (recorded[value]) return (false, stored.digest);
+        recorded[value] = true;
+        digest = keccak256(abi.encodePacked(stored.digest, kind, value));
+        stored.digest = digest;
+        return (true, digest);
     }
 
     function _initialDigest(uint256 number) private view returns (bytes32) {
