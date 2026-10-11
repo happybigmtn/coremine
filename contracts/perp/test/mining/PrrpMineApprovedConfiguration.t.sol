@@ -111,8 +111,9 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
 /// - `default` and `hyperevm`: the test-network release of the HyperEVM layer, public chain 998;
 /// - `hyperevm-rehearsal`: the throwaway rehearsal's release of the same layer, which differs in
 ///   the era length alone, 72 for 3,500;
-/// - `elysium-standin`: a build over a stand-in for the Elysium layer, public chain 99801. The
-///   stand-in is `test/chains/elysium-standin/`; the Elysium layer itself is ticket 193's.
+/// - `elysium-test-values`: the Elysium layer (`src/chains/elysium/`, ticket 193) with five of
+///   the mine's gas constants set to test values, public chain 99801. Its release is a
+///   placeholder with the values of the HyperEVM test-network release.
 ///
 /// Where the expected values come from. `B`, `W`, `P`, `H`, `R`, the hint width and the longest
 /// path are the constants of `token-and-mining.md`, section 6. The modulus is the RSA-2048
@@ -188,7 +189,7 @@ contract PrrpMineApprovedConfigurationTest {
         if (_profileIs("hyperevm-rehearsal")) {
             (era, otherReleasesEra) = (ERA_OF_THE_REHEARSAL, ERA_FOR_USE);
             (mineFingerprint, tokenFingerprint) = (MINE_WITH_ERA_72, TOKEN_WITH_ERA_72);
-        } else if (_profileIs("elysium-standin")) {
+        } else if (_profileIs("elysium-test-values")) {
             (publicChain, anotherLayersChain) = (99801, 998);
         } else {
             require(_profileIs("default") || _profileIs("hyperevm"), "a build profile these tests know");

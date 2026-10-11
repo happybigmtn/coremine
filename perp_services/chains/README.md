@@ -8,9 +8,16 @@ one of their own; a client is given the path of the file to use.
 |---|---|
 | `chain-settings.schema.json` | The published schema (JSON Schema, draft 2020-12). Every settings file names it in `schema` and is checked against it when loaded. |
 | `hyperevm-testnet.json` | The HyperEVM test network. |
+| `elysium-testnet.json` | The Elysium test network, chain number 99801. Written from the specification and the project's research report; the ticket that wrote it called no Elysium endpoint, and its `provenance` says which values are unmeasured. |
 | `local.json` | A local development chain: one block is settled. |
 
-There is no file for HyperEVM mainnet, and none for Elysium yet (ticket 193).
+There is no file for HyperEVM mainnet, and none for an Elysium mainnet, which does not exist.
+
+In the Elysium file "settled" is the chain's own "safe" block. It is used for accounting only and
+never for a price, a quote or a two-minute deadline: when measured that block trailed the latest
+by 150 to 192 seconds, longer than a two-minute request lives. The miner's wait there is 0 to 10
+seconds, because a starting block's hash can be read for only 256 blocks, about 41 seconds. No
+PRRP contract is deployed on that chain.
 
 - Loader: `perp_services/chain_settings.py`, `load_chain_settings(path)`. It refuses a file that
   does not meet the schema and says where.

@@ -137,11 +137,13 @@ def tree_json(tree, commitments) -> dict:
             'proofs': proofs}
 
 
-def build(modulus_file=MODULUS_FILE) -> dict:
+def build(modulus_file=MODULUS_FILE, chain_id=CHAIN_ID) -> dict:
+    """The vectors for a mine on chain number `chain_id`. The published first file is the set for `CHAIN_ID`;
+    the set for another chain number (`chain_vectors.py`) differs wherever the chain number is hashed."""
     n, p, q = load_modulus(modulus_file)
 
     def mine_of(squarings):
-        return Mine(CHAIN_ID, CONTRACT, n, squarings, ROUNDS)
+        return Mine(chain_id, CONTRACT, n, squarings, ROUNDS)
 
     mine = mine_of(SQUARINGS)
 
@@ -344,5 +346,5 @@ def build(modulus_file=MODULUS_FILE) -> dict:
     }
 
 
-def render(modulus_file=MODULUS_FILE) -> bytes:
-    return (json.dumps(build(modulus_file), indent=1) + '\n').encode('ascii')
+def render(modulus_file=MODULUS_FILE, chain_id=CHAIN_ID) -> bytes:
+    return (json.dumps(build(modulus_file, chain_id), indent=1) + '\n').encode('ascii')
