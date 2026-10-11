@@ -1,11 +1,18 @@
 /* The reference miner: one delay computation for one recipient on one processor core.
  *
  * Given a seed, a mining epoch number, a recipient address and the fixed values of a mine, it computes the base,
- * runs the delay computation while saving intermediate values to disk, and builds the proof from the saved values.
- * It reads no chain, loads no key and sends nothing. The constructions are those of
- * docs/specs/prrp/token-and-mining.md, sections 2 and 3.4 to 3.6, byte for byte as described in
- * docs/specs/perp-mining-vectors/README.md. It prints one JSON object per step; README.md beside the Makefile
- * lists the steps and their fields.
+ * runs the delay computation while saving intermediate values to disk, forms the commitment with a relay tip and
+ * a payee, and builds the proof from the saved values. It reads no chain, loads no key and sends nothing. The
+ * constructions are those of docs/specs/prrp/token-and-mining.md, sections 2 and 3.4 to 3.6, byte for byte as
+ * described in docs/specs/perp-mining-vectors/README.md. It prints one JSON object per step; README.md beside the
+ * Makefile lists the steps and their fields.
+ *
+ * What it withholds. Whoever holds the result y or the work fingerprint w before the commitment deadline can
+ * record a second commitment that pays itself the whole reward. Until release_rule() below allows it, nothing this
+ * program prints is computed from the result except the commitment c: not y, not w, not the prime, the hint or
+ * the proof value, and no saved value. Every place that prints one of them is below the call of release_rule() in
+ * run(). The rules about time that the later miner tickets call (release_rule, wait_seconds, send_proof_now) and
+ * the tip arithmetic (default_tip, break_even_count) are pure functions with a command each.
  *
  * Research code. It does not run in constant time, and a passing check authorizes no deployment or signing.
  */
@@ -32,7 +39,11 @@
 #define NL (VALUE_BYTES / 8)            /* its limbs */
 #define BASE_BLOCKS 9
 #define MAX_HINT 0xFFFF
-#define VERSION "0.1.0"
+#define VERSION "0.2.0"
+#define MAX_ENDPOINTS 16
+#define DEFAULT_PROOF_MARGIN 900        /* seconds, until measured per chain */
+#define DEFAULT_LEAST_WAIT 0            /* seconds: HyperEVM's setting */
+#define DEFAULT_MOST_WAIT 30
 #define DEFAULT_SPACING 2400            /* provisional, and so is the digit width: see README.md */
 #define DEFAULT_DIGIT_BITS 12
 #define DEFAULT_REPORT_EVERY (1 << 24)
@@ -179,7 +190,24 @@ typedef struct {
     mpz_t modulus, half;
     uint64_t spacing, digit_bits, report_every, hint_from;
     const char *directory;
+    mpz_t tip, budget;                                /* PRRP base units; the budget only if it was given */
+    uint8_t payee[20];
+    int has_budget;
 } Statement;
+
+/* What one endpoint says of the boundary block, and the number of the latest block it shows. */
+typedef struct {
+    uint64_t number, timestamp, latest;
+    uint8_t hash[32];
+} BlockReport;
+
+/* What the caller read from the chain for the release rule. This program reads no chain itself. */
+typedef struct {
+    uint64_t deadline, settled_blocks;                /* the commitment deadline; blocks that make one settled */
+    int has_deadline, has_settled_blocks, trusted;    /* trusted: the user marked the single endpoint as trusted */
+    BlockReport reports[MAX_ENDPOINTS];
+    size_t count;
+} ChainWord;
 
 static void put_tag(Buffer *buffer, const Statement *st, const char *label) {
     put(buffer, label, strlen(label));
@@ -217,8 +245,9 @@ static void compute_base(const Statement *st, uint8_t h[32], mpz_t g) {
     if (mpz_cmp_ui(g, 1) <= 0) refuse("base_zero_or_one", "seed", "the base of this computation is 0 or 1");
 }
 
-/* c = hash("PERP-commit" | chain | mine | n | r | y), y canonical in its 256 bytes. */
-static void compute_commitment(const Statement *st, const mpz_t y, uint8_t c[32]) {
+/* The work fingerprint: w = hash("PERP-commit" | chain | mine | n | r | y), y canonical in its 256 bytes.
+ * Never printed before release_rule() allows it: w is a hash of public values and y. */
+static void compute_fingerprint(const Statement *st, const mpz_t y, uint8_t w[32]) {
     Buffer input = {.length = 0};
     uint8_t bytes[VALUE_BYTES];
     put_tag(&input, st, "PERP-commit");
@@ -226,7 +255,121 @@ static void compute_commitment(const Statement *st, const mpz_t y, uint8_t c[32]
     put(&input, st->recipient, 20);
     mpz_to_bytes(y, bytes, VALUE_BYTES);
     put(&input, bytes, VALUE_BYTES);
+    keccak(input.bytes, input.length, w);
+}
+
+/* The commitment: c = hash("PRRP-tip" | w | tip | payee), 8 + 32 + 32 + 20 = 92 bytes hashed. The only value
+ * derived from the result that leaves the machine before the commitment deadline. */
+static void compute_commitment(const uint8_t w[32], const mpz_t tip, const uint8_t payee[20], uint8_t c[32]) {
+    Buffer input = {.length = 0};
+    uint8_t word[32];
+    put(&input, "PRRP-tip", 8);
+    put(&input, w, 32);
+    mpz_to_bytes(tip, word, 32);
+    put(&input, word, 32);
+    put(&input, payee, 20);
     keccak(input.bytes, input.length, c);
+}
+
+/* ------------------------------------------------------------------ the tip
+ *
+ * Amounts are PRRP base units and are divided once, rounding down. */
+
+/* The largest tip the program offers by default: floor(budget / (2 * max(1000, m))), with m the largest count of
+ * verified claims in any of the last 24 final epochs, zero when there are none. */
+static void default_tip(mpz_t tip, const mpz_t budget, uint64_t largest_count) {
+    mpz_t divisor;
+    mpz_init_set_ui(divisor, largest_count > 1000 ? largest_count : 1000);
+    mpz_mul_2exp(divisor, divisor, 1);
+    mpz_fdiv_q(tip, budget, divisor);
+    mpz_clear(divisor);
+}
+
+/* The smallest count of verified claims at which the tip takes the whole reward: floor(budget / (tip + 1)) + 1.
+ * A tip of zero has none; the return value is 0 then and `count` is left alone. */
+static int break_even_count(mpz_t count, const mpz_t budget, const mpz_t tip) {
+    mpz_t divisor;
+    if (mpz_sgn(tip) == 0) return 0;
+    mpz_init(divisor);
+    mpz_add_ui(divisor, tip, 1);
+    mpz_fdiv_q(count, budget, divisor);
+    mpz_add_ui(count, count, 1);
+    mpz_clear(divisor);
+    return 1;
+}
+
+/* ------------------------------------------------------------------ the rules about time
+ *
+ * Pure functions: each answers from its arguments alone. No clock and no chain is read here. */
+
+typedef struct {
+    const char *code, *field, *detail, *try_again;
+} Withheld;
+
+static const Withheld NO_BOUNDARY_BLOCK = {
+    "no_boundary_block", "boundary-report", "no endpoint has reported a block for the commitment deadline",
+    "next_block"};
+static const Withheld ENDPOINT_NOT_TRUSTED = {
+    "endpoint_not_trusted", "trusted-endpoint",
+    "one endpoint reported and it is not marked as trusted: add a second endpoint or mark this one",
+    "when_endpoints_change"};
+static const Withheld ENDPOINTS_DISAGREE = {
+    "endpoints_disagree", "boundary-report",
+    "the endpoints do not report the same number, hash and timestamp for the boundary block", "next_block"};
+static const Withheld DEADLINE_NOT_REACHED = {
+    "deadline_not_reached", "boundary-report",
+    "the timestamp of the reported block is before the commitment deadline", "next_block"};
+static const Withheld BOUNDARY_NOT_SETTLED = {
+    "boundary_not_settled", "boundary-report",
+    "the boundary block is not settled on every endpoint by the setting passed in", "next_block"};
+static const Withheld CLOCK_BEHIND = {
+    "clock_behind", "commit-deadline",
+    "the clock of this machine reads before the commitment deadline; the program waits for its own clock",
+    "when_clock_reaches_deadline"};
+
+/* The release rule. The result and the proof may leave the machine only when all of these hold: the boundary
+ * block's timestamp is at or after the commitment deadline; that block is settled, which here means that at least
+ * `settled_blocks` blocks, itself included, stand on it at each endpoint; every endpoint reports the same number,
+ * hash and timestamp for it, or there is one endpoint and the user marked it as trusted; and the machine's own
+ * clock reads at or after the deadline. Returns NULL for "release", or the first condition that failed. */
+static const Withheld *release_rule(uint64_t deadline, uint64_t clock, uint64_t settled_blocks, int trusted,
+                                    const BlockReport *reports, size_t count) {
+    if (count == 0) return &NO_BOUNDARY_BLOCK;
+    if (count == 1 && !trusted) return &ENDPOINT_NOT_TRUSTED;
+    for (size_t i = 1; i < count; i++)
+        if (reports[i].number != reports[0].number || reports[i].timestamp != reports[0].timestamp ||
+            memcmp(reports[i].hash, reports[0].hash, 32) != 0)
+            return &ENDPOINTS_DISAGREE;
+    if (reports[0].timestamp < deadline) return &DEADLINE_NOT_REACHED;
+    for (size_t i = 0; i < count; i++)
+        if (reports[i].latest < reports[i].number || reports[i].latest - reports[i].number + 1 < settled_blocks)
+            return &BOUNDARY_NOT_SETTLED;
+    if (clock < deadline) return &CLOCK_BEHIND;
+    return NULL;
+}
+
+/* The wait rule: the seconds a miner waits before it starts an epoch or fixes a seed that nobody else has.
+ * hash(recipient | epoch number), the recipient as its 20 bytes and the epoch as a 32-byte number, read as one
+ * 256-bit number and reduced into least ... most, both included. The same for the same recipient and epoch, and
+ * spread over the range across recipients, so that miners do not all send at once. */
+static uint64_t wait_seconds(const uint8_t recipient[20], uint64_t epoch, uint64_t least, uint64_t most) {
+    Buffer input = {.length = 0};
+    uint8_t digest[32];
+    mpz_t number;
+    put(&input, recipient, 20);
+    put_word(&input, epoch);
+    keccak(input.bytes, input.length, digest);
+    mpz_init(number);
+    mpz_from_bytes(number, digest, 32);
+    uint64_t wait = least + mpz_fdiv_ui(number, most - least + 1);
+    mpz_clear(number);
+    return wait;
+}
+
+/* The proof-margin rule: a ready proof is sent at once, in a transaction of its own, when the time left before
+ * its proof deadline is at or below the proof margin. */
+static int send_proof_now(int64_t seconds_left, uint64_t margin) {
+    return seconds_left <= 0 || (uint64_t)seconds_left <= margin;
 }
 
 /* ------------------------------------------------------------------ arithmetic modulo N on fixed-width values */
@@ -574,7 +717,62 @@ static uint64_t parse_number(const char *name, const char *text) {
     return number;
 }
 
-static void parse(int argc, char **argv, Statement *st) {
+/* An amount of PRRP base units: a whole number below 2^256 in decimal. */
+static void parse_amount(const char *name, const char *text, mpz_t out) {
+    size_t length = strlen(text);
+    int well_formed = length >= 1 && length <= 78;
+    for (size_t i = 0; well_formed && i < length; i++) well_formed = text[i] >= '0' && text[i] <= '9';
+    if (well_formed) well_formed = mpz_set_str(out, text, 10) == 0 && mpz_sizeinbase(out, 2) <= 256;
+    if (!well_formed) refuse("invalid_field", name, "a whole number of base units below 2^256 in decimal");
+}
+
+static int parse_yes_no(const char *name, const char *text) {
+    if (!strcmp(text, "yes")) return 1;
+    if (strcmp(text, "no")) refuse("invalid_field", name, "yes or no");
+    return 0;
+}
+
+/* One endpoint's report: <block number>:<0x block hash>:<block timestamp>:<number of its latest block>. */
+static void parse_report(const char *name, const char *text, ChainWord *chain) {
+    static const char *shape = "number:0xhash:timestamp:latest, one for each endpoint, at most 16";
+    char copy[160], *part[4];
+    if (chain->count == MAX_ENDPOINTS || strlen(text) >= sizeof copy) refuse("invalid_field", name, shape);
+    strcpy(copy, text);
+    part[0] = copy;
+    for (int i = 1; i < 4; i++) {
+        part[i] = strchr(part[i - 1], ':');
+        if (!part[i]) refuse("invalid_field", name, shape);
+        *part[i]++ = 0;
+    }
+    BlockReport *report = &chain->reports[chain->count++];
+    report->number = parse_number(name, part[0]);
+    parse_hex(name, part[1], report->hash, 32);
+    report->timestamp = parse_number(name, part[2]);
+    report->latest = parse_number(name, part[3]);
+}
+
+/* The arguments about the chain, which only a request to release takes. Returns 0 for a name it does not know. */
+static int parse_chain_word(const char *name, const char *text, ChainWord *chain) {
+    if (!strcmp(name, "commit-deadline")) {
+        chain->deadline = parse_number(name, text);
+        chain->has_deadline = 1;
+    } else if (!strcmp(name, "settled-blocks")) {
+        chain->settled_blocks = parse_number(name, text);
+        chain->has_settled_blocks = 1;
+        if (chain->settled_blocks == 0) refuse("invalid_field", name, "at least 1: the block itself");
+    } else if (!strcmp(name, "trusted-endpoint")) chain->trusted = parse_yes_no(name, text);
+    else if (!strcmp(name, "boundary-report")) parse_report(name, text, chain);
+    else return 0;
+    return 1;
+}
+
+static void require_chain_word(const ChainWord *chain) {
+    if (!chain->has_deadline) refuse("invalid_field", "commit-deadline", "required");
+    if (!chain->has_settled_blocks) refuse("invalid_field", "settled-blocks", "required");
+}
+
+/* The statement of one computation, and for `prove` (chain not NULL) what the caller read from the chain. */
+static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
     const char *names[] = {"chain-id", "mine", "modulus", "squarings", "rounds", "epoch", "seed", "recipient", "dir"};
     int seen[9] = {0};
     uint8_t modulus[VALUE_BYTES];
@@ -582,6 +780,7 @@ static void parse(int argc, char **argv, Statement *st) {
     st->digit_bits = DEFAULT_DIGIT_BITS;
     st->report_every = DEFAULT_REPORT_EVERY;
     st->hint_from = 0;
+    mpz_inits(st->tip, st->budget, NULL);          /* no tip and the zero address unless told otherwise */
     for (int i = 0; i < argc; i += 2) {
         const char *name = argv[i], *text = i + 1 < argc ? argv[i + 1] : NULL;
         if (strncmp(name, "--", 2) || !text) refuse("invalid_field", name, "arguments are pairs: --name value");
@@ -600,9 +799,15 @@ static void parse(int argc, char **argv, Statement *st) {
         else if (!strcmp(name, "recipient")) parse_hex(name, text, st->recipient, 20);
         else if (!strcmp(name, "seed")) parse_hex(name, text, st->seed, 32);
         else if (!strcmp(name, "modulus")) parse_hex(name, text, modulus, VALUE_BYTES);
-        else refuse("invalid_field", name, "unknown argument");
+        else if (!strcmp(name, "tip")) parse_amount(name, text, st->tip);
+        else if (!strcmp(name, "payee")) parse_hex(name, text, st->payee, 20);
+        else if (!strcmp(name, "budget")) {
+            parse_amount(name, text, st->budget);
+            st->has_budget = 1;
+        } else if (!chain || !parse_chain_word(name, text, chain)) refuse("invalid_field", name, "unknown argument");
     }
     for (int k = 0; k < 9; k++) if (!seen[k]) refuse("invalid_field", names[k], "required");
+    if (chain) require_chain_word(chain);
     if (!(modulus[0] & 0x80) || !(modulus[VALUE_BYTES - 1] & 1))
         refuse("invalid_field", "modulus", "an odd 2,048-bit number");
     if (st->squarings == 0) refuse("invalid_field", "squarings", "T is positive");
@@ -618,17 +823,45 @@ static void parse(int argc, char **argv, Statement *st) {
     keccak(modulus, VALUE_BYTES, st->modulus_id);
 }
 
-/* ------------------------------------------------------------------ the run */
+/* ------------------------------------------------------------------ printing amounts and answers */
 
-static int run(int argc, char **argv) {
+/* An amount in base units as a JSON string in decimal: it does not fit a JSON number. */
+static void print_amount(const mpz_t amount) {
+    char digits[80];
+    printf("\"%s\"", mpz_get_str(digits, 10, amount));
+}
+
+static void print_break_even(const mpz_t budget, const mpz_t tip) {
+    mpz_t count;
+    mpz_init(count);
+    if (break_even_count(count, budget, tip)) print_amount(count);
+    else printf("null");
+    mpz_clear(count);
+}
+
+/* The fields that say why nothing is released and when to ask again, without braces. */
+static void print_withheld(const Withheld *held, uint64_t deadline) {
+    printf("\"code\":\"%s\",\"field\":\"%s\",\"detail\":\"%s\",\"try_again\":\"%s\",\"try_again_at\":",
+           held->code, held->field, held->detail, held->try_again);
+    if (held == &CLOCK_BEHIND) printf("%" PRIu64, deadline);
+    else printf("null");
+}
+
+/* ------------------------------------------------------------------ the run
+ *
+ * `run` computes and commits. `prove` does the same and then asks for the result and the proof, which it gets only
+ * if the release rule allows it; the clock it gives the rule is this machine's own and cannot be passed in. */
+
+static int run(int argc, char **argv, int prove) {
     Statement st = {0};
+    ChainWord chain = {0};
     char text[2 + 2 * VALUE_BYTES + 1], text2[2 + 2 * VALUE_BYTES + 1], text3[2 + 64 + 1], text4[2 + 64 + 1];
-    uint8_t h[32], c[32], bytes[VALUE_BYTES];
+    uint8_t h[32], w[32], c[32], bytes[VALUE_BYTES];
     Store store;
     Value base, x;
     uint64_t done;
     mpz_t g, y, ell, proof;
-    parse(argc, argv, &st);
+    parse(argc, argv, &st, prove ? &chain : NULL);
     mpz_inits(g, y, ell, proof, NULL);
     value_from_mpz(MODULUS, st.modulus);
     emit("{\"step\":\"start\",\"program\":\"perp-miner\",\"version\":\"%s\",\"chain_id\":%" PRIu64
@@ -637,6 +870,20 @@ static int run(int argc, char **argv) {
          ",\"spacing_is_provisional\":true,\"digit_bits\":%" PRIu64 "}",
          VERSION, st.chain_id, hex(st.mine, 20, text), hex(st.modulus_id, 32, text2), st.epoch,
          hex(st.seed, 32, text3), hex(st.recipient, 20, text4), st.squarings, st.rounds, st.spacing, st.digit_bits);
+
+    /* The terms of the commitment, said before any commitment exists. */
+    int payee_named = 0;
+    for (int i = 0; i < 20; i++) payee_named |= st.payee[i];
+    printf("{\"step\":\"terms\",\"tip\":");
+    print_amount(st.tip);
+    printf(",\"payee\":\"%s\",\"paid_to\":\"%s\",\"budget\":", hex(st.payee, 20, text),
+           mpz_sgn(st.tip) == 0 ? "nobody" : payee_named ? "payee" : "whoever_submits_the_proof");
+    if (st.has_budget) {
+        print_amount(st.budget);
+        printf(",\"break_even_count\":");
+        print_break_even(st.budget, st.tip);
+    } else printf("null,\"break_even_count\":null");
+    emit("}");
 
     compute_base(&st, h, g);
     mpz_to_bytes(g, bytes, VALUE_BYTES);
@@ -654,15 +901,39 @@ static int run(int argc, char **argv) {
     double compute_seconds = now() - started;
     value_to_mpz(y, x);
     canonical(y, &st);
-    compute_commitment(&st, y, c);
-    mpz_to_bytes(y, bytes, VALUE_BYTES);
-    printf("{\"step\":\"result\",\"y\":\"%s\",\"commitment\":\"%s\",\"squarings_this_run\":%" PRIu64
+    compute_fingerprint(&st, y, w);
+    compute_commitment(w, st.tip, st.payee, c);
+    /* Of everything computed from the result, only the commitment is printed here. */
+    printf("{\"step\":\"result\",\"commitment\":\"%s\",\"squarings_this_run\":%" PRIu64
            ",\"compute_seconds\":%.6f,\"saved_values\":%" PRIu64 ",\"disk_bytes\":%" PRIu64
            ",\"saved_values_file\":",
-           hex(bytes, VALUE_BYTES, text), hex(c, 32, text2), squarings_this_run, compute_seconds, store.count,
-           store.count * VALUE_BYTES);
+           hex(c, 32, text), squarings_this_run, compute_seconds, store.count, store.count * VALUE_BYTES);
     print_json_text(store.path);
     emit("}");
+    if (!prove) {
+        emit("{\"step\":\"done\"}");
+        return 0;
+    }
+
+    uint64_t clock = (uint64_t)time(NULL);
+    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.trusted, chain.reports,
+                                        chain.count);
+    if (held) {
+        printf("{\"step\":\"refused\",");
+        print_withheld(held, chain.deadline);
+        emit("}");
+        return 2;
+    }
+
+    /* ---- Released. Nothing above this line prints y, w, the prime, the hint or the proof value. ---- */
+    mpz_to_bytes(y, bytes, VALUE_BYTES);
+    printf("{\"step\":\"release\",\"y\":\"%s\",\"fingerprint\":\"%s\",\"tip\":", hex(bytes, VALUE_BYTES, text),
+           hex(w, 32, text2));
+    print_amount(st.tip);
+    emit(",\"payee\":\"%s\",\"commit_deadline\":%" PRIu64 ",\"clock\":%" PRIu64 ",\"boundary_block\":%" PRIu64
+         ",\"boundary_hash\":\"%s\",\"boundary_timestamp\":%" PRIu64 ",\"endpoints\":%zu}",
+         hex(st.payee, 20, text3), chain.deadline, clock, chain.reports[0].number,
+         hex(chain.reports[0].hash, 32, text4), chain.reports[0].timestamp, chain.count);
 
     /* Building the proof starts here: the search for the hint is part of it. */
     started = now();
@@ -693,8 +964,121 @@ static int run(int argc, char **argv) {
     return 0;
 }
 
+/* ------------------------------------------------------------------ the rules as commands
+ *
+ * Each prints one object and answers from its arguments alone. */
+
+/* The value of --name among pairs "--name value", or NULL. Refuses a name outside `known` and an unpaired one. */
+static const char *argument(int argc, char **argv, const char *const *known, const char *wanted) {
+    const char *found = NULL;
+    for (int i = 0; i < argc; i += 2) {
+        int listed = 0;
+        if (strncmp(argv[i], "--", 2) || i + 1 >= argc)
+            refuse("invalid_field", argv[i], "arguments are pairs: --name value");
+        for (const char *const *name = known; *name; name++) listed |= !strcmp(argv[i] + 2, *name);
+        if (!listed) refuse("invalid_field", argv[i] + 2, "unknown argument");
+        if (!strcmp(argv[i] + 2, wanted)) found = argv[i + 1];
+    }
+    return found;
+}
+
+static const char *required(int argc, char **argv, const char *const *known, const char *wanted) {
+    const char *text = argument(argc, argv, known, wanted);
+    if (!text) refuse("invalid_field", wanted, "required");
+    return text;
+}
+
+static uint64_t number_or(int argc, char **argv, const char *const *known, const char *wanted, uint64_t otherwise) {
+    const char *text = argument(argc, argv, known, wanted);
+    return text ? parse_number(wanted, text) : otherwise;
+}
+
+/* tip --budget <base units> [--largest-count <m>] [--tip <base units>] */
+static int tip_command(int argc, char **argv) {
+    static const char *const known[] = {"budget", "largest-count", "tip", NULL};
+    mpz_t budget, largest, tip;
+    mpz_inits(budget, largest, tip, NULL);
+    parse_amount("budget", required(argc, argv, known, "budget"), budget);
+    uint64_t largest_count = number_or(argc, argv, known, "largest-count", 0);
+    default_tip(largest, budget, largest_count);
+    const char *offered = argument(argc, argv, known, "tip");
+    if (offered) parse_amount("tip", offered, tip);
+    else mpz_set(tip, largest);
+    printf("{\"step\":\"tip\",\"budget\":");
+    print_amount(budget);
+    printf(",\"largest_count\":%" PRIu64 ",\"default_tip\":", largest_count);
+    print_amount(largest);
+    printf(",\"tip\":");
+    print_amount(tip);
+    printf(",\"tip_is_above_default\":%s,\"break_even_count\":", mpz_cmp(tip, largest) > 0 ? "true" : "false");
+    print_break_even(budget, tip);
+    emit("}");
+    return 0;
+}
+
+/* wait-rule --recipient <address> --epoch <n> [--least <seconds>] [--most <seconds>] */
+static int wait_command(int argc, char **argv) {
+    static const char *const known[] = {"recipient", "epoch", "least", "most", NULL};
+    uint8_t recipient[20];
+    char text[2 + 40 + 1];
+    parse_hex("recipient", required(argc, argv, known, "recipient"), recipient, 20);
+    uint64_t epoch = parse_number("epoch", required(argc, argv, known, "epoch"));
+    uint64_t least = number_or(argc, argv, known, "least", DEFAULT_LEAST_WAIT);
+    uint64_t most = number_or(argc, argv, known, "most", DEFAULT_MOST_WAIT);
+    if (most < least) refuse("invalid_field", "most", "at least --least");
+    emit("{\"step\":\"wait_rule\",\"recipient\":\"%s\",\"epoch\":%" PRIu64 ",\"least\":%" PRIu64 ",\"most\":%" PRIu64
+         ",\"wait_seconds\":%" PRIu64 "}",
+         hex(recipient, 20, text), epoch, least, most, wait_seconds(recipient, epoch, least, most));
+    return 0;
+}
+
+/* proof-margin-rule --now <unix seconds> --proof-deadline <unix seconds> [--margin <seconds>] */
+static int margin_command(int argc, char **argv) {
+    static const char *const known[] = {"now", "proof-deadline", "margin", NULL};
+    uint64_t at = parse_number("now", required(argc, argv, known, "now"));
+    uint64_t deadline = parse_number("proof-deadline", required(argc, argv, known, "proof-deadline"));
+    uint64_t margin = number_or(argc, argv, known, "margin", DEFAULT_PROOF_MARGIN);
+    int64_t left = (int64_t)deadline - (int64_t)at;         /* both are below 2^63 */
+    emit("{\"step\":\"proof_margin_rule\",\"seconds_left\":%" PRId64 ",\"margin\":%" PRIu64 ",\"send_now\":%s}", left,
+         margin, send_proof_now(left, margin) ? "true" : "false");
+    return 0;
+}
+
+/* release-rule --commit-deadline <unix seconds> --clock <unix seconds> --settled-blocks <k>
+ *              [--trusted-endpoint yes|no] [--boundary-report number:0xhash:timestamp:latest]... */
+static int release_command(int argc, char **argv) {
+    ChainWord chain = {0};
+    uint64_t clock = 0;
+    int has_clock = 0;
+    for (int i = 0; i < argc; i += 2) {
+        if (strncmp(argv[i], "--", 2) || i + 1 >= argc)
+            refuse("invalid_field", argv[i], "arguments are pairs: --name value");
+        if (!strcmp(argv[i] + 2, "clock")) {
+            clock = parse_number("clock", argv[i + 1]);
+            has_clock = 1;
+        } else if (!parse_chain_word(argv[i] + 2, argv[i + 1], &chain))
+            refuse("invalid_field", argv[i] + 2, "unknown argument");
+    }
+    require_chain_word(&chain);
+    if (!has_clock) refuse("invalid_field", "clock", "required");
+    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.trusted, chain.reports,
+                                        chain.count);
+    printf("{\"step\":\"release_rule\",\"release\":%s,", held ? "false" : "true");
+    if (held) print_withheld(held, chain.deadline);
+    else printf("\"code\":null,\"field\":null,\"detail\":null,\"try_again\":null,\"try_again_at\":null");
+    emit("}");
+    return 0;
+}
+
 int main(int argc, char **argv) {
-    if (argc >= 2 && !strcmp(argv[1], "run")) return run(argc - 2, argv + 2);
-    refuse("invalid_field", "command", "usage: perp-miner run --name value ...");
+    const char *command = argc >= 2 ? argv[1] : "";
+    if (!strcmp(command, "run")) return run(argc - 2, argv + 2, 0);
+    if (!strcmp(command, "prove")) return run(argc - 2, argv + 2, 1);
+    if (!strcmp(command, "tip")) return tip_command(argc - 2, argv + 2);
+    if (!strcmp(command, "wait-rule")) return wait_command(argc - 2, argv + 2);
+    if (!strcmp(command, "proof-margin-rule")) return margin_command(argc - 2, argv + 2);
+    if (!strcmp(command, "release-rule")) return release_command(argc - 2, argv + 2);
+    refuse("invalid_field", "command",
+           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule --name value ...");
     return 2;
 }

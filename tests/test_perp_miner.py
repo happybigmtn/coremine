@@ -4,6 +4,13 @@ Expected values are the published test vectors (docs/specs/perp-mining-vectors/v
 reference model wrote, and, for computations longer than the vectors', proofs the reference model makes from the
 published factors of the throwaway test modulus. The miner is a separate C program and shares no code with either.
 
+Since ticket 183 `run` computes and commits and prints nothing of the result but the commitment; the result, the
+prime and the proof come from `prove`, and only when the release rule allows. The tests here that compare those
+with the vectors therefore ask `prove`, with a commitment deadline long past and two endpoint reports that agree
+(RELEASED). The expected values are the same vectors as before. What the first vector file calls a commitment is
+the work fingerprint `w`. The tip terms, the withholding and the rules have their own tests in
+test_perp_miner_tip_terms.py.
+
 The modulus is the test modulus, whose factors are public. Nothing here says anything about the real modulus or the
 setup assumption, and a passing run authorizes no deployment, signing or use of capital.
 """
@@ -23,6 +30,12 @@ LONG = 'long-by-factors'            # 2^30 squarings: about twenty minutes on on
 RUN_LONG = os.environ.get('PERP_MINER_LONG') == '1'
 
 SHORT = ['--spacing', '8', '--digit-bits', '8']     # a value saved every 8 squarings, digits of 8 bits
+
+# What the release rule needs to answer "release": a commitment deadline in 2001, and two endpoints that report the
+# same settled block dated after it. This machine's own clock, which the program reads itself, is after it too.
+RELEASED = ['--commit-deadline', '1000000000', '--settled-blocks', '2',
+            '--boundary-report', '500:0x' + 'a7' * 32 + ':1000000003:505',
+            '--boundary-report', '500:0x' + 'a7' * 32 + ':1000000003:505']
 
 BUILD = None
 MINER = None
@@ -62,11 +75,15 @@ class MinerCase(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix='perp-miner-values-')
         self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
 
-    def run_miner(self, *arguments, directory=None, expect=0):
-        done = subprocess.run([str(MINER), 'run', '--dir', directory or self.dir, *arguments],
+    def run_miner(self, *arguments, directory=None, expect=0, command='run'):
+        done = subprocess.run([str(MINER), command, '--dir', directory or self.dir, *arguments],
                               capture_output=True, text=True)
         self.assertEqual(done.returncode, expect, done.stdout + done.stderr)
         return steps(done.stdout)
+
+    def prove_miner(self, *arguments, directory=None, expect=0):
+        """The same computation, asked for its result and its proof after the commitment deadline."""
+        return self.run_miner(*arguments, *RELEASED, directory=directory, expect=expect, command='prove')
 
 
 class VectorTests(MinerCase):
@@ -79,21 +96,21 @@ class VectorTests(MinerCase):
                 self.assertEqual(base['h'], case['base']['h'])
                 self.assertEqual(base['g'], case['base']['g'])
 
-    def test_result_and_commitment_of_each_proof_vector(self):
+    def test_result_and_work_fingerprint_of_each_proof_vector(self):
         for name, case in PROOF_VECTORS.items():
             if name == LONG:
                 continue
             with self.subTest(name):
-                result = step(self.run_miner(*statement(case), *SHORT), 'result')
-                self.assertEqual(result['y'], case['result']['y'])
-                self.assertEqual(result['commitment'], case['commitment']['c'])
+                release = step(self.prove_miner(*statement(case), *SHORT), 'release')
+                self.assertEqual(release['y'], case['result']['y'])
+                self.assertEqual(release['fingerprint'], case['commitment']['c'])
 
     def assert_proves(self, case, *arguments):
         """The result, the hint, the prime and the proof value of one vector, as the program prints them."""
         # The vectors take the first passing hint from 0, except the one made to need both bytes of the hint.
         hint_from = '256' if case['prime']['hint'] > 255 else '0'
-        lines = self.run_miner(*statement(case), '--hint-from', hint_from, *arguments)
-        self.assertEqual(step(lines, 'result')['y'], case['result']['y'])
+        lines = self.prove_miner(*statement(case), '--hint-from', hint_from, *arguments)
+        self.assertEqual(step(lines, 'release')['y'], case['result']['y'])
         self.assertEqual(step(lines, 'prime')['hint'], case['prime']['hint'])
         self.assertEqual(step(lines, 'prime')['prime'], case['prime']['candidate'])
         self.assertEqual(step(lines, 'proof')['pi'], case['proof']['pi'])
@@ -130,18 +147,23 @@ class OutputTests(MinerCase):
     CASE = PROOF_VECTORS['sequential-direct']
 
     def test_steps_and_field_names(self):
-        lines = self.run_miner(*statement(self.CASE), '--spacing', '64', '--digit-bits', '8', '--report-every', '256')
+        lines = self.prove_miner(*statement(self.CASE), '--spacing', '64', '--digit-bits', '8',
+                                 '--report-every', '256')
         self.assertEqual([line['step'] for line in lines],
-                         ['start', 'base', 'resume', 'saved', 'saved', 'saved', 'result', 'prime', 'proof', 'done'])
+                         ['start', 'terms', 'base', 'resume', 'saved', 'saved', 'saved', 'result', 'release', 'prime',
+                          'proof', 'done'])
         fields = {line['step']: sorted(line) for line in lines}
         self.assertEqual(fields, {
             'start': sorted(['step', 'program', 'version', 'chain_id', 'mine', 'modulus_identifier', 'epoch', 'seed',
                              'recipient', 'squarings', 'rounds', 'spacing', 'spacing_is_provisional', 'digit_bits']),
+            'terms': sorted(['step', 'tip', 'payee', 'paid_to', 'budget', 'break_even_count']),
             'base': ['g', 'h', 'step'],
             'resume': ['discarded_saved_values', 'resumed', 'saved_value', 'squarings_done', 'step'],
             'saved': ['saved_values', 'squarings_done', 'step'],
-            'result': sorted(['step', 'y', 'commitment', 'squarings_this_run', 'compute_seconds', 'saved_values',
+            'result': sorted(['step', 'commitment', 'squarings_this_run', 'compute_seconds', 'saved_values',
                               'disk_bytes', 'saved_values_file']),
+            'release': sorted(['step', 'y', 'fingerprint', 'tip', 'payee', 'commit_deadline', 'clock',
+                               'boundary_block', 'boundary_hash', 'boundary_timestamp', 'endpoints']),
             'prime': ['hint', 'prime', 'step'],
             'proof': sorted(['step', 'pi', 'verified', 'proof_seconds', 'proof_fraction_of_computing']),
             'done': ['step'],
@@ -171,7 +193,7 @@ class OutputTests(MinerCase):
 
     def test_proving_time_is_reported_as_a_fraction_of_computing_time(self):
         squarings = 200_000
-        lines = self.run_miner(*statement(self.CASE, squarings), '--spacing', '64', '--digit-bits', '8')
+        lines = self.prove_miner(*statement(self.CASE, squarings), '--spacing', '64', '--digit-bits', '8')
         result, proof = step(lines, 'result'), step(lines, 'proof')
         self.assertGreater(result['compute_seconds'], 0)
         self.assertGreater(proof['proof_seconds'], 0)
@@ -189,7 +211,7 @@ class OutputTests(MinerCase):
         (values,) = pathlib.Path(self.dir).glob('*.values')
         with values.open('r+b') as file:
             file.truncate(25 * 256)                         # as if stopped after 24 * 4096 = 98,304 squarings
-        lines = self.run_miner(*arguments)
+        lines = self.prove_miner(*arguments)
         result, proof = step(lines, 'result'), step(lines, 'proof')
         self.assertEqual(result['squarings_this_run'], squarings - 98_304)
         whole = result['compute_seconds'] * squarings / result['squarings_this_run']
@@ -197,7 +219,7 @@ class OutputTests(MinerCase):
 
     def test_fraction_is_null_when_this_run_squared_nothing(self):
         self.run_miner(*statement(self.CASE), *SHORT)
-        proof = step(self.run_miner(*statement(self.CASE), *SHORT), 'proof')
+        proof = step(self.prove_miner(*statement(self.CASE), *SHORT), 'proof')
         self.assertIsNone(proof['proof_fraction_of_computing'])
 
 
@@ -234,8 +256,8 @@ class RefusalTests(MinerCase):
     def test_no_passing_hint_is_reported(self):
         """From 65,535 only one candidate is left, and for this statement it is composite (the vector's hint is
         109 and the reference model finds none at 65,535)."""
-        self.assertEqual(self.run_miner(*statement(self.CASE), *SHORT, '--hint-from', '65535',
-                                        expect=2)[-1]['code'], 'no_hint_passes')
+        self.assertEqual(self.prove_miner(*statement(self.CASE), *SHORT, '--hint-from', '65535',
+                                          expect=2)[-1]['code'], 'no_hint_passes')
 
 
 def reference_proof(case, squarings):
@@ -281,7 +303,7 @@ class ResumeTests(MinerCase):
 
     def assert_matches_reference(self, lines):
         expected = reference_proof(self.CASE, self.SQUARINGS)
-        self.assertEqual(step(lines, 'result')['y'], as_value(expected.result))
+        self.assertEqual(step(lines, 'release')['y'], as_value(expected.result))
         self.assertEqual(step(lines, 'prime')['hint'], expected.hint)
         self.assertEqual(step(lines, 'proof')['pi'], as_value(expected.proof))
 
@@ -290,18 +312,18 @@ class ResumeTests(MinerCase):
         self.assertEqual((resume['resumed'], resume['saved_value'], resume['squarings_done']), (False, 0, 0))
 
     def test_killed_run_resumes_from_its_last_saved_value_and_gives_the_same_proof(self):
-        uninterrupted = self.run_miner(*self.arguments(), directory=tempfile.mkdtemp(dir=self.dir))
+        uninterrupted = self.prove_miner(*self.arguments(), directory=tempfile.mkdtemp(dir=self.dir))
         self.assert_matches_reference(uninterrupted)
 
         last = self.run_and_kill(after_squarings=200_000)
-        resumed = self.run_miner(*self.arguments())
+        resumed = self.prove_miner(*self.arguments())
         resume = step(resumed, 'resume')
         self.assertTrue(resume['resumed'])
         self.assertGreaterEqual(resume['squarings_done'], last['squarings_done'])
         self.assertLess(resume['squarings_done'], self.SQUARINGS)
         self.assertEqual(resume['squarings_done'], resume['saved_value'] * self.SPACING)
         self.assertEqual(step(resumed, 'result')['squarings_this_run'], self.SQUARINGS - resume['squarings_done'])
-        for name, field in (('result', 'y'), ('result', 'commitment'), ('prime', 'hint'), ('proof', 'pi')):
+        for name, field in (('release', 'y'), ('result', 'commitment'), ('prime', 'hint'), ('proof', 'pi')):
             self.assertEqual(step(resumed, name)[field], step(uninterrupted, name)[field])
 
     def test_a_damaged_last_saved_value_is_discarded_on_resume(self):
@@ -313,7 +335,7 @@ class ResumeTests(MinerCase):
             file.truncate(whole * 256)
             file.seek((whole - 1) * 256)
             file.write(bytes(256) + b'\x07' * 100)       # the last whole value zeroed, then part of another
-        resumed = self.run_miner(*self.arguments())
+        resumed = self.prove_miner(*self.arguments())
         resume = step(resumed, 'resume')
         self.assertEqual(resume['saved_value'], whole - 2)
         self.assertEqual(resume['discarded_saved_values'], 1)
@@ -328,7 +350,7 @@ class ResumeTests(MinerCase):
             file.truncate(whole * 256)
             file.seek((whole - 3) * 256)
             file.write(bytes(3 * 256))
-        resumed = self.run_miner(*self.arguments())
+        resumed = self.prove_miner(*self.arguments())
         resume = step(resumed, 'resume')
         self.assertEqual((resume['saved_value'], resume['discarded_saved_values']), (whole - 4, 3))
         self.assert_matches_reference(resumed)
@@ -339,7 +361,7 @@ class ResumeTests(MinerCase):
         whole = values.stat().st_size // 256
         with values.open('r+b') as file:
             file.write(b'\x01' * 256)
-        resumed = self.run_miner(*self.arguments())
+        resumed = self.prove_miner(*self.arguments())
         resume = step(resumed, 'resume')
         self.assertEqual((resume['resumed'], resume['squarings_done'], resume['discarded_saved_values']),
                          (False, 0, whole))
@@ -348,10 +370,10 @@ class ResumeTests(MinerCase):
     def test_a_finished_run_started_again_squares_nothing_and_gives_the_same_proof(self):
         case = PROOF_VECTORS['sequential-direct']
         self.run_miner(*statement(case), *SHORT)
-        again = self.run_miner(*statement(case), *SHORT)
+        again = self.prove_miner(*statement(case), *SHORT)
         self.assertEqual(step(again, 'resume')['squarings_done'], 1000)
         self.assertEqual(step(again, 'result')['squarings_this_run'], 0)
-        self.assertEqual(step(again, 'result')['y'], case['result']['y'])
+        self.assertEqual(step(again, 'release')['y'], case['result']['y'])
         self.assertEqual(step(again, 'proof')['pi'], case['proof']['pi'])
 
     def test_a_proof_built_from_a_damaged_saved_value_is_never_printed(self):
@@ -363,8 +385,9 @@ class ResumeTests(MinerCase):
         with values.open('r+b') as file:
             file.seek(60 * 256 + 255)
             file.write(b'\xff' if values.read_bytes()[60 * 256 + 255] != 0xff else b'\x00')
-        lines = self.run_miner(*statement(case), *SHORT, expect=2)
-        self.assertEqual([line['step'] for line in lines], ['start', 'base', 'resume', 'result', 'prime', 'refused'])
+        lines = self.prove_miner(*statement(case), *SHORT, expect=2)
+        self.assertEqual([line['step'] for line in lines],
+                         ['start', 'terms', 'base', 'resume', 'result', 'release', 'prime', 'refused'])
         self.assertEqual(lines[-1]['code'], 'proof_invalid')
 
     def test_saved_values_of_another_seed_are_not_used(self):
