@@ -1078,7 +1078,11 @@ int main(int argc, char **argv) {
     if (!strcmp(command, "wait-rule")) return wait_command(argc - 2, argv + 2);
     if (!strcmp(command, "proof-margin-rule")) return margin_command(argc - 2, argv + 2);
     if (!strcmp(command, "release-rule")) return release_command(argc - 2, argv + 2);
+    if (!strcmp(command, "version")) {      /* what a release's compatibility manifest names this program by */
+        emit("{\"step\":\"version\",\"program\":\"perp-miner\",\"version\":\"%s\"}", VERSION);
+        return 0;
+    }
     refuse("invalid_field", "command",
-           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule --name value ...");
+           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule --name value ... | version");
     return 2;
 }

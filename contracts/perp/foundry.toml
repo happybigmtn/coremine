@@ -61,6 +61,16 @@ remappings = [
     "prrp-release/=src/chains/hyperevm/releases/testnet/",
 ]
 
+# Test only, not a release and not the Elysium layer: the same sources over a made-up layer that
+# lists 31337 and 99801, with every constant of the mine set and every constant of the exchange
+# unset. The tests of the release checklist (ticket 198) read its build; nothing is deployed from it.
+[profile.checklist-standin]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=test/chains/checklist-standin/",
+    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+]
+
 [fuzz]
 runs = 256
 # Forge resolves this against the directory the command is run from, not against --root.

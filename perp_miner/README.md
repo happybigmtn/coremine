@@ -368,6 +368,10 @@ spacing must be a multiple of it), `--report-every <squarings>` (how often a `sa
 forced to disk, default 16,777,216, rounded up to a multiple of the spacing), `--hint-from <j>` (where the search
 for the hint starts, default 0; any passing hint is as good as another).
 
+`perp-miner version` prints the program's name and version as one object, `{"step":"version","program":"perp-miner",
+"version":"0.2.0"}`, and does nothing else. A release's compatibility manifest names the miner by it
+(`scripts/perp_release_manifest.py`, ticket 198).
+
 Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated, or the release rule
 withholds the result); 1 after `failed` (a file or memory problem on this machine).
 
