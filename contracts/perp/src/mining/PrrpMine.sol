@@ -10,7 +10,7 @@ import {PrrpToken} from "../token/PrrpToken.sol";
 /// recorded during its work window, and the proofs checked during its proof window, each of which
 /// makes its recipient a verified claim, and the reward of each verified claim, which anyone
 /// collects once the epoch is final (specification annex `token-and-mining.md`, sections 1.5, 2
-/// and 3.1 to 3.7; annex `decentralized-operation.md`, sections 3.1, 4.1, 4.2 and 9.3).
+/// and 3.1 to 3.8; annex `decentralized-operation.md`, sections 3.1, 4.1, 4.2, 9.2 and 9.3).
 ///
 /// The contract has no owner, role, pause or adjustable value. Its eight fixed values are
 /// constructor arguments kept in the contract's code, where no call can change them.
@@ -66,6 +66,14 @@ import {PrrpToken} from "../token/PrrpToken.sol";
 /// remainder dropped. The token creates the claim's relay tip, or the whole reward if that is
 /// smaller, for the address stored with the claim, and the rest for the recipient. The sender
 /// of a collection receives nothing for sending it, and an uncollected reward never expires.
+///
+/// Several proofs go in one transaction with `proveMany`, and several collections with
+/// `collectMany`. Each item succeeds or is skipped by itself and is reported in an event; one
+/// item's failure, running out of gas included, never undoes another, and never fails the call
+/// or the advance it carried. The mine keeps the items apart by calling itself once for each,
+/// with the sender of the transaction passed on, a least and a most amount of gas for an item
+/// and a reserve kept back for every item still to report; those figures, the largest number of
+/// items and the rule for what a call hands on are the chain layer's.
 ///
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`, `PERP-base`, `PERP-commit`, `PERP-prime`,
 /// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
@@ -163,6 +171,12 @@ contract PrrpMine is PrrpChainLayer {
         bytes32 root;
         uint256 position;
         bytes32[] path;
+    }
+
+    /// @notice One item of `collectMany`: the epoch and the recipient whose reward is collected.
+    struct Collection {
+        uint256 number;
+        address recipient;
     }
 
     /// @notice What the contract reports for one mining epoch. `startBlock` is the chain
@@ -277,6 +291,19 @@ contract PrrpMine is PrrpChainLayer {
         address caller
     );
 
+    /// Item `index` of a `proveMany`, a proof for `recipient` in epoch `number`, was skipped and
+    /// left nothing behind. `reason` is the first four bytes of the refusal a single `prove`
+    /// names for it (`ClaimAlreadyVerified`, `NotInProofWindow`, `CommitmentMissing` and the
+    /// others), `ItemGasBelowMinimum` or `PathTooLong` for an item that was not started, and
+    /// zero for an item that failed without naming a reason, which is how running out of gas
+    /// ends unless the gas ran out inside the built-in operation (`BuiltInOperationFailed`).
+    event ProofSkipped(uint256 indexed number, address indexed recipient, uint256 index, bytes4 reason);
+    /// Item `index` of a `collectMany`, the reward of `recipient` for epoch `number`, was skipped
+    /// and left nothing behind: no creation and no mark. `reason` is read as in `ProofSkipped`;
+    /// the refusals of a single `collect` are `EpochNotFinal`, `NoVerifiedClaim` and
+    /// `AlreadyCollected`, and a creation the token refused carries the token's reason.
+    event CollectionSkipped(uint256 indexed number, address indexed recipient, uint256 index, bytes4 reason);
+
     error ModulusNot256Bytes(uint256 length);
     error ZeroEraLength();
     error EpochNotStarted(uint256 number);
@@ -322,6 +349,16 @@ contract PrrpMine is PrrpChainLayer {
     error NoVerifiedClaim(uint256 number, address recipient);
     /// The reward of the recipient for the epoch has been collected.
     error AlreadyCollected(uint256 number, address recipient);
+    /// A call with several items holds more of them than `maxItems()`. While the chain layer
+    /// has not set that limit, every call that carries an item is refused.
+    error TooManyItems(uint256 count, uint256 limit);
+    /// `proveItem` or `collectItem` was called by an address other than the mine itself.
+    error OnlyTheMineItself(address caller);
+    /// The reason of a skipped item that was not started: after what the call keeps back for the
+    /// items it has still to report, less than the least gas of an item could be given to it.
+    error ItemGasBelowMinimum();
+    /// The reason of a skipped proof that was not started: its path is longer than `MAX_PATH`.
+    error PathTooLong(uint256 length);
 
     constructor(
         bytes memory modulus_,
@@ -489,6 +526,25 @@ contract PrrpMine is PrrpChainLayer {
         if (limit > 1 << MAX_PATH) limit = 1 << MAX_PATH;
     }
 
+    /// @notice The largest number of items one `proveMany` or one `collectMany` takes: the chain
+    /// layer's constant. Zero while the layer has not set it, and both then refuse every call
+    /// that carries an item.
+    function maxItems() public pure returns (uint256) {
+        return _miningBatchMaxItems();
+    }
+
+    /// @notice The gas of one item of a call with several items, from the chain layer: an item is
+    /// started only if at least `least` can be given to it, and it is given no more than `most`.
+    function itemGas() public pure returns (uint256 least, uint256 most) {
+        return (_miningItemMinGas(), _miningItemMaxGas());
+    }
+
+    /// @notice What a call with several items keeps back, from the chain layer, for each item it
+    /// has still to report: enough to report that item as skipped and to read the next one.
+    function itemReserveGas() public pure returns (uint256) {
+        return _miningBatchReserveGas();
+    }
+
     /// @notice Whether `commitment` is under a root recorded for epoch `number`, by the position
     /// and the path supplied: the path check of section 3.5. The path is the list of sibling
     /// hashes from the leaf upward, at most `MAX_PATH` of them, and the position is below two to
@@ -623,6 +679,123 @@ contract PrrpMine is PrrpChainLayer {
     /// advance the call carried is undone with it.
     function collect(uint256 number, address recipient) external {
         _advance();
+        _collect(number, recipient, msg.sender);
+    }
+
+    /// @notice Submit several proofs in one transaction, from none to `maxItems()` of them.
+    /// Anyone may call. The call runs advance first, and what advance does stands whatever
+    /// becomes of the items: sent when a start is due, it starts the epoch.
+    ///
+    /// Each proof is checked as `prove` checks one and succeeds or is skipped by itself. One
+    /// that passes emits `ClaimVerified`, with the sender of this transaction as its submitter
+    /// and, for an open tip, as the address to pay. One that is refused, or runs out of gas,
+    /// leaves nothing behind and is reported in `ProofSkipped` with its place in the list and
+    /// the reason; it never undoes another item, and the call itself still succeeds.
+    ///
+    /// How the items are kept apart: the mine calls itself once for each item, so that an item's
+    /// failure is undone alone. An item is given no more than the most gas of an item, and is
+    /// started only if the least gas of an item can be given to it after the call has kept back
+    /// its reserve for every item not yet reported, counted with the chain layer's rule for what
+    /// a call hands on (at most 63 of every 64 units of gas). A proof whose result or proof value is not 256
+    /// bytes, or whose path is longer than `MAX_PATH`, is skipped before it is started, whatever
+    /// else is wrong with it, so that reading an item costs no more than the reserve covers.
+    function proveMany(Proof[] calldata proofs) external {
+        uint256 count = proofs.length;
+        _requireItemCount(count);
+        _advance();
+        for (uint256 i = 0; i < count; i++) {
+            Proof calldata proof = proofs[i];
+            bool done;
+            bytes4 reason;
+            if (proof.result.length != VALUE_BYTES) {
+                reason = ResultNot256Bytes.selector;
+            } else if (proof.proofValue.length != VALUE_BYTES) {
+                reason = ProofValueNot256Bytes.selector;
+            } else if (proof.path.length > MAX_PATH) {
+                reason = PathTooLong.selector;
+            } else {
+                (done, reason) = _runItem(abi.encodeCall(this.proveItem, (proof, msg.sender)), count - i);
+            }
+            if (!done) emit ProofSkipped(proof.number, proof.recipient, i, reason);
+        }
+    }
+
+    /// @notice Collect several rewards in one transaction, from none to `maxItems()` of them,
+    /// each for its own epoch and recipient. Anyone may call; the caller receives nothing. The
+    /// call runs advance first, and what advance does stands whatever becomes of the items.
+    ///
+    /// Each item is collected as `collect` collects one and succeeds or is skipped by itself.
+    /// One that is paid emits `Collected`, with the sender of this transaction as its caller.
+    /// One that cannot be paid (the epoch is not final, the recipient has no verified claim, or
+    /// the reward has been collected), one of whose creations the token refuses, and one that
+    /// runs out of gas leave nothing behind, neither a creation nor the collected mark, and are
+    /// reported in `CollectionSkipped`; none undoes another item, and the call itself still
+    /// succeeds. The items are kept apart and given gas as the items of `proveMany` are.
+    function collectMany(Collection[] calldata collections) external {
+        uint256 count = collections.length;
+        _requireItemCount(count);
+        _advance();
+        for (uint256 i = 0; i < count; i++) {
+            Collection calldata item = collections[i];
+            (bool done, bytes4 reason) =
+                _runItem(abi.encodeCall(this.collectItem, (item.number, item.recipient, msg.sender)), count - i);
+            if (!done) emit CollectionSkipped(item.number, item.recipient, i, reason);
+        }
+    }
+
+    /// @notice One proof of a call with several items. Only the mine itself may call: it is the
+    /// call by which the mine undoes one item alone. `sender` is the sender of the transaction
+    /// that carries the item, which the mine passes on because here the caller is the mine. No
+    /// advance runs here; the call that carries the item ran it.
+    function proveItem(Proof calldata proof, address sender) external {
+        if (msg.sender != address(this)) revert OnlyTheMineItself(msg.sender);
+        if (_claims[proof.number][proof.recipient] != 0) revert ClaimAlreadyVerified(proof.number, proof.recipient);
+        _verify(proof, sender);
+    }
+
+    /// @notice One collection of a call with several items. Only the mine itself may call, as
+    /// for `proveItem`; `sender` is the sender of the transaction that carries the item.
+    function collectItem(uint256 number, address recipient, address sender) external {
+        if (msg.sender != address(this)) revert OnlyTheMineItself(msg.sender);
+        _collect(number, recipient, sender);
+    }
+
+    // ------------------------------------------------------------------ internals
+
+    /// A call with several items carries no more of them than the chain layer's limit.
+    function _requireItemCount(uint256 count) private pure {
+        uint256 limit = _miningBatchMaxItems();
+        if (count > limit) revert TooManyItems(count, limit);
+    }
+
+    /// Run one item as a call of the mine to itself, so that its failure undoes it alone.
+    /// `unreported` counts this item and those after it.
+    ///
+    /// The gas given is what is left above the reserve for every unreported item, and no more
+    /// than the most gas of an item. It is also no more than a call can hand on by the chain
+    /// layer's rule, which on HyperEVM is the gas left less one unit in every 64: asking for
+    /// more would hand on less than was counted, and an item could then start with less than
+    /// the least gas of an item. When the amount is below that least, the item is not started.
+    ///
+    /// Of a failed item's reply only the first word is read, whatever its length.
+    function _runItem(bytes memory item, uint256 unreported) private returns (bool done, bytes4 reason) {
+        uint256 keep = _miningBatchReserveGas() * unreported;
+        uint256 left = gasleft();
+        uint256 given = left > keep ? left - keep : 0;
+        uint256 handedOn = _callGasHandedOn(left);
+        if (given > handedOn) given = handedOn;
+        uint256 most = _miningItemMaxGas();
+        if (given > most) given = most;
+        if (given < _miningItemMinGas()) return (false, ItemGasBelowMinimum.selector);
+        assembly ("memory-safe") {
+            done := call(given, address(), 0, add(item, 0x20), mload(item), 0, 0x20)
+            if iszero(done) { if gt(returndatasize(), 3) { reason := shl(224, shr(224, mload(0))) } }
+        }
+    }
+
+    /// A collection after advance (section 3.7). `caller` is the sender of the collecting
+    /// transaction.
+    function _collect(uint256 number, address recipient, address caller) private {
         State state = stateOf(number);
         if (state != State.Final) revert EpochNotFinal(number, state);
         uint256 stored = _claims[number][recipient];
@@ -638,10 +811,8 @@ contract PrrpMine is PrrpChainLayer {
         address paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
         if (reward != paid) token.mint(recipient, reward - paid);
         if (paid != 0) token.mint(paidTo, paid);
-        emit Collected(number, recipient, reward - paid, paid, paidTo, msg.sender);
+        emit Collected(number, recipient, reward - paid, paid, paidTo, caller);
     }
-
-    // ------------------------------------------------------------------ internals
 
     /// Steps 1 to 10 of section 3.6 for a recipient that has no claim yet, after advance.
     /// `submitter` is the sender of the proving transaction.
