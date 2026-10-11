@@ -10,6 +10,11 @@ by PRRP_MINER_BUILD_CACHE). It fetches nothing from a test: without them the bui
 `python -B perp_miner/build_artifacts.py --out perp_miner/build/artifacts --fetch` puts them there. The two builds
 and the checks take about three minutes.
 
+The benchmark of a build run under processor emulation depends on how fast the emulator is at that moment. When
+the program refuses the shortened benchmark there because the emulated processor is too slow for it, the build is
+taken as built and not run as far as its benchmark goes (`emulated_benchmark_not_run`). On the processor a build
+is for, a benchmark that does not pass fails this module as before.
+
 The modulus of every check is the test modulus, whose factors are public. Nothing here publishes anything, and a
 passing run is not readiness to deploy and authorizes no signing or use of capital.
 """
@@ -56,6 +61,29 @@ def build(out, *options):
     return done.returncode, done.stdout + done.stderr
 
 
+def emulated_benchmark_not_run(found):
+    """Whether this build was run under processor emulation and the program refused the benchmark unmeasured.
+
+    The shortened benchmark has to fit one saved value and its proof into six seconds. An emulated processor is
+    many times slower than the one the build is for, and slower again while the machine is busy, and the program
+    then refuses the duration: exit status 2, the status of a refusal, and no figure. That says how fast the
+    emulator was and nothing of the build, whose timing under emulation is no measurement in any case.
+    """
+    record = found.get('checks', {}).get('benchmark', {})
+    return (found.get('emulated') is True and record.get('passed') is False
+            and record.get('failures', [None])[0] == 'exit status 2' and record.get('measured_squarings') is None)
+
+
+def only_an_emulated_benchmark_was_refused(status, said):
+    """Whether the build script ended with status 1 for that one reason and no other check failed."""
+    if status != 1 or not (FIRST / 'manifest.json').is_file():
+        return False
+    refused = [f'failed: {found["name"]}: benchmark'
+               for found in json.loads((FIRST / 'manifest.json').read_text())['artifacts']
+               if emulated_benchmark_not_run(found)]
+    return bool(refused) and [line for line in said.splitlines() if line.startswith('failed: ')] == refused
+
+
 def setUpModule():
     global HOLD, FIRST, SECOND, MANIFEST
     missing = [entry['file'] for entry in building.INPUTS if not (CACHE / entry['file']).is_file()]
@@ -66,7 +94,7 @@ def setUpModule():
     unittest.addModuleCleanup(shutil.rmtree, HOLD, ignore_errors=True)
     FIRST, SECOND = HOLD / 'first', HOLD / 'a/deeper/place/second'
     status, said = build(FIRST, '--benchmark-seconds', '6')
-    if status != 0:
+    if status != 0 and not only_an_emulated_benchmark_was_refused(status, said):
         raise AssertionError(said)
     status, said = build(SECOND, '--no-checks')
     if status != 0:
@@ -221,6 +249,9 @@ class ArmBuildTests(unittest.TestCase):
             self.skipTest(f'not run on this machine: {self.entry["reason"]}')
         for name in ('vectors', 'resume', 'benchmark'):
             with self.subTest(name):
+                if name == 'benchmark' and emulated_benchmark_not_run(self.entry):
+                    self.skipTest('built, not run as far as its benchmark goes: the emulated processor was too '
+                                  'slow for the shortened benchmark, which the program refused unmeasured')
                 self.assertIs(self.entry['checks'][name]['passed'], True, self.entry['checks'][name])
         self.assertEqual(self.entry['checks']['vectors']['arithmetic_path'], 'openssl_montgomery_assembly_armv8')
         if os.uname().machine == 'x86_64':
