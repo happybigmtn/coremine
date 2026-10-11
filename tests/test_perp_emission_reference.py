@@ -394,9 +394,12 @@ class FirstPartTests(unittest.TestCase):
                          (0, True, 'perp-mining-vectors-v1', 207_089), checked.stderr)
         self.assertEqual(pathlib.Path(report['file']).resolve(), FIRST_VECTORS)
 
-    def test_the_first_description_is_the_one_ticket_02_committed(self):
+    def test_the_first_description_is_the_one_ticket_182_committed(self):
+        # Ticket 02 committed this description with sha256 f956ae11…8402931a, and this test pinned that value to
+        # show that ticket 95 left it alone. Ticket 182 is the ticket that changes it (the work fingerprint, the
+        # commitment with tip terms, the padded tree, the reward split), so the pin moved with that change.
         self.assertEqual(hashlib.sha256((FIRST_VECTORS.parent / 'README.md').read_bytes()).hexdigest(),
-                         'f956ae11909566c75125b9e5476fee9742c2d6079bb0963a642b62b98402931a')
+                         '1b9a3d7e15a9ade3ab31477cc44f5c19c9b87fc41ed554e9184145a8ea7b9298')
 
 
 class PublishedEmissionVectorTests(unittest.TestCase):

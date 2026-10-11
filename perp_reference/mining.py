@@ -1,7 +1,7 @@
 """Every construction the PERP mining contract computes, written once in plain Python.
 
-Source: docs/specs/perp-exchange.md (version 2), Implementation Decisions 2. The byte-level description that goes
-with this file is docs/specs/perp-mining-vectors/README.md; where the two differ the description is the claim and
+Source: docs/specs/prrp/token-and-mining.md, sections 2 and 3, and docs/specs/prrp/decentralized-operation.md,
+sections 3.1 and 6.4. The byte-level description that goes with this file is docs/specs/perp-mining-vectors/README.md; where the two differ the description is the claim and
 this file is the bug.
 
 Values modulo N are Python integers. Hashes, addresses and anything a caller submits are bytes. A refusal raises
@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from functools import cached_property
 
 from Crypto.Hash import keccak as _keccak
+
+from .schedule import FIRST_BUDGET
 
 VALUE_BYTES = 256          # a value modulo N in a hash or a submission
 BASE_BLOCKS = 9            # 9 x 32 bytes = 2,304 bits
@@ -48,14 +50,18 @@ def canonical(number: int, modulus: int) -> int:
 
 @dataclass(frozen=True)
 class Mine:
-    """The fixed values a hash or a check depends on. W, P, B and t0 enter no construction here."""
+    """The fixed values a hash or a check depends on. W, P and t0 enter no construction here; B enters no hash
+    and bounds the tip of a proof."""
     chain_id: int
     address: bytes
     modulus: int
     squarings: int       # T
     rounds: int          # R
+    first_budget: int = FIRST_BUDGET     # B, in base units: the largest tip a proof may carry
 
     def __post_init__(self):
+        if not 0 < self.first_budget < 1 << 88:
+            raise ValueError('B is positive and below 2^88')
         if len(self.address) != 20:
             raise ValueError('address is 20 bytes')
         if not 1 << 2047 <= self.modulus < 1 << 2048 or self.modulus % 2 == 0:
@@ -147,7 +153,7 @@ def evaluate(mine: Mine, g: int) -> int:
 
 # ---------------------------------------------------------------- commitment, tree and records
 
-def commitment_input(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
+def work_fingerprint_input(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
     if len(recipient) != 20:
         raise ValueError('recipient is 20 bytes')
     if not 1 < y <= mine.half:
@@ -155,8 +161,26 @@ def commitment_input(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
     return mine.tag(b'PERP-commit') + word(epoch) + recipient + value(y)
 
 
-def commitment(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
-    return keccak(commitment_input(mine, epoch, recipient, y))
+def work_fingerprint(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
+    """w: what binds a result to its epoch and recipient. Until the tip terms were added this hash was itself the
+    commitment, and its bytes are unchanged. A miner gives it to nobody before the commitment deadline."""
+    return keccak(work_fingerprint_input(mine, epoch, recipient, y))
+
+
+def commitment_input(w: bytes, tip: int, payee: bytes) -> bytes:
+    """92 bytes: the label, w, the tip in PRRP base units and the payee. No tip is a tip of zero with the zero
+    address; the zero address with a tip above zero means whoever submits the proof."""
+    if len(w) != 32 or len(payee) != 20:
+        raise ValueError('the work fingerprint is 32 bytes, the payee is 20 bytes')
+    if not 0 <= tip < 1 << 256:
+        raise ValueError('a tip is a whole number that fits 32 bytes')
+    return b'PRRP-tip' + w + word(tip) + payee
+
+
+def commitment(w: bytes, tip: int, payee: bytes) -> bytes:
+    """c: the value a miner records, directly or as a leaf. Any tip that fits 32 bytes gives a commitment; one
+    above B can be recorded and never proven, because `check_proof` refuses it."""
+    return keccak(commitment_input(w, tip, payee))
 
 
 def leaf_node(c: bytes) -> bytes:
@@ -222,6 +246,33 @@ def build_tree(commitments, order: str = 'position') -> Tree:
         nodes = tuple(inner_node(left, right) for left, right in pairs)
         levels.append(nodes)
     return Tree(tuple(levels), order)
+
+
+PADDING = bytes(32)        # used as a node as it is; a leaf is always a hash, so no commitment can stand in its place
+
+
+def leaves_tree(commitments) -> Tree:
+    """The tree `recordLeaves` computes, which is fixed by the contract: leaf i is the leaf hash of commitment i,
+    the row is extended with 32 zero bytes up to the next power of two, and neighbours are paired left to right.
+    The position of commitment i is i."""
+    count = len(commitments)
+    if not 1 <= count <= 1 << MAX_PATH:
+        raise ValueError('a list of leaves holds from 1 to 2^24 commitments')
+    if any(len(c) != 32 for c in commitments):
+        raise ValueError('a commitment is 32 bytes')
+    width = 1
+    while width < count:
+        width *= 2
+    nodes = tuple(leaf_node(c) for c in commitments) + (PADDING,) * (width - count)
+    levels = [nodes]
+    while len(nodes) > 1:
+        nodes = tuple(inner_node(left, right) for left, right in zip(nodes[::2], nodes[1::2]))
+        levels.append(nodes)
+    return Tree(tuple(levels), 'position')
+
+
+def leaves_root(commitments) -> bytes:
+    return leaves_tree(commitments).root
 
 
 class Records:
@@ -347,7 +398,8 @@ def prove(mine: Mine, epoch: int, epoch_seed: bytes, recipient: bytes, hint_from
 
 @dataclass(frozen=True)
 class Checked:
-    commitment: bytes    # c
+    fingerprint: bytes   # w
+    commitment: bytes    # c: the value whose record was looked for
     base: int            # g
     prime: int           # l
     q: int               # 2^T mod l
@@ -356,12 +408,8 @@ class Checked:
     z: int               # a * b mod N: equal to y or to N - y
 
 
-def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, recipient: bytes, y: bytes,
-                proof: bytes, hint: int, root: bytes = None, position: int = None, path=None) -> Checked:
-    """Proof steps 2 to 9. Steps 1 and 10 (the window, one claim per recipient, the count) are contract state.
-
-    Refuses on the first failure, in the specification's order. `y` and `proof` are the submitted bytes.
-    """
+def _check(mine, epoch, epoch_seed, records, recipient, y, proof, hint, terms, root, position, path) -> Checked:
+    """Steps 2 to 9 after the tip. `terms` turns the work fingerprint into the value that must be on record."""
     if len(y) != VALUE_BYTES:
         raise Refused('result_length')
     if len(proof) != VALUE_BYTES:
@@ -372,7 +420,8 @@ def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, rec
     if not 1 <= pi <= mine.half:
         raise Refused('proof_out_of_range')
 
-    c = commitment(mine, epoch, recipient, y_number)
+    w = work_fingerprint(mine, epoch, recipient, y_number)
+    c = terms(w)
     if root is None:
         if not records.has_direct(c):
             raise Refused('commitment_not_recorded')
@@ -392,4 +441,34 @@ def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, rec
     z = a * b % mine.modulus
     if z not in (y_number, mine.modulus - y_number):
         raise Refused('equation_not_satisfied')
-    return Checked(c, g, ell, q, a, b, z)
+    return Checked(w, c, g, ell, q, a, b, z)
+
+
+def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, recipient: bytes, y: bytes,
+                proof: bytes, hint: int, tip: int, payee: bytes, root: bytes = None, position: int = None,
+                path=None) -> Checked:
+    """Proof steps 2 to 9. Steps 1 and 10 (the window, one claim per recipient, the stored claim, the count) are
+    contract state.
+
+    Refuses on the first failure, in the specification's order: the tip first. `y` and `proof` are the submitted
+    bytes; `tip` and `payee` are the terms the commitment was made with.
+    """
+    if len(payee) != 20:
+        raise ValueError('payee is 20 bytes')
+    if not 0 <= tip < 1 << 256:
+        raise ValueError('a tip is a whole number that fits 32 bytes')
+    if tip > mine.first_budget:
+        raise Refused('tip_above_maximum')
+    return _check(mine, epoch, epoch_seed, records, recipient, y, proof, hint,
+                  lambda w: commitment(w, tip, payee), root, position, path)
+
+
+def check_proof_before_tip_terms(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, recipient: bytes,
+                                 y: bytes, proof: bytes, hint: int, root: bytes = None, position: int = None,
+                                 path=None) -> Checked:
+    """The check as it stood when the work fingerprint was itself the recorded value: step 3 looks for w.
+
+    No mine performs this check. It is kept so that the first vector file, whose records and trees are of work
+    fingerprints, is still built and replayed byte for byte; `check_proof` is the rule.
+    """
+    return _check(mine, epoch, epoch_seed, records, recipient, y, proof, hint, lambda w: w, root, position, path)
