@@ -1,0 +1,479 @@
+{
+  "format": "prrp-miner-artifacts-1",
+  "notice": "A manifest records what was built and what the checks did on one machine; it is not readiness to deploy and authorizes no signing or use of capital.",
+  "program": "perp-miner",
+  "version": "0.2.0",
+  "source": {
+    "file": "perp_miner/src/miner.c",
+    "sha256": "b907dd81729b7539d8801436055bde7c33f7f8511c81ae28542e15cd7d3c553c"
+  },
+  "build_script": {
+    "file": "perp_miner/build_artifacts.py",
+    "sha256": "533157c140928d6888a596a23da7a1c413833d459a5c6c152a93f582432e9849"
+  },
+  "inputs": [
+    {
+      "name": "zig",
+      "version": "0.15.2",
+      "file": "zig-x86_64-linux-0.15.2.tar.xz",
+      "url": "https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
+      "sha256": "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239",
+      "what": "the C compiler and linker, and the C library of each target (musl for Linux, linked statically)"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "file": "gmp-6.3.0.tar.xz",
+      "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "what": "whole-number arithmetic, linked statically; LGPL version 3 or GPL version 2"
+    },
+    {
+      "name": "openssl",
+      "version": "3.5.9",
+      "file": "openssl-3.5.9.tar.gz",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
+      "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+      "what": "crypto/bn/asm only: Montgomery multiplication in assembly; Apache License 2.0"
+    }
+  ],
+  "host_tools": {
+    "system": "Linux x86_64",
+    "python": "3.13.15",
+    "make": "GNU Make 4.4.1",
+    "m4": "m4 (GNU M4) 1.4.21",
+    "perl": "perl v5.42.2",
+    "nm": "llvm-nm, compatible with GNU nm"
+  },
+  "published": false,
+  "artifacts": [
+    {
+      "name": "perp-miner-0.2.0-linux-x86_64",
+      "kind": "program",
+      "platform": "linux-x86_64",
+      "target": "x86_64-linux-musl",
+      "file": "artifacts/perp-miner-0.2.0-linux-x86_64",
+      "sha256": "4e28bd3a396630d2f99add4c0845e46da6d673685500d15e2892fa3c77af6897",
+      "bytes": 423536,
+      "linking": "static",
+      "arithmetic_path": "openssl_montgomery_assembly_mulx_adx where the processor has MULX and ADX, openssl_montgomery_assembly_without_mulx_adx where it has not",
+      "arithmetic_paths_in_the_build": [
+        "openssl_montgomery_assembly_mulx_adx",
+        "openssl_montgomery_assembly_without_mulx_adx",
+        "montgomery_squaring_on_gmp_limb_routines"
+      ],
+      "uses_vector_instructions": false,
+      "for": "Linux on 64-bit Intel and AMD processors",
+      "status": "run",
+      "run_on": "this machine's processor: Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+      "processor": {
+        "model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+        "machine": "x86_64",
+        "has_avx512_ifma": false,
+        "has_mulx_and_adx": true
+      },
+      "arithmetic": {
+        "step": "arithmetic",
+        "program": "perp-miner",
+        "version": "0.2.0",
+        "delay_computation": "openssl_montgomery_assembly_mulx_adx",
+        "paths_in_this_build": [
+          "openssl_montgomery_assembly_mulx_adx",
+          "openssl_montgomery_assembly_without_mulx_adx",
+          "montgomery_squaring_on_gmp_limb_routines"
+        ],
+        "proof": "gmp_multiplication_and_division",
+        "gmp": "6.3.0",
+        "openssl": "3.5.9",
+        "limb_bits": 64,
+        "uses_vector_instructions": false,
+        "processor": "x86_64",
+        "processor_has_mulx_and_adx": true,
+        "processor_has_avx512_ifma": false
+      },
+      "checks": {
+        "vectors": {
+          "passed": true,
+          "vectors": [
+            "sequential-direct",
+            "proof-above-half",
+            "under-root-by-position-leaf-3",
+            "under-root-by-position-leaf-0",
+            "under-root-by-size-leaf-3",
+            "under-root-by-size-leaf-0",
+            "under-single-leaf-root",
+            "proof-value-one",
+            "hint-above-255",
+            "short-300"
+          ],
+          "left_out": [
+            "long-by-factors"
+          ],
+          "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+          "compared": [
+            "base.h",
+            "base.g",
+            "release.y",
+            "release.fingerprint",
+            "prime.hint",
+            "prime.prime",
+            "proof.pi"
+          ],
+          "arithmetic_path": "openssl_montgomery_assembly_mulx_adx"
+        },
+        "resume": {
+          "passed": true,
+          "squarings": 1000000,
+          "spacing": 1000,
+          "killed_after_squarings": 200000,
+          "resumed_from_squarings": 200000,
+          "expected_from": "the reference model (perp_reference.shortcut), by the factors of the test modulus"
+        },
+        "benchmark": {
+          "passed": true,
+          "command": "benchmark --squarings 1900000000 --window 3600 --seconds 60",
+          "note": "T is not set: 1,900,000,000 is a length inside the planning range, and a shortened run is provisional",
+          "form": "one_minute",
+          "provisional": true,
+          "kept_to_one_core": true,
+          "measured_squarings": 58408800,
+          "seconds": 37.167415,
+          "computing_ns_per_squaring": 487.062277,
+          "computing_alone_ns_per_squaring": 486.94955,
+          "proving_fraction": 0.262947,
+          "core_share": 0.998084,
+          "workload_ns_per_squaring": 616.314516,
+          "floor_ns_per_squaring": 1894.736842,
+          "margin_percent": 67.472289,
+          "verdict": "clears_the_floor",
+          "timing_is_a_measurement_of_the_target_processor": true
+        }
+      },
+      "vector_check_on_each_slower_path": {
+        "no_mulx_adx": {
+          "passed": true,
+          "vectors": [
+            "sequential-direct",
+            "proof-above-half",
+            "under-root-by-position-leaf-3",
+            "under-root-by-position-leaf-0",
+            "under-root-by-size-leaf-3",
+            "under-root-by-size-leaf-0",
+            "under-single-leaf-root",
+            "proof-value-one",
+            "hint-above-255",
+            "short-300"
+          ],
+          "left_out": [
+            "long-by-factors"
+          ],
+          "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+          "compared": [
+            "base.h",
+            "base.g",
+            "release.y",
+            "release.fingerprint",
+            "prime.hint",
+            "prime.prime",
+            "proof.pi"
+          ],
+          "arithmetic_path": "openssl_montgomery_assembly_without_mulx_adx"
+        },
+        "gmp": {
+          "passed": true,
+          "vectors": [
+            "sequential-direct",
+            "proof-above-half",
+            "under-root-by-position-leaf-3",
+            "under-root-by-position-leaf-0",
+            "under-root-by-size-leaf-3",
+            "under-root-by-size-leaf-0",
+            "under-single-leaf-root",
+            "proof-value-one",
+            "hint-above-255",
+            "short-300"
+          ],
+          "left_out": [
+            "long-by-factors"
+          ],
+          "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+          "compared": [
+            "base.h",
+            "base.g",
+            "release.y",
+            "release.fingerprint",
+            "prime.hint",
+            "prime.prime",
+            "proof.pi"
+          ],
+          "arithmetic_path": "montgomery_squaring_on_gmp_limb_routines"
+        }
+      },
+      "vector_check_on_an_emulated_older_processor": {
+        "tried": true,
+        "emulator": "qemu-x86_64 version 11.1.1",
+        "processor_model": "qemu64",
+        "processor_has_mulx_and_adx": false,
+        "passed": true,
+        "vectors": [
+          "sequential-direct",
+          "proof-above-half",
+          "under-root-by-position-leaf-3",
+          "under-root-by-position-leaf-0",
+          "under-root-by-size-leaf-3",
+          "under-root-by-size-leaf-0",
+          "under-single-leaf-root",
+          "proof-value-one",
+          "hint-above-255",
+          "short-300"
+        ],
+        "left_out": [
+          "long-by-factors"
+        ],
+        "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+        "compared": [
+          "base.h",
+          "base.g",
+          "release.y",
+          "release.fingerprint",
+          "prime.hint",
+          "prime.prime",
+          "proof.pi"
+        ],
+        "arithmetic_path": "openssl_montgomery_assembly_without_mulx_adx"
+      },
+      "path_without_the_newest_vector_instructions": {
+        "exercised": true,
+        "path": "openssl_montgomery_assembly_mulx_adx",
+        "how": "this processor has no AVX-512 IFMA, so the path of a processor without the newest vector instructions is the one that ran",
+        "note": "the build has no path that uses vector instructions: every processor runs a path of this kind"
+      }
+    },
+    {
+      "name": "perp-miner-0.2.0-linux-aarch64",
+      "kind": "program",
+      "platform": "linux-aarch64",
+      "target": "aarch64-linux-musl",
+      "file": "artifacts/perp-miner-0.2.0-linux-aarch64",
+      "sha256": "b498e73f87d379b98ba8d60e4e8eadd4bb2d0a91d023297e7d732bf5f6a99325",
+      "bytes": 268168,
+      "linking": "static",
+      "arithmetic_path": "openssl_montgomery_assembly_armv8",
+      "arithmetic_paths_in_the_build": [
+        "openssl_montgomery_assembly_armv8",
+        "montgomery_squaring_on_gmp_limb_routines"
+      ],
+      "uses_vector_instructions": false,
+      "for": "Linux on 64-bit ARM processors",
+      "status": "run",
+      "run_on": "processor emulation: qemu-aarch64 version 11.1.1, on Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+      "emulated": true,
+      "emulator": "qemu-aarch64 version 11.1.1",
+      "arithmetic": {
+        "step": "arithmetic",
+        "program": "perp-miner",
+        "version": "0.2.0",
+        "delay_computation": "openssl_montgomery_assembly_armv8",
+        "paths_in_this_build": [
+          "openssl_montgomery_assembly_armv8",
+          "montgomery_squaring_on_gmp_limb_routines"
+        ],
+        "proof": "gmp_multiplication_and_division",
+        "gmp": "6.3.0",
+        "openssl": "3.5.9",
+        "limb_bits": 64,
+        "uses_vector_instructions": false,
+        "processor": "aarch64",
+        "processor_has_mulx_and_adx": null,
+        "processor_has_avx512_ifma": null
+      },
+      "checks": {
+        "vectors": {
+          "passed": true,
+          "vectors": [
+            "sequential-direct",
+            "proof-above-half",
+            "under-root-by-position-leaf-3",
+            "under-root-by-position-leaf-0",
+            "under-root-by-size-leaf-3",
+            "under-root-by-size-leaf-0",
+            "under-single-leaf-root",
+            "proof-value-one",
+            "hint-above-255",
+            "short-300"
+          ],
+          "left_out": [
+            "long-by-factors"
+          ],
+          "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+          "compared": [
+            "base.h",
+            "base.g",
+            "release.y",
+            "release.fingerprint",
+            "prime.hint",
+            "prime.prime",
+            "proof.pi"
+          ],
+          "arithmetic_path": "openssl_montgomery_assembly_armv8"
+        },
+        "resume": {
+          "passed": true,
+          "squarings": 1000000,
+          "spacing": 1000,
+          "killed_after_squarings": 200000,
+          "resumed_from_squarings": 200000,
+          "expected_from": "the reference model (perp_reference.shortcut), by the factors of the test modulus"
+        },
+        "benchmark": {
+          "passed": true,
+          "command": "benchmark --squarings 1900000000 --window 3600 --seconds 60",
+          "note": "T is not set: 1,900,000,000 is a length inside the planning range, and a shortened run is provisional",
+          "form": "one_minute",
+          "provisional": true,
+          "kept_to_one_core": true,
+          "measured_squarings": 7939200,
+          "seconds": 42.194239,
+          "computing_ns_per_squaring": 3499.381757,
+          "computing_alone_ns_per_squaring": 3278.549888,
+          "proving_fraction": 0.235603,
+          "core_share": 0.989923,
+          "workload_ns_per_squaring": 4367.862851,
+          "floor_ns_per_squaring": 1894.736842,
+          "margin_percent": -130.526095,
+          "verdict": "below_the_floor",
+          "timing_is_a_measurement_of_the_target_processor": false,
+          "timing_label": "taken under processor emulation: it is not a measurement of the speed of the processor the artifact is built for"
+        }
+      }
+    },
+    {
+      "name": "perp-miner-0.2.0-macos-arm64",
+      "kind": "program",
+      "platform": "macos-arm64",
+      "target": "aarch64-macos",
+      "file": "artifacts/perp-miner-0.2.0-macos-arm64",
+      "sha256": "aa2085762e41033bb502d9932dcd3ac25c1b9ddb0292bcaf7fb701430d78e3b2",
+      "bytes": 279688,
+      "linking": "GMP and the assembly static; the system library of macOS dynamic",
+      "arithmetic_path": "openssl_montgomery_assembly_armv8",
+      "arithmetic_paths_in_the_build": [
+        "openssl_montgomery_assembly_armv8",
+        "montgomery_squaring_on_gmp_limb_routines"
+      ],
+      "uses_vector_instructions": false,
+      "for": "macOS on Apple processors",
+      "status": "built, not run",
+      "reason": "no Apple machine was available: the build ran on Linux on x86_64, which cannot start a macOS program"
+    },
+    {
+      "name": "perp-miner-0.2.0-image-linux-amd64.oci.tar",
+      "kind": "container image",
+      "platform": "container-linux-amd64",
+      "target": "linux/amd64",
+      "file": "artifacts/perp-miner-0.2.0-image-linux-amd64.oci.tar",
+      "sha256": "6de48aa970c37f0ba7a39532000bf76105e8baf73bf0038e96c18ce207d2d1dd",
+      "bytes": 440320,
+      "image_manifest_digest": "sha256:37c93fdad86025ec3bc703c02b5feded9e766e566e8de80ff6a368bd75d3b8bb",
+      "image_reference": "prrp/miner:0.2.0",
+      "holds": {
+        "artifact": "perp-miner-0.2.0-linux-x86_64",
+        "sha256": "4e28bd3a396630d2f99add4c0845e46da6d673685500d15e2892fa3c77af6897"
+      },
+      "arithmetic_path": "openssl_montgomery_assembly_mulx_adx where the processor has MULX and ADX, openssl_montgomery_assembly_without_mulx_adx where it has not",
+      "arithmetic_paths_in_the_build": [
+        "openssl_montgomery_assembly_mulx_adx",
+        "openssl_montgomery_assembly_without_mulx_adx",
+        "montgomery_squaring_on_gmp_limb_routines"
+      ],
+      "uses_vector_instructions": false,
+      "for": "Windows, through Docker Desktop, which runs Linux containers; any system that runs them",
+      "status": "run",
+      "run_on": "a container started with bubblewrap (bubblewrap 0.12.0) from a clean pull of the local index",
+      "pulled": "127.0.0.1:<a free port>/prrp/miner:0.2.0",
+      "pulled_digest": "sha256:37c93fdad86025ec3bc703c02b5feded9e766e566e8de80ff6a368bd75d3b8bb",
+      "saved_values": "on a directory of this machine mounted at /data",
+      "arithmetic": {
+        "step": "arithmetic",
+        "program": "perp-miner",
+        "version": "0.2.0",
+        "delay_computation": "openssl_montgomery_assembly_mulx_adx",
+        "paths_in_this_build": [
+          "openssl_montgomery_assembly_mulx_adx",
+          "openssl_montgomery_assembly_without_mulx_adx",
+          "montgomery_squaring_on_gmp_limb_routines"
+        ],
+        "proof": "gmp_multiplication_and_division",
+        "gmp": "6.3.0",
+        "openssl": "3.5.9",
+        "limb_bits": 64,
+        "uses_vector_instructions": false,
+        "processor": "x86_64",
+        "processor_has_mulx_and_adx": true,
+        "processor_has_avx512_ifma": false
+      },
+      "checks": {
+        "vectors": {
+          "passed": true,
+          "vectors": [
+            "sequential-direct",
+            "proof-above-half",
+            "under-root-by-position-leaf-3",
+            "under-root-by-position-leaf-0",
+            "under-root-by-size-leaf-3",
+            "under-root-by-size-leaf-0",
+            "under-single-leaf-root",
+            "proof-value-one",
+            "hint-above-255",
+            "short-300"
+          ],
+          "left_out": [
+            "long-by-factors"
+          ],
+          "vector_file_sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+          "compared": [
+            "base.h",
+            "base.g",
+            "release.y",
+            "release.fingerprint",
+            "prime.hint",
+            "prime.prime",
+            "proof.pi"
+          ],
+          "arithmetic_path": "openssl_montgomery_assembly_mulx_adx"
+        },
+        "resume": {
+          "passed": true,
+          "squarings": 1000000,
+          "spacing": 1000,
+          "killed_after_squarings": 200000,
+          "resumed_from_squarings": 200000,
+          "expected_from": "the reference model (perp_reference.shortcut), by the factors of the test modulus"
+        }
+      },
+      "files_of_saved_values_found_on_the_mounted_directory": 11,
+      "manifest_read_by_docker_client": {
+        "tried": true,
+        "client": "docker buildx imagetools inspect",
+        "read": true,
+        "same_digest": true,
+        "note": "reads the manifest only: no layer is pulled and nothing is started"
+      }
+    }
+  ],
+  "other_limits_of_this_evidence": [
+    "Two runs of the build were compared on one machine. The make, m4, perl and nm of that machine are not pinned; whether another machine gives the same hashes has not been tried.",
+    "Every check used the throwaway test modulus and lengths of at most a few million squarings. No full-length run with a calibrated computation length was made on any processor.",
+    "perp-miner-0.2.0-linux-aarch64 was run under processor emulation only. Its timing is not a measurement of ARM speed, and it has not been run on an ARM processor.",
+    "perp-miner-0.2.0-image-linux-amd64.oci.tar was started with bubblewrap from a pull made by this repository's own client. It has not been pulled or started by Docker, and not on Windows."
+  ],
+  "evidence_still_missing_before_the_notice_that_precedes_a_deployment": [
+    {
+      "artifact": "perp-miner-0.2.0-macos-arm64",
+      "platform": "macos-arm64",
+      "status": "built, not run",
+      "reason": "no Apple machine was available: the build ran on Linux on x86_64, which cannot start a macOS program",
+      "needed": "the vector check, the resume check and the benchmark on a machine of the platform"
+    }
+  ]
+}
