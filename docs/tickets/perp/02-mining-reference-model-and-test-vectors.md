@@ -1,5 +1,7 @@
 # 02: Reference model and published test vectors for every mining construction
 
+> Note added on 2026-10-10 with the update for PRRP: the specification now halves the epoch budget by era and adds an airdrop tree. What this ticket published stays as it is; ticket 95 adds the era, ceiling, reward and airdrop vectors beside it.
+
 **What to build:** A reviewer or a second builder gets a written, byte-level description of each construction the mining contract computes, and a file of test vectors produced by a small reference model: the seed, the base and its nine blocks, the commitment, the tree with its leaf and inner-node prefixes and its position rule, the commitment digest, the candidate prime with its forced bits, the two-hash test values of the primality test, and complete valid proofs for short delay computations on the test modulus. The research prototype in the core-time mining research directory is research scaffolding and is read for reference, not extended.
 
 **Blocked by:** None (can start immediately)
