@@ -16,8 +16,8 @@ import {eraVm} from "./PrrpMineEras.t.sol";
 ///    era or a later one have a budget of zero; a stored budget never changes.
 ///
 /// A sequence is 96 steps drawn from one fuzzed number. A step moves time, moves the block
-/// number, starts the next epoch, fixes a seed, records a commitment or a root (which fixes the
-/// seed when the epoch has none), or sends the mine arbitrary call data; every call comes from a
+/// number, sends `advance()` (which starts the next epoch or fixes the waiting seed), records a
+/// commitment or a root (which run advance first), or sends the mine arbitrary call data; every call comes from a
 /// different address. After each step the test compares the mine with its own record.
 ///
 /// The test keeps its record by counting: it watches seeds appear and steps through the eras one
@@ -147,18 +147,20 @@ contract PrrpMineErasPropertiesTest {
                 vm.roll(miningVm.getBlockNumber() + amount % 300);
             } else if (kind < 10) {
                 vm.prank(caller);
-                (bool started,) = address(mine).call(abi.encodeCall(PrrpMine.startNextEpoch, ()));
-                if (started) {
+                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+                require(ok, "advance succeeds whatever there is to do");
+                if (mine.latestEpoch() != knownEpochs) {
                     // One starting block in six has a hash the node returns as zero.
                     miningVm.setBlockhash(miningVm.getBlockNumber(), amount % 6 == 0 ? bytes32(0) : bytes32(r | 1));
                     vm.roll(miningVm.getBlockNumber() + 1);
                 }
             } else if (kind < 13) {
-                // A seed for the latest epoch or for any epoch number, a repeat as often as not.
-                uint256 number = amount % 3 == 0 ? amount % (knownEpochs + 2) : knownEpochs;
+                // Advance again: it fixes the waiting seed, starts the next epoch, or, as often as
+                // not, finds nothing to do.
+                vm.roll(miningVm.getBlockNumber() + amount % 2);
                 vm.prank(caller);
-                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.fixSeed, (number)));
-                ok;
+                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+                require(ok, "advance succeeds whatever there is to do");
             } else if (kind == 13) {
                 vm.prank(caller);
                 (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordCommitment, (knownEpochs, bytes32(r))));

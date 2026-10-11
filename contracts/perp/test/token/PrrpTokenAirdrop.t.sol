@@ -225,7 +225,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         require(token.airdroppedTotal() == created, "three entitlements created in the first era");
 
         // The seed is fixed, and the next claim is in the same block.
-        mine.fixSeed(third);
+        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
         require(mine.currentEra() == 2, "the second era has begun");
         vm.expectRevert(PrrpToken.AirdropClosed.selector);
         _send(leaves[3]);
@@ -470,14 +470,16 @@ contract PrrpTokenAirdropTest is AirdropLists {
         uint256 latest = mine.latestEpoch();
         if (latest != 0) vm.warp(mine.epoch(latest).commitDeadline);
         vm.roll(miningVm.getBlockNumber() + 1);
-        return mine.startNextEpoch();
+        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        return mine.latestEpoch();
     }
 
     /// Give the starting block of the latest epoch a hash, move one block on and fix the seed.
     function _fixSeed(uint256 number) internal {
         miningVm.setBlockhash(miningVm.getBlockNumber(), keccak256(abi.encode("starting block", number)));
         vm.roll(miningVm.getBlockNumber() + 1);
-        mine.fixSeed(number);
+        require(number == mine.latestEpoch(), "only the latest epoch can receive a seed");
+        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
     }
 
     /// A token built with the claim's root refuses the claim as `airdrop_not_entitled` and
