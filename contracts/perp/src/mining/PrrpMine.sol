@@ -38,7 +38,8 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// seventy-sixth era `emissionEnded` is true and the mine runs on as before.
 ///
 /// While an epoch's work window is open anyone records, for any recipient, a direct commitment
-/// (the fingerprint of a delay computation's result) or a root that covers many commitments.
+/// (the fingerprint of a delay computation's result) or a root that covers many commitments, or
+/// has the mine compute the root of a list of commitments and publish the list in an event.
 /// Each new record extends the epoch's digest; a repeat under the same kind changes nothing; a
 /// value recorded under one kind never counts as recorded under the other. The contract does not
 /// check what a commitment commits to: any number of them, true or false, may exist for one
@@ -69,6 +70,10 @@ contract PrrpMine is PrrpChainLayer {
     /// @notice The kind byte of a record in the commitment digest: a direct commitment, a root.
     bytes1 public constant KIND_DIRECT = 0x00;
     bytes1 public constant KIND_ROOT = 0x01;
+
+    /// @notice The longest path of a commitment under a root, in sibling hashes. A list given to
+    /// `recordLeaves` therefore never holds more than two to the power of this many commitments.
+    uint256 public constant MAX_PATH = 24;
 
     /// @notice The states of section 3.2. `NotStarted` is the mine before epoch 1, and any epoch
     /// number not yet reached.
@@ -177,6 +182,10 @@ contract PrrpMine is PrrpChainLayer {
     event CommitmentRecorded(uint256 indexed number, bytes32 indexed commitment, bytes32 digest);
     /// A new root of epoch `number`, with the epoch's digest after it.
     event RootRecorded(uint256 indexed number, bytes32 indexed root, bytes32 digest);
+    /// The whole list of a `recordLeaves` for epoch `number`, with its root. Emitted by every
+    /// such call, a repeat included, so that a miner can rebuild its path from the chain alone:
+    /// the position of `commitments[i]` is `i`.
+    event LeavesRecorded(uint256 indexed number, bytes32 indexed root, bytes32[] commitments);
 
     error ModulusNot256Bytes(uint256 length);
     error ZeroEraLength();
@@ -188,6 +197,9 @@ contract PrrpMine is PrrpChainLayer {
     error EpochVoid(uint256 number);
     /// A commitment or a root arrived at or after the epoch's commitment deadline.
     error WorkWindowClosed(uint256 number, uint256 commitDeadline);
+    /// A list given to `recordLeaves` was empty or longer than the chain layer's limit. While
+    /// the layer's limit is not set, every list is refused.
+    error LeafCountOutOfRange(uint256 count, uint256 limit);
 
     constructor(
         bytes memory modulus_,
@@ -293,6 +305,30 @@ contract PrrpMine is PrrpChainLayer {
         return _roots[number][root];
     }
 
+    /// @notice The largest number of commitments one `recordLeaves` takes: the chain layer's
+    /// constant, and two to the power of `MAX_PATH` if the layer names more than that, since
+    /// no path reaches further. Zero while the layer has not set it, and `recordLeaves` then
+    /// refuses every list.
+    function maxLeaves() public pure returns (uint256 limit) {
+        limit = _recordLeavesMaxLeaves();
+        if (limit > 1 << MAX_PATH) limit = 1 << MAX_PATH;
+    }
+
+    /// @notice Whether `commitment` is under a root recorded for epoch `number`, by the position
+    /// and the path supplied: the path check of section 3.5. The path is the list of sibling
+    /// hashes from the leaf upward, at most `MAX_PATH` of them, and the position is below two to
+    /// the power of their number; at level `k`, counted from zero at the leaf, the node held is
+    /// the left one when bit `k` of the position is zero and the right one otherwise. A miner
+    /// asks this before it relies on a root it did not record itself.
+    function commitmentUnderRoot(uint256 number, bytes32 commitment, uint256 position, bytes32[] calldata path)
+        external
+        view
+        returns (bool)
+    {
+        (bool readable, bytes32 root) = _rootOfPath(commitment, position, path);
+        return readable && _roots[number][root];
+    }
+
     /// @notice The chain layer's hash of the block with that reference number. The mine calls
     /// this on itself when it needs a starting block's hash, so that a read which fails inside
     /// the layer stops there and cannot fail the call that carried advance.
@@ -357,6 +393,29 @@ contract PrrpMine is PrrpChainLayer {
     function recordRoot(uint256 number, bytes32 root) external {
         (bool added, bytes32 digest) = _record(number, _roots[number], KIND_ROOT, root);
         if (added) emit RootRecorded(number, root, digest);
+    }
+
+    /// @notice Record the root of a list of commitments for epoch `number` and publish the list.
+    /// The list holds from 1 to `maxLeaves()` commitments. Leaf `i` is `hash(0x00 ‖
+    /// commitments[i])`; the row of leaf hashes is extended with 32 zero bytes, used as a node,
+    /// up to the next power of two; each level pairs neighbours left to right with `hash(0x01 ‖
+    /// left ‖ right)`; the position of commitment `i` is `i`. A zero node is not the hash of
+    /// anything, so no commitment can be proven at a padded place.
+    ///
+    /// The root is recorded exactly as `recordRoot` records one, under the same conditions and
+    /// after the same advance, and the digest is extended only when the root is new.
+    /// `LeavesRecorded` is emitted on every call that is not refused, including one whose root
+    /// was already recorded: a party that saw the pending call and recorded the bare root first
+    /// cannot thereby erase the event the miners under that root need.
+    function recordLeaves(uint256 number, bytes32[] calldata commitments) external {
+        uint256 limit = maxLeaves();
+        if (commitments.length == 0 || commitments.length > limit) {
+            revert LeafCountOutOfRange(commitments.length, limit);
+        }
+        bytes32 root = _rootOfLeaves(commitments);
+        (bool added, bytes32 digest) = _record(number, _roots[number], KIND_ROOT, root);
+        if (added) emit RootRecorded(number, root, digest);
+        emit LeavesRecorded(number, root, commitments);
     }
 
     // ------------------------------------------------------------------ internals
@@ -512,6 +571,80 @@ contract PrrpMine is PrrpChainLayer {
         digest = keccak256(abi.encodePacked(stored.digest, kind, value));
         stored.digest = digest;
         return (true, digest);
+    }
+
+    /// The root of the padded tree over a list of at least one commitment.
+    ///
+    /// The row of nodes is kept in memory past the free pointer and is halved in place level by
+    /// level. A row of odd length is first extended by one node: the root of an all-zero subtree
+    /// of that level's height, which is what the padded places to its right amount to. At the
+    /// leaf level that is the zero node itself.
+    ///
+    /// An inner node is hashed where its two children lie: the prefix byte is written into the
+    /// byte before the left child. That byte belongs to the node before it, which was consumed
+    /// by the pair before, or to the spare word in front of the row.
+    function _rootOfLeaves(bytes32[] calldata commitments) private pure returns (bytes32 root) {
+        assembly ("memory-safe") {
+            let count := commitments.length
+            let row := add(mload(0x40), 0x20)
+            mstore8(0, 0x00)
+            {
+                let from := commitments.offset
+                let end := add(from, shl(5, count))
+                for { let to := row } lt(from, end) {
+                    from := add(from, 0x20)
+                    to := add(to, 0x20)
+                } {
+                    mstore(0x01, calldataload(from))
+                    mstore(to, keccak256(0, 0x21))
+                }
+            }
+            let padding := 0
+            for {} gt(count, 1) {} {
+                if and(count, 1) {
+                    mstore(add(row, shl(5, count)), padding)
+                    count := add(count, 1)
+                }
+                // The all-zero subtree one level up, built past the end of the row.
+                let spare := add(row, shl(5, add(count, 1)))
+                mstore8(spare, 0x01)
+                mstore(add(spare, 0x01), padding)
+                mstore(add(spare, 0x21), padding)
+                padding := keccak256(spare, 0x41)
+
+                count := shr(1, count)
+                // `from` is the byte before a left child, `to` the place of the pair's parent.
+                let from := sub(row, 1)
+                let end := add(from, shl(6, count))
+                for { let to := row } lt(from, end) {
+                    from := add(from, 0x40)
+                    to := add(to, 0x20)
+                } {
+                    mstore8(from, 0x01)
+                    mstore(to, keccak256(from, 0x41))
+                }
+            }
+            root := mload(row)
+        }
+    }
+
+    /// The root that `commitment` reaches by `position` and `path`. Not readable, and no root,
+    /// when the path is longer than `MAX_PATH` or the position is not below two to the power of
+    /// the number of siblings.
+    function _rootOfPath(bytes32 commitment, uint256 position, bytes32[] calldata path)
+        private
+        pure
+        returns (bool readable, bytes32 node)
+    {
+        uint256 siblings = path.length;
+        if (siblings > MAX_PATH || position >> siblings != 0) return (false, bytes32(0));
+        node = keccak256(abi.encodePacked(bytes1(0x00), commitment));
+        for (uint256 level = 0; level < siblings; level++) {
+            node = (position >> level) & 1 == 0
+                ? keccak256(abi.encodePacked(bytes1(0x01), node, path[level]))
+                : keccak256(abi.encodePacked(bytes1(0x01), path[level], node));
+        }
+        return (true, node);
     }
 
     /// The era of the epoch that takes `place` among seeded epochs, both counted from 1.
