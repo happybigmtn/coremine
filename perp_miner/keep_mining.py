@@ -17,7 +17,10 @@ separate sending key and no key of the recipient. What is new is decided here:
   follows by itself: two transactions an epoch, which is what a machine of the reference speed sends;
 - a proof is never held past the proof margin, whatever was predicted;
 - a pending transaction is replaced at a higher gas price on a schedule that reaches the user's highest
-  price before the deadline, and a proof that still is not included is reported as unpaid work.
+  price before the deadline, and a proof that still is not included is reported as unpaid work;
+- the benchmark's verdict is provisional, so the first delay computation made from beginning to end is
+  measured: the program says what share of the work window was left when it finished and whether that is
+  below a stated percentage (`--least-margin-percent`), and says so again for any later epoch that is.
 
 A proof that misses its window earns nothing. Nothing here promises one transaction an epoch.
 
@@ -167,6 +170,7 @@ class Mining(Run):
         self.outstanding = set()       # epochs with a verified claim of the recipient not yet collected
         self.starting, self.seeding = set(), set()   # epochs for which a start or a seed fix is pending
         self.seconds_per_squaring = args.seconds_per_squaring
+        self.margin_said = False       # whether the margin of the first full epoch has been reported
         self.told = set()
 
     # ------------------------------------------------------------------ the run
@@ -180,7 +184,8 @@ class Mining(Run):
         say('plan', proof_margin_seconds=self.margin, collections_per_call=self.collections,
             block_gas_limit=self.block_gas, epochs=self.args.epochs,
             highest_gas_price=self.args.highest_gas_price and str(self.args.highest_gas_price),
-            seconds_per_squaring=self.seconds_per_squaring)
+            seconds_per_squaring=self.seconds_per_squaring,
+            least_margin_percent=self.args.least_margin_percent)
         try:
             latest = self.latest()
             self.look_back(latest['number'])
@@ -300,6 +305,22 @@ class Mining(Run):
                     self.seconds_per_squaring = (job.ready_at - job.launched_at) / step['squarings_this_run']
             if step['step'] != 'done':
                 say(**step)
+            if step['step'] == 'result' and step['squarings_this_run'] == self.fixed['squarings']:
+                self.speed_margin(job)
+
+    def speed_margin(self, job):
+        """What a computation made from beginning to end left of the work window, in percent of it: said for
+        the first such epoch whatever it is, and afterwards for every epoch below the stated percentage. The
+        time is this machine's clock from starting the computing program to its result, with whatever else
+        the core was doing meanwhile, the proof of the epoch before included."""
+        window, needed = job.commit_deadline - job.start, job.ready_at - job.launched_at
+        margin = 100 * (1 - needed / window)
+        below = margin < self.args.least_margin_percent
+        if below or not self.margin_said:
+            say('speed_margin', epoch=job.number, seconds_needed=round(needed, 3), work_window=window,
+                margin_percent=round(margin, 3), least_margin_percent=self.args.least_margin_percent,
+                below=below, first_full_epoch=not self.margin_said)
+        self.margin_said = True
 
     def values_file(self, job):
         if job.result is not None:
@@ -796,6 +817,9 @@ def main(argv=None):
                         help='how many epochs back uncollected claims are looked for at the start (default 24)')
     parser.add_argument('--seconds-per-squaring', type=float,
                         help='this machine\'s measured speed, used until the program has measured an epoch itself')
+    parser.add_argument('--least-margin-percent', type=float, default=10,
+                        help='report an epoch whose computation leaves less than this share of the work window, '
+                        'in percent (default 10; a machine of the reference speed leaves 20)')
     args = parser.parse_args(argv)
     try:
         Mining(args).run()

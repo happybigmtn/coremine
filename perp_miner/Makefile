@@ -6,7 +6,7 @@ CFLAGS ?= -O2 -Wall -Wextra -std=c11
 
 $(BUILD)/perp-miner: src/miner.c
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -o $@ src/miner.c -lgmp
+	$(CC) $(CFLAGS) -pthread -o $@ src/miner.c -lgmp
 
 clean:
 	rm -rf $(BUILD)

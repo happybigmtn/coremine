@@ -14,13 +14,20 @@
  * run(). The rules about time that the later miner tickets call (release_rule, wait_seconds, send_proof_now) and
  * the tip arithmetic (default_tip, break_even_count) are pure functions with a command each.
  *
+ * `benchmark` measures this machine on the complete sustained job on one processor core: one delay computation
+ * with its values saved, while a second thread on the same core proves the one before. Its verdict is against
+ * a floor given as arguments (benchmark_verdict, a pure function with the command `benchmark-rule`). It works on
+ * a statement of its own, releases nothing and prints no value.
+ *
  * Research code. It does not run in constant time, and a passing check authorizes no deployment or signing.
  */
-#define _POSIX_C_SOURCE 200809L
+#define _GNU_SOURCE                     /* sched_setaffinity and sched_getcpu: the benchmark keeps to one core */
 #include <errno.h>
 #include <fcntl.h>
 #include <gmp.h>
 #include <inttypes.h>
+#include <pthread.h>
+#include <sched.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -47,6 +54,9 @@
 #define DEFAULT_SPACING 2400            /* provisional, and so is the digit width: see README.md */
 #define DEFAULT_DIGIT_BITS 12
 #define DEFAULT_REPORT_EVERY (1 << 24)
+#define DEFAULT_WINDOW 3600             /* seconds: the work window of the specification */
+#define DEFAULT_ROUNDS 64               /* the benchmark's, when none is given: the specification's provisional R */
+#define PROBE_SQUARINGS (1 << 16)       /* squared before a benchmark of a stated duration, to choose its length */
 
 /* ------------------------------------------------------------------ output */
 
@@ -586,8 +596,13 @@ static uint64_t find_hint(const Statement *st, const mpz_t g, const mpz_t y, mpz
  * most 2 * 2^k more to combine the buckets; the outer product is Horner's rule, k squarings per c. In all about
  * T / k multiplications whatever the spacing, plus w * 2^(k+1) at most. The last p squarings and g^low finish. */
 
+/* Multiplications and squarings of a proof's bucket method, counted for the benchmark: it scales the time of a
+ * short proof to the full length by them. */
+static uint64_t MULTIPLICATIONS;
+
 static void multiply(Value out, const Value a, const Value b) {
     mp_limb_t wide[2 * NL], quotient[NL + 1];
+    MULTIPLICATIONS++;
     mpn_mul_n(wide, a, b, NL);
     mpn_tdiv_qr(quotient, out, 0, wide, 2 * NL, MODULUS, NL);
 }
@@ -606,6 +621,7 @@ static void raise(Value out, const Value in, size_t exponent) {
     memcpy(out, in, sizeof(Value));
     while (bit-- > 0) {
         square(out);
+        MULTIPLICATIONS++;
         if (exponent >> bit & 1) multiply(out, out, in);
     }
 }
@@ -771,6 +787,23 @@ static void require_chain_word(const ChainWord *chain) {
     if (!chain->has_settled_blocks) refuse("invalid_field", "settled-blocks", "required");
 }
 
+/* The checks every statement passes, and the modulus in the forms the program uses. */
+static void check_statement(Statement *st, const uint8_t modulus[VALUE_BYTES]) {
+    if (!(modulus[0] & 0x80) || !(modulus[VALUE_BYTES - 1] & 1))
+        refuse("invalid_field", "modulus", "an odd 2,048-bit number");
+    if (st->squarings == 0) refuse("invalid_field", "squarings", "T is positive");
+    if (st->rounds == 0) refuse("invalid_field", "rounds", "R is positive");
+    if (st->digit_bits < 1 || st->digit_bits > 16) refuse("invalid_field", "digit-bits", "from 1 to 16");
+    if (st->spacing == 0 || st->spacing % st->digit_bits)
+        refuse("invalid_field", "spacing", "a positive multiple of digit-bits");
+    if (st->report_every == 0) refuse("invalid_field", "report-every", "positive");
+    if (st->hint_from > MAX_HINT) refuse("invalid_field", "hint-from", "at most 65535");
+    mpz_inits(st->modulus, st->half, NULL);
+    mpz_from_bytes(st->modulus, modulus, VALUE_BYTES);
+    mpz_fdiv_q_2exp(st->half, st->modulus, 1);
+    keccak(modulus, VALUE_BYTES, st->modulus_id);
+}
+
 /* The statement of one computation, and for `prove` (chain not NULL) what the caller read from the chain. */
 static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
     const char *names[] = {"chain-id", "mine", "modulus", "squarings", "rounds", "epoch", "seed", "recipient", "dir"};
@@ -808,19 +841,7 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
     }
     for (int k = 0; k < 9; k++) if (!seen[k]) refuse("invalid_field", names[k], "required");
     if (chain) require_chain_word(chain);
-    if (!(modulus[0] & 0x80) || !(modulus[VALUE_BYTES - 1] & 1))
-        refuse("invalid_field", "modulus", "an odd 2,048-bit number");
-    if (st->squarings == 0) refuse("invalid_field", "squarings", "T is positive");
-    if (st->rounds == 0) refuse("invalid_field", "rounds", "R is positive");
-    if (st->digit_bits < 1 || st->digit_bits > 16) refuse("invalid_field", "digit-bits", "from 1 to 16");
-    if (st->spacing == 0 || st->spacing % st->digit_bits)
-        refuse("invalid_field", "spacing", "a positive multiple of digit-bits");
-    if (st->report_every == 0) refuse("invalid_field", "report-every", "positive");
-    if (st->hint_from > MAX_HINT) refuse("invalid_field", "hint-from", "at most 65535");
-    mpz_inits(st->modulus, st->half, NULL);
-    mpz_from_bytes(st->modulus, modulus, VALUE_BYTES);
-    mpz_fdiv_q_2exp(st->half, st->modulus, 1);
-    keccak(modulus, VALUE_BYTES, st->modulus_id);
+    check_statement(st, modulus);
 }
 
 /* ------------------------------------------------------------------ printing amounts and answers */
@@ -1070,6 +1091,247 @@ static int release_command(int argc, char **argv) {
     return 0;
 }
 
+/* ------------------------------------------------------------------ the benchmark
+ *
+ * The floor is the work window divided by the squarings of one delay computation: the most time one squaring may
+ * take, proving and everything else on the core included, for one delay computation an epoch to fit the window.
+ * The time a machine needs is its computing time per squaring, times one plus the proving fraction (the processor
+ * time of building a proof over that of the computation it proves), divided by the share of the core the two had
+ * between them. The margin is what is left of the floor, in percent of it; the reference machine, which by the
+ * calibration needs 0.8 of the window, has 20. */
+
+typedef struct {
+    double floor_ns, workload_ns, margin_percent;
+    int clears;
+} Verdict;
+
+static Verdict benchmark_verdict(double computing_ns, double proving_fraction, double core_share,
+                                 uint64_t squarings, uint64_t window) {
+    Verdict v;
+    v.floor_ns = 1e9 * (double)window / (double)squarings;
+    v.workload_ns = computing_ns * (1.0 + proving_fraction) / core_share;
+    v.margin_percent = 100.0 * (1.0 - v.workload_ns / v.floor_ns);
+    v.clears = v.workload_ns <= v.floor_ns;
+    return v;
+}
+
+static const char *verdict_name(const Verdict *v) { return v->clears ? "clears_the_floor" : "below_the_floor"; }
+
+static double parse_real(const char *name, const char *text) {
+    char *end;
+    errno = 0;
+    double value = strtod(text, &end);
+    if (errno || end == text || *end || !(value - value == 0)) refuse("invalid_field", name, "a number");
+    return value;
+}
+
+/* benchmark-rule --computing-ns <t> --proving-fraction <h> --squarings <T> [--window <seconds>] [--core-share <s>] */
+static int benchmark_rule_command(int argc, char **argv) {
+    static const char *const known[] = {"computing-ns", "proving-fraction", "core-share", "squarings", "window", NULL};
+    double computing = parse_real("computing-ns", required(argc, argv, known, "computing-ns"));
+    double fraction = parse_real("proving-fraction", required(argc, argv, known, "proving-fraction"));
+    const char *share_text = argument(argc, argv, known, "core-share");
+    double share = share_text ? parse_real("core-share", share_text) : 1.0;
+    uint64_t squarings = parse_number("squarings", required(argc, argv, known, "squarings"));
+    uint64_t window = number_or(argc, argv, known, "window", DEFAULT_WINDOW);
+    if (!(computing > 0)) refuse("invalid_field", "computing-ns", "positive");
+    if (!(fraction >= 0)) refuse("invalid_field", "proving-fraction", "not negative");
+    if (!(share > 0 && share <= 1)) refuse("invalid_field", "core-share", "above 0 and at most 1");
+    if (squarings == 0) refuse("invalid_field", "squarings", "T is positive");
+    if (window == 0) refuse("invalid_field", "window", "positive");
+    Verdict v = benchmark_verdict(computing, fraction, share, squarings, window);
+    emit("{\"step\":\"benchmark_rule\",\"computing_ns_per_squaring\":%.6f,\"proving_fraction\":%.6f"
+         ",\"core_share\":%.6f,\"squarings\":%" PRIu64 ",\"window\":%" PRIu64 ",\"floor_ns_per_squaring\":%.6f"
+         ",\"workload_ns_per_squaring\":%.6f,\"margin_percent\":%.6f,\"verdict\":\"%s\"}",
+         computing, fraction, share, squarings, window, v.floor_ns, v.workload_ns, v.margin_percent,
+         verdict_name(&v));
+    return 0;
+}
+
+/* The processor time the calling thread has used. */
+static double processor_seconds(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t);
+    return (double)t.tv_sec + 1e-9 * (double)t.tv_nsec;
+}
+
+/* The proving half of the benchmark: what it is given, and what it measured of itself. */
+typedef struct {
+    const Statement *st;
+    const Store *store;
+    mpz_srcptr g;
+    const mp_limb_t *result;
+    double processor_seconds;
+    uint64_t multiplications;
+    int holds;
+} ProofJob;
+
+/* The search for the hint, the proof from the saved values and the check against the verifier's equation, as
+ * `prove` does them, in a thread of its own that is kept to the same core as the computation. (A thread and not
+ * a process: this program starts no other program and no copy of itself.) Only this thread multiplies while it
+ * runs, so the count is its own. */
+static void *benchmark_prove(void *argument) {
+    ProofJob *job = argument;
+    mpz_t y, ell, proof;
+    double started = processor_seconds();
+    mpz_inits(y, ell, proof, NULL);
+    value_to_mpz(y, job->result);
+    canonical(y, job->st);
+    find_hint(job->st, job->g, y, ell);
+    int descriptor = open(job->store->path, O_RDONLY);
+    if (descriptor < 0) fail("open the file of saved values");
+    const uint8_t *saved = mmap(NULL, job->store->count * VALUE_BYTES, PROT_READ, MAP_PRIVATE, descriptor, 0);
+    if (saved == MAP_FAILED) fail("map the file of saved values");
+    MULTIPLICATIONS = 0;
+    build_proof(job->st, saved, job->store->count, job->g, ell, proof);
+    canonical(proof, job->st);
+    job->holds = proof_holds(job->st, job->g, y, ell, proof);
+    job->multiplications = MULTIPLICATIONS;
+    munmap((void *)saved, job->store->count * VALUE_BYTES);
+    close(descriptor);
+    mpz_clears(y, ell, proof, NULL);
+    job->processor_seconds = processor_seconds() - started;
+    return NULL;
+}
+
+/* benchmark --modulus 0x<256 bytes> --squarings <T> --dir <directory> [--window <seconds>] [--seconds <duration>]
+ *           [--cpu <number>] [--rounds <R>] [--spacing <S>] [--digit-bits <k>]
+ *
+ * Without --seconds it is the full-length job: T squarings computed and saved, then T more while the first T are
+ * proved beside them. With --seconds the same job is cut to a length that takes about that long, the proving
+ * fraction is scaled to the full length by the count of multiplications a proof of that length makes, and the
+ * verdict is provisional. --seconds 60 is the one-minute form. */
+static int benchmark_command(int argc, char **argv) {
+    static const char *const known[] = {"modulus", "squarings", "dir",     "window",     "seconds",
+                                        "cpu",     "rounds",    "spacing", "digit-bits", NULL};
+    Statement st = {0};
+    uint8_t modulus[VALUE_BYTES], h[32];
+    char directory[4096];
+    parse_hex("modulus", required(argc, argv, known, "modulus"), modulus, VALUE_BYTES);
+    uint64_t length = st.squarings = parse_number("squarings", required(argc, argv, known, "squarings"));
+    const char *parent = required(argc, argv, known, "dir");
+    uint64_t window = number_or(argc, argv, known, "window", DEFAULT_WINDOW);
+    const char *seconds_text = argument(argc, argv, known, "seconds");
+    uint64_t seconds = seconds_text ? parse_number("seconds", seconds_text) : 0;
+    const char *cpu_text = argument(argc, argv, known, "cpu");
+    st.rounds = number_or(argc, argv, known, "rounds", DEFAULT_ROUNDS);
+    st.spacing = number_or(argc, argv, known, "spacing", DEFAULT_SPACING);
+    st.digit_bits = number_or(argc, argv, known, "digit-bits", DEFAULT_DIGIT_BITS);
+    st.report_every = DEFAULT_REPORT_EVERY;
+    mpz_inits(st.tip, st.budget, NULL);
+    check_statement(&st, modulus);
+    if (window == 0) refuse("invalid_field", "window", "positive");
+    if (seconds_text && seconds == 0) refuse("invalid_field", "seconds", "positive");
+    value_from_mpz(MODULUS, st.modulus);
+
+    /* One core for everything that follows, the proving thread included: it inherits the choice. */
+    uint64_t cpu = cpu_text ? parse_number("cpu", cpu_text) : (uint64_t)sched_getcpu();
+    cpu_set_t only;
+    CPU_ZERO(&only);
+    if (cpu >= CPU_SETSIZE) refuse("invalid_field", "cpu", "not a processor of this machine");
+    CPU_SET(cpu, &only);
+    if (sched_setaffinity(0, sizeof only, &only) != 0)
+        refuse("invalid_field", "cpu", "this process may not run on that processor");
+
+    /* The computation that is proved (epoch 0) and the one computed beside its proof (epoch 1). */
+    Statement before = st, after = st;
+    Value base, x, result;
+    mpz_t g0, g1;
+    mpz_inits(g0, g1, NULL);
+    after.epoch = 1;
+    compute_base(&before, h, g0);
+    value_from_mpz(base, g0);
+
+    uint64_t k = st.digit_bits, width = st.spacing / k, measured = length;
+    double fixed = (double)width * 2.0 * (double)((uint64_t)1 << k);     /* multiplications whatever the length */
+    if (seconds) {
+        /* The job takes about 2 n squarings and n / k + fixed multiplications: choose n to fill the duration. */
+        memcpy(x, base, sizeof(Value));
+        double started = processor_seconds();
+        for (int i = 0; i < PROBE_SQUARINGS; i++) square(x);
+        double each = (processor_seconds() - started) / PROBE_SQUARINGS;
+        double fits = ((double)seconds / each - fixed) / (2.0 + 1.0 / (double)k);
+        if (fits < (double)st.spacing)
+            refuse("invalid_field", "seconds", "too few for one saved value and its proof at this spacing");
+        if (fits < (double)length) measured = (uint64_t)(fits / (double)st.spacing) * st.spacing;
+    }
+    int full = measured == length;
+    const char *form = full ? "full" : seconds == 60 ? "one_minute" : "shortened";
+    Verdict floor = benchmark_verdict(1, 0, 1, length, window);
+    printf("{\"step\":\"start\",\"program\":\"perp-miner\",\"version\":\"%s\",\"command\":\"benchmark\""
+           ",\"cpu\":%" PRIu64 ",\"squarings\":%" PRIu64 ",\"window\":%" PRIu64
+           ",\"floor_ns_per_squaring\":%.6f,\"seconds\":",
+           VERSION, cpu, length, window, floor.floor_ns);
+    if (seconds) printf("%" PRIu64, seconds);
+    else printf("null");
+    emit(",\"form\":\"%s\",\"measured_squarings\":%" PRIu64 ",\"rounds\":%" PRIu64 ",\"spacing\":%" PRIu64
+         ",\"spacing_is_provisional\":true,\"digit_bits\":%" PRIu64 "}",
+         form, measured, st.rounds, st.spacing, st.digit_bits);
+
+    if (mkdir(parent, 0777) != 0 && errno != EEXIST) fail("create the directory of saved values");
+    snprintf(directory, sizeof directory, "%s/benchmark-%ld", parent, (long)getpid());
+    before.directory = after.directory = directory;
+    before.squarings = after.squarings = measured;
+
+    /* First the computation that will be proved, alone on the core. */
+    Store proved, computed;
+    uint64_t done;
+    compute_base(&before, h, g0);
+    value_from_mpz(base, g0);
+    store_open(&proved, &before, h, base, x, &done);
+    double wall = now(), processor = processor_seconds();
+    compute(&before, &proved, x, done);
+    double alone_ns = 1e9 * (processor_seconds() - processor) / (double)(measured - done);
+    emit("{\"step\":\"prepared\",\"squarings\":%" PRIu64 ",\"seconds\":%.6f,\"computing_alone_ns_per_squaring\":%.6f"
+         ",\"saved_values\":%" PRIu64 ",\"disk_bytes\":%" PRIu64 "}",
+         measured, now() - wall, alone_ns, proved.count, proved.count * VALUE_BYTES);
+    fclose(proved.file);
+    memcpy(result, x, sizeof(Value));
+
+    /* Then the complete job: the next computation, with its values saved, while the first is proved. */
+    ProofJob report = {.st = &before, .store = &proved, .g = g0, .result = result};
+    pthread_t prover;
+    wall = now();
+    processor = processor_seconds();
+    if (pthread_create(&prover, NULL, benchmark_prove, &report) != 0) fail("start the proving thread");
+    compute_base(&after, h, g1);
+    value_from_mpz(base, g1);
+    store_open(&computed, &after, h, base, x, &done);
+    compute(&after, &computed, x, done);
+    double computing = processor_seconds() - processor;
+    fclose(computed.file);
+    if (pthread_join(prover, NULL) != 0) fail("wait for the proving thread");
+    double elapsed = now() - wall;
+    unlink(proved.path);
+    unlink(computed.path);
+    rmdir(directory);
+    if (!report.holds)
+        refuse("proof_invalid", "dir", "the proof built from the saved values does not satisfy the equation");
+
+    double computing_ns = 1e9 * computing / (double)measured;
+    double at_this_length = report.processor_seconds / computing, fraction = at_this_length;
+    if (!full && report.multiplications > 0) {
+        /* A proof of the full length makes T / k + fixed multiplications; each is taken at the time measured. */
+        double each = report.processor_seconds / (double)report.multiplications;
+        fraction = each * ((double)length / (double)k + fixed) / (computing / (double)measured * (double)length);
+    }
+    double share = (computing + report.processor_seconds) / elapsed;
+    if (share > 1) share = 1;
+    Verdict v = benchmark_verdict(computing_ns, fraction, share, length, window);
+    emit("{\"step\":\"benchmark\",\"form\":\"%s\",\"provisional\":%s,\"cpu\":%" PRIu64 ",\"squarings\":%" PRIu64
+         ",\"window\":%" PRIu64 ",\"measured_squarings\":%" PRIu64 ",\"seconds\":%.6f"
+         ",\"elapsed_ns_per_squaring\":%.6f,\"computing_ns_per_squaring\":%.6f"
+         ",\"computing_alone_ns_per_squaring\":%.6f,\"proving_fraction\":%.6f"
+         ",\"proving_fraction_at_measured_length\":%.6f,\"proof_seconds\":%.6f"
+         ",\"proof_multiplications\":%" PRIu64 ",\"core_share\":%.6f,\"workload_ns_per_squaring\":%.6f"
+         ",\"floor_ns_per_squaring\":%.6f,\"margin_percent\":%.6f,\"verdict\":\"%s\"}",
+         form, full ? "false" : "true", cpu, length, window, measured, elapsed, 1e9 * elapsed / (double)measured,
+         computing_ns, alone_ns, fraction, at_this_length, report.processor_seconds, report.multiplications, share,
+         v.workload_ns, v.floor_ns, v.margin_percent, verdict_name(&v));
+    emit("{\"step\":\"done\"}");
+    return 0;
+}
+
 int main(int argc, char **argv) {
     const char *command = argc >= 2 ? argv[1] : "";
     if (!strcmp(command, "run")) return run(argc - 2, argv + 2, 0);
@@ -1078,7 +1340,10 @@ int main(int argc, char **argv) {
     if (!strcmp(command, "wait-rule")) return wait_command(argc - 2, argv + 2);
     if (!strcmp(command, "proof-margin-rule")) return margin_command(argc - 2, argv + 2);
     if (!strcmp(command, "release-rule")) return release_command(argc - 2, argv + 2);
+    if (!strcmp(command, "benchmark")) return benchmark_command(argc - 2, argv + 2);
+    if (!strcmp(command, "benchmark-rule")) return benchmark_rule_command(argc - 2, argv + 2);
     refuse("invalid_field", "command",
-           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule --name value ...");
+           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule|benchmark|benchmark-rule"
+           " --name value ...");
     return 2;
 }
