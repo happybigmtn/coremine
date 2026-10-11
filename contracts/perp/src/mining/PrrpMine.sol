@@ -75,6 +75,12 @@ import {PrrpToken} from "../token/PrrpToken.sol";
 /// and a reserve kept back for every item still to report; those figures, the largest number of
 /// items and the rule for what a call hands on are the chain layer's.
 ///
+/// One transaction collects, proves and commits with `mine`: advance, then each collection, then
+/// one proof, then one direct commitment, each part optional and each item kept apart in the same
+/// way. A miner near the end of the work window of the latest epoch `L` sends the commitment for
+/// `L`, the proof for `L - 1` and collections for `L - 2` and older. The largest number of
+/// collections in one such call is the chain layer's as well.
+///
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`, `PERP-base`, `PERP-commit`, `PERP-prime`,
 /// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
 /// a token name and must not be changed to match one.
@@ -177,6 +183,13 @@ contract PrrpMine is PrrpChainLayer {
     struct Collection {
         uint256 number;
         address recipient;
+    }
+
+    /// @notice The commitment part of `mine`: a direct commitment for epoch `number`. A part
+    /// whose epoch is zero is absent, since epochs are numbered from 1.
+    struct Commitment {
+        uint256 number;
+        bytes32 commitment;
     }
 
     /// @notice What the contract reports for one mining epoch. `startBlock` is the chain
@@ -303,6 +316,11 @@ contract PrrpMine is PrrpChainLayer {
     /// the refusals of a single `collect` are `EpochNotFinal`, `NoVerifiedClaim` and
     /// `AlreadyCollected`, and a creation the token refused carries the token's reason.
     event CollectionSkipped(uint256 indexed number, address indexed recipient, uint256 index, bytes4 reason);
+    /// The commitment part of a `mine`, `commitment` for epoch `number`, was skipped and left
+    /// nothing behind. `reason` is read as in `ProofSkipped`; the refusals of a single
+    /// `recordCommitment` are `EpochNotStarted`, `SeedNotAvailable`, `EpochVoid` and
+    /// `WorkWindowClosed`.
+    event CommitmentSkipped(uint256 indexed number, bytes32 indexed commitment, bytes4 reason);
 
     error ModulusNot256Bytes(uint256 length);
     error ZeroEraLength();
@@ -545,6 +563,13 @@ contract PrrpMine is PrrpChainLayer {
         return _miningBatchReserveGas();
     }
 
+    /// @notice The largest number of collections one `mine` takes: the chain layer's constant.
+    /// Zero while the layer has not set it, and `mine` then refuses every call that carries a
+    /// collection.
+    function maxCollections() public pure returns (uint256) {
+        return _mineMaxCollections();
+    }
+
     /// @notice Whether `commitment` is under a root recorded for epoch `number`, by the position
     /// and the path supplied: the path check of section 3.5. The path is the list of sibling
     /// hashes from the leaf upward, at most `MAX_PATH` of them, and the position is below two to
@@ -705,18 +730,62 @@ contract PrrpMine is PrrpChainLayer {
         _advance();
         for (uint256 i = 0; i < count; i++) {
             Proof calldata proof = proofs[i];
-            bool done;
-            bytes4 reason;
-            if (proof.result.length != VALUE_BYTES) {
-                reason = ResultNot256Bytes.selector;
-            } else if (proof.proofValue.length != VALUE_BYTES) {
-                reason = ProofValueNot256Bytes.selector;
-            } else if (proof.path.length > MAX_PATH) {
-                reason = PathTooLong.selector;
-            } else {
-                (done, reason) = _runItem(abi.encodeCall(this.proveItem, (proof, msg.sender)), count - i);
-            }
+            (bool done, bytes4 reason) = _runProof(proof, count - i);
             if (!done) emit ProofSkipped(proof.number, proof.recipient, i, reason);
+        }
+    }
+
+    /// @notice Collect, prove and commit in one transaction. Anyone may call, for any recipient.
+    /// In order: advance; each of the `collections`, from none to `maxCollections()` of them;
+    /// the `proof`; the `commitment`, recorded directly. Each part is optional: a proof or a
+    /// commitment whose epoch is zero is absent and is neither run nor reported. A miner that
+    /// runs continuously sends, near the end of the work window of the latest epoch `L`, the
+    /// commitment for `L`, the proof for `L - 1` and collections for `L - 2` and older; a
+    /// collection names its own epoch and recipient and is tied to neither of the other parts.
+    ///
+    /// What advance does stands whatever becomes of the parts. Sent as the first call after a
+    /// commitment deadline, the call starts the next epoch, and a commitment for that epoch is
+    /// then skipped with `SeedNotAvailable`, because the epoch has no seed in its starting
+    /// block; the start stands, which a refused `recordCommitment` sent alone would undo.
+    ///
+    /// Each item succeeds or is skipped by itself, exactly as the single entry point for it
+    /// would take or refuse it, and none undoes another or fails the call. A collection is
+    /// reported in `Collected` or in `CollectionSkipped` with its place in the list, the proof
+    /// in `ClaimVerified` or in `ProofSkipped` with a place of zero, and the commitment in
+    /// `CommitmentRecorded` or in `CommitmentSkipped`; a commitment already recorded for the
+    /// epoch succeeds and emits nothing, as with `recordCommitment`. The sender of this
+    /// transaction is the caller of each collection and the submitter of the proof, so an open
+    /// tip named in the proof is stored for, and later paid to, that sender.
+    ///
+    /// The items are kept apart and given gas as the items of `proveMany` are: each is a call
+    /// of the mine to itself, started only if the least gas of an item can be given to it
+    /// after the reserve for every item still to report is kept back.
+    function mine(Commitment calldata commitment, Proof calldata proof, Collection[] calldata collections)
+        external
+    {
+        uint256 count = collections.length;
+        uint256 limit = _mineMaxCollections();
+        if (count > limit) revert TooManyItems(count, limit);
+        _advance();
+        // The proof and the commitment are still to report while the collections run.
+        uint256 after_ = (proof.number == 0 ? 0 : 1) + (commitment.number == 0 ? 0 : 1);
+        bool done;
+        bytes4 reason;
+        for (uint256 i = 0; i < count; i++) {
+            Collection calldata item = collections[i];
+            (done, reason) = _runItem(
+                abi.encodeCall(this.collectItem, (item.number, item.recipient, msg.sender)), count - i + after_
+            );
+            if (!done) emit CollectionSkipped(item.number, item.recipient, i, reason);
+        }
+        if (proof.number != 0) {
+            (done, reason) = _runProof(proof, after_);
+            if (!done) emit ProofSkipped(proof.number, proof.recipient, 0, reason);
+        }
+        if (commitment.number != 0) {
+            (done, reason) =
+                _runItem(abi.encodeCall(this.commitItem, (commitment.number, commitment.commitment)), 1);
+            if (!done) emit CommitmentSkipped(commitment.number, commitment.commitment, reason);
         }
     }
 
@@ -760,12 +829,30 @@ contract PrrpMine is PrrpChainLayer {
         _collect(number, recipient, sender);
     }
 
+    /// @notice The commitment part of a `mine`. Only the mine itself may call, as for
+    /// `proveItem`. No advance runs here; the call that carries the item ran it.
+    function commitItem(uint256 number, bytes32 commitment) external {
+        if (msg.sender != address(this)) revert OnlyTheMineItself(msg.sender);
+        (bool added, bytes32 digest) = _recordAfterAdvance(number, _commitments[number], KIND_DIRECT, commitment);
+        if (added) emit CommitmentRecorded(number, commitment, digest);
+    }
+
     // ------------------------------------------------------------------ internals
 
     /// A call with several items carries no more of them than the chain layer's limit.
     function _requireItemCount(uint256 count) private pure {
         uint256 limit = _miningBatchMaxItems();
         if (count > limit) revert TooManyItems(count, limit);
+    }
+
+    /// Run one proof of a call with several items for the sender of the transaction. A proof
+    /// whose result or proof value is not 256 bytes, or whose path is longer than `MAX_PATH`, is
+    /// not started, so that reading an item costs no more than the reserve covers.
+    function _runProof(Proof calldata proof, uint256 unreported) private returns (bool done, bytes4 reason) {
+        if (proof.result.length != VALUE_BYTES) return (false, ResultNot256Bytes.selector);
+        if (proof.proofValue.length != VALUE_BYTES) return (false, ProofValueNot256Bytes.selector);
+        if (proof.path.length > MAX_PATH) return (false, PathTooLong.selector);
+        return _runItem(abi.encodeCall(this.proveItem, (proof, msg.sender)), unreported);
     }
 
     /// Run one item as a call of the mine to itself, so that its failure undoes it alone.
@@ -1216,15 +1303,25 @@ contract PrrpMine is PrrpChainLayer {
         return stored.start + workWindow;
     }
 
-    /// Run advance, then record `value` under one kind for epoch `number` and extend the epoch's
-    /// digest with it. `recorded` is that epoch's set of values of that kind. A refusal fails the
-    /// whole call, and what advance did in it is undone with it. Nothing is accepted from the
-    /// commitment deadline on, a repeat included, so the digest is frozen there.
+    /// Run advance, then record. A refusal fails the whole call, and what advance did in it is
+    /// undone with it.
     function _record(uint256 number, mapping(bytes32 value => bool) storage recorded, bytes1 kind, bytes32 value)
         private
         returns (bool added, bytes32 digest)
     {
         _advance();
+        return _recordAfterAdvance(number, recorded, kind, value);
+    }
+
+    /// Record `value` under one kind for epoch `number` and extend the epoch's digest with it.
+    /// `recorded` is that epoch's set of values of that kind. Nothing is accepted from the
+    /// commitment deadline on, a repeat included, so the digest is frozen there.
+    function _recordAfterAdvance(
+        uint256 number,
+        mapping(bytes32 value => bool) storage recorded,
+        bytes1 kind,
+        bytes32 value
+    ) private returns (bool added, bytes32 digest) {
         if (number == 0 || number > latestEpoch) revert EpochNotStarted(number);
         StoredEpoch storage stored = _epochs[number];
         if (stored.seed == bytes32(0)) {
