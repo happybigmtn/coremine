@@ -45,9 +45,9 @@ describes them. The program is written in C on the GMP library and shares no cod
   chain (the commitment deadline, and what each endpoint reports) is passed in by the caller; the comparison of
   endpoints that supplies it is `perp_services/endpoint_comparison.py` (ticket 190). The one thing the program
   reads for itself is this machine's clock. Reading the epoch, recording the commitment, submitting the proof and
-  collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Proving
-  one epoch while computing the next, relayers, aggregators and the benchmark verdict are later tickets (47, 50,
-  75, 52).
+  collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Mining
+  every epoch, with the proof of one built while the next is computed, is `keep_mining.py` (ticket 47, "Left
+  running" below). Relayers, aggregators and the benchmark verdict are later tickets (50, 75, 52).
 - **The release rule guards against an endpoint that lies, not against a wrong deadline.** The commitment deadline
   is an argument. A caller that passes a deadline earlier than the real one gets the result early.
 - **The codes of a withheld release are this program's own**, except `endpoints_disagree` (`interfaces.md`,
@@ -108,7 +108,7 @@ wait rule and the release rule), the chain's settings file and the comparison of
   seed is still missing. When another party has done both it sends neither. After the commitment deadline the next
   epoch's start is due: the program sends it as `advance()`, by the same rule, before its proof, and never lets a
   single `prove` carry it, because a refused `prove` undoes the start. The mine's `mine` entry point (ticket 202),
-  whose start stands whatever becomes of its parts, is not used by this program yet; ticket 47 adds its use.
+  whose start stands whatever becomes of its parts, is not used by this program; `keep_mining.py` uses it.
 - **The commitment** has a tip of zero and the zero address as payee, and is recorded directly with
   `recordCommitment`.
 - **Seed checks.** The starting block's hash, asked of every endpoint, and the seed are read before computing and
@@ -130,6 +130,7 @@ wait rule and the release rule), the chain's settings file and the comparison of
   and awaited there. Not built here: replacing a pending transaction at a higher gas price, comparing a receipt
   across endpoints at a settled block (what follows a transaction is read through the comparison instead), and the
   proof-margin rule, which has nothing to decide for a single proof sent as soon as it is released.
+  `keep_mining.py` has the first and the last.
 
 Steps it prints, one JSON object per line, beside those of `perp-miner run`, which it passes on unchanged
 (`start`, `terms`, `base`, `resume`, `saved`, `result`):
@@ -153,6 +154,191 @@ Checked by a local-chain script that reads this output and the chain:
 
     python -B -m unittest discover -s tests -p 'test_perp_miner_local_chain.py'      # about three minutes
     python -B scripts/perp_miner_local_chain.py                                      # one run, printed
+
+## Left running: every epoch, with the proof of one built while the next is computed
+
+    python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
+        --sending-key-file <file> --dir <directory for saved values> \
+        [--epochs <n>] [--highest-gas-price <wei>] [--collections-per-call <n>] [--seconds-per-squaring <s>]
+
+`keep_mining.py` is `mine_epoch.py` kept going (ticket 47). Everything said above about local chains, keys, the
+version check, the comparison of endpoints and the release rule holds for it unchanged; it is the same code. It
+looks at the chain every `--poll-seconds` and at each look does what is due: it starts the computation of the
+latest epoch as soon as that epoch has a seed, asks `perp-miner prove` for the proof of an earlier epoch once
+that epoch's commitment deadline has passed (beside the computation, which is not stopped for it), and sends what
+is ready. Without `--epochs` it runs until it is stopped; with it, it takes that many epochs, proves and collects
+them, and ends.
+
+**A proof that misses its window earns nothing.** The work of that epoch is lost whole: there is no late proof,
+no partial reward and nothing carried over. The program says so when it happens (`unpaid_work`, with the reason)
+and goes on with the next epoch. The same holds for a commitment that is not recorded before the commitment
+deadline (`not_committed`).
+
+### One transaction an epoch, or two
+
+The mine's `mine(commitment, proof, collections)` can carry, in one transaction, the commitment for the latest
+epoch `L`, the proof for `L − 1` and collections for older epochs. Whether one machine can use it that way is a
+matter of timing. Let
+
+- `c` be the seconds after the start of `L` at which this machine has its commitment for `L` ready,
+- `m` the proof margin (`miner.proof_margin_seconds` of the settings file: 900 seconds until measured for a chain),
+- `P` the proof window, and
+- `d` the seconds by which `L` was started after the commitment deadline of `L − 1`.
+
+The proof deadline of `L − 1` falls `P − d` seconds after the start of `L`, so the proof and the commitment can
+share a call only if
+
+    c + m ≤ P − d
+
+**A machine of the reference speed sends two transactions an epoch at the default margin**: it has `c` at 0.8 of
+the work window, 2,880 seconds, and with `m` = 900 and `P` = 3,600 the left side is 3,780, above 3,600 whatever
+`d` is. It sends `mine` with the proof and the collections as soon as the proof is built, and the commitment by
+itself, with `recordCommitment`, when the computation ends. A machine sends the single call only if it is at least
+`0.8 × W / (P − d − m)` times as fast as the reference (1.07 times when the epoch started on time), or on a chain
+whose measured margin is at most `P − 0.8 × W − d` (720 seconds less the lateness). Nothing in this program or its
+documentation says that a miner sends one transaction an epoch; what it sends depends on the four quantities
+above, and the second transaction costs the 21,000 gas of a transaction beside the commitment's own.
+
+How the program decides, at every look at which it holds a released proof that it has not sent:
+
+1. **The margin.** `perp-miner proof-margin-rule` is asked with the later of the chain's time and this machine's
+   clock. When the time left before that epoch's proof deadline is at or below the margin, the proof is sent at
+   once, with the collections that are due, and with the commitment only if that happens to be ready. Whatever
+   was predicted, a proof is never held past this point: saving the gas of a transaction never takes precedence
+   over a deadline.
+2. **The commitment is ready.** The proof, the commitment and the collections go in one call.
+3. **No later epoch has started.** The start of the next epoch is then due. The program waits the seconds the wait
+   rule derives for its recipient and then sends `mine` carrying the proof, which starts the epoch whatever becomes
+   of the proof. If it has no proof in hand when its wait is over it sends `advance()`. It never uses a single
+   `prove` for this.
+4. **A later epoch has started.** The program predicts `c` and holds the proof for the shared call only if
+   `c + m ≤ P − d` holds with the prediction. Otherwise the proof is sent now and the commitment follows by itself.
+
+**The prediction of `c` is made from this machine's measured speed.** The speed is the time, by this machine's
+clock, from starting the computation of the last epoch it computed to that computation's `result`, divided by the
+squarings of that run; `--seconds-per-squaring` supplies a figure for the time before the first epoch is computed.
+`c` is the time after the start of `L` at which the computation began (or the present moment, while it has not
+begun) plus that speed times `T`. With no measurement there is no prediction, and the proof is not held. The
+prediction can be wrong, for example when the machine is slowed during an epoch; rule 1 is what then sends the
+proof in time. The program prints the quantities with every proof it sends (`timing`).
+
+A commitment that is ready while a proof is still being built waits for it, though not past the margin before the
+commitment deadline.
+
+### What else it does
+
+- **Collections.** A call carries the collections that are due: final epochs in which the recipient has a verified
+  claim not yet collected, oldest first, at most `--collections-per-call` of them and never more than the mine's
+  `maxCollections()`. At the start it looks back `--look-back` epochs (24) for claims left from an earlier run. A
+  collection names its own epoch, so a void epoch or a failed collection does not hold up an older reward: one
+  that the mine skips (`collection_skipped`) stays outstanding and is first in the next call. While a proof is
+  coming, collections wait for it; when none is, they are sent in a `mine` of their own.
+- **A composition that would not fit a block.** The gas limit of a `mine` call is set by the program (below).
+  When it is above the gas limit of the smallest kind of block in the settings file, the commitment is left out
+  and sent by itself; if the proof with its collections still does not fit, the proof is sent alone
+  (`does_not_fit`).
+- **Replacing a pending transaction.** The first bid is the gas price the endpoint reports, and never more than
+  the user's highest price, `--highest-gas-price` (without it, `--highest-gas-price-multiple`, 8, times the price
+  reported when the transaction is first sent). The replacements, same sender and nonce, are evenly spaced in time
+  and rise by one constant factor, so that the last one bids the highest price at a stated moment: for a call
+  with a proof, the proof deadline less the margin, or half of the time left when the margin is already reached;
+  for a commitment, half of the time left before the commitment deadline; the earlier of the two for a call with
+  both. There are `--replacement-steps` (6) of them, or as many fewer as it takes for each to be above the bid
+  before it by the least increase of the settings file (`stuck_transaction_replacement`, 10%). The schedule
+  follows the clock and not the price it sees. When the proof deadline passes with the call still pending at the
+  highest price, the proof is reported as `unpaid_work` with the code `gas_price_above_highest`, the bids and the
+  price the endpoint reports, and the program goes on. The pending transaction keeps its nonce: later transactions
+  wait behind it and are included after it, which is how one sending key behaves on a chain and is not hidden here.
+- **Seed checks.** The latest epoch's seed is read at every look, and the starting block's hash and the seed are
+  read again just before a commitment is sent and just before a proof is sent. When either has changed the
+  program stops the computation, prints `seed_changed`, deletes the saved values of the old seed and takes the
+  epoch up afresh, if enough of the work window remains by its measured speed (`skipped` when not). Nothing
+  computed from the old seed is sent.
+- **Saved values** of an epoch are deleted when its claim is verified or its proof is given up.
+- **The gas limit of `mine`.** A node's estimate comes out too low for a call whose items are skipped rather than
+  failed. The limit is what the items before the last are expected to use, plus the least gas of an item and the
+  reserve the mine keeps for each item still to report (both read from the mine), with 5% of headroom. The
+  expected uses are the figures of ticket 202's record: 130,000 for the advance, 120,000 for the first collection
+  and 70,000 for each further one, 40,000 for a commitment. **They were measured on a local node at Cancun's
+  prices and on no public chain.**
+
+### Steps it prints
+
+Beside the steps of `mine_epoch.py`, whose fields are unchanged (`sent` gains `gas_price`, `replacements` and
+what the transaction carried):
+
+| `step` | Fields | Meaning |
+|---|---|---|
+| `plan` | `proof_margin_seconds`, `collections_per_call`, `block_gas_limit`, `epochs`, `highest_gas_price`, `seconds_per_squaring` | What the run will go by |
+| `outstanding` | `epochs`, `looked_back` | Verified claims found uncollected at the start |
+| `submitted` | `action`, `nonce`, `gas`, `gas_price`, `highest_gas_price`, `reach_highest_at`, `replacements_planned`, `transaction`, and `proof_epoch`, `commitment_epoch`, `collections`, `start`, `seed`, `reason` as they apply | A transaction was handed to an endpoint; `sent` follows when the chain has included it |
+| `replaced` | `action`, `nonce`, `gas_price`, `highest_gas_price`, `transaction`, `replaces`, `replacements_left` | A pending transaction was sent again at the next price of its schedule |
+| `not_sent` | `action`, `code`, `reason`, `sent` | A call the mine would refuse, or one that no endpoint took |
+| `holding` | `epoch`, `held_for`, `not_past` | A released proof is held, for the `shared_call` or for the miner's `own_wait` before a start; never past `not_past`, the proof deadline less the margin |
+| `timing` | `epoch`, `proof_epoch`, `c`, `m`, `P`, `d`, `shares_a_call`, `sent`, `reason`, `seconds_per_squaring` | With every proof sent: the quantities of the condition, whether it held, and why the proof went now (`margin_reached`, `commitment_ready`, `start_due`, `no_shared_call`). `c` is the prediction, or the measured value when the commitment went in the same call |
+| `does_not_fit` | `block_gas_limit`, `proof_epoch`, `commitment_epoch`, `collections`, `sent`, `gas` | The composition wanted, and what was sent in its place |
+| `skipped`, `abandoned` | `epoch`, `code`, and the seconds left and needed | An epoch not taken up for want of time, or a computation that did not finish in its window |
+| `not_committed` | `epoch`, `commit_deadline`, `code`, and the bids when a transaction carried it | The commitment was not recorded in time: nothing can be proved for that epoch |
+| `unpaid_work` | `epoch`, `what`, `code`, `detail`, `proof_deadline`, and `highest_gas_price`, `last_gas_price`, `gas_price_seen`, `transactions` when a transaction carried it | The proof was not verified inside its window; the epoch earns nothing |
+| `collection_skipped` | `epoch`, `recipient`, `code` | The mine skipped a collection; it stays outstanding |
+
+`holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`,
+`gas_price_above_highest`, `not_included` and `not_enough_work_window` are this program's own names and have no
+row in the specification's table yet.
+
+### How many delay computations a faster machine completes
+
+If the reference machine needs a fraction `u` of the work window for one delay computation, a pipeline `k` times
+as fast completes
+
+    floor(k / u)
+
+delay computations in one work window, one for each recipient address, and each earns a full share of the
+epoch's budget. The formula has no upper end: a pipeline twice as fast again completes twice as many, and nothing
+in the rules or in this program limits what fast hardware gains.
+
+Evaluated on what has been measured. `u` is 0.8 by the specification. The one machine measured with this program
+is that of "Measurements" below, one core of an Intel Core i9-10850K: 1,244 ns per squaring with proving at
+0.104 of computing, over 2^30 squarings. The reference machine has not been measured; the specification's
+estimate for it is 1,386 ns per squaring with proving between 0.09 and 0.13 of computing. Against that estimate
+
+    k = (1,386 × (1 + h)) / (1,244 × 1.104)      1.10 at h = 0.09,  1.14 at h = 0.13
+    floor(1.10 / 0.8) = floor(1.14 / 0.8) = 1
+
+so that machine completes one delay computation a window. The formula gives 2 from `k` = 1.6, 3 from `k` = 2.4
+and 10 from `k` = 8. The range across the supported processors is not measured: one processor has been, on one
+day, computing and then proving, not both at once. Ticket 52 measures the complete job, and ticket 178 the other
+platforms.
+
+### Limits
+
+- **The proof margin is not measured for any chain.** Measuring it, and the replacement schedule that goes with
+  it, on a public chain belongs to the measurements before a deployment.
+- **No relayer.** Every transaction is the sending key's own, with a tip of zero.
+- **A receipt is read from the endpoint that took the transaction**, and what the transaction left behind is then
+  read through the comparison of endpoints. A block replaced after a proof was included is noticed only for the
+  latest epoch's seed; the program does not prove an epoch a second time because its proof's block was replaced.
+- **One sending key, one pending queue.** A transaction stuck at the user's highest price holds back the ones
+  after it.
+- **The local node must price as the contracts were built**, at Cancun. Anvil 1.8.3 left at its default prices
+  one call of the built-in modular exponentiation at 522,240 gas where Cancun prices it at 87,040 (2,048-bit base
+  and modulus, 256-bit exponent). That is above the most gas the mine gives one item, so every proof in a `mine`
+  call is skipped (`BuiltInOperationFailed`). The local-chain script starts its nodes with `--hardfork cancun`
+  for that reason.
+- **One epoch is computed at a time**, for one recipient, and the proof is built by a second process: two cores
+  are busy for the minutes a proof takes.
+
+### Checked by
+
+    python -B -m unittest discover -s tests -p 'test_perp_miner_keeps_mining.py'       # about seven minutes
+    python -B -m unittest discover -s tests -p 'test_perp_miner_documentation.py'
+    python -B scripts/perp_miner_keeps_mining.py                                       # the three timing runs
+
+The first runs ten scenes at once, each on a local chain of its own, with the windows of the real configuration
+scaled to short epochs: a work window and a proof window of 40 seconds for 3,600, a margin of 10 for 900. The
+script paces the miner by holding back the computing program's result (`scripts/perp_miner_pace.py`), starts the
+epochs at a chosen lateness, and stands in for the fee market. What the three timing runs showed is in the
+ticket's file, `docs/tickets/perp/47-miner-proves-one-epoch-while-computing-the-next.md`.
 
 ## Running `perp-miner`
 
@@ -286,8 +472,8 @@ comes from its settings file (ticket 190).
 
 prints `{"step":"proof_margin_rule","seconds_left","margin","send_now"}`. `send_now` is `true` exactly when
 `proof-deadline − now` is at or below the margin: the proof is then sent at once, in a transaction of its own.
-The margin defaults to 900 seconds, 15 minutes, until it is measured for each chain. The rule says when; sending
-is ticket 40.
+The margin defaults to 900 seconds, 15 minutes, until it is measured for each chain. The rule says when;
+`keep_mining.py` asks it at every look while it holds a proof, with the margin of the chain's settings file.
 
 ## Saved values and resuming
 

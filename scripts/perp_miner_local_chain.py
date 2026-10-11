@@ -83,9 +83,10 @@ def build_miner(directory):
 
 
 class LocalChain:
-    """One disposable Anvil that produces a block every second, by this machine's clock or `seconds_ahead` of it."""
+    """One disposable Anvil that produces a block every second, by this machine's clock or `seconds_ahead` of it.
+    `hardfork` names the rules it prices by; without it the node uses its own default, the newest it knows."""
 
-    def __init__(self, *, seconds_ahead=0, anvil=ANVIL):
+    def __init__(self, *, seconds_ahead=0, anvil=ANVIL, hardfork=None):
         port = free_port()
         self.url = f'http://127.0.0.1:{port}'
         self.rpc = http_rpc(self.url)
@@ -101,6 +102,8 @@ class LocalChain:
                    '--balance', str(balance), '--silent']
         if seconds_ahead:
             command += ['--timestamp', str(int(time.time()) + seconds_ahead)]
+        if hardfork:
+            command += ['--hardfork', hardfork]
         self.process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             for _ in range(200):
@@ -236,8 +239,7 @@ class ScriptedEndpoint:
                 request = json.loads(body)
                 try:
                     answer = dict(jsonrpc='2.0', id=request['id'],
-                                  result=endpoint.shown(request['method'],
-                                                        forward(request['method'], request['params'])))
+                                  result=endpoint.answer(request['method'], request['params'], forward))
                 except Exception as error:   # the chain's own refusal, passed on as the chain gave it
                     refusal = error.args[0] if error.args and type(error.args[0]) is dict else dict(
                         code=-32000, message=str(error))
@@ -256,6 +258,10 @@ class ScriptedEndpoint:
         self.url = f'http://127.0.0.1:{self.server.server_address[1]}'
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+
+    def answer(self, method, params, forward):
+        """The result this endpoint gives for one request; `forward(method, params)` asks the chain."""
+        return self.shown(method, forward(method, params))
 
     def shown(self, method, result):
         if self.timestamp_shift and method in ('eth_getBlockByNumber', 'eth_getBlockByHash') and result:
@@ -289,35 +295,44 @@ class ScriptedEndpoint:
         self.close()
 
 
-def write_settings(directory, endpoints, *, wait=(0, 0), name='settings.json'):
-    """A copy of the local chain's settings file naming `endpoints`, a list of (address, trusted)."""
+def write_settings(directory, endpoints, *, wait=(0, 0), name='settings.json', proof_margin=None,
+                   block_gas_limit=None):
+    """A copy of the local chain's settings file naming `endpoints`, a list of (address, trusted). The proof
+    margin in seconds and the gas limit of the chain's one kind of block are the file's own unless given."""
     settings = json.loads(LOCAL_SETTINGS.read_text())
     settings['endpoints'] = [dict(url=url, operator='the local-chain script', trusted=trusted)
                              for url, trusted in endpoints]
     settings['miner']['start_wait_seconds'] = dict(min=wait[0], max=wait[1])
+    if proof_margin is not None:
+        settings['miner']['proof_margin_seconds'] = proof_margin
+    if block_gas_limit is not None:
+        settings['block_kinds'][0]['gas_limit'] = block_gas_limit
     path = Path(directory) / name
     path.write_text(json.dumps(settings, indent=2))
     return path
 
 
 class Miner:
-    """One run of the miner program: its sending address, its steps as they are printed, and all it printed."""
+    """One run of a miner program: its sending address, its steps as they are printed, this machine's clock
+    when each arrived, and all it printed. `options` are added to the command; `wei` funds the sending address."""
 
-    def __init__(self, chain, directory, *, settings, mine, recipient, computer, name='miner'):
+    def __init__(self, chain, directory, *, settings, mine, recipient, computer, name='miner', program=PROGRAM,
+                 options=(), wei=10 ** 18):
         directory = Path(directory) / name
         directory.mkdir()
         key = secrets.token_bytes(32)
         from eth_account import Account
         self.sender = Account.from_key(key).address
-        chain.fund(self.sender)
+        chain.fund(self.sender, wei)
         key_file = directory / 'sending-key'
         key_file.write_text('0x' + key.hex())
         key_file.chmod(0o600)
         self.values = directory / 'values'
-        self.steps, self.text = [], ''
-        self.command = [PYTHON, '-B', str(PROGRAM), '--settings', str(settings), '--mine', mine,
+        self.steps, self.at, self.text = [], [], ''
+        self.command = [PYTHON, '-B', str(program), '--settings', str(settings), '--mine', mine,
                         '--recipient', recipient, '--sending-key-file', str(key_file),
-                        '--computer', str(computer), '--dir', str(self.values), '--poll-seconds', '0.2', *SHORT]
+                        '--computer', str(computer), '--dir', str(self.values), '--poll-seconds', '0.2', *SHORT,
+                        *options]
         self.process = subprocess.Popen(self.command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                         cwd=directory)
         self._arrived = threading.Condition()
@@ -328,6 +343,7 @@ class Miner:
         for line in self.process.stdout:
             with self._arrived:
                 self.text += line
+                self.at.append(time.time())
                 try:
                     self.steps.append(json.loads(line))
                 except ValueError:

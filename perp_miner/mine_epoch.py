@@ -338,6 +338,13 @@ class Run:
     # ------------------------------------------------------------------ one epoch
 
     def run(self):
+        self.begin()
+        while self.epoch() is AGAIN:
+            pass
+        say('done')
+
+    def begin(self):
+        """Read the mine's interface version, refuse another one, and read what never changes."""
         version, = self.call('INTERFACE_VERSION()', returns=['uint256'])
         if version != INTERFACE_VERSION:
             raise Refused('version_mismatch', f'the mine has interface version {version}; this program was built '
@@ -350,9 +357,6 @@ class Run:
         say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
             recipient=self.recipient, sender=self.account.address, endpoints=len(self.rpcs),
             answers=self.comparison.label, recipient_key_loaded=False)
-        while self.epoch() is AGAIN:
-            pass
-        say('done')
 
     def epoch(self):
         # An epoch to work in: started and seeded by whoever does it first, this miner included.
@@ -478,8 +482,9 @@ class Run:
             self.pause()
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def options(description):
+    """The command line of a miner on a chain; `keep_mining.py` adds its own options to it."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--settings', required=True, help='the settings file of the chain')
     parser.add_argument('--mine', required=True, help='the address of the mine')
     parser.add_argument('--recipient', required=True, help='the address the PRRP is mined for; no key of it is used')
@@ -490,6 +495,11 @@ def main(argv=None):
     parser.add_argument('--spacing', type=int, help='squarings between saved values (the computing program\'s)')
     parser.add_argument('--digit-bits', type=int, help='digit width of the proof (the computing program\'s)')
     parser.add_argument('--poll-seconds', type=float, default=1.0, help='how often the chain is looked at')
+    return parser
+
+
+def main(argv=None):
+    parser = options(__doc__.splitlines()[0])
     parser.add_argument('--receipt-seconds', type=float, default=60.0, help='how long a transaction is waited for')
     args = parser.parse_args(argv)
     try:
