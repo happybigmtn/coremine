@@ -31,9 +31,10 @@ So, before the commitment deadline, nothing this program prints is computed from
   than one spacing of squarings from it, and whoever reads it can commit with a payee of their own and prove
   first. `mine_epoch.py`, `mine_through_aggregator.py` and `keep_mining.py` make the directory with mode 0700,
   start `perp-miner` with a umask that makes the file 0600, and refuse a directory that another account can
-  enter or that the user does not own. `perp-miner` run by hand does none of this: it makes the directory and
-  the file with the modes the umask of the shell leaves, 0755 and 0644 under the usual one. Set `umask 077`
-  first, or give it a directory that is already 0700.
+  enter or that the user does not own. `perp-miner` itself, run by hand too, makes the directory with mode 0700
+  and the file with mode 0600 whatever the umask of the shell, and stops rather than write through a symbolic
+  link ("Saved values and resuming" below, ticket 252). It does not change a directory that is already there:
+  give it one that only you can enter.
 - The base `g`, which the program does print, is saved value 0. Anyone computes it from the public statement; it
   is not derived from the result.
 
@@ -488,9 +489,19 @@ time, a user or compression, so it is the same file too, and its manifest digest
 What was run, on the one machine available (an Intel Core i9-10850K, which has MULX and ADX and no AVX-512), and
 recorded in `docs/research/perp-expansion/miner-artifacts/manifest.json`:
 
+**The recorded source hash changed with ticket 252**, from `b907dd81729b7539d8801436055bde7c33f7f8511c81ae28542e15cd7d3c553c`
+to `f00894d63219816e1cd32e2d5c22d69a4171ef64a5543c6ed58ffe26ab0baeba`, because `src/miner.c` now makes its directory
+with mode 0700 and its file of saved values with mode 0600 whatever the file-creation mask, and stops at a symbolic
+link in the file's place. No arithmetic, no construction and no output field changed. The manifest was not edited:
+every artifact was built again from the new source by one run of the build script with its checks, and that run's
+manifest replaced the one of ticket 178 (which is in the history at commit `4b5afab`), so all four artifact hashes
+and the image digest are new. That run's benchmark shared its processor core with other jobs (core share 0.870,
+against 0.998 in ticket 178's run), so its timing in the table is slower for that reason and says nothing about
+the change; the timings of each arithmetic path further down are ticket 178's and were not taken again.
+
 | Artifact | How it was run | Vector check | Resume check | Benchmark |
 |---|---|---|---|---|
-| Linux, Intel and AMD | on this processor | passed; again on each slower path of the build; and again under qemu's model of a processor with no MULX, ADX or AVX (`qemu64`), where the program took the path without them by itself | passed | passed: 487 ns a squaring, proving 0.263 of computing, 616 ns for the complete workload, margin 67.5% against 1,900,000,000 squarings; provisional |
+| Linux, Intel and AMD | on this processor | passed; again on each slower path of the build; and again under qemu's model of a processor with no MULX, ADX or AVX (`qemu64`), where the program took the path without them by itself | passed | passed: 702 ns a squaring with 0.870 of the core (608 ns computing alone), proving 0.260 of computing, 1,017 ns for the complete workload, margin 46.3% against 1,900,000,000 squarings; provisional. Ticket 178's run of the earlier source, with 0.998 of the core: 487 ns, 0.263, 616 ns, margin 67.5% |
 | Linux, ARM | **under processor emulation** (qemu-aarch64 11.1.1), not on an ARM processor | passed | passed | passed as a check of the command. **Its timing is not a measurement of ARM speed** and is labelled so in the manifest |
 | macOS, Apple | **built, not run**: no Apple machine was available | not run | not run | not run |
 | Container image | from a clean pull of the local index, **started with bubblewrap, not with Docker** | passed | passed, with the saved values on a mounted directory | not asked of the image |
@@ -883,6 +894,24 @@ that loses power can also lose what the system had not yet written, which is wha
 
 One process per file: two runs of the same statement at the same spacing in the same directory at once are not
 guarded against.
+
+**Who can read the file** (ticket 252). The program sets the modes itself and does not leave them to the
+file-creation mask of whoever starts it:
+
+- A directory it makes (`--dir`, when it is not there; one level, not its parents) has mode 0700. A directory that
+  is there already is the caller's and keeps its mode, so a directory that others can enter stays one: the file
+  in it is still 0600, but its name and size are visible.
+- The file of saved values has mode 0600: made so, and set so again at every start, so a file that an earlier
+  version left readable by others is closed by the next run.
+- If a symbolic link is where the file would be, the program prints
+  `{"step":"failed","what":"open the file of saved values","detail":"a symbolic link is in its place, and the program does not write through one"}`,
+  exits with status 1 and writes nothing: what the link points to is not created, trimmed or changed. Remove the
+  link to go on. This is about the file. A `--dir` that is itself a link to a directory is followed, as is any link
+  in the path above it.
+- `benchmark` makes its `--dir` the same way, and the files of its own directory inside it are opened the same way.
+
+Not covered: other accounts with the same user number or with administrator rights, access lists set on the
+directory, backups, and a disk that someone else can read. The program holds no key, so none of this is about one.
 
 ## How the proof is built from the saved values
 

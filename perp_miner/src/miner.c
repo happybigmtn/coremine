@@ -552,6 +552,14 @@ static void store_read(int descriptor, uint64_t index, Value out) {
     value_from_bytes(out, bytes);
 }
 
+/* Makes the directory if it is not there, for its owner alone whatever the file-creation mask of the caller. A
+ * directory that was there already is the caller's and keeps the mode it has. */
+static void make_directory(const char *path) {
+    if (mkdir(path, 0700) == 0) {
+        if (chmod(path, 0700) != 0) fail("set the mode of the directory of saved values");
+    } else if (errno != EEXIST) fail("create the directory of saved values");
+}
+
 /* Opens the file of saved values, creating it if there is none, and leaves in x the value to go on from and in
  * *done the squarings it stands for. A last value is trusted only if squaring the one before it `spacing` times
  * gives it again, and the first only if it is g: a value that was never fully written is discarded, and the count
@@ -563,11 +571,19 @@ static uint64_t store_open(Store *store, const Statement *st, const uint8_t h[32
     uint64_t discarded = 0, most = st->squarings / st->spacing + 1;
     Value last;
     hex(h, 32, name);
-    if (mkdir(st->directory, 0777) != 0 && errno != EEXIST) fail("create the directory of saved values");
+    make_directory(st->directory);
     snprintf(store->path, sizeof store->path, "%s/%s-spacing-%" PRIu64 ".values", st->directory, name + 2,
              st->spacing);
-    int descriptor = open(store->path, O_RDWR | O_CREAT, 0666);
-    if (descriptor < 0 || fstat(descriptor, &status) != 0) fail("open the file of saved values");
+    /* For its owner alone, whatever the file-creation mask, and never through a symbolic link: a link in the
+     * file's place would have this program write, trim or disclose a file somebody else chose. */
+    int descriptor = open(store->path, O_RDWR | O_CREAT | O_NOFOLLOW, 0600);
+    if (descriptor < 0 && errno == ELOOP) {
+        emit("{\"step\":\"failed\",\"what\":\"open the file of saved values\""
+             ",\"detail\":\"a symbolic link is in its place, and the program does not write through one\"}");
+        exit(1);
+    }
+    if (descriptor < 0 || fchmod(descriptor, 0600) != 0 || fstat(descriptor, &status) != 0)
+        fail("open the file of saved values");
     store->count = (uint64_t)status.st_size / VALUE_BYTES;
     if (store->count > most) store->count = most;
     for (; store->count >= 2; store->count--, discarded++) {
@@ -1393,7 +1409,7 @@ static int benchmark_command(int argc, char **argv) {
          ",\"spacing_is_provisional\":true,\"digit_bits\":%" PRIu64 "}",
          form, measured, st.rounds, st.spacing, st.digit_bits);
 
-    if (mkdir(parent, 0777) != 0 && errno != EEXIST) fail("create the directory of saved values");
+    make_directory(parent);
     snprintf(directory, sizeof directory, "%s/benchmark-%ld", parent, (long)getpid());
     before.directory = after.directory = directory;
     before.squarings = after.squarings = measured;
