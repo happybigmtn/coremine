@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prrp-chain-settings/1",
+  "title": "PRRP client settings for one chain",
+  "description": "Everything about a chain that a PRRP client must know (docs/specs/prrp/deployment-and-gates.md, section 4.1, item 3). One file per chain; the user may replace it. Settings of clients and services only: nothing here is compiled into a contract or establishes finality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "name", "chain_id", "endpoints", "gas_token", "block_kinds",
+    "address_uses_one_block_kind_at_a_time", "pending_transactions_per_address",
+    "stuck_transaction_replacement", "signing_block_max_age_seconds", "settled", "miner",
+    "event_query_max_block_range", "provenance"
+  ],
+  "properties": {
+    "schema": {"const": "prrp-chain-settings/1"},
+    "name": {"type": "string", "minLength": 1},
+    "chain_id": {"type": "integer", "minimum": 1, "description": "The chain number every configured endpoint must report."},
+    "endpoints": {
+      "description": "Default RPC endpoints and who runs each. With two or more, values to sign on are compared across all of them; with one, every answer is unverified.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "operator", "trusted"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https?://[^\\s]+$"},
+          "operator": {"type": "string", "minLength": 1, "description": "The party that runs the endpoint."},
+          "trusted": {"type": "boolean", "description": "True only when the user marks the endpoint as trusted, as for a node the user runs. Files shipped for a public chain say false."}
+        }
+      }
+    },
+    "gas_token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "decimals"],
+      "properties": {
+        "symbol": {"type": "string", "minLength": 1},
+        "decimals": {"type": "integer", "minimum": 0}
+      }
+    },
+    "block_kinds": {
+      "description": "The kinds of block the chain produces, with the gas limit of each.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "gas_limit", "interval_seconds"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "gas_limit": {"type": "integer", "minimum": 1},
+          "interval_seconds": {"type": ["integer", "null"], "minimum": 1, "description": "Seconds from one block of this kind to the next; null when blocks are produced on demand."}
+        }
+      }
+    },
+    "address_uses_one_block_kind_at_a_time": {"type": "boolean"},
+    "pending_transactions_per_address": {"type": ["integer", "null"], "minimum": 1, "description": "How many transactions one address may have waiting; null when the chain sets no limit."},
+    "stuck_transaction_replacement": {
+      "description": "How a pending transaction that is not included is replaced.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "least_gas_price_increase_percent", "seconds_before_first_replacement"],
+      "properties": {
+        "method": {"enum": ["same_sender_and_nonce_at_a_higher_gas_price"]},
+        "least_gas_price_increase_percent": {"type": ["integer", "null"], "minimum": 1},
+        "seconds_before_first_replacement": {"type": ["integer", "null"], "minimum": 1, "description": "null while not set: measured per chain."}
+      }
+    },
+    "signing_block_max_age_seconds": {"type": "integer", "minimum": 1, "description": "The largest age, by the client's own clock, of a block whose values may be signed on."},
+    "settled": {
+      "description": "What counts as settled. Used for accounting only: never for a price, a quote or a deadline.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule", "blocks", "used_for"],
+          "properties": {
+            "rule": {"const": "block_count"},
+            "blocks": {"type": "integer", "minimum": 1, "description": "A block at height h is settled when the latest block is at height h + blocks - 1 or above."},
+            "used_for": {"const": "accounting_only"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rule", "tag", "used_for"],
+          "properties": {
+            "rule": {"const": "chain_tag"},
+            "tag": {"enum": ["safe", "finalized"], "description": "The block the chain itself names by this tag, and every block below it."},
+            "used_for": {"const": "accounting_only"}
+          }
+        }
+      ]
+    },
+    "miner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_wait_seconds", "proof_margin_seconds"],
+      "properties": {
+        "start_wait_seconds": {
+          "description": "The range of the miner's wait before it starts an epoch or fixes a seed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": {"type": "integer", "minimum": 0},
+            "max": {"type": "integer", "minimum": 0}
+          }
+        },
+        "proof_margin_seconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "event_query_max_block_range": {"type": "integer", "minimum": 1, "description": "The largest number of blocks one event query may cover."},
+    "provenance": {
+      "description": "Where each value comes from and whether it is measured, reported or a trial; keyed by the name of the setting.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "prrp-chain-settings/1",
+  "name": "HyperEVM test network",
+  "chain_id": 998,
+  "endpoints": [
+    {
+      "url": "https://rpc.hyperliquid-testnet.xyz/evm",
+      "operator": "Hyperliquid (the chain's own public endpoint)",
+      "trusted": false
+    }
+  ],
+  "gas_token": {"symbol": "HYPE", "decimals": 18},
+  "block_kinds": [
+    {"name": "small", "gas_limit": 3000000, "interval_seconds": 1},
+    {"name": "large", "gas_limit": 30000000, "interval_seconds": 60}
+  ],
+  "address_uses_one_block_kind_at_a_time": true,
+  "pending_transactions_per_address": 8,
+  "stuck_transaction_replacement": {
+    "method": "same_sender_and_nonce_at_a_higher_gas_price",
+    "least_gas_price_increase_percent": 10,
+    "seconds_before_first_replacement": null
+  },
+  "signing_block_max_age_seconds": 15,
+  "settled": {"rule": "block_count", "blocks": 2, "used_for": "accounting_only"},
+  "miner": {
+    "start_wait_seconds": {"min": 0, "max": 30},
+    "proof_margin_seconds": 900
+  },
+  "event_query_max_block_range": 50,
+  "provenance": {
+    "endpoints": "One default endpoint only: no second public endpoint of this test network, run by another party, has been checked by this project. With this file as shipped every answer is unverified and nothing is signed until the user adds a second endpoint or marks one as trusted.",
+    "block_kinds": "As the specification records them (relayer-and-services.md, opening paragraph): planning figures, not yet confirmed by the 24-hour chain measurement (tickets 174 and 12).",
+    "address_uses_one_block_kind_at_a_time": "As the specification records it; not measured.",
+    "pending_transactions_per_address": "A reported limit of the next eight transactions of one address (relayer-and-services.md, opening paragraph); not measured.",
+    "stuck_transaction_replacement": "Trial. The least increase is the usual figure of this family of nodes and has not been measured on this chain; the wait before the first replacement is not set and comes from measured inclusion times (deployment-and-gates.md, section 6, gate 3).",
+    "signing_block_max_age_seconds": "Trial (decentralized-operation.md, section 11).",
+    "settled": "Trial. Two is the least depth the rule of the chain measurement can propose (the deepest replacement seen plus two); ticket 12 proposes the value from 24 hours of observations. An operating setting that establishes no finality.",
+    "miner": "Waits of 0 to 30 seconds and a proof margin of 15 minutes until measured (decentralized-operation.md, section 11).",
+    "event_query_max_block_range": "Unmeasured. Recalled from the chain's public documentation of its endpoint and not checked by this project; a client that is refused a range lowers it."
+  }
+}
