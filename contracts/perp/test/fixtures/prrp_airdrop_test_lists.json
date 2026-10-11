@@ -1,0 +1,120 @@
+{
+  "claims": {
+    "path_of_33_reaching_its_root": {
+      "note": "a path of 33 siblings that reaches its root; refused only because it is too long",
+      "root": "0x27150d455b06bdcd85a066451b42801660f2c4d4ee254e091daef99e8bae63f1",
+      "account": "0xa1d0000000000000000000000000000000000021",
+      "amount": "3000000000000000000",
+      "position": 7063207937,
+      "path": [
+        "0x6cef0d9106ee292530d2294e383a8446d7142cf9fbbabe51809a40102849cf1f",
+        "0x4e9c74d04198e10498f0bff7e0d61ba5089bbf9c822c43690d825fb50541e4c2",
+        "0x0dc19e2bc43e244b6944571ca68e18efbd81bec1efe8d079bc888c206da77525",
+        "0x2f64900e336b68658078edc2dc9192fe177581820857da391217d663a65acb5d",
+        "0xfcd486dddb87f2aef0fcae4877bfb96182740aef786bda11b2e57934ff7d883a",
+        "0x739a08569092baeaf67cf6eb90c819a1059e5fb47429a28cf4487728cf9a3aaa",
+        "0x521a9f575c0ce708d8ee53603c9dd831ab0e48a43c66113036886634713b8124",
+        "0xdd950d5f1aef2c83c339482f77acda67457daa7a0543d78f3617e6fd266056c2",
+        "0xebc7d7a504c517894cf9624c4a87c03e4226d17a8a28947d69178815be3d0a75",
+        "0x45fe930c6335f1919214d99122a2dbe56eb334061288d29dd88b8e205bbaf8aa",
+        "0xe595f1134edfc37d1ec500227977ced1e33caa6c5c69d58c6646d6ab03763070",
+        "0x5df24002a9b94e6e60231565eeeaa8d034f7290c8b0a4b92918bf64a6622ca87",
+        "0x83814e2c7eba5f08e4c43a6fb3a27f7e03a009011c437c67f18b97bf5a172ab7",
+        "0x3453d636128027f9b1f151618e697896472783355844af5636b20371d6cc3766",
+        "0xf5a2241983d583d2b4b29931fea13ba0006e53a908c54a7269d8664089ef9c19",
+        "0x8987a1cc2a0f185a15db6aabb43432e86a740f698473c4fd8ecc4496ace81345",
+        "0x961821eab63ba86116a1571c0e204018769162c20c48dcee9b9c71b4f574826d",
+        "0x4aab09d0e35193085b9a7fd0411639ceaed8afe1c8426cf74aef966d60718e14",
+        "0x5265ba34edd29e719ffd4631d4aed55de6b537525d009456f7bf0bbddf3d76d5",
+        "0x387220affbd93b69491f9b42d279799823fc53f215997f0745752367c740c8be",
+        "0x5279ad478cbe2c563b4b71a380465dccad2740131d07af53cb58e2374094afc0",
+        "0x0b11916e056566a803beda709ca6dcd69a35aca437758bb1bda6c1e6ede3b0f0",
+        "0x14c07a564722b72d70e06cc14ee49c5455b568d98b2ef04000b6055e3c3e6cba",
+        "0x19d296cf5586fdff763448506f6d485261495fab46be9bf819f2f8fa5ae70207",
+        "0xedd28e2b2a9e57bc0f9e4e93152d6ab6455cb4d0104ab6461b45458fbc65df67",
+        "0xd22ae0da9893e1f08139337d112605f9cafa82e0513f9365ba625dd6bec3e6de",
+        "0xb4550d5236242a01d6ddb21d022558e7f5d139b4fdf90b977630aca508a69b5b",
+        "0xa8ddc310ca3d36ba117f89f8a6fa9b21d598079037917d38420565c3b00ed289",
+        "0x462c4af26e35dcd2bdfa4da62ff1b9bcd8aa6eaf3f4610b976235c3f896b3489",
+        "0x47e73043c9dd936a5431fb1dc9afb05c45aa0d746d9e62f4b93ef424d2b304fc",
+        "0x2183f1ff27fedbed55a9237038101f6524c2e152e30ca0d72be9d72456b58a73",
+        "0x9441e457072ec12010c988928330b023a074bf285900c47bd37ee8d83f3ef062",
+        "0x3547bf7e2948ec160d7addb17d6b44b8b92e691451f27d314e85943219f434e4"
+      ]
+    }
+  },
+  "format": "prrp-airdrop-test-lists-v1",
+  "warning": "TEST ONLY. Every account and amount is artificial. These lists are deliberately invalid: their entitlements sum to more than the airdrop ceiling, and the claim has a path longer than the rule allows.",
+  "ceiling": "15350877192982456140344000",
+  "lists": {
+    "one_unit_over": {
+      "note": "three leaves of ceiling - 3, 3 and 1 base units: the first two reach the ceiling exactly, and whichever leaf is claimed last would cross it",
+      "root": "0xb6ec4903e9cbb18412a2f4f19ea50924c2cc4c56bbde20a7124d8914e66c408b",
+      "sum": "15350877192982456140344001",
+      "leaves": [
+        {
+          "account": "0xa1d0000000000000000000000000000000000001",
+          "amount": "15350877192982456140343997",
+          "position": 0,
+          "path": [
+            "0x8133fefc8fcf02e741b9cc456d902acfd00e15ff100cf0f9fd6f79f33ff9a239",
+            "0xebb413722e8ccccbafabab5d490091b1840c3fa2bee9eae956b45b0d87361a1b"
+          ]
+        },
+        {
+          "account": "0xa1d0000000000000000000000000000000000002",
+          "amount": "3",
+          "position": 1,
+          "path": [
+            "0xb5d6d7d6f0a57e84a53740203f8bffd04371c5d9559a28f125a977b341983a58",
+            "0xebb413722e8ccccbafabab5d490091b1840c3fa2bee9eae956b45b0d87361a1b"
+          ]
+        },
+        {
+          "account": "0xa1d0000000000000000000000000000000000003",
+          "amount": "1",
+          "position": 1,
+          "path": [
+            "0x4b08b56ed3e99ea3fb19687f98cea2251dd6c81dca6032981c037e25b8e9efe0"
+          ]
+        }
+      ]
+    },
+    "one_leaf_over": {
+      "note": "one leaf of one base unit more than the ceiling",
+      "root": "0xf89b605a9fcafce01f5585eb4c99419590c1971822a4ad25fa7dbac1d5a7b7af",
+      "sum": "15350877192982456140344001",
+      "leaves": [
+        {
+          "account": "0xa1d0000000000000000000000000000000000001",
+          "amount": "15350877192982456140344001",
+          "position": 0,
+          "path": []
+        }
+      ]
+    },
+    "largest_amount": {
+      "note": "a leaf of one base unit and a leaf of the largest amount a leaf can state, 2^256 - 1: added to a counter above zero it does not fit in 256 bits",
+      "root": "0xe8b3c701b38feabaa269482da3c78be33ee1e16bff8174a353aadf418a7ac618",
+      "sum": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "leaves": [
+        {
+          "account": "0xa1d0000000000000000000000000000000000001",
+          "amount": "1",
+          "position": 0,
+          "path": [
+            "0xd2c45ecd7529a963d0861e3cb0b5a1138ca7f1e147d11dce08174faa6221bf2b"
+          ]
+        },
+        {
+          "account": "0xa1d0000000000000000000000000000000000002",
+          "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "position": 1,
+          "path": [
+            "0xe73407c01f95082772b1de629ab25a468148c90bd5231b9927c643270b504687"
+          ]
+        }
+      ]
+    }
+  }
+}
