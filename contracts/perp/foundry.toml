@@ -2,6 +2,12 @@
 # foundry.toml does not see it and it does not see contracts/src or contracts/test.
 # Settings are explained in README.md. Run from the repository root:
 #   forge test --root contracts/perp --offline
+#
+# One build profile for each chain. A profile differs from the others in one thing only: the
+# directory that the import path `prrp-chain/` names, which holds that chain's PrrpChainLayer.
+# The default profile is the HyperEVM build, so the command above and
+#   FOUNDRY_PROFILE=hyperevm forge test --root contracts/perp --offline
+# build the same thing. Every other setting is inherited from the default profile.
 [profile.default]
 src = "src"
 test = "test"
@@ -14,11 +20,20 @@ evm_version = "cancun"
 optimizer = true
 optimizer_runs = 200
 via_ir = false
-remappings = ["@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/"]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=src/chains/hyperevm/",
+]
 allow_paths = ["../../tutorial/contracts/lib/openzeppelin-contracts"]
 fs_permissions = [
     { access = "read", path = "./test/fixtures" },
     { access = "read", path = "../../docs/specs/prrp-emission-vectors" },
+]
+
+[profile.hyperevm]
+remappings = [
+    "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
+    "prrp-chain/=src/chains/hyperevm/",
 ]
 
 [fuzz]

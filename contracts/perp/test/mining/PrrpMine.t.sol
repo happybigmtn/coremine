@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {ChainGuard} from "../../src/ChainGuard.sol";
+import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {miningVm, MiningVm} from "./MiningVm.sol";
@@ -86,10 +86,10 @@ contract PrrpMineTest {
 
     function testAPublicChainRefusesTheMineWhileNoConfigurationIsApproved() public {
         vm.chainId(998);
-        vm.expectPartialRevert(ChainGuard.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
         new PrrpMine(modulus, T, W, P, B, H, R, T0);
         vm.chainId(999);
-        vm.expectRevert(abi.encodeWithSelector(ChainGuard.ChainNotListed.selector, 999));
+        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
         new PrrpMine(modulus, T, W, P, B, H, R, T0);
     }
 

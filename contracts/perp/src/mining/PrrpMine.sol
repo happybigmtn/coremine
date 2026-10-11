@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {TestnetRelease} from "../release/TestnetRelease.sol";
+import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 
 /// @notice The mining contract: mining epochs that anyone can start, each with a seed fixed in a
 /// later block from the hash of its starting block, a budget stored for each epoch under the
@@ -34,14 +34,16 @@ import {TestnetRelease} from "../release/TestnetRelease.sol";
 ///
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`) are protocol bytes that published test
 /// vectors depend on. They are not a token name and must not be changed to match one.
-contract PrrpMine is TestnetRelease {
-    /// @notice The fingerprint of the constructor values this release approves for a public
+contract PrrpMine is PrrpChainLayer {
+    /// @notice The fingerprint of the constructor values the chain layer approves for a public
     /// chain. Zero: nothing is approved yet, so a public chain refuses every deployment.
-    bytes32 public constant APPROVED_CONFIGURATION = bytes32(0);
+    function APPROVED_CONFIGURATION() public pure returns (bytes32) {
+        return _approvedConfiguration("PrrpMine");
+    }
 
     /// @notice A seed can be fixed only while the chain still returns the starting block's hash:
-    /// in the 256 blocks after it.
-    uint256 public constant SEED_BLOCKS = 256;
+    /// in the blocks after it for which the chain layer says a hash stays readable.
+    uint256 public constant SEED_BLOCKS = READABLE_BLOCK_HASHES;
 
     /// @notice The last era whose epochs have a budget. An epoch assigned to a later era stores
     /// a budget of zero.
@@ -163,8 +165,9 @@ contract PrrpMine is TestnetRelease {
                     earliestStart_
                 )
             ),
-            APPROVED_CONFIGURATION
+            APPROVED_CONFIGURATION()
         );
+        _requireMiningConstants();
         if (eraLength_ == 0) revert ZeroEraLength();
         uint256[8] memory words = abi.decode(modulus_, (uint256[8]));
         (_n0, _n1, _n2, _n3) = (words[0], words[1], words[2], words[3]);
@@ -279,7 +282,7 @@ contract PrrpMine is TestnetRelease {
         number = previous + 1;
         latestEpoch = number;
         Epoch storage started = _epochs[number];
-        started.startBlock = block.number;
+        started.startBlock = _blockReference();
         started.start = block.timestamp;
         started.commitDeadline = block.timestamp + workWindow;
         started.proofDeadline = block.timestamp + workWindow + proofWindow;
@@ -331,7 +334,7 @@ contract PrrpMine is TestnetRelease {
     /// Whether an epoch without a seed can no longer get one: more than 256 blocks have passed
     /// since its starting block, or its commitment deadline has been reached.
     function _seedDeadlinePassed(Epoch storage stored) private view returns (bool) {
-        return block.number - stored.startBlock > SEED_BLOCKS || block.timestamp >= stored.commitDeadline;
+        return _blockReference() - stored.startBlock > SEED_BLOCKS || block.timestamp >= stored.commitDeadline;
     }
 
     /// The one rule by which a seed is stored, shared by `fixSeed` and the commitment entry
@@ -341,8 +344,8 @@ contract PrrpMine is TestnetRelease {
         stored = _epochs[number];
         if (stored.seed != bytes32(0)) return stored;
         if (_seedDeadlinePassed(stored)) revert EpochVoid(number);
-        if (block.number == stored.startBlock) revert SeedNotAvailable(number);
-        bytes32 startingBlockHash = blockhash(stored.startBlock);
+        if (_blockReference() == stored.startBlock) revert SeedNotAvailable(number);
+        bytes32 startingBlockHash = _blockHashAt(stored.startBlock);
         if (startingBlockHash == bytes32(0)) revert StartingBlockHashZero(number);
 
         bytes32 seed = keccak256(
