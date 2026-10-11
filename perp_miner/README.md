@@ -59,10 +59,16 @@ describes them. The program is written in C on the GMP library and shares no cod
   from `hash(recipient ‖ epoch number)` and gives the range; the encoding and the reduction are stated below.
 - **Checked only with the throwaway test modulus**, whose factors are public. That says nothing about the real
   modulus or the setup assumption.
-- **One platform.** Built and checked on Linux on a 64-bit Intel processor. The builds for ARM and macOS and the
-  container image, and the faster arithmetic path, are ticket 178. The arithmetic here is GMP's general
-  multiplication and division (`mpn_sqr`, `mpn_mul_n`, `mpn_tdiv_qr`), the "standard open arithmetic library" of the
-  calibration rule, with nothing tuned.
+- **Four builds, of which one has never been started.** `build_artifacts.py` builds the program for Linux on
+  Intel and AMD, Linux on ARM and macOS on Apple processors, and a container image ("The published builds"
+  below). The Intel and AMD build was run on one Intel processor, the ARM build only under processor emulation,
+  the image with bubblewrap and not with Docker, and the macOS build not at all. Nothing is published.
+- **The delay computation squares in Montgomery form; the proof still divides.** A build from the Makefile uses
+  GMP's limb routines (`mpn_sqr`, `mpn_addmul_1`); the published builds use OpenSSL's Montgomery multiplication in
+  assembly ("The arithmetic path" below). The proof is built with GMP's general multiplication and division
+  (`mpn_sqr`, `mpn_mul_n`, `mpn_tdiv_qr`) as before, so against a faster computation it is a larger fraction.
+  Every measurement in this file dated before ticket 178 is of the earlier program, which divided after every
+  squaring, and so is the calibration record of ticket 52.
 - **The spacing of saved values and the digit width are provisional choices** (below). Every run says so in its
   first line (`"spacing_is_provisional": true`).
 - `T`, `R`, the epoch number and the chain number must be below 2^63. The specification allows 256 bits; no planned
@@ -76,6 +82,8 @@ Needs `make`, a C compiler and GMP with its header.
     python -B -m unittest discover -s tests -p 'test_perp_miner.py'
 
     python -B -m unittest discover -s tests -p 'test_perp_miner_tip_terms.py'
+
+    python -B -m unittest discover -s tests -p 'test_perp_miner_arithmetic.py'
 
 The first check builds the program into a temporary directory and compares its output with every proof vector of
 `docs/specs/perp-mining-vectors/vectors.json` except `long-by-factors`, whose 2^30 squarings take about twenty
@@ -414,6 +422,143 @@ script paces the miner by holding back the computing program's result (`scripts/
 epochs at a chosen lateness, and stands in for the fee market. What the three timing runs showed is in the
 ticket's file, `docs/tickets/perp/47-miner-proves-one-epoch-while-computing-the-next.md`.
 
+The third compares results at lengths that cross saved values and end between two with Python's own arithmetic,
+and what `perp-miner arithmetic` says of the processor with what the system says.
+
+## The published builds: one for each platform, an image, and their manifest
+
+    python -B perp_miner/build_artifacts.py --out perp_miner/build/artifacts [--fetch]
+
+One run of the build script writes an index directory. Nothing in it is published: it stays in the build output,
+and `artifact_index.py serve` answers for it on 127.0.0.1 only.
+
+| File | For | Target |
+|---|---|---|
+| `artifacts/perp-miner-0.2.0-linux-x86_64` | Linux on 64-bit Intel and AMD processors | `x86_64-linux-musl`, static |
+| `artifacts/perp-miner-0.2.0-linux-aarch64` | Linux on 64-bit ARM processors | `aarch64-linux-musl`, static |
+| `artifacts/perp-miner-0.2.0-macos-arm64` | macOS on Apple processors | `aarch64-macos` |
+| `artifacts/perp-miner-0.2.0-image-linux-amd64.oci.tar`, and `image/` as an OCI image layout | Windows, through Docker Desktop; any system that runs Linux containers | `linux/amd64` |
+| `manifest.json` | each artifact with its hash, its target, its arithmetic path and how it was checked | |
+
+**The inputs are pinned by hash**, and the script compares each before it unpacks anything: the Zig toolchain
+0.15.2 (its C compiler and linker, and the C library of each target), GMP 6.3.0 and OpenSSL 3.5.9 (of which only
+`crypto/bn/asm` is used). They are looked for in `--cache` (`~/.cache/prrp-miner-build`) and fetched from their
+publishers only with `--fetch`. The build runs on Linux on a 64-bit Intel or AMD processor, takes about a minute,
+and starts from an empty work directory every time. It also uses the `make`, `m4`, `perl` and `nm` of the machine,
+which are not pinned; the manifest records their versions.
+
+**Two clean runs give the same hashes.** That was compared on one machine, with the two runs in directories of
+different depth. Whether another machine gives the same hashes has not been tried. The image is built without a
+time, a user or compression, so it is the same file too, and its manifest digest is in `manifest.json`.
+
+**The three checks.** After building, the script puts each artifact it can run through `artifact_checks.py`:
+
+1. the vector check of ticket 16: every proof vector but `long-by-factors`, comparing the base, the result, the
+   work fingerprint, the hint, the prime and the proof value;
+2. the resume check: a run of 1,000,000 squarings killed after 200,000 and started again, which must go on from
+   a saved value, square exactly what was left, and give the result and the proof the reference model gives;
+3. the benchmark of ticket 52 in its one-minute form at a length of 1,900,000,000 (inside the planning range;
+   `T` is not set), whose verdict must be the rule's answer to the figures it printed.
+
+`python -B perp_miner/artifact_checks.py <program>` runs the three on any one program.
+
+What was run, on the one machine available (an Intel Core i9-10850K, which has MULX and ADX and no AVX-512), and
+recorded in `docs/research/perp-expansion/miner-artifacts/manifest.json`:
+
+| Artifact | How it was run | Vector check | Resume check | Benchmark |
+|---|---|---|---|---|
+| Linux, Intel and AMD | on this processor | passed; again on each slower path of the build; and again under qemu's model of a processor with no MULX, ADX or AVX (`qemu64`), where the program took the path without them by itself | passed | passed: 487 ns a squaring, proving 0.263 of computing, 616 ns for the complete workload, margin 67.5% against 1,900,000,000 squarings; provisional |
+| Linux, ARM | **under processor emulation** (qemu-aarch64 11.1.1), not on an ARM processor | passed | passed | passed as a check of the command. **Its timing is not a measurement of ARM speed** and is labelled so in the manifest |
+| macOS, Apple | **built, not run**: no Apple machine was available | not run | not run | not run |
+| Container image | from a clean pull of the local index, **started with bubblewrap, not with Docker** | passed | passed, with the saved values on a mounted directory | not asked of the image |
+
+**"Built, not run" is evidence still missing.** The manifest lists every such artifact at its end, under
+`evidence_still_missing_before_the_notice_that_precedes_a_deployment`, with the reason. Today that is the macOS
+build. `other_limits_of_this_evidence`, just before it, says what the runs that were made do not show: the ARM
+build has run only under emulation, the image has not been pulled or started by Docker and not on Windows, and
+no full-length run with a calibrated length was made on any processor (a gate before a mainnet proposal, with no
+ticket). The script ends with status 1 if a check that was made did not pass.
+
+**For the package of ticket 117.** `artifact_index.artifact_for(<index directory>, <platform>)` gives the file
+for `linux-x86_64`, `linux-aarch64`, `macos-arm64` or `container-linux-amd64` after comparing its hash with the
+manifest's, and refuses a file whose hash is another. The package takes its miner from there and builds none.
+
+**Licences of what is linked in.** GMP is under the LGPL version 3 or the GPL version 2, OpenSSL's assembly under
+the Apache License 2.0, the C library of the Linux builds (musl) under the MIT licence. The Linux builds link GMP
+statically. Publishing a build means shipping the notices and meeting the LGPL's terms for a statically linked
+program; that is for whoever publishes, and nothing here does.
+
+### The arithmetic path
+
+    perp-miner arithmetic
+
+prints one object: the path this run would use for the delay computation (`delay_computation`), the paths the
+build has (`paths_in_this_build`), the versions of GMP and OpenSSL, and what of this processor bears on the choice
+(`processor_has_mulx_and_adx`, `processor_has_avx512_ifma`; `null` on ARM).
+
+| Path | Where | What it is |
+|---|---|---|
+| `openssl_montgomery_assembly_mulx_adx` | the Intel and AMD build, on a processor with MULX and ADX (Intel from 2014 or 2015, AMD from 2017) | OpenSSL's `bn_mul_mont`, the routine written for those two instructions |
+| `openssl_montgomery_assembly_without_mulx_adx` | the Intel and AMD build, on any other processor | the same function, the routine for the plain multiply instruction |
+| `openssl_montgomery_assembly_armv8` | the ARM builds, Linux and macOS | OpenSSL's `bn_mul_mont` for 64-bit ARM |
+| `montgomery_squaring_on_gmp_limb_routines` | every build; the only path of a build from the Makefile | Montgomery's reduction written here on GMP's `mpn_sqr` and `mpn_addmul_1` |
+
+**No path uses vector instructions, and there is none for AVX-512 IFMA.** A processor that has the newest vector
+instructions runs the path of one that has not. This is the specification's "faster arithmetic path available on
+processors without the newest vector instructions": the published program is as fast as the open assembly for
+ordinary multiply instructions, and it does not use the published code that is faster still on the processors
+that have AVX-512 IFMA (about 350 ns a squaring on a 2018 laptop chip, by its authors' figure in
+`docs/research/perp-expansion/core-time-mining/hardware-and-sybil-economics.md`). Whoever runs such code
+privately on such a processor is faster than this program there.
+
+`PERP_MINER_ARITHMETIC=no_mulx_adx` or `=gmp` in the environment makes a run take that slower path, for checking
+it; any other value is refused. The numbers do not depend on the path: the vector check passes on each.
+
+Measured by the one-minute benchmark on one core of the Intel Core i9-10850K, 2026-10-11, the machine running
+other jobs, one run each:
+
+| Path | Computing, per squaring | Proving, as a fraction of computing | Complete workload, per squaring |
+|---|---|---|---|
+| `openssl_montgomery_assembly_mulx_adx` | 487 ns | 0.263 | 616 ns |
+| `openssl_montgomery_assembly_without_mulx_adx` (asked for with `PERP_MINER_ARITHMETIC`) | 790 ns | 0.160 | 919 ns |
+| `montgomery_squaring_on_gmp_limb_routines` (asked for) | 1,036 ns | 0.121 | 1,164 ns |
+| the program before ticket 178: GMP, a division after every squaring (ticket 52's one-minute run) | 1,219 ns | 0.103 | 1,347 ns |
+
+The proving fraction rose because the proof was not made faster: it still takes about the same time, against a
+computation that takes less than half. Building the proof with the same assembly is not done.
+
+### On Windows: one command
+
+Windows is served by the container image, which Docker Desktop runs as a Linux container. With the image in a
+registry, one command in PowerShell computes and commits, keeping the saved values in the folder `prrp-miner`
+beside where it is typed:
+
+    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.2.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
+
+Everything after the image's name is an argument of `perp-miner` as described under "Running `perp-miner`". The
+image holds the Intel and AMD program and nothing else; `/data` is where it expects a folder of the machine, and
+a run stopped and started again with the same command goes on from the values saved there. Leave `--cpu` to the
+program when benchmarking in a container.
+
+`<registry>` is wherever the image is published, which is for the owner and has not happened. From the local
+index on the same machine it is `localhost:<port>`, after `python -B perp_miner/artifact_index.py serve
+perp_miner/build/artifacts --port <port>`.
+
+**This command has not been run with Docker or on Windows.** On the machine that built the image the Docker
+service was not available to the build. What was done instead: the image was pulled from the local index over
+the registry protocol by `artifact_index.pull_image`, every digest checked, its layers unpacked into an empty
+directory, and its entry point started by bubblewrap with a directory mounted at `/data`; there it passed the
+vector check and the resume check. Docker's own client (`docker buildx imagetools inspect`, which needs no
+service) read the image's manifest from the local index and resolved the tag to the digest that was built; it
+pulls no layer and starts nothing.
+
+### What the macOS build does differently
+
+macOS cannot keep a process to one processor core, so there `benchmark` refuses `--cpu`, runs its two threads
+wherever the system puts them, prints `"kept_to_one_core":false` and marks every verdict provisional: the time
+per squaring and the proving fraction are still each thread's own processor time, but a neighbour on the core no
+longer shows in the core share. None of this has been run.
+
 ## The benchmark: can this machine meet the deadline
 
     perp-miner benchmark --modulus 0x<256 bytes> --squarings <T> --dir <directory on a disk> \
@@ -449,6 +594,7 @@ What it prints in the `benchmark` step:
 | `margin_percent` | `100 × (1 − workload / floor)`: what is left of the floor. Negative when the machine is too slow |
 | `verdict` | `clears_the_floor` when the workload is at or under the floor, `below_the_floor` otherwise |
 | `form`, `provisional` | `full` and `false` for the full-length run; `one_minute` for `--seconds 60` and `shortened` for any other duration, both `true` |
+| `kept_to_one_core` | `true` on Linux. `false` on macOS, where the two threads cannot be kept to one core; `provisional` is then `true` at any length |
 
 The exit status is 0 for either verdict; 2 after `refused`.
 
@@ -581,7 +727,10 @@ for the hint starts, default 0; any passing hint is as good as another).
 
 `perp-miner version` prints the program's name and version as one object, `{"step":"version","program":"perp-miner",
 "version":"0.2.0"}`, and does nothing else. A release's compatibility manifest names the miner by it
-(`scripts/perp_release_manifest.py`, ticket 198).
+(`scripts/perp_release_manifest.py`, ticket 198). Ticket 178 changed the arithmetic of the delay computation and
+added the `arithmetic` command without raising the version, because the recorded compatibility manifest of the
+test-network release names 0.2.0 and what the program reads and prints for a statement did not change. A built
+artifact is identified by its hash in the manifest of the artifacts, not by this number.
 
 Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated, or the release rule
 withholds the result); 1 after `failed` (a file or memory problem on this machine).
@@ -767,6 +916,9 @@ The same arithmetic at other choices, for comparison (`T` = 1,900,000,000):
 The first row is the specification's "about 60.8 billion bytes".
 
 ### Measurements
+
+These are of the program before ticket 178, which divided after every squaring; "The arithmetic path" above has
+the figures of the program as it is now.
 
 2026-10-10, one core of an Intel Core i9-10850K (3.6 GHz, 2020; not the reference machine, which is a 2015
 desktop processor), Linux x86-64, gcc 16.2.1 `-O2`, GMP 6.3.0, the test modulus, saved values on a disk. The
