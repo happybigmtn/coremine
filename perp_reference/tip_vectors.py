@@ -121,8 +121,9 @@ def break_even_json(name, epoch_budget, tip, note='') -> dict:
     return out
 
 
-def build() -> dict:
-    first_bytes = vectors.render()
+def build(chain_id=vectors.CHAIN_ID) -> dict:
+    """The tip vectors that start from the first file's set for chain number `chain_id`."""
+    first_bytes = vectors.render(chain_id=chain_id)
     first = json.loads(first_bytes)
     case = next(entry for entry in first['accepted'] if entry['name'] == 'sequential-direct')
     chain_id, contract = case['mine']['chain_id'], raw(case['mine']['contract'])
@@ -255,5 +256,5 @@ def build() -> dict:
     }
 
 
-def render() -> bytes:
-    return (json.dumps(build(), indent=1) + '\n').encode('ascii')
+def render(chain_id=vectors.CHAIN_ID) -> bytes:
+    return (json.dumps(build(chain_id), indent=1) + '\n').encode('ascii')

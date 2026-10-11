@@ -618,7 +618,10 @@ class PublishedTipVectorTests(unittest.TestCase):
 class CommandLineTests(unittest.TestCase):
     PUBLISHED = ('docs/specs/perp-mining-vectors/vectors.json', 'docs/specs/perp-mining-vectors/tip-vectors.json',
                  'docs/specs/prrp-emission-vectors/vectors.json',
-                 'contracts/perp/test/fixtures/prrp_settlement_vectors.json')
+                 'contracts/perp/test/fixtures/prrp_settlement_vectors.json',
+                 # The first two again for chain number 99801 (ticket 193).
+                 'docs/specs/perp-mining-vectors/chain-99801/vectors.json',
+                 'docs/specs/perp-mining-vectors/chain-99801/tip-vectors.json')
 
     def test_one_command_regenerates_every_vector_file_and_a_second_run_gives_the_same_bytes(self):
         with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as two:
