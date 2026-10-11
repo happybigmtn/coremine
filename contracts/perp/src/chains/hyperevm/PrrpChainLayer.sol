@@ -56,8 +56,8 @@ abstract contract PrrpChainLayer is PrrpChainRules {
     // `test/mining/PrrpMineManyItemsGas.t.sol`, with 64 primality rounds and a 2,048-bit modulus.
 
     /// An item is started only if this much gas can be given to it. The dearest item, a proof
-    /// under a root at the end of a path of 24 siblings, needs 392,419 gas as a call; this is
-    /// 14.7% above it. The dearest collection needs 118,995.
+    /// under a root at the end of a path of 24 siblings, needs 392,441 gas as a call; this is
+    /// 14.7% above it. The dearest collection needs 119,017.
     function _miningItemMinGas() internal pure virtual override returns (uint256) {
         return 450_000;
     }
@@ -69,19 +69,28 @@ abstract contract PrrpChainLayer is PrrpChainRules {
 
     /// The largest number for which a call whose every item uses the most gas of an item, with
     /// its reserve, its call data and a start of an epoch carried, fits this chain's largest
-    /// kind of block with a tenth to spare: 26,464,080 gas of 30,000,000.
+    /// kind of block with a tenth to spare: 26,464,102 gas of 30,000,000.
     function _miningBatchMaxItems() internal pure virtual override returns (uint256) {
         return 48;
     }
 
     /// Kept back for each item not yet reported. Reporting one proof as skipped and reading the
-    /// next takes 6,680 gas at the longest path; this is about three times that.
+    /// next takes 6,751 gas at the longest path; this is about three times that.
     function _miningBatchReserveGas() internal pure virtual override returns (uint256) {
         return 20_000;
     }
 
     function _recordLeavesMaxLeaves() internal pure virtual override returns (uint256) {
         return NOT_SET;
+    }
+
+    /// The largest number of collections in one `mine`, held against what is measured by
+    /// `test/mining/PrrpMineEntryGas.t.sol`: the dearest permitted call, which carries a seed
+    /// fix, this many collections that each create PRRP twice, a proof under a root at the end
+    /// of 24 siblings and a commitment, completes with a gas limit that leaves more than a tenth
+    /// of this chain's smallest kind of block unused. 26 would still fit; 27 would not.
+    function _mineMaxCollections() internal pure virtual override returns (uint256) {
+        return 24;
     }
 
     /// A call hands on at most 63 of every 64 units of the gas left when it is made, as on

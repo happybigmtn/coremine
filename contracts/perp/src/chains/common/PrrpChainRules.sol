@@ -49,12 +49,14 @@ abstract contract PrrpChainRules {
 
     /// @notice The mine's constants: the least and the most gas given to one mining item, the
     /// largest number of items in one mining batch, the gas a mining batch keeps back for each
-    /// item it has still to report, and the largest number of leaves in one `recordLeaves`.
+    /// item it has still to report, the largest number of leaves in one `recordLeaves`, and the
+    /// largest number of collections in one `mine`.
     function _miningItemMinGas() internal pure virtual returns (uint256);
     function _miningItemMaxGas() internal pure virtual returns (uint256);
     function _miningBatchMaxItems() internal pure virtual returns (uint256);
     function _miningBatchReserveGas() internal pure virtual returns (uint256);
     function _recordLeavesMaxLeaves() internal pure virtual returns (uint256);
+    function _mineMaxCollections() internal pure virtual returns (uint256);
 
     /// @notice The chain's rule for the gas a call hands on: the most that a call made with
     /// `gasLeft` gas remaining is certain to hand on to the contract it calls, after the chain
@@ -99,12 +101,13 @@ abstract contract PrrpChainRules {
         }
     }
 
-    /// @notice The mine's own five constants, checked together by the mine's constructor.
+    /// @notice The mine's own six constants, checked together by the mine's constructor.
     function _requireMiningConstants() internal view {
         _requireChainConstant("mining item minimum gas", _miningItemMinGas());
         _requireChainConstant("mining item maximum gas", _miningItemMaxGas());
         _requireChainConstant("mining batch maximum items", _miningBatchMaxItems());
         _requireChainConstant("mining batch reserve gas", _miningBatchReserveGas());
         _requireChainConstant("recordLeaves maximum leaves", _recordLeavesMaxLeaves());
+        _requireChainConstant("mine maximum collections", _mineMaxCollections());
     }
 }

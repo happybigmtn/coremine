@@ -107,8 +107,8 @@ wait rule and the release rule), the chain's settings file and the comparison of
   without a seed that it did not start, it waits its derived seconds for that epoch and sends `advance()` if the
   seed is still missing. When another party has done both it sends neither. After the commitment deadline the next
   epoch's start is due: the program sends it as `advance()`, by the same rule, before its proof, and never lets a
-  single `prove` carry it, because a refused `prove` undoes the start. The mine has no `mine` entry point yet
-  (ticket 202).
+  single `prove` carry it, because a refused `prove` undoes the start. The mine's `mine` entry point (ticket 202),
+  whose start stands whatever becomes of its parts, is not used by this program yet; ticket 47 adds its use.
 - **The commitment** has a tip of zero and the zero address as payee, and is recorded directly with
   `recordCommitment`.
 - **Seed checks.** The starting block's hash, asked of every endpoint, and the seed are read before computing and
