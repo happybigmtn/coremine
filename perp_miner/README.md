@@ -41,11 +41,13 @@ describes them. The program is written in C on the GMP library and shares no cod
 
 - **Research code that nobody has reviewed.** It does not run in constant time. A passing check records implemented
   behaviour; it is not readiness to deploy and authorizes no signing or use of capital.
-- **It reads no chain, loads no key and sends nothing.** Reading the epoch, delivering a commitment, submitting a
-  proof, collecting and the benchmark verdict are later tickets (40, 47, 50, 52). What the release rule needs to
-  know of the chain (the commitment deadline, and what each endpoint reports) is passed in by the caller; the
-  comparison of endpoints that supplies it is `perp_services/endpoint_comparison.py` (ticket 190), and ticket 40
-  joins the two. The one thing the program reads for itself is this machine's clock.
+- **`perp-miner` reads no chain, loads no key and sends nothing.** What the release rule needs to know of the
+  chain (the commitment deadline, and what each endpoint reports) is passed in by the caller; the comparison of
+  endpoints that supplies it is `perp_services/endpoint_comparison.py` (ticket 190). The one thing the program
+  reads for itself is this machine's clock. Reading the epoch, recording the commitment, submitting the proof and
+  collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Proving
+  one epoch while computing the next, relayers, aggregators and the benchmark verdict are later tickets (47, 50,
+  75, 52).
 - **The release rule guards against an endpoint that lies, not against a wrong deadline.** The commitment deadline
   is an argument. A caller that passes a deadline earlier than the real one gets the result early.
 - **The codes of a withheld release are this program's own**, except `endpoints_disagree` (`interfaces.md`,
@@ -80,7 +82,79 @@ break-even count with `tip-vectors.json`, searches everything the program prints
 result, the fingerprint, the proof value and every saved value, and tests each rule about time. For that run, and for anything long, set `TMPDIR` to a directory
 on a disk: the saved values of 2^30 squarings at the default spacing are 114,532,608 bytes.
 
-## Running
+## On a chain: one epoch by the miner's own transactions
+
+    python -B perp_miner/mine_epoch.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
+        --sending-key-file <file> --dir <directory for saved values>
+
+`mine_epoch.py` mines one epoch and ends with the collected PRRP at the recipient, using no service. It joins three
+things and decides nothing of its own about them: `perp-miner` (which computes, forms the commitment, and holds the
+wait rule and the release rule), the chain's settings file and the comparison of the user's endpoints
+(`perp_services/`). Until a release, the result exists only inside `perp-miner` and its file of saved values.
+
+- **Local chains only.** It refuses, with `not_a_local_chain` and before it reads the key file or opens a
+  connection, a settings file whose chain number is not a local one or whose endpoints are not on this machine.
+  Nothing here is readiness to send a transaction anywhere else.
+- **Keys.** The recipient is an address; the program has no option that takes a key of the recipient and refuses a
+  sending key whose address is the recipient's. `--sending-key-file` holds the key of the separate address that
+  pays for the transactions. It is read once, never printed, and on a local chain it is a throwaway key.
+- **Version check.** The first thing it reads from the mine is `INTERFACE_VERSION()`; anything but the version it
+  was built for (1) ends the run with `version_mismatch` and nothing sent.
+- **Starting an epoch and fixing its seed** (`decentralized-operation.md`, section 4.1). When a start is due and
+  nothing has started it waits the seconds `perp-miner wait-rule` derives for its recipient and the epoch to be
+  started, in the range of the settings file, and if the start is still due sends `advance()`. When that
+  transaction started the epoch it sends `advance()` again at once, for the next block. When it sees an epoch
+  without a seed that it did not start, it waits its derived seconds for that epoch and sends `advance()` if the
+  seed is still missing. When another party has done both it sends neither. After the commitment deadline the next
+  epoch's start is due: the program sends it as `advance()`, by the same rule, before its proof, and never lets a
+  single `prove` carry it, because a refused `prove` undoes the start. The mine has no `mine` entry point yet
+  (ticket 38).
+- **The commitment** has a tip of zero and the zero address as payee, and is recorded directly with
+  `recordCommitment`.
+- **Seed checks.** The starting block's hash, asked of every endpoint, and the seed are read before computing and
+  again just before the commitment is sent and just before the proof is sent. If either changed, the program
+  prints `seed_changed`, deletes the saved values of the old seed and looks at the latest epoch afresh. It does not
+  yet judge whether enough of the work window remains: a commitment that comes too late is refused by the mine
+  (`work_window_closed`) and the run ends.
+- **Releasing the proof.** While the proof window is open the program asks the comparison of endpoints whether a
+  settled block at or after the commitment deadline exists (`deadline_passed`). A refusal there
+  (`endpoints_disagree`, `endpoint_not_trusted`) is reported and `perp-miner` is not asked for anything. When the
+  comparison answers yes, the program hands the block it compared to `perp-miner prove` as every endpoint's report,
+  and the release rule above decides, with this machine's clock, which `perp-miner` reads itself. Only a release
+  returns the result and the proof to `mine_epoch.py`, which sends them in one `prove` transaction and prints
+  neither. If the proof window closes first, the run ends with `outside_proof_window` and no proof sent.
+- **Collecting.** When the mine reports the epoch final it sends `collect` for its recipient.
+- **Reads and transactions.** Every read of the mine goes through the comparison of endpoints at the latest block
+  all of them have; while they disagree the program waits and says so. A transaction is simulated first
+  (`eth_estimateGas`), and one the mine would refuse is not sent. It is handed to the first endpoint that takes it
+  and awaited there. Not built here: replacing a pending transaction at a higher gas price, comparing a receipt
+  across endpoints at a settled block (what follows a transaction is read through the comparison instead), and the
+  proof-margin rule, which has nothing to decide for a single proof sent as soon as it is released.
+
+Steps it prints, one JSON object per line, beside those of `perp-miner run`, which it passes on unchanged
+(`start`, `terms`, `base`, `resume`, `saved`, `result`):
+
+| `step` | Fields | Meaning |
+|---|---|---|
+| `mine` | `interface_version`, `chain_id`, `mine`, `token`, `recipient`, `sender`, `endpoints`, `answers`, `recipient_key_loaded` | What the run is for. `answers` is `compared` with two or more endpoints and `unverified` with one |
+| `wait` | `before`, `epoch`, `wait_seconds` | The derived wait before a `start` or a `seed` of that epoch |
+| `sent` | `action`, `transaction`, `block_number`, `code`, `sent` | One transaction: `advance`, `record_commitment`, `prove` or `collect`; `code` is `executed`, `refused_on_chain` or `sent_unconfirmed` |
+| `seed` | `epoch`, `start_block`, `start_block_hash`, `seed`, `commit_deadline`, `proof_deadline` | What the work depends on |
+| `seed_changed` | `epoch`, `old_start_block`, `old_start_block_hash`, `old_seed`, `start_block`, `start_block_hash`, `seed`, `discarded_saved_values_file` | The check found another starting block or seed; the last three of the chain's values are `null` when the epoch is no longer there |
+| `committed` | `epoch`, `commitment`, `tip`, `payee` | The mine holds the commitment |
+| `waiting` | `code`, `try_again`, `detail`, `sent`, and from the release also `released`, `try_again_at` | Said once per reason: the endpoints disagree, the release is withheld (the codes of the release rule), or the epoch is not final yet |
+| `released` | `epoch`, `commit_deadline`, `clock`, `boundary_block`, `boundary_hash`, `boundary_timestamp`, `endpoints`, `answers` | The release rule allowed the proof; what it was answered from. Never the result |
+| `proved` | `epoch`, `recipient`, `tip`, `paid_to` | The mine holds a verified claim |
+| `collected` | `epoch`, `recipient`, `reward`, `tip_paid`, `recipient_balance` | Base units as decimal strings |
+| `done` | | Exit status 0 |
+| `refused` | `code`, `detail`, `sent`, and what the code needs | Ends the run with exit status 2. `sent` is `nothing_sent`, `sent_known` or `sent_unknown` (`interfaces.md`, section 4). `not_a_local_chain`, `refused_in_simulation` and, in `waiting`, `epoch_not_final` are this program's own codes |
+
+Checked by a local-chain script that reads this output and the chain:
+
+    python -B -m unittest discover -s tests -p 'test_perp_miner_local_chain.py'      # about three minutes
+    python -B scripts/perp_miner_local_chain.py                                      # one run, printed
+
+## Running `perp-miner`
 
     perp-miner run --chain-id 31337 --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> \
                    --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes> --dir <directory for saved values>

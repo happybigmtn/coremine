@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""The reference miner on a chain: one command that mines one epoch by its own transactions.
+
+    python -B perp_miner/mine_epoch.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \\
+        --sending-key-file <file> --dir <directory for saved values>
+
+It joins three things that exist already and decides nothing of its own about them: the computing
+program `perp-miner` (which computes, commits, holds the release rule and the wait rule, and is the
+only thing that ever holds the result before it is released), the chain's settings file
+(`perp_services/chain_settings.py`) and the comparison of the user's endpoints
+(`perp_services/endpoint_comparison.py`). No service is involved: every read goes to the endpoints
+of the settings file and every transaction is this program's own.
+
+The recipient is an address. This program takes no key of the recipient and has no option for one;
+the transactions are paid by the separate sending key in `--sending-key-file`.
+
+LOCAL CHAINS ONLY. The program refuses a settings file whose chain number is not a local one or
+whose endpoints are not on this machine, before it reads the key file or opens a connection.
+Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from eth_abi import decode, encode
+from eth_account import Account
+from eth_utils import keccak
+from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
+from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, http_rpc
+from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
+
+INTERFACE_VERSION = 1      # the mine's interface version this program was built for
+COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
+LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
+ZERO_ADDRESS = '0x' + '00' * 20
+ZERO_WORD = '0x' + '00' * 32
+
+# The mine's states and the steps of advance, as `latest()` reports them.
+NOT_STARTED, SEED_PENDING, WORK_WINDOW, PROOF_WINDOW, FINAL, VOID = range(6)
+STATES = ('not_started', 'seed_pending', 'work_window', 'proof_window', 'final', 'void')
+NOTHING, FIX_SEED, START_EPOCH = range(3)
+DUE = ('nothing', 'fix_seed', 'start_epoch')
+
+LATEST = ['uint256', 'bytes32', 'uint256', 'uint256', 'uint256', 'uint8', 'uint8']
+EPOCH = ['uint64', 'uint64', 'uint256', 'uint256', 'bytes32', 'bytes32', 'bytes32', 'bytes32', 'uint256', 'uint256']
+PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
+EPOCH_STARTED = keccak(text='EpochStarted(uint256,uint256,uint256,uint256,uint256)')
+
+# The mine's refusals by the code of docs/specs/prrp/interfaces.md, section 4.
+REFUSALS = {keccak(text=signature)[:4]: code for signature, code in {
+    'WorkWindowClosed(uint256,uint256)': 'work_window_closed',
+    'SeedNotAvailable(uint256)': 'seed_not_available',
+    'EpochNotStarted(uint256)': 'seed_not_available',
+    'EpochVoid(uint256)': 'epoch_void',
+    'ClaimAlreadyVerified(uint256,address)': 'already_verified',
+    'NotInProofWindow(uint256,uint8)': 'outside_proof_window',
+    'TipAboveMaximum(uint256,uint256)': 'tip_above_maximum',
+    'CommitmentMissing(uint256,bytes32)': 'commitment_missing',
+    'ResultNot256Bytes(uint256)': 'proof_invalid',
+    'ProofValueNot256Bytes(uint256)': 'proof_invalid',
+    'ResultOutOfRange()': 'proof_invalid',
+    'ProofValueOutOfRange()': 'proof_invalid',
+    'BaseZeroOrOne()': 'proof_invalid',
+    'CandidateNotPrime(uint256)': 'proof_invalid',
+    'ProofEquationNotSatisfied()': 'proof_invalid',
+}.items()}
+
+AGAIN = object()   # the seed changed: what was computed is discarded and the epoch is looked at afresh
+
+
+class Refused(Exception):
+    """The run ends: it cannot go on as stated. `sent` is the field of interfaces.md, section 4."""
+
+    def __init__(self, code, detail, sent='nothing_sent', **fields):
+        super().__init__(detail)
+        self.fields = dict(code=code, detail=detail, sent=sent, **fields)
+
+
+SAID = [None]      # the code of the last `waiting` step, while nothing else has been printed since
+
+
+def say(step, **fields):
+    SAID[0] = None
+    print(json.dumps(dict(step=step, **fields)), flush=True)
+
+
+def selector(signature):
+    return keccak(text=signature)[:4]
+
+
+def as_hex(data):
+    return '0x' + bytes(data).hex()
+
+
+class Run:
+    def __init__(self, args):
+        self.args = args
+        try:
+            self.settings = load_chain_settings(args.settings)
+        except InvalidChainSettings as error:
+            raise Refused('invalid_field', str(error), field='settings')
+        hosts = {urlsplit(endpoint.url).hostname for endpoint in self.settings.endpoints}
+        if self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS:
+            raise Refused('not_a_local_chain',
+                          f'chain {self.settings.chain_id} at {sorted(hosts)}: this program sends transactions '
+                          'on a local chain on this machine and on no other', field='settings')
+        self.mine = self.address('mine', args.mine)
+        self.recipient = self.address('recipient', args.recipient)
+        try:
+            self.account = Account.from_key(Path(args.sending_key_file).read_text().strip())
+        except (OSError, ValueError) as error:
+            raise Refused('invalid_field', f'the sending key file cannot be used: {type(error).__name__}',
+                          field='sending-key-file')
+        if int(self.account.address, 16) == int(self.recipient, 16):
+            raise Refused('invalid_field', 'the sending key is the recipient\'s: the recipient\'s key is never loaded',
+                          field='sending-key-file')
+        try:
+            self.comparison = EndpointComparison(self.settings)
+        except (ComparisonError, ChainViewError, OSError) as error:
+            raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
+        self.rpcs = [http_rpc(endpoint.url) for endpoint in self.settings.endpoints]
+        self.started = None       # the epoch this program started itself, whose seed it then fixes
+        self.seed_sent = None     # the epoch for which it has sent that second advance
+        self.waits = {}           # (what for, epoch) -> this machine's clock when the derived wait is over
+
+    @staticmethod
+    def address(field, text):
+        if len(text) != 42 or not text.startswith('0x'):
+            raise Refused('invalid_field', 'an address is 0x and 40 hex digits', field=field)
+        try:
+            return as_hex(bytes.fromhex(text[2:]))
+        except ValueError:
+            raise Refused('invalid_field', 'an address is 0x and 40 hex digits', field=field)
+
+    # ------------------------------------------------------------------ reads, compared across the endpoints
+
+    def read(self, calls, wait=True):
+        """Answer `(signature, argument types, arguments, return types)` calls of the mine, or `(..., to)` of
+        another contract, all at the latest block every endpoint has. Returns the decoded answers and the block.
+
+        While the endpoints disagree nothing is believed: with `wait` the program says so and asks again at the
+        next block, without it the refusal is raised.
+        """
+        reads = [('eth_call', [{'to': (call[4] if len(call) > 4 else self.mine),
+                                'data': as_hex(selector(call[0]) + encode(call[1], call[2]))}]) for call in calls]
+        while True:
+            try:
+                answer = self.comparison.latest(reads)
+                return [decode(call[3], bytes.fromhex(value[2:])) for call, value in zip(calls, answer.values)], answer
+            except Refusal as refusal:
+                if not wait:
+                    raise
+                self.waiting(refusal.code, 'next_block', str(refusal))
+            except (ChainViewError, ValueError, OSError) as error:
+                if not wait:
+                    raise EndpointsDisagree(f'the endpoints gave no answer from one block: {error}')
+                self.waiting('unavailable', 'next_block', f'no answer from one block: {type(error).__name__}')
+            self.pause()
+
+    def call(self, signature, types=(), values=(), returns=(), to=None, wait=True):
+        return self.read([(signature, list(types), list(values), list(returns), to or self.mine)], wait)[0][0]
+
+    def latest(self, wait=True):
+        """The latest epoch as the mine reports it, with the timestamp of the block the answer is from."""
+        (answer,), block = self.read([('latest()', [], [], LATEST)], wait)
+        number, seed, start, commit_deadline, proof_deadline, state, due = answer
+        return dict(number=number, seed=as_hex(seed), start=start, commit_deadline=commit_deadline,
+                    proof_deadline=proof_deadline, state=state, due=due, block_number=block.block_number,
+                    block_timestamp=block.block_timestamp)
+
+    def identity(self, number):
+        """What the work of epoch `number` depends on: the starting block, its hash, and the seed.
+
+        The hash is asked of every endpoint and believed only if all give the same one.
+        """
+        while True:
+            start_block, _, _, _, _, _, seed, _, _, _ = self.call('epoch(uint256)', ['uint256'], [number], EPOCH)
+            try:
+                headers = [rpc('eth_getBlockByNumber', [hex(start_block), False]) for rpc in self.rpcs]
+            except (RpcError, OSError):
+                headers = [None]
+            hashes = {header and header['hash'] for header in headers}
+            if len(hashes) == 1 and None not in hashes:
+                return dict(start_block=start_block, start_block_hash=hashes.pop(), seed=as_hex(seed))
+            self.waiting('endpoints_disagree', 'next_block', f'the endpoints differ on block {start_block}')
+            self.pause()
+
+    # ------------------------------------------------------------------ waiting
+
+    def clock(self):
+        return time.time()
+
+    def pause(self):
+        time.sleep(self.args.poll_seconds)
+
+    def waiting(self, code, try_again, detail, **fields):
+        """Say once what the program is waiting for; it says it again only after something else was said."""
+        if SAID[0] != code:
+            say('waiting', code=code, try_again=try_again, detail=detail, sent='nothing_sent', **fields)
+            SAID[0] = code
+
+    def wait_over(self, what, epoch):
+        """Whether the wait derived for this recipient and epoch, counted from the first look, is over."""
+        if (what, epoch) not in self.waits:
+            wait = self.settings.miner
+            rule = self.rule('wait-rule', '--recipient', self.recipient, '--epoch', str(epoch),
+                             '--least', str(wait.start_wait_seconds_min), '--most', str(wait.start_wait_seconds_max))
+            self.waits[what, epoch] = self.clock() + rule['wait_seconds']
+            say('wait', before=what, epoch=epoch, wait_seconds=rule['wait_seconds'])
+        return self.clock() >= self.waits[what, epoch]
+
+    # ------------------------------------------------------------------ the computing program
+
+    def rule(self, command, *arguments):
+        """One of the computing program's rules that answers from its arguments alone."""
+        done = subprocess.run([str(self.args.computer), command, *arguments], capture_output=True, text=True)
+        if done.returncode:
+            raise Refused('unavailable', f'the computing program did not answer {command}: {done.stdout.strip()}')
+        return json.loads(done.stdout)
+
+    def statement(self, number, seed):
+        fixed = self.fixed
+        return ['--chain-id', str(self.settings.chain_id), '--mine', self.mine, '--modulus', fixed['modulus'],
+                '--squarings', str(fixed['squarings']), '--rounds', str(fixed['rounds']), '--epoch', str(number),
+                '--seed', seed, '--recipient', self.recipient, '--dir', str(self.args.dir),
+                '--tip', '0', '--payee', ZERO_ADDRESS,
+                *(['--spacing', str(self.args.spacing)] if self.args.spacing else []),
+                *(['--digit-bits', str(self.args.digit_bits)] if self.args.digit_bits else [])]
+
+    def compute(self, number, seed):
+        """Compute and commit: the computing program's steps are printed as it prints them. Returns its `result`."""
+        os.makedirs(self.args.dir, exist_ok=True)
+        process = subprocess.Popen([str(self.args.computer), 'run', *self.statement(number, seed)],
+                                   stdout=subprocess.PIPE, text=True)
+        result = None
+        for line in process.stdout:
+            step = json.loads(line)
+            if step['step'] == 'result':
+                result = step
+            if step['step'] != 'done':
+                say(**step)
+        if process.wait() or result is None:
+            raise SystemExit(process.returncode or 1)      # its `refused` or `failed` line is already printed
+        return result
+
+    def ask_for_proof(self, number, seed, commit_deadline, boundary):
+        """Ask the computing program for the result and the proof. Its release rule decides, on what the
+        comparison of endpoints found and on this machine's clock, which it reads itself. Returns the steps it
+        printed, none of which this program prints: after a release they hold the result."""
+        reports = []
+        if boundary.block_number is not None:
+            # The comparison showed every endpoint the same block, settled: each endpoint's latest block is at
+            # least `blocks - 1` above it.
+            report = (f'{boundary.block_number}:{boundary.block_hash}:{boundary.block_timestamp}:'
+                      f'{boundary.block_number + self.settings.settled.blocks - 1}')
+            reports = [option for _ in range(boundary.endpoints) for option in ('--boundary-report', report)]
+        trusted = ['--trusted-endpoint', 'yes'] if self.settings.endpoints[0].trusted else []
+        done = subprocess.run([str(self.args.computer), 'prove', *self.statement(number, seed),
+                               '--commit-deadline', str(commit_deadline),
+                               '--settled-blocks', str(self.settings.settled.blocks), *reports, *trusted],
+                              capture_output=True, text=True)
+        steps = {step['step']: step for step in map(json.loads, done.stdout.splitlines())}
+        if 'failed' in steps:
+            raise Refused('unavailable', f'the computing program failed: {steps["failed"]["what"]}')
+        return steps
+
+    # ------------------------------------------------------------------ transactions of the sending key
+
+    def send(self, action, signature, types=(), values=()):
+        """Send one transaction to the mine and wait for it. Returns its receipt; None when the chain no longer
+        shows it. A call the chain would refuse is not sent: the run ends with the mine's reason."""
+        data = as_hex(selector(signature) + encode(list(types), list(values)))
+        sender, rpc = self.account.address, self.rpcs[0]
+        try:
+            gas = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': data}, 'pending']), 16)
+        except RpcError as error:
+            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
+            reason = reason if type(reason) is str else '0x'
+            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
+            raise Refused(code, f'the mine would refuse {action}', action=action, reason=reason[:10])
+        signed = self.account.sign_transaction(dict(
+            to=bytes.fromhex(self.mine[2:]), data=data, value=0, chainId=self.settings.chain_id,
+            nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
+            gas=2 * gas + 200_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
+        raw, transaction, problems = as_hex(signed.raw_transaction), None, []
+        for endpoint in self.rpcs:      # the first endpoint that takes it
+            try:
+                transaction = endpoint('eth_sendRawTransaction', [raw])
+                break
+            except (RpcError, OSError) as error:
+                problems.append(str(error))
+        if transaction is None:
+            raise Refused('unavailable', f'no endpoint took the transaction: {problems}', action=action)
+        end = self.clock() + self.args.receipt_seconds
+        while self.clock() < end:
+            receipt = rpc('eth_getTransactionReceipt', [transaction])
+            if receipt is not None:
+                executed = receipt['status'] == '0x1'
+                say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
+                    code='executed' if executed else 'refused_on_chain', sent='sent_known')
+                return receipt
+            self.pause()
+        say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
+            sent='sent_unknown')
+        return None
+
+    # ------------------------------------------------------------------ starting an epoch and fixing its seed
+
+    def tend(self):
+        """One look at the latest epoch, and at most one `advance()` if the rules of
+        decentralized-operation.md, section 4.1 say this miner sends one. Returns what `latest()` reported."""
+        latest = self.latest()
+        number = latest['number']
+        if latest['due'] == START_EPOCH:
+            # A start is due and nothing has started: wait this recipient's derived seconds, then start it.
+            if self.wait_over('start', number + 1):
+                receipt = self.send('advance', 'advance()')
+                topics = [log['topics'] for log in (receipt or {}).get('logs', ())]
+                if any(bytes.fromhex(topic[0][2:]) == EPOCH_STARTED and int(topic[1], 16) == number + 1
+                       for topic in topics):
+                    self.started = number + 1
+        elif latest['state'] == SEED_PENDING:
+            if self.started == number and self.seed_sent != number:
+                # This address started the epoch: it sends advance() again, for the next block.
+                self.seed_sent = number
+                self.send('advance', 'advance()')
+            elif self.wait_over('seed', number) and latest['due'] == FIX_SEED:
+                # Still without a seed after this miner's own derived wait.
+                self.send('advance', 'advance()')
+        return latest
+
+    # ------------------------------------------------------------------ one epoch
+
+    def run(self):
+        version, = self.call('INTERFACE_VERSION()', returns=['uint256'])
+        if version != INTERFACE_VERSION:
+            raise Refused('version_mismatch', f'the mine has interface version {version}; this program was built '
+                          f'for version {INTERFACE_VERSION}', interface_version=version, built_for=INTERFACE_VERSION)
+        (modulus,), (squarings,), (rounds,), (token,) = self.read([
+            ('modulus()', [], [], ['bytes']), ('squarings()', [], [], ['uint256']),
+            ('primalityRounds()', [], [], ['uint256']), ('token()', [], [], ['address'])])[0]
+        self.fixed = dict(modulus=as_hex(modulus), squarings=squarings, rounds=rounds)
+        self.token = token
+        say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
+            recipient=self.recipient, sender=self.account.address, endpoints=len(self.rpcs),
+            answers=self.comparison.label, recipient_key_loaded=False)
+        while self.epoch() is AGAIN:
+            pass
+        say('done')
+
+    def epoch(self):
+        # An epoch to work in: started and seeded by whoever does it first, this miner included.
+        while True:
+            latest = self.tend()
+            if latest['state'] == WORK_WINDOW:
+                break
+            self.pause()
+        number = latest['number']
+        commit_deadline, proof_deadline = latest['commit_deadline'], latest['proof_deadline']
+        identity = self.identity(number)
+        say('seed', epoch=number, **identity, commit_deadline=commit_deadline, proof_deadline=proof_deadline)
+        if identity['seed'] == ZERO_WORD:
+            return AGAIN      # the epoch was replaced between two reads
+
+        result = self.compute(number, identity['seed'])
+        if self.seed_changed(number, identity, result):
+            return AGAIN
+        self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
+                  [number, bytes.fromhex(result['commitment'][2:])])
+        recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
+                              [number, bytes.fromhex(result['commitment'][2:])], ['bool'])
+        if not recorded:
+            if self.seed_changed(number, identity, result):
+                return AGAIN
+            raise Refused('commitment_missing', 'the commitment is not on the chain', sent='sent_known')
+        say('committed', epoch=number, commitment=result['commitment'], tip='0', payee=ZERO_ADDRESS)
+
+        released = self.release(number, identity, commit_deadline, proof_deadline)
+        # When the next epoch's start is due it is sent as advance(), never carried by a single prove,
+        # whose refusal would undo the start.
+        while True:
+            latest = self.tend()
+            if latest['due'] != START_EPOCH and not (self.started == latest['number'] != self.seed_sent):
+                break
+            self.pause()
+        if self.seed_changed(number, identity, result):
+            return AGAIN
+        proof = (number, self.recipient, bytes.fromhex(released['release']['y'][2:]),
+                 bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], 0, ZERO_ADDRESS, False,
+                 bytes(32), 0, [])
+        del released
+        self.send('prove', f'prove({PROOF})', [PROOF], [proof])
+        state, tip, paid_to = self.call('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
+                                        ['uint8', 'uint256', 'address'])
+        if state == 0:
+            raise Refused('proof_invalid', 'the mine holds no verified claim for the recipient', sent='sent_known')
+        say('proved', epoch=number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
+
+        # Anyone may collect once the proof deadline has passed.
+        while True:
+            (final, reward), = self.read([('rewardOf(uint256)', ['uint256'], [number], ['bool', 'uint256'])])[0]
+            if final:
+                break
+            self.waiting('epoch_not_final', 'next_block', 'the proof deadline has not passed',
+                         try_again_at=proof_deadline)
+            self.pause()
+        self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
+        (state, _, _), (balance,) = self.read([
+            ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
+             ['uint8', 'uint256', 'address']),
+            ('balanceOf(address)', ['address'], [self.recipient], ['uint256'], self.token)])[0]
+        if state != 2:
+            raise Refused('refused_on_chain', 'the reward is not collected', sent='sent_known')
+        say('collected', epoch=number, recipient=self.recipient, reward=str(reward), tip_paid='0',
+            recipient_balance=str(balance))
+
+    def seed_changed(self, number, identity, result):
+        """Check the starting block and the seed against the chain again. If either changed, say so and discard
+        the saved values that belong to the old seed."""
+        now = self.identity(number)
+        if now == identity:
+            return False
+        discarded = result['saved_values_file']
+        try:
+            os.unlink(discarded)
+        except FileNotFoundError:
+            discarded = None
+        say('seed_changed', epoch=number, old_start_block=identity['start_block'],
+            old_start_block_hash=identity['start_block_hash'], old_seed=identity['seed'],
+            start_block=now['start_block'] or None,
+            start_block_hash=now['start_block_hash'] if now['start_block'] else None,
+            seed=None if now['seed'] == ZERO_WORD else now['seed'], discarded_saved_values_file=discarded)
+        return True
+
+    def release(self, number, identity, commit_deadline, proof_deadline):
+        """Wait until the release rule gives the result and the proof; return the computing program's steps.
+
+        Nothing is asked of the computing program until the comparison of endpoints has answered, and nothing it
+        answers is printed. The run ends when the proof window has closed with nothing released.
+        """
+        while True:
+            try:
+                chain_time = self.latest(wait=False)['block_timestamp']
+                boundary = self.comparison.deadline_passed(commit_deadline)
+            except Refusal as refusal:
+                chain_time, boundary = None, None
+                self.waiting(refusal.code, 'when_endpoints_change' if refusal.code == 'endpoint_not_trusted'
+                             else 'next_block', str(refusal), released=False)
+            except (ChainViewError, OSError) as error:
+                chain_time, boundary = None, None
+                self.waiting('unavailable', 'next_block', f'no answer from one block: {type(error).__name__}',
+                             released=False)
+            if boundary is not None and not boundary.passed:
+                self.waiting('deadline_not_reached', 'next_block', 'no settled block is dated at or after the '
+                             'commitment deadline', released=False, try_again_at=commit_deadline)
+            elif boundary is not None:
+                steps = self.ask_for_proof(number, identity['seed'], commit_deadline, boundary)
+                if 'release' in steps and 'proof' in steps:
+                    held = steps['release']
+                    say('released', epoch=number, commit_deadline=commit_deadline, clock=held['clock'],
+                        boundary_block=held['boundary_block'], boundary_hash=held['boundary_hash'],
+                        boundary_timestamp=held['boundary_timestamp'], endpoints=held['endpoints'],
+                        answers=boundary.label)
+                    return steps
+                refusal = steps.get('refused') or dict(code='unavailable', try_again='next_block', detail='')
+                self.waiting(refusal['code'], refusal.get('try_again'), refusal['detail'], released=False,
+                             try_again_at=refusal.get('try_again_at'))
+            # By the chain's time where the endpoints agree on it, and by this machine's clock in any case.
+            if (chain_time or 0) >= proof_deadline or self.clock() >= proof_deadline:
+                raise Refused('outside_proof_window', 'the proof window closed before the release rule allowed a '
+                              'proof; none was sent', epoch=number, proof_deadline=proof_deadline)
+            self.pause()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--settings', required=True, help='the settings file of the chain')
+    parser.add_argument('--mine', required=True, help='the address of the mine')
+    parser.add_argument('--recipient', required=True, help='the address the PRRP is mined for; no key of it is used')
+    parser.add_argument('--sending-key-file', required=True,
+                        help='a file holding the key of the address that pays for the transactions')
+    parser.add_argument('--dir', required=True, help='the directory for saved values')
+    parser.add_argument('--computer', default=COMPUTER, help='the computing program (default: perp_miner/build)')
+    parser.add_argument('--spacing', type=int, help='squarings between saved values (the computing program\'s)')
+    parser.add_argument('--digit-bits', type=int, help='digit width of the proof (the computing program\'s)')
+    parser.add_argument('--poll-seconds', type=float, default=1.0, help='how often the chain is looked at')
+    parser.add_argument('--receipt-seconds', type=float, default=60.0, help='how long a transaction is waited for')
+    args = parser.parse_args(argv)
+    try:
+        Run(args).run()
+    except Refused as refusal:
+        say('refused', **refusal.fields)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
