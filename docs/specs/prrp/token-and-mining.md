@@ -56,6 +56,22 @@ The token's creator is a constructor value that cannot change. The first choice 
 
 If it does not fit, a deployment factory is used: a small contract with one function that can be used once. One call creates the token, naming as creator the address the mining contract is about to have, and then creates the mining contract. The factory computes both addresses from its own address and its count of contracts created. It accepts only creation programs whose hashes equal values compiled into it, supplied to the call as two separate programs. It then checks that each contract names the other and that both carry the same `B`, `W`, `H` and `t0`. If either creation or any check fails, the whole call fails and nothing is left on chain. The factory has no other function and no right to create PRRP. Nothing is announced until a read shows each contract naming the other.
 
+### 1.6 What the statistics screens read from the token and the mine
+
+The screens of `interfaces.md`, section 8, show several figures about PRRP's supply and about what the exchange holds. All of them come from views and events the token and the mine already have. Nothing is added to either contract for statistics: both are without owner or repair path, their approved configuration is pinned by the release, and a view added for a reader's convenience would be a change to code that can never be corrected.
+
+| Figure | Read from | Exact form |
+|---|---|---|
+| PRRP held by the exchange | The token's standard read | `balanceOf(exchange)`, returning `uint256` |
+| PRRP held over time; PRRP that arrived by plain transfer | The token's standard event, filtered by the exchange as sender or receiver | `Transfer(address indexed from, address indexed to, uint256 value)` |
+| PRRP mined and airdropped, with their ceilings | The two counters and ceilings of section 1.2 | `minedTotal()`, `minedCeiling()`, `airdroppedTotal()`, `AIRDROP_CEILING()`, each `uint256` |
+| PRRP destroyed, open fees included | Created less outstanding | `minedTotal() + airdroppedTotal() − totalSupply()`; over time, `Transfer` events to the zero address |
+| An address's airdrop claim | Section 1.4 | `airdropClaimed(account)`, returning `bool`; `AirdropClaimed(address indexed account, uint256 amount)` |
+| The epoch, its budget, the count of verified claims and the reward | The mine's views of section 3 | `latest()`, `epoch(n)`, `rewardOf(n)`, `currentEra()` |
+| FUN created, outstanding and destroyed | The FUN token (`exchange.md`, section 8) | `createdTotal()`, `totalSupply()`, and their difference |
+
+The launched Papertrade's web application shows nothing about mining, so the comparison with it (`docs/research/perp-expansion/papertrade-reverse/gap-analysis.md`, section 1.3) adds no figure to the Mine screen.
+
 ## 2. Group, fixed values and encodings
 
 **Group and modulus.** All arithmetic is on whole numbers modulo `N`. On every public network `N` is the 2,048-bit RSA-2048 challenge number. A value `x` and `N − x` count as the same element, and the smaller of the two is its canonical form. `N` is identified in hashes by the hash of its 256-byte encoding, called the modulus identifier. The contract uses the chain's built-in modular-exponentiation operation.
