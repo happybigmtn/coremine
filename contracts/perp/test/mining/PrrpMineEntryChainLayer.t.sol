@@ -6,6 +6,7 @@ import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {MineWithItsOwnConstantsSet} from "./PrrpMineChainLayer.t.sol";
 import {MineThatTakesFiftyCollections} from "./PrrpMineEntryGas.t.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Test only: the mine with an approved configuration and its other constants set, over
 /// a chain layer that has not set the largest number of collections in one `mine`.
@@ -51,9 +52,9 @@ contract PrrpMineEntryChainLayerTest {
 
     function testTheMineRefusesAPublicChainWhileTheNumberIsUnset() public {
         require(new MineWithoutMaxCollections(modulus, _values()).maxCollections() == 0, "it deploys locally");
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("mine maximum collections"))
+            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mine maximum collections"))
         );
         new MineWithoutMaxCollections(modulus, _values());
         require(new MineWithItsOwnConstantsSet(modulus, _values()).maxCollections() != 0, "and deploys with it set");

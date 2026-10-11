@@ -5,6 +5,7 @@ import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {MineWithItsOwnConstantsSet, MineWithoutBatchMaxItems} from "./PrrpMineChainLayer.t.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Test only: the mine with an approved configuration and its other constants set, over
 /// a chain layer that has not set the reserve a call with several items keeps back.
@@ -54,9 +55,9 @@ contract PrrpMineManyItemsChainLayerTest {
 
     function testTheMineRefusesAPublicChainWhileTheReserveIsUnset() public {
         require(new MineWithoutBatchReserveGas(modulus, _values()).itemReserveGas() == 0, "it deploys locally");
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("mining batch reserve gas"))
+            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch reserve gas"))
         );
         new MineWithoutBatchReserveGas(modulus, _values());
         require(new MineWithItsOwnConstantsSet(modulus, _values()).itemReserveGas() != 0, "and deploys with it set");

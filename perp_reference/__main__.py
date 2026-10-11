@@ -8,7 +8,9 @@ The model publishes several vector files. With no choice the commands above act 
 constructions (format perp-mining-vectors-v1). `--vectors` selects another: `tip`, the commitment with tip terms,
 the padded tree, the reward split, the default tip and the break-even count (format prrp-tip-vectors-v1);
 `emission`, eras, budgets, the mined ceiling, rewards and the airdrop tree (format prrp-emission-vectors-v1);
-`settlement`, the exchange's settlement arithmetic (format prrp-settlement-vectors-v1).
+`settlement`, the exchange's settlement arithmetic (format prrp-settlement-vectors-v1). `mining-99801` and
+`tip-99801` are the first two built for a mine on chain number 99801, the Elysium test network, and published
+under `docs/specs/perp-mining-vectors/chain-99801/` (`chain_vectors.py`).
 
     python -B -m perp_reference check --vectors tip
     python -B -m perp_reference write --vectors emission [--out FILE]
@@ -27,9 +29,10 @@ import json
 import pathlib
 import sys
 
-from . import emission_vectors, settlement_vectors, tip_vectors, vectors
+from . import chain_vectors, emission_vectors, settlement_vectors, tip_vectors, vectors
 
-FILES = {'mining': vectors, 'tip': tip_vectors, 'emission': emission_vectors, 'settlement': settlement_vectors}
+FILES = {'mining': vectors, 'tip': tip_vectors, 'emission': emission_vectors, 'settlement': settlement_vectors,
+         'mining-99801': chain_vectors.MINING, 'tip-99801': chain_vectors.TIP}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 

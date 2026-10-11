@@ -1,0 +1,44 @@
+{
+  "schema": "prrp-chain-settings/1",
+  "name": "Elysium test network",
+  "chain_id": 99801,
+  "endpoints": [
+    {
+      "url": "https://testnet-rpc.elysium.kinetiq.xyz",
+      "operator": "Kinetiq, operated with Conduit (the only public endpoint the chain's documentation lists)",
+      "trusted": false
+    }
+  ],
+  "gas_token": {"symbol": "HYPE", "decimals": 18},
+  "block_kinds": [
+    {"name": "only", "gas_limit": 32000000, "interval_seconds": null}
+  ],
+  "address_uses_one_block_kind_at_a_time": false,
+  "pending_transactions_per_address": null,
+  "stuck_transaction_replacement": {
+    "method": "same_sender_and_nonce_at_a_higher_gas_price",
+    "least_gas_price_increase_percent": null,
+    "seconds_before_first_replacement": null
+  },
+  "signing_block_max_age_seconds": 15,
+  "settled": {"rule": "chain_tag", "tag": "safe", "used_for": "accounting_only"},
+  "miner": {
+    "start_wait_seconds": {"min": 0, "max": 10},
+    "proof_margin_seconds": 900
+  },
+  "event_query_max_block_range": 1000,
+  "provenance": {
+    "status": "Written from the specification and the project's research report (docs/research/perp-expansion/launch/elysium-portability.md, read-only calls of 2026-10-11). The ticket that wrote this file (193) made no call to any Elysium endpoint; the 24-hour measurements (ticket 192) confirm or replace what is marked unmeasured. The contracts and clients were tried on a local chain with a stand-in for the built-in contract at 0x64, which shows nothing about Elysium. No PRRP contract is deployed on this chain, and it has no reader of Hyperliquid's prices, so no exchange can be.",
+    "chain_id": "The test network's chain number as its documentation and the research report give it. The Elysium chain layer lists 31337 locally and 99801 publicly.",
+    "endpoints": "One default endpoint only, the one the chain's documentation lists, run by the chain's own operator: no second public endpoint run by another party has been checked by this project. With this file as shipped every answer is unverified and nothing is signed until the user adds a second endpoint or marks one as trusted. One sequencer orders every transaction of this chain, whichever endpoint is asked.",
+    "gas_token": "HYPE, the chain's native coin, 18 decimals, as the chain's documentation states.",
+    "block_kinds": "One kind of block; the chain has no separate lanes. The gas limit is the 32,000,000 a block and a transaction that the chain's own gas-information contract reported when the research read it; the gas-limit field of a block header there is 2^50 and means nothing. Blocks came 0.16 seconds apart when measured (6.24 a second), which is less than the whole second this schema counts in, so the interval is left empty. Reported once; not confirmed over 24 hours.",
+    "address_uses_one_block_kind_at_a_time": "There is one kind of block.",
+    "pending_transactions_per_address": "No limit is documented and none was measured. The public endpoint is reported by a third party never to deliver pending transactions and has no queue to watch, so a client cannot see what waits.",
+    "stuck_transaction_replacement": "Unmeasured. Neither the least increase nor the wait before a first replacement is set: nothing about replacing a transaction on this chain has been observed, and how the sequencer treats priority fees is not established.",
+    "signing_block_max_age_seconds": "Trial (decentralized-operation.md, section 11).",
+    "settled": "The chain's own \"safe\" block (decentralized-operation.md, section 10.1). USED FOR ACCOUNTING ONLY: NEVER FOR A PRICE, A QUOTE OR A TWO-MINUTE DEADLINE. When measured the \"safe\" block trailed the latest by 150 to 192 seconds (988 to 1,286 blocks), which is longer than a two-minute request lives, so a client that waited for it before quoting or signing would always be too late. It establishes no finality: what is settled on this chain rests on a rule that has not been established.",
+    "miner": "A wait of 0 to 10 seconds before starting an epoch or fixing a seed, because a starting block's hash can be read from the built-in contract for only 256 blocks, about 41 seconds; a proof margin of 15 minutes until measured (decentralized-operation.md, section 11).",
+    "event_query_max_block_range": "Unmeasured trial. No limit of this endpoint is documented or was measured; 1,000 blocks is about 160 seconds of this chain. A client that is refused a range lowers it."
+  }
+}

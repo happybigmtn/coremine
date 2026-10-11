@@ -5,6 +5,7 @@ import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {miningVm, MiningVm} from "./MiningVm.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Mining epochs (specification annex `token-and-mining.md`, sections 2, 3.1 and 3.2):
 /// starting, fixing the seed, void epochs, the state read and the count of seeded epochs.
@@ -85,7 +86,7 @@ contract PrrpMineTest {
     }
 
     function testAPublicChainRefusesTheMineWhileNoConfigurationIsApproved() public {
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
         new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         vm.chainId(999);

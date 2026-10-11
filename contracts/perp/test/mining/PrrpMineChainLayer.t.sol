@@ -6,6 +6,7 @@ import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
+import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Test only: the mine built over a chain layer whose block reference and block hashes
 /// the test sets. Nothing of the mine is changed; only the layer's two answers are replaced.
@@ -237,9 +238,9 @@ contract PrrpMineChainLayerTest {
     // ------------------------------------------------------------------ the mine's own constants
 
     function testTheMineDeploysOnAPublicChainWithEveryExchangeConstantUnset() public {
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         MineWithItsOwnConstantsSet deployed = new MineWithItsOwnConstantsSet(modulus, _values());
-        require(deployed.workWindow() == 1000 && deployed.earliestStart() == T0, "deployed on 998");
+        require(deployed.workWindow() == 1000 && deployed.earliestStart() == T0, "deployed on the public chain");
 
         uint256[5] memory exchange = deployed.exchangeConstants();
         for (uint256 i = 0; i < 5; i++) {
@@ -249,32 +250,32 @@ contract PrrpMineChainLayerTest {
 
     function testTheMineRefusesAPublicChainWhileAnyOneOfItsOwnConstantsIsUnset() public {
         uint256[7] memory values = _values();
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("mining item minimum gas")
+                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item minimum gas")
             )
         );
         new MineWithoutItemMinGas(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("mining item maximum gas")
+                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item maximum gas")
             )
         );
         new MineWithoutItemMaxGas(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("mining batch maximum items")
+                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch maximum items")
             )
         );
         new MineWithoutBatchMaxItems(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, 998, bytes32("recordLeaves maximum leaves")
+                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("recordLeaves maximum leaves")
             )
         );
         new MineWithoutMaxLeaves(modulus, values);
@@ -289,7 +290,7 @@ contract PrrpMineChainLayerTest {
     function testAnApprovedMineWithItsConstantsSetStillRefusesOtherValuesAndOtherChains() public {
         uint256[7] memory values = _values();
         values[0] = 999;
-        vm.chainId(998);
+        vm.chainId(PUBLIC_CHAIN);
         vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
         new MineWithItsOwnConstantsSet(modulus, values);
 
