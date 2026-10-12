@@ -127,6 +127,10 @@ abstract contract PrrpChainLayer is PrrpChainRules {
         return NOT_SET;
     }
 
+    function _batchMaxCollectionItems() internal pure virtual override returns (uint256) {
+        return NOT_SET;
+    }
+
     function _batchReserveGas() internal pure virtual override returns (uint256) {
         return NOT_SET;
     }
