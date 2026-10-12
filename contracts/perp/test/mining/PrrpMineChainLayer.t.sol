@@ -90,6 +90,28 @@ contract MineWithItsOwnConstantsSet is PrrpMine {
         return 64;
     }
 
+    // The exchange's constants, not set: HyperEVM's own layer has set four of these five
+    // since ticket 67, and this build states what the mine does over a layer that has set none.
+    function _gasEscrow() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+
+    function _batchElementMinGas() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+
+    function _batchElementMaxGas() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+
+    function _batchMaxElements() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+
+    function _liquidationMaxPositions() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+
     /// What the mine was built over, for the tests to state.
     function exchangeConstants() external pure returns (uint256[5] memory) {
         return [

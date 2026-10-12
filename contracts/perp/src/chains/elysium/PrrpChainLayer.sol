@@ -163,4 +163,10 @@ abstract contract PrrpChainLayer is PrrpChainRules {
     function _closeMaxPositions() internal pure virtual override returns (uint256) {
         return NOT_SET;
     }
+
+    /// The entries of one page of a list view: measured on this chain against the gas an
+    /// endpoint answers a call with, and never taken from another chain's layer.
+    function _listPageEntries() internal pure virtual override returns (uint256) {
+        return NOT_SET;
+    }
 }

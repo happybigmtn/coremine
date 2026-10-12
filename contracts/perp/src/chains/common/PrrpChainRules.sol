@@ -71,8 +71,9 @@ abstract contract PrrpChainRules {
     /// for each element it has still to report, which must also cover the end of the batch;
     /// the largest number of positions in one liquidation and of claim records in one
     /// collection call; the gas a close of several positions requires before it changes
-    /// anything, as a base amount and an amount for each listed position; and the largest
-    /// number of positions in one close.
+    /// anything, as a base amount and an amount for each listed position; the largest number
+    /// of positions in one close; and the most entries one page of a list view of the family
+    /// returns, which custody and ledger, the settlement contract and FUN staking each compile in.
     function _gasEscrow() internal pure virtual returns (uint256);
     function _batchElementMinGas() internal pure virtual returns (uint256);
     function _batchElementMaxGas() internal pure virtual returns (uint256);
@@ -84,6 +85,7 @@ abstract contract PrrpChainRules {
     function _closeBaseGas() internal pure virtual returns (uint256);
     function _closePositionGas() internal pure virtual returns (uint256);
     function _closeMaxPositions() internal pure virtual returns (uint256);
+    function _listPageEntries() internal pure virtual returns (uint256);
 
     // ------------------------------------------------------------------ construction checks
 
