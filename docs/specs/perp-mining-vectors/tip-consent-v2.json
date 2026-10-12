@@ -1,0 +1,160 @@
+{
+ "format": "prrp-tip-consent-v2",
+ "interface_version": 2,
+ "warning": "TEST MODULUS and public test key 258. No public-network use.",
+ "chain_id": 31337,
+ "mine": "0xa1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4",
+ "epoch": 2,
+ "seed": "0xb43772a057a9247ef135eaffa090420e481f5dbe641ddb973ab80ae93b9d7c44",
+ "modulus": "0xbfa5def06d65121e8c2ee2a951eb428060f0c82ccd14a382833b90b08d7d9f5bcc4d84af81f1e70e97acec0dba247531831c0edbe18f9d1003d56c8a5467f7c6ba667f0308bbc459c9a174078d4646ee4006af689a2078d7c48c664e30023d93c239befef271c0f0fbf0a41e471e402c4cc0dbeb0b535a389f37cead16ec00f02f9af45622c21a2b2cca8d044b4d6ccf9f3415b16335a2f000ec5b232b9eb1a70f82896ca7b729a0337793196c4f75888e91acce5ef07444fe64e353b8e7cf087e648c4c22459c07e7269f3aa18d27c06029f9e31fb7428fb49a9269c4796534da116bb02348a4dd971051d928d3ef67e58580fda7ec25eb4e35540f41419b19",
+ "squarings": 1000,
+ "rounds": 64,
+ "budget": "41666666666666666666666",
+ "recipient": "0x85e4e16bd367e4259537269633da9a6aa4cf95a3",
+ "result": "0x458e1d1eb417826e4129d34c2fd1c93b55b924501112a5746451fd43ca2f85a5960893b7ae6e0c80c6456b70d9c35eba2669420131f3f6d3cab6426919fb289cfa9b09ca79c48f71eaa0e503b08c0869dc46d34a36bb4d79922a62a462c4760260a71d970c24d2c88d63ac9e24b4d1ef57638952e3ef7ab7e2dc1b427cb6a48fab76f75a665a9114fd23aef072865d1921acb268c0b742cc43f2393d38588c7a20f4d91270ed93245b92415971ec0e4523190addf2cac59fd3b3126bf3a3b54c1bb1d56ab9c46265b549c545dedbe0a155b8aa4ca7b54f5216eccb4f7d5cf65ee0e71383cfe8aa0ecfa6ff3d4784afaa29d6f289f6ca395ef9d08faaefae50c5",
+ "proof": "0x33988561301010c9d84eb1a2410ebc72843139bb1edd5e1d0bdb4de46cefd33ecf629b6ba478ce0c223719e3ec42654d5578e25c7a1d5b36815dbfc72b68db1c9c2991de8aebc143521d3e7c1dd9e96c4debab617ddacf388fdabb2f06de74f498c827706ff66d827cff4de32d6321400b41d5af1c83c80d8ad94de76c145792976897e65a9aa28448789af4a4748081821795efb66597d1421bfcffbaa64697d9681b81894a92b51ffa0e70644ec571c7e541daa694172dc681bc36a483c0fbcec7b7fb511a1053da9d48c8f806bdd09bb3414e7856f438c384d590fad011135f75a0f00a4633ea5dd802f27d2c03ab194431f402f779ec7cc72149d8671c77",
+ "hint": 464,
+ "authorization_digest": "0x3191d1f6d8f686db597ac607fb5a50e5f35b17b882e2d36a4815053dc6391edf",
+ "cases": [
+  {
+   "name": "signed",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x09498c19db6ad9d666e8c29a2b3d6a2e934f99cbf365f2aba7bce6c126aa5ca41dbd5503d8da72308df55dde42d3c63228597d6c02a62f28c373085b4e384ab81b",
+   "accepted": true,
+   "refused": null,
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "recipient-sends",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0x85e4e16bd367e4259537269633da9a6aa4cf95a3",
+   "authorization": "0x",
+   "accepted": true,
+   "refused": null,
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "zero-tip-gift",
+   "tip": "0",
+   "payee": "0x0000000000000000000000000000000000000000",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x",
+   "accepted": true,
+   "refused": null,
+   "commitment": "0xb7c66932e380e62a900ba7fb5839ef1030b67d3e7aafbf57a034f08db5fd96b7"
+  },
+  {
+   "name": "unsigned-tip",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "wrong-epoch",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0xa17277f2b28d2abe2dedcc965b30f78fca7d14348b6d95ea6086847b4c1e67d15a1a90a5d5ca7030f78461ee9006a944598eeb5e2f75092fbcb3758d247575891c",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "wrong-tip",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0xcdb7bea76cf9ed88592392348feb6b8587f0d978aa0241ceafaa8e7d8ce7b8ec191ce78f8011338b8942ccf7a01e2166d4c7a0a1b69261d33e048cd4869cc7461b",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "wrong-payee",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x49c608f9d51d7fe6be6f7b987b3d42049bc77c220c32585f7540bf13f2b3a3a271f38b9923e37964ff6d4164937d29aafb21d4dbb8a4c88f247141bf235442581c",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "wrong-mine",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x4ee85fc8c55e87f06448412d3b033806c4862c3c52696c8d56ee0cfdbd00ad9b3f34248293f9da2a4d344dcefc5bc58d588a34ff1381e8ca316c685157c708f81c",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "wrong-chain",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0xf500a511b68ca793ee9f8909bb4dd9675d124c59092fb51b82f6e79858f4717f077fd3c4d3b2751a2fe96c13c7dcea98ef60dcb57e5400b25a0b523260134d2c1b",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "high-s",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x09498c19db6ad9d666e8c29a2b3d6a2e934f99cbf365f2aba7bce6c126aa5ca4e242aafc27258dcf720aa221bd2c39cc92555f7aaca27112fc5f563181fdf6891c",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "short-signature",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x09498c19db6ad9d666e8c29a2b3d6a2e934f99cbf365f2aba7bce6c126aa5ca41dbd5503d8da72308df55dde42d3c63228597d6c02a62f28c373085b4e384ab8",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "invalid-v",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x09498c19db6ad9d666e8c29a2b3d6a2e934f99cbf365f2aba7bce6c126aa5ca41dbd5503d8da72308df55dde42d3c63228597d6c02a62f28c373085b4e384ab800",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "zero-signer",
+   "tip": "20000000000000000000",
+   "payee": "0xd9aa8583b87c306bc42ff40eecdd8a3d85dd47f6",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "accepted": false,
+   "refused": "tip_not_authorized",
+   "commitment": "0x6a27930247e1c9b5d660078e1918e98814190b307afe593421ccc00f681d1760"
+  },
+  {
+   "name": "open-payee",
+   "tip": "20000000000000000000",
+   "payee": "0x0000000000000000000000000000000000000000",
+   "submitter": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "authorization": "0x69cfaaa7bb947b6fb1364a64d1e17a46efa6469725e6b8970fa7915807bca9ab5a4da333a15d706f047dbea66e206a85e95975914dc856faad249f7aec377f881c",
+   "accepted": true,
+   "refused": null,
+   "commitment": "0xacaf99869d7d201650cfa7c09017b254861455aad25d6cbab1c3109e8a29225c"
+  }
+ ]
+}

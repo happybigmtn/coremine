@@ -102,6 +102,14 @@ on a disk: the saved values of 2^30 squarings at the default spacing are 114,532
 
 ## On a chain: one epoch by the miner's own transactions
 
+Mine interface version 2 requires the recipient's consent for a paid relay tip. The client command
+`mine --recipient-key-file <private file>` signs the chain number, mine address, epoch, tip and payee before
+starting computation. It refuses a paid tip when that key is absent or belongs to another recipient.
+`commit --recipient-key-file <private file>` can sign new terms for a fallback relayer. The signature stays
+with the commitment and goes to the relayer with the proof. A tip of zero needs no recipient key and anyone
+may mine as a gift. The native `perp-miner` is the arithmetic worker: it holds no wallet key and sends no
+transaction; authorization belongs to the client that calls it. The direct command below always offers zero.
+
     python -B perp_miner/mine_epoch.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
         --sending-key-file <file> --dir <directory for saved values>
 
@@ -119,7 +127,7 @@ wait rule and the release rule), the chain's settings file and the comparison of
   file must be a plain file of this user's with mode 0600 and one name; a file others can read, a symbolic link
   or a file with a second name is refused (`invalid_field`), as the relayer and the liquidator refuse it.
 - **Version check.** The first thing it reads from the mine is `INTERFACE_VERSION()`; anything but the version it
-  was built for (1) ends the run with `version_mismatch` and nothing sent.
+  was built for (2) ends the run with `version_mismatch` and nothing sent.
 - **Starting an epoch and fixing its seed** (`decentralized-operation.md`, section 4.1). When a start is due and
   nothing has started it waits the seconds `perp-miner wait-rule` derives for its recipient and the epoch to be
   started, in the range of the settings file, and if the start is still due sends `advance()`. When that

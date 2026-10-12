@@ -412,9 +412,9 @@ contract PrrpMineAdvanceTest {
 
     /// The version a miner, a client or a relayer compares with the one it was built for.
     function testTheInterfaceVersionReadsBackAsTheCompiledConstant() public view {
-        require(mine.INTERFACE_VERSION() == 1, "interface version 1");
+        require(mine.INTERFACE_VERSION() == 2, "interface version 2");
         (bool ok, bytes memory answer) = address(mine).staticcall(abi.encodeWithSignature("INTERFACE_VERSION()"));
-        require(ok && answer.length == 32 && abi.decode(answer, (uint256)) == 1, "read by its name from the chain");
+        require(ok && answer.length == 32 && abi.decode(answer, (uint256)) == 2, "read by its name from the chain");
     }
 
     function _requireDue(uint256 number, PrrpMine.State state, PrrpMine.Step due) internal view {
