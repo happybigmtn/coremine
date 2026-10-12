@@ -1,0 +1,11 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -1266,7 +1266,7 @@
+             uint256 number = latestEpoch;
+             _fixSeed(number, _epochs[number], startingBlockHash);
+         } else if (skipped) {
+-            emit AdvanceSkipped(reason);
++            revert SeedNotAvailable(latestEpoch);
+         }
+     }
+ 
