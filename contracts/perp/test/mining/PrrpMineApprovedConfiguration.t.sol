@@ -263,10 +263,18 @@ contract PrrpMineApprovedConfigurationTest {
         new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, 0, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
     }
 
-    /// What stands between this build and a public chain number once its configuration is
-    /// right: the largest number of leaves in one `recordLeaves` is not measured yet.
-    function testTheMineAsBuiltStillWaitsForTheLeavesLimitOfItsChain() public {
+    /// What stood between this build and a public chain number once its configuration is
+    /// right: the largest number of leaves in one `recordLeaves`. HyperEVM's layer has set it
+    /// since ticket 67, at 2,500, and the mine as built now deploys on that chain's number.
+    /// Another chain's layer has not, and its build still waits: a limit is measured on its own
+    /// chain and never inherited.
+    function testTheMineAsBuiltWaitsForTheLeavesLimitOfItsChainUntilThatChainHasSetIt() public {
         vm.chainId(publicChain);
+        if (publicChain == 998) {
+            PrrpMine built = new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, R, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
+            require(built.maxLeaves() == 2_500, "the HyperEVM build deploys, with its measured limit");
+            return;
+        }
         vm.expectRevert(
             abi.encodeWithSelector(
                 PrrpChainRules.ChainConstantNotSet.selector, publicChain, bytes32("recordLeaves maximum leaves")

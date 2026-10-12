@@ -475,6 +475,16 @@ contract MineWithALeavesLimit is PrrpMine {
     }
 }
 
+/// @notice Test only: the mine built over a chain layer that has not set that constant, as
+/// HyperEVM's own was until ticket 67 set it and as another chain's is until it is measured.
+contract MineWithNoLeavesLimit is MineWithALeavesLimit {
+    constructor(bytes memory modulus_, uint256[7] memory values) MineWithALeavesLimit(modulus_, values) {}
+
+    function _recordLeavesMaxLeaves() internal pure override returns (uint256) {
+        return NOT_SET;
+    }
+}
+
 contract MineWithTheLargestLeavesLimit is MineWithALeavesLimit {
     constructor(bytes memory modulus_, uint256[7] memory values) MineWithALeavesLimit(modulus_, values) {}
 
@@ -689,8 +699,8 @@ contract PrrpMineLeavesTest {
     }
 
     function testWhileTheChainLayerSetsNoLimitEveryListIsRefused() public {
-        // The HyperEVM build as it is: the constant is not set until it is measured on the chain.
-        PrrpMine unset = new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
+        // A build whose layer has not set the constant, which it is until measured on the chain.
+        PrrpMine unset = new MineWithNoLeavesLimit(modulus, [T, W, P, B, H, R, T0]);
         require(unset.maxLeaves() == 0, "not set");
         unset.advance();
         miningVm.setBlockhash(FIRST_BLOCK, HASH_ONE);
