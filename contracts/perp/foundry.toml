@@ -10,10 +10,11 @@
 #   FOUNDRY_PROFILE=hyperevm forge test --root contracts/perp --offline
 # build the same thing. Every other setting is inherited from the default profile.
 #
-# Two settings follow the chain for the tests alone and reach no contract under src/:
+# Settings that follow the chain for the tests alone and reach no contract under src/:
 # `prrp-chain-facts/` names the directory that tells a test the public chain number of the build
-# it runs in, and `no_match_path` leaves out the test files that are statements about the other
-# chain's layer.
+# it runs in and the largest number of items of a batch its layer declares; `no_match_path` and
+# `no_match_test` leave out the tests that are statements about the other chain's layer or its
+# gas figures; and `gas_limit` gives a test of the whole suite over Elysium's figures more gas.
 [profile.default]
 src = "src"
 test = "test"
@@ -60,11 +61,11 @@ remappings = [
     "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 
-# The Elysium build: the same sources over Elysium's chain layer, which lists 31337 and 99801 and
-# reads the block reference and the block hash from the built-in contract at 0x64. The mine's
-# gas constants of this layer are not set (ticket 214), so under this profile only the tests of
-# the layer itself are run, test/chains/elysium/. They place the stand-in for the built-in
-# contract at 0x64 themselves.
+# The Elysium build: the same sources over Elysium's chain layer, which lists 31337 and 99801,
+# reads the block reference and the block hash from the built-in contract at 0x64, and holds the
+# mine's gas constants that ticket 214 set from read-only simulations against Elysium. Under this
+# profile only the tests of the layer itself are run, test/chains/elysium/. They place the
+# stand-in for the built-in contract at 0x64 themselves.
 [profile.elysium]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
@@ -75,14 +76,21 @@ remappings = [
 match_path = "test/chains/elysium/*"
 no_match_path = "test/chains/HyperEvmChainLayer.t.sol"
 
-# Test only, not a release: the Elysium layer with five of the mine's gas constants set to test
-# values (HyperEVM's figures, which say nothing about Elysium), so that the tests of the calls
-# that carry several items can run, and with a constructor that places the stand-in for the
+# Test only, not a release: the Elysium layer with a constructor that places the stand-in for the
 # built-in contract at 0x64 on forge's local chain, where a whole test run cannot otherwise be
 # given one. The whole suite is run under it:
 #   python -B scripts/perp_chain_layer_suite_runs.py
-# It leaves out the statements about the HyperEVM layer and the one test file that states the
-# Elysium layer's constants as built.
+# The profile keeps its name from the time before ticket 214, when it also set five of the mine's
+# gas constants to test values; it sets none now, and the suite runs over the constants of the
+# Elysium layer itself. It leaves out the statements about the HyperEVM layer: the file of that
+# layer's own tests, its gas records (the file of the record of `mine` and the record test of the
+# calls with several items, which hold HyperEVM's figures against HyperEVM's kinds of block, on
+# fixtures of fifty claims), and four tests that state HyperEVM's figures or that HyperEVM's
+# layer has not set a leaves limit. The Elysium layer's own statements of the same
+# kind are in test/chains/elysium/. It also leaves out the one test file that is run over the
+# Elysium layer with no constructor added. A test that tries every amount of gas up to three
+# times the most gas of an item needs more gas in all over Elysium's figures than forge gives a
+# test by default, so this profile gives a test more; the setting reaches no contract.
 [profile.elysium-test-values]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
@@ -90,7 +98,9 @@ remappings = [
     "prrp-release/=src/chains/elysium/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
-no_match_path = "test/chains/{HyperEvmChainLayer.t.sol,elysium/ElysiumLayerAsBuilt.t.sol}"
+no_match_path = "test/{chains/HyperEvmChainLayer.t.sol,chains/elysium/ElysiumLayerAsBuilt.t.sol,mining/PrrpMineEntryGas.t.sol}"
+no_match_test = "TheHyperEvmLayerDeclares|TheGasOfSeveralItemsIsRecordedWithWhatFitsEachKindOfBlock|WhileTheChainLayerSetsNoLimitEveryListIsRefused|TheMineAsBuiltStillWaitsForTheLeavesLimitOfItsChain"
+gas_limit = "18446744073709551615"
 
 # Test only, not a release and not the Elysium layer: the same sources over a made-up layer that
 # lists 31337 and 99801, with every constant of the mine set and every constant of the exchange

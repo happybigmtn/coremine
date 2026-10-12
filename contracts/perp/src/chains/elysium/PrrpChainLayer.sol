@@ -8,9 +8,10 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 /// about the chain it runs on (specification annex `decentralized-operation.md`, section 10.1).
 /// Chosen at build time by the import path `prrp-chain/` (build profile `elysium`).
 ///
-/// NOTHING HERE WAS TRIED ON ELYSIUM. The layer was written from the specification and proven on
-/// a local chain whose contract at `0x64` is a stand-in (`test/standins/ElysiumBuiltIn.sol`). A
-/// stand-in proves only what was programmed into it.
+/// NOTHING HERE WAS SENT TO ELYSIUM. The layer was written from the specification and proven on
+/// a local chain whose contract at `0x64` is a stand-in (`test/standins/ElysiumBuiltIn.sol`); a
+/// stand-in proves only what was programmed into it. The mine's gas constants alone come from
+/// Elysium, by read-only simulation (ticket 214).
 ///
 /// - Permitted chain numbers: 31337 locally and 99801 publicly. HyperEVM's numbers, 998 and 999,
 ///   are not listed, so every contract of this build refuses to deploy there.
@@ -24,10 +25,10 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///   directory `releases/testnet` beside this file, chosen by the import path `prrp-release/`).
 ///   A placeholder with the same values as HyperEVM's placeholder; the fingerprints of the
 ///   deployment are fixed later (annex section 10.4, step 8). Every other contract: none.
-/// - The mine's six constants: not set. Ticket 214 sets them from read-only simulations of
-///   complete mining transactions against Elysium; modular exponentiation costs six times as
-///   much there, so HyperEVM's figures do not carry over. Until then the mine of this build
-///   refuses to deploy on chain 99801.
+/// - The mine's six constants: set by ticket 214 from read-only simulations of complete mining
+///   transactions against an Elysium endpoint, where modular exponentiation costs six times
+///   what it costs on HyperEVM. They are what the endpoint computed at one block of the test
+///   network; no transaction was sent, and what the sequencer includes is not shown.
 /// - The exchange's constants: not set, and not needed while no exchange is deployed on Elysium,
 ///   which has no reader of Hyperliquid's prices. This directory therefore holds no price source.
 ///   A contract checks only the constants it uses itself, so a release of the token and the mine
@@ -83,36 +84,69 @@ abstract contract PrrpChainLayer is PrrpChainRules {
         }
     }
 
-    // The mine's constants: not set (ticket 214).
+    // The mine's constants (ticket 214). Each is set from read-only simulations of complete mining
+    // transactions against an Elysium endpoint, with the code and the storage of the mine and the
+    // token supplied in the call: `docs/research/perp-expansion/launch/elysium-gas/README.md` is
+    // the record, with every reply archived beside it. A simulation shows what the endpoint
+    // computed, not what the sequencer will include. The mine measured has 64 primality rounds
+    // and a 2,048-bit modulus, and every proof has both exponents at all 256 bits. The gas one
+    // transaction may use on this chain, 32,000,000, is read from the chain's settings file
+    // (`perp_services/chains/elysium-testnet.json`) by the script that holds these figures
+    // against the measurements (`scripts/perp_simulate_elysium_mining.py`).
 
+    /// An item is started only if this much gas can be given to it. The dearest item, a proof
+    /// under a root at the end of a path of 24 siblings with an open tip, needs 1,444,886 gas as
+    /// a call; this is 14.2% above it. The dearest collection needs 118,659.
     function _miningItemMinGas() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 1_650_000;
     }
 
+    /// An item is given no more than this: 28.0% above the dearest item's need.
     function _miningItemMaxGas() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 1_850_000;
     }
 
+    /// The largest number for which a call whose every item uses the most gas of an item, with
+    /// its reserve, its call data priced at its dearest and a start of an epoch carried, leaves
+    /// a tenth of the gas one transaction may use unused: 28,628,875 gas of 32,000,000. Sixteen
+    /// would not. Fifteen of the dearest proof with a start of an epoch, as measured, complete
+    /// with a gas limit of 22,365,698.
     function _miningBatchMaxItems() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 15;
     }
 
+    /// Kept back for each item not yet reported. Reporting one proof as not started and reading
+    /// the next takes 6,276 gas at the longest path; this is more than three times that.
     function _miningBatchReserveGas() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 20_000;
     }
 
+    /// The largest number of commitments in one `recordLeaves`. At this number the endpoint's
+    /// own estimate for the call sent as a transaction is 1,120,356 gas, about 1,094 gas a
+    /// commitment; were its 32,868 bytes of call data charged at the floor price Ethereum added
+    /// in 2025, which that estimate does not show, it would be 1,329,390, 4.2% of what one
+    /// transaction may use. Gas would allow far more. What holds the number down is the size of
+    /// the transaction: the largest transaction the sequencer takes cannot be learned by reading
+    /// the chain and has not been tested.
     function _recordLeavesMaxLeaves() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 1_024;
     }
 
+    /// The largest number of collections in one `mine`. The dearest permitted call, which
+    /// carries a seed fix, this many collections that each create PRRP twice, a proof under a
+    /// root at the end of 24 siblings and a commitment, completes with a gas limit of
+    /// 20,215,345 gas, 63.2% of what one transaction may use. Each further collection adds about
+    /// 66,000, so the number is held well below what a tenth of headroom alone would permit.
     function _mineMaxCollections() internal pure virtual override returns (uint256) {
-        return NOT_SET;
+        return 256;
     }
 
     /// A call hands on at most 63 of every 64 units of the gas left when it is made, less 1,000
-    /// for the steps before the call and the call's own charge: the rule of Ethereum, to which
-    /// the chain's documentation gives no exception. It has not been measured on Elysium; ticket
-    /// 214 confirms or replaces it with the mine's constants.
+    /// for the steps before the call and the call's own charge: the rule of Ethereum. The
+    /// simulations of ticket 214 confirm it on Elysium: a call to an address already touched,
+    /// asked to hand on everything with 49,978,671 gas left, handed on 49,197,387, which is one
+    /// unit in every 64 held back and 368 more for the steps counted with it; the rule counts on
+    /// 49,196,755.
     function _callGasHandedOn(uint256 gasLeft) internal pure virtual override returns (uint256) {
         uint256 held = gasLeft / 64 + CALL_SETUP_GAS;
         return gasLeft > held ? gasLeft - held : 0;
