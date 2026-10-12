@@ -115,7 +115,9 @@ wait rule and the release rule), the chain's settings file and the comparison of
   Nothing here is readiness to send a transaction anywhere else.
 - **Keys.** The recipient is an address; the program has no option that takes a key of the recipient and refuses a
   sending key whose address is the recipient's. `--sending-key-file` holds the key of the separate address that
-  pays for the transactions. It is read once, never printed, and on a local chain it is a throwaway key.
+  pays for the transactions. It is read once, never printed, and on a local chain it is a throwaway key. The
+  file must be a plain file of this user's with mode 0600 and one name; a file others can read, a symbolic link
+  or a file with a second name is refused (`invalid_field`), as the relayer and the liquidator refuse it.
 - **Version check.** The first thing it reads from the mine is `INTERFACE_VERSION()`; anything but the version it
   was built for (1) ends the run with `version_mismatch` and nothing sent.
 - **Starting an epoch and fixing its seed** (`decentralized-operation.md`, section 4.1). When a start is due and
@@ -191,6 +193,9 @@ which records it with many others in one `recordLeaves`. An aggregator is any pa
 one is `perp_services/aggregator.py`; the mine does not know it, and anyone starts another with no permission
 step. It cannot approve or reject work. It can fail to deliver, so nothing it answers is believed.
 
+- **A tip the mine would refuse.** Before anything is computed the program reads the mine's `maxTip()` and
+  ends with `tip_above_maximum` when `--tip` is above it: the tip is inside the commitment, so the proof of such
+  a commitment could never be accepted.
 - **What the aggregator is given.** The epoch, the commitment, and a statement of the tip and the payee, which it
   cannot check. Never the work fingerprint or the result. The reference aggregator refuses a submission that
   carries any other field.
@@ -340,8 +345,12 @@ commitment deadline.
   every endpoint at every look whether it counts a waiting transaction of the sender at that nonce and whether
   it shows any of the bids by its hash; when none does, on the chain or waiting, the transaction will get no
   receipt, and the program lets it go (`dropped`): its nonce is free for the next transaction, and
-  a commitment, proof, start, seed or collection it carried is sent again while its window is open. An endpoint
-  that does not answer leaves the transaction pending. A hand-over to which no endpoint answered is held as
+  a commitment, proof, start, seed or collection it carried is sent again while its window is open. The next
+  transaction takes the lowest nonce that the node does not count and no pending transaction holds, so the
+  nonce given back is filled though a later transaction is still pending, and no gap stays in front of it. An
+  endpoint that does not answer leaves the transaction pending, and a receipt that could not be read at a look
+  gives nothing up at that look: a commitment or a proof whose deadline has passed is reported as lost, and its
+  saved values removed, only once a look has read that there is no receipt. A hand-over to which no endpoint answered is held as
   pending too (`sent` with `sent_unconfirmed`), by the hash computed here.
 - **Seed checks.** The latest epoch's seed is read at every look, and the starting block's hash and the seed are
   read again just before a commitment is sent and just before a proof is sent. When either has changed the

@@ -137,10 +137,13 @@ class Run:
                           'on a local chain on this machine and on no other', field='settings')
         self.mine = self.address('mine', args.mine)
         self.recipient = self.address('recipient', args.recipient)
+        # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
+        # no symbolic link followed.
+        from scripts.run_consumer_agent import ClientError, external_signer
         try:
-            self.account = Account.from_key(Path(args.sending_key_file).read_text().strip())
-        except (OSError, ValueError) as error:
-            raise Refused('invalid_field', f'the sending key file cannot be used: {type(error).__name__}',
+            self.account = external_signer(args.sending_key_file)
+        except ClientError as error:
+            raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
         if int(self.account.address, 16) == int(self.recipient, 16):
             raise Refused('invalid_field', 'the sending key is the recipient\'s: the recipient\'s key is never loaded',
