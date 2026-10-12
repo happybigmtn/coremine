@@ -67,15 +67,17 @@ abstract contract PrrpChainRules {
 
     /// @notice The exchange's constants: the gas escrow of a position, in the gas token's base
     /// units; the least and the most gas given to one batch element; the largest number of
-    /// elements in one batch; the gas a batch keeps back for each element it has still to
-    /// report, which must also cover the end of the batch; the largest number of positions in
-    /// one liquidation and of claim records in one collection call; the gas a close of several
-    /// positions requires before it changes anything, as a base amount and an amount for each
-    /// listed position; and the largest number of positions in one close.
+    /// elements in one batch, and of collection items among them; the gas a batch keeps back
+    /// for each element it has still to report, which must also cover the end of the batch;
+    /// the largest number of positions in one liquidation and of claim records in one
+    /// collection call; the gas a close of several positions requires before it changes
+    /// anything, as a base amount and an amount for each listed position; and the largest
+    /// number of positions in one close.
     function _gasEscrow() internal pure virtual returns (uint256);
     function _batchElementMinGas() internal pure virtual returns (uint256);
     function _batchElementMaxGas() internal pure virtual returns (uint256);
     function _batchMaxElements() internal pure virtual returns (uint256);
+    function _batchMaxCollectionItems() internal pure virtual returns (uint256);
     function _batchReserveGas() internal pure virtual returns (uint256);
     function _liquidationMaxPositions() internal pure virtual returns (uint256);
     function _collectionMaxClaimRecords() internal pure virtual returns (uint256);
