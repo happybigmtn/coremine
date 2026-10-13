@@ -1,6 +1,6 @@
 {
   "baseline": "c538765",
-  "candidate_source_commit": "028463ef568dd8b772b97f27c01bd9588ee6c932",
+  "candidate_source_commit": "0dbcc9efd096d57d316dba4e81d402a2f1a8a2a0",
   "changed": [
     {
       "file": "contracts/perp/test/fixtures/prrp_claims_history_test_proofs_consent_v2.json",
@@ -141,6 +141,30 @@
       "candidate_sha256": "7a57d673fb118a8d6fe7cefee0e1d2d65319bfe422b71fd2301b2612397eb551"
     },
     {
+      "file": "scripts/perp_clan_season_local_chain.py",
+      "kind": "changed",
+      "base_sha256": "417f12f768bce8fa4b9e12ee1431af3a61a41953fd064cb78e0d7e521ff297b2",
+      "candidate_sha256": "252f4667c04cf72cd7ad7ce6f9349f0167ac06cb25815c69f286879b5884bf08"
+    },
+    {
+      "file": "scripts/perp_consent_test_proofs.py",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "2140161e9266f29c0c69959e514bd368bcfe0fd2e0610fe8937b2fa34180d835"
+    },
+    {
+      "file": "scripts/perp_newcomer_journey_local_chain.py",
+      "kind": "changed",
+      "base_sha256": "ce70fd22000ffa78514d303e21ddabff8b27573e397dd26f6bc94866d7d215c9",
+      "candidate_sha256": "abf0d38059ea417e71bf3e0f097d82f6c1265fb1a90ec2fe38ee1054e86ff7b8"
+    },
+    {
+      "file": "scripts/perp_reads_local_chain.py",
+      "kind": "changed",
+      "base_sha256": "ceb642268cab31a1782bc7caa0e846ffc3a8b695100392c984b8899eaa48a873",
+      "candidate_sha256": "d0e5f218b7c6565b14b5eb4ea271c466e11473b455c7d7b1a022b6611e825d4e"
+    },
+    {
       "file": "tests/browser_perp_mine.py",
       "kind": "changed",
       "base_sha256": "7fa59a21c888545be8a43cb795457456a1de5a92c1f260d345a9e284cefc857a",
@@ -219,6 +243,18 @@
       "candidate_sha256": "fe44c2fbd705a5b979fe54f7600df641f2e8fef7bf3bd9658389b9550a709f32"
     },
     {
+      "file": "tests/test_perp_mirror_stopped.py",
+      "kind": "changed",
+      "base_sha256": "d3e232c189015866243888ca0274fbad4d0057148c500a52186dadcc69e274bc",
+      "candidate_sha256": "c51b479335d66c47477c66677c61110fb5ebb0359df21b67bd6b9d8f7ff7e1ca"
+    },
+    {
+      "file": "tests/test_perp_newcomer_journey.py",
+      "kind": "changed",
+      "base_sha256": "6a7e9f984c935197819d0f1a53772a9a886cec69175a0c638e191589821cf7e6",
+      "candidate_sha256": "09fe67ba37ff986b95e9d56a795da354e50ef957ba6f369e36a6c884b2e2ba28"
+    },
+    {
       "file": "tests/test_perp_relayer.py",
       "kind": "changed",
       "base_sha256": "bf703d03280145e731a758955e8b0aa922eed0df3c71d988ee3e2d6095d312cc",
@@ -241,18 +277,6 @@
       "kind": "changed",
       "base_sha256": "23ebc7e9707275357dff9799d55ef02b995672c8fd08ba2f90c3e57027a9c030",
       "candidate_sha256": "abcce5d9dd48ac356b9c3933b95fc4b34f4f4796cb0e13b9627cc7554af46f0c"
-    },
-    {
-      "file": "scripts/perp_reads_local_chain.py",
-      "kind": "modified",
-      "base_sha256": "ceb642268cab31a1782bc7caa0e846ffc3a8b695100392c984b8899eaa48a873",
-      "candidate_sha256": "d0e5f218b7c6565b14b5eb4ea271c466e11473b455c7d7b1a022b6611e825d4e"
-    },
-    {
-      "file": "tests/test_perp_mirror_stopped.py",
-      "kind": "modified",
-      "base_sha256": "d3e232c189015866243888ca0274fbad4d0057148c500a52186dadcc69e274bc",
-      "candidate_sha256": "c51b479335d66c47477c66677c61110fb5ebb0359df21b67bd6b9d8f7ff7e1ca"
     }
   ],
   "unchanged_version_one_fixtures": [

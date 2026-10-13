@@ -1,0 +1,766 @@
+{
+  "source_commit_of_repairs": "0dbcc9e",
+  "whole_suite": {
+    "source_candidate": "ac7337c",
+    "tests_run": 4156,
+    "seconds": 7332.743,
+    "failures": 30,
+    "errors": 88,
+    "skips": 4
+  },
+  "baseline_comparison": {
+    "modules": 25,
+    "baseline_tests": 204,
+    "baseline_seconds": 81.638,
+    "baseline_failures": 19,
+    "baseline_errors": 62,
+    "candidate_tests": 204,
+    "candidate_seconds": 79.203,
+    "candidate_failures": 19,
+    "candidate_errors": 63,
+    "identical_failure_kind_and_identifier": 81,
+    "candidate_only": [
+      [
+        "ERROR",
+        "test_terminal_cpu_burst_is_incomplete_even_when_source_finishes_between_samples (test_terminal_jobs.TerminalTraceHTTPTests.test_terminal_cpu_burst_is_incomplete_even_when_source_finishes_between_samples)"
+      ]
+    ],
+    "notes": "Canonical discover loader matches the whole-suite top-level module names. The earlier tests.module invocation ran 171 tests and is not the comparison baseline. Whole-only campaign setup errors report Single owning thread required; the same underlying cases fail in the baseline under resource guards. Candidate-only isolated terminal CPU burst case is load dependent, in unchanged old sources/tests; ticket247 addresses the import boundary, and its isolated old terminal suite already passes."
+  },
+  "causes": {
+    "protected research baseline": 82,
+    "zero-tip season tuple migration": 3,
+    "chain-read tuple and consent migration": 9,
+    "known ticket 248 repair": 3,
+    "inherited chain-read migration": 2,
+    "paid newcomer key migration": 13,
+    "known ticket 260 repair": 2,
+    "new refusal code fixture count": 1,
+    "load-dependent unchanged benchmark": 1,
+    "intentional missing-key refusal list": 2
+  },
+  "results": [
+    {
+      "kind": "ERROR",
+      "test": "test_historical_mutated_immutable_executor_and_owner_bypass_fail_public_modular_admission (test_backend_authority.PublicBackendAuthorityTests.test_historical_mutated_immutable_executor_and_owner_bypass_fail_public_modular_admission)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_source_pinned_modular_constructor_checks_executor_without_mutable_authority_history (test_backend_authority.PublicBackendAuthorityTests.test_historical_source_pinned_modular_constructor_checks_executor_without_mutable_authority_history)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_mutable_profile_retains_history_and_rejects_new_direct_relayer (test_backend_authority.PublicBackendAuthorityTests.test_mutable_profile_retains_history_and_rejects_new_direct_relayer)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_counted_recipe_deleted_open_bytes_and_foreign_mutation (test_complete_n10030_resources.CompleteN10030ResourceTests.test_counted_recipe_deleted_open_bytes_and_foreign_mutation)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_core_profile_refuses_default_current_source (test_core_descriptor.CoreDescriptorTests.test_historical_core_profile_refuses_default_current_source)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_public_builder_preserves_native_transport_disclosure_and_funding_role_through_entrypoint (test_core_descriptor.CoreDescriptorTests.test_historical_public_builder_preserves_native_transport_disclosure_and_funding_role_through_entrypoint)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_deleted_open_outputs_and_generator_pid_roster_remain_counted (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_deleted_open_outputs_and_generator_pid_roster_remain_counted)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_exact_live_monitor_nodes_count_zero_without_dropping_real_outputs (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_exact_live_monitor_nodes_count_zero_without_dropping_real_outputs)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_genuine_rss_read_interrupted_by_real_source_monitor (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_genuine_rss_read_interrupted_by_real_source_monitor)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_late_closed_descriptor_retires_but_missing_live_binding_refuses (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_late_closed_descriptor_retires_but_missing_live_binding_refuses)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_original_monitor_deadline_and_rss_still_interrupt_kernel_reads (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_original_monitor_deadline_and_rss_still_interrupt_kernel_reads)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_modular_signed_claim_episodes_match_exact_selected_economics (test_modular_runtime.ModularRuntimeTests.test_historical_modular_signed_claim_episodes_match_exact_selected_economics)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_signed_reward_fixture_preserves_zero_stake_fees_and_unstake_entitlement (test_modular_runtime.ModularRuntimeTests.test_historical_signed_reward_fixture_preserves_zero_stake_fees_and_unstake_entitlement)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_mocked_native_reader_accounting_preserves_selected_economics_with_explicit_price_scale (test_native_bbo.NativePriceSourceTests.test_historical_mocked_native_reader_accounting_preserves_selected_economics_with_explicit_price_scale)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_caught_provider_failure_publishes_bounded_sanitized_terminal_without_wallet (test_native_fresh_prestore.FreshPrestoreTests.test_caught_provider_failure_publishes_bounded_sanitized_terminal_without_wallet)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider (test_native_fresh_prestore.FreshPrestoreTests.test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider) (fault='deadline')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider (test_native_fresh_prestore.FreshPrestoreTests.test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider) (fault='reserved_output')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider (test_native_fresh_prestore.FreshPrestoreTests.test_deadline_and_reserved_output_refusals_publish_but_never_reach_provider) (fault='terminal_output_exhausted')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_missing_profile_and_over_budget_rough_profile_refuse_before_provider (test_native_fresh_prestore.FreshPrestoreTests.test_missing_profile_and_over_budget_rough_profile_refuse_before_provider) (profile={'eligibility': 'rough_launch_snapshot', 'zero_stake': 'park_unallocated'})",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage (test_native_fresh_prestore.FreshPrestoreTests.test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage) (fault='chain')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage (test_native_fresh_prestore.FreshPrestoreTests.test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage) (fault='metadata')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage (test_native_fresh_prestore.FreshPrestoreTests.test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage) (fault='latest_nonce')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage (test_native_fresh_prestore.FreshPrestoreTests.test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage) (fault='pending_nonce')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage (test_native_fresh_prestore.FreshPrestoreTests.test_real_prekey_chain_nonce_and_clock_gates_publish_the_failed_stage) (fault='live_guard')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_web3_rejects_original_lowercase_sender_and_corrected_launch_reaches_only_key_boundary (test_native_fresh_prestore.FreshPrestoreTests.test_real_web3_rejects_original_lowercase_sender_and_corrected_launch_reaches_only_key_boundary)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_unrecognized_exception_type_is_not_a_public_message_channel (test_native_fresh_prestore.FreshPrestoreTests.test_unrecognized_exception_type_is_not_a_public_message_channel)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_caught_launch_has_bounded_pinned_source_frames_without_messages (test_native_fresh_publication.FreshFailureDiagnosticsTests.test_real_caught_launch_has_bounded_pinned_source_frames_without_messages)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_actual_owned_launch_checks_public_canonical_funded_boundary_before_key (test_native_funded_prefix.FundedWalletRecoveryTests.test_actual_owned_launch_checks_public_canonical_funded_boundary_before_key)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_owned_launch_positive_funded_gate_reaches_only_mock_key_boundary (test_native_funded_prefix.FundedWalletRecoveryTests.test_owned_launch_positive_funded_gate_reaches_only_mock_key_boundary)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_explicit_frozen_recipe_cannot_drop_pins_and_archive_selected_default_remains_compatible (test_native_funding_archive.ActualNativeFundingArchiveTests.test_explicit_frozen_recipe_cannot_drop_pins_and_archive_selected_default_remains_compatible)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_raw_getters_bind_masked_immutable_roles_and_reject_wrong_or_missing_evidence (test_native_funding_capture.NativeFundingImmutableEvidenceTests.test_raw_getters_bind_masked_immutable_roles_and_reject_wrong_or_missing_evidence)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_public_callback_episode_resume_returns_same_labeled_unknown_deployment (test_native_funding_episode.NativeFundingEpisodeTests.test_public_callback_episode_resume_returns_same_labeled_unknown_deployment)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_historical_shared_history_preserves_cash_claim_ownership_key_revocation_and_unknown_raw_restart (test_native_history_port.PublicHistoryPortTests.test_historical_shared_history_preserves_cash_claim_ownership_key_revocation_and_unknown_raw_restart)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_actual_owned_launch_selects_real_provider_and_reaches_key_boundary (test_native_internal_read_retry.InternalReadRetryTests.test_actual_owned_launch_selects_real_provider_and_reaches_key_boundary)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_owned_maintained_launch_calls_prekey_gate_before_mock_operator (test_native_maintained_funded_prefix.MaintainedCallTests.test_owned_maintained_launch_calls_prekey_gate_before_mock_operator)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_fresh_launch_rpc_failure_publishes_method_without_private_payload (test_native_rpc_failure_diagnostics.NativeRpcFailureDiagnosticTests.test_real_fresh_launch_rpc_failure_publishes_method_without_private_payload)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_epoch_or_context_parent_mismatch_fails_closed (test_native_snapshot.AtomicNativeSnapshotTests.test_epoch_or_context_parent_mismatch_fails_closed) (values={'epoch_after': 778})",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_epoch_or_context_parent_mismatch_fails_closed (test_native_snapshot.AtomicNativeSnapshotTests.test_epoch_or_context_parent_mismatch_fails_closed) (values={'parent_hash': '0x0505050505050505050505050505050505050505050505050505050505050505'})",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_epoch_or_context_parent_mismatch_fails_closed (test_native_snapshot.AtomicNativeSnapshotTests.test_epoch_or_context_parent_mismatch_fails_closed) (values={'malformed_native': True})",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_epoch_or_context_parent_mismatch_fails_closed (test_native_snapshot.AtomicNativeSnapshotTests.test_epoch_or_context_parent_mismatch_fails_closed) (values={'malformed_accounting': True})",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_offline_recipe_or_raw_or_context_mutation_rejected (test_native_snapshot.AtomicNativeSnapshotTests.test_offline_recipe_or_raw_or_context_mutation_rejected)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_one_call_keeps_actual_simulated_context_separate_from_requested_anchor (test_native_snapshot.AtomicNativeSnapshotTests.test_one_call_keeps_actual_simulated_context_separate_from_requested_anchor)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_public_capture_state_validation_reconstructs_accounting_and_rejects_false_historical_authority (test_native_snapshot.AtomicNativeSnapshotTests.test_public_capture_state_validation_reconstructs_accounting_and_rejects_false_historical_authority)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_actual_launch_owner_phase_reaches_two_existing_seams_without_history_or_core (test_native_used_funded_prefix.UsedCallTests.test_actual_launch_owner_phase_reaches_two_existing_seams_without_history_or_core)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_bowl_payout_local_chain)",
+      "cause": "zero-tip season tuple migration",
+      "evidence": "81 tests pass in clan-bowl-fixtures-green.log (83.833 seconds)"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_an_open_is_answered_mining_not_started_and_nothing_is_sent_while_the_rest_works (test_perp_chain_reads.BeforeAnyPrrpIsMinedTest.test_an_open_is_answered_mining_not_started_and_nothing_is_sent_while_the_rest_works)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpClass (test_perp_chain_reads.CommitmentPathTest)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_a_history_of_paid_empty_and_void_epochs_gives_the_counts_and_the_plain_mean_as_history (test_perp_chain_reads.FirstPositionCostTest.test_a_history_of_paid_empty_and_void_epochs_gives_the_counts_and_the_plain_mean_as_history)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_account_read_tells_a_new_account_that_house_backing_starts_at_zero (test_perp_chain_reads.FunAndAccountTest.test_the_account_read_tells_a_new_account_that_house_backing_starts_at_zero)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_fun_read_matches_the_chain_for_the_basis_the_rate_and_each_mint (test_perp_chain_reads.FunAndAccountTest.test_the_fun_read_matches_the_chain_for_the_basis_the_rate_and_each_mint)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_fun_read_says_whether_fun_can_be_transferred_yet_from_the_era_the_mine_reports (test_perp_chain_reads.FunAndAccountTest.test_the_fun_read_says_whether_fun_can_be_transferred_yet_from_the_era_the_mine_reports)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpClass (test_perp_chain_reads.HourlyWorldTest)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_mining_read_gives_the_era_the_budget_what_advance_would_do_and_a_claims_tip_and_payee (test_perp_chain_reads.MiningReadTest.test_the_mining_read_gives_the_era_the_budget_what_advance_would_do_and_a_claims_tip_and_payee)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_no_read_calls_any_server_but_the_users_endpoints_and_the_relayers_read_the_listed_relayers (test_perp_chain_reads.OnlyTheUsersEndpointsTest.test_no_read_calls_any_server_but_the_users_endpoints_and_the_relayers_read_the_listed_relayers)",
+      "cause": "chain-read tuple and consent migration",
+      "evidence": "19 original tests pass in perp-258-chain-reads/chain-reads-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_clan_bowl_local_chain)",
+      "cause": "zero-tip season tuple migration",
+      "evidence": "81 tests pass in clan-bowl-fixtures-green.log (83.833 seconds)"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_clan_scoring_local_chain)",
+      "cause": "zero-tip season tuple migration",
+      "evidence": "81 tests pass in clan-bowl-fixtures-green.log (83.833 seconds)"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_miner_artifacts)",
+      "cause": "known ticket 248 repair",
+      "evidence": "ticket/perp-248 focused endpoint/canvas and normal/forced-slow artifact runs pass; archived artifact inputs and miner source unchanged"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_mirror)",
+      "cause": "inherited chain-read migration",
+      "evidence": "mirror 20 pass; stream 19 pass in auxiliary repair logs"
+    },
+    {
+      "kind": "ERROR",
+      "test": "setUpModule (test_perp_mirror_stream)",
+      "cause": "inherited chain-read migration",
+      "evidence": "mirror 20 pass; stream 19 pass in auxiliary repair logs"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_someone_else_sent_the_collection_and_the_report_says_who (test_perp_newcomer_journey.FirstRunTest.test_someone_else_sent_the_collection_and_the_report_says_who)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_balance_left_is_the_reward_less_the_tip_the_fees_and_the_margin (test_perp_newcomer_journey.FirstRunTest.test_the_balance_left_is_the_reward_less_the_tip_the_fees_and_the_margin)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_relayer_funded_the_gas_escrow (test_perp_newcomer_journey.FirstRunTest.test_the_relayer_funded_the_gas_escrow)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_collection_ends_after_the_proof_deadline_of_the_epoch (test_perp_newcomer_journey.StagesTest.test_the_collection_ends_after_the_proof_deadline_of_the_epoch)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_the_stages_of_a_completed_journey_follow_one_another_in_time (test_perp_newcomer_journey.StagesTest.test_the_stages_of_a_completed_journey_follow_one_another_in_time)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_all_phase_deleted_open_sidecar_capture_and_request_mutation (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_all_phase_deleted_open_sidecar_capture_and_request_mutation)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_duplicate_action_no_clobber_and_regular_foreign_output_refusal (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_duplicate_action_no_clobber_and_regular_foreign_output_refusal)",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_deadline_rss_storage_and_mutated_pin_cleanup (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_real_deadline_rss_storage_and_mutated_pin_cleanup) (reason='deadline')",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_deadline_rss_storage_and_mutated_pin_cleanup (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_real_deadline_rss_storage_and_mutated_pin_cleanup) (reason='combined-rss')",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_deadline_rss_storage_and_mutated_pin_cleanup (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_real_deadline_rss_storage_and_mutated_pin_cleanup) (reason='resource-refused')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_deadline_rss_storage_and_mutated_pin_cleanup (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_real_deadline_rss_storage_and_mutated_pin_cleanup)",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_real_owned_short_registered_worker_retains_exposure_cold_and_terminal_summary (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_real_owned_short_registered_worker_retains_exposure_cold_and_terminal_summary)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_registered_temporary_retirement_counts_deleted_open_bytes (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_registered_temporary_retirement_counts_deleted_open_bytes) (relative='campaign/attempt-0.db-journal')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_registered_temporary_retirement_counts_deleted_open_bytes (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_registered_temporary_retirement_counts_deleted_open_bytes) (relative='campaign/attempt-13-population/index.json.tmp')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_supervision_retains_bounded_public_error_context_without_private_paths (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_supervision_retains_bounded_public_error_context_without_private_paths) (public=True)",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_supervision_retains_bounded_public_error_context_without_private_paths (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_supervision_retains_bounded_public_error_context_without_private_paths) (public=False)",
+      "cause": "protected research baseline",
+      "evidence": "same protected test fails on c538765 with a different error/failure kind; whole run also adds a setup error in this family"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_archival_token_emission_data_preserve_claim_and_reward_accounting (test_tokenomics_runtime.TokenomicsSourceTests.test_archival_token_emission_data_preserve_claim_and_reward_accounting)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_bridge_backing_cannot_be_claimed_by_two_pending_sweeps (test_wallet_lifecycle.WalletLifecycleEpisodes.test_bridge_backing_cannot_be_claimed_by_two_pending_sweeps)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_canonical_wallet_failure_releases_only_its_reserved_debit_once (test_wallet_lifecycle.WalletLifecycleEpisodes.test_canonical_wallet_failure_releases_only_its_reserved_debit_once)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_cli_rejected_later_operation_keeps_earlier_withdrawal_reservation_visible (test_wallet_lifecycle.WalletLifecycleEpisodes.test_cli_rejected_later_operation_keeps_earlier_withdrawal_reservation_visible)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_confirmed_bridge_backing_still_waits_for_finalize_and_restart (test_wallet_lifecycle.WalletLifecycleEpisodes.test_confirmed_bridge_backing_still_waits_for_finalize_and_restart)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_failed_deposit_proof_never_credits_or_consumes_a_later_retry (test_wallet_lifecycle.WalletLifecycleEpisodes.test_failed_deposit_proof_never_credits_or_consumes_a_later_retry)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_fixed_replay_resumes_a_mid_sweep_checkpoint_without_rewinding_observations (test_wallet_lifecycle.WalletLifecycleEpisodes.test_fixed_replay_resumes_a_mid_sweep_checkpoint_without_rewinding_observations)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_operator_cli_replays_backed_funding_without_live_authorization (test_wallet_lifecycle.WalletLifecycleEpisodes.test_operator_cli_replays_backed_funding_without_live_authorization)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_partial_source_delivery_preserves_unresolved_funds_and_no_timeout_release (test_wallet_lifecycle.WalletLifecycleEpisodes.test_partial_source_delivery_preserves_unresolved_funds_and_no_timeout_release)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_sweep_ack_is_not_cash_until_backed_canonical_finalize (test_wallet_lifecycle.WalletLifecycleEpisodes.test_sweep_ack_is_not_cash_until_backed_canonical_finalize)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_two_journal_owners_cannot_overwrite_pending_wallet_reservations (test_wallet_lifecycle.WalletLifecycleEpisodes.test_two_journal_owners_cannot_overwrite_pending_wallet_reservations)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_unreconciled_source_debit_cannot_be_reserved_again_as_available_cash (test_wallet_lifecycle.WalletLifecycleEpisodes.test_unreconciled_source_debit_cannot_be_reserved_again_as_available_cash)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "ERROR",
+      "test": "test_wallet_withdrawal_unknown_restart_then_delivered_once_with_claims_unavailable (test_wallet_lifecycle.WalletLifecycleEpisodes.test_wallet_withdrawal_unknown_restart_then_delivered_once_with_claims_unavailable)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_unknown_history_endpoint_and_chainlink_live_provider_refuse (test_chainlink_public_history.ChainlinkPublicHistoryTests.test_unknown_history_endpoint_and_chainlink_live_provider_refuse)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_real_owned_recipe_deadline_and_unsafe_output_cleanup (test_complete_n10030_resources.CompleteN10030ResourceTests.test_real_owned_recipe_deadline_and_unsafe_output_cleanup)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_real_worker_fork_denial_and_closed_success (test_complete_n10030_resources.CompleteN10030ResourceTests.test_real_worker_fork_denial_and_closed_success)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_actual_rpc_prefix_replays_signed_vector_failure_through_unsigned_journal (test_dry_run.DryRunCLI.test_actual_rpc_prefix_replays_signed_vector_failure_through_unsigned_journal)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_completed_captured_replay_restart_preserves_terminal_results_without_duplicates (test_dry_run.DryRunCLI.test_completed_captured_replay_restart_preserves_terminal_results_without_duplicates)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_new_unsigned_intent_restart_and_revocation_keep_unproved_reservation_visible (test_dry_run.DryRunCLI.test_new_unsigned_intent_restart_and_revocation_keep_unproved_reservation_visible)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_session_scope_supports_confirmed_staking_but_rejects_wallet_calls_and_26_close_ids (test_dry_run.DryRunCLI.test_session_scope_supports_confirmed_staking_but_rejects_wallet_calls_and_26_close_ids)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_unsigned_concurrent_opens_reserve_exact_budget_and_liquid_reserve (test_dry_run.DryRunCLI.test_unsigned_concurrent_opens_reserve_exact_budget_and_liquid_reserve)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_spoofed_kernel_readlink_and_descriptor_reuse_refuse (test_economic_kernel_monitor_fd.KernelMonitorFdTests.test_spoofed_kernel_readlink_and_descriptor_reuse_refuse)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_freeze_pins_asset_and_canonical_guardian_worker_imports_preserve_false_gate (test_native_bootstrap_asset.NativeBootstrapAsset.test_freeze_pins_asset_and_canonical_guardian_worker_imports_preserve_false_gate) (kind='guardian')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_freeze_pins_asset_and_canonical_guardian_worker_imports_preserve_false_gate (test_native_bootstrap_asset.NativeBootstrapAsset.test_freeze_pins_asset_and_canonical_guardian_worker_imports_preserve_false_gate) (kind='worker')",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_a_collection_is_limited_by_the_layers_number_and_by_no_number_of_its_own (test_perp_chain_layer_claim_collection.ClaimCollectionLayerAnswerTests.test_a_collection_is_limited_by_the_layers_number_and_by_no_number_of_its_own)",
+      "cause": "known ticket 260 repair",
+      "evidence": "focused corrected collection and four-figure cases pass on ticket/perp-260; source is outside this mine consent change"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_four_figures_are_separate_when_all_four_are_above_zero (test_perp_client_journey.AccountReadTest.test_the_four_figures_are_separate_when_all_four_are_above_zero)",
+      "cause": "known ticket 260 repair",
+      "evidence": "focused corrected collection and four-figure cases pass on ticket/perp-260; source is outside this mine consent change"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_note_repeats_the_specifications_statement_about_the_canvas (test_perp_design_canvas.NoteTests.test_note_repeats_the_specifications_statement_about_the_canvas)",
+      "cause": "known ticket 248 repair",
+      "evidence": "ticket/perp-248 focused endpoint/canvas and normal/forced-slow artifact runs pass; archived artifact inputs and miner source unchanged"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_it_parsed_each_of_the_six_files (test_perp_discovery_files_local_chain.FreshClientTest.test_it_parsed_each_of_the_six_files)",
+      "cause": "new refusal code fixture count",
+      "evidence": "21 fresh discovery tests pass in discovery-61.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_every_name_the_measurement_scripts_import_from_the_shared_view_still_exists (test_perp_endpoint_comparison.SharedViewTest.test_every_name_the_measurement_scripts_import_from_the_shared_view_still_exists)",
+      "cause": "known ticket 248 repair",
+      "evidence": "ticket/perp-248 focused endpoint/canvas and normal/forced-slow artifact runs pass; archived artifact inputs and miner source unchanged"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_a_second_process_sharing_the_core_takes_its_share_and_lowers_the_margin (test_perp_miner_benchmark.CoreTests.test_a_second_process_sharing_the_core_takes_its_share_and_lowers_the_margin)",
+      "cause": "load-dependent unchanged benchmark",
+      "evidence": "same unchanged public case passes alone in 32.507 seconds; shared 2593.891946 did not exceed required 2646.1121362 in whole run"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_only_commands_that_do_not_end_with_status_zero_are_those_the_scenes_make_fail (test_perp_mirror_stopped.EveryCommandStillCompletesTest.test_the_only_commands_that_do_not_end_with_status_zero_are_those_the_scenes_make_fail)",
+      "cause": "intentional missing-key refusal list",
+      "evidence": "stopped mirror 5 pass; stream-stopped 5 pass in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_only_commands_that_do_not_end_with_status_zero_are_those_the_scenes_make_fail (test_perp_mirror_stream_stopped.EveryCommandStillCompletesTest.test_the_only_commands_that_do_not_end_with_status_zero_are_those_the_scenes_make_fail)",
+      "cause": "intentional missing-key refusal list",
+      "evidence": "stopped mirror 5 pass; stream-stopped 5 pass in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_chain_shows_the_minimum_position_at_one_times_leverage_on_btc (test_perp_newcomer_journey.FirstRunTest.test_the_chain_shows_the_minimum_position_at_one_times_leverage_on_btc)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_newcomer_completed_the_five_stages (test_perp_newcomer_journey.FirstRunTest.test_the_newcomer_completed_the_five_stages)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_report_lists_the_signatures_made_and_they_are_what_the_relayer_was_handed (test_perp_newcomer_journey.FirstRunTest.test_the_report_lists_the_signatures_made_and_they_are_what_the_relayer_was_handed)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_report_lists_the_tip_and_the_relay_fees_and_the_chain_shows_them_paid (test_perp_newcomer_journey.FirstRunTest.test_the_report_lists_the_tip_and_the_relay_fees_and_the_chain_shows_them_paid)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_chain_shows_no_claim_for_the_fleets_address_and_one_tip_for_the_relayer (test_perp_newcomer_journey.FleetTest.test_the_chain_shows_no_claim_for_the_fleets_address_and_one_tip_for_the_relayer)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_reference_relayer_was_asked_and_refused_the_fleets_proof (test_perp_newcomer_journey.FleetTest.test_the_reference_relayer_was_asked_and_refused_the_fleets_proof)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_the_chain_shows_the_second_relayer_paid_and_the_position_open (test_perp_newcomer_journey.LimitsAtZeroTest.test_the_chain_shows_the_second_relayer_paid_and_the_position_open)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_with_a_second_relayer_the_newcomer_is_served_by_that_one (test_perp_newcomer_journey.LimitsAtZeroTest.test_with_a_second_relayer_the_newcomer_is_served_by_that_one)",
+      "cause": "paid newcomer key migration",
+      "evidence": "39 original tests pass; report additionally checks submitted tip signature recovery in newcomer-and-fixture-green.log"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_active_monitor_refuses_deadline_and_changed_runtime_before_publication (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_active_monitor_refuses_deadline_and_changed_runtime_before_publication)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_actual_frozen_owner_entry_original_short_fixture_and_summary_binding (test_registered_campaign_owner.RegisteredCampaignOwnerTests.test_actual_frozen_owner_entry_original_short_fixture_and_summary_binding)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    },
+    {
+      "kind": "FAIL",
+      "test": "test_final_retained_output_is_checked_after_owned_worker_exit_before_completion (test_terminal_jobs.TerminalTraceHTTPTests.test_final_retained_output_is_checked_after_owned_worker_exit_before_completion)",
+      "cause": "protected research baseline",
+      "evidence": "same failure identifier and kind on c538765"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/perp-258-next/python-suite-final.log",
+      "sha256": "0392c5d149b8dcf47b3e3492b8a172c463643ba98f4d4eed33e40674ae310443"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/perp-baseline-c538765/baseline-canonical-discovery.log",
+      "sha256": "ff03240168a3be33d7ec35ddda60d1c94ec26eb2e9f2068d4e925d9b1577b077"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/perp-258-next/protected-canonical-discovery.log",
+      "sha256": "4afe79e235cd3a6169d133e180e28337c6bc18cea01341c24906d50f325edcba"
+    }
+  ]
+}

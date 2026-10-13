@@ -670,6 +670,26 @@ index 5f936d6..f2e0926 100644
 @@ -131 +132 @@ class EveryCommandStillCompletesTest(unittest.TestCase):
 -            + [('mining', 'mine', 1), ('mining', 'commit', 1), ('mining', 'deposit', 1)]), failed)
 +            + [('mining', 'mine', 1)] * 2 + [('mining', 'commit', 1), ('mining', 'deposit', 1)]), failed)
+diff --git a/tests/test_perp_newcomer_journey.py b/tests/test_perp_newcomer_journey.py
+index db3363b..d096548 100644
+--- a/tests/test_perp_newcomer_journey.py
++++ b/tests/test_perp_newcomer_journey.py
+@@ -35,0 +36,2 @@ import unittest
++from eth_account import Account
++from perp_reference.mining_tip import message as tip_message
+@@ -131 +133 @@ class FirstRunTest(unittest.TestCase):
+-        self.assertEqual(listed, [('deposit', 'the request'),
++        self.assertEqual(listed, [('mine', 'the mining relay tip'), ('deposit', 'the request'),
+@@ -138,0 +141,9 @@ class FirstRunTest(unittest.TestCase):
++        authorizations = [body for body in bodies('reference', '/proofs')
++                          if body.get('recipient', '').lower() == account.lower()]
++        self.assertEqual(len(authorizations), 1)
++        self.assertRegex(authorizations[0]['tip_authorization'], r'^0x[0-9a-fA-F]{130}$')
++        proof = authorizations[0]
++        signed = tip_message(world.chain_id, bytes.fromhex(world.mine[2:]), int(proof['epoch']),
++                             int(proof['tip']), bytes.fromhex(proof['payee'][2:]))
++        self.assertEqual(Account.recover_message(signed, signature=proof['tip_authorization']).lower(),
++                         account.lower())
 diff --git a/tests/test_perp_relayer.py b/tests/test_perp_relayer.py
 index 4d55a60..f275ac4 100644
 --- a/tests/test_perp_relayer.py
