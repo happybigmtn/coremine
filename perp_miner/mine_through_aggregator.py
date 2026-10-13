@@ -119,7 +119,7 @@ class Relayed(Run):
         self.recipient_signer = None
         recipient_key_file = getattr(args, 'recipient_key_file', None)
         if self.tip and recipient_key_file:
-            from scripts.run_consumer_agent import ClientError, external_signer
+            from perp_services.private_keys import ClientError, external_signer
             try:
                 self.recipient_signer = external_signer(recipient_key_file)
             except ClientError as error:

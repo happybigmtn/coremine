@@ -226,7 +226,7 @@ class Aggregator:
         self.policy = load_policy(args.policy)
         # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
         # no symbolic link followed.
-        from scripts.run_consumer_agent import ClientError, external_signer
+        from perp_services.private_keys import ClientError, external_signer
         try:
             self.account = external_signer(args.sending_key_file)
         except ClientError as error:
