@@ -1,6 +1,6 @@
 {
   "baseline": "c538765",
-  "candidate_source_commit": "9eb5b5d2dbb0050fad26dd9c1982bdd88ca6f021",
+  "candidate_source_commit": "028463ef568dd8b772b97f27c01bd9588ee6c932",
   "changed": [
     {
       "file": "contracts/perp/test/fixtures/prrp_claims_history_test_proofs_consent_v2.json",
@@ -247,6 +247,12 @@
       "kind": "modified",
       "base_sha256": "ceb642268cab31a1782bc7caa0e846ffc3a8b695100392c984b8899eaa48a873",
       "candidate_sha256": "d0e5f218b7c6565b14b5eb4ea271c466e11473b455c7d7b1a022b6611e825d4e"
+    },
+    {
+      "file": "tests/test_perp_mirror_stopped.py",
+      "kind": "modified",
+      "base_sha256": "d3e232c189015866243888ca0274fbad4d0057148c500a52186dadcc69e274bc",
+      "candidate_sha256": "c51b479335d66c47477c66677c61110fb5ebb0359df21b67bd6b9d8f7ff7e1ca"
     }
   ],
   "unchanged_version_one_fixtures": [
