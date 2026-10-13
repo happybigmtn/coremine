@@ -6,7 +6,7 @@ import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {MineWithItsOwnConstantsSet} from "./PrrpMineChainLayer.t.sol";
 import {MineThatTakesFiftyCollections} from "./PrrpMineEntryGas.t.sol";
-import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
+import {PUBLIC_CHAIN, LAYER_BATCH_MAX_ITEMS} from "prrp-chain-facts/ChainFacts.sol";
 
 /// @notice Test only: the mine with an approved configuration and its other constants set, over
 /// a chain layer that has not set the largest number of collections in one `mine`.
@@ -47,7 +47,7 @@ contract PrrpMineEntryChainLayerTest {
     function testTheNumberIsTheChainLayersAndNotTheMines() public {
         PrrpMine mine = new MineThatTakesFiftyCollections(modulus, _values());
         require(mine.maxCollections() == 50, "the number of that test layer");
-        require(mine.maxItems() == 48, "the largest number of items of a batch is untouched");
+        require(mine.maxItems() == LAYER_BATCH_MAX_ITEMS, "the largest number of items of a batch is untouched");
     }
 
     function testTheMineRefusesAPublicChainWhileTheNumberIsUnset() public {
