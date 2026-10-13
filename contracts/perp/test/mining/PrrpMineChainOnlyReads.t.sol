@@ -12,7 +12,7 @@ import {gasVm} from "./PrrpMineAdvanceGas.t.sol";
 
 /// @notice Test only. A history of 106 epochs of the mine at the vectors' address, with verified
 /// claims in the first 104, written by the reference model
-/// (`scripts/perp_claims_history_test_proofs.py`, which says who claims in which epoch and with
+/// (`scripts/perp_consent_test_proofs.py`, which says who claims in which epoch and with
 /// what tip). A test replays it: every epoch is started in a block with the hash the file gives,
 /// its commitments are recorded in the file's order, its claims are proved in its proof window
 /// by `RELAYER`, and once it is final the rewards the file marks as collected are collected by
@@ -50,7 +50,8 @@ abstract contract ClaimsHistory is CollectionMine {
     address payee;
 
     function _readHistory() internal returns (History memory h) {
-        file = vm.readFile("test/fixtures/prrp_claims_history_test_proofs.json");
+        file = vm.readFile("test/fixtures/prrp_claims_history_test_proofs_consent_v2.json");
+        _loadTestKeys(file);
         require(vm.parseJsonUint(file, ".mine.T") == SHORT_SQUARINGS, "the fixture's T");
         require(vm.parseJsonUint(file, ".mine.R") == SHORT_ROUNDS, "the fixture's R");
         require(vm.parseJsonUint(file, ".mine.B") == B && vm.parseJsonUint(file, ".mine.H") == H, "its B and H");
@@ -97,6 +98,7 @@ abstract contract ClaimsHistory is CollectionMine {
                 proof.hint = uint16(h.hints[i]);
                 proof.tip = h.tips[i];
                 proof.payee = h.payees[i];
+                _authorize(proof);
                 vm.prank(RELAYER);
                 mine.prove(proof);
             }

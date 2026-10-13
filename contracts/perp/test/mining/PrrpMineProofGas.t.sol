@@ -111,6 +111,10 @@ contract PrrpMineProofGasTest is ProofVectors {
     }
 
     function _prove(PrrpMine.Proof memory proof) internal returns (uint256 used) {
+        // Compare direct recipient proofs at the same authorization cost. The version 2
+        // consent tests measure a signed relay proof separately.
+        proof.tipAuthorization = hex"";
+        vm.prank(proof.recipient);
         mine.prove(proof);
         used = gasVm.lastFrameGas().gasTotalUsed;
         require(_verified(proof.recipient), "verified");

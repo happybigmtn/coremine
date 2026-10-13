@@ -75,9 +75,9 @@ def prove(mine, seed: bytes, who: bytes, full_exponents: bool):
 
 
 def history(published: dict, modulus: int, squarings: int, rounds: int, source: str, claims: int, count: int,
-            full_exponents: bool) -> dict:
+            full_exponents: bool, *, earlier=None, recipient_for=recipient) -> dict:
     mine = mining.Mine(published['chain_id'], bytes.fromhex(published['contract'][2:]), modulus, squarings, rounds)
-    earlier = json.loads((FIXTURES / source).read_text())
+    earlier = json.loads((FIXTURES / source).read_text()) if earlier is None else earlier
     if earlier['mine'] != {'chain_id': mine.chain_id, 'contract': published['contract'], 'T': squarings, 'R': rounds}:
         raise ValueError(source + ' is for another mine')
     if earlier['epoch'] != EPOCH - 1 or earlier['seed'] != published['seed']:
@@ -92,7 +92,7 @@ def history(published: dict, modulus: int, squarings: int, rounds: int, source: 
     seed = mining.seed(mine, EPOCH, bytes.fromhex(published['seed'][2:]), records.digest, BLOCK_HASH)
     recipients, results, proof_values, hints, fingerprints = [], [], [], [], []
     for index in range(count):
-        who = recipient(index)
+        who = recipient_for(index)
         proof = prove(mine, seed, who, full_exponents)
         w = mining.work_fingerprint(mine, EPOCH, who, proof.result)
         # The model's own check, against a direct commitment with no tip.

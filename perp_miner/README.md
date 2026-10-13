@@ -102,6 +102,14 @@ on a disk: the saved values of 2^30 squarings at the default spacing are 114,532
 
 ## On a chain: one epoch by the miner's own transactions
 
+Mine interface version 2 requires the recipient's consent for a paid relay tip. The client command
+`mine --recipient-key-file <private file>` signs the chain number, mine address, epoch, tip and payee before
+starting computation. It refuses a paid tip when that key is absent or belongs to another recipient.
+`commit --recipient-key-file <private file>` can sign new terms for a fallback relayer. The signature stays
+with the commitment and goes to the relayer with the proof. A tip of zero needs no recipient key and anyone
+may mine as a gift. The native `perp-miner` is the arithmetic worker: it holds no wallet key and sends no
+transaction; authorization belongs to the client that calls it. The direct command below always offers zero.
+
     python -B perp_miner/mine_epoch.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
         --sending-key-file <file> --dir <directory for saved values>
 
@@ -119,7 +127,7 @@ wait rule and the release rule), the chain's settings file and the comparison of
   file must be a plain file of this user's with mode 0600 and one name; a file others can read, a symbolic link
   or a file with a second name is refused (`invalid_field`), as the relayer and the liquidator refuse it.
 - **Version check.** The first thing it reads from the mine is `INTERFACE_VERSION()`; anything but the version it
-  was built for (1) ends the run with `version_mismatch` and nothing sent.
+  was built for (2) ends the run with `version_mismatch` and nothing sent.
 - **Starting an epoch and fixing its seed** (`decentralized-operation.md`, section 4.1). When a start is due and
   nothing has started it waits the seconds `perp-miner wait-rule` derives for its recipient and the epoch to be
   started, in the range of the settings file, and if the start is still due sends `advance()`. When that
@@ -185,7 +193,7 @@ Checked by a local-chain script that reads this output and the chain:
 
     python -B perp_miner/mine_through_aggregator.py --settings <chain settings file> --mine 0x<mine> \
         --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \
-        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units>] [--payee 0x<address>] \
+        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units> --recipient-key-file <file>] [--payee 0x<address>] \
         [--fallback-cutoff-seconds 300]
 
 `mine_through_aggregator.py` is `mine_epoch.py` with one step changed: the commitment is handed to an aggregator,
@@ -218,7 +226,10 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   would do, looks again at every block, and ends with `refused` and the same fields if the deadline passes.
 - **Aggregators in order.** `--aggregator` may be given several times. The commitment goes to the first that
   takes it; the others are tried when one refuses or does not answer, and again at the fallback cutoff.
-- **The tip.** `--tip` is offered out of the reward; the default is none. Without `--payee`, a tip above zero
+- **The tip.** `--tip` is offered out of the reward; the default is none. A positive tip needs
+  `--recipient-key-file`, read with the same private-file checks as the sending key, and a key matching
+  the recipient. The miner signs the chain number, mine, epoch, tip and payee before starting computation.
+  A missing or different recipient key refuses with `tip_not_authorized`; a zero tip needs no key. Without `--payee`, a tip above zero
   names the payee the first aggregator that answers publishes. An aggregator is paid only when a miner names it,
   and its terms say whether it requires that. The tip is paid at collection, up to the whole reward.
 - **Before it computes** the miner prints one `relayer` step for each aggregator: its address, its terms as the

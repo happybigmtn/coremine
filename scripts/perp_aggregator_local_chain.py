@@ -288,9 +288,14 @@ def main():
         try:
             for name, tip, payee in (('named', 7 * 10 ** 18, None),
                                      ('other', 3 * 10 ** 18, address_of('another payee'))):
+                recipient = Account.from_key(secrets.token_bytes(32))
+                recipient_key_file = Path(directory) / f'{name}-recipient-key'
+                recipient_key_file.write_text('0x' + recipient.key.hex())
+                recipient_key_file.chmod(0o600)
                 miners.append(Miner(chain, directory, settings=settings, mine=mine, computer=computer, name=name,
-                                    recipient=address_of(f'perp_aggregator_local_chain: recipient {name}'),
-                                    program=MINER, options=through([aggregator.url], tip=tip, payee=payee)))
+                                    recipient=recipient.address,
+                                    program=MINER, options=[*through([aggregator.url], tip=tip, payee=payee),
+                                                            '--recipient-key-file', str(recipient_key_file)]))
             statuses = [miner.finish() for miner in miners]
         finally:
             for miner in miners:
