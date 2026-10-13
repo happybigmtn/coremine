@@ -27,7 +27,7 @@ abstract contract MineEntry is ManyItems {
     bytes32 constant SEED_FIXED = keccak256("SeedFixed(uint256,bytes32)");
     bytes32 constant ADVANCE_SKIPPED = keccak256("AdvanceSkipped(uint8)");
 
-    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs.json";
+    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json";
     /// The epoch whose rewards are collected is `EPOCH`, epoch 2. The epoch the file's proofs
     /// are for, and the epoch after it, for which a commitment is sent.
     uint256 constant PROVEN = 3;
@@ -60,6 +60,7 @@ abstract contract MineEntry is ManyItems {
         returns (Later memory later)
     {
         string memory file = vm.readFile(ENTRY_PROOFS);
+        _loadTestKeys(file);
         string memory at = string.concat(".", section);
         require(vm.parseJsonUint(file, ".chain_id") == 31337, "the fixture's chain");
         require(vm.parseJsonUint(file, ".epoch") == PROVEN, "the fixture's epoch");
@@ -98,13 +99,14 @@ abstract contract MineEntry is ManyItems {
     /// commitment, which is not yet recorded.
     function _later(Later memory later, uint256 index, uint256 tip, address payee)
         internal
-        pure
+        view
         returns (PrrpMine.Proof memory proof, bytes32 commitment)
     {
         proof = _submission(
             later.recipients[index], later.results[index], later.proofValues[index], later.hints[index], tip, payee
         );
         proof.number = PROVEN;
+        _authorize(proof);
         commitment = _commitmentWith(later.fingerprints[index], tip, payee);
     }
 
@@ -213,7 +215,7 @@ abstract contract MineEntry is ManyItems {
     }
 
     /// The four claims of epoch 2 of the `short` history, as submissions.
-    function _shortEarlier(Short memory short) internal pure returns (PrrpMine.Proof[] memory earlier) {
+    function _shortEarlier(Short memory short) internal view returns (PrrpMine.Proof[] memory earlier) {
         earlier = new PrrpMine.Proof[](4);
         for (uint256 i = 0; i < 4; i++) {
             earlier[i] = _submission(

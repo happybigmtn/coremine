@@ -50,7 +50,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     event log_named_string(string key, string val);
 
     string constant SETTINGS = "../../perp_services/chains/hyperevm-testnet.json";
-    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs.json";
+    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json";
     uint256 constant ROUNDS = 64;
     /// Headroom the compiled figures must have over what is measured: the least gas of an item
     /// a tenth above the dearest item, and the reserve twice what reporting an item takes.
@@ -111,6 +111,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     /// gas is returned, so that nothing is left to advance.
     function _prepareTheProofs() internal returns (uint256 startCarried) {
         string memory file = vm.readFile(PROOFS);
+        _loadTestKeys(file);
         require(vm.parseJsonUint(file, ".mine.T") == T && vm.parseJsonUint(file, ".mine.R") == ROUNDS, "T and R");
         require(vm.parseJsonUint(file, ".mine.chain_id") == 31337, "the fixture's chain");
         require(vm.parseJsonUint(file, ".epoch") == EPOCH, "the fixture's epoch");

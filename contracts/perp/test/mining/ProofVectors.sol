@@ -13,6 +13,10 @@ interface ProofVm {
     function parseJsonAddress(string calldata json, string calldata key) external pure returns (address);
     function load(address target, bytes32 slot) external view returns (bytes32 data);
     function copyStorage(address from, address to) external;
+    function parseJsonAddressArray(string calldata json, string calldata key) external pure returns (address[] memory);
+    function parseJsonUintArray(string calldata json, string calldata key) external pure returns (uint256[] memory);
+    function addr(uint256 testKey) external pure returns (address);
+    function sign(uint256 testKey, bytes32 digest) external pure returns (uint8 v, bytes32 r, bytes32 s);
 }
 
 ProofVm constant proofVm = ProofVm(address(uint160(uint256(keccak256("hevm cheat code")))));
@@ -96,11 +100,36 @@ abstract contract ProofVectors {
     bytes modulus;
     string tips;
     string first;
+    mapping(address recipient => uint256 publicTestKey) private _recipientKeys;
+
+    function _loadTestKeys(string memory file) internal {
+        address[] memory recipients = proofVm.parseJsonAddressArray(file, ".test_key_recipients");
+        uint256[] memory keys = proofVm.parseJsonUintArray(file, ".test_key_numbers");
+        require(recipients.length == keys.length && keys.length != 0, "one public test key per recipient");
+        if (_recipientKeys[recipients[0]] != 0) return;
+        for (uint256 i; i < keys.length; ++i) {
+            require(proofVm.addr(keys[i]) == recipients[i], "the test key belongs to this recipient");
+            _recipientKeys[recipients[i]] = keys[i];
+        }
+    }
+
+    function _authorize(PrrpMine.Proof memory proof) internal view {
+        uint256 key = _recipientKeys[proof.recipient];
+        if (proof.tip == 0 || key == 0) return;
+        // No call to the mine here: preparing an argument must not consume a one-shot prank
+        // meant for the actual proof submission. These bytes are the section 3.6 encoding.
+        bytes32 digest = keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32",
+            keccak256(abi.encodePacked("PRRP-mine-tip", block.chainid, address(mine),
+                proof.number, proof.tip, proof.payee))));
+        (uint8 v, bytes32 r, bytes32 s) = proofVm.sign(key, digest);
+        proof.tipAuthorization = abi.encodePacked(r, s, v);
+    }
 
     function _readVectors() internal {
         vm.chainId(31337);
         modulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
-        tips = vm.readFile("../../docs/specs/perp-mining-vectors/tip-vectors.json");
+        tips = vm.readFile("test/fixtures/prrp_tip_test_proofs_consent_v2.json");
+        _loadTestKeys(tips);
         first = vm.readFile("../../docs/specs/perp-mining-vectors/vectors.json");
         vm.roll(FIRST_BLOCK);
         vm.warp(T0);
@@ -149,6 +178,7 @@ abstract contract ProofVectors {
         proof.tip = vm.parseJsonUint(tips, _at("proofs", index, ".tip"));
         proof.payee = proofVm.parseJsonAddress(tips, _at("proofs", index, ".payee"));
         _readMembership(proof, tips, _at("proofs", index, ".membership"));
+        _authorize(proof);
     }
 
     /// The commitment the published submission `index` names: the one made from its work

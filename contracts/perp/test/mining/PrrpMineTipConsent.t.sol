@@ -18,7 +18,10 @@ contract PrrpMineTipConsentTest is CollectionMine {
 
     function testOutsiderCannotTakeTheRewardOrUseTheVictimsClaim() public {
         PrrpMine.Proof memory theft = _published(TIP_OF_B);
-        PrrpMine.Proof memory honest = _published(NO_TIP);
+        PrrpMine.Proof memory honest = _published(TIP_OF_B);
+        honest.tip = 0;
+        honest.payee = address(0);
+        honest.tipAuthorization = hex"";
         // The outsider computed the victim's work independently and recorded the whole reward
         // as its tip. Both commitments are valid and recorded before the deadline.
         theft.payee = STRANGER;
@@ -26,7 +29,9 @@ contract PrrpMineTipConsentTest is CollectionMine {
             keccak256(abi.encodePacked("PERP-commit", uint256(31337), address(mine), EPOCH,
                 theft.recipient, theft.result)), theft.tip, theft.payee));
         mine.recordCommitment(EPOCH, stolen);
-        mine.recordCommitment(EPOCH, _commitment(NO_TIP));
+        mine.recordCommitment(EPOCH, keccak256(abi.encodePacked("PRRP-tip",
+            keccak256(abi.encodePacked("PERP-commit", uint256(31337), address(mine), EPOCH,
+                honest.recipient, honest.result)), uint256(0), address(0))));
         vm.warp(PROOFS_OPEN);
         vm.prank(STRANGER);
         bytes4 reason = _refusal(theft);

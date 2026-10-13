@@ -178,7 +178,7 @@ contract PrrpMineApprovedConfigurationTest {
     bytes testModulus;
 
     function setUp() public {
-        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof.json");
+        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof_consent_v2.json");
         rsa2048 = vm.parseJsonBytes(fixture, ".n");
         testModulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
 
@@ -427,6 +427,7 @@ contract PrrpMineApprovedConfigurationTest {
         proof.hint = uint16(vm.parseJsonUint(fixture, ".hint"));
         proof.tip = tip;
         proof.payee = payee;
+        proof.tipAuthorization = vm.parseJsonBytes(fixture, ".tip_authorization");
         vm.warp(start + W);
         vm.prank(ANYONE);
         mine.prove(proof);
