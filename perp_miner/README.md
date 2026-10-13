@@ -587,13 +587,14 @@ Windows is served by the container image, which Docker Desktop runs as a Linux c
 registry, one command in PowerShell computes and commits, keeping the saved values in the folder `prrp-miner`
 beside where it is typed:
 
-    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.2.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
+    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.3.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
 
 Everything after the image's name is an argument of `perp-miner` as described under "Running `perp-miner`". The
 image holds the Intel and AMD program and nothing else; `/data` is where it expects a folder of the machine, and
 a run stopped and started again with the same command goes on from the values saved there. Leave `--cpu` to the
 program when benchmarking in a container.
 
+This example names the current 0.3.0 source build; the historical 0.2.0 image above remains unchanged.
 `<registry>` is wherever the image is published, which is for the owner and has not happened. From the local
 index on the same machine it is `localhost:<port>`, after `python -B perp_miner/artifact_index.py serve
 perp_miner/build/artifacts --port <port>`.
