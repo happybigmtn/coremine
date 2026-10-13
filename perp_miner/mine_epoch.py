@@ -343,7 +343,6 @@ class Run:
     # ------------------------------------------------------------------ transactions of the sending key
 
     def send(self, action, signature, types=(), values=(), until=None):
-        self.runtime_guard()
         """Send one transaction to the mine and wait for it. Returns its receipt; None when the chain has not
         shown one, and then the outcome is unknown and `self.unconfirmed` holds the transaction's hash. A call
         the chain would refuse is not sent: the run ends with the mine's reason.
@@ -352,6 +351,7 @@ class Run:
         unknown outcome, and goes on waiting until the clock reaches `until`, the deadline after which the
         transaction is of no use. A hand-over to which no answer came is not "nothing sent": the endpoint may
         hold the transaction, which is then waited for by the hash computed here."""
+        self.runtime_guard()
         data = as_hex(selector(signature) + encode(list(types), list(values)))
         sender, rpc = self.account.address, self.rpcs[0]
         try:
