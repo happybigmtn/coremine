@@ -10,3 +10,5 @@ pragma solidity ^0.8.30;
 uint256 constant PUBLIC_CHAIN = 998;
 // The public chain number of the other chain's layer, which this build does not list.
 uint256 constant ANOTHER_LAYERS_PUBLIC_CHAIN = 99801;
+// The largest number of items in one mining batch that the chain layer of this build declares.
+uint256 constant LAYER_BATCH_MAX_ITEMS = 48;
