@@ -3,6 +3,8 @@ pragma solidity ^0.8.30;
 
 import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 import {PrrpToken} from "../token/PrrpToken.sol";
+import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {MessageHashUtils} from "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 
 /// @notice The mining contract: mining epochs that start, and get their seed, as a side effect of
 /// any call, each seed fixed in a later block from the hash of the epoch's starting block, a
@@ -105,7 +107,7 @@ contract PrrpMine is PrrpChainLayer {
     /// @notice The version of the mine's interface: its entry points, its commitment encoding
     /// and its proof submission. A miner, a client or a relayer reads it at startup and refuses
     /// to run against a version it was not built for.
-    uint256 public constant INTERFACE_VERSION = 1;
+    uint256 public constant INTERFACE_VERSION = 2;
 
     /// @notice The kind byte of a record in the commitment digest: a direct commitment, a root.
     bytes1 public constant KIND_DIRECT = 0x00;
@@ -195,6 +197,7 @@ contract PrrpMine is PrrpChainLayer {
         bytes32 root;
         uint256 position;
         bytes32[] path;
+        bytes tipAuthorization;
     }
 
     /// @notice One item of `collectMany`: the epoch and the recipient whose reward is collected.
@@ -398,6 +401,16 @@ contract PrrpMine is PrrpChainLayer {
     error ItemGasBelowMinimum();
     /// The reason of a skipped proof that was not started: its path is longer than `MAX_PATH`.
     error PathTooLong(uint256 length);
+    /// A nonzero tip needs the recipient's signature, or the recipient as transaction sender.
+    error TipNotAuthorized();
+
+    /// @notice EIP-191 digest signed by the recipient for these exact tip terms. The fixed
+    /// label separates this authorization from every other signature made by that key.
+    function tipAuthorizationHash(uint256 number, uint256 tip, address payee) public view returns (bytes32) {
+        return MessageHashUtils.toEthSignedMessageHash(
+            keccak256(abi.encodePacked("PRRP-mine-tip", block.chainid, address(this), number, tip, payee))
+        );
+    }
 
     constructor(
         bytes memory modulus_,
@@ -901,6 +914,8 @@ contract PrrpMine is PrrpChainLayer {
         if (proof.result.length != VALUE_BYTES) return (false, ResultNot256Bytes.selector);
         if (proof.proofValue.length != VALUE_BYTES) return (false, ProofValueNot256Bytes.selector);
         if (proof.path.length > MAX_PATH) return (false, PathTooLong.selector);
+        // Bound the new dynamic field before copying it into an isolated item's calldata.
+        if (proof.tipAuthorization.length > 65) return (false, TipNotAuthorized.selector);
         return _runItem(abi.encodeCall(this.proveItem, (proof, msg.sender)), unreported);
     }
 
@@ -960,6 +975,15 @@ contract PrrpMine is PrrpChainLayer {
         uint256 tip = proof.tip;
         uint256 maximum = maxTip();
         if (tip > maximum) revert TipAboveMaximum(tip, maximum);
+
+        if (tip != 0 && submitter != proof.recipient) {
+            (address signer, ECDSA.RecoverError problem,) = ECDSA.tryRecoverCalldata(
+                tipAuthorizationHash(number, tip, proof.payee), proof.tipAuthorization
+            );
+            if (problem != ECDSA.RecoverError.NoError || signer == address(0) || signer != proof.recipient) {
+                revert TipNotAuthorized();
+            }
+        }
 
         _checkProof(proof);
 

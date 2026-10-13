@@ -105,7 +105,8 @@ class CommitmentTests(unittest.TestCase):
 
 def submit(mine, proof, records, tip, payee, recipient=RECIPIENT, y=None, pi=None, **membership):
     return mining.check_proof(mine, EPOCH, SEED, records, recipient, big(proof.result) if y is None else y,
-                              big(proof.proof) if pi is None else pi, proof.hint, tip, payee, **membership)
+                              big(proof.proof) if pi is None else pi, proof.hint, tip, payee,
+                              submitter=recipient, **membership)
 
 
 def recorded(*commitments, roots=()):
@@ -423,7 +424,8 @@ class PublishedTipVectorTests(unittest.TestCase):
                           'path': [raw(node) for node in entry['membership']['path']]}
         return mining.check_proof(self.mine, self.file['epoch'], raw(self.file['seed']), records,
                                   raw(entry['recipient']), raw(entry['y']), raw(entry['pi']), entry['hint'],
-                                  int(entry['tip']), raw(entry['payee']), **membership)
+                                  int(entry['tip']), raw(entry['payee']), submitter=raw(entry['recipient']),
+                                  **membership)
 
     def test_the_file_states_the_chain_number_and_the_mining_contract_it_was_made_for(self):
         self.assertEqual(self.file['format'], 'prrp-tip-vectors-v1')

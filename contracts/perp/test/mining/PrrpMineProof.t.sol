@@ -236,7 +236,7 @@ contract PrrpMineProofTest is ProofVectors {
         PrrpMine.Proof memory open = _published(TIP_WITH_PAYEE);
         open.payee = address(0);
         vm.prank(RELAYER);
-        require(_refusal(open) == PrrpMine.CommitmentMissing.selector, "the payee cannot be opened up");
+        require(_refusal(open) == PrrpMine.TipNotAuthorized.selector, "the signed payee cannot be opened up");
 
         mine.prove(_published(TIP_WITH_PAYEE));
         require(_verified(otherPayee.recipient), "the terms that were committed to are accepted");
@@ -871,7 +871,7 @@ contract PrrpMineProofLargeBudgetTest is ProofVectors {
         require(mine.maxTip() == largest, "the largest tip is the largest number of 88 bits");
         vm.warp(PROOFS_OPEN);
 
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        PrrpMine.Proof memory proof = _published(TIP_OF_B);
         proof.tip = 1 << 88;
         vm.expectRevert(abi.encodeWithSelector(PrrpMine.TipAboveMaximum.selector, 1 << 88, largest));
         mine.prove(proof);
@@ -879,6 +879,7 @@ contract PrrpMineProofLargeBudgetTest is ProofVectors {
         // One base unit less passes the tip check and is refused for what comes next: nobody
         // recorded a commitment with that tip.
         proof.tip = largest;
+        _authorize(proof);
         _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "a tip of 88 bits is a tip");
     }
 }

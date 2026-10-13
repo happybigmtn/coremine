@@ -3,6 +3,7 @@ pragma solidity ^0.8.30;
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
+import {vectorsVm} from "./PrrpMineCommitments.t.sol";
 import {miningVm, MiningVm} from "./MiningVm.sol";
 import {MineOnALayerTheTestSets} from "./AdvanceMine.sol";
 import {
@@ -418,13 +419,14 @@ contract PrrpMineManyItemsTest is ManyItems {
         // and fails as a whole. Over the HyperEVM layer that is 150,000 on the local node. Over
         // the Elysium layer the block reference is read by a call to the stand-in at `0x64`,
         // which takes more gas than reading the block number, and the call given 150,000 fails,
-        // so the sweep ends one step higher. That is the stand-in's cost on the local node and
-        // says nothing about gas on Elysium.
-        uint256 leastGas = PUBLIC_CHAIN == 998 ? 150_000 : 157_000;
+        // so the sweep ends one step higher. Version 2 adds an authorization field to the
+        // calldata even for gifts; remeasurement found that each sweep now needs one more
+        // 7,000-gas step. This is the local ABI and stand-in cost, not a public-chain measurement.
+        uint256 leastGas = PUBLIC_CHAIN == 998 ? 157_000 : 164_000;
         for (uint256 gasGiven = 1_200_000; gasGiven >= leastGas; gasGiven -= 7_000) {
             uint256 state = miningVm.snapshotState();
             (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, gasGiven);
-            require(succeeded, "the call does not fail");
+            require(succeeded, string.concat("the call does not fail at gas ", vectorsVm.toString(gasGiven)));
             uint256 verified;
             uint256 outOfGas;
             for (uint256 i = 0; i < 3; i++) {

@@ -18,6 +18,7 @@ import tempfile
 import time
 import unittest
 
+from eth_account import Account
 from eth_abi import decode
 
 from perp_reference import mining as reference
@@ -80,10 +81,20 @@ class World:
         return aggregator
 
     def miner(self, name, aggregators, *, wei=10 ** 18, **terms):
-        """A miner that commits through `aggregators`; its recipient is an address nobody holds a key for."""
+        """Gift mining needs no key; a paid tip is consented to by its recipient before computing."""
+        recipient = address_of(f'test_perp_aggregator: the recipient of {name}')
+        extra = []
+        if terms.get('tip', 0):
+            # Public disposable fixture key, also supplied to the CLI as a private-mode file.
+            signer = Account.from_key((61000 + sum(name.encode())).to_bytes(32, 'big'))
+            recipient = signer.address
+            key_file = pathlib.Path(self.dir) / f'{name}-recipient-key'
+            key_file.write_text('0x' + signer.key.hex())
+            key_file.chmod(0o600)
+            extra = ['--recipient-key-file', str(key_file)]
         miner = Miner(self.chain, self.dir, settings=self.settings, mine=self.mine, computer=COMPUTER, name=name,
-                      recipient=address_of(f'test_perp_aggregator: the recipient of {name}'), program=MINER,
-                      options=through(aggregators, **terms), wei=wei)
+                      recipient=recipient, program=MINER,
+                      options=[*through(aggregators, **terms), *extra], wei=wei)
         miner.recipient = miner.command[miner.command.index('--recipient') + 1]
         self._closing.append(miner.close)
         return miner
@@ -348,6 +359,11 @@ class ThroughTheAggregatorTests(unittest.TestCase):
         cls.statuses = [named.finish(), other.finish()]
         cls.recorded = leaves_recorded(chain, mine)
         cls.epoch = chain.epoch(mine, 1)
+
+    def test_paid_tips_carry_recipient_consent_in_the_proof_and_report_the_loaded_key(self):
+        for miner in (self.named, self.other):
+            self.assertIs(miner.named('mine')[0]['recipient_key_loaded'], True)
+            self.assertEqual(len(self.world.proof_of(miner)[11]), 65)
 
     def test_both_miners_end_with_their_reward_collected(self):
         self.assertEqual(self.statuses, [0, 0], self.named.text + self.other.text)

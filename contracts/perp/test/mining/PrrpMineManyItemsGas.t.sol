@@ -34,8 +34,8 @@ SettingsVm constant settingsVm = SettingsVm(address(uint160(uint256(keccak256("h
 /// does at Cancun, the built-in modular exponentiation included. It is not a measurement taken
 /// on HyperEVM, and it says nothing of Elysium, where the built-in operation costs six times as
 /// much. The mine has 64 primality rounds, as planned. The proofs are those of
-/// `test/fixtures/prrp_many_items_gas_test_proofs.json`, written by the reference model
-/// (`scripts/perp_many_items_gas_test_proofs.py`): computations of 1,000 squarings on the test
+/// `test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json`, written by the reference model
+/// (`scripts/perp_consent_test_proofs.py`): computations of 1,000 squarings on the test
 /// modulus, chosen so that both exponents of every proof have all 256 bits. The built-in
 /// operation is priced by the size of its numbers, so no proof on a modulus of this size costs
 /// more to check, however long its computation. The thousand short proofs of the collection
@@ -50,7 +50,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     event log_named_string(string key, string val);
 
     string constant SETTINGS = "../../perp_services/chains/hyperevm-testnet.json";
-    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs.json";
+    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json";
     uint256 constant ROUNDS = 64;
     /// Headroom the compiled figures must have over what is measured: the least gas of an item
     /// a tenth above the dearest item, and the reserve twice what reporting an item takes.
@@ -111,6 +111,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     /// gas is returned, so that nothing is left to advance.
     function _prepareTheProofs() internal returns (uint256 startCarried) {
         string memory file = vm.readFile(PROOFS);
+        _loadTestKeys(file);
         require(vm.parseJsonUint(file, ".mine.T") == T && vm.parseJsonUint(file, ".mine.R") == ROUNDS, "T and R");
         require(vm.parseJsonUint(file, ".mine.chain_id") == 31337, "the fixture's chain");
         require(vm.parseJsonUint(file, ".epoch") == EPOCH, "the fixture's epoch");

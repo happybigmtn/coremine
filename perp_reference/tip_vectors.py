@@ -56,7 +56,7 @@ def proof_json(name, note, mine, epoch, seed, miner, tip, payee, direct=(), root
     }
     try:
         mining.check_proof(mine, epoch, seed, records, who, mining.value(y), mining.value(pi), hint, tip, payee,
-                           **(membership or {}))
+                           submitter=who, **(membership or {}))
     except Refused as refused:
         if refused.reason != expect:
             raise AssertionError(f'{name}: refused with {refused.reason}, expected {expect}')

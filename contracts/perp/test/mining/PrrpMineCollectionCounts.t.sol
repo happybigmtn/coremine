@@ -18,7 +18,7 @@ ShortProofsVm constant shortProofsVm = ShortProofsVm(address(uint160(uint256(kec
 
 /// @notice Test only. A thousand proofs of short computations (16 squarings, 8 primality rounds)
 /// for epoch 2 of the mine at the vectors' address, written by the reference model
-/// (`scripts/perp_collection_test_proofs.py`). They give an epoch as many verified claims as a
+/// (`scripts/perp_consent_test_proofs.py`). They give an epoch as many verified claims as a
 /// test needs; the published vectors hold proofs for four recipients only. The honest proof
 /// value of so short a computation is one.
 ///
@@ -40,8 +40,9 @@ abstract contract ShortProofs is CollectionMine {
         bytes one;
     }
 
-    function _readShortProofs() internal view returns (Short memory short) {
-        string memory file = vm.readFile("test/fixtures/prrp_collection_test_proofs.json");
+    function _readShortProofs() internal returns (Short memory short) {
+        string memory file = vm.readFile("test/fixtures/prrp_collection_test_proofs_consent_v2.json");
+        _loadTestKeys(file);
         require(vm.parseJsonUint(file, ".mine.T") == SHORT_SQUARINGS, "the fixture's T");
         require(vm.parseJsonUint(file, ".mine.R") == SHORT_ROUNDS, "the fixture's R");
         require(vm.parseJsonUint(file, ".mine.chain_id") == 31337, "the fixture's chain");
@@ -69,7 +70,7 @@ abstract contract ShortProofs is CollectionMine {
         uint256 hint,
         uint256 tip,
         address payee
-    ) internal pure returns (PrrpMine.Proof memory proof) {
+    ) internal view returns (PrrpMine.Proof memory proof) {
         proof.number = EPOCH;
         proof.recipient = recipient;
         proof.result = result;
@@ -77,6 +78,7 @@ abstract contract ShortProofs is CollectionMine {
         proof.hint = uint16(hint);
         proof.tip = tip;
         proof.payee = payee;
+        _authorize(proof);
     }
 
     /// Epoch 2 with `count` verified claims, the first `count` of the fixture: claim `i` made

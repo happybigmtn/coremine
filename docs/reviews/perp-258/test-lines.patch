@@ -1,0 +1,815 @@
+diff --git a/contracts/perp/test/mining/MineEntry.sol b/contracts/perp/test/mining/MineEntry.sol
+index a86eb22..6a1c1c0 100644
+--- a/contracts/perp/test/mining/MineEntry.sol
++++ b/contracts/perp/test/mining/MineEntry.sol
+@@ -17,2 +17,2 @@ import {ManyItems} from "./ManyItems.sol";
+-/// `test/fixtures/prrp_mine_entry_test_proofs.json`, written by the reference model
+-/// (`scripts/perp_mine_entry_test_proofs.py`). The seed of epoch 3 depends on everything recorded
++/// `test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json`, written by the reference model
++/// (`scripts/perp_consent_test_proofs.py`). The seed of epoch 3 depends on everything recorded
+@@ -30 +30 @@ abstract contract MineEntry is ManyItems {
+-    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs.json";
++    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json";
+@@ -62,0 +63 @@ abstract contract MineEntry is ManyItems {
++        _loadTestKeys(file);
+@@ -101 +102 @@ abstract contract MineEntry is ManyItems {
+-        pure
++        view
+@@ -107,0 +109 @@ abstract contract MineEntry is ManyItems {
++        _authorize(proof);
+@@ -216 +218 @@ abstract contract MineEntry is ManyItems {
+-    function _shortEarlier(Short memory short) internal pure returns (PrrpMine.Proof[] memory earlier) {
++    function _shortEarlier(Short memory short) internal view returns (PrrpMine.Proof[] memory earlier) {
+diff --git a/contracts/perp/test/mining/ProofVectors.sol b/contracts/perp/test/mining/ProofVectors.sol
+index ad25e4d..4e06405 100644
+--- a/contracts/perp/test/mining/ProofVectors.sol
++++ b/contracts/perp/test/mining/ProofVectors.sol
+@@ -15,0 +16,5 @@ interface ProofVm {
++    function parseJsonAddressArray(string calldata json, string calldata key) external pure returns (address[] memory);
++    function parseJsonUintArray(string calldata json, string calldata key) external pure returns (uint256[] memory);
++    function parseJsonBool(string calldata json, string calldata key) external pure returns (bool);
++    function addr(uint256 testKey) external pure returns (address);
++    function sign(uint256 testKey, bytes32 digest) external pure returns (uint8 v, bytes32 r, bytes32 s);
+@@ -98,0 +104,24 @@ abstract contract ProofVectors {
++    mapping(address recipient => uint256 publicTestKey) private _recipientKeys;
++
++    function _loadTestKeys(string memory file) internal {
++        address[] memory recipients = proofVm.parseJsonAddressArray(file, ".test_key_recipients");
++        uint256[] memory keys = proofVm.parseJsonUintArray(file, ".test_key_numbers");
++        require(recipients.length == keys.length && keys.length != 0, "one public test key per recipient");
++        if (_recipientKeys[recipients[0]] != 0) return;
++        for (uint256 i; i < keys.length; ++i) {
++            require(proofVm.addr(keys[i]) == recipients[i], "the test key belongs to this recipient");
++            _recipientKeys[recipients[i]] = keys[i];
++        }
++    }
++
++    function _authorize(PrrpMine.Proof memory proof) internal view {
++        uint256 key = _recipientKeys[proof.recipient];
++        if (proof.tip == 0 || key == 0) return;
++        // No call to the mine here: preparing an argument must not consume a one-shot prank
++        // meant for the actual proof submission. These bytes are the section 3.6 encoding.
++        bytes32 digest = keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32",
++            keccak256(abi.encodePacked("PRRP-mine-tip", block.chainid, address(mine),
++                proof.number, proof.tip, proof.payee))));
++        (uint8 v, bytes32 r, bytes32 s) = proofVm.sign(key, digest);
++        proof.tipAuthorization = abi.encodePacked(r, s, v);
++    }
+@@ -103 +132,2 @@ abstract contract ProofVectors {
+-        tips = vm.readFile("../../docs/specs/perp-mining-vectors/tip-vectors.json");
++        tips = vm.readFile("test/fixtures/prrp_tip_test_proofs_consent_v2.json");
++        _loadTestKeys(tips);
+@@ -151,0 +182 @@ abstract contract ProofVectors {
++        _authorize(proof);
+diff --git a/contracts/perp/test/mining/PrrpMineAdvance.t.sol b/contracts/perp/test/mining/PrrpMineAdvance.t.sol
+index 812264d..5cd47d9 100644
+--- a/contracts/perp/test/mining/PrrpMineAdvance.t.sol
++++ b/contracts/perp/test/mining/PrrpMineAdvance.t.sol
+@@ -415 +415 @@ contract PrrpMineAdvanceTest {
+-        require(mine.INTERFACE_VERSION() == 1, "interface version 1");
++        require(mine.INTERFACE_VERSION() == 2, "interface version 2");
+@@ -417 +417 @@ contract PrrpMineAdvanceTest {
+-        require(ok && answer.length == 32 && abi.decode(answer, (uint256)) == 1, "read by its name from the chain");
++        require(ok && answer.length == 32 && abi.decode(answer, (uint256)) == 2, "read by its name from the chain");
+diff --git a/contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol b/contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol
+index c1b0fa4..936f68f 100644
+--- a/contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol
++++ b/contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol
+@@ -121 +121 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
+-/// `test/fixtures/prrp_public_modulus_test_proof.json`, and its identifier is `cast keccak` of
++/// `test/fixtures/prrp_public_modulus_test_proof_consent_v2.json`, and its identifier is `cast keccak` of
+@@ -125 +125 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
+-/// (`scripts/perp_public_modulus_test_proof.py`).
++/// (`scripts/perp_consent_test_proofs.py`).
+@@ -181 +181 @@ contract PrrpMineApprovedConfigurationTest {
+-        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof.json");
++        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof_consent_v2.json");
+@@ -429,0 +430 @@ contract PrrpMineApprovedConfigurationTest {
++        proof.tipAuthorization = vm.parseJsonBytes(fixture, ".tip_authorization");
+diff --git a/contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol b/contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol
+index 23484d0..6f1b60c 100644
+--- a/contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol
++++ b/contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol
+@@ -15 +15 @@ import {gasVm} from "./PrrpMineAdvanceGas.t.sol";
+-/// (`scripts/perp_claims_history_test_proofs.py`, which says who claims in which epoch and with
++/// (`scripts/perp_consent_test_proofs.py`, which says who claims in which epoch and with
+@@ -53 +53,2 @@ abstract contract ClaimsHistory is CollectionMine {
+-        file = vm.readFile("test/fixtures/prrp_claims_history_test_proofs.json");
++        file = vm.readFile("test/fixtures/prrp_claims_history_test_proofs_consent_v2.json");
++        _loadTestKeys(file);
+@@ -99,0 +101 @@ abstract contract ClaimsHistory is CollectionMine {
++                _authorize(proof);
+diff --git a/contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol b/contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol
+index 6a198df..5e58c3e 100644
+--- a/contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol
++++ b/contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol
+@@ -21 +21 @@ ShortProofsVm constant shortProofsVm = ShortProofsVm(address(uint160(uint256(kec
+-/// (`scripts/perp_collection_test_proofs.py`). They give an epoch as many verified claims as a
++/// (`scripts/perp_consent_test_proofs.py`). They give an epoch as many verified claims as a
+@@ -43,2 +43,3 @@ abstract contract ShortProofs is CollectionMine {
+-    function _readShortProofs() internal view returns (Short memory short) {
+-        string memory file = vm.readFile("test/fixtures/prrp_collection_test_proofs.json");
++    function _readShortProofs() internal returns (Short memory short) {
++        string memory file = vm.readFile("test/fixtures/prrp_collection_test_proofs_consent_v2.json");
++        _loadTestKeys(file);
+@@ -72 +73 @@ abstract contract ShortProofs is CollectionMine {
+-    ) internal pure returns (PrrpMine.Proof memory proof) {
++    ) internal view returns (PrrpMine.Proof memory proof) {
+@@ -79,0 +81 @@ abstract contract ShortProofs is CollectionMine {
++        _authorize(proof);
+diff --git a/contracts/perp/test/mining/PrrpMineEntryGas.t.sol b/contracts/perp/test/mining/PrrpMineEntryGas.t.sol
+index ed55541..1823f2f 100644
+--- a/contracts/perp/test/mining/PrrpMineEntryGas.t.sol
++++ b/contracts/perp/test/mining/PrrpMineEntryGas.t.sol
+@@ -43,2 +43,2 @@ contract MineThatTakesFiftyCollections is PrrpMine {
+-/// prrp_many_items_gas_test_proofs.json` for the fifty claims of epoch 2, `test/fixtures/
+-/// prrp_mine_entry_test_proofs.json` for the proofs of epoch 3).
++/// prrp_many_items_gas_test_proofs_consent_v2.json` for the fifty claims of epoch 2, `test/fixtures/
++/// prrp_mine_entry_test_proofs_consent_v2.json` for the proofs of epoch 3).
+@@ -61 +61 @@ contract PrrpMineEntryGasTest is MineEntry {
+-    string constant EARLIER_PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs.json";
++    string constant EARLIER_PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json";
+@@ -257,0 +258 @@ contract PrrpMineEntryGasTest is MineEntry {
++        _loadTestKeys(file);
+diff --git a/contracts/perp/test/mining/PrrpMineManyItems.t.sol b/contracts/perp/test/mining/PrrpMineManyItems.t.sol
+index 04e203c..8dba72c 100644
+--- a/contracts/perp/test/mining/PrrpMineManyItems.t.sol
++++ b/contracts/perp/test/mining/PrrpMineManyItems.t.sol
+@@ -5,0 +6 @@ import {vm} from "../Vm.sol";
++import {vectorsVm} from "./PrrpMineCommitments.t.sol";
+@@ -421,3 +422,4 @@ contract PrrpMineManyItemsTest is ManyItems {
+-        // so the sweep ends one step higher. That is the stand-in's cost on the local node and
+-        // says nothing about gas on Elysium.
+-        uint256 leastGas = PUBLIC_CHAIN == 998 ? 150_000 : 157_000;
++        // so the sweep ends one step higher. Version 2 adds an authorization field to the
++        // calldata even for gifts; remeasurement found that each sweep now needs one more
++        // 7,000-gas step. This is the local ABI and stand-in cost, not a public-chain measurement.
++        uint256 leastGas = PUBLIC_CHAIN == 998 ? 157_000 : 164_000;
+@@ -427 +429 @@ contract PrrpMineManyItemsTest is ManyItems {
+-            require(succeeded, "the call does not fail");
++            require(succeeded, string.concat("the call does not fail at gas ", vectorsVm.toString(gasGiven)));
+diff --git a/contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol b/contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol
+index e8738b6..d19f6ae 100644
+--- a/contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol
++++ b/contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol
+@@ -37,2 +37,2 @@ SettingsVm constant settingsVm = SettingsVm(address(uint160(uint256(keccak256("h
+-/// `test/fixtures/prrp_many_items_gas_test_proofs.json`, written by the reference model
+-/// (`scripts/perp_many_items_gas_test_proofs.py`): computations of 1,000 squarings on the test
++/// `test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json`, written by the reference model
++/// (`scripts/perp_consent_test_proofs.py`): computations of 1,000 squarings on the test
+@@ -53 +53 @@ contract PrrpMineManyItemsGasTest is ManyItems {
+-    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs.json";
++    string constant PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json";
+@@ -113,0 +114 @@ contract PrrpMineManyItemsGasTest is ManyItems {
++        _loadTestKeys(file);
+diff --git a/contracts/perp/test/mining/PrrpMineProof.t.sol b/contracts/perp/test/mining/PrrpMineProof.t.sol
+index d7341c0..e90f6f4 100644
+--- a/contracts/perp/test/mining/PrrpMineProof.t.sol
++++ b/contracts/perp/test/mining/PrrpMineProof.t.sol
+@@ -239 +239 @@ contract PrrpMineProofTest is ProofVectors {
+-        require(_refusal(open) == PrrpMine.CommitmentMissing.selector, "the payee cannot be opened up");
++        require(_refusal(open) == PrrpMine.TipNotAuthorized.selector, "the signed payee cannot be opened up");
+@@ -874 +874 @@ contract PrrpMineProofLargeBudgetTest is ProofVectors {
+-        PrrpMine.Proof memory proof = _published(NO_TIP);
++        PrrpMine.Proof memory proof = _published(TIP_OF_B);
+@@ -881,0 +882 @@ contract PrrpMineProofLargeBudgetTest is ProofVectors {
++        _authorize(proof);
+diff --git a/contracts/perp/test/mining/PrrpMineProofGas.t.sol b/contracts/perp/test/mining/PrrpMineProofGas.t.sol
+index 6a092eb..b07dbe4 100644
+--- a/contracts/perp/test/mining/PrrpMineProofGas.t.sol
++++ b/contracts/perp/test/mining/PrrpMineProofGas.t.sol
+@@ -113,0 +114,4 @@ contract PrrpMineProofGasTest is ProofVectors {
++        // Compare direct recipient proofs at the same authorization cost. The version 2
++        // consent tests measure a signed relay proof separately.
++        proof.tipAuthorization = hex"";
++        vm.prank(proof.recipient);
+diff --git a/contracts/perp/test/mining/PrrpMineTipConsent.t.sol b/contracts/perp/test/mining/PrrpMineTipConsent.t.sol
+new file mode 100644
+index 0000000..910ffc6
+--- /dev/null
++++ b/contracts/perp/test/mining/PrrpMineTipConsent.t.sol
+@@ -0,0 +1,152 @@
++// SPDX-License-Identifier: MIT
++pragma solidity ^0.8.30;
++
++import {PrrpMine} from "../../src/mining/PrrpMine.sol";
++import {CollectionMine} from "./CollectionMine.sol";
++import {vm} from "../Vm.sol";
++import {proofVm} from "./ProofVectors.sol";
++import {miningVm} from "./MiningVm.sol";
++import {gasVm} from "./PrrpMineAdvanceGas.t.sol";
++
++contract PrrpMineTipConsentTest is CollectionMine {
++    event log_named_uint(string key, uint256 val);
++    function setUp() public {
++        _readVectors();
++        _build(T, R, B, H);
++        _openTheWorkWindowOfEpochTwo();
++    }
++
++    function testOutsiderCannotTakeTheRewardOrUseTheVictimsClaim() public {
++        PrrpMine.Proof memory theft = _published(TIP_OF_B);
++        PrrpMine.Proof memory honest = _published(TIP_OF_B);
++        honest.tip = 0;
++        honest.payee = address(0);
++        honest.tipAuthorization = hex"";
++        // The outsider computed the victim's work independently and recorded the whole reward
++        // as its tip. Both commitments are valid and recorded before the deadline.
++        theft.payee = STRANGER;
++        bytes32 stolen = keccak256(abi.encodePacked("PRRP-tip",
++            keccak256(abi.encodePacked("PERP-commit", uint256(31337), address(mine), EPOCH,
++                theft.recipient, theft.result)), theft.tip, theft.payee));
++        mine.recordCommitment(EPOCH, stolen);
++        mine.recordCommitment(EPOCH, keccak256(abi.encodePacked("PRRP-tip",
++            keccak256(abi.encodePacked("PERP-commit", uint256(31337), address(mine), EPOCH,
++                honest.recipient, honest.result)), uint256(0), address(0))));
++        vm.warp(PROOFS_OPEN);
++        vm.prank(STRANGER);
++        bytes4 reason = _refusal(theft);
++        if (reason == bytes4(0)) {
++            vm.warp(PROOFS_CLOSED);
++            mine.collect(EPOCH, theft.recipient);
++            require(mine.token().balanceOf(STRANGER) == B, "unchanged mine paid the stolen reward");
++        }
++        require(reason == bytes4(keccak256("TipNotAuthorized()")), "outsider's tip must be refused");
++        require(mine.epoch(EPOCH).count == 0, "refusal uses no claim");
++        vm.prank(honest.recipient);
++        mine.prove(honest);
++        vm.warp(PROOFS_CLOSED);
++        mine.collect(EPOCH, honest.recipient);
++        require(mine.token().balanceOf(honest.recipient) == B, "victim receives its full reward");
++        require(mine.token().balanceOf(STRANGER) == 0, "outsider receives nothing");
++    }
++
++    function testVersionTwoConsentVectorsMatchTheContract() public {
++        string memory file = vm.readFile("../../docs/specs/perp-mining-vectors/tip-consent-v2.json");
++        require(vm.parseJsonUint(file, ".interface_version") == mine.INTERFACE_VERSION(), "version 2");
++        PrrpMine.Proof memory proof;
++        proof.number = EPOCH;
++        proof.recipient = proofVm.parseJsonAddress(file, ".recipient");
++        proof.result = vm.parseJsonBytes(file, ".result");
++        proof.proofValue = vm.parseJsonBytes(file, ".proof");
++        proof.hint = uint16(vm.parseJsonUint(file, ".hint"));
++        // All vectors use the same computation; only consent and tip terms differ.
++        uint256 caseCount = vm.parseJsonUint(file, ".case_count");
++        for (uint256 i; i < caseCount; ++i) {
++            string memory at = _at("cases", i, "");
++            mine.recordCommitment(EPOCH, bytes32(vm.parseJsonBytes(file, string.concat(at, ".commitment"))));
++        }
++        vm.warp(PROOFS_OPEN);
++        for (uint256 i; i < caseCount; ++i) {
++            uint256 snapshot = miningVm.snapshotState();
++            string memory at = _at("cases", i, "");
++            proof.tip = vm.parseJsonUint(file, string.concat(at, ".tip"));
++            proof.payee = proofVm.parseJsonAddress(file, string.concat(at, ".payee"));
++            proof.tipAuthorization = vm.parseJsonBytes(file, string.concat(at, ".authorization"));
++            address sender = proofVm.parseJsonAddress(file, string.concat(at, ".submitter"));
++            vm.prank(sender);
++            bytes4 reason = _refusal(proof);
++            bool accepted = proofVm.parseJsonBool(file, string.concat(at, ".accepted"));
++            require(reason == (accepted ? bytes4(0) : PrrpMine.TipNotAuthorized.selector),
++                    vm.parseJsonString(file, string.concat(at, ".name")));
++            require(mine.epoch(EPOCH).count == (accepted ? 1 : 0), "only authorized proofs occupy a claim");
++            if (accepted) {
++                vm.warp(PROOFS_CLOSED);
++                mine.collect(EPOCH, proof.recipient);
++                require(token.balanceOf(proof.recipient) == B - proof.tip, "recipient receives the remainder");
++                address paidTo = proof.payee == address(0) ? sender : proof.payee;
++                if (proof.tip != 0) require(token.balanceOf(paidTo) == proof.tip, "signed payee receives tip");
++            }
++            require(miningVm.revertToState(snapshot), "each case starts without a claim");
++        }
++    }
++
++    function _consentedProof(uint256 index) internal view returns (PrrpMine.Proof memory proof) {
++        string memory file = vm.readFile("../../docs/specs/perp-mining-vectors/tip-consent-v2.json");
++        proof.number = EPOCH;
++        proof.recipient = proofVm.parseJsonAddress(file, ".recipient");
++        proof.result = vm.parseJsonBytes(file, ".result");
++        proof.proofValue = vm.parseJsonBytes(file, ".proof");
++        proof.hint = uint16(vm.parseJsonUint(file, ".hint"));
++        string memory at = _at("cases", index, "");
++        proof.tip = vm.parseJsonUint(file, string.concat(at, ".tip"));
++        proof.payee = proofVm.parseJsonAddress(file, string.concat(at, ".payee"));
++        proof.tipAuthorization = vm.parseJsonBytes(file, string.concat(at, ".authorization"));
++    }
++
++    function _recordConsentedProof(uint256 index) internal {
++        string memory file = vm.readFile("../../docs/specs/perp-mining-vectors/tip-consent-v2.json");
++        mine.recordCommitment(EPOCH, bytes32(vm.parseJsonBytes(file, _at("cases", index, ".commitment"))));
++    }
++
++    function testBatchRejectsUnauthorizedWorkAndStillAcceptsTheRecipientsSignedProof() public {
++        _recordConsentedProof(0);
++        PrrpMine.Proof[] memory proofs = new PrrpMine.Proof[](2);
++        proofs[0] = _consentedProof(3);
++        proofs[1] = _consentedProof(0);
++        vm.warp(PROOFS_OPEN);
++        vm.prank(STRANGER);
++        mine.proveMany(proofs);
++        require(mine.epoch(EPOCH).count == 1, "only the authorized item was verified");
++        (, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[1].recipient);
++        require(tip == proofs[1].tip && paidTo == proofs[1].payee, "the recipient authorized these terms");
++    }
++
++    function testCombinedCallHonorsConsentFromTheOriginalSender() public {
++        _recordConsentedProof(13);
++        PrrpMine.Proof memory proof = _consentedProof(13);
++        vm.warp(PROOFS_OPEN);
++        vm.prank(STRANGER);
++        mine.mine(PrrpMine.Commitment(0, bytes32(0)), proof, new PrrpMine.Collection[](0));
++        (PrrpMine.ClaimState state,, address paidTo) = mine.claim(EPOCH, proof.recipient);
++        require(state == PrrpMine.ClaimState.Verified && paidTo == STRANGER, "open tip pays original sender");
++    }
++
++    function testProofGasWithAndWithoutARecipientSignature() public {
++        _recordConsentedProof(0);
++        PrrpMine.Proof memory proof = _consentedProof(0);
++        vm.warp(PROOFS_OPEN);
++        mine.advance();
++        uint256 snapshot = miningVm.snapshotState();
++        vm.prank(STRANGER);
++        mine.prove(proof);
++        uint256 signedGas = gasVm.lastFrameGas().gasTotalUsed;
++        require(miningVm.revertToState(snapshot), "restore claim and epoch");
++        proof.tipAuthorization = hex"";
++        vm.prank(proof.recipient);
++        mine.prove(proof);
++        uint256 directGas = gasVm.lastFrameGas().gasTotalUsed;
++        emit log_named_uint("local Cancun gas, signed relay proof", signedGas);
++        emit log_named_uint("local Cancun gas, recipient proof without signature", directGas);
++        require(signedGas > directGas, "signature verification and its calldata are measured");
++    }
++}
+diff --git a/tests/browser_perp_mine.py b/tests/browser_perp_mine.py
+index 0b06f7d..77c5894 100644
+--- a/tests/browser_perp_mine.py
++++ b/tests/browser_perp_mine.py
+@@ -118 +118 @@ class Journey(TradeJourney):
+-        which holds no key here, through a relayer of the list."""
++        with its disposable recipient key authorizing the tip, through a relayer of the list."""
+@@ -122,2 +122,2 @@ class Journey(TradeJourney):
+-                          *local.SHORT)),
+-                ('commit', ('commit', *common)),
++                          '--recipient-key-file', self.recipient_key_file, *local.SHORT)),
++                ('commit', ('commit', *common, '--recipient-key-file', self.recipient_key_file)),
+@@ -658 +658 @@ def main(argv=None):
+-            wallet_address, _ = world.new_key('wallet-key', 10 ** 18)
++            wallet_address, wallet_key = world.new_key('wallet-key', 10 ** 18)
+@@ -680,0 +681 @@ def main(argv=None):
++                journey.recipient_key_file = wallet_key
+diff --git a/tests/fixtures/perp/discovery/refusal-codes-section.md b/tests/fixtures/perp/discovery/refusal-codes-section.md
+index aa87cdf..d3b561b 100644
+--- a/tests/fixtures/perp/discovery/refusal-codes-section.md
++++ b/tests/fixtures/perp/discovery/refusal-codes-section.md
+@@ -44 +44 @@ A request that passed simulation can still be refused on chain because a conditi
+-| `proof_invalid`, `already_verified`, `outside_proof_window`, `commitment_missing`, `tip_above_maximum` | Results of the check of a proof, on chain or in a simulation before sending | Nothing sent; or Sent, known |
++| `proof_invalid`, `already_verified`, `outside_proof_window`, `commitment_missing`, `tip_above_maximum`, `tip_not_authorized` | Results of the check of a proof, on chain or in a simulation before sending; a nonzero tip needs the recipient's signature or its own transaction | Nothing sent; or Sent, known |
+diff --git a/tests/test_perp_account_rebuild.py b/tests/test_perp_account_rebuild.py
+index 01e6122..9fd0c81 100644
+--- a/tests/test_perp_account_rebuild.py
++++ b/tests/test_perp_account_rebuild.py
+@@ -609 +609 @@ class VersionTest(Rebuilt):
+-                                                  '--rpc-url', history.url)), ('1', '1'))
++                                                  '--rpc-url', history.url)), ('1', '2'))
+@@ -613 +613 @@ class VersionTest(Rebuilt):
+-            ended, said, _ = history.rebuild(option, '2')
++            ended, said, _ = history.rebuild(option, '99')
+@@ -631 +631 @@ class VersionTest(Rebuilt):
+-        for built_for in (dict(exchange_interface_version=2), dict(mine_interface_version=2)):
++        for built_for in (dict(exchange_interface_version=2), dict(mine_interface_version=3)):
+diff --git a/tests/test_perp_aggregator.py b/tests/test_perp_aggregator.py
+index ab8e140..108354f 100644
+--- a/tests/test_perp_aggregator.py
++++ b/tests/test_perp_aggregator.py
+@@ -20,0 +21 @@ import unittest
++from eth_account import Account
+@@ -83 +84,11 @@ class World:
+-        """A miner that commits through `aggregators`; its recipient is an address nobody holds a key for."""
++        """Gift mining needs no key; a paid tip is consented to by its recipient before computing."""
++        recipient = address_of(f'test_perp_aggregator: the recipient of {name}')
++        extra = []
++        if terms.get('tip', 0):
++            # Public disposable fixture key, also supplied to the CLI as a private-mode file.
++            signer = Account.from_key((61000 + sum(name.encode())).to_bytes(32, 'big'))
++            recipient = signer.address
++            key_file = pathlib.Path(self.dir) / f'{name}-recipient-key'
++            key_file.write_text('0x' + signer.key.hex())
++            key_file.chmod(0o600)
++            extra = ['--recipient-key-file', str(key_file)]
+@@ -85,2 +96,2 @@ class World:
+-                      recipient=address_of(f'test_perp_aggregator: the recipient of {name}'), program=MINER,
+-                      options=through(aggregators, **terms), wei=wei)
++                      recipient=recipient, program=MINER,
++                      options=[*through(aggregators, **terms), *extra], wei=wei)
+@@ -351,0 +363,5 @@ class ThroughTheAggregatorTests(unittest.TestCase):
++    def test_paid_tips_carry_recipient_consent_in_the_proof_and_report_the_loaded_key(self):
++        for miner in (self.named, self.other):
++            self.assertIs(miner.named('mine')[0]['recipient_key_loaded'], True)
++            self.assertEqual(len(self.world.proof_of(miner)[11]), 65)
++
+diff --git a/tests/test_perp_client_journey.py b/tests/test_perp_client_journey.py
+index b1b9a3c..69a1b80 100644
+--- a/tests/test_perp_client_journey.py
++++ b/tests/test_perp_client_journey.py
+@@ -148 +148 @@ class JourneyTest(unittest.TestCase):
+-            self.assertEqual(first['interface_versions'], dict(mine=1, exchange=1, result='match'), command)
++            self.assertEqual(first['interface_versions'], dict(mine=2, exchange=1, result='match'), command)
+diff --git a/tests/test_perp_discovery_files.py b/tests/test_perp_discovery_files.py
+index a9b5ab4..efee513 100644
+--- a/tests/test_perp_discovery_files.py
++++ b/tests/test_perp_discovery_files.py
+@@ -68 +68 @@ class RefusalCodeListTest(unittest.TestCase):
+-        # 37 rows, of which the specification writes several codes in one row: 60 codes in all (counted in the
++        # 37 rows, of which the specification writes several codes in one row: 61 codes in all (counted in the
+@@ -71 +71 @@ class RefusalCodeListTest(unittest.TestCase):
+-        self.assertEqual(sum(len(codes) for codes, _, _ in self.rows), 60)
++        self.assertEqual(sum(len(codes) for codes, _, _ in self.rows), 61)
+diff --git a/tests/test_perp_discovery_files_local_chain.py b/tests/test_perp_discovery_files_local_chain.py
+index 783952d..1399da5 100644
+--- a/tests/test_perp_discovery_files_local_chain.py
++++ b/tests/test_perp_discovery_files_local_chain.py
+@@ -153 +153 @@ class FreshClientTest(unittest.TestCase):
+-        self.assertEqual(parsed['refusal-codes.json'], dict(format='prrp-refusal-codes/1', codes=60))
++        self.assertEqual(parsed['refusal-codes.json'], dict(format='prrp-refusal-codes/1', codes=61))
+@@ -158 +158 @@ class FreshClientTest(unittest.TestCase):
+-        self.assertEqual(checked['interface_versions'], dict(mine=1, exchange=1))
++        self.assertEqual(checked['interface_versions'], dict(mine=2, exchange=1))
+diff --git a/tests/test_perp_local_deployment.py b/tests/test_perp_local_deployment.py
+index 8923114..187add4 100644
+--- a/tests/test_perp_local_deployment.py
++++ b/tests/test_perp_local_deployment.py
+@@ -19,0 +20 @@ from urllib.request import ProxyHandler, build_opener
++from eth_account import Account
+@@ -20,0 +22 @@ from eth_abi import encode
++from perp_reference.mining_tip import message
+@@ -33,2 +35,4 @@ SQUARINGS, WORK_WINDOW, PROOF_WINDOW, BUDGET, ERA_LENGTH, ROUNDS = 64, 300, 200,
+-PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
+-RECIPIENT = '0x00000000000000000000000000000000000041aa'
++PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'
++# Public fixture key; the sending account remains separate.
++RECIPIENT_SIGNER = Account.from_key((62000).to_bytes(32, 'big'))
++RECIPIENT = RECIPIENT_SIGNER.address
+@@ -165 +169 @@ class DescriptorTest(OnTheLocalChain):
+-        self.assertEqual(self.descriptor['interface_versions'], {'mine': 1})
++        self.assertEqual(self.descriptor['interface_versions'], {'mine': 2})
+@@ -199 +203 @@ class RefusalTest(OnTheLocalChain):
+-                                  'INTERFACE_VERSION()(uint256)', '--rpc-url', self.url)), 1)
++                                  'INTERFACE_VERSION()(uint256)', '--rpc-url', self.url)), 2)
+@@ -201 +205 @@ class RefusalTest(OnTheLocalChain):
+-            load_pinned_deployment(self.descriptor, self.comparison(), mine_interface_version=2)
++            load_pinned_deployment(self.descriptor, self.comparison(), mine_interface_version=3)
+@@ -299 +303,2 @@ class MiningReadTest(OnTheLocalChain):
+-            bytes(32), 0, [])]))
++            bytes(32), 0, [], bytes(RECIPIENT_SIGNER.sign_message(message(
++                31337, bytes.fromhex(self.mine[2:]), 1, TIP, payee)).signature))]))
+diff --git a/tests/test_perp_local_exchange_deployment.py b/tests/test_perp_local_exchange_deployment.py
+index e3340e0..d6a2fa1 100644
+--- a/tests/test_perp_local_exchange_deployment.py
++++ b/tests/test_perp_local_exchange_deployment.py
+@@ -43 +43 @@ MINING = ['--squarings', str(SQUARINGS), '--work-window', str(WORK_WINDOW), '--p
+-PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
++PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'
+@@ -218,2 +218,2 @@ class DescriptorTest(OnTheLocalChain):
+-        self.assertEqual(self.descriptor['interface_versions'], {'mine': 1, 'exchange': 1})
+-        self.assertEqual(self.number(self.at('mine'), 'INTERFACE_VERSION()(uint256)'), 1)
++        self.assertEqual(self.descriptor['interface_versions'], {'mine': 2, 'exchange': 1})
++        self.assertEqual(self.number(self.at('mine'), 'INTERFACE_VERSION()(uint256)'), 2)
+@@ -256 +256 @@ class DescriptorTest(OnTheLocalChain):
+-        self.assertEqual(constants['mine']['INTERFACE_VERSION'], '1')
++        self.assertEqual(constants['mine']['INTERFACE_VERSION'], '2')
+@@ -369 +369 @@ class JourneyTest(OnTheLocalChain):
+-            False, bytes(32), 0, [])]))
++            False, bytes(32), 0, [], b'')]))
+diff --git a/tests/test_perp_miner_local_chain.py b/tests/test_perp_miner_local_chain.py
+index 6a68a45..cdf7629 100644
+--- a/tests/test_perp_miner_local_chain.py
++++ b/tests/test_perp_miner_local_chain.py
+@@ -256,2 +256,2 @@ class VersionTests(LocalChainCase):
+-        other = address_of('a mine that answers every call with the number 2')
+-        world.chain.place_code(other, '0x600260005260206000f3')     # MSTORE 2 at 0, RETURN 32 bytes
++        other = address_of('a mine that answers every call with the number 3')
++        world.chain.place_code(other, '0x600360005260206000f3')     # MSTORE 3 at 0, RETURN 32 bytes
+@@ -263 +263 @@ class VersionTests(LocalChainCase):
+-                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 2, 1))
++                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 3, 2))
+diff --git a/tests/test_perp_mining_client.py b/tests/test_perp_mining_client.py
+index 3728b05..6b1b381 100644
+--- a/tests/test_perp_mining_client.py
++++ b/tests/test_perp_mining_client.py
+@@ -89,0 +90,7 @@ class JourneyTest(unittest.TestCase):
++    def test_a_paid_miner_without_the_recipient_key_refuses_before_computing(self):
++        status, printed = step('without_key', 'mine')
++        self.assertNotEqual(status, 0)
++        self.assertEqual(printed[-1]['code'], 'tip_not_authorized')
++        self.assertFalse((world.directory / 'no-key-saved-values').exists())
++        self.assertFalse(any(row['step'] in ('base', 'result', 'computed') for row in printed))
++
+diff --git a/tests/test_perp_mining_consent_fixtures.py b/tests/test_perp_mining_consent_fixtures.py
+new file mode 100644
+index 0000000..bf45d96
+--- /dev/null
++++ b/tests/test_perp_mining_consent_fixtures.py
+@@ -0,0 +1,72 @@
++"""Version 2 fixtures exercise the same mining rules with actual recipient consent."""
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import unittest
++
++from eth_account import Account
++from perp_reference import mining, mining_tip, vectors
++
++ROOT = Path(__file__).resolve().parents[1]
++FIXTURES = ROOT / 'contracts/perp/test/fixtures'
++
++
++class ConsentFixtureTest(unittest.TestCase):
++    def test_the_previous_inputs_remain_byte_for_byte_intact(self):
++        # Recorded on c538765, before version 2 inputs were added.
++        recorded = {
++            'prrp_collection_test_proofs.json': 'd3b578a185a094e156d2150062b502e86659eb9e4315e6f4599e48880a46bfaa',
++            'prrp_many_items_gas_test_proofs.json': '6475dfd20e454acc4de1883ab75f12a9390fcd4629972a5bd696173e8b8d0711',
++            'prrp_mine_entry_test_proofs.json': '4b50f4dadb3e725eb6118faba3ba9c43e863061d110f587aa6924b78dda81990',
++            'prrp_claims_history_test_proofs.json': '2687cf00411f682d5dd6600dcb9d5ee4560effd84b0512a1a0fca6e120bae1cc',
++            'prrp_public_modulus_test_proof.json': '7df19ad85709eb97582576be8f2ec5680ceeb69f13429fa7b313d5504d074e16',
++        }
++        for name, expected in recorded.items():
++            with self.subTest(name=name):
++                self.assertEqual(hashlib.sha256((FIXTURES / name).read_bytes()).hexdigest(), expected)
++
++    def test_every_renewed_input_is_reproduced_by_its_builder(self):
++        result = subprocess.run([sys.executable, '-B', str(ROOT / 'scripts/perp_consent_test_proofs.py'), 'check'],
++                                cwd=ROOT, capture_output=True, text=True)
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        records = [json.loads(line) for line in result.stdout.splitlines()]
++        self.assertEqual(len(records), 6)
++        self.assertTrue(all(record['reproduced'] for record in records))
++
++    def test_the_tip_vectors_use_real_recipient_signatures_and_keep_their_refusal_reasons(self):
++        data = json.loads((FIXTURES / 'prrp_tip_test_proofs_consent_v2.json').read_text())
++        self.assertEqual(data['interface_version'], 2)
++        raw = lambda value: bytes.fromhex(value[2:])
++        accounts = {who: Account.from_key(key.to_bytes(32, 'big'))
++                    for who, key in zip(data['test_key_recipients'], data['test_key_numbers'])}
++        mine = mining.Mine(data['chain_id'], raw(data['contract']), vectors.load_modulus()[0],
++                           int(data['mine']['T']), data['mine']['R'], int(data['mine']['B']))
++        for case in data['proofs']:
++            with self.subTest(case=case['name']):
++                records = mining.Records(mine, data['epoch'])
++                for commitment in case['recorded']['direct']:
++                    records.record_direct(raw(commitment))
++                for root in case['recorded']['roots']:
++                    records.record_root(raw(root))
++                tip, payee = int(case['tip']), raw(case['payee'])
++                signature = b'' if tip == 0 else bytes(accounts[case['recipient']].sign_message(
++                    mining_tip.message(mine.chain_id, mine.address, data['epoch'], tip, payee)).signature)
++                membership = {}
++                if case['membership']['kind'] == 'root':
++                    membership = dict(root=raw(case['membership']['root']), position=case['membership']['position'],
++                                      path=[raw(node) for node in case['membership']['path']])
++                try:
++                    mining.check_proof(mine, data['epoch'], raw(data['seed']), records, raw(case['recipient']),
++                                       raw(case['y']), raw(case['pi']), case['hint'], tip, payee,
++                                       tip_authorization=signature, **membership)
++                except mining.Refused as refused:
++                    self.assertFalse(case['accepted'])
++                    self.assertEqual(refused.reason, case['refused'])
++                else:
++                    self.assertTrue(case['accepted'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_perp_mining_tip_consent.py b/tests/test_perp_mining_tip_consent.py
+new file mode 100644
+index 0000000..b09f213
+--- /dev/null
++++ b/tests/test_perp_mining_tip_consent.py
+@@ -0,0 +1,70 @@
++"""Recipient consent is checked before a mining proof can consume a claim."""
++import json
++from pathlib import Path
++import unittest
++
++from perp_reference import mining
++from eth_account import Account
++from perp_miner import mine_epoch
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class MinerConsentTest(unittest.TestCase):
++    def test_paid_terms_need_the_recipients_key_and_gifts_need_none(self):
++        recipient = Account.from_key((258).to_bytes(32, 'big'))
++        outsider = Account.from_key((259).to_bytes(32, 'big'))
++        terms = dict(chain_id=31337, mine='0x' + 'ab' * 20, epoch=2, tip=1,
++                     payee=outsider.address, recipient=recipient.address)
++        for signer in (None, outsider):
++            with self.subTest(signer=signer is None):
++                with self.assertRaises(mine_epoch.Refused) as refusal:
++                    mine_epoch.authorize_tip(**terms, signer=signer)
++                self.assertEqual(refusal.exception.fields['code'], 'tip_not_authorized')
++        self.assertEqual(mine_epoch.authorize_tip(**dict(terms, tip=0), signer=None), b'')
++        authorization = mine_epoch.authorize_tip(**terms, signer=recipient)
++        from perp_reference.mining_tip import authorized
++        self.assertTrue(authorized(31337, bytes.fromhex(terms['mine'][2:]), 2, 1,
++                                   bytes.fromhex(outsider.address[2:]), bytes.fromhex(recipient.address[2:]),
++                                   signature=authorization))
++
++
++class RecipientConsentTest(unittest.TestCase):
++    def test_version_two_vectors_agree_with_the_reference_model(self):
++        raw = lambda text: bytes.fromhex(text[2:])
++        data = json.loads((ROOT / 'docs/specs/perp-mining-vectors/tip-consent-v2.json').read_text())
++        self.assertEqual(data['interface_version'], 2)
++        mine = mining.Mine(data['chain_id'], raw(data['mine']), int(data['modulus'], 16),
++                           data['squarings'], data['rounds'], int(data['budget']))
++        for case in data['cases']:
++            with self.subTest(case['name']):
++                records = mining.Records(mine, data['epoch'])
++                records.record_direct(raw(case['commitment']))
++                try:
++                    mining.check_proof(mine, data['epoch'], raw(data['seed']), records, raw(data['recipient']),
++                                       raw(data['result']), raw(data['proof']), data['hint'], int(case['tip']),
++                                       raw(case['payee']), submitter=raw(case['submitter']),
++                                       tip_authorization=raw(case['authorization']))
++                except mining.Refused as refused:
++                    self.assertEqual(refused.reason, case['refused'])
++                    self.assertFalse(case['accepted'])
++                else:
++                    self.assertTrue(case['accepted'])
++
++    def test_work_for_someone_else_does_not_authorize_taking_their_reward(self):
++        vectors = json.loads((ROOT / 'docs/specs/perp-mining-vectors/tip-vectors.json').read_text())
++        case = next(case for case in vectors['proofs'] if case['name'] == 'tip-of-B')
++        raw = lambda text: bytes.fromhex(text[2:])
++        modulus = json.loads((ROOT / 'contracts/perp/test/fixtures/test_modulus.json').read_text())
++        mine = mining.Mine(vectors['chain_id'], raw(vectors['contract']), int(modulus['n'], 16),
++                           int(vectors['mine']['T']), vectors['mine']['R'], int(vectors['mine']['B']))
++        records = mining.Records(mine, vectors['epoch'])
++        records.record_direct(raw(case['commitment']['c']))
++        with self.assertRaises(mining.Refused) as refusal:
++            mining.check_proof(mine, vectors['epoch'], raw(vectors['seed']), records, raw(case['recipient']),
++                               raw(case['y']), raw(case['pi']), case['hint'], int(case['tip']), raw(case['payee']))
++        self.assertEqual(refusal.exception.reason, 'tip_not_authorized')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_perp_mirror_stopped.py b/tests/test_perp_mirror_stopped.py
+index 5f936d6..f2e0926 100644
+--- a/tests/test_perp_mirror_stopped.py
++++ b/tests/test_perp_mirror_stopped.py
+@@ -127 +127,2 @@ class EveryCommandStillCompletesTest(unittest.TestCase):
+-        # ask more than it offers, is told so (1).
++        # ask more than it offers, is told so (1). A paid miner without the recipient's key is
++        # refused before computing as well (ticket 258's `without_key` scene).
+@@ -131 +132 @@ class EveryCommandStillCompletesTest(unittest.TestCase):
+-            + [('mining', 'mine', 1), ('mining', 'commit', 1), ('mining', 'deposit', 1)]), failed)
++            + [('mining', 'mine', 1)] * 2 + [('mining', 'commit', 1), ('mining', 'deposit', 1)]), failed)
+diff --git a/tests/test_perp_relayer.py b/tests/test_perp_relayer.py
+index 4d55a60..f275ac4 100644
+--- a/tests/test_perp_relayer.py
++++ b/tests/test_perp_relayer.py
+@@ -182 +182 @@ class StartTest(OnTheLocalChain):
+-        self.assertEqual(terms['interface_versions'], dict(mine=1, exchange=1))
++        self.assertEqual(terms['interface_versions'], dict(mine=2, exchange=1))
+@@ -201 +201 @@ class StartTest(OnTheLocalChain):
+-                    return '0x' + (2).to_bytes(32, 'big').hex()
++                    return '0x' + (99).to_bytes(32, 'big').hex()
+@@ -216 +216 @@ class StartTest(OnTheLocalChain):
+-                    self.assertEqual(refused['built_for'], dict(mine=1, exchange=1))
++                    self.assertEqual(refused['built_for'], dict(mine=2, exchange=1))
+@@ -222 +222 @@ class StartTest(OnTheLocalChain):
+-            self.assertEqual(relayer.terms()['interface_versions'], dict(mine=1, exchange=1))
++            self.assertEqual(relayer.terms()['interface_versions'], dict(mine=2, exchange=1))
+@@ -228 +228,2 @@ class NoGasTokenTest(OnTheLocalChain):
+-        account, tip = world.user().address.lower(), 20 * PRRP
++        user = world.user()
++        account, tip = user.address.lower(), 20 * PRRP
+@@ -230 +231 @@ class NoGasTokenTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, account, tip, address)
++        commitment, proof = world.work(number, seed, account, tip, address, signer=user)
+@@ -390 +391,2 @@ class DeclinedAndLimitsTest(OnTheLocalChain):
+-        account = world.user().address.lower()
++        user = world.user()
++        account = user.address.lower()
+@@ -392 +394 @@ class DeclinedAndLimitsTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, account, PRRP - 1, address)
++        commitment, proof = world.work(number, seed, account, PRRP - 1, address, signer=user)
+@@ -432 +434 @@ class DeclinedAndLimitsTest(OnTheLocalChain):
+-        commitment, _ = world.work(number, seed, user.address.lower(), 2 * PRRP, address)
++        commitment, _ = world.work(number, seed, user.address.lower(), 2 * PRRP, address, signer=user)
+@@ -821 +823 @@ class RestartTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, account, tip, address)
++        commitment, proof = world.work(number, seed, account, tip, address, signer=user)
+@@ -868,0 +871,12 @@ class ProofTest(OnTheLocalChain):
++    def test_a_paid_proof_without_recipient_consent_is_not_sent_or_counted(self):
++        relayer, address, _, _ = self.start(world.policy())
++        user = world.user()
++        account = user.address.lower()
++        number, seed = world.fresh_epoch()
++        commitment, proof = world.work(number, seed, account, 20 * PRRP, address, signer=user)
++        self.assertEqual(relayer.commit(commitment)['code'], 'executed')
++        world.end_work_window()
++        proof.pop('tip_authorization')
++        self.assert_nothing_sent(relayer.prove(proof), 'tip_not_authorized', address, sent=1)
++        self.assertEqual(world.claim(number, account)[0], 0)
++
+@@ -871 +885,2 @@ class ProofTest(OnTheLocalChain):
+-        account, tip = world.user().address.lower(), 20 * PRRP
++        user = world.user()
++        account, tip = user.address.lower(), 20 * PRRP
+@@ -874 +889 @@ class ProofTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, account, tip, world.market_mover)
++        commitment, proof = world.work(number, seed, account, tip, world.market_mover, signer=user)
+@@ -881,2 +896,2 @@ class ProofTest(OnTheLocalChain):
+-        # Stated as paying the relayer: no commitment with those terms is recorded, which the simulation shows.
+-        self.assert_nothing_sent(relayer.prove(dict(proof, payee=address)), 'commitment_missing', address)
++        # Retargeting invalidates the recipient's authorization before the commitment check.
++        self.assert_nothing_sent(relayer.prove(dict(proof, payee=address)), 'tip_not_authorized', address)
+@@ -890 +905,2 @@ class ProofTest(OnTheLocalChain):
+-        account, tip = world.user().address.lower(), 20 * PRRP
++        user = world.user()
++        account, tip = user.address.lower(), 20 * PRRP
+@@ -892 +908 @@ class ProofTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, account, tip, address)
++        commitment, proof = world.work(number, seed, account, tip, address, signer=user)
+@@ -897,2 +913,2 @@ class ProofTest(OnTheLocalChain):
+-                                                      'bytes32,uint256,bytes32[]))') + encode(
+-            ['(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'],
++                                                      'bytes32,uint256,bytes32[],bytes))') + encode(
++            ['(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'],
+@@ -900 +916 @@ class ProofTest(OnTheLocalChain):
+-              tip, address, False, bytes(32), 0, [])]))
++              tip, address, False, bytes(32), 0, [], bytes.fromhex(proof['tip_authorization'][2:]))]))
+@@ -933 +949 @@ class OperatorListsTest(OnTheLocalChain):
+-        commitment, proof = world.work(number, seed, miner.address.lower(), 20 * PRRP, address)
++        commitment, proof = world.work(number, seed, miner.address.lower(), 20 * PRRP, address, signer=miner)
+diff --git a/tests/test_perp_release_checklist.py b/tests/test_perp_release_checklist.py
+index 27f8cac..5853dc8 100644
+--- a/tests/test_perp_release_checklist.py
++++ b/tests/test_perp_release_checklist.py
+@@ -37 +37 @@ VECTORS = ['docs/specs/perp-mining-vectors/vectors.json', 'docs/specs/perp-minin
+-STAND_IN_RELAYER = dict(version='0.0.0-stand-in', built_for=dict(mine=1, exchange=1))
++STAND_IN_RELAYER = dict(version='0.0.0-stand-in', built_for=dict(mine=2, exchange=1))
+@@ -186 +186 @@ class MissingLineTests(unittest.TestCase):
+-        recorded['interface_versions']['mine'] = 2
++        recorded['interface_versions']['mine'] = 3
+@@ -192 +192 @@ class MissingLineTests(unittest.TestCase):
+-        self.assertEqual(lines[MANIFEST_LINE].reasons, ['interface_versions.mine: recorded 2, built 1'])
++        self.assertEqual(lines[MANIFEST_LINE].reasons, ['interface_versions.mine: recorded 3, built 2'])
+diff --git a/tests/test_perp_release_manifest.py b/tests/test_perp_release_manifest.py
+index 6da8656..c90805a 100644
+--- a/tests/test_perp_release_manifest.py
++++ b/tests/test_perp_release_manifest.py
+@@ -31,0 +32 @@ VECTORS = ['docs/specs/perp-mining-vectors/vectors.json', 'docs/specs/perp-minin
++           'docs/specs/perp-mining-vectors/tip-consent-v2.json',
+@@ -35 +36 @@ VECTORS = ['docs/specs/perp-mining-vectors/vectors.json', 'docs/specs/perp-minin
+-STAND_IN_RELAYER = dict(version='0.0.0-stand-in', built_for=dict(mine=1, exchange=1))
++STAND_IN_RELAYER = dict(version='0.0.0-stand-in', built_for=dict(mine=2, exchange=1))
+@@ -104 +105 @@ class ManifestTests(unittest.TestCase):
+-        self.assertEqual(answered, dict(mine=1, exchange=1))
++        self.assertEqual(answered, dict(mine=2, exchange=1))
+@@ -108 +109 @@ class ManifestTests(unittest.TestCase):
+-        self.assertEqual(build_manifest(mining, build)['interface_versions'], dict(mine=1, exchange=None))
++        self.assertEqual(build_manifest(mining, build)['interface_versions'], dict(mine=2, exchange=None))
+@@ -119 +120 @@ class ManifestTests(unittest.TestCase):
+-        self.assertEqual(self.manifest['programs']['miner'], dict(version=stated['version'], built_for=dict(mine=1)))
++        self.assertEqual(self.manifest['programs']['miner'], dict(version=stated['version'], built_for=dict(mine=2)))
+@@ -121 +122 @@ class ManifestTests(unittest.TestCase):
+-                         dict(version='0.1.0', built_for=dict(mine=1, exchange=1)))
++                         dict(version='0.1.0', built_for=dict(mine=2, exchange=1)))
+@@ -134 +135 @@ class ManifestTests(unittest.TestCase):
+-        programs['miner'] = dict(programs['miner'], built_for=dict(mine=2))
++        programs['miner'] = dict(programs['miner'], built_for=dict(mine=3))
+@@ -136 +137 @@ class ManifestTests(unittest.TestCase):
+-                         ['the miner is built for version 2 of the mine\'s interface; the built mine has version 1'])
++                         ['the miner is built for version 3 of the mine\'s interface; the built mine has version 2'])
+@@ -162 +163 @@ class DifferenceTests(unittest.TestCase):
+-            'interface_versions.mine': lambda m: m['interface_versions'].update(mine=2),
++            'interface_versions.mine': lambda m: m['interface_versions'].update(mine=3),
+@@ -168 +169 @@ class DifferenceTests(unittest.TestCase):
+-            'programs.miner.built_for.mine': lambda m: m['programs']['miner']['built_for'].update(mine=2),
++            'programs.miner.built_for.mine': lambda m: m['programs']['miner']['built_for'].update(mine=3),
+@@ -203 +204 @@ class CommandTests(unittest.TestCase):
+-        recorded['interface_versions']['mine'] = 2
++        recorded['interface_versions']['mine'] = 3
+@@ -207 +208 @@ class CommandTests(unittest.TestCase):
+-        self.assertIn('interface_versions.mine: recorded 2, built 1', checked.stdout)
++        self.assertIn('interface_versions.mine: recorded 3, built 2', checked.stdout)
+diff --git a/tests/test_perp_tip_reference.py b/tests/test_perp_tip_reference.py
+index 191e42f..ee06f26 100644
+--- a/tests/test_perp_tip_reference.py
++++ b/tests/test_perp_tip_reference.py
+@@ -108 +108,2 @@ def submit(mine, proof, records, tip, payee, recipient=RECIPIENT, y=None, pi=Non
+-                              big(proof.proof) if pi is None else pi, proof.hint, tip, payee, **membership)
++                              big(proof.proof) if pi is None else pi, proof.hint, tip, payee,
++                              submitter=recipient, **membership)
+@@ -426 +427,2 @@ class PublishedTipVectorTests(unittest.TestCase):
+-                                  int(entry['tip']), raw(entry['payee']), **membership)
++                                  int(entry['tip']), raw(entry['payee']), submitter=raw(entry['recipient']),
++                                  **membership)
