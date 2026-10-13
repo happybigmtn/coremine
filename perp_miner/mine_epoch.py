@@ -159,7 +159,7 @@ class Run:
             raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
         if int(self.account.address, 16) == int(self.recipient, 16):
-            raise Refused('invalid_field', 'the sending key is the recipient\'s: the recipient\'s key is never loaded',
+            raise Refused('invalid_field', 'the sending key is the recipient\'s: use a separate key to pay for transactions',
                           field='sending-key-file')
         try:
             self.comparison = EndpointComparison(self.settings)
@@ -427,7 +427,7 @@ class Run:
         self.token = token
         say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
             recipient=self.recipient, sender=self.account.address, endpoints=len(self.rpcs),
-            answers=self.comparison.label, recipient_key_loaded=False)
+            answers=self.comparison.label, recipient_key_loaded=getattr(self, 'recipient_signer', None) is not None)
 
     def epoch(self):
         # An epoch to work in: started and seeded by whoever does it first, this miner included.

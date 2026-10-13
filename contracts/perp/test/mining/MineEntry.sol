@@ -14,8 +14,8 @@ import {ManyItems} from "./ManyItems.sol";
 /// events.
 ///
 /// The claims of epoch 2 and the proofs for epoch 3 come from
-/// `test/fixtures/prrp_mine_entry_test_proofs.json`, written by the reference model
-/// (`scripts/perp_mine_entry_test_proofs.py`). The seed of epoch 3 depends on everything recorded
+/// `test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json`, written by the reference model
+/// (`scripts/perp_consent_test_proofs.py`). The seed of epoch 3 depends on everything recorded
 /// in epoch 2, so the file fixes that history and `_reachEpochThree` replays it: epoch 1 as the
 /// published vectors record it, the file's commitments recorded directly in epoch 2, in order,
 /// and nothing else, and epoch 3 started in a block with the file's hash. The mine is held to

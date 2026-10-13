@@ -18,7 +18,7 @@ ShortProofsVm constant shortProofsVm = ShortProofsVm(address(uint160(uint256(kec
 
 /// @notice Test only. A thousand proofs of short computations (16 squarings, 8 primality rounds)
 /// for epoch 2 of the mine at the vectors' address, written by the reference model
-/// (`scripts/perp_collection_test_proofs.py`). They give an epoch as many verified claims as a
+/// (`scripts/perp_consent_test_proofs.py`). They give an epoch as many verified claims as a
 /// test needs; the published vectors hold proofs for four recipients only. The honest proof
 /// value of so short a computation is one.
 ///

@@ -34,8 +34,8 @@ SettingsVm constant settingsVm = SettingsVm(address(uint160(uint256(keccak256("h
 /// does at Cancun, the built-in modular exponentiation included. It is not a measurement taken
 /// on HyperEVM, and it says nothing of Elysium, where the built-in operation costs six times as
 /// much. The mine has 64 primality rounds, as planned. The proofs are those of
-/// `test/fixtures/prrp_many_items_gas_test_proofs.json`, written by the reference model
-/// (`scripts/perp_many_items_gas_test_proofs.py`): computations of 1,000 squarings on the test
+/// `test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json`, written by the reference model
+/// (`scripts/perp_consent_test_proofs.py`): computations of 1,000 squarings on the test
 /// modulus, chosen so that both exponents of every proof have all 256 bits. The built-in
 /// operation is priced by the size of its numbers, so no proof on a modulus of this size costs
 /// more to check, however long its computation. The thousand short proofs of the collection

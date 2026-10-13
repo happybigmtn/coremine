@@ -12,7 +12,7 @@ import {gasVm} from "./PrrpMineAdvanceGas.t.sol";
 
 /// @notice Test only. A history of 106 epochs of the mine at the vectors' address, with verified
 /// claims in the first 104, written by the reference model
-/// (`scripts/perp_claims_history_test_proofs.py`, which says who claims in which epoch and with
+/// (`scripts/perp_consent_test_proofs.py`, which says who claims in which epoch and with
 /// what tip). A test replays it: every epoch is started in a block with the hash the file gives,
 /// its commitments are recorded in the file's order, its claims are proved in its proof window
 /// by `RELAYER`, and once it is final the rewards the file marks as collected are collected by

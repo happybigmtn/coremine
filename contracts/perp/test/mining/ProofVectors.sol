@@ -15,6 +15,7 @@ interface ProofVm {
     function copyStorage(address from, address to) external;
     function parseJsonAddressArray(string calldata json, string calldata key) external pure returns (address[] memory);
     function parseJsonUintArray(string calldata json, string calldata key) external pure returns (uint256[] memory);
+    function parseJsonBool(string calldata json, string calldata key) external pure returns (bool);
     function addr(uint256 testKey) external pure returns (address);
     function sign(uint256 testKey, bytes32 digest) external pure returns (uint8 v, bytes32 r, bytes32 s);
 }

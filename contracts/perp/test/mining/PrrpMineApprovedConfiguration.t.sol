@@ -118,11 +118,11 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
 /// Where the expected values come from. `B`, `W`, `P`, `H`, `R`, the hint width and the longest
 /// path are the constants of `token-and-mining.md`, section 6. The modulus is the RSA-2048
 /// challenge number as the research archived it, read from
-/// `test/fixtures/prrp_public_modulus_test_proof.json`, and its identifier is `cast keccak` of
+/// `test/fixtures/prrp_public_modulus_test_proof_consent_v2.json`, and its identifier is `cast keccak` of
 /// its 256 bytes. Each fingerprint is `cast keccak` of `cast abi-encode` of the values in the
 /// order the specification lists them. No fingerprint is computed here the way a contract
 /// computes it. The proof on the real modulus is the reference model's
-/// (`scripts/perp_public_modulus_test_proof.py`).
+/// (`scripts/perp_consent_test_proofs.py`).
 contract PrrpMineApprovedConfigurationTest {
     event log_named_uint(string key, uint256 val);
     event log_named_bytes32(string key, bytes32 val);

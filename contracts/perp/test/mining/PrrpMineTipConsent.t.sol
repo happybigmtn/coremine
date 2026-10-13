@@ -60,12 +60,13 @@ contract PrrpMineTipConsentTest is CollectionMine {
         proof.proofValue = vm.parseJsonBytes(file, ".proof");
         proof.hint = uint16(vm.parseJsonUint(file, ".hint"));
         // All vectors use the same computation; only consent and tip terms differ.
-        for (uint256 i; i < 14; ++i) {
+        uint256 caseCount = vm.parseJsonUint(file, ".case_count");
+        for (uint256 i; i < caseCount; ++i) {
             string memory at = _at("cases", i, "");
             mine.recordCommitment(EPOCH, bytes32(vm.parseJsonBytes(file, string.concat(at, ".commitment"))));
         }
         vm.warp(PROOFS_OPEN);
-        for (uint256 i; i < 14; ++i) {
+        for (uint256 i; i < caseCount; ++i) {
             uint256 snapshot = miningVm.snapshotState();
             string memory at = _at("cases", i, "");
             proof.tip = vm.parseJsonUint(file, string.concat(at, ".tip"));
@@ -74,7 +75,7 @@ contract PrrpMineTipConsentTest is CollectionMine {
             address sender = proofVm.parseJsonAddress(file, string.concat(at, ".submitter"));
             vm.prank(sender);
             bytes4 reason = _refusal(proof);
-            bool accepted = i < 3 || i == 13;
+            bool accepted = proofVm.parseJsonBool(file, string.concat(at, ".accepted"));
             require(reason == (accepted ? bytes4(0) : PrrpMine.TipNotAuthorized.selector),
                     vm.parseJsonString(file, string.concat(at, ".name")));
             require(mine.epoch(EPOCH).count == (accepted ? 1 : 0), "only authorized proofs occupy a claim");

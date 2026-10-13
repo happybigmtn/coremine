@@ -193,7 +193,7 @@ Checked by a local-chain script that reads this output and the chain:
 
     python -B perp_miner/mine_through_aggregator.py --settings <chain settings file> --mine 0x<mine> \
         --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \
-        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units>] [--payee 0x<address>] \
+        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units> --recipient-key-file <file>] [--payee 0x<address>] \
         [--fallback-cutoff-seconds 300]
 
 `mine_through_aggregator.py` is `mine_epoch.py` with one step changed: the commitment is handed to an aggregator,
@@ -226,7 +226,10 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   would do, looks again at every block, and ends with `refused` and the same fields if the deadline passes.
 - **Aggregators in order.** `--aggregator` may be given several times. The commitment goes to the first that
   takes it; the others are tried when one refuses or does not answer, and again at the fallback cutoff.
-- **The tip.** `--tip` is offered out of the reward; the default is none. Without `--payee`, a tip above zero
+- **The tip.** `--tip` is offered out of the reward; the default is none. A positive tip needs
+  `--recipient-key-file`, read with the same private-file checks as the sending key, and a key matching
+  the recipient. The miner signs the chain number, mine, epoch, tip and payee before starting computation.
+  A missing or different recipient key refuses with `tip_not_authorized`; a zero tip needs no key. Without `--payee`, a tip above zero
   names the payee the first aggregator that answers publishes. An aggregator is paid only when a miner names it,
   and its terms say whether it requires that. The tip is paid at collection, up to the whole reward.
 - **Before it computes** the miner prints one `relayer` step for each aggregator: its address, its terms as the

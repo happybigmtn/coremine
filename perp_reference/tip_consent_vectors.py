@@ -52,7 +52,7 @@ def build():
                 modulus=hx(mining.value(mine.modulus)), squarings=mine.squarings, rounds=mine.rounds,
                 budget=str(mine.first_budget), recipient=hx(recipient), result=hx(mining.value(proof.result)),
                 proof=hx(mining.value(proof.proof)), hint=proof.hint,
-                authorization_digest=hx(mining_tip.digest(**terms)), cases=cases)
+                authorization_digest=hx(mining_tip.digest(**terms)), case_count=len(cases), cases=cases)
 
 
 def render():
