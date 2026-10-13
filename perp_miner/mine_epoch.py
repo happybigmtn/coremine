@@ -137,10 +137,13 @@ class Run:
                           'on a local chain on this machine and on no other', field='settings')
         self.mine = self.address('mine', args.mine)
         self.recipient = self.address('recipient', args.recipient)
+        # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
+        # no symbolic link followed.
+        from scripts.run_consumer_agent import ClientError, external_signer
         try:
-            self.account = Account.from_key(Path(args.sending_key_file).read_text().strip())
-        except (OSError, ValueError) as error:
-            raise Refused('invalid_field', f'the sending key file cannot be used: {type(error).__name__}',
+            self.account = external_signer(args.sending_key_file)
+        except ClientError as error:
+            raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
         if int(self.account.address, 16) == int(self.recipient, 16):
             raise Refused('invalid_field', 'the sending key is the recipient\'s: the recipient\'s key is never loaded',
@@ -464,7 +467,7 @@ class Run:
                          try_again_at=proof_deadline)
             self.pause()
         receipt = self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
-        paid = [decode(['uint256', 'uint256', 'address', 'address'], bytes.fromhex(log['data'][2:]))[1]
+        paid = [decode(['uint256', 'uint256', 'address'], bytes.fromhex(log['data'][2:]))[1]
                 for log in (receipt or {}).get('logs', ()) if bytes.fromhex(log['topics'][0][2:]) == COLLECTED]
         (state, _, _), (balance,) = self.read([
             ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],

@@ -1,0 +1,11 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -946,7 +946,7 @@
+         uint256 paid = tip < reward ? tip : reward;
+         address paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
+         if (reward != paid) token.mint(recipient, reward - paid);
+-        if (paid != 0) token.mint(paidTo, paid);
++        if (paid != 0) try token.mint(paidTo, paid) {} catch {}
+         emit Collected(number, recipient, reward - paid, paid, paidTo, caller);
+     }
+ 

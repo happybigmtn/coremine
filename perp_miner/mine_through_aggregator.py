@@ -122,6 +122,12 @@ class Relayed(Run):
         """Read the terms of every aggregator and say, before anything is computed, which will be used, on what
         terms, and what tip is offered to whom."""
         super().begin()
+        # The tip is hashed into the commitment and the mine refuses a proof whose tip is above its maximum, so
+        # a tip above it is refused here, before anything is computed for a commitment that cannot be proved.
+        most, = self.call('maxTip()', returns=['uint256'])
+        if self.tip > most:
+            raise Refused('tip_above_maximum', f'the mine takes no tip above {most}; the tip is {self.tip}',
+                          field='tip', tip=str(self.tip), max_tip=str(most))
         answers = [(url, ask(url, '/terms')) for url in self.args.aggregator]
         stated = {}
         for url, terms in answers:

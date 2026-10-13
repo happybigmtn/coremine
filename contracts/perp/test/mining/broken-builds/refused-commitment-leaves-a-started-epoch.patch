@@ -1,0 +1,10 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -1359,6 +1359,7 @@
+         returns (bool added, bytes32 digest)
+     {
+         _advance();
++        if (number == latestEpoch && _epochs[number].seed == bytes32(0)) return (false, bytes32(0));
+         return _recordAfterAdvance(number, recorded, kind, value);
+     }
+ 

@@ -1,0 +1,11 @@
+--- a/src/mining/PrrpMine.sol
++++ b/src/mining/PrrpMine.sol
+@@ -1003,7 +1003,7 @@
+         uint256 number = proof.number;
+         bytes32 fingerprint =
+             keccak256(abi.encodePacked("PERP-commit", block.chainid, address(this), number, proof.recipient, y));
+-        bytes32 commitment = keccak256(abi.encodePacked("PRRP-tip", fingerprint, proof.tip, proof.payee));
++        bytes32 commitment = fingerprint;
+         if (proof.underRoot) {
+             (bool readable, bytes32 root) = _rootOfPath(commitment, proof.position, proof.path);
+             if (readable && root == proof.root && _roots[number][root]) return;

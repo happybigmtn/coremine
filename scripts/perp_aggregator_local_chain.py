@@ -4,8 +4,9 @@
 Loopback only, on top of `scripts/perp_miner_local_chain.py`: the Anvil is started here on a free port and
 stopped here, every key is made here from random bytes for one run, and every aggregator is a process started
 here on a free loopback port and stopped here. The mine is the test contract `MineWithALeavesLimit`, the mine
-over a chain layer that declares a largest list for `recordLeaves`: HyperEVM's own layer leaves that figure
-unset until it is measured on the chain, so its build refuses every list.
+over a chain layer that declares a largest list for `recordLeaves`: HyperEVM's own layer left that figure
+unset when this was written, so its build refused every list. Ticket 67 has since set it, at 2,500; the test
+contract, with its 4,096, is kept here.
 
     python -B scripts/perp_aggregator_local_chain.py    # two miners commit through one aggregator; a report
 

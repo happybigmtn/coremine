@@ -172,12 +172,13 @@ abstract contract CollectionMine is ProofVectors {
             if (logs[i].emitter == address(token)) creations++;
             if (logs[i].topics[0] != COLLECTED) continue;
             found++;
-            require(logs[i].emitter == address(mine) && logs[i].topics.length == 3, "the mine's event");
+            require(logs[i].emitter == address(mine) && logs[i].topics.length == 4, "the mine's event");
             require(logs[i].topics[1] == bytes32(number), "Collected names the epoch");
             require(logs[i].topics[2] == bytes32(uint256(uint160(recipient))), "the recipient");
+            require(logs[i].topics[3] == bytes32(uint256(uint160(paidTo))), "the address paid");
             require(
-                keccak256(logs[i].data) == keccak256(abi.encode(toRecipient, tipPaid, paidTo, caller)),
-                "the amount to the recipient, the tip paid, the address paid and the caller"
+                keccak256(logs[i].data) == keccak256(abi.encode(toRecipient, tipPaid, caller)),
+                "the amount to the recipient, the tip paid and the caller"
             );
         }
         require(found == 1, "Collected is emitted once");

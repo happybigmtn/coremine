@@ -13,7 +13,9 @@
 # Two settings follow the chain for the tests alone and reach no contract under src/:
 # `prrp-chain-facts/` names the directory that tells a test the public chain number of the build
 # it runs in, and `no_match_path` leaves out the test files that are statements about the other
-# chain's layer.
+# chain's layer. HyperEVM's are test/chains/HyperEvmChainLayer.t.sol and everything under
+# test/chains/hyperevm/, which holds the gas measurements its compiled constants were set from
+# (ticket 67); Elysium's are under test/chains/elysium/.
 [profile.default]
 src = "src"
 test = "test"
@@ -81,8 +83,9 @@ no_match_path = "test/chains/HyperEvmChainLayer.t.sol"
 # built-in contract at 0x64 on forge's local chain, where a whole test run cannot otherwise be
 # given one. The whole suite is run under it:
 #   python -B scripts/perp_chain_layer_suite_runs.py
-# It leaves out the statements about the HyperEVM layer and the one test file that states the
-# Elysium layer's constants as built.
+# It leaves out the statements about the HyperEVM layer, among them the gas measurements of
+# test/chains/hyperevm/, whose figures are HyperEVM's and are never inherited, and the one test
+# file that states the Elysium layer's constants as built.
 [profile.elysium-test-values]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
@@ -90,7 +93,7 @@ remappings = [
     "prrp-release/=src/chains/elysium/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
-no_match_path = "test/chains/{HyperEvmChainLayer.t.sol,elysium/ElysiumLayerAsBuilt.t.sol}"
+no_match_path = "test/chains/{HyperEvmChainLayer.t.sol,hyperevm/*,elysium/ElysiumLayerAsBuilt.t.sol}"
 
 # Test only, not a release and not the Elysium layer: the same sources over a made-up layer that
 # lists 31337 and 99801, with every constant of the mine set and every constant of the exchange
@@ -109,5 +112,12 @@ runs = 256
 # test would leave an untracked cache/ directory there.
 failure_persist_dir = "contracts/perp/cache/fuzz"
 
+# The invariant tests (ticket 66, test/exchange/invariants/): each named invariant is run over
+# 256 sequences of 100 calls each and checked after every call. The two figures are trial values
+# proposed by the review of the ticket breakdown, with no derivation. A call of the actors that
+# reverts fails the test, so that every one of the 100 calls is an action that ran.
 [invariant]
+runs = 256
+depth = 100
+fail_on_revert = true
 failure_persist_dir = "contracts/perp/cache/invariant"
