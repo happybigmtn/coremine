@@ -81,8 +81,9 @@ no_match_path = "test/chains/HyperEvmChainLayer.t.sol"
 # given one. The whole suite is run under it:
 #   python -B scripts/perp_chain_layer_suite_runs.py
 # The profile keeps its name from the time before ticket 214, when it also set five of the mine's
-# gas constants to test values; it sets none now, and the suite runs over the constants of the
-# Elysium layer itself. It leaves out the statements about the HyperEVM layer: the file of that
+# gas constants to test values; it sets no mining gas constant now. The suite uses the Elysium
+# layer's constants, with a test list page size of 100 for the exchange. It leaves out the
+# statements about the HyperEVM layer: the file of that
 # layer's own tests, its gas records (the file of the record of `mine` and the record test of the
 # calls with several items, which hold HyperEVM's figures against HyperEVM's kinds of block, on
 # fixtures of fifty claims), and four tests that state HyperEVM's figures or that HyperEVM's

@@ -93,6 +93,11 @@ abstract contract PrrpChainLayer is PrrpChainRules {
     // transaction may use on this chain, 32,000,000, is read from the chain's settings file
     // (`perp_services/chains/elysium-testnet.json`) by the script that holds these figures
     // against the measurements (`scripts/perp_simulate_elysium_mining.py`).
+    // The figures quoted below are the initial interface-1 measurements, preserved in that
+    // archive. The interface-2 review and the corrected measurements with collections from
+    // distinct final epochs are recorded in `launch/elysium-gas-review-20261013.md` and
+    // `launch/elysium-gas-distinct-epochs/`, under the same research directory. The old archive
+    // is not evidence for recipient consent or for cold reads of a different epoch per collection.
 
     /// An item is started only if this much gas can be given to it. The dearest item, a proof
     /// under a root at the end of a path of 24 siblings with an open tip, needs 1,444,886 gas as
