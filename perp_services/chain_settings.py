@@ -69,6 +69,7 @@ class ChainSettings:
     miner: MinerSettings
     event_query_max_block_range: int
     provenance: dict
+    read_gas_budget: int | None = None  # a planning budget; None until this chain records one
 
 
 _TYPES = dict(object=dict, array=list, string=str, integer=int, boolean=bool, null=type(None))
@@ -155,4 +156,4 @@ def load_chain_settings(path):
         miner=MinerSettings(miner['start_wait_seconds']['min'], miner['start_wait_seconds']['max'],
                             miner['proof_margin_seconds']),
         event_query_max_block_range=document['event_query_max_block_range'],
-        provenance=dict(document['provenance']))
+        provenance=dict(document['provenance']), read_gas_budget=document.get('read_gas_budget'))

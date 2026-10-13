@@ -14,6 +14,7 @@
   "properties": {
     "schema": {"const": "prrp-chain-settings/1"},
     "name": {"type": "string", "minLength": 1},
+    "read_gas_budget": {"type": "integer", "minimum": 1, "description": "Planning gas budget used to measure a positions page. Its provenance must distinguish a planning budget from an observed endpoint limit."},
     "chain_id": {"type": "integer", "minimum": 1, "description": "The chain number every configured endpoint must report."},
     "endpoints": {
       "description": "Default RPC endpoints and who runs each. With two or more, values to sign on are compared across all of them; with one, every answer is unverified.",
