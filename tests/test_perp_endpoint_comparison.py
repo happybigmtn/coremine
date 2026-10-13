@@ -7,6 +7,7 @@ cases: docs/specs/prrp/testing.md, "The client's view of the chain".
 """
 import json
 from pathlib import Path
+from dataclasses import replace
 import re
 import tempfile
 import unittest
@@ -121,10 +122,10 @@ class StartTest(unittest.TestCase):
             comparison(honest(), honest(chain_id=999))
 
     def test_a_settled_rule_this_comparison_does_not_implement_refuses_to_start(self):
-        setup = Comparing(honest(), honest(), settled_blocks=None)
-        setup.document['settled'] = dict(rule='chain_tag', tag='safe', used_for='accounting_only')
+        settings = load_chain_settings(CHAINS / 'hyperevm-testnet.json')
+        unsupported = replace(settings, settled=replace(settings.settled, rule='unsupported'))
         with self.assertRaises(UnsupportedSettledRule):
-            setup.start()
+            EndpointComparison(unsupported)
 
 
 class AgreementTest(unittest.TestCase):
@@ -407,7 +408,7 @@ class SharedViewTest(unittest.TestCase):
         imported = set()
         for script in Path(__file__).resolve().parents[1].glob('scripts/perp_*.py'):
             for names in re.findall(r'^from perp_services\.chain_view import (.+)$', script.read_text(), re.M):
-                imported |= {name.strip() for name in names.split(',')}
+                imported |= {name.strip() for name in names.split('#', 1)[0].split(',')}
         self.assertLessEqual({'LOCAL_CHAIN_IDS', 'ChainViewError', 'http_rpc', 'EXECUTING_BLOCK', 'RpcError',
                               'ChainView'}, imported)
         for name in imported:

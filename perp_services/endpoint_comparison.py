@@ -87,7 +87,7 @@ class _Endpoint:
 class EndpointComparison:
     def __init__(self, settings, *, transport=http_rpc, clock=time.time):
         """Start a view of every endpoint of `settings`; `transport(url)` gives the JSON-RPC transport of one."""
-        if settings.settled.rule != 'block_count':
+        if settings.settled.rule not in ('block_count', 'chain_tag'):
             raise UnsupportedSettledRule(f'the rule {settings.settled.rule!r} for a settled block is not implemented')
         self.settings = settings
         self._clock = clock
@@ -95,10 +95,11 @@ class EndpointComparison:
         self._endpoints = []
         for endpoint in settings.endpoints:
             rpc = transport(endpoint.url)
-            view = ChainView(rpc, confirmation_depth=self._depth)
-            if view.chain_id != settings.chain_id:
-                raise WrongChain(f'{endpoint.url} reports chain {view.chain_id}; '
+            chain_id = int(rpc('eth_chainId', []), 16)
+            if chain_id != settings.chain_id:
+                raise WrongChain(f'{endpoint.url} reports chain {chain_id}; '
                                  f'the settings file is for chain {settings.chain_id}')
+            view = ChainView(rpc, settings=settings)
             self._endpoints.append(_Endpoint(endpoint.url, rpc, view))
         self.label = COMPARED if len(self._endpoints) > 1 else UNVERIFIED
         self._trusted = len(self._endpoints) > 1 or settings.endpoints[0].trusted
@@ -126,7 +127,8 @@ class EndpointComparison:
         For reports, the resolution of a request and the release of reservations. Never refused
         for age, and never to be used for a price, a quote or a deadline.
         """
-        number = self._latest() - self._depth + 1 if block is None else block
+        bounds = self._settled() if block is None else None
+        number = min(bounds) if bounds is not None else block
         if number < 0:
             raise NotSettled('no block is settled yet')
         read, settled = self._read(reads, number)
@@ -143,7 +145,7 @@ class EndpointComparison:
         the caller releases nothing and asks again at the next block.
         """
         self._require_trust()
-        settled = [endpoint.view.refresh().number - self._depth + 1 for endpoint in self._endpoints]
+        settled = self._settled()
         number = min(settled)
         if number < 0:
             return DeadlineAnswer(False, None, None, None, self.label, len(self._endpoints))
@@ -161,6 +163,15 @@ class EndpointComparison:
     def _require_trust(self):
         if not self._trusted:
             raise EndpointNotTrusted('one endpoint is configured and the settings file does not mark it as trusted')
+
+    def _settled(self):
+        bounds = []
+        for endpoint in self._endpoints:
+            block = endpoint.view.settled_block()
+            if block is not None and self._numbered(endpoint, block.number)[:2] != (block.number, block.hash):
+                raise EndpointsDisagree(f'{endpoint.url} changed its settled block during the comparison')
+            bounds.append(-1 if block is None else block.number)
+        return bounds
 
     def _latest(self):
         return min(endpoint.view.refresh().number for endpoint in self._endpoints)
