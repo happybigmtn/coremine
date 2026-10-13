@@ -1,0 +1,276 @@
+{
+  "baseline": "c538765",
+  "candidate_source_commit": "ac7337c",
+  "changed": [
+    {
+      "file": "contracts/perp/test/fixtures/prrp_claims_history_test_proofs_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "823f8eee17430f507889e30b68049e2c4913b3e1104eff797d67b79f9ad73048"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_collection_test_proofs_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "1288cb200932a74932d144691547cb972b941be9da939c4d94476825780ab21a"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "b3d0cc2222c36d013352fc35115e25cdd6ea66a2df5f723d177d3575fd9e8d04"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "407cc6abb43d45b1bd0e0cbbe1e14a80ec3014653a9513fc9c7f0f363eeeb66c"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_public_modulus_test_proof_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "256dfa6373e0e9e84d5c4dbdaaa6e13dea092f43686df65cf8dba634f921eb5f"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_tip_test_proofs_consent_v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "102c40c0378b90d9586c68653cfe14792674d82cf4736145030f3e6e341f044b"
+    },
+    {
+      "file": "contracts/perp/test/mining/MineEntry.sol",
+      "kind": "changed",
+      "base_sha256": "853c13b386db8b53da9f4e836bc86589a7b225309bb6792e0282b268a87b3fc9",
+      "candidate_sha256": "70f46f415676ecf576b1f585a0c17fea117fe6dc016296fe7e1f24a92f8e5dea"
+    },
+    {
+      "file": "contracts/perp/test/mining/ProofVectors.sol",
+      "kind": "changed",
+      "base_sha256": "5495c2c508da272699bc328d1083786e5e6f95ae8e1f11d5b1ac8b605e98ddb8",
+      "candidate_sha256": "dfa855b60ca190a50b05f4b7de8ec3cb8d87dac5b72921f22cac835c3003160b"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineAdvance.t.sol",
+      "kind": "changed",
+      "base_sha256": "af9ea152ab0ca3965ee847bb14e3fda4f4bd3ae65e698cf0d7e814873bc9814f",
+      "candidate_sha256": "8673e10d667f18fa8d6d6c32c5c0057e450fc8a835eb8ca989253460532e3768"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol",
+      "kind": "changed",
+      "base_sha256": "36bf6f7b43979609924b695b69a86d5fd7a01c7a5685cdf2e48182f3ef82f371",
+      "candidate_sha256": "8ca4261f030ff3f6a1917fee03094950beb12b5ff6d0307e4a07b39b49057bd9"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol",
+      "kind": "changed",
+      "base_sha256": "c26b1c23a4b5cb0a087d2894b78bf9abfe6bf29adfd21a8f59ff3494a4ff156e",
+      "candidate_sha256": "608b6497131f5e6830b24c3bd333043b986de2be3028fb65b52c1b91b9fa05ee"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol",
+      "kind": "changed",
+      "base_sha256": "5856b89baeb4626a913885ea3ec9450e3d270c5915cc75b52e37bccc1cdfb834",
+      "candidate_sha256": "108e8f674f2d01836885160ff53c7faf5eb9c4cd1b88c10cc3be3f8c5b4473f9"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineEntryGas.t.sol",
+      "kind": "changed",
+      "base_sha256": "fcd770354bfefd6767ac73841e510ee9493447b7462306a122f450540faf9bce",
+      "candidate_sha256": "a44d256732cb2c9229c5228153500e2e0096f2beed0dd7a09134b1b85684bb44"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineManyItems.t.sol",
+      "kind": "changed",
+      "base_sha256": "e6ef9a246a6fb0c0603aa9aa07641b610e98453a0032d0354b5d1a60012f1b31",
+      "candidate_sha256": "1b77aa1380c47e687343dd66c84d5e9a3c575db518d156eb46d9661c6d8d7eb8"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol",
+      "kind": "changed",
+      "base_sha256": "59d0414688f2a638a7eb91d60a07fea4baa5631118ba6646a8c8b3c3a9537b6b",
+      "candidate_sha256": "82b3d2134a5234ced839919898af3c2e437b7281ded09482f2945fb2e3fe7f54"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineProof.t.sol",
+      "kind": "changed",
+      "base_sha256": "4e823c5ac1460e21e4e48cdf273bc858450cbfd3eea1aaae40e173b05c6efedd",
+      "candidate_sha256": "2f548da795ddc6a2147ec7f869efced7632cea750dcd95bc8c5ba8096b213a65"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineProofGas.t.sol",
+      "kind": "changed",
+      "base_sha256": "503612ec64b30156e18429eb4ca57e96e163b2c0027f18684cc35016b8c32981",
+      "candidate_sha256": "4638cd5c73b84235e6e527de5c553bfe0f03b06f2409852b4a6ce460864005ea"
+    },
+    {
+      "file": "contracts/perp/test/mining/PrrpMineTipConsent.t.sol",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "22707be1e200d55ba675ef780ed5a6642f58aa28c6072b9c5391efd7fcb3a5eb"
+    },
+    {
+      "file": "docs/releases/prrp/hyperevm-testnet/compatibility-manifest.json",
+      "kind": "changed",
+      "base_sha256": "a06e8357ea3e99ae5be361f4600ab135496ac7e099a4e734662fa99354a93664",
+      "candidate_sha256": "2936e0709d739118479622a2f3cfddbe6e79bce8fbcbffe88c7bb56a51f61889"
+    },
+    {
+      "file": "docs/releases/prrp/hyperevm-testnet/history/compatibility-manifest-interface-v1.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "a06e8357ea3e99ae5be361f4600ab135496ac7e099a4e734662fa99354a93664"
+    },
+    {
+      "file": "docs/releases/prrp/hyperevm-testnet/history/release-interface-v1.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "87bda0f661c52286b5f8c2aaae574ab0e65ff45df0b98bc581fad48b28de1df2"
+    },
+    {
+      "file": "docs/releases/prrp/hyperevm-testnet/release.json",
+      "kind": "changed",
+      "base_sha256": "87bda0f661c52286b5f8c2aaae574ab0e65ff45df0b98bc581fad48b28de1df2",
+      "candidate_sha256": "f0bef67a52588d583772378056187eb9723395f9ed318faed32102514e4946bd"
+    },
+    {
+      "file": "docs/specs/perp-mining-vectors/tip-consent-v2.json",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "7a57d673fb118a8d6fe7cefee0e1d2d65319bfe422b71fd2301b2612397eb551"
+    },
+    {
+      "file": "tests/browser_perp_mine.py",
+      "kind": "changed",
+      "base_sha256": "7fa59a21c888545be8a43cb795457456a1de5a92c1f260d345a9e284cefc857a",
+      "candidate_sha256": "bc918299eb7e63116962540beae1fd2be8a2424e6aa50a909907f4460ca8b87a"
+    },
+    {
+      "file": "tests/fixtures/perp/discovery/refusal-codes-section.md",
+      "kind": "changed",
+      "base_sha256": "cb18db3e33be189e93d4cc377c3129dfe8fb648655f0f77584b6f8c4ddfeee3e",
+      "candidate_sha256": "2b92bd96e6335b5a700e187bd5b95cd53cd388b8a1a45f49c19b296ceada5ebd"
+    },
+    {
+      "file": "tests/test_perp_account_rebuild.py",
+      "kind": "changed",
+      "base_sha256": "521349535e6fa8b40fe2108f185ac490c4bc4e90468a31654ef9ff945e79195d",
+      "candidate_sha256": "522622ea1ff9cb2be1e7a3665e9268396f7aa755c06c685f70a2b76f53bdbd4e"
+    },
+    {
+      "file": "tests/test_perp_aggregator.py",
+      "kind": "changed",
+      "base_sha256": "703f47de5295b5295a8836a5e443b58e909150a4055065ff41f7adc907da09b9",
+      "candidate_sha256": "9deb0e4554ce86180731ea174ec4dc8818804d1feaba5a64bb9ab30ceec4620b"
+    },
+    {
+      "file": "tests/test_perp_client_journey.py",
+      "kind": "changed",
+      "base_sha256": "8cde7097479a5d68fb7faf3ea7444f4c184878ae22c9e4a7cb564fb84867d64b",
+      "candidate_sha256": "3503ddc552baa6eeec38031c312874ef8c477b83594d3ff2e1f2ab167fa87776"
+    },
+    {
+      "file": "tests/test_perp_discovery_files.py",
+      "kind": "changed",
+      "base_sha256": "c47667268760c77c2eab04cab74251d144f806c493ce86a66a2d6eecd58aa2d1",
+      "candidate_sha256": "4e703389ce657db38df4a36d5f231409afc5f7d92305e18744a396e5b81165cd"
+    },
+    {
+      "file": "tests/test_perp_discovery_files_local_chain.py",
+      "kind": "changed",
+      "base_sha256": "6daf3d0b6535db490aebefe944406cd3f26d98c7abb4654e3b2901e9ee029575",
+      "candidate_sha256": "2fa3756ea8a4bf9733e23f70b9c482e45164a7491fd77e86f3c96efefe1bd623"
+    },
+    {
+      "file": "tests/test_perp_local_deployment.py",
+      "kind": "changed",
+      "base_sha256": "062aee36e4a594c8eff91ff9b89cdf0ffdfaff0c4d7d96482079690e5023c219",
+      "candidate_sha256": "ace98cc8270e3dac39ff2d5328189421bd86aabd2406ef6543eedd5bf05a6518"
+    },
+    {
+      "file": "tests/test_perp_local_exchange_deployment.py",
+      "kind": "changed",
+      "base_sha256": "e353b6b45f9b6eb594341ad92ab5490f2740af0aace2ba2d1f6b2774c91da46a",
+      "candidate_sha256": "f20e57fa283855066e63a67d211f1ac519e70acec6c3d30e66485cfa2f463603"
+    },
+    {
+      "file": "tests/test_perp_miner_local_chain.py",
+      "kind": "changed",
+      "base_sha256": "150b712a6e383b334224877b2b899c247de2adaaab767490abb187d41fc5fa2c",
+      "candidate_sha256": "577bf0085e0d706ebc9602f208efd955dd5f8f2b6a6c08f8ff75f052a92c5def"
+    },
+    {
+      "file": "tests/test_perp_mining_client.py",
+      "kind": "changed",
+      "base_sha256": "7a3ac58e52cdd6ff4e892a8ece17d5c7e5242efb78a3cc00bd445b398ac026b6",
+      "candidate_sha256": "e8c15f0e219432baa782d8d8aef8f21c9212cb4c9f4c088fe3e3d4793f0cd3b7"
+    },
+    {
+      "file": "tests/test_perp_mining_consent_fixtures.py",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "63893f510f5b8ce020ba1973c4dca6d516dc3475cc94cdfbd24965c85eb39a5e"
+    },
+    {
+      "file": "tests/test_perp_mining_tip_consent.py",
+      "kind": "added",
+      "base_sha256": null,
+      "candidate_sha256": "fe44c2fbd705a5b979fe54f7600df641f2e8fef7bf3bd9658389b9550a709f32"
+    },
+    {
+      "file": "tests/test_perp_relayer.py",
+      "kind": "changed",
+      "base_sha256": "bf703d03280145e731a758955e8b0aa922eed0df3c71d988ee3e2d6095d312cc",
+      "candidate_sha256": "e27981764a7b1c5a83a2f8ee2bf2c4281fc83da71edaea2291e5630af51cb26e"
+    },
+    {
+      "file": "tests/test_perp_release_checklist.py",
+      "kind": "changed",
+      "base_sha256": "091654652a7a9e8ea1c8c9ee5837ca64544cbbccc4dd2c16307350d2619854cb",
+      "candidate_sha256": "09bc1b211be9e9538574f1df38f2394d9245eb27632887097b1da4dc08162aa4"
+    },
+    {
+      "file": "tests/test_perp_release_manifest.py",
+      "kind": "changed",
+      "base_sha256": "88db434a3d736acf6d56900a329105bf0cbd0c88ad9ad1554b57cc344f098780",
+      "candidate_sha256": "f8d6b764d38f3f4597dc306c3b8c5a44929cbd34708b5c7a5005c6fea0015484"
+    },
+    {
+      "file": "tests/test_perp_tip_reference.py",
+      "kind": "changed",
+      "base_sha256": "23ebc7e9707275357dff9799d55ef02b995672c8fd08ba2f90c3e57027a9c030",
+      "candidate_sha256": "abcce5d9dd48ac356b9c3933b95fc4b34f4f4796cb0e13b9627cc7554af46f0c"
+    }
+  ],
+  "unchanged_version_one_fixtures": [
+    {
+      "file": "docs/specs/perp-mining-vectors/vectors.json",
+      "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+    },
+    {
+      "file": "docs/specs/perp-mining-vectors/tip-vectors.json",
+      "sha256": "aee528f93cbed85e1dfba4ed7970a9d3907d0e2e270ddea214c2c9c98bd88016"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_claims_history_test_proofs.json",
+      "sha256": "2687cf00411f682d5dd6600dcb9d5ee4560effd84b0512a1a0fca6e120bae1cc"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_collection_test_proofs.json",
+      "sha256": "d3b578a185a094e156d2150062b502e86659eb9e4315e6f4599e48880a46bfaa"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_many_items_gas_test_proofs.json",
+      "sha256": "6475dfd20e454acc4de1883ab75f12a9390fcd4629972a5bd696173e8b8d0711"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_mine_entry_test_proofs.json",
+      "sha256": "4b50f4dadb3e725eb6118faba3ba9c43e863061d110f587aa6924b78dda81990"
+    },
+    {
+      "file": "contracts/perp/test/fixtures/prrp_public_modulus_test_proof.json",
+      "sha256": "7df19ad85709eb97582576be8f2ec5680ceeb69f13429fa7b313d5504d074e16"
+    }
+  ]
+}
