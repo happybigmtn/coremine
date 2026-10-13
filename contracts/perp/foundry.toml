@@ -99,7 +99,7 @@ remappings = [
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
 no_match_path = "test/{chains/HyperEvmChainLayer.t.sol,chains/hyperevm/*,chains/elysium/ElysiumLayerAsBuilt.t.sol,mining/PrrpMineEntryGas.t.sol}"
-no_match_test = "TheHyperEvmLayerDeclares|TheGasOfSeveralItemsIsRecordedWithWhatFitsEachKindOfBlock|WhileTheChainLayerSetsNoLimitEveryListIsRefused|TheMineAsBuiltStillWaitsForTheLeavesLimitOfItsChain"
+no_match_test = "TheHyperEvmLayerDeclares|TheGasOfSeveralItemsIsRecordedWithWhatFitsEachKindOfBlock|WhileTheChainLayerSetsNoLimitEveryListIsRefused|TheMineAsBuiltWaitsForTheLeavesLimitOfItsChainUntilThatChainHasSetIt"
 gas_limit = "18446744073709551615"
 
 # Test only, not a release and not the Elysium layer: the same sources over a made-up layer that
