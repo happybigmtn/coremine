@@ -4,6 +4,10 @@ pragma solidity ^0.8.30;
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 
+interface TokenFuzzAssumptions {
+    function assume(bool condition) external;
+}
+
 /// @notice TEST ONLY. A creator written to misbehave: it is the address the token names as its
 /// creator and it asks for as much PRRP as it can get, in every way it has.
 contract GreedyCreator {
@@ -263,6 +267,9 @@ contract PrrpTokenPropertiesTest {
         public
     {
         vm.warp(T0 + 5 * W);
+        // Funding the token itself with the test cheat would force native coin
+        // into it before the call; that does not test whether it accepts payment.
+        TokenFuzzAssumptions(address(vm)).assume(caller != address(token));
         vm.deal(caller, value);
         vm.prank(caller);
         (bool ok,) = address(token).call{value: value}(data);
