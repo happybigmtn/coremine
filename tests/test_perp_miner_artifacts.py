@@ -49,6 +49,8 @@ HOLD = None             # a directory on a disk for everything built here
 FIRST = None            # the index of the run with its checks
 SECOND = None           # the index of a second run from nothing, in a directory of another depth
 MANIFEST = None
+EMULATED_BENCHMARK_LOG = None
+BUILD_ENVIRONMENT = None
 
 
 def sha256(path):
@@ -57,11 +59,11 @@ def sha256(path):
 
 def build(out, *options):
     done = subprocess.run([sys.executable, '-B', str(SCRIPT), '--out', str(out), '--cache', str(CACHE), *options],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, env=BUILD_ENVIRONMENT)
     return done.returncode, done.stdout + done.stderr
 
 
-def emulated_benchmark_not_run(found):
+def emulated_benchmark_not_run(found, observed=None):
     """Whether this build was run under processor emulation and the program refused the benchmark unmeasured.
 
     The shortened benchmark has to fit one saved value and its proof into six seconds. An emulated processor is
@@ -70,8 +72,18 @@ def emulated_benchmark_not_run(found):
     emulator was and nothing of the build, whose timing under emulation is no measurement in any case.
     """
     record = found.get('checks', {}).get('benchmark', {})
+    if observed is None:
+        if EMULATED_BENCHMARK_LOG is None or not EMULATED_BENCHMARK_LOG.exists():
+            return False
+        observations = [json.loads(line) for line in EMULATED_BENCHMARK_LOG.read_text().splitlines()]
+        if len(observations) != 1:
+            return False
+        observed = observations[0]
+    duration_refusal = dict(step='refused', code='invalid_field', field='seconds',
+                           detail='too few for one saved value and its proof at this spacing')
     return (found.get('emulated') is True and record.get('passed') is False
-            and record.get('failures', [None])[0] == 'exit status 2' and record.get('measured_squarings') is None)
+            and record.get('failures', [None])[0] == 'exit status 2' and record.get('measured_squarings') is None
+            and observed.get('status') == 2 and observed.get('steps') == [duration_refusal])
 
 
 def only_an_emulated_benchmark_was_refused(status, said):
@@ -85,13 +97,27 @@ def only_an_emulated_benchmark_was_refused(status, said):
 
 
 def setUpModule():
-    global HOLD, FIRST, SECOND, MANIFEST
+    global HOLD, FIRST, SECOND, MANIFEST, EMULATED_BENCHMARK_LOG, BUILD_ENVIRONMENT
     missing = [entry['file'] for entry in building.INPUTS if not (CACHE / entry['file']).is_file()]
     if missing:
         raise unittest.SkipTest(f'the build inputs {missing} are not in {CACHE}; see this file\'s first lines')
     (ROOT / 'perp_miner/build').mkdir(exist_ok=True)
     HOLD = pathlib.Path(tempfile.mkdtemp(prefix='artifact-tests-', dir=ROOT / 'perp_miner/build'))
     unittest.addModuleCleanup(shutil.rmtree, HOLD, ignore_errors=True)
+    BUILD_ENVIRONMENT = dict(os.environ)
+    real_emulator = shutil.which('qemu-aarch64-static') or shutil.which('qemu-aarch64')
+    if real_emulator:
+        recorder = HOLD / 'emulator-recorder'
+        recorder.mkdir()
+        launcher = recorder / 'qemu-aarch64-static'
+        source = (ROOT / 'tests/fixtures/perp/observe_emulated_benchmark.py').read_text()
+        launcher.write_text(f'#!{sys.executable}\n' + source)
+        launcher.chmod(0o700)
+        EMULATED_BENCHMARK_LOG = HOLD / 'emulated-benchmark.jsonl'
+        BUILD_ENVIRONMENT.update(
+            PATH=str(recorder) + os.pathsep + os.environ['PATH'],
+            PRRP_ARTIFACT_TEST_EMULATOR=real_emulator,
+            PRRP_ARTIFACT_TEST_BENCHMARK_LOG=str(EMULATED_BENCHMARK_LOG))
     FIRST, SECOND = HOLD / 'first', HOLD / 'a/deeper/place/second'
     status, said = build(FIRST, '--benchmark-seconds', '6')
     if status != 0 and not only_an_emulated_benchmark_was_refused(status, said):
