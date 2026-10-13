@@ -587,13 +587,14 @@ Windows is served by the container image, which Docker Desktop runs as a Linux c
 registry, one command in PowerShell computes and commits, keeping the saved values in the folder `prrp-miner`
 beside where it is typed:
 
-    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.2.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
+    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.3.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
 
 Everything after the image's name is an argument of `perp-miner` as described under "Running `perp-miner`". The
 image holds the Intel and AMD program and nothing else; `/data` is where it expects a folder of the machine, and
 a run stopped and started again with the same command goes on from the values saved there. Leave `--cpu` to the
 program when benchmarking in a container.
 
+This example names the current 0.3.0 source build; the historical 0.2.0 image above remains unchanged.
 `<registry>` is wherever the image is published, which is for the owner and has not happened. From the local
 index on the same machine it is `localhost:<port>`, after `python -B perp_miner/artifact_index.py serve
 perp_miner/build/artifacts --port <port>`.
@@ -774,16 +775,27 @@ block that endpoint shows at or after the deadline, and the number of the latest
 `--settled-blocks` is the setting of the chain's settings file for a settled block. `prove` takes no clock: it
 reads this machine's.
 
+For a settings file using `chain_tag`, version 0.3.0 instead takes `--settled-tag safe` (or
+`finalized`) and one `--tag-boundary-report <number>:0x<hash>:<timestamp>:<certified_tag_height>`
+per endpoint. The chain-facing client checks each boundary's canonical hash against that endpoint's
+actual certified tag history immediately before invoking the worker. The fourth field is that
+endpoint's tag height, which must cover the boundary; it is never an invented block depth.
+Tag and block-count options cannot be mixed. The native worker has no network or key and cannot
+certify these supplied reports itself. Tags concern accounting reads and proof release; prices and
+transaction deadlines retain their existing rules.
+
 Optional: `--spacing <S>` (squarings between saved values, default 2,400), `--digit-bits <k>` (default 12; the
 spacing must be a multiple of it), `--report-every <squarings>` (how often a `saved` line is printed and the file is
 forced to disk, default 16,777,216, rounded up to a multiple of the spacing), `--hint-from <j>` (where the search
 for the hint starts, default 0; any passing hint is as good as another).
 
 `perp-miner version` prints the program's name and version as one object, `{"step":"version","program":"perp-miner",
-"version":"0.2.0"}`, and does nothing else. A release's compatibility manifest names the miner by it
+"version":"0.3.0"}`, and does nothing else. A release's compatibility manifest names the miner by it
 (`scripts/perp_release_manifest.py`, ticket 198). Ticket 178 changed the arithmetic of the delay computation and
 added the `arithmetic` command without raising the version, because the recorded compatibility manifest of the
-test-network release names 0.2.0 and what the program reads and prints for a statement did not change. A built
+test-network release then named 0.2.0 and what the program read and printed for a statement did not change.
+Ticket 215 raises the source version to 0.3.0 for the explicit tag-certificate input and output. The published
+0.2.0 artifacts and their measurements above remain historical artifacts; they do not implement this extension. A built
 artifact is identified by its hash in the manifest of the artifacts, not by this number.
 
 Exit status 0 after `done`; 2 after `refused` (the request cannot be served as stated, or the release rule
@@ -843,6 +855,11 @@ Without the second and third an endpoint could show an invented block dated afte
 deadline is still open, receive the proof, and record a commitment of its own over the same work. Without the last
 a set of endpoints that all lie could do the same. An endpoint that is one block ahead of another cannot be told
 from one that invents a block, so a disagreement just after the deadline is expected and passes at the next block.
+
+With `--settled-tag`, the settlement condition instead requires every supplied certified tag height to
+cover the common boundary number. All trust, boundary agreement, deadline and own-clock conditions above
+still apply. A successful tag-mode `release` additionally states `settled_rule` as an object with `rule`
+`chain_tag` and the selected `tag`; block-count release output keeps its previous fields.
 
 The program runs once and does not wait: `try_again` says when the caller should ask again. `prove` computes the
 commitment before it applies the rule, so a refused `prove` has still printed `result`.

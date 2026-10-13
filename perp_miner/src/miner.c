@@ -50,7 +50,7 @@
 #define NL (VALUE_BYTES / 8)            /* its limbs */
 #define BASE_BLOCKS 9
 #define MAX_HINT 0xFFFF
-#define VERSION "0.2.0"
+#define VERSION "0.3.0"
 #define MAX_ENDPOINTS 16
 #define DEFAULT_PROOF_MARGIN 900        /* seconds, until measured per chain */
 #define DEFAULT_LEAST_WAIT 0            /* seconds: HyperEVM's setting */
@@ -209,16 +209,20 @@ typedef struct {
     int has_budget;
 } Statement;
 
-/* What one endpoint says of the boundary block, and the number of the latest block it shows. */
+/* What one endpoint says of the boundary block. The fourth number is its latest height for a
+ * depth rule, or the actual canonical tag-certified height for an explicitly tagged report.
+ * The chain-facing caller checks canonical hashes; this arithmetic worker reads no endpoint. */
 typedef struct {
     uint64_t number, timestamp, latest;
     uint8_t hash[32];
+    int tagged;                                     /* latest is instead the certified tag's height */
 } BlockReport;
 
 /* What the caller read from the chain for the release rule. This program reads no chain itself. */
 typedef struct {
     uint64_t deadline, settled_blocks;                /* the commitment deadline; blocks that make one settled */
     int has_deadline, has_settled_blocks, trusted;    /* trusted: the user marked the single endpoint as trusted */
+    const char *settled_tag;                         /* mutually exclusive with a fixed block depth */
     BlockReport reports[MAX_ENDPOINTS];
     size_t count;
 } ChainWord;
@@ -343,10 +347,12 @@ static const Withheld CLOCK_BEHIND = {
 
 /* The release rule. The result and the proof may leave the machine only when all of these hold: the boundary
  * block's timestamp is at or after the commitment deadline; that block is settled, which here means that at least
- * `settled_blocks` blocks, itself included, stand on it at each endpoint; every endpoint reports the same number,
+ * `settled_blocks` blocks, itself included, stand on it at each endpoint, or each explicitly reported tag
+ * certifies a height at least as high as the boundary; every endpoint reports the same number,
  * hash and timestamp for it, or there is one endpoint and the user marked it as trusted; and the machine's own
  * clock reads at or after the deadline. Returns NULL for "release", or the first condition that failed. */
-static const Withheld *release_rule(uint64_t deadline, uint64_t clock, uint64_t settled_blocks, int trusted,
+static const Withheld *release_rule(uint64_t deadline, uint64_t clock, uint64_t settled_blocks,
+                                    const char *settled_tag, int trusted,
                                     const BlockReport *reports, size_t count) {
     if (count == 0) return &NO_BOUNDARY_BLOCK;
     if (count == 1 && !trusted) return &ENDPOINT_NOT_TRUSTED;
@@ -356,7 +362,8 @@ static const Withheld *release_rule(uint64_t deadline, uint64_t clock, uint64_t 
             return &ENDPOINTS_DISAGREE;
     if (reports[0].timestamp < deadline) return &DEADLINE_NOT_REACHED;
     for (size_t i = 0; i < count; i++)
-        if (reports[i].latest < reports[i].number || reports[i].latest - reports[i].number + 1 < settled_blocks)
+        if (reports[i].latest < reports[i].number ||
+            (!settled_tag && reports[i].latest - reports[i].number + 1 < settled_blocks))
             return &BOUNDARY_NOT_SETTLED;
     if (clock < deadline) return &CLOCK_BEHIND;
     return NULL;
@@ -880,7 +887,7 @@ static int parse_yes_no(const char *name, const char *text) {
 }
 
 /* One endpoint's report: <block number>:<0x block hash>:<block timestamp>:<number of its latest block>. */
-static void parse_report(const char *name, const char *text, ChainWord *chain) {
+static void parse_report(const char *name, const char *text, ChainWord *chain, int tagged) {
     static const char *shape = "number:0xhash:timestamp:latest, one for each endpoint, at most 16";
     char copy[160], *part[4];
     if (chain->count == MAX_ENDPOINTS || strlen(text) >= sizeof copy) refuse("invalid_field", name, shape);
@@ -896,6 +903,7 @@ static void parse_report(const char *name, const char *text, ChainWord *chain) {
     parse_hex(name, part[1], report->hash, 32);
     report->timestamp = parse_number(name, part[2]);
     report->latest = parse_number(name, part[3]);
+    report->tagged = tagged;
 }
 
 /* The arguments about the chain, which only a request to release takes. Returns 0 for a name it does not know. */
@@ -907,15 +915,26 @@ static int parse_chain_word(const char *name, const char *text, ChainWord *chain
         chain->settled_blocks = parse_number(name, text);
         chain->has_settled_blocks = 1;
         if (chain->settled_blocks == 0) refuse("invalid_field", name, "at least 1: the block itself");
+    } else if (!strcmp(name, "settled-tag")) {
+        if (strcmp(text, "safe") && strcmp(text, "finalized"))
+            refuse("invalid_field", name, "safe or finalized");
+        chain->settled_tag = text;
     } else if (!strcmp(name, "trusted-endpoint")) chain->trusted = parse_yes_no(name, text);
-    else if (!strcmp(name, "boundary-report")) parse_report(name, text, chain);
+    else if (!strcmp(name, "boundary-report")) parse_report(name, text, chain, 0);
+    else if (!strcmp(name, "tag-boundary-report")) parse_report(name, text, chain, 1);
     else return 0;
     return 1;
 }
 
 static void require_chain_word(const ChainWord *chain) {
     if (!chain->has_deadline) refuse("invalid_field", "commit-deadline", "required");
-    if (!chain->has_settled_blocks) refuse("invalid_field", "settled-blocks", "required");
+    if (chain->has_settled_blocks && chain->settled_tag)
+        refuse("invalid_field", "settled-tag", "cannot be combined with settled-blocks");
+    if (!chain->has_settled_blocks && !chain->settled_tag)
+        refuse("invalid_field", "settled-blocks", "required unless settled-tag is given");
+    for (size_t i = 0; i < chain->count; i++)
+        if (chain->reports[i].tagged != (chain->settled_tag != NULL))
+            refuse("invalid_field", "boundary-report", "report type must match the settlement rule");
 }
 
 /* The checks every statement passes, and the modulus in the forms the program uses. */
@@ -1068,7 +1087,8 @@ static int run(int argc, char **argv, int prove) {
     }
 
     uint64_t clock = (uint64_t)time(NULL);
-    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.trusted, chain.reports,
+    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.settled_tag,
+                                        chain.trusted, chain.reports,
                                         chain.count);
     if (held) {
         printf("{\"step\":\"refused\",");
@@ -1082,10 +1102,13 @@ static int run(int argc, char **argv, int prove) {
     printf("{\"step\":\"release\",\"y\":\"%s\",\"fingerprint\":\"%s\",\"tip\":", hex(bytes, VALUE_BYTES, text),
            hex(w, 32, text2));
     print_amount(st.tip);
-    emit(",\"payee\":\"%s\",\"commit_deadline\":%" PRIu64 ",\"clock\":%" PRIu64 ",\"boundary_block\":%" PRIu64
-         ",\"boundary_hash\":\"%s\",\"boundary_timestamp\":%" PRIu64 ",\"endpoints\":%zu}",
+    printf(",\"payee\":\"%s\",\"commit_deadline\":%" PRIu64 ",\"clock\":%" PRIu64 ",\"boundary_block\":%" PRIu64
+         ",\"boundary_hash\":\"%s\",\"boundary_timestamp\":%" PRIu64 ",\"endpoints\":%zu",
          hex(st.payee, 20, text3), chain.deadline, clock, chain.reports[0].number,
          hex(chain.reports[0].hash, 32, text4), chain.reports[0].timestamp, chain.count);
+    if (chain.settled_tag)
+        printf(",\"settled_rule\":{\"rule\":\"chain_tag\",\"tag\":\"%s\"}", chain.settled_tag);
+    emit("}");
 
     /* Building the proof starts here: the search for the hint is part of it. */
     started = now();
@@ -1213,11 +1236,14 @@ static int release_command(int argc, char **argv) {
     }
     require_chain_word(&chain);
     if (!has_clock) refuse("invalid_field", "clock", "required");
-    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.trusted, chain.reports,
+    const Withheld *held = release_rule(chain.deadline, clock, chain.settled_blocks, chain.settled_tag,
+                                        chain.trusted, chain.reports,
                                         chain.count);
     printf("{\"step\":\"release_rule\",\"release\":%s,", held ? "false" : "true");
     if (held) print_withheld(held, chain.deadline);
     else printf("\"code\":null,\"field\":null,\"detail\":null,\"try_again\":null,\"try_again_at\":null");
+    if (chain.settled_tag)
+        printf(",\"settled_rule\":{\"rule\":\"chain_tag\",\"tag\":\"%s\"}", chain.settled_tag);
     emit("}");
     return 0;
 }
