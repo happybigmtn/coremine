@@ -34,6 +34,10 @@ class HyperEvmFileTest(unittest.TestCase):
     def setUp(self):
         self.settings = load_chain_settings(HYPEREVM)
 
+    def test_the_position_page_read_budget_is_explicit_and_labeled_as_planning(self):
+        self.assertEqual(self.settings.read_gas_budget, 2_700_000)
+        self.assertIn('planning', self.settings.provenance['read_gas_budget'].lower())
+
     def test_it_is_the_file_of_the_test_network_and_names_who_runs_each_default_endpoint(self):
         self.assertEqual(self.settings.chain_id, 998)
         self.assertGreaterEqual(len(self.settings.endpoints), 1)

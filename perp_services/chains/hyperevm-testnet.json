@@ -2,6 +2,7 @@
   "schema": "prrp-chain-settings/1",
   "name": "HyperEVM test network",
   "chain_id": 998,
+  "read_gas_budget": 2700000,
   "endpoints": [
     {
       "url": "https://rpc.hyperliquid-testnet.xyz/evm",
@@ -29,6 +30,7 @@
   },
   "event_query_max_block_range": 50,
   "provenance": {
+    "read_gas_budget": "Planning budget for positions-page measurements (ticket 232): 90 percent of the smallest planned block gas limit. No endpoint read limit has been measured or confirmed; this budget is not an endpoint guarantee.",
     "endpoints": "One default endpoint only: no second public endpoint of this test network, run by another party, has been checked by this project. With this file as shipped every answer is unverified and nothing is signed until the user adds a second endpoint or marks one as trusted.",
     "block_kinds": "As the specification records them (relayer-and-services.md, opening paragraph): planning figures, not yet confirmed by the 24-hour chain measurement (tickets 174 and 12).",
     "address_uses_one_block_kind_at_a_time": "As the specification records it; not measured.",
