@@ -6,10 +6,13 @@ This module only reads: it sends no transaction and holds no key.
 """
 from dataclasses import dataclass
 import json
+
+from perp_services.chain_settings import CHAINS, load_chain_settings
 from urllib.request import ProxyHandler, Request, build_opener
 
-LOCAL_CHAIN_IDS = frozenset({31337})
-LOCAL_CONFIRMATION_DEPTH = 1
+# Compatibility defaults also come from the local settings file.
+LOCAL_CHAIN_IDS = frozenset({load_chain_settings(CHAINS / 'local.json').chain_id})
+LOCAL_CONFIRMATION_DEPTH = load_chain_settings(CHAINS / 'local.json').settled.blocks
 FOLLOWED_BLOCKS = 256  # how many of the latest heights the view remembers the hashes of
 ATTEMPTS = 3
 # Reads of state whose last parameter names the block; the view supplies that parameter itself.
@@ -45,7 +48,7 @@ class TransactionStatus:
     block: BlockRef | None  # the block that includes it in the history the endpoint serves, if any
     tip: BlockRef
     confirmations: int  # tip - h + 1 for a transaction included at height h; 0 if not included
-    confirmation_depth: int
+    confirmation_depth: int | None  # None for a chain-tag rule
     depth_reached: bool
 
 
@@ -67,7 +70,7 @@ class PinnedRead:
     values: tuple
     tip: BlockRef
     confirmations: int  # of `block`, as of `tip`
-    confirmation_depth: int
+    confirmation_depth: int | None  # None for a chain-tag rule
     depth_reached: bool
 
 
@@ -87,15 +90,24 @@ def http_rpc(url, *, timeout=10):
 
 
 class ChainView:
-    def __init__(self, rpc, *, confirmation_depth=None):
+    def __init__(self, rpc, *, settings=None, confirmation_depth=None):
         self._rpc = rpc
         self.chain_id = int(rpc('eth_chainId', []), 16)
-        if confirmation_depth is None:
+        self.settings = settings
+        self.settled_tag = None
+        if settings is not None:
+            if confirmation_depth is not None:
+                raise ValueError('Use the settings settlement rule or an explicit legacy depth, not both')
+            if self.chain_id != settings.chain_id:
+                raise ChainViewError(f'endpoint reports chain {self.chain_id}; settings name {settings.chain_id}')
+            confirmation_depth = settings.settled.blocks
+            self.settled_tag = settings.settled.tag if settings.settled.rule == 'chain_tag' else None
+        if confirmation_depth is None and self.settled_tag is None:
             if self.chain_id not in LOCAL_CHAIN_IDS:
                 raise ConfirmationDepthRequired(
                     f'chain {self.chain_id} is not a local chain: a confirmation depth must be configured')
             confirmation_depth = LOCAL_CONFIRMATION_DEPTH
-        if type(confirmation_depth) is not int or confirmation_depth < 1:
+        if self.settled_tag is None and (type(confirmation_depth) is not int or confirmation_depth < 1):
             raise ValueError('The confirmation depth is a whole number of blocks, at least 1')
         self.confirmation_depth = confirmation_depth
         self.tip = None
@@ -153,6 +165,25 @@ class ChainView:
         self.tip = tip
         return True
 
+    def settled_block(self, *, refresh=True):
+        """The last canonical block certified by the configured rule, or None when none is shown."""
+        tip = self.refresh() if refresh else self.tip
+        if self.settled_tag is None:
+            number = tip.number - self.confirmation_depth + 1
+            return self._block(number) if number >= 0 else None
+        block = self._block(self.settled_tag)
+        if block is None:
+            return None
+        if block.number > tip.number or self._block(block.number) != block:
+            raise ChainViewError('The settled tag does not name a block in the latest served history')
+        return block
+
+    def _settled(self, block):
+        if self.settled_tag is None:
+            return self.tip.number - block.number + 1 >= self.confirmation_depth
+        settled = self.settled_block(refresh=False)
+        return settled is not None and block.number <= settled.number and self._block(block.number) == block
+
     def transaction(self, transaction_hash):
         tip = self.refresh()
         receipt = self._rpc('eth_getTransactionReceipt', [transaction_hash])
@@ -165,7 +196,7 @@ class ChainView:
                 block = None  # the receipt names a block that is no longer in the served history
         confirmations = 0 if block is None else tip.number - block.number + 1
         return TransactionStatus(transaction_hash, block, tip, confirmations, self.confirmation_depth,
-                                 confirmations >= self.confirmation_depth)
+                                 block is not None and self._settled(block))
 
     def _executing(self, pin):
         try:
@@ -213,5 +244,5 @@ class ChainView:
                     self._followed.setdefault(reported.number, reported.hash)
             confirmations = tip.number - source.number + 1
             return PinnedRead(requested, source, before is not None, values, tip, confirmations,
-                              self.confirmation_depth, confirmations >= self.confirmation_depth)
+                              self.confirmation_depth, self._settled(source))
         raise ChainViewError('The reads could not be answered from one block')
