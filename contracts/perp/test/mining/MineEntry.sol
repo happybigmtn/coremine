@@ -14,8 +14,8 @@ import {ManyItems} from "./ManyItems.sol";
 /// events.
 ///
 /// The claims of epoch 2 and the proofs for epoch 3 come from
-/// `test/fixtures/prrp_mine_entry_test_proofs.json`, written by the reference model
-/// (`scripts/perp_mine_entry_test_proofs.py`). The seed of epoch 3 depends on everything recorded
+/// `test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json`, written by the reference model
+/// (`scripts/perp_consent_test_proofs.py`). The seed of epoch 3 depends on everything recorded
 /// in epoch 2, so the file fixes that history and `_reachEpochThree` replays it: epoch 1 as the
 /// published vectors record it, the file's commitments recorded directly in epoch 2, in order,
 /// and nothing else, and epoch 3 started in a block with the file's hash. The mine is held to
@@ -27,7 +27,7 @@ abstract contract MineEntry is ManyItems {
     bytes32 constant SEED_FIXED = keccak256("SeedFixed(uint256,bytes32)");
     bytes32 constant ADVANCE_SKIPPED = keccak256("AdvanceSkipped(uint8)");
 
-    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs.json";
+    string constant ENTRY_PROOFS = "test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json";
     /// The epoch whose rewards are collected is `EPOCH`, epoch 2. The epoch the file's proofs
     /// are for, and the epoch after it, for which a commitment is sent.
     uint256 constant PROVEN = 3;
@@ -60,6 +60,7 @@ abstract contract MineEntry is ManyItems {
         returns (Later memory later)
     {
         string memory file = vm.readFile(ENTRY_PROOFS);
+        _loadTestKeys(file);
         string memory at = string.concat(".", section);
         require(vm.parseJsonUint(file, ".chain_id") == 31337, "the fixture's chain");
         require(vm.parseJsonUint(file, ".epoch") == PROVEN, "the fixture's epoch");
@@ -98,13 +99,14 @@ abstract contract MineEntry is ManyItems {
     /// commitment, which is not yet recorded.
     function _later(Later memory later, uint256 index, uint256 tip, address payee)
         internal
-        pure
+        view
         returns (PrrpMine.Proof memory proof, bytes32 commitment)
     {
         proof = _submission(
             later.recipients[index], later.results[index], later.proofValues[index], later.hints[index], tip, payee
         );
         proof.number = PROVEN;
+        _authorize(proof);
         commitment = _commitmentWith(later.fingerprints[index], tip, payee);
     }
 
@@ -188,7 +190,7 @@ abstract contract MineEntry is ManyItems {
     ) private view returns (Outcome memory outcome) {
         uint256 found;
         for (uint256 i = 0; i < logs.length; i++) {
-            if (logs[i].emitter != address(mine) || logs[i].topics.length != 3) continue;
+            if (logs[i].emitter != address(mine) || logs[i].topics.length < 3) continue;
             if (logs[i].topics[1] != bytes32(number) || logs[i].topics[2] != second) continue;
             if (logs[i].topics[0] == doneEvent) {
                 outcome.done = true;
@@ -213,7 +215,7 @@ abstract contract MineEntry is ManyItems {
     }
 
     /// The four claims of epoch 2 of the `short` history, as submissions.
-    function _shortEarlier(Short memory short) internal pure returns (PrrpMine.Proof[] memory earlier) {
+    function _shortEarlier(Short memory short) internal view returns (PrrpMine.Proof[] memory earlier) {
         earlier = new PrrpMine.Proof[](4);
         for (uint256 i = 0; i < 4; i++) {
             earlier[i] = _submission(

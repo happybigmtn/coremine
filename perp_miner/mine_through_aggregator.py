@@ -3,7 +3,7 @@
 
     python -B perp_miner/mine_through_aggregator.py --settings <chain settings file> --mine 0x<mine> \\
         --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \\
-        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units>] [--payee 0x<address>]
+        --aggregator http://127.0.0.1:<port> [--aggregator ...] [--tip <base units> --recipient-key-file <file>] [--payee 0x<address>]
 
 It is `mine_epoch.py` with one step changed: the commitment is handed to an aggregator, which records it with
 many others in one `recordLeaves` (docs/specs/prrp/relayer-and-services.md, section 3). Everything else is the
@@ -26,7 +26,9 @@ and separate sending key, which here pays for the proof and the collection.
 - **The tip.** `--tip` is offered out of the reward to `--payee`; without `--payee` a tip above zero names the
   payee the first aggregator that answers publishes. The default is no tip. An aggregator is paid when a miner
   names it; whether it requires that is in its terms, which the miner reports before it computes. The miner
-  never reports that its commitment will be carried: an aggregator may refuse or fail.
+  never reports that its commitment will be carried: an aggregator may refuse or fail. A positive tip needs
+  `--recipient-key-file`, a private file with that recipient's key, to sign the terms before computing.
+  The key is kept separate from the sending key and is never sent to an aggregator.
 
 LOCAL CHAINS ONLY, as `mine_epoch.py`, and an aggregator is spoken to only on this machine.
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
@@ -114,6 +116,15 @@ class Relayed(Run):
         super().__init__(args)
         self.tip = args.tip
         self.payee = to_checksum_address(self.address('payee', args.payee)) if args.payee else None
+        self.recipient_signer = None
+        recipient_key_file = getattr(args, 'recipient_key_file', None)
+        if self.tip and recipient_key_file:
+            from scripts.run_consumer_agent import ClientError, external_signer
+            try:
+                self.recipient_signer = external_signer(recipient_key_file)
+            except ClientError as error:
+                raise Refused('invalid_field', f'the recipient key file cannot be used: {error}',
+                              field='recipient-key-file')
         self.aggregators = []          # those that answered with terms for this chain and mine, in the order given
 
     # ------------------------------------------------------------------ before computing
@@ -122,6 +133,12 @@ class Relayed(Run):
         """Read the terms of every aggregator and say, before anything is computed, which will be used, on what
         terms, and what tip is offered to whom."""
         super().begin()
+        # The tip is hashed into the commitment and the mine refuses a proof whose tip is above its maximum, so
+        # a tip above it is refused here, before anything is computed for a commitment that cannot be proved.
+        most, = self.call('maxTip()', returns=['uint256'])
+        if self.tip > most:
+            raise Refused('tip_above_maximum', f'the mine takes no tip above {most}; the tip is {self.tip}',
+                          field='tip', tip=str(self.tip), max_tip=str(most))
         answers = [(url, ask(url, '/terms')) for url in self.args.aggregator]
         stated = {}
         for url, terms in answers:
@@ -326,6 +343,8 @@ def main(argv=None):
                         'order they are tried')
     parser.add_argument('--tip', type=int, default=0, help='the relay tip offered out of the reward, in PRRP base '
                         'units (default: none)')
+    parser.add_argument('--recipient-key-file', help='private-mode file holding the recipient key; required '
+                        'to sign a paid tip before computing')
     parser.add_argument('--payee', help='the address the tip is paid to (default: the payee the first aggregator '
                         'that answers publishes, when a tip is offered)')
     parser.add_argument('--fallback-cutoff-seconds', type=int, default=FALLBACK_CUTOFF_SECONDS,

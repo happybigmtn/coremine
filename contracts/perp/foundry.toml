@@ -98,7 +98,7 @@ remappings = [
     "prrp-release/=src/chains/elysium/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
-no_match_path = "test/{chains/HyperEvmChainLayer.t.sol,chains/elysium/ElysiumLayerAsBuilt.t.sol,mining/PrrpMineEntryGas.t.sol}"
+no_match_path = "test/{chains/HyperEvmChainLayer.t.sol,chains/hyperevm/*,chains/elysium/ElysiumLayerAsBuilt.t.sol,mining/PrrpMineEntryGas.t.sol}"
 no_match_test = "TheHyperEvmLayerDeclares|TheGasOfSeveralItemsIsRecordedWithWhatFitsEachKindOfBlock|WhileTheChainLayerSetsNoLimitEveryListIsRefused|TheMineAsBuiltStillWaitsForTheLeavesLimitOfItsChain"
 gas_limit = "18446744073709551615"
 
@@ -119,5 +119,12 @@ runs = 256
 # test would leave an untracked cache/ directory there.
 failure_persist_dir = "contracts/perp/cache/fuzz"
 
+# The invariant tests (ticket 66, test/exchange/invariants/): each named invariant is run over
+# 256 sequences of 100 calls each and checked after every call. The two figures are trial values
+# proposed by the review of the ticket breakdown, with no derivation. A call of the actors that
+# reverts fails the test, so that every one of the 100 calls is an action that ran.
 [invariant]
+runs = 256
+depth = 100
+fail_on_revert = true
 failure_persist_dir = "contracts/perp/cache/invariant"

@@ -40,8 +40,8 @@ contract MineThatTakesFiftyCollections is PrrpMine {
 /// on HyperEVM, and it says nothing of Elysium. The mine has 64 primality rounds, as planned.
 /// The proofs are of full size: computations of 1,000 squarings on the test modulus, both
 /// exponents of every proof with all 256 bits (`test/fixtures/
-/// prrp_many_items_gas_test_proofs.json` for the fifty claims of epoch 2, `test/fixtures/
-/// prrp_mine_entry_test_proofs.json` for the proofs of epoch 3).
+/// prrp_many_items_gas_test_proofs_consent_v2.json` for the fifty claims of epoch 2, `test/fixtures/
+/// prrp_mine_entry_test_proofs_consent_v2.json` for the proofs of epoch 3).
 ///
 /// Each composition is taken at its dearest. The proof is under a root at the end of the
 /// longest path, with an open tip. Every collection creates PRRP twice, for a recipient and for
@@ -58,7 +58,7 @@ contract PrrpMineEntryGasTest is MineEntry {
     event log_named_string(string key, string val);
 
     string constant SETTINGS = "../../perp_services/chains/hyperevm-testnet.json";
-    string constant EARLIER_PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs.json";
+    string constant EARLIER_PROOFS = "test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json";
     uint256 constant ROUNDS = 64;
     uint256 constant CLAIMS = 50;
     /// The reward of each of the fifty claims of epoch 2: 41,666.666666666666666666 PRRP
@@ -255,6 +255,7 @@ contract PrrpMineEntryGasTest is MineEntry {
     /// after the commitment deadline of epoch 3, with epoch 4 not started.
     function _prepare() internal {
         string memory file = vm.readFile(EARLIER_PROOFS);
+        _loadTestKeys(file);
         require(vm.parseJsonUint(file, ".exponent_bits") == 256, "both exponents of every proof have all 256 bits");
         address[] memory recipients = shortProofsVm.parseJsonAddressArray(file, ".recipients");
         bytes[] memory results = shortProofsVm.parseJsonBytesArray(file, ".y");

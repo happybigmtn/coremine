@@ -166,8 +166,9 @@ class OneEpochTests(LocalChainCase):
         epoch = self.chain.epoch(self.mine, 1)
         self.assertEqual((epoch['budget'], epoch['count']), (BUDGET, 1))
         (verified,) = self.chain.logs(self.mine, CLAIM_VERIFIED)
-        tip, paid_to, _ = decode(['uint256', 'address', 'address'], bytes.fromhex(verified['data'][2:]))
-        self.assertEqual((int(verified['topics'][2], 16), tip, paid_to), (int(self.recipient, 16), 0, ZERO_ADDRESS))
+        tip, _ = decode(['uint256', 'address'], bytes.fromhex(verified['data'][2:]))
+        self.assertEqual((int(verified['topics'][2], 16), tip, int(verified['topics'][3], 16)),
+                         (int(self.recipient, 16), 0, int(ZERO_ADDRESS, 16)))
         self.assertEqual(self.chain.claim(self.mine, 1, self.recipient), (2, 0, ZERO_ADDRESS))
         self.assertEqual(self.chain.balance_of(self.shared.token, self.recipient), 1_000_000_000_000_000_000_001)
         (collected,) = self.miner.named('collected')
@@ -252,14 +253,14 @@ class OneEpochTests(LocalChainCase):
 class VersionTests(LocalChainCase):
     def test_a_mine_of_another_interface_version_is_refused_before_anything_else_is_read_or_sent(self):
         world = self.world()
-        other = address_of('a mine that answers every call with the number 2')
-        world.chain.place_code(other, '0x600260005260206000f3')     # MSTORE 2 at 0, RETURN 32 bytes
+        other = address_of('a mine that answers every call with the number 3')
+        world.chain.place_code(other, '0x600360005260206000f3')     # MSTORE 3 at 0, RETURN 32 bytes
         endpoint = world.endpoint()
         miner = world.start([(endpoint.url, True)], mine=other)
         self.assertEqual(miner.finish(), 2, miner.text)
         (refusal,) = miner.steps
         self.assertEqual((refusal['step'], refusal['code'], refusal['sent'], refusal['interface_version'],
-                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 2, 1))
+                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 3, 2))
         self.assertEqual(endpoint.calls(other), [selector('INTERFACE_VERSION()')])
         self.assertEqual(endpoint.raw_transactions(), [])
         self.assertEqual(world.chain.transactions_from(miner.sender), [])

@@ -35,7 +35,7 @@ from perp_services.chain_settings import InvalidChainSettings, load_chain_settin
 from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, http_rpc
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
 
-INTERFACE_VERSION = 1      # the mine's interface version this program was built for
+INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
 LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 ZERO_ADDRESS = '0x' + '00' * 20
@@ -49,7 +49,7 @@ DUE = ('nothing', 'fix_seed', 'start_epoch')
 
 LATEST = ['uint256', 'bytes32', 'uint256', 'uint256', 'uint256', 'uint8', 'uint8']
 EPOCH = ['uint64', 'uint64', 'uint256', 'uint256', 'bytes32', 'bytes32', 'bytes32', 'bytes32', 'uint256', 'uint256']
-PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
+PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'
 EPOCH_STARTED = keccak(text='EpochStarted(uint256,uint256,uint256,uint256,uint256)')
 COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
 NOT_UNDER_A_ROOT = (False, bytes(32), 0, [])     # how a proof names a commitment recorded directly
@@ -63,6 +63,7 @@ REFUSALS = {keccak(text=signature)[:4]: code for signature, code in {
     'ClaimAlreadyVerified(uint256,address)': 'already_verified',
     'NotInProofWindow(uint256,uint8)': 'outside_proof_window',
     'TipAboveMaximum(uint256,uint256)': 'tip_above_maximum',
+    'TipNotAuthorized()': 'tip_not_authorized',
     'CommitmentMissing(uint256,bytes32)': 'commitment_missing',
     'ResultNot256Bytes(uint256)': 'proof_invalid',
     'ProofValueNot256Bytes(uint256)': 'proof_invalid',
@@ -82,6 +83,18 @@ class Refused(Exception):
     def __init__(self, code, detail, sent='nothing_sent', **fields):
         super().__init__(detail)
         self.fields = dict(code=code, detail=detail, sent=sent, **fields)
+
+
+def authorize_tip(chain_id, mine, epoch, tip, payee, recipient, signer=None):
+    """Authorize paid mining before computation starts; gift mining needs no recipient key."""
+    if tip == 0:
+        return b''
+    if signer is None or signer.address.lower() != recipient.lower():
+        raise Refused('tip_not_authorized', 'A relay tip needs the recipient\'s own key on this machine. '
+                      'Use a tip of zero or mine to an address whose key you hold.', field='recipient-key-file')
+    from perp_reference.mining_tip import message
+    return bytes(signer.sign_message(message(chain_id, bytes.fromhex(mine[2:]), epoch, tip,
+                                             bytes.fromhex(payee[2:]))).signature)
 
 
 SAID = [None]      # the code of the last `waiting` step, while nothing else has been printed since
@@ -137,13 +150,16 @@ class Run:
                           'on a local chain on this machine and on no other', field='settings')
         self.mine = self.address('mine', args.mine)
         self.recipient = self.address('recipient', args.recipient)
+        # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
+        # no symbolic link followed.
+        from scripts.run_consumer_agent import ClientError, external_signer
         try:
-            self.account = Account.from_key(Path(args.sending_key_file).read_text().strip())
-        except (OSError, ValueError) as error:
-            raise Refused('invalid_field', f'the sending key file cannot be used: {type(error).__name__}',
+            self.account = external_signer(args.sending_key_file)
+        except ClientError as error:
+            raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
         if int(self.account.address, 16) == int(self.recipient, 16):
-            raise Refused('invalid_field', 'the sending key is the recipient\'s: the recipient\'s key is never loaded',
+            raise Refused('invalid_field', 'the sending key is the recipient\'s: use a separate key to pay for transactions',
                           field='sending-key-file')
         try:
             self.comparison = EndpointComparison(self.settings)
@@ -261,6 +277,8 @@ class Run:
 
     def compute(self, number, seed):
         """Compute and commit: the computing program's steps are printed as it prints them. Returns its `result`."""
+        self.tip_authorization = authorize_tip(self.settings.chain_id, self.mine, number, self.tip, self.payee,
+                                               self.recipient, getattr(self, 'recipient_signer', None))
         private_directory(self.args.dir)
         process = subprocess.Popen([str(self.args.computer), 'run', *self.statement(number, seed)],
                                    stdout=subprocess.PIPE, text=True, umask=PRIVATE_UMASK)
@@ -409,7 +427,7 @@ class Run:
         self.token = token
         say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
             recipient=self.recipient, sender=self.account.address, endpoints=len(self.rpcs),
-            answers=self.comparison.label, recipient_key_loaded=False)
+            answers=self.comparison.label, recipient_key_loaded=getattr(self, 'recipient_signer', None) is not None)
 
     def epoch(self):
         # An epoch to work in: started and seeded by whoever does it first, this miner included.
@@ -444,7 +462,7 @@ class Run:
             return AGAIN
         proof = (number, self.recipient, bytes.fromhex(released['release']['y'][2:]),
                  bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], self.tip, self.payee,
-                 *membership)
+                 *membership, self.tip_authorization)
         del released
         receipt = self.send('prove', f'prove({PROOF})', [PROOF], [proof], until=proof_deadline)
         state, tip, paid_to = self.call('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
@@ -464,7 +482,7 @@ class Run:
                          try_again_at=proof_deadline)
             self.pause()
         receipt = self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
-        paid = [decode(['uint256', 'uint256', 'address', 'address'], bytes.fromhex(log['data'][2:]))[1]
+        paid = [decode(['uint256', 'uint256', 'address'], bytes.fromhex(log['data'][2:]))[1]
                 for log in (receipt or {}).get('logs', ()) if bytes.fromhex(log['topics'][0][2:]) == COLLECTED]
         (state, _, _), (balance,) = self.read([
             ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],

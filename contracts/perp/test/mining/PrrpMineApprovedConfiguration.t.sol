@@ -118,11 +118,11 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
 /// Where the expected values come from. `B`, `W`, `P`, `H`, `R`, the hint width and the longest
 /// path are the constants of `token-and-mining.md`, section 6. The modulus is the RSA-2048
 /// challenge number as the research archived it, read from
-/// `test/fixtures/prrp_public_modulus_test_proof.json`, and its identifier is `cast keccak` of
+/// `test/fixtures/prrp_public_modulus_test_proof_consent_v2.json`, and its identifier is `cast keccak` of
 /// its 256 bytes. Each fingerprint is `cast keccak` of `cast abi-encode` of the values in the
 /// order the specification lists them. No fingerprint is computed here the way a contract
 /// computes it. The proof on the real modulus is the reference model's
-/// (`scripts/perp_public_modulus_test_proof.py`).
+/// (`scripts/perp_consent_test_proofs.py`).
 contract PrrpMineApprovedConfigurationTest {
     event log_named_uint(string key, uint256 val);
     event log_named_bytes32(string key, bytes32 val);
@@ -178,7 +178,7 @@ contract PrrpMineApprovedConfigurationTest {
     bytes testModulus;
 
     function setUp() public {
-        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof.json");
+        fixture = vm.readFile("test/fixtures/prrp_public_modulus_test_proof_consent_v2.json");
         rsa2048 = vm.parseJsonBytes(fixture, ".n");
         testModulus = vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n");
 
@@ -263,10 +263,18 @@ contract PrrpMineApprovedConfigurationTest {
         new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, 0, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
     }
 
-    /// What stands between this build and a public chain number once its configuration is
-    /// right: the largest number of leaves in one `recordLeaves` is not measured yet.
-    function testTheMineAsBuiltStillWaitsForTheLeavesLimitOfItsChain() public {
+    /// What stood between this build and a public chain number once its configuration is
+    /// right: the largest number of leaves in one `recordLeaves`. HyperEVM's layer has set it
+    /// since ticket 67, at 2,500, and the mine as built now deploys on that chain's number.
+    /// Another chain's layer has not, and its build still waits: a limit is measured on its own
+    /// chain and never inherited.
+    function testTheMineAsBuiltWaitsForTheLeavesLimitOfItsChainUntilThatChainHasSetIt() public {
         vm.chainId(publicChain);
+        if (publicChain == 998) {
+            PrrpMine built = new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, R, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
+            require(built.maxLeaves() == 2_500, "the HyperEVM build deploys, with its measured limit");
+            return;
+        }
         vm.expectRevert(
             abi.encodeWithSelector(
                 PrrpChainRules.ChainConstantNotSet.selector, publicChain, bytes32("recordLeaves maximum leaves")
@@ -419,6 +427,7 @@ contract PrrpMineApprovedConfigurationTest {
         proof.hint = uint16(vm.parseJsonUint(fixture, ".hint"));
         proof.tip = tip;
         proof.payee = payee;
+        proof.tipAuthorization = vm.parseJsonBytes(fixture, ".tip_authorization");
         vm.warp(start + W);
         vm.prank(ANYONE);
         mine.prove(proof);

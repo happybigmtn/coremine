@@ -46,7 +46,7 @@ from perp_services.endpoint_comparison import Refusal
 
 MINE = f'mine((uint256,bytes32),{PROOF},(uint256,address)[])'
 NO_COMMITMENT = (0, bytes(32))
-NO_PROOF = (0, ZERO_ADDRESS, b'', b'', 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [])
+NO_PROOF = (0, ZERO_ADDRESS, b'', b'', 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [], b'')
 PROOF_SKIPPED = keccak(text='ProofSkipped(uint256,address,uint256,bytes4)')
 COLLECTION_SKIPPED = keccak(text='CollectionSkipped(uint256,address,uint256,bytes4)')
 COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
@@ -157,6 +157,7 @@ class Pending:
         self.bids = []          # (gas price, transaction hash), lowest first
         self.schedule = []      # (clock, gas price) of the replacements still to make
         self.highest = None
+        self.unread = False     # whether the last look could not read its receipt (the endpoint did not answer)
 
 
 class Mining(Run):
@@ -167,7 +168,7 @@ class Mining(Run):
         self.increase = self.settings.stuck_transaction_replacement['least_gas_price_increase_percent']
         self.jobs = {}                 # epoch number -> Job
         self.taken = 0                 # epochs this run has started to compute
-        self.pending = []              # Pending, in the order of their nonces
+        self.pending = []              # Pending, in the order they were sent
         self.outstanding = set()       # epochs with a verified claim of the recipient not yet collected
         self.starting, self.seeding = set(), set()   # epochs for which a start or a seed fix is pending
         self.seconds_per_squaring = args.seconds_per_squaring
@@ -462,7 +463,7 @@ class Mining(Run):
 
     def expire(self, job, chain):
         """Say what a passed deadline cost. Nothing is sent for a part whose window has closed."""
-        if not job.committed and not job.dead and chain >= job.commit_deadline:
+        if not job.committed and not job.dead and chain >= job.commit_deadline and not self.unread(job.commit_tx):
             self.stop(job)
             job.dead = True
             self.forget(job)
@@ -472,9 +473,16 @@ class Mining(Run):
             else:
                 say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
                     **self.why_not(job.commit_tx, 'work_window_closed'))
-        if (job.proof is not None or job.proof_tx is not None) and not job.over and chain >= job.proof_deadline:
+        if ((job.proof is not None or job.proof_tx is not None) and not job.over and chain >= job.proof_deadline
+                and not self.unread(job.proof_tx)):
             reason = self.why_not(job.proof_tx, 'outside_proof_window')
             self.unpaid(job, reason.pop('code'), 'the proof was not included before the proof deadline', **reason)
+
+    def unread(self, pending):
+        """Whether the transaction that carries a part is pending and its receipt could not be read at this
+        look. The chain may have included it before the deadline, so the part is not given up, and the saved
+        values are kept, until a look reads the receipt or reads that there is none."""
+        return pending is not None and pending in self.pending and pending.unread
 
     def why_not(self, pending, otherwise):
         """Why a part was not included in time: the reason, and the bids when a transaction carried it."""
@@ -541,7 +549,7 @@ class Mining(Run):
                 released = proving.proof
                 proof = (proving.number, self.recipient, bytes.fromhex(released['release']['y'][2:]),
                          bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], 0, ZERO_ADDRESS,
-                         False, bytes(32), 0, [])
+                         False, bytes(32), 0, [], b'')
             if committing is not None:
                 commitment = (committing.number, bytes.fromhex(committing.result['commitment'][2:]))
             data = selector(MINE) + encode(
@@ -659,7 +667,12 @@ class Mining(Run):
             say('not_sent', action=action, code='unavailable', reason=type(error).__name__, sent='nothing_sent',
                 **self.described(parts))
             return None
-        pending = Pending(action, data, gas, max([nonce] + [held.nonce + 1 for held in self.pending]), parts)
+        # The lowest nonce the node does not count and no pending transaction holds: a nonce that a dropped
+        # transaction gave back is taken again though a later transaction is still pending, so no gap stays.
+        held = {other.nonce for other in self.pending}
+        while nonce in held:
+            nonce += 1
+        pending = Pending(action, data, gas, nonce, parts)
         pending.highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
         first, now = min(pending.highest, seen), self.clock()
         if not self.bid(pending, first):
@@ -715,13 +728,14 @@ class Mining(Run):
         """Look for every pending transaction on the chain; replace one whose next bid is due."""
         rpc = self.rpcs[0]
         for pending in list(self.pending):
-            receipt = None
+            receipt, pending.unread = None, False
             try:
                 for price, transaction in reversed(pending.bids):
                     receipt = rpc('eth_getTransactionReceipt', [transaction])
                     if receipt is not None:
                         break
             except (RpcError, OSError):
+                pending.unread = True       # not "no receipt": `expire` gives nothing up on this look
                 continue
             if receipt is not None:
                 self.pending.remove(pending)
@@ -842,7 +856,7 @@ class Mining(Run):
                     code=self.skipped(logs, COLLECTION_SKIPPED, epoch) or 'not_collected')
                 continue
             self.outstanding.discard(epoch)
-            paid = [decode(['uint256', 'uint256', 'address', 'address'], data) for topics, data in logs
+            paid = [decode(['uint256', 'uint256', 'address'], data) for topics, data in logs
                     if topics[0] == COLLECTED and int.from_bytes(topics[1], 'big') == epoch]
             to_recipient, tip_paid = paid[0][:2] if paid else (None, None)
             say('collected', epoch=epoch, recipient=self.recipient,

@@ -217,7 +217,7 @@ abstract contract ManyItems is ShortProofs {
     ) private view returns (Outcome memory outcome) {
         uint256 found;
         for (uint256 i = 0; i < logs.length; i++) {
-            if (logs[i].emitter != address(mine) || logs[i].topics.length != 3) continue;
+            if (logs[i].emitter != address(mine) || logs[i].topics.length < 3) continue;
             if (logs[i].topics[1] != bytes32(number)) continue;
             if (logs[i].topics[2] != bytes32(uint256(uint160(recipient)))) continue;
             if (logs[i].topics[0] == doneEvent) {

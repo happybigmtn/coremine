@@ -4,8 +4,9 @@
 Loopback only, on top of `scripts/perp_miner_local_chain.py`: the Anvil is started here on a free port and
 stopped here, every key is made here from random bytes for one run, and every aggregator is a process started
 here on a free loopback port and stopped here. The mine is the test contract `MineWithALeavesLimit`, the mine
-over a chain layer that declares a largest list for `recordLeaves`: HyperEVM's own layer leaves that figure
-unset until it is measured on the chain, so its build refuses every list.
+over a chain layer that declares a largest list for `recordLeaves`: HyperEVM's own layer left that figure
+unset when this was written, so its build refused every list. Ticket 67 has since set it, at 2,500; the test
+contract, with its 4,096, is kept here.
 
     python -B scripts/perp_aggregator_local_chain.py    # two miners commit through one aggregator; a report
 
@@ -287,9 +288,14 @@ def main():
         try:
             for name, tip, payee in (('named', 7 * 10 ** 18, None),
                                      ('other', 3 * 10 ** 18, address_of('another payee'))):
+                recipient = Account.from_key(secrets.token_bytes(32))
+                recipient_key_file = Path(directory) / f'{name}-recipient-key'
+                recipient_key_file.write_text('0x' + recipient.key.hex())
+                recipient_key_file.chmod(0o600)
                 miners.append(Miner(chain, directory, settings=settings, mine=mine, computer=computer, name=name,
-                                    recipient=address_of(f'perp_aggregator_local_chain: recipient {name}'),
-                                    program=MINER, options=through([aggregator.url], tip=tip, payee=payee)))
+                                    recipient=recipient.address,
+                                    program=MINER, options=[*through([aggregator.url], tip=tip, payee=payee),
+                                                            '--recipient-key-file', str(recipient_key_file)]))
             statuses = [miner.finish() for miner in miners]
         finally:
             for miner in miners:

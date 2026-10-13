@@ -46,7 +46,7 @@ EPOCH_FIELDS = ('start_block', 'start', 'commit_deadline', 'proof_deadline', 'pr
                 'digest', 'budget', 'count')
 EPOCH_TYPES = ['uint64', 'uint64', 'uint256', 'uint256', 'bytes32', 'bytes32', 'bytes32', 'bytes32', 'uint256',
                'uint256']
-PROOF_TYPE = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[])'
+PROOF_TYPE = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'
 EPOCH_STARTED = '0x' + keccak(text='EpochStarted(uint256,uint256,uint256,uint256,uint256)').hex()
 SEED_FIXED = '0x' + keccak(text='SeedFixed(uint256,bytes32)').hex()
 CLAIM_VERIFIED = '0x' + keccak(text='ClaimVerified(uint256,address,uint256,address,address)').hex()

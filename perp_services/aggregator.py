@@ -54,7 +54,7 @@ are not on this machine, before it reads the key file or opens a connection, and
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
 """
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 import json
 import sys
 import threading
@@ -69,8 +69,9 @@ from eth_utils import keccak, to_checksum_address
 from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
 from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, http_rpc
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison
+from perp_services.request_deadline import DeadlineHandler
 
-INTERFACE_VERSION = 1      # the mine's interface version this program was built for
+INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 LISTEN_ON = '127.0.0.1'
 LARGEST_BODY = 1_024       # bytes of one submission; a longer one is not read
@@ -223,10 +224,13 @@ class Aggregator:
         self.args = args
         self.mine = address('mine', args.mine)
         self.policy = load_policy(args.policy)
+        # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
+        # no symbolic link followed.
+        from scripts.run_consumer_agent import ClientError, external_signer
         try:
-            self.account = Account.from_key(Path(args.sending_key_file).read_text().strip())
-        except (OSError, ValueError) as error:
-            raise Refused('invalid_field', f'the sending key file cannot be used: {type(error).__name__}',
+            self.account = external_signer(args.sending_key_file)
+        except ClientError as error:
+            raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
         try:
             self.comparison = EndpointComparison(self.settings)
@@ -577,8 +581,9 @@ class Aggregator:
     def serve(self):
         aggregator = self
 
-        class Handler(BaseHTTPRequestHandler):
+        class Handler(DeadlineHandler):
             timeout = REQUEST_SECONDS      # of the socket: a connection that sends nothing does not hold a thread
+            request_seconds = REQUEST_SECONDS      # of the whole request: nor does one that sends it byte by byte
 
             def local(self):
                 """Refuse a request a miner on this machine would not make: one that names another host (a
@@ -605,6 +610,7 @@ class Aggregator:
                 self.wfile.write(reply)
 
             def do_GET(self):
+                self.received()
                 if not self.local():
                     return
                 try:
@@ -641,6 +647,9 @@ class Aggregator:
                         body = self.rfile.read(length)
                     except OSError:
                         return                   # the body did not come in time; the connection is closed
+                    if len(body) < length:
+                        return                   # nor did all of it: the request ran out of its time
+                    self.received()
                     answer = aggregator.submit(body, self.client_address[0])
                 except Refused as refusal:
                     answer = refusal.fields
