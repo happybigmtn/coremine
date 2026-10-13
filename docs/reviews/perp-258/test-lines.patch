@@ -426,9 +426,12 @@ index a9b5ab4..efee513 100644
 -        self.assertEqual(sum(len(codes) for codes, _, _ in self.rows), 60)
 +        self.assertEqual(sum(len(codes) for codes, _, _ in self.rows), 61)
 diff --git c/tests/test_perp_discovery_files_local_chain.py w/tests/test_perp_discovery_files_local_chain.py
-index 783952d..1281c4e 100644
+index 783952d..1399da5 100644
 --- c/tests/test_perp_discovery_files_local_chain.py
 +++ w/tests/test_perp_discovery_files_local_chain.py
+@@ -153 +153 @@ class FreshClientTest(unittest.TestCase):
+-        self.assertEqual(parsed['refusal-codes.json'], dict(format='prrp-refusal-codes/1', codes=60))
++        self.assertEqual(parsed['refusal-codes.json'], dict(format='prrp-refusal-codes/1', codes=61))
 @@ -158 +158 @@ class FreshClientTest(unittest.TestCase):
 -        self.assertEqual(checked['interface_versions'], dict(mine=1, exchange=1))
 +        self.assertEqual(checked['interface_versions'], dict(mine=2, exchange=1))
