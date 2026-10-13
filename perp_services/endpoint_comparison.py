@@ -107,6 +107,12 @@ class EndpointComparison:
         """Answer `(method, params)` reads from the latest block every endpoint has. Not for signing."""
         return self._read(reads, self._latest())[0]
 
+    def at_block(self, reads, *, block):
+        """Continue a read at its named block, comparing every endpoint; never a signing freshness check."""
+        if type(block) is not int or block < 0:
+            raise ValueError('a block number is a nonnegative integer')
+        return self._read(reads, block)[0]
+
     def signing_inputs(self, reads):
         """Answer reads a signature will depend on, from the latest block, or refuse.
 
