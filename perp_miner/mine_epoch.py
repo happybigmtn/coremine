@@ -137,14 +137,17 @@ def as_hex(data):
 
 
 class Run:
-    def __init__(self, args):
+    def __init__(self, args, *, checked_runtime=None):
         self.args = args
         try:
             self.settings = load_chain_settings(args.settings)
         except InvalidChainSettings as error:
             raise Refused('invalid_field', str(error), field='settings')
         hosts = {urlsplit(endpoint.url).hostname for endpoint in self.settings.endpoints}
-        if self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS:
+        self.checked_runtime = checked_runtime
+        if checked_runtime is not None:
+            checked_runtime.verify(settings=self.settings, mine=args.mine)
+        elif self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS:
             raise Refused('not_a_local_chain',
                           f'chain {self.settings.chain_id} at {sorted(hosts)}: this program sends transactions '
                           'on a local chain on this machine and on no other', field='settings')
@@ -162,14 +165,20 @@ class Run:
             raise Refused('invalid_field', 'the sending key is the recipient\'s: use a separate key to pay for transactions',
                           field='sending-key-file')
         try:
-            self.comparison = EndpointComparison(self.settings)
+            transport = (lambda url: checked_runtime.transport(url, guard=self.runtime_guard)) if checked_runtime is not None else http_rpc
+            self.comparison = EndpointComparison(self.settings, transport=transport)
         except (ComparisonError, ChainViewError, OSError) as error:
             raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
-        self.rpcs = [http_rpc(endpoint.url) for endpoint in self.settings.endpoints]
+        self.rpcs = [transport(endpoint.url) for endpoint in self.settings.endpoints]
         self.tip, self.payee = 0, ZERO_ADDRESS     # the terms inside the commitment: no relayer, so no tip
         self.started = None       # the epoch this program started itself, whose seed it then fixes
         self.seed_sent = None     # the epoch for which it has sent that second advance
         self.waits = {}           # (what for, epoch) -> this machine's clock when the derived wait is over
+
+    def runtime_guard(self):
+        context = getattr(self, 'checked_runtime', None)
+        if context is not None:
+            context.verify(settings=self.settings, mine=self.mine)
 
     @staticmethod
     def address(field, text):
@@ -261,6 +270,7 @@ class Run:
 
     def rule(self, command, *arguments):
         """One of the computing program's rules that answers from its arguments alone."""
+        self.runtime_guard()
         done = subprocess.run([str(self.args.computer), command, *arguments], capture_output=True, text=True)
         if done.returncode:
             raise Refused('unavailable', f'the computing program did not answer {command}: {done.stdout.strip()}')
@@ -277,6 +287,7 @@ class Run:
 
     def compute(self, number, seed):
         """Compute and commit: the computing program's steps are printed as it prints them. Returns its `result`."""
+        self.runtime_guard()
         self.tip_authorization = authorize_tip(self.settings.chain_id, self.mine, number, self.tip, self.payee,
                                                self.recipient, getattr(self, 'recipient_signer', None))
         private_directory(self.args.dir)
@@ -319,6 +330,7 @@ class Run:
         else:
             rule = ['--settled-blocks', str(settled.blocks)]
         trusted = ['--trusted-endpoint', 'yes'] if self.settings.endpoints[0].trusted else []
+        self.runtime_guard()
         done = subprocess.run([str(self.args.computer), 'prove', *self.statement(number, seed),
                                '--commit-deadline', str(commit_deadline),
                                *rule, *reports, *trusted],
@@ -331,6 +343,7 @@ class Run:
     # ------------------------------------------------------------------ transactions of the sending key
 
     def send(self, action, signature, types=(), values=(), until=None):
+        self.runtime_guard()
         """Send one transaction to the mine and wait for it. Returns its receipt; None when the chain has not
         shown one, and then the outcome is unknown and `self.unconfirmed` holds the transaction's hash. A call
         the chain would refuse is not sent: the run ends with the mine's reason.
