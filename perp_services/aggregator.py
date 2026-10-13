@@ -71,7 +71,7 @@ from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, 
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison
 from perp_services.request_deadline import DeadlineHandler
 
-INTERFACE_VERSION = 1      # the mine's interface version this program was built for
+INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 LISTEN_ON = '127.0.0.1'
 LARGEST_BODY = 1_024       # bytes of one submission; a longer one is not read

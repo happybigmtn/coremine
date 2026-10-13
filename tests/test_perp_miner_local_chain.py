@@ -253,14 +253,14 @@ class OneEpochTests(LocalChainCase):
 class VersionTests(LocalChainCase):
     def test_a_mine_of_another_interface_version_is_refused_before_anything_else_is_read_or_sent(self):
         world = self.world()
-        other = address_of('a mine that answers every call with the number 2')
-        world.chain.place_code(other, '0x600260005260206000f3')     # MSTORE 2 at 0, RETURN 32 bytes
+        other = address_of('a mine that answers every call with the number 3')
+        world.chain.place_code(other, '0x600360005260206000f3')     # MSTORE 3 at 0, RETURN 32 bytes
         endpoint = world.endpoint()
         miner = world.start([(endpoint.url, True)], mine=other)
         self.assertEqual(miner.finish(), 2, miner.text)
         (refusal,) = miner.steps
         self.assertEqual((refusal['step'], refusal['code'], refusal['sent'], refusal['interface_version'],
-                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 2, 1))
+                          refusal['built_for']), ('refused', 'version_mismatch', 'nothing_sent', 3, 2))
         self.assertEqual(endpoint.calls(other), [selector('INTERFACE_VERSION()')])
         self.assertEqual(endpoint.raw_transactions(), [])
         self.assertEqual(world.chain.transactions_from(miner.sender), [])

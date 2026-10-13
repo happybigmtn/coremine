@@ -446,7 +446,7 @@ def _check(mine, epoch, epoch_seed, records, recipient, y, proof, hint, terms, r
 
 def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, recipient: bytes, y: bytes,
                 proof: bytes, hint: int, tip: int, payee: bytes, root: bytes = None, position: int = None,
-                path=None) -> Checked:
+                path=None, *, submitter: bytes = None, tip_authorization: bytes = b'') -> Checked:
     """Proof steps 2 to 9. Steps 1 and 10 (the window, one claim per recipient, the stored claim, the count) are
     contract state.
 
@@ -459,6 +459,9 @@ def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, rec
         raise ValueError('a tip is a whole number that fits 32 bytes')
     if tip > mine.first_budget:
         raise Refused('tip_above_maximum')
+    from .mining_tip import authorized
+    if not authorized(mine.chain_id, mine.address, epoch, tip, payee, recipient, submitter, tip_authorization):
+        raise Refused('tip_not_authorized')
     return _check(mine, epoch, epoch_seed, records, recipient, y, proof, hint,
                   lambda w: commitment(w, tip, payee), root, position, path)
 

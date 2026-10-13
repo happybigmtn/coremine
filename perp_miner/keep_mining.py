@@ -46,7 +46,7 @@ from perp_services.endpoint_comparison import Refusal
 
 MINE = f'mine((uint256,bytes32),{PROOF},(uint256,address)[])'
 NO_COMMITMENT = (0, bytes(32))
-NO_PROOF = (0, ZERO_ADDRESS, b'', b'', 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [])
+NO_PROOF = (0, ZERO_ADDRESS, b'', b'', 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [], b'')
 PROOF_SKIPPED = keccak(text='ProofSkipped(uint256,address,uint256,bytes4)')
 COLLECTION_SKIPPED = keccak(text='CollectionSkipped(uint256,address,uint256,bytes4)')
 COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
@@ -549,7 +549,7 @@ class Mining(Run):
                 released = proving.proof
                 proof = (proving.number, self.recipient, bytes.fromhex(released['release']['y'][2:]),
                          bytes.fromhex(released['proof']['pi'][2:]), released['prime']['hint'], 0, ZERO_ADDRESS,
-                         False, bytes(32), 0, [])
+                         False, bytes(32), 0, [], b'')
             if committing is not None:
                 commitment = (committing.number, bytes.fromhex(committing.result['commitment'][2:]))
             data = selector(MINE) + encode(
