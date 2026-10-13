@@ -27,4 +27,3 @@ def external_signer(path):
             os.close(fd)
     except (OSError, UnicodeError, ValueError) as error:
         raise ClientError('Cannot load the explicitly supplied private signer file.') from error
-
