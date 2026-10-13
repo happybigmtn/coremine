@@ -30,6 +30,7 @@
   },
   "event_query_max_block_range": 50,
   "provenance": {
+    "measurement": "Ticket 208 moves the original read-only measurement chain allowlist and measured HyperEVM base-fee hypothesis here unchanged. The local chain is permitted for scripted stand-ins; this does not authorize any public action. Reader addresses, candidate asset indexes and per-reader gas are copied from the original ticket 179 observer; automatic one-call probing with bracketed fallback preserves its behavior. Indexes remain checked against returned names.",
     "read_gas_budget": "Planning budget for positions-page measurements (ticket 232): 90 percent of the smallest planned block gas limit. No endpoint read limit has been measured or confirmed; this budget is not an endpoint guarantee.",
     "endpoints": "One default endpoint only: no second public endpoint of this test network, run by another party, has been checked by this project. With this file as shipped every answer is unverified and nothing is signed until the user adds a second endpoint or marks one as trusted.",
     "block_kinds": "As the specification records them (relayer-and-services.md, opening paragraph): planning figures, not yet confirmed by the 24-hour chain measurement (tickets 174 and 12).",
@@ -40,5 +41,42 @@
     "settled": "Trial. Two is the least depth the rule of the chain measurement can propose (the deepest replacement seen plus two); ticket 12 proposes the value from 24 hours of observations. An operating setting that establishes no finality.",
     "miner": "Waits of 0 to 30 seconds and a proof margin of 15 minutes until measured (decentralized-operation.md, section 11).",
     "event_query_max_block_range": "Unmeasured. Recalled from the chain's public documentation of its endpoint and not checked by this project; a client that is refused a range lowers it."
+  },
+  "measurement": {
+    "allowed_chain_ids": [
+      998,
+      31337
+    ],
+    "base_fee_floor_wei": 100000000,
+    "readers": {
+      "asset_information": "0x000000000000000000000000000000000000080a",
+      "best_bid_and_offer": "0x000000000000000000000000000000000000080e",
+      "mark_price": "0x0000000000000000000000000000000000000806",
+      "oracle_price": "0x0000000000000000000000000000000000000807"
+    },
+    "markets": [
+      {
+        "name": "BTC",
+        "asset_index": 3
+      },
+      {
+        "name": "ETH",
+        "asset_index": 4
+      },
+      {
+        "name": "SOL",
+        "asset_index": 0
+      },
+      {
+        "name": "NEAR",
+        "asset_index": 54
+      },
+      {
+        "name": "PUMP",
+        "asset_index": 179
+      }
+    ],
+    "reader_gas": 50000,
+    "observation_method": "auto"
   }
 }

@@ -5,7 +5,7 @@ One file per chain, which the user can replace (docs/specs/prrp/deployment-and-g
 No chain number, endpoint address or block size is written in this module: it only loads a file.
 These are settings of clients and services; none is a rule of a contract or establishes finality.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import re
@@ -69,6 +69,7 @@ class ChainSettings:
     miner: MinerSettings
     event_query_max_block_range: int
     provenance: dict
+    measurement: dict = field(default_factory=dict)
     read_gas_budget: int | None = None  # a planning budget; None until this chain records one
 
 
@@ -156,4 +157,5 @@ def load_chain_settings(path):
         miner=MinerSettings(miner['start_wait_seconds']['min'], miner['start_wait_seconds']['max'],
                             miner['proof_margin_seconds']),
         event_query_max_block_range=document['event_query_max_block_range'],
-        provenance=dict(document['provenance']), read_gas_budget=document.get('read_gas_budget'))
+        provenance=dict(document['provenance']), read_gas_budget=document.get('read_gas_budget'),
+        measurement=dict(document.get('measurement', {})))
