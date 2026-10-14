@@ -137,8 +137,9 @@ def as_hex(data):
 
 
 class Run:
-    def __init__(self, args, *, checked_runtime=None):
+    def __init__(self, args, *, checked_runtime=None, send_transaction=None):
         self.args = args
+        self.send_transaction = send_transaction
         try:
             self.settings = load_chain_settings(args.settings)
         except InvalidChainSettings as error:
@@ -361,6 +362,18 @@ class Run:
             reason = reason if type(reason) is str else '0x'
             code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
             raise Refused(code, f'the mine would refuse {action}', action=action, reason=reason[:10])
+        if getattr(self, 'send_transaction', None) is not None:
+            # The admitted installed client owns its explicit replacement
+            # policy. Pass this run's sending account and unchanged call; its
+            # sender checks funding, deadlines and all uncertain bid hashes.
+            transaction, receipt = self.send_transaction(self.account, action, self.mine, data,
+                2 * gas + 200_000, 2 * int(rpc('eth_gasPrice', []), 16), until)
+            self.unconfirmed = transaction if receipt is None else None
+            say('sent', action=action, transaction=transaction,
+                block_number=int(receipt['blockNumber'], 16) if receipt else None,
+                code=('executed' if receipt['status'] == '0x1' else 'refused_on_chain') if receipt else 'sent_unconfirmed',
+                sent='sent_known' if receipt else 'sent_unknown', waited_for_until=until)
+            return receipt
         signed = self.account.sign_transaction(dict(
             to=bytes.fromhex(self.mine[2:]), data=data, value=0, chainId=self.settings.chain_id,
             nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
