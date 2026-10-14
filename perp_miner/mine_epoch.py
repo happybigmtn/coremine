@@ -362,7 +362,7 @@ class Run:
             reason = reason if type(reason) is str else '0x'
             code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
             raise Refused(code, f'the mine would refuse {action}', action=action, reason=reason[:10])
-        if self.send_transaction is not None:
+        if getattr(self, 'send_transaction', None) is not None:
             # The admitted installed client owns its explicit replacement
             # policy. Pass this run's sending account and unchanged call; its
             # sender checks funding, deadlines and all uncertain bid hashes.
