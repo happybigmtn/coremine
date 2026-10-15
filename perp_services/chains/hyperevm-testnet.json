@@ -8,11 +8,6 @@
       "url": "https://rpc.hyperliquid-testnet.xyz/evm",
       "operator": "Hyperliquid (the chain's own public endpoint)",
       "trusted": false
-    },
-    {
-      "url": "https://rpcs.chain.link/hyperevm/testnet",
-      "operator": "Chainlink Labs (documented public HyperEVM testnet RPC)",
-      "trusted": false
     }
   ],
   "gas_token": {"symbol": "HYPE", "decimals": 18},
@@ -37,7 +32,7 @@
   "provenance": {
     "measurement": "Ticket 208 moves the original read-only measurement chain allowlist and measured HyperEVM base-fee hypothesis here unchanged. The local chain is permitted for scripted stand-ins; this does not authorize any public action. Reader addresses, candidate asset indexes and per-reader gas are copied from the original ticket 179 observer; automatic one-call probing with bracketed fallback preserves its behavior. Indexes remain checked against returned names.",
     "read_gas_budget": "Planning budget for positions-page measurements (ticket 232): 90 percent of the smallest planned block gas limit. No endpoint read limit has been measured or confirmed; this budget is not an endpoint guarantee.",
-    "endpoints": "Hyperliquid and Chainlink Labs are distinct named operators; Chainlink's endpoint is documented at https://docs.chain.link/ccip/v1/evm/tools-resources/network-specific/hyperevm-testnet-rpc. Root's read-only observation at 2026-10-15T21:30:35.236615+00:00 recorded chain ID 998 and head 0x3fe61ad at both endpoints. Selected header fields (number, hash, parentHash, stateRoot, transactionsRoot, receiptsRoot) matched at one old block only, 0x3fe61ab; both stateRoots were zero. This establishes neither independent upstream infrastructure nor verified historical account state or cryptographic proof. Both defaults remain untrusted. Signing still requires fresh same-block hashes and every signing input to agree across all configured endpoints; outcomes still require matching receipts, events and sequence-number state at a settled block (interfaces.md, section 1.1). This observation gives no blanket signing trust or public-action authority.",
+    "endpoints": "One default endpoint only: no second public endpoint of this test network, run by another party, has been checked by this project. With this file as shipped every answer is unverified and nothing is signed until the user adds a second endpoint or marks one as trusted.",
     "block_kinds": "As the specification records them (relayer-and-services.md, opening paragraph): planning figures, not yet confirmed by the 24-hour chain measurement (tickets 174 and 12).",
     "address_uses_one_block_kind_at_a_time": "As the specification records it; not measured.",
     "pending_transactions_per_address": "A reported limit of the next eight transactions of one address (relayer-and-services.md, opening paragraph); not measured.",
