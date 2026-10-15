@@ -17,8 +17,10 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///   release being built. A release is one directory under `releases/` beside this file, chosen
 ///   at build time by the import path `prrp-release/`: `testnet` for the test-network release
 ///   and `rehearsal` for the throwaway rehearsal, which differs in the era length alone. Both
-///   are placeholders until the computation length is calibrated. Every other contract: none
-///   yet; later tickets supply each one's fingerprint.
+///   are placeholders until the computation length is calibrated. Each other consumer imports only its own
+///   PrrpApproved<Contract> library and overrides its own answer. Those approvals cannot live
+///   here: a predecessor's code must not import a consumer approval that hashes that code.
+///   Missing admitted inputs leave that consumer's approval zero and its public deployment refused.
 /// - The figures of a mining call with several items (the least and the most gas of an item,
 ///   the largest number of items, and the reserve kept back for each item still to report) are
 ///   set from the measurement of ticket 38, which is of the built mine on a local node priced
@@ -37,7 +39,7 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///   it is, custody and ledger refuses to deploy on chain 998.
 ///
 /// The answers are `virtual` only so that a test can build a contract over answers the test
-/// sets. No contract under `src/` overrides one.
+/// sets. Production consumers override only their own configuration approval.
 abstract contract PrrpChainLayer is PrrpChainRules {
     uint256 internal constant LOCAL_CHAIN = 31337;
     uint256 internal constant HYPEREVM_TESTNET = 998;
