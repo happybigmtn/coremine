@@ -1,0 +1,21 @@
+E
+======================================================================
+ERROR: test_perp_mining_reference (unittest.loader._FailedTest.test_perp_mining_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_perp_mining_reference
+Traceback (most recent call last):
+  File "/home/r/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/home/r/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine/tests/test_perp_mining_reference.py", line 25, in <module>
+    import vdf  # noqa: E402  (the research prototype's prover, read for reference)
+    ^^^^^^^^^^
+ModuleNotFoundError: No module named 'vdf'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

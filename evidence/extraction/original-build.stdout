@@ -1,0 +1,15 @@
+Unable to resolve imports:
+      "prrp-release/PrrpApprovedPriceReader.sol" in "/home/r/Projects/coremine/contracts/perp/src/chains/hyperevm/PrrpPriceReader.sol"
+      "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol" in "/home/r/Projects/coremine/contracts/perp/src/mining/PrrpMine.sol"
+      "@openzeppelin/contracts/utils/cryptography/ECDSA.sol" in "/home/r/Projects/coremine/contracts/perp/src/mining/PrrpMine.sol"
+      "@openzeppelin/contracts/token/ERC20/ERC20.sol" in "/home/r/Projects/coremine/contracts/perp/src/token/PrrpToken.sol"
+      "@openzeppelin/contracts/utils/cryptography/ECDSA.sol" in "/home/r/Projects/coremine/contracts/perp/src/token/PrrpToken.sol"
+      "@openzeppelin/contracts/utils/cryptography/EIP712.sol" in "/home/r/Projects/coremine/contracts/perp/src/token/PrrpToken.sol"
+      "../../../interfaces/IPrrpPriceSource.sol" in "/home/r/Projects/coremine/contracts/perp/src/chains/hyperevm/PrrpPriceReader.sol"
+with remappings:
+      @openzeppelin/contracts/=/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/
+      prrp-chain/=/home/r/Projects/coremine/contracts/perp/src/chains/hyperevm/
+      prrp-release/=/home/r/Projects/coremine/contracts/perp/src/chains/hyperevm/releases/testnet/
+      prrp-chain-facts/=/home/r/Projects/coremine/contracts/perp/test/chains/facts/hyperevm/
+Compiling 59 files with Solc 0.8.30
+Solc 0.8.30 finished in 54.17ms

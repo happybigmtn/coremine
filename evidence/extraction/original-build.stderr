@@ -1,0 +1,55 @@
+2026-10-16T22:36:19.432811Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/src/chains/hyperevm/releases/testnet/PrrpApprovedPriceReader.sol": No such file or directory (os error 2)
+2026-10-16T22:36:19.432888Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": No such file or directory (os error 2)
+2026-10-16T22:36:19.432902Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol": No such file or directory (os error 2)
+2026-10-16T22:36:19.432913Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol": No such file or directory (os error 2)
+2026-10-16T22:36:19.432920Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": No such file or directory (os error 2)
+2026-10-16T22:36:19.432926Z ERROR foundry_compilers_artifacts_solc::sources: error="/home/r/Projects/coremine/contracts/perp/../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol": No such file or directory (os error 2)
+Error: Compiler run failed:
+Error (6275): Source "src/chains/hyperevm/releases/testnet/PrrpApprovedPriceReader.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "src/chains/hyperevm/releases/testnet/PrrpApprovedPriceReader.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/chains/hyperevm/PrrpPriceReader.sol:5:1:
+  |
+5 | import {PrrpApprovedPriceReader} from "prrp-release/PrrpApprovedPriceReader.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "interfaces/IPrrpPriceSource.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "interfaces/IPrrpPriceSource.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/chains/hyperevm/PrrpPriceReader.sol:7:1:
+  |
+7 | import {IPrrpPriceSource} from "../../../interfaces/IPrrpPriceSource.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/mining/PrrpMine.sol:6:1:
+  |
+6 | import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/mining/PrrpMine.sol:7:1:
+  |
+7 | import {MessageHashUtils} from "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/token/PrrpToken.sol:4:1:
+  |
+4 | import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/token/PrrpToken.sol:5:1:
+  |
+5 | import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ParserError: Source "../../tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol" not found: File not found. Searched the following locations: "/home/r/Projects/coremine/contracts/perp".
+ --> src/token/PrrpToken.sol:6:1:
+  |
+6 | import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
