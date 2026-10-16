@@ -10,3 +10,15 @@ Closed Foundry import closure (exit 0; Solidity0.8.30, 76files,27.67s):
 
 Standalone reference after CLI/oracle adaptations (exit0;55tests,3.325s):
 /home/r/.local/share/papertrade-tooling/venv/bin/python -B -m unittest discover -s tests -p test_perp_mining_reference.py
+
+Initial native/local-chain focused gate (exit1;44tests,7fail,1skip,12.696s):
+canonical test-slot -- env PYTHONPATH=tests timeout 300 P -B -m unittest -v test_perp_miner test_perp_miner_arithmetic test_perp_miner_file_access test_perp_miner_local_chain.OneEpochTests
+All seven failures: dynamic private-file signer import absent; 36passed;
+optional native2**30 workload skipped by original test's existing opt-in rule.
+
+Affected seven genuine OneEpochTests after preserving signer helper history
+(exit0;7tests,28.993s; fresh uv sync --frozen environment):
+canonical test-slot -- env PYTHONPATH=tests timeout 180 .venv/bin/python -B -m unittest -v test_perp_miner_local_chain.OneEpochTests
+
+All five existing reference vector files regenerate byte-identically (exit0):
+.venv/bin/python -B -m perp_reference check --vectors all

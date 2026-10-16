@@ -1,0 +1,190 @@
+test_disk_space_used_is_printed (test_perp_miner.OutputTests.test_disk_space_used_is_printed)
+1,000 squarings at a spacing of 64: the base and 15 more values of 256 bytes each. ... ok
+test_fraction_after_a_resume_is_against_the_whole_computation (test_perp_miner.OutputTests.test_fraction_after_a_resume_is_against_the_whole_computation)
+A run that squared only part of the length scales its measured time to the whole length. ... ok
+test_fraction_is_null_when_this_run_squared_nothing (test_perp_miner.OutputTests.test_fraction_is_null_when_this_run_squared_nothing) ... ok
+test_proving_time_is_reported_as_a_fraction_of_computing_time (test_perp_miner.OutputTests.test_proving_time_is_reported_as_a_fraction_of_computing_time) ... ok
+test_saved_lines_count_the_values_on_disk_so_far (test_perp_miner.OutputTests.test_saved_lines_count_the_values_on_disk_so_far) ... ok
+test_start_repeats_the_statement_and_names_the_spacing_as_provisional (test_perp_miner.OutputTests.test_start_repeats_the_statement_and_names_the_spacing_as_provisional) ... ok
+test_steps_and_field_names (test_perp_miner.OutputTests.test_steps_and_field_names) ... ok
+test_malformed_statement_is_refused_before_any_work (test_perp_miner.RefusalTests.test_malformed_statement_is_refused_before_any_work) ... ok
+test_missing_value_and_unknown_argument_are_refused (test_perp_miner.RefusalTests.test_missing_value_and_unknown_argument_are_refused) ... ok
+test_no_passing_hint_is_reported (test_perp_miner.RefusalTests.test_no_passing_hint_is_reported)
+From 65,535 only one candidate is left, and for this statement it is composite (the vector's hint is ... ok
+test_spacing_must_be_a_multiple_of_the_digit_width (test_perp_miner.RefusalTests.test_spacing_must_be_a_multiple_of_the_digit_width) ... ok
+test_a_damaged_last_saved_value_is_discarded_on_resume (test_perp_miner.ResumeTests.test_a_damaged_last_saved_value_is_discarded_on_resume)
+A machine that loses power can leave a last value that was never fully written. ... ok
+test_a_file_that_does_not_start_with_the_base_is_not_used (test_perp_miner.ResumeTests.test_a_file_that_does_not_start_with_the_base_is_not_used) ... ok
+test_a_finished_run_started_again_squares_nothing_and_gives_the_same_proof (test_perp_miner.ResumeTests.test_a_finished_run_started_again_squares_nothing_and_gives_the_same_proof) ... ok
+test_a_first_run_says_it_did_not_resume (test_perp_miner.ResumeTests.test_a_first_run_says_it_did_not_resume) ... ok
+test_a_proof_built_from_a_damaged_saved_value_is_never_printed (test_perp_miner.ResumeTests.test_a_proof_built_from_a_damaged_saved_value_is_never_printed)
+Only the end of the file is checked on resume. A wrong value elsewhere gives a wrong proof, which the ... ok
+test_killed_run_resumes_from_its_last_saved_value_and_gives_the_same_proof (test_perp_miner.ResumeTests.test_killed_run_resumes_from_its_last_saved_value_and_gives_the_same_proof) ... ok
+test_saved_values_lost_as_zeros_are_discarded_on_resume (test_perp_miner.ResumeTests.test_saved_values_lost_as_zeros_are_discarded_on_resume)
+Zero squared is zero, so a run of zeroed values agrees with itself and must still not be trusted. ... ok
+test_saved_values_of_another_seed_are_not_used (test_perp_miner.ResumeTests.test_saved_values_of_another_seed_are_not_used) ... ok
+test_base_of_each_proof_vector (test_perp_miner.VectorTests.test_base_of_each_proof_vector) ... ok
+test_long_vector_by_squaring (test_perp_miner.VectorTests.test_long_vector_by_squaring)
+The vector made with the factors of the test modulus, reproduced here by the sequential work. ... skipped 'set PERP_MINER_LONG=1 to square 2^30 times (about twenty minutes on one core)'
+test_proof_is_the_same_at_any_spacing_of_saved_values (test_perp_miner.VectorTests.test_proof_is_the_same_at_any_spacing_of_saved_values)
+Spacings below, equal to and above the length, lengths that are not a multiple of the spacing or of the ... ok
+test_proof_value_and_hint_of_each_proof_vector (test_perp_miner.VectorTests.test_proof_value_and_hint_of_each_proof_vector) ... ok
+test_result_and_work_fingerprint_of_each_proof_vector (test_perp_miner.VectorTests.test_result_and_work_fingerprint_of_each_proof_vector) ... ok
+test_it_carries_the_version_the_version_command_states (test_perp_miner_arithmetic.ArithmeticStepTests.test_it_carries_the_version_the_version_command_states) ... ok
+test_it_names_the_path_of_the_delay_computation_and_uses_no_vector_instructions (test_perp_miner_arithmetic.ArithmeticStepTests.test_it_names_the_path_of_the_delay_computation_and_uses_no_vector_instructions) ... ok
+test_it_says_what_this_processor_has_as_the_system_reports_it (test_perp_miner_arithmetic.ArithmeticStepTests.test_it_says_what_this_processor_has_as_the_system_reports_it) ... ok
+test_a_length_of_one_squaring_and_a_spacing_of_one (test_perp_miner_arithmetic.ResultTests.test_a_length_of_one_squaring_and_a_spacing_of_one) ... ok
+test_a_length_that_is_not_a_multiple_of_the_spacing (test_perp_miner_arithmetic.ResultTests.test_a_length_that_is_not_a_multiple_of_the_spacing) ... ok
+test_a_directory_that_was_there_already_keeps_its_mode (test_perp_miner_file_access.ModeTests.test_a_directory_that_was_there_already_keeps_its_mode) ... ok
+test_a_file_an_earlier_version_left_readable_by_others_is_0600_after_the_next_run (test_perp_miner_file_access.ModeTests.test_a_file_an_earlier_version_left_readable_by_others_is_0600_after_the_next_run) ... ok
+test_a_mask_that_takes_the_owners_own_access_away_changes_neither_mode (test_perp_miner_file_access.ModeTests.test_a_mask_that_takes_the_owners_own_access_away_changes_neither_mode) ... ok
+test_the_directory_the_benchmark_makes_is_0700 (test_perp_miner_file_access.ModeTests.test_the_directory_the_benchmark_makes_is_0700) ... ok
+test_under_a_mask_that_takes_nothing_away_the_directory_is_0700_and_the_file_0600 (test_perp_miner_file_access.ModeTests.test_under_a_mask_that_takes_nothing_away_the_directory_is_0700_and_the_file_0600) ... ok
+test_a_link_to_a_file_stops_the_run_and_the_file_keeps_its_bytes_and_its_mode (test_perp_miner_file_access.SymbolicLinkTests.test_a_link_to_a_file_stops_the_run_and_the_file_keeps_its_bytes_and_its_mode) ... ok
+test_a_link_to_nothing_stops_the_run_and_nothing_is_made_where_it_points (test_perp_miner_file_access.SymbolicLinkTests.test_a_link_to_nothing_stops_the_run_and_nothing_is_made_where_it_points) ... ok
+test_proving_stops_at_the_link_too (test_perp_miner_file_access.SymbolicLinkTests.test_proving_stops_at_the_link_too) ... ok
+test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result (test_perp_miner_local_chain.OneEpochTests.test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result) ... FAIL
+test_the_interface_version_is_the_first_thing_read_from_the_mine (test_perp_miner_local_chain.OneEpochTests.test_the_interface_version_is_the_first_thing_read_from_the_mine) ... FAIL
+test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint (test_perp_miner_local_chain.OneEpochTests.test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint) ... FAIL
+test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero) ... FAIL
+test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded) ... FAIL
+test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof (test_perp_miner_local_chain.OneEpochTests.test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof) ... FAIL
+test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block (test_perp_miner_local_chain.OneEpochTests.test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block) ... FAIL
+
+======================================================================
+FAIL: test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result (test_perp_miner_local_chain.OneEpochTests.test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_the_interface_version_is_the_first_thing_read_from_the_mine (test_perp_miner_local_chain.OneEpochTests.test_the_interface_version_is_the_first_thing_read_from_the_mine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint (test_perp_miner_local_chain.OneEpochTests.test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof (test_perp_miner_local_chain.OneEpochTests.test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+======================================================================
+FAIL: test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block (test_perp_miner_local_chain.OneEpochTests.test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine/tests/test_perp_miner_local_chain.py", line 157, in setUp
+    self.assertEqual(self.status, 0, self.miner.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 646, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 638, in main
+    Run(args).run()
+    ~~~^^^^^^
+  File "/home/r/Projects/coremine/perp_miner/mine_epoch.py", line 159, in __init__
+    from perp_services.private_keys import ClientError, external_signer
+ModuleNotFoundError: No module named 'perp_services.private_keys'
+
+
+----------------------------------------------------------------------
+Ran 44 tests in 12.696s
+
+FAILED (failures=7, skipped=1)

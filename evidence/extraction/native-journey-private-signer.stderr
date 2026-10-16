@@ -1,0 +1,12 @@
+test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result (test_perp_miner_local_chain.OneEpochTests.test_nothing_printed_and_no_request_before_the_commitment_deadline_holds_the_fingerprint_or_the_result) ... ok
+test_the_interface_version_is_the_first_thing_read_from_the_mine (test_perp_miner_local_chain.OneEpochTests.test_the_interface_version_is_the_first_thing_read_from_the_mine) ... ok
+test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint (test_perp_miner_local_chain.OneEpochTests.test_the_proof_was_released_on_a_settled_block_at_or_after_the_deadline_seen_through_its_own_endpoint) ... ok
+test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_holds_the_stored_budget_and_the_claim_was_verified_with_a_tip_of_zero) ... ok
+test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded (test_perp_miner_local_chain.OneEpochTests.test_the_recipient_is_given_as_an_address_and_only_the_sending_key_is_ever_loaded) ... ok
+test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof (test_perp_miner_local_chain.OneEpochTests.test_the_start_of_the_next_epoch_is_sent_as_advance_and_never_carried_by_the_proof) ... ok
+test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block (test_perp_miner_local_chain.OneEpochTests.test_with_no_epoch_running_the_miner_starts_one_and_fixes_its_seed_in_the_next_block) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 28.993s
+
+OK

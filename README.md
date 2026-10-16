@@ -22,8 +22,16 @@ uv run python -B -m perp_reference check --vectors all
 ```
 
 The reference test checks the published encodings and proof equations using an
-independent arithmetic oracle. Native miner and local-chain integration commands
-will be qualified separately; a reference pass does not qualify a deployment.
+independent arithmetic oracle. The native C miner's 36 focused arithmetic, checkpoint/restart and file-access
+tests pass, with the existing opt-in 2**30 workload skipped. Seven local-chain
+tests exercise the real miner's mine/commit/prove/collect journey against Anvil:
+
+```
+PYTHONPATH=tests uv run python -B -m unittest -v test_perp_miner_local_chain.OneEpochTests
+```
+
+These results use the published test modulus and a short local workload; they do
+not qualify production parameters or a public deployment.
 
 ## Security assumptions
 
