@@ -1,0 +1,21 @@
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:125:15
+    |
+125 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `solana` (lib) generated 1 warning (run `cargo fix --lib -p solana` to apply 1 suggestion)
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+  --> programs/solana/tests/verifier_cost.rs:89:38
+   |
+89 |             .filter(|(i, _)| message.is_maybe_writable(*i, None))
+   |                                      ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (test "verifier_cost") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests/verifier_cost.rs (solana/target/debug/deps/verifier_cost-cb8757384271c22c)

@@ -2,7 +2,7 @@
 
 The existing mining proof predicate is feasible in bounded software stages under
 real SBF execution with the ModExp feature disabled. Its present cost is high:
-95 transactions,85,687,239 compute units and89 ordered verifier advances per
+95 transactions,85,686,900 compute units and89 ordered verifier advances per
 proof. This is a feasibility harness, not a native currency or a deployable
 mining worker. The next implementation must bind the predicate to configured
 native deployment/epoch state before it can authorize rewards.
@@ -20,11 +20,11 @@ as a proof substitute. Its input hash includes the verifier program ID.
 | Whole successful path | Actual measurement |
 | --- | ---: |
 | Initialize/upload/verify transactions | 1/5/89 =95 |
-| Execution compute units, including setup | 85,687,239 |
+| Execution compute units, including setup | 85,686,900 |
 | Verification compute units alone | 85,679,760 |
 | Peak transaction compute units | 1,235,139 |
 | Largest serialized legacy transaction | 512 bytes |
-| Largest loaded-account data | 196,575 bytes, including program |
+| Largest loaded-account data | 196,639 bytes, including program |
 | Verifier state account data | 2,088 bytes |
 | State rent balance actually charged | 11,257,280 lamports |
 | Base transaction fees actually charged | 475,000 lamports |
@@ -38,7 +38,7 @@ selected deployment runtime. Extra signatures and retrying failed transactions
 add cost. The measured base fees plus retained rent total11,732,280 lamports;
 these lamports are not a token reward valuation.
 
-The runtime test suite reports4PASS/0FAIL/2 explicitly ignored diagnostics.
+The runtime test suite reports5PASS/0FAIL/2 explicitly ignored diagnostics.
 The ignored cases are the conditional SDK4 syscall probe and the known
 single-transaction64-round software diagnostic that exceeds the CU cap. The
 full predicate still executes every one of64 rounds in the passing bounded
@@ -117,7 +117,7 @@ proof that unlimited independent mining scales linearly.
 
 The actual4.3.0/4.3.2 cost-model sources cap a writable account at24mCU; the
 observed100m block feature is active on the two observed clusters. Based only
-on85,687,239 measured execution CU, the common verification PDA/fee-payer path
+on85,686,900 measured execution CU, the common verification PDA/fee-payer path
 needs at least four24m-account block budgets before additional cost. This is
 an inference and not achievable four-block latency. The global execution-only
 100m bound is weaker. Requested95×1.4mCU does not imply a stronger block bound:
@@ -168,10 +168,16 @@ wallet. No `anchor deploy` is part of the gate.
 
 Exact source/binary/lock hashes, transaction records, features and source-version
 observations are in `evidence/solana/feasibility-summary.json`, `toolchain.json`,
-`pinned-runtime-packages.json`, `feasibility-formatted-tests.*` and `primary/`.
+`pinned-runtime-packages.json`, `feasibility-modulus-guard-tests.*` and `primary/`.
 No independent source clearance is claimed by this implementation report.
 
 A formatting-only descendant of the original e7e8bb2 seal rebuilt a different
 SBF hash because source-span metadata changed. The bounded suite was rerun on
 that exact formatted binary; its final transaction measurements and source
 hashes supersede the earlier seal in the summary. The earlier raw record remains.
+
+The affected diagnostic modulus guard returns InvalidOperand/custom6002 for
+even/zero moduli before constructing Montgomery parameters. A real handler test
+retains the original panic as RED and verifies both refusals leave state intact.
+The rebuilt5-test gate supplies the final measurements and hashes; earlier
+seals and their actual binary hashes remain recorded separately.

@@ -53,6 +53,10 @@ pub mod solana {
             repetitions > 0 && repetitions <= 32,
             MiningError::InvalidOperand
         );
+        require!(
+            state.data[255] & 128 != 0 && state.data[0] & 1 == 1,
+            MiningError::InvalidOperand
+        );
         let n = U2048::from_le_slice(&state.data[..256]);
         let odd = Odd::new(n).expect("validated odd modulus");
         let params = FixedMontyParams::new_vartime(odd);

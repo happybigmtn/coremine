@@ -600,3 +600,36 @@ fn independent_progress_and_same_state_serialization_are_explicit() {
         "concurrency_limit":"sequential real SVM interleaving and writable conflict sets; no network scheduler/TPS claim"})
     );
 }
+
+#[test]
+fn software_multiply_refuses_even_and_zero_modulus_without_panicking() {
+    let mut svm = engine();
+    let payer = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
+    for name in ["even", "zero"] {
+        let mut data = fixture();
+        if name == "even" {
+            data[0] &= !1;
+        } else {
+            data[..256].fill(0);
+        }
+        let verification = initialized(&mut svm, &payer, &data);
+        let before = svm.get_account(&verification).unwrap();
+        let instruction = Instruction::new_with_bytes(
+            solana::id(),
+            &solana::instruction::SoftwareMultiply { repetitions: 1 }.data(),
+            solana::accounts::WriteVerification {
+                authority: payer.pubkey(),
+                verification,
+            }
+            .to_account_metas(None),
+        );
+        let error = refused_instruction(&mut svm, &payer, instruction);
+        assert!(error.contains("Custom(6002)"), "{name}: {error}");
+        assert_eq!(before.data, svm.get_account(&verification).unwrap().data);
+        println!(
+            "{}",
+            json!({"diagnostic_invalid_modulus":name,"error":error})
+        );
+    }
+}

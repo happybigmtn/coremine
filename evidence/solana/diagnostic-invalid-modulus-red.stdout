@@ -1,0 +1,20 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"transaction":{"compute_units":2265,"fee_lamports":5000,"loaded_account_bytes":194508,"packet_bytes":316,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"initialize_economics":{"base_fee_lamports":5000,"payer_debit_lamports":11262280,"state_rent_lamports":11257280}}
+{"transaction":{"compute_units":975,"fee_lamports":5000,"loaded_account_bytes":196575,"packet_bytes":512,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"transaction":{"compute_units":975,"fee_lamports":5000,"loaded_account_bytes":196575,"packet_bytes":512,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"transaction":{"compute_units":975,"fee_lamports":5000,"loaded_account_bytes":196575,"packet_bytes":512,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"transaction":{"compute_units":975,"fee_lamports":5000,"loaded_account_bytes":196575,"packet_bytes":512,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"transaction":{"compute_units":975,"fee_lamports":5000,"loaded_account_bytes":196575,"packet_bytes":400,"writable_accounts":["DPQ1pbmubo4M6WGwefFZqWUBiUq6XSsdh9W6jiH6DnTJ","4yzk1JnsnJsEZSqfEbt4BHS7SbeoCYhzQWvqQGY4Hj7G"]}}
+{"initialize":[2265,194508,316],"phase":"setup","uploads":[[975,196575,512],[975,196575,512],[975,196575,512],[975,196575,512],[975,196575,400]],"verification_account_bytes":2088}
+test software_multiply_refuses_even_and_zero_modulus_without_panicking ... FAILED
+
+failures:
+
+failures:
+    software_multiply_refuses_even_and_zero_modulus_without_panicking
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.19s
+
