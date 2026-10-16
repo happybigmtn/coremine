@@ -1,0 +1,41 @@
+[2026-10-16T22:43:33.426914655Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling bytemuck v1.25.2
+   Compiling solana-hash v4.6.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-address v2.7.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-pubkey v4.3.0
+   Compiling solana-account-view v2.1.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-instruction v4.0.0
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-rent v4.4.0
+   Compiling pinocchio v0.11.2
+   Compiling solana-clock v3.2.1
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-epoch-schedule v3.3.0
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-sysvar v4.2.0
+   Compiling pinocchio-system v0.6.1
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.58s

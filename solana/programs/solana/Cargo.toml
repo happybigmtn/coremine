@@ -1,0 +1,40 @@
+[package]
+name = "solana"
+version = "0.1.0"
+description = "Created with Anchor"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "solana"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = []
+profile = ["anchor-v2-testing/profile"]
+
+[dependencies]
+crypto-bigint = { version = "=0.7.5", default-features = false }
+# Once anchor-lang is published to crates.io, swap to: anchor-lang = "2.0.0-rc.2"
+anchor-lang = "=2.0.0-rc.2"
+bytemuck = { version = "1", features = ["min_const_generics"] }
+wincode = { version = "0.6", features = ["derive"] }
+solana-big-mod-exp = "=4.0.0"
+solana-keccak-hasher = "=3.1.0"
+solana-program-log = { version = "1.2.0", features = ["macro"] }
+
+[dev-dependencies]
+num-bigint = "0.4"
+agave-feature-set = "=4.3.2"
+anchor-v2-testing = { git = "https://github.com/otter-sec/anchor", tag = "v2.0.0-rc.2" }
+serde_json = "1"
+solana-compute-budget-interface = "~3.1.0"
+hex = "0.4"
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

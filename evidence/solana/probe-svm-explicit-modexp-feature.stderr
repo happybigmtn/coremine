@@ -1,0 +1,12 @@
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (lib) generated 1 warning
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/verifier_cost.rs (solana/target/debug/deps/verifier_cost-c9c64e843f462849)

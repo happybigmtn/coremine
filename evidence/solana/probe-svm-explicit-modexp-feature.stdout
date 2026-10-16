@@ -1,0 +1,10 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"mainnet_snapshot_modexp_active":false}
+{"initialize":[1782,42316,348],"phase":"setup","uploads":[[548,43423,512],[548,43423,512],[548,43423,512],[548,43423,512],[548,43423,303]],"verification_account_bytes":1128}
+{"compute_units":1063737,"loaded_account_bytes":43423,"phase":"verify","rounds":64,"rsa_bits":2048,"transaction_bytes":251}
+test rsa2048_and_64_primality_rounds_in_sbf ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

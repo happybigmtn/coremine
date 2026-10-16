@@ -1,0 +1,12 @@
+[2026-10-16T23:03:33.599389273Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+error: this file contains an unclosed delimiter
+   --> programs/solana/src/software.rs:107:12
+    |
+ 80 | fn rsa_step(state: &mut Verification) -> Result<()> {
+    |                                                     - unclosed delimiter
+...
+107 |     Ok(())
+    |           ^
+
+error: could not compile `solana` (lib) due to 1 previous error

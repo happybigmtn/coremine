@@ -1,0 +1,13 @@
+{
+  "name": "coremine-solana",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "2.0.0-rc.2",
+    "@solana/kit": "8.3.0"
+  }
+}

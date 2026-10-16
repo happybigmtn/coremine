@@ -1,0 +1,9 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"initialize":[2268,187020,316],"phase":"setup","uploads":[[978,188991,512],[978,188991,512],[978,188991,512],[978,188991,512],[978,188991,303]],"verification_account_bytes":1992}
+{"chunks":82,"loaded_account_bytes":188991,"maximum_compute_units":1299476,"phase":"full-chunked-software-proof-default-features","resumed_cursor":[3,64,88],"rounds_completed":64,"total_compute_units":85207550,"transaction_bytes":251}
+test full_chunked_software_proof_with_default_features_and_client_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.24s
+

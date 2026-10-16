@@ -1,0 +1,17 @@
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (lib) generated 1 warning
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running tests/verifier_cost.rs (solana/target/debug/deps/verifier_cost-25281c033068c86b)
+
+thread 'rsa2048_and_64_primality_rounds_in_sbf' (969962) panicked at programs/solana/tests/verifier_cost.rs:21:45:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--test verifier_cost`

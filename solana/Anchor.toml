@@ -1,0 +1,21 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "2.0.0-rc.2"
+package_manager = "npm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+solana = "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES"
+
+[provider]
+cluster = "localnet"
+wallet = "target/deploy/solana-keypair.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

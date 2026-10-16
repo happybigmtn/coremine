@@ -1,0 +1,64 @@
+[2026-10-16T22:45:01.871786649Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling five8_core v1.0.0
+   Compiling solana-define-syscall v4.0.1
+   Compiling serde_core v1.0.229
+   Compiling solana-define-syscall v5.2.0
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling solana-program-error v3.0.1
+   Compiling bytemuck v1.25.2
+   Compiling wincode v0.6.3
+   Compiling solana-sanitize v3.0.1
+   Compiling sha2-const-stable v0.1.0
+   Compiling num-traits v0.2.19
+   Compiling five8 v1.0.0
+   Compiling five8_const v1.0.0
+   Compiling bv v0.11.1
+   Compiling solana-program-memory v3.1.0
+   Compiling log v0.4.34
+   Compiling solana-hash v4.6.0
+   Compiling solana-msg v3.1.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling lazy_static v1.5.1
+   Compiling solana-program-log v1.2.0
+   Compiling solana-fee-calculator v3.3.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling solana-instruction-error v2.5.0
+   Compiling solana-address v2.7.0
+   Compiling bincode v1.3.3
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-pubkey v4.3.0
+   Compiling solana-account-view v2.1.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-rent v4.4.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-epoch-schedule v3.3.0
+   Compiling pinocchio v0.11.2
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-clock v3.2.1
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-sysvar v4.2.0
+   Compiling solana-instruction v4.0.0
+   Compiling pinocchio-system v0.6.1
+   Compiling solana-instruction v3.5.1
+   Compiling solana-system-interface v3.3.0
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 5.01s

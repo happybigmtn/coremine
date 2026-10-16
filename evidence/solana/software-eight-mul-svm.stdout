@@ -1,0 +1,9 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"initialize":[2607,166196,316],"phase":"setup","uploads":[[975,167599,512],[975,167599,512],[975,167599,512],[975,167599,512],[975,167599,303]],"verification_account_bytes":1424}
+{"compute_units":710719,"loaded_account_bytes":167599,"phase":"software-rsa2048-multiply-default-features","repetitions":8,"transaction_bytes":255}
+test software_rsa2048_multiply_with_default_features ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.14s
+

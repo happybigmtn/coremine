@@ -1,0 +1,153 @@
+{
+  "at": "2026-10-16T23:09:18.230145+00:00",
+  "scope": "Root read-only public RPC version/feature comparison, no keys/signatures/transactions",
+  "ids_in_response_order": {
+    "legacy_modexp": "EBq48m8irRKuE7ZnMTLvLg2UuGSqhe8s8oMqnmja1fJw",
+    "new_modexp": "expH2ppKPW2ANEdEmAjfhSEcnBQJfmoX4FjuNpe9ttg",
+    "100m_blocks": "P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz"
+  },
+  "observations": [
+    {
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "requests": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "getGenesisHash"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "getVersion"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "getMultipleAccounts",
+          "params": [
+            [
+              "EBq48m8irRKuE7ZnMTLvLg2UuGSqhe8s8oMqnmja1fJw",
+              "expH2ppKPW2ANEdEmAjfhSEcnBQJfmoX4FjuNpe9ttg",
+              "P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz"
+            ],
+            {
+              "encoding": "base64",
+              "commitment": "finalized"
+            }
+          ]
+        }
+      ],
+      "response": [
+        {
+          "jsonrpc": "2.0",
+          "result": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+          "id": 1
+        },
+        {
+          "jsonrpc": "2.0",
+          "result": {
+            "feature-set": 3383571666,
+            "solana-core": "4.3.0"
+          },
+          "id": 2
+        },
+        {
+          "jsonrpc": "2.0",
+          "result": {
+            "context": {
+              "apiVersion": "4.3.0",
+              "slot": 457815169
+            },
+            "value": [
+              null,
+              null,
+              {
+                "data": [
+                  "AYAf+xkAAAAA",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 953520,
+                "owner": "Feature111111111111111111111111111111111111",
+                "rentEpoch": 18446744073709551615,
+                "space": 9
+              }
+            ]
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "endpoint": "https://api.devnet.solana.com",
+      "requests": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "getGenesisHash"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "getVersion"
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "getMultipleAccounts",
+          "params": [
+            [
+              "EBq48m8irRKuE7ZnMTLvLg2UuGSqhe8s8oMqnmja1fJw",
+              "expH2ppKPW2ANEdEmAjfhSEcnBQJfmoX4FjuNpe9ttg",
+              "P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz"
+            ],
+            {
+              "encoding": "base64",
+              "commitment": "finalized"
+            }
+          ]
+        }
+      ],
+      "response": [
+        {
+          "jsonrpc": "2.0",
+          "result": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+          "id": 1
+        },
+        {
+          "jsonrpc": "2.0",
+          "result": {
+            "feature-set": 1855282951,
+            "solana-core": "4.4.0-beta.0"
+          },
+          "id": 2
+        },
+        {
+          "jsonrpc": "2.0",
+          "result": {
+            "context": {
+              "apiVersion": "4.4.0-beta.0",
+              "slot": 511872283
+            },
+            "value": [
+              null,
+              null,
+              {
+                "data": [
+                  "AQD6UhwAAAAA",
+                  "base64"
+                ],
+                "executable": false,
+                "lamports": 1000953520,
+                "owner": "Feature111111111111111111111111111111111111",
+                "rentEpoch": 18446744073709551615,
+                "space": 9
+              }
+            ]
+          },
+          "id": 3
+        }
+      ]
+    }
+  ]
+}

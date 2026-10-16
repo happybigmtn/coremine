@@ -1,0 +1,136 @@
+[2026-10-16T22:42:02.037299028Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling ident_case v1.0.1
+   Compiling five8_core v1.0.0
+   Compiling strsim v0.11.1
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling five8 v1.0.0
+   Compiling solana-define-syscall v5.2.0
+   Compiling thiserror v2.0.21
+   Compiling solana-define-syscall v4.0.1
+   Compiling solana-program-error v3.0.1
+   Compiling pastey v0.2.3
+   Compiling five8_const v1.0.0
+   Compiling solana-sanitize v3.0.1
+   Compiling sha2-const-stable v0.1.0
+   Compiling bs58 v0.5.1
+   Compiling version_check v0.9.5
+   Compiling memchr v2.8.3
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.1
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling generic-array v0.14.7
+   Compiling feature-probe v0.1.1
+   Compiling num-traits v0.2.19
+   Compiling anyhow v1.0.104
+   Compiling semver v1.0.28
+   Compiling zmij v1.0.23
+   Compiling block-buffer v0.10.4
+   Compiling wincode v0.6.3
+   Compiling crypto-common v0.1.7
+   Compiling rustc_version v0.4.1
+   Compiling bv v0.11.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.154
+   Compiling curve25519-dalek v4.1.3
+   Compiling digest v0.10.7
+   Compiling aho-corasick v1.1.5
+   Compiling solana-program-memory v3.1.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling regex-syntax v0.8.11
+   Compiling itoa v1.0.18
+   Compiling bincode v1.3.3
+   Compiling solana-instruction-error v2.5.0
+   Compiling heck v0.3.3
+   Compiling sha2 v0.10.9
+   Compiling subtle v2.6.1
+   Compiling log v0.4.34
+   Compiling solana-fee-calculator v3.3.0
+   Compiling solana-msg v3.1.0
+   Compiling solana-address v2.7.0
+   Compiling lazy_static v1.5.1
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling darling_core v0.23.0
+   Compiling regex-automata v0.4.18
+   Compiling regex v1.13.1
+   Compiling serde_derive v1.0.229
+   Compiling bytemuck_derive v1.12.1
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck v1.25.2
+   Compiling solana-hash v4.6.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling anchor-lang-idl-spec v0.1.0
+   Compiling darling_macro v0.23.0
+   Compiling solana-sdk-macro v3.0.1
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling solana-program-log-macro v1.1.0
+   Compiling anchor-lang-idl v0.2.0
+   Compiling darling v0.23.0
+   Compiling wincode-derive v0.5.1
+   Compiling solana-program-log v1.2.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-pubkey v4.3.0
+   Compiling solana-account-view v2.1.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-instruction v4.0.0
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-epoch-schedule v3.3.0
+   Compiling pinocchio v0.11.2
+   Compiling solana-rent v4.4.0
+   Compiling solana-clock v3.2.1
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-sysvar v4.2.0
+   Compiling pinocchio-system v0.6.1
+   Compiling anchor-derive-accounts v2.0.0-rc.2
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+error[E0277]: the trait bound `[u8; 1072]: Pod` is not satisfied
+  --> programs/solana/src/lib.rs:44:15
+   |
+44 |     pub data: [u8; 1072],
+   |               ^^^^^^^^^^ the trait `Pod` is not implemented for `[u8; 1072]`
+   |
+   = help: the following other types implement trait `Pod`:
+             [T; 0]
+             [T; 1]
+             [T; 2]
+             [T; 3]
+             [T; 4]
+             [T; 5]
+             [T; 6]
+             [T; 7]
+           and 34 others
+note: required by a bound in `_::{closure#0}::assert_pod`
+  --> programs/solana/src/lib.rs:38:1
+   |
+38 | #[account]
+   | ^^^^^^^^^^ required by this bound in `assert_pod`
+   = note: this error originates in the attribute macro `account` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `solana` (lib) generated 1 warning
+error: could not compile `solana` (lib) due to 1 previous error; 1 warning emitted

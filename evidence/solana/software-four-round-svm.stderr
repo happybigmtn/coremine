@@ -1,0 +1,11 @@
+warning: unused variable: `transcript`
+  --> programs/solana/src/lib.rs:93:15
+   |
+93 | #[instruction(transcript: [u8;32])]
+   |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `solana` (lib) generated 1 warning (run `cargo fix --lib -p solana` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running tests/verifier_cost.rs (solana/target/debug/deps/verifier_cost-597f83cfbec16dc5)

@@ -1,0 +1,17 @@
+warning: use of deprecated function `<WriteVerification as anchor_lang::TryAccounts>::validate_accounts::__deprecated_has_one`: `has_one` is deprecated; on the sibling field, use `#[account(address = owner.field)]` instead.
+  --> programs/solana/src/lib.rs:59:20
+   |
+59 |     #[account(mut, has_one = authority)]
+   |                    ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (lib) generated 1 warning
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running tests/verifier_cost.rs (solana/target/debug/deps/verifier_cost-25281c033068c86b)
+
+thread 'rsa2048_and_64_primality_rounds_in_sbf' (971811) panicked at programs/solana/tests/verifier_cost.rs:34:52:
+called `Result::unwrap()` on an `Err` value: FailedTransactionMetadata { err: InstructionError(1, ProgramFailedToComplete), meta: TransactionMetadata { signature: 4UsxsQAQpLKFVA2tMDkqfTmftoQnART1p4kWhUQJAMyfUPwjUTjWuAhXKpKUv66A5kVgamaaKgDNomM2aVr5eKsA, logs: ["Program ComputeBudget111111111111111111111111111111 invoke [1]", "Program ComputeBudget111111111111111111111111111111 success", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]", "Program log: Instruction: verify", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 9728 of 1399850 compute units", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: unsupported BPF instruction"], inner_instructions: [[], []], compute_units_consumed: 1400000, return_data: TransactionReturnData { program_id: FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES, data: [] }, fee: 5000, loaded_accounts_data_size: 42727 } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--test verifier_cost`

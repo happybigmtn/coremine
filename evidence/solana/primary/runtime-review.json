@@ -1,0 +1,232 @@
+{
+  "axis": "Spec/funds/runtime evidence",
+  "scope": "Pinned primary runtime and retained Root RPC observations; no mutable Coremine prototype source review or independent workload execution",
+  "reviewed_at_utc": "2026-10-16T23:14:34.595825+00:00",
+  "verdict": "CHANGES_REQUIRED_FOR_RESOURCE_BOUND_WORDING; PRIMARY_MATRIX_SUPPORTED; PROTOTYPE_SOURCE_PENDING",
+  "findings": [
+    {
+      "id": "CRYPTO-SOLANA-RUNTIME-001",
+      "priority": "P2",
+      "location": "Provisional resource-bound analysis supplied with review task (no sealed Coremine source yet)",
+      "issue": "Summed requested CU reservations cannot establish six-block/five-block lower bounds because unused execution/loading reservations are reconciled after commitment.",
+      "evidence": [
+        "v4.3.2-qos-service.rs:142-178",
+        "v4.3.2-cost-tracker.rs:237-262",
+        "v4.3.2-cost-tracker.rs:404-417",
+        "v4.3.0 versions byte-identical for both files"
+      ],
+      "correction": "Separate requested CU aggregate/priority-fee basis from actual block/account cost. Historical execution-only lower bound is ceil(85214708/24000000)=4 if all transactions share one writable payer; do not claim four blocks achievable or network throughput."
+    }
+  ],
+  "primary_files": {
+    "agave-v3.1.8-syscalls.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v3.1.8/syscalls/src/lib.rs",
+      "sha256": "7683e31da7f55c040f1450bfad29356677641a597f1897e5f2b63596a32171e5",
+      "bytes": 183094,
+      "verified_bytes": 183094
+    },
+    "simd0529.md": {
+      "url": "https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0529-big-integer-modexp-syscall.md",
+      "sha256": "9c6dd8ae5d0fb02da0648d88c90e4662639222f29571e812511c08f0813a6afb",
+      "bytes": 16921,
+      "verified_bytes": 16921
+    },
+    "agave-v4.3.2-syscalls.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/syscalls/src/lib.rs",
+      "sha256": "30ff4ba8492d77a26a24da1aae5c46d646f00a939f974a705663e0f181495672",
+      "bytes": 326941,
+      "verified_bytes": 326941
+    },
+    "v3.1.8-feature-set.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v3.1.8/feature-set/src/lib.rs",
+      "sha256": "d075d96db28d65183468b1269ab55a9e5eaa4b0688745be350b86db9f81fd763",
+      "verified_bytes": 77196
+    },
+    "v4.3.0-feature-set.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.0/feature-set/src/lib.rs",
+      "sha256": "c14c699522deca514c230ea458e24a59186daa3675e1d0a6ef5a5f7cb5798711",
+      "verified_bytes": 96335
+    },
+    "v4.3.2-feature-set.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/feature-set/src/lib.rs",
+      "sha256": "c14c699522deca514c230ea458e24a59186daa3675e1d0a6ef5a5f7cb5798711",
+      "verified_bytes": 96335
+    },
+    "v3.1.8-block-cost-limits.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v3.1.8/cost-model/src/block_cost_limits.rs",
+      "sha256": "3fc4691fe261bd69767d85cd9071dca211012fd53b7198ee7517aad01faca85e",
+      "verified_bytes": 2552
+    },
+    "v4.3.0-block-cost-limits.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.0/cost-model/src/block_cost_limits.rs",
+      "sha256": "77e24a3e25eca88da8d6e78bf18a48902614becf4fd2cc266036eb6a2247a54e",
+      "verified_bytes": 2220
+    },
+    "v4.3.2-block-cost-limits.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/cost-model/src/block_cost_limits.rs",
+      "sha256": "77e24a3e25eca88da8d6e78bf18a48902614becf4fd2cc266036eb6a2247a54e",
+      "verified_bytes": 2220
+    }
+  },
+  "supplemental_primary_files": {
+    "v3.1.8-execution-budget.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v3.1.8/program-runtime/src/execution_budget.rs",
+      "sha256": "13db7ea424198c80a27e2eb6cf268f5982601a09e4f1d5049c52edd24953e6c3",
+      "bytes": 13362
+    },
+    "v4.3.2-execution-budget.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/program-runtime/src/execution_budget.rs",
+      "sha256": "bddd79ad27209357b06eae4eda9cd463839a54a9992907191b18278885e50f65",
+      "bytes": 15260
+    },
+    "v4.3.2-cost-tracker.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/cost-model/src/cost_tracker.rs",
+      "sha256": "32ad77212f4a52a19808a74ab6b3107371ddef103fcea8c5225834a645a3f0a0",
+      "bytes": 41888
+    },
+    "v4.3.2-qos-service.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/core/src/banking_stage/qos_service.rs",
+      "sha256": "9bc8bf772fce3d16557f860eb391e4a7d98ba5b68c6ce1a51aa37c001d03fe5b",
+      "bytes": 28060
+    },
+    "v4.3.2-cost-model.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.2/cost-model/src/cost_model.rs",
+      "sha256": "cb0a7d398b20659d739a6d3fa0d20982756c1f03f9fa1b63eb436fe3cea17d4c",
+      "bytes": 37291
+    },
+    "v4.3.0-cost-tracker.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.0/cost-model/src/cost_tracker.rs",
+      "sha256": "32ad77212f4a52a19808a74ab6b3107371ddef103fcea8c5225834a645a3f0a0",
+      "bytes": 41888
+    },
+    "v4.3.0-qos-service.rs": {
+      "url": "https://raw.githubusercontent.com/anza-xyz/agave/v4.3.0/core/src/banking_stage/qos_service.rs",
+      "sha256": "9bc8bf772fce3d16557f860eb391e4a7d98ba5b68c6ce1a51aa37c001d03fe5b",
+      "bytes": 28060
+    }
+  },
+  "local_sdk_source_identity": [
+    {
+      "version": "3.0.0",
+      "local_source": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-big-mod-exp-3.0.0/src/lib.rs",
+      "sha256": "ac242ae3932505814af0899da25fc358cb1636b32790f350b3f2a11aabd9314c"
+    },
+    {
+      "version": "4.0.0",
+      "local_source": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-big-mod-exp-4.0.0/src/lib.rs",
+      "sha256": "d63e25ba21d11c05a3f458c1c626237f88bcb81bdf00fbd6b5a938e74bfd0484"
+    }
+  ],
+  "runtime_matrix": [
+    {
+      "runtime": "Agave v3.1.8",
+      "feature": "EBq48m8irRKuE7ZnMTLvLg2UuGSqhe8s8oMqnmja1fJw",
+      "sdk": "solana-big-mod-exp 3.0.0",
+      "encoding": "big endian unsigned",
+      "return": "Vec<u8>",
+      "operand_max_bytes": 512,
+      "cost": "syscall_base100 + base190 + floor(max(base_len,exponent_len,modulus_len)^2/2)",
+      "modulus_zero_one": "zero output in installed SDK host implementation",
+      "even_modulus": "accepted in installed SDK host implementation",
+      "per_writable_account_limit": 12000000,
+      "block_default": 60000000,
+      "block_feature_0286": 100000000
+    },
+    {
+      "runtime": "Agave v4.3.2",
+      "feature": "expH2ppKPW2ANEdEmAjfhSEcnBQJfmoX4FjuNpe9ttg",
+      "sdk": "solana-big-mod-exp 4.0.0",
+      "encoding": "little endian unsigned",
+      "return": "Option<Vec<u8>>",
+      "operand_max_bytes": 512,
+      "modulus": "odd integer greater than one",
+      "cost": "422 + ceil(M(max(base_len,modulus_len))*F/189)",
+      "M": "L^2 for L<=64; floor(L^2/4)+96L-3072 for L<=1024; floor(L^2/16)+480L-199680 otherwise (operand cap restricts reachable L<=512)",
+      "F": "15 if decoded exponent is1; otherwise max(adjusted exponent length,75), where adjusted length is highest set-bit index with EIP198-style handling above32bytes",
+      "per_writable_account_limit": 24000000,
+      "block_default": 60000000,
+      "block_feature_0286": 100000000
+    }
+  ],
+  "cost_examples_only": {
+    "not_complete_verifier_estimates": true,
+    "operand_bytes256_exponent_bit_length256": {
+      "old": 33058,
+      "new": 51541
+    },
+    "operand_bytes512_exponent_one": {
+      "old": 131362,
+      "new": 9281
+    }
+  },
+  "cluster_observation": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-solana-feasibility-primary/cluster-feature-comparison.json",
+    "sha256": "36821b1f8212a22073f8cdbf98d97fc3d62a0856be94b294e4ffee502b00ca24",
+    "captured_at": "2026-10-16T23:09:18.230145+00:00",
+    "independently_requeried": false,
+    "observations": [
+      {
+        "endpoint": "https://api.mainnet-beta.solana.com",
+        "genesis": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+        "version": {
+          "feature-set": 3383571666,
+          "solana-core": "4.3.0"
+        },
+        "finalized_slot": 457815169,
+        "legacy_modexp_account": null,
+        "new_modexp_account": null,
+        "100m_feature_owner": "Feature111111111111111111111111111111111111",
+        "100m_feature_option_tag": 1,
+        "100m_activation_slot": 435888000,
+        "100m_activated_before_observation": true
+      },
+      {
+        "endpoint": "https://api.devnet.solana.com",
+        "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+        "version": {
+          "feature-set": 1855282951,
+          "solana-core": "4.4.0-beta.0"
+        },
+        "finalized_slot": 511872283,
+        "legacy_modexp_account": null,
+        "new_modexp_account": null,
+        "100m_feature_owner": "Feature111111111111111111111111111111111111",
+        "100m_feature_option_tag": 1,
+        "100m_activation_slot": 475200000,
+        "100m_activated_before_observation": true
+      }
+    ],
+    "limit": "Endpoint-specific finalized responses; runtime registration or local feature activation is not public cluster availability."
+  },
+  "historical_software_inputs": {
+    "provenance": "Parent-supplied retained results, not sealed or independently rerun in this runtime audit",
+    "verify_chunks": 82,
+    "verify_cu": 85207550,
+    "init_cu": 2268,
+    "upload_count": 5,
+    "upload_each_cu": 978,
+    "total_transactions": 88,
+    "total_actual_execution_cu": 85214708,
+    "maximum_chunk_cu": 1299476,
+    "maximum_chunk_remaining_cu": 100524,
+    "all_transactions_requested_cu": 1400000,
+    "sum_requested_cu": 123200000,
+    "reported_max_packet_bytes": 512,
+    "reported_allocated_state_bytes": 1992,
+    "reported_loaded_bytes_including_program": 188991,
+    "execution_only_same_writable_account_block_lower_bound_at_24m": 4,
+    "throughput_acceptance": false
+  },
+  "official_docs_consulted": [
+    "https://solana.com/docs/core/programs/syscall-reference",
+    "https://solana.com/docs/core/fees/compute-budget",
+    "https://solana.com/docs/core/transactions"
+  ],
+  "limits": [
+    "No current Coremine worktree or untracked prototype source clearance.",
+    "Anchor/LiteSVM/Cargo dependency claims await immutable source seal.",
+    "Historical positive software harness originally trusted g/ell; secure published predicate, genuine invalid inputs, resume/tamper/replay and lock tests await sealed affected-source/data review.",
+    "Native Solana32-byte currency domain, token/reward/window logic, supply units and authenticated interoperability remain unimplemented or outside this gate.",
+    "No public deployment/transactions, real keys, paid services, old exhausted PRRP replay, implementation writes, or nested agents."
+  ]
+}

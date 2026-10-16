@@ -1,0 +1,16 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 2 tests
+{"initialize":[2946,162628,316],"phase":"setup","uploads":[[975,164031,512],[975,164031,512],[975,164031,512],[975,164031,512],[975,164031,303]],"verification_account_bytes":1424}
+{"initialize":[2268,162628,316],"phase":"setup","uploads":[[975,164031,512],[975,164031,512],[975,164031,512],[975,164031,512],[975,164031,303]],"verification_account_bytes":1424}
+test software_primality_with_default_features ... FAILED
+{"compute_units":302475,"loaded_account_bytes":164031,"phase":"software-rsa2048-multiply-default-features","transaction_bytes":251}
+test software_rsa2048_multiply_with_default_features ... ok
+
+failures:
+
+failures:
+    software_primality_with_default_features
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.16s
+

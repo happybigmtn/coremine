@@ -1,0 +1,20 @@
+[2026-10-16T23:13:51.540619899Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: unused variable: `transcript`
+  --> programs/solana/src/lib.rs:88:15
+   |
+88 | #[instruction(transcript: [u8;32])]
+   |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+Error: Function _RNvNtCscIARNz3cnDb_6solana6solana17software_multiply overflows the maximum allowed frame space by accessing an offset 1472 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 5568 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvNtCscIARNz3cnDb_6solana8software15validate_domain overflows the maximum allowed frame space by accessing an offset 704 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4800 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvNtCscIARNz3cnDb_6solana8software4step overflows the maximum allowed frame space by accessing an offset 1280 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 5376 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+Error: Function _RNvNtCscIARNz3cnDb_6solana8software8rsa_step overflows the maximum allowed frame space by accessing an offset 448 bytes greater than the maximum of 4096. Please, minimize large stack variables. Estimated function frame size: 4544 bytes. Exceeding the maximum stack offset may cause undefined behavior during execution.
+
+warning: `solana` (lib) generated 1 warning (run `cargo fix --lib -p solana` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.68s
