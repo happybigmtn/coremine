@@ -2,7 +2,7 @@
 
 The existing mining proof predicate is feasible in bounded software stages under
 real SBF execution with the ModExp feature disabled. Its present cost is high:
-95 transactions,85,687,578 compute units and89 ordered verifier advances per
+95 transactions,85,687,239 compute units and89 ordered verifier advances per
 proof. This is a feasibility harness, not a native currency or a deployable
 mining worker. The next implementation must bind the predicate to configured
 native deployment/epoch state before it can authorize rewards.
@@ -20,7 +20,7 @@ as a proof substitute. Its input hash includes the verifier program ID.
 | Whole successful path | Actual measurement |
 | --- | ---: |
 | Initialize/upload/verify transactions | 1/5/89 =95 |
-| Execution compute units, including setup | 85,687,578 |
+| Execution compute units, including setup | 85,687,239 |
 | Verification compute units alone | 85,679,760 |
 | Peak transaction compute units | 1,235,139 |
 | Largest serialized legacy transaction | 512 bytes |
@@ -117,7 +117,7 @@ proof that unlimited independent mining scales linearly.
 
 The actual4.3.0/4.3.2 cost-model sources cap a writable account at24mCU; the
 observed100m block feature is active on the two observed clusters. Based only
-on85,687,578 measured execution CU, the common verification PDA/fee-payer path
+on85,687,239 measured execution CU, the common verification PDA/fee-payer path
 needs at least four24m-account block budgets before additional cost. This is
 an inference and not achievable four-block latency. The global execution-only
 100m bound is weaker. Requested95×1.4mCU does not imply a stronger block bound:
@@ -168,5 +168,10 @@ wallet. No `anchor deploy` is part of the gate.
 
 Exact source/binary/lock hashes, transaction records, features and source-version
 observations are in `evidence/solana/feasibility-summary.json`, `toolchain.json`,
-`pinned-runtime-packages.json`, `feasibility-sealed-tests.*` and `primary/`.
+`pinned-runtime-packages.json`, `feasibility-formatted-tests.*` and `primary/`.
 No independent source clearance is claimed by this implementation report.
+
+A formatting-only descendant of the original e7e8bb2 seal rebuilt a different
+SBF hash because source-span metadata changed. The bounded suite was rerun on
+that exact formatted binary; its final transaction measurements and source
+hashes supersede the earlier seal in the summary. The earlier raw record remains.
