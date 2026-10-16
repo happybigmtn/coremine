@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -70,7 +71,7 @@ abstract contract ShortProofs is CollectionMine {
         uint256 hint,
         uint256 tip,
         address payee
-    ) internal view returns (PrrpMine.Proof memory proof) {
+    ) internal view returns (CoreMine.Proof memory proof) {
         proof.number = EPOCH;
         proof.recipient = recipient;
         proof.result = result;
@@ -364,11 +365,11 @@ contract PrrpMineCollectionPropertiesTest is ShortProofs {
         bytes4 refusal = _collectionRefusal(EPOCH, who);
 
         if (index >= count) {
-            require(refusal == PrrpMine.NoVerifiedClaim.selector, "no verified claim, no collection");
+            require(refusal == CoreMine.NoVerifiedClaim.selector, "no verified claim, no collection");
             return 0;
         }
         if (collected[index]) {
-            require(refusal == PrrpMine.AlreadyCollected.selector, "no recipient collects twice");
+            require(refusal == CoreMine.AlreadyCollected.selector, "no recipient collects twice");
             return 0;
         }
         require(refusal == bytes4(0), "a verified claim of a final epoch is collected");

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -41,7 +42,7 @@ contract PrrpMineAdvanceTest {
     bytes32 constant SEED_ONE = 0x6d33ee1a3146c315881bedec8b9f531b68e960bb9af31ee673bff2f89d10dfa6;
     bytes32 constant DIGEST_ONE = 0x354d7b1f0b62e090abe3a51ccbc7fc5e8ad8f90553dfabc95564a61976ef0b96;
     bytes32 constant DIGEST_TWO = 0xb4e84fa852758496adb8d540a9237c403df536f93990bb27a4da0b24d0365c13;
-    // Reference model: seed(mine, 2, SEED_ONE, initial_digest(mine, 1), HASH_TWO), as in `PrrpMine.t.sol`.
+    // Reference model: seed(mine, 2, SEED_ONE, initial_digest(mine, 1), HASH_TWO), as in `CoreMine.t.sol`.
     bytes32 constant SEED_TWO_AFTER_AN_EMPTY_EPOCH = 0x0b2116437944d04f1ebc23750ab1e8cfadc1e87ffe231f719cba5baf559ef3b9;
 
     // vectors.json, epochs[0].records: two arbitrary values and the digest of epoch 1 after the
@@ -72,11 +73,11 @@ contract PrrpMineAdvanceTest {
     function testAdvanceStartsTheEpochThatIsDueAndTheStartStands() public {
         miningVm.recordLogs();
         vm.prank(ANYONE);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance reports the start");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance reports the start");
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
 
         require(mine.latestEpoch() == 1, "epoch 1 exists");
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending, "and waits for its seed");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending, "and waits for its seed");
         require(logs.length == 1 && logs[0].topics[0] == EPOCH_STARTED, "one event: the start");
         require(logs[0].topics[1] == bytes32(uint256(1)), "of epoch 1");
         require(
@@ -90,13 +91,13 @@ contract PrrpMineAdvanceTest {
     /// Epoch 1 has its seed and its commitment deadline has passed; nobody has started epoch 2.
     function testACommitmentSentAloneWhenAStartIsDueIsRefusedAndNoEpochStarts() public {
         _seedEpochOneAndPassItsCommitmentDeadline();
-        _requireRefusedAndNothingStarted(abi.encodeCall(PrrpMine.recordCommitment, (2, VALUE_A)));
+        _requireRefusedAndNothingStarted(abi.encodeCall(CoreMine.recordCommitment, (2, VALUE_A)));
         require(!mine.commitmentRecorded(2, VALUE_A), "nothing recorded");
     }
 
     function testARootSentAloneWhenAStartIsDueIsRefusedAndNoEpochStarts() public {
         _seedEpochOneAndPassItsCommitmentDeadline();
-        _requireRefusedAndNothingStarted(abi.encodeCall(PrrpMine.recordRoot, (2, VALUE_B)));
+        _requireRefusedAndNothingStarted(abi.encodeCall(CoreMine.recordRoot, (2, VALUE_B)));
         require(!mine.rootRecorded(2, VALUE_B), "nothing recorded");
     }
 
@@ -112,24 +113,24 @@ contract PrrpMineAdvanceTest {
         bytes32 before = _everythingStored();
         uint256[4] memory named = [uint256(2), 1, 7, 0];
         for (uint256 i = 0; i < named.length; i++) {
-            (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordCommitment, (named[i], VALUE_A)));
+            (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.recordCommitment, (named[i], VALUE_A)));
             require(!ok, "the refused call fails as a whole");
             require(mine.latestEpoch() == 1, "the start it carried is undone");
             require(_everythingStored() == before, "a refused call changes nothing");
-            (ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordRoot, (named[i], VALUE_B)));
+            (ok,) = address(mine).call(abi.encodeCall(CoreMine.recordRoot, (named[i], VALUE_B)));
             require(!ok, "the refused root fails as a whole");
             require(_everythingStored() == before, "a refused root changes nothing");
         }
 
         // The seed fix it carried. Epoch 2 is started by `advance()` and waits for its seed; a
         // call in a later block that names another epoch would fix that seed and is then refused.
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 2");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 2");
         mine.setLayerHash(layerBlock, HASH_TWO);
         _nextLayerBlock();
         before = _everythingStored();
         named = [uint256(1), 3, 0, 99];
         for (uint256 i = 0; i < named.length; i++) {
-            (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordCommitment, (named[i], VALUE_A)));
+            (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.recordCommitment, (named[i], VALUE_A)));
             require(!ok, "the refused call fails as a whole");
             require(mine.epoch(2).seed == bytes32(0) && mine.seededCount() == 1, "the seed fix it carried is undone");
             require(_everythingStored() == before, "a refused call changes nothing");
@@ -143,16 +144,16 @@ contract PrrpMineAdvanceTest {
     function testAfterAdvanceStartsTheEpochACommitmentInTheSameBlockIsRefusedAndTheStartStays() public {
         _seedEpochOneAndPassItsCommitmentDeadline();
         vm.prank(ANYONE);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 2");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 2");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 2));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 2));
         vm.prank(SOMEONE_ELSE);
         mine.recordCommitment(2, VALUE_A);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 2));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 2));
         mine.recordRoot(2, VALUE_B);
 
         require(mine.latestEpoch() == 2, "the start made by advance() stays");
-        PrrpMine.Epoch memory second = mine.epoch(2);
+        CoreMine.Epoch memory second = mine.epoch(2);
         require(second.start == T0 + 1000 && second.startBlock == layerBlock, "as it was stored");
         require(second.seed == bytes32(0) && second.digest == DIGEST_TWO, "no seed, the initial digest");
         require(!mine.commitmentRecorded(2, VALUE_A) && !mine.rootRecorded(2, VALUE_B), "nothing recorded");
@@ -162,7 +163,7 @@ contract PrrpMineAdvanceTest {
         mine.advance();
         mine.setLayerHash(layerBlock, HASH_ONE);
         _nextLayerBlock();
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending && mine.seededCount() == 0, "the seed is waiting");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending && mine.seededCount() == 0, "the seed is waiting");
 
         miningVm.recordLogs();
         vm.prank(ANYONE);
@@ -209,7 +210,7 @@ contract PrrpMineAdvanceTest {
 
         mine.recordCommitment(2, VALUE_A);
         require(mine.epoch(2).seed == SEED_TWO_AFTER_AN_EMPTY_EPOCH, "the reference model's seed of epoch 2");
-        require(mine.commitmentRecorded(2, VALUE_A) && mine.stateOf(2) == PrrpMine.State.WorkWindow, "recorded");
+        require(mine.commitmentRecorded(2, VALUE_A) && mine.stateOf(2) == CoreMine.State.WorkWindow, "recorded");
     }
 
     // ------------------------------------------------------------------ a hash the chain layer cannot give
@@ -217,22 +218,22 @@ contract PrrpMineAdvanceTest {
     bytes32 constant ADVANCE_SKIPPED = keccak256("AdvanceSkipped(uint8)");
 
     function testAZeroHashIsSkippedWithItsReasonAndTheCallCompletes() public {
-        _requireSkipped(MineOnALayerTheTestSets.Reply.Hash, PrrpMine.SkipReason.ZeroHash);
+        _requireSkipped(MineOnALayerTheTestSets.Reply.Hash, CoreMine.SkipReason.ZeroHash);
     }
 
     function testAHashTheLayerCannotReadIsSkippedWithItsReasonAndTheCallCompletes() public {
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
-        _requireSkipped(MineOnALayerTheTestSets.Reply.Fails, PrrpMine.SkipReason.NoHash);
+        _requireSkipped(MineOnALayerTheTestSets.Reply.Fails, CoreMine.SkipReason.NoHash);
     }
 
     function testAnEmptyReplyIsSkippedAsNoHashAndTheCallCompletes() public {
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
-        _requireSkipped(MineOnALayerTheTestSets.Reply.Empty, PrrpMine.SkipReason.NoHash);
+        _requireSkipped(MineOnALayerTheTestSets.Reply.Empty, CoreMine.SkipReason.NoHash);
     }
 
     function testAMalformedReplyIsSkippedWithItsReasonAndTheCallCompletes() public {
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
-        _requireSkipped(MineOnALayerTheTestSets.Reply.FiveBytes, PrrpMine.SkipReason.MalformedReply);
+        _requireSkipped(MineOnALayerTheTestSets.Reply.FiveBytes, CoreMine.SkipReason.MalformedReply);
     }
 
     /// An unreadable hash stops only the seed. A commitment for the waiting epoch goes on to its
@@ -241,9 +242,9 @@ contract PrrpMineAdvanceTest {
         mine.advance();
         mine.setLayerReply(MineOnALayerTheTestSets.Reply.Fails);
         _nextLayerBlock();
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 1));
         mine.recordCommitment(1, VALUE_A);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 1));
         mine.recordRoot(1, VALUE_B);
         require(mine.epoch(1).seed == bytes32(0) && mine.epoch(1).digest == DIGEST_ONE, "nothing stored");
     }
@@ -254,7 +255,7 @@ contract PrrpMineAdvanceTest {
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
         mine.setLayerReply(MineOnALayerTheTestSets.Reply.Fails);
         _nextLayerBlock();
-        require(mine.advance() == PrrpMine.Step.Nothing, "skipped");
+        require(mine.advance() == CoreMine.Step.Nothing, "skipped");
 
         mine.setLayerReply(MineOnALayerTheTestSets.Reply.Hash);
         _nextLayerBlock();
@@ -269,12 +270,12 @@ contract PrrpMineAdvanceTest {
         mine.setLayerHash(LAYER_BLOCK, HASH_ONE);
         mine.setLayerReference(LAYER_BLOCK - 1);
 
-        (bool ok, bytes memory answer) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
-        require(ok && abi.decode(answer, (PrrpMine.Step)) == PrrpMine.Step.Nothing, "advance completes and does nothing");
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending, "the state read answers");
-        (,,,,,, PrrpMine.Step due) = mine.latest();
-        require(due == PrrpMine.Step.Nothing, "and so does latest()");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
+        (bool ok, bytes memory answer) = address(mine).call(abi.encodeCall(CoreMine.advance, ()));
+        require(ok && abi.decode(answer, (CoreMine.Step)) == CoreMine.Step.Nothing, "advance completes and does nothing");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending, "the state read answers");
+        (,,,,,, CoreMine.Step due) = mine.latest();
+        require(due == CoreMine.Step.Nothing, "and so does latest()");
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 1));
         mine.recordCommitment(1, VALUE_A);
     }
 
@@ -282,24 +283,24 @@ contract PrrpMineAdvanceTest {
     /// `advance()` completes, emits `AdvanceSkipped` with `reason` and fixes nothing, as often as
     /// it is sent; the epoch then becomes void by the existing rule, and the next call starts
     /// epoch 2, whose seed is the reference model's for an epoch after no seeded epoch.
-    function _requireSkipped(MineOnALayerTheTestSets.Reply reply, PrrpMine.SkipReason reason) internal {
+    function _requireSkipped(MineOnALayerTheTestSets.Reply reply, CoreMine.SkipReason reason) internal {
         mine.advance();
         mine.setLayerReply(reply);
         bytes32 before = _everythingStored();
 
         for (uint256 call = 0; call < 3; call++) {
             _nextLayerBlock();
-            (,,,,, PrrpMine.State state, PrrpMine.Step due) = mine.latest();
-            require(state == PrrpMine.State.SeedPending, "the seed is still waiting");
-            require(due == PrrpMine.Step.Nothing, "latest() reports that advance would do nothing");
+            (,,,,, CoreMine.State state, CoreMine.Step due) = mine.latest();
+            require(state == CoreMine.State.SeedPending, "the seed is still waiting");
+            require(due == CoreMine.Step.Nothing, "latest() reports that advance would do nothing");
 
             miningVm.recordLogs();
             vm.prank(call == 0 ? ANYONE : SOMEONE_ELSE);
-            (bool ok, bytes memory answer) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+            (bool ok, bytes memory answer) = address(mine).call(abi.encodeCall(CoreMine.advance, ()));
             MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
 
             require(ok, "the call completes");
-            require(abi.decode(answer, (PrrpMine.Step)) == PrrpMine.Step.Nothing, "and reports that nothing was done");
+            require(abi.decode(answer, (CoreMine.Step)) == CoreMine.Step.Nothing, "and reports that nothing was done");
             require(logs.length == 1 && logs[0].emitter == address(mine), "one event from the mine");
             require(logs[0].topics.length == 1 && logs[0].topics[0] == ADVANCE_SKIPPED, "AdvanceSkipped");
             require(keccak256(logs[0].data) == keccak256(abi.encode(reason)), "with the reason");
@@ -308,13 +309,13 @@ contract PrrpMineAdvanceTest {
 
         // The existing rule: no seed once more than 256 blocks have passed since the start.
         mine.setLayerReference(LAYER_BLOCK + 256);
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending, "pending in the last block that could read the hash");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending, "pending in the last block that could read the hash");
         mine.setLayerReference(LAYER_BLOCK + 257);
         layerBlock = LAYER_BLOCK + 257;
-        require(mine.stateOf(1) == PrrpMine.State.Void, "void by the existing rule");
+        require(mine.stateOf(1) == CoreMine.State.Void, "void by the existing rule");
 
         miningVm.recordLogs();
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "the next call starts a new epoch");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "the next call starts a new epoch");
         MiningVm.Log[] memory started = miningVm.getRecordedLogs();
         require(started.length == 1 && started[0].topics[0] == EPOCH_STARTED, "one event: the start, no skip");
         require(mine.latestEpoch() == 2 && mine.seededCount() == 0, "epoch 2, and the void epoch is not counted");
@@ -322,8 +323,8 @@ contract PrrpMineAdvanceTest {
         mine.setLayerReply(MineOnALayerTheTestSets.Reply.Hash);
         mine.setLayerHash(layerBlock, HASH_TWO);
         _nextLayerBlock();
-        require(mine.advance() == PrrpMine.Step.FixSeed, "the new epoch's seed is fixed");
-        // Reference model: seed(mine, 2, zero, initial_digest(mine, 0), HASH_TWO), as in `PrrpMine.t.sol`.
+        require(mine.advance() == CoreMine.Step.FixSeed, "the new epoch's seed is fixed");
+        // Reference model: seed(mine, 2, zero, initial_digest(mine, 0), HASH_TWO), as in `CoreMine.t.sol`.
         require(
             mine.epoch(2).seed == 0x1a869ceb20e96185b349d7a42f9de02948b1b31ea453f5f390d4ee3d3ff455d8,
             "the seed of epoch 2 after a void epoch 1"
@@ -342,12 +343,12 @@ contract PrrpMineAdvanceTest {
         vm.warp(time);
 
         miningVm.record();
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 1");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 1");
         (, bytes32[] memory written) = miningVm.accesses(address(mine));
 
         // The two fields are 64 bits wide in what the mine returns: these lines do not compile
         // against a wider field.
-        PrrpMine.Epoch memory first = mine.epoch(1);
+        CoreMine.Epoch memory first = mine.epoch(1);
         uint64 startBlock = first.startBlock;
         uint64 start = first.start;
         require(startBlock == 1_000_000_000_000, "the reference number above 2^32, whole");
@@ -368,46 +369,46 @@ contract PrrpMineAdvanceTest {
         uint256 started = miningVm.snapshotState();
         mine.setLayerHash(atReference, HASH_ONE);
         mine.setLayerReference(atReference + 256);
-        require(mine.advance() == PrrpMine.Step.FixSeed && mine.epoch(1).seed == SEED_ONE, "the published seed");
+        require(mine.advance() == CoreMine.Step.FixSeed && mine.epoch(1).seed == SEED_ONE, "the published seed");
         miningVm.revertToState(started);
         mine.setLayerReference(atReference + 257);
-        require(mine.stateOf(1) == PrrpMine.State.Void, "void once 257 blocks have passed");
+        require(mine.stateOf(1) == CoreMine.State.Void, "void once 257 blocks have passed");
     }
 
     function testLatestReportsWhatAdvanceWouldDoNow() public {
         vm.warp(T0 - 1);
-        _requireDue(0, PrrpMine.State.NotStarted, PrrpMine.Step.Nothing);
-        require(mine.advance() == PrrpMine.Step.Nothing && mine.latestEpoch() == 0, "and advance does nothing");
+        _requireDue(0, CoreMine.State.NotStarted, CoreMine.Step.Nothing);
+        require(mine.advance() == CoreMine.Step.Nothing && mine.latestEpoch() == 0, "and advance does nothing");
         vm.warp(T0);
-        _requireDue(0, PrrpMine.State.NotStarted, PrrpMine.Step.StartEpoch);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "and advance starts epoch 1");
+        _requireDue(0, CoreMine.State.NotStarted, CoreMine.Step.StartEpoch);
+        require(mine.advance() == CoreMine.Step.StartEpoch, "and advance starts epoch 1");
 
         // The starting block: the seed cannot be fixed yet.
         mine.setLayerHash(layerBlock, HASH_ONE);
-        _requireDue(1, PrrpMine.State.SeedPending, PrrpMine.Step.Nothing);
-        require(mine.advance() == PrrpMine.Step.Nothing && mine.seededCount() == 0, "and advance does nothing");
+        _requireDue(1, CoreMine.State.SeedPending, CoreMine.Step.Nothing);
+        require(mine.advance() == CoreMine.Step.Nothing && mine.seededCount() == 0, "and advance does nothing");
         _nextLayerBlock();
-        _requireDue(1, PrrpMine.State.SeedPending, PrrpMine.Step.FixSeed);
-        require(mine.advance() == PrrpMine.Step.FixSeed, "and advance fixes the seed");
+        _requireDue(1, CoreMine.State.SeedPending, CoreMine.Step.FixSeed);
+        require(mine.advance() == CoreMine.Step.FixSeed, "and advance fixes the seed");
 
         // The work window, to its last second.
         _nextLayerBlock();
         vm.warp(T0 + 999);
-        _requireDue(1, PrrpMine.State.WorkWindow, PrrpMine.Step.Nothing);
-        require(mine.advance() == PrrpMine.Step.Nothing && mine.latestEpoch() == 1, "and advance does nothing");
+        _requireDue(1, CoreMine.State.WorkWindow, CoreMine.Step.Nothing);
+        require(mine.advance() == CoreMine.Step.Nothing && mine.latestEpoch() == 1, "and advance does nothing");
         vm.warp(T0 + 1000);
-        _requireDue(1, PrrpMine.State.ProofWindow, PrrpMine.Step.StartEpoch);
+        _requireDue(1, CoreMine.State.ProofWindow, CoreMine.Step.StartEpoch);
         vm.warp(T0 + 2000);
-        _requireDue(1, PrrpMine.State.Final, PrrpMine.Step.StartEpoch);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "and advance starts epoch 2");
+        _requireDue(1, CoreMine.State.Final, CoreMine.Step.StartEpoch);
+        require(mine.advance() == CoreMine.Step.StartEpoch, "and advance starts epoch 2");
 
         // Epoch 2 is left without a seed until it is void: a start is due at once.
         mine.setLayerHash(layerBlock, HASH_TWO);
         mine.setLayerReference(layerBlock + 256);
-        _requireDue(2, PrrpMine.State.SeedPending, PrrpMine.Step.FixSeed);
+        _requireDue(2, CoreMine.State.SeedPending, CoreMine.Step.FixSeed);
         mine.setLayerReference(layerBlock + 257);
-        _requireDue(2, PrrpMine.State.Void, PrrpMine.Step.StartEpoch);
-        require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 3, "and advance starts epoch 3");
+        _requireDue(2, CoreMine.State.Void, CoreMine.Step.StartEpoch);
+        require(mine.advance() == CoreMine.Step.StartEpoch && mine.latestEpoch() == 3, "and advance starts epoch 3");
     }
 
     /// The version a miner, a client or a relayer compares with the one it was built for.
@@ -417,8 +418,8 @@ contract PrrpMineAdvanceTest {
         require(ok && answer.length == 32 && abi.decode(answer, (uint256)) == 2, "read by its name from the chain");
     }
 
-    function _requireDue(uint256 number, PrrpMine.State state, PrrpMine.Step due) internal view {
-        (uint256 latestNumber,,,,, PrrpMine.State latestState, PrrpMine.Step latestDue) = mine.latest();
+    function _requireDue(uint256 number, CoreMine.State state, CoreMine.Step due) internal view {
+        (uint256 latestNumber,,,,, CoreMine.State latestState, CoreMine.Step latestDue) = mine.latest();
         require(latestNumber == number, "latest: number");
         require(latestState == state, "latest: state");
         require(latestDue == due, "latest: what advance would do now");
@@ -436,10 +437,10 @@ contract PrrpMineAdvanceTest {
     /// Epoch 1 is started and seeded with the published hash, records nothing, and its
     /// commitment deadline is reached in a later block. Nobody has started epoch 2.
     function _seedEpochOneAndPassItsCommitmentDeadline() internal {
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 1");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 1");
         mine.setLayerHash(layerBlock, HASH_ONE);
         _nextLayerBlock();
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the seed of epoch 1");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the seed of epoch 1");
         require(mine.epoch(1).seed == SEED_ONE, "the published seed");
         _nextLayerBlock();
         vm.warp(T0 + 1000);
@@ -460,16 +461,16 @@ contract PrrpMineAdvanceTest {
         // chain and prints its receipt: status 0 and no events.)
         require(!ok, "the whole call fails");
         require(
-            keccak256(reply) == keccak256(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 2)),
+            keccak256(reply) == keccak256(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 2)),
             "refused with seed_not_available for the epoch that would have started"
         );
 
         require(mine.latestEpoch() == 1, "no new epoch exists");
-        (uint256 number, bytes32 seed,,,, PrrpMine.State state, PrrpMine.Step due) = mine.latest();
+        (uint256 number, bytes32 seed,,,, CoreMine.State state, CoreMine.Step due) = mine.latest();
         require(number == 1 && seed == SEED_ONE, "latest() still reports epoch 1");
-        require(state == PrrpMine.State.ProofWindow, "in its proof window");
-        require(due == PrrpMine.Step.StartEpoch, "and that a start is due");
-        require(mine.stateOf(2) == PrrpMine.State.NotStarted, "epoch 2 is not started");
+        require(state == CoreMine.State.ProofWindow, "in its proof window");
+        require(due == CoreMine.Step.StartEpoch, "and that a start is due");
+        require(mine.stateOf(2) == CoreMine.State.NotStarted, "epoch 2 is not started");
         require(_everythingStored() == before, "the refused call changed nothing");
     }
 

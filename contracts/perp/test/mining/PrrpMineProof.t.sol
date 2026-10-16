@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -34,7 +35,7 @@ contract PrrpMineProofTest is ProofVectors {
     // ------------------------------------------------------------------ a valid proof, once
 
     function testAValidProofUnderADirectCommitmentIsVerifiedOnce() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         require(!_verified(proof.recipient), "no claim before the proof");
         vm.warp(PROOFS_OPEN);
@@ -45,13 +46,13 @@ contract PrrpMineProofTest is ProofVectors {
         require(_verified(proof.recipient), "the recipient has a verified claim for epoch 2");
         require(mine.epoch(EPOCH).count == 1, "and the epoch counts one verified claim");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.ClaimAlreadyVerified.selector, EPOCH, proof.recipient));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.ClaimAlreadyVerified.selector, EPOCH, proof.recipient));
         mine.prove(proof);
         require(mine.epoch(EPOCH).count == 1, "a second proof for the same recipient and epoch counts nothing");
     }
 
     function testALateCopyOfAProofIsRefusedAfterOneStorageRead() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
         mine.prove(proof);
@@ -59,7 +60,7 @@ contract PrrpMineProofTest is ProofVectors {
         vm.roll(miningVm.getBlockNumber() + 1);
 
         miningVm.record();
-        require(_refusal(proof) == PrrpMine.ClaimAlreadyVerified.selector, "the copy is refused");
+        require(_refusal(proof) == CoreMine.ClaimAlreadyVerified.selector, "the copy is refused");
         (bytes32[] memory reads, bytes32[] memory writes) = miningVm.accesses(address(mine));
         require(reads.length == 1, "after one storage read");
         require(writes.length == 0, "and no write");
@@ -67,7 +68,7 @@ contract PrrpMineProofTest is ProofVectors {
         // A submission for the same recipient that is wrong in other ways stops at the same place.
         proof.result = hex"00";
         proof.tip = B + 1;
-        require(_refusal(proof) == PrrpMine.ClaimAlreadyVerified.selector, "that check comes first");
+        require(_refusal(proof) == CoreMine.ClaimAlreadyVerified.selector, "that check comes first");
     }
 
     function testAValidProofUnderARootRecordedWithRecordLeavesIsVerifiedOnce() public {
@@ -79,17 +80,17 @@ contract PrrpMineProofTest is ProofVectors {
         vm.warp(PROOFS_OPEN);
 
         for (uint256 index = UNDER_LEAVES_OF_3; index <= UNDER_LEAVES_OF_8; index++) {
-            PrrpMine.Proof memory proof = _published(index);
+            CoreMine.Proof memory proof = _published(index);
             require(proof.underRoot && mine.rootRecorded(EPOCH, proof.root), "recordLeaves recorded the published root");
             mine.prove(proof);
             require(_verified(proof.recipient), "a proof under that root is verified");
-            require(_refusal(proof) == PrrpMine.ClaimAlreadyVerified.selector, "once");
+            require(_refusal(proof) == CoreMine.ClaimAlreadyVerified.selector, "once");
         }
         require(mine.epoch(EPOCH).count == 3, "three recipients, three verified claims");
     }
 
     function testAValidProofUnderARootRecordedWithRecordRootIsVerifiedOnce() public {
-        PrrpMine.Proof memory proof = _published(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory proof = _published(UNDER_LEAVES_OF_5);
         vm.prank(STRANGER);
         mine.recordRoot(EPOCH, proof.root);
         vm.warp(PROOFS_OPEN);
@@ -98,24 +99,24 @@ contract PrrpMineProofTest is ProofVectors {
 
         require(_verified(proof.recipient), "a proof under a bare root is verified");
         require(mine.epoch(EPOCH).count == 1, "and counted");
-        require(_refusal(proof) == PrrpMine.ClaimAlreadyVerified.selector, "once");
+        require(_refusal(proof) == CoreMine.ClaimAlreadyVerified.selector, "once");
         require(mine.epoch(EPOCH).count == 1, "the second proof counts nothing");
     }
 
     function testAProofIsAcceptedInTheFirstAndTheLastSecondOfTheProofWindowOnly() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
-        PrrpMine.Proof memory second = _firstAccepted(FIRST_PROOF_ABOVE_HALF);
-        PrrpMine.Proof memory third = _published(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory second = _firstAccepted(FIRST_PROOF_ABOVE_HALF);
+        CoreMine.Proof memory third = _published(UNDER_LEAVES_OF_3);
         third.underRoot = false;
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         mine.recordCommitment(EPOCH, C_ABOVE_HALF);
         mine.recordCommitment(EPOCH, _commitment(UNDER_LEAVES_OF_3));
 
         // The work window: the result would be public while commitments can still be recorded.
-        _refusedWithNothingRecorded(proof, PrrpMine.NotInProofWindow.selector, "refused in the work window");
+        _refusedWithNothingRecorded(proof, CoreMine.NotInProofWindow.selector, "refused in the work window");
         vm.warp(PROOFS_OPEN - 1);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpMine.NotInProofWindow.selector, EPOCH, PrrpMine.State.WorkWindow)
+            abi.encodeWithSelector(CoreMine.NotInProofWindow.selector, EPOCH, CoreMine.State.WorkWindow)
         );
         mine.prove(proof);
 
@@ -128,24 +129,24 @@ contract PrrpMineProofTest is ProofVectors {
         require(_verified(second.recipient), "accepted in the last second of the proof window");
 
         vm.warp(PROOFS_CLOSED);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.NotInProofWindow.selector, EPOCH, PrrpMine.State.Final));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.NotInProofWindow.selector, EPOCH, CoreMine.State.Final));
         mine.prove(third);
-        _refusedWithNothingRecorded(third, PrrpMine.NotInProofWindow.selector, "refused once the epoch is final");
+        _refusedWithNothingRecorded(third, CoreMine.NotInProofWindow.selector, "refused once the epoch is final");
         require(mine.epoch(EPOCH).count == 2, "two verified claims, for good");
     }
 
     function testAProofForAnEpochThatHasNotStartedIsRefused() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
         proof.number = 7;
-        _refusedWithNothingRecorded(proof, PrrpMine.NotInProofWindow.selector, "epoch 7 has not started");
+        _refusedWithNothingRecorded(proof, CoreMine.NotInProofWindow.selector, "epoch 7 has not started");
     }
 
     // ------------------------------------------------------------------ the tip and the address to pay
 
     function testANamedPayeeIsStoredWhoeverSubmits() public {
-        PrrpMine.Proof memory proof = _published(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proof = _published(TIP_WITH_PAYEE);
         mine.recordCommitment(EPOCH, _commitment(TIP_WITH_PAYEE));
         vm.warp(PROOFS_OPEN);
         // tip-vectors.json, proofs[1]: 20 PRRP for the payee 0xd9aa...47f6.
@@ -156,15 +157,15 @@ contract PrrpMineProofTest is ProofVectors {
         vm.prank(RELAYER);
         mine.prove(proof);
 
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified, "verified");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified, "verified");
         require(tip == 20e18, "the tip of the commitment is stored");
         require(paidTo == payee, "the address to pay is the named payee, not the sender");
         _claimVerifiedWas(proof.recipient, 20e18, payee, RELAYER);
     }
 
     function testATipForWhoeverSubmitsIsStoredForTheSenderOfTheProof() public {
-        PrrpMine.Proof memory proof = _published(TIP_FOR_WHOEVER_SUBMITS);
+        CoreMine.Proof memory proof = _published(TIP_FOR_WHOEVER_SUBMITS);
         mine.recordCommitment(EPOCH, _commitment(TIP_FOR_WHOEVER_SUBMITS));
         vm.warp(PROOFS_OPEN);
         require(proof.tip == 20e18 && proof.payee == address(0), "the published terms");
@@ -173,14 +174,14 @@ contract PrrpMineProofTest is ProofVectors {
         vm.prank(RELAYER);
         mine.prove(proof);
 
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified && tip == 20e18, "verified with its tip");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified && tip == 20e18, "verified with its tip");
         require(paidTo == RELAYER, "the address to pay is the sender of the proving transaction");
         _claimVerifiedWas(proof.recipient, 20e18, RELAYER, RELAYER);
     }
 
     function testATipOfZeroStoresTheZeroAddress() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
         require(proof.tip == 0 && proof.payee == address(0), "the published terms");
@@ -189,32 +190,32 @@ contract PrrpMineProofTest is ProofVectors {
         vm.prank(RELAYER);
         mine.prove(proof);
 
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified && tip == 0, "verified with no tip");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified && tip == 0, "verified with no tip");
         require(paidTo == address(0), "nobody is to be paid, the sender included");
         _claimVerifiedWas(proof.recipient, 0, address(0), RELAYER);
     }
 
     function testATipOfTheFirstEraBudgetIsAcceptedAndOneBaseUnitMoreIsRefused() public {
-        PrrpMine.Proof memory largest = _published(TIP_OF_B);
-        PrrpMine.Proof memory above = _published(TIP_OF_B_PLUS_1);
+        CoreMine.Proof memory largest = _published(TIP_OF_B);
+        CoreMine.Proof memory above = _published(TIP_OF_B_PLUS_1);
         // Both commitments are recorded, as the vectors say: the larger tip is refused all the same.
         mine.recordCommitment(EPOCH, _commitment(TIP_OF_B));
         mine.recordCommitment(EPOCH, _commitment(TIP_OF_B_PLUS_1));
         vm.warp(PROOFS_OPEN);
         require(largest.tip == B && above.tip == B + 1 && mine.maxTip() == B, "the published tips");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TipAboveMaximum.selector, B + 1, B));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TipAboveMaximum.selector, B + 1, B));
         mine.prove(above);
-        _refusedWithNothingRecorded(above, PrrpMine.TipAboveMaximum.selector, "a tip of B + 1 is refused");
+        _refusedWithNothingRecorded(above, CoreMine.TipAboveMaximum.selector, "a tip of B + 1 is refused");
 
         // The tip is tested before the lengths: a submission wrong in both ways is refused for its tip.
         above.result = hex"00";
-        require(_refusal(above) == PrrpMine.TipAboveMaximum.selector, "the tip comes first in step 2");
+        require(_refusal(above) == CoreMine.TipAboveMaximum.selector, "the tip comes first in step 2");
 
         mine.prove(largest);
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, largest.recipient);
-        require(state == PrrpMine.ClaimState.Verified, "a tip of B is accepted");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, largest.recipient);
+        require(state == CoreMine.ClaimState.Verified, "a tip of B is accepted");
         require(tip == B && paidTo == largest.payee, "and stored whole");
     }
 
@@ -224,19 +225,19 @@ contract PrrpMineProofTest is ProofVectors {
         mine.recordCommitment(EPOCH, _commitment(TIP_WITH_PAYEE));
         vm.warp(PROOFS_OPEN);
 
-        PrrpMine.Proof memory otherPayee = _published(ANOTHER_PAYEE);
+        CoreMine.Proof memory otherPayee = _published(ANOTHER_PAYEE);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpMine.CommitmentMissing.selector, EPOCH, _commitment(ANOTHER_PAYEE))
+            abi.encodeWithSelector(CoreMine.CommitmentMissing.selector, EPOCH, _commitment(ANOTHER_PAYEE))
         );
         mine.prove(otherPayee);
-        _refusedWithNothingRecorded(otherPayee, PrrpMine.CommitmentMissing.selector, "another payee");
-        _refusedWithNothingRecorded(_published(ANOTHER_TIP), PrrpMine.CommitmentMissing.selector, "another tip");
+        _refusedWithNothingRecorded(otherPayee, CoreMine.CommitmentMissing.selector, "another payee");
+        _refusedWithNothingRecorded(_published(ANOTHER_TIP), CoreMine.CommitmentMissing.selector, "another tip");
 
         // The terms a sender would like: the same proof with the tip left open to whoever submits.
-        PrrpMine.Proof memory open = _published(TIP_WITH_PAYEE);
+        CoreMine.Proof memory open = _published(TIP_WITH_PAYEE);
         open.payee = address(0);
         vm.prank(RELAYER);
-        require(_refusal(open) == PrrpMine.TipNotAuthorized.selector, "the signed payee cannot be opened up");
+        require(_refusal(open) == CoreMine.TipNotAuthorized.selector, "the signed payee cannot be opened up");
 
         mine.prove(_published(TIP_WITH_PAYEE));
         require(_verified(otherPayee.recipient), "the terms that were committed to are accepted");
@@ -247,17 +248,17 @@ contract PrrpMineProofTest is ProofVectors {
     function testAWorkFingerprintRecordedWithoutTipTermsIsNotACommitment() public {
         // tip-vectors.json, `fingerprint-recorded-without-terms`: the fingerprint is recorded as
         // if it were the commitment, and submitted with a tip of zero and the zero address.
-        PrrpMine.Proof memory proof = _published(FINGERPRINT_WITHOUT_TERMS);
+        CoreMine.Proof memory proof = _published(FINGERPRINT_WITHOUT_TERMS);
         bytes32 fingerprint =
             vectorsVm.parseJsonBytes32(tips, _at("proofs", FINGERPRINT_WITHOUT_TERMS, ".fingerprint.w"));
         mine.recordCommitment(EPOCH, fingerprint);
         mine.recordRoot(EPOCH, fingerprint);
         vm.warp(PROOFS_OPEN);
 
-        _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "the bare fingerprint is no commitment");
+        _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "the bare fingerprint is no commitment");
         proof.underRoot = true;
         proof.root = fingerprint;
-        _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "and no root");
+        _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "and no root");
     }
 
     function testNoProofOfTheFirstVectorsIsAcceptedAgainstWhatThoseVectorsRecorded() public {
@@ -278,13 +279,13 @@ contract PrrpMineProofTest is ProofVectors {
         vm.warp(PROOFS_OPEN);
 
         for (uint256 index = 0; index < 11; index++) {
-            PrrpMine.Proof memory proof = _firstAccepted(index);
-            _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "the old encoding, as it was sent");
+            CoreMine.Proof memory proof = _firstAccepted(index);
+            _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "the old encoding, as it was sent");
             proof.underRoot = !proof.underRoot;
             proof.root = vectorsVm.parseJsonBytes32(first, _at("accepted", index, ".commitment.c"));
             proof.position = 0;
             proof.path = new bytes32[](0);
-            _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "nor under the other kind");
+            _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "nor under the other kind");
         }
         require(mine.epoch(EPOCH).count == 0, "no claim was verified");
     }
@@ -296,13 +297,13 @@ contract PrrpMineProofTest is ProofVectors {
         mine.recordCommitment(EPOCH, C_ABOVE_HALF);
         mine.recordCommitment(EPOCH, _commitment(TIP_WITH_PAYEE));
         vm.warp(PROOFS_OPEN);
-        require(_firstRefused(FIRST_COMMITMENT_NOT_RECORDED) == PrrpMine.CommitmentMissing.selector, "no commitment");
+        require(_firstRefused(FIRST_COMMITMENT_NOT_RECORDED) == CoreMine.CommitmentMissing.selector, "no commitment");
 
         // tip-vectors.json, `under-leaves-root-of-3-position-2`: a true path to a root that
         // nobody recorded.
-        PrrpMine.Proof memory proof = _published(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory proof = _published(UNDER_LEAVES_OF_3);
         require(!mine.rootRecorded(EPOCH, proof.root), "the root is not on record");
-        _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "no root");
+        _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "no root");
     }
 
     function testEachPublishedRefusalIsRefusedForItsReasonWithNothingRecorded() public {
@@ -315,18 +316,18 @@ contract PrrpMineProofTest is ProofVectors {
         // vectors.json, refused[0] to [6]: a result of zero with a proof value of zero; a proof
         // value of zero; a result of one; N - y in place of y; a proof value above half the
         // modulus; a result of 255 bytes; a proof value of 257 bytes.
-        require(_firstRefused(0) == PrrpMine.ResultOutOfRange.selector, "a result of zero");
-        require(_firstRefused(1) == PrrpMine.ProofValueOutOfRange.selector, "a proof value of zero");
-        require(_firstRefused(2) == PrrpMine.ResultOutOfRange.selector, "a result of one");
-        require(_firstRefused(3) == PrrpMine.ResultOutOfRange.selector, "a result not in canonical form");
-        require(_firstRefused(4) == PrrpMine.ProofValueOutOfRange.selector, "a proof value not in canonical form");
-        require(_firstRefused(5) == PrrpMine.ResultNot256Bytes.selector, "a result of the wrong length");
-        require(_firstRefused(6) == PrrpMine.ProofValueNot256Bytes.selector, "a proof value of the wrong length");
+        require(_firstRefused(0) == CoreMine.ResultOutOfRange.selector, "a result of zero");
+        require(_firstRefused(1) == CoreMine.ProofValueOutOfRange.selector, "a proof value of zero");
+        require(_firstRefused(2) == CoreMine.ResultOutOfRange.selector, "a result of one");
+        require(_firstRefused(3) == CoreMine.ResultOutOfRange.selector, "a result not in canonical form");
+        require(_firstRefused(4) == CoreMine.ProofValueOutOfRange.selector, "a proof value not in canonical form");
+        require(_firstRefused(5) == CoreMine.ResultNot256Bytes.selector, "a result of the wrong length");
+        require(_firstRefused(6) == CoreMine.ProofValueNot256Bytes.selector, "a proof value of the wrong length");
         // refused[10] to [12]: a hint that yields a composite; another hint whose candidate is
         // prime; a valid result and proof presented for a recipient that did not compute them.
-        require(_firstRefused(10) == PrrpMine.CandidateNotPrime.selector, "a hint that yields a composite");
-        require(_firstRefused(11) == PrrpMine.ProofEquationNotSatisfied.selector, "another prime");
-        require(_firstRefused(12) == PrrpMine.ProofEquationNotSatisfied.selector, "another recipient");
+        require(_firstRefused(10) == CoreMine.CandidateNotPrime.selector, "a hint that yields a composite");
+        require(_firstRefused(11) == CoreMine.ProofEquationNotSatisfied.selector, "another prime");
+        require(_firstRefused(12) == CoreMine.ProofEquationNotSatisfied.selector, "another recipient");
         require(mine.epoch(EPOCH).count == 0, "nothing was verified");
 
         // The same mine, the same records: the honest submissions are accepted.
@@ -339,7 +340,7 @@ contract PrrpMineProofTest is ProofVectors {
         // vectors.json, `hint-above-255`: a hint that needs both of its bytes.
         mine.recordCommitment(EPOCH, C_ABOVE_HALF);
         vm.warp(PROOFS_OPEN);
-        PrrpMine.Proof memory proof = _firstAccepted(FIRST_HINT_ABOVE_255);
+        CoreMine.Proof memory proof = _firstAccepted(FIRST_HINT_ABOVE_255);
         require(proof.hint == 276, "the published hint");
         mine.prove(proof);
         require(_verified(proof.recipient), "verified");
@@ -364,31 +365,31 @@ contract PrrpMineProofTest is ProofVectors {
     // computes another, finds none. With it, the proof reaches the candidate prime and fails there.
 
     function testAProofForAnotherEpochFindsNoCommitment() public {
-        _aProofForAnotherEpoch(false, PrrpMine.CommitmentMissing.selector);
+        _aProofForAnotherEpoch(false, CoreMine.CommitmentMissing.selector);
     }
 
     function testAProofForAnotherEpochIsRefusedWhenTheForgerCommittedToIt() public {
-        _aProofForAnotherEpoch(true, PrrpMine.CandidateNotPrime.selector);
+        _aProofForAnotherEpoch(true, CoreMine.CandidateNotPrime.selector);
     }
 
     function testAProofForAnotherChainFindsNoCommitment() public {
-        _aProofForAnotherChain(false, PrrpMine.CommitmentMissing.selector);
+        _aProofForAnotherChain(false, CoreMine.CommitmentMissing.selector);
     }
 
     function testAProofForAnotherChainIsRefusedWhenTheForgerCommittedToIt() public {
-        _aProofForAnotherChain(true, PrrpMine.CandidateNotPrime.selector);
+        _aProofForAnotherChain(true, CoreMine.CandidateNotPrime.selector);
     }
 
     function testAProofForAnotherDeploymentFindsNoCommitment() public {
-        _aProofForAnotherDeployment(false, PrrpMine.CommitmentMissing.selector);
+        _aProofForAnotherDeployment(false, CoreMine.CommitmentMissing.selector);
     }
 
     function testAProofForAnotherDeploymentIsRefusedWhenTheForgerCommittedToIt() public {
-        _aProofForAnotherDeployment(true, PrrpMine.CandidateNotPrime.selector);
+        _aProofForAnotherDeployment(true, CoreMine.CandidateNotPrime.selector);
     }
 
     function _aProofForAnotherEpoch(bool forgerCommits, bytes4 reason) internal {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
         require(_startAndFixSeed(HASH_THREE) == 3, "epoch 3");
@@ -404,7 +405,7 @@ contract PrrpMineProofTest is ProofVectors {
     }
 
     function _aProofForAnotherChain(bool forgerCommits, bytes4 reason) internal {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         if (forgerCommits) mine.recordCommitment(EPOCH, C_FOR_ANOTHER_CHAIN);
         vm.warp(PROOFS_OPEN);
@@ -420,7 +421,7 @@ contract PrrpMineProofTest is ProofVectors {
     }
 
     function _aProofForAnotherDeployment(bool forgerCommits, bytes4 reason) internal {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         // A second mine with the same code and a copy of everything the first one stores, the
         // seed of epoch 2 included: only its address differs.
@@ -436,15 +437,15 @@ contract PrrpMineProofTest is ProofVectors {
         _refusedWithNothingRecorded(proof, reason, "a proof made for another mine");
 
         home.prove(proof);
-        (PrrpMine.ClaimState state,,) = home.claim(EPOCH, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified, "at its own mine the proof is verified");
+        (CoreMine.ClaimState state,,) = home.claim(EPOCH, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified, "at its own mine the proof is verified");
     }
 
     // ------------------------------------------------------------------ paths
 
     function testAPathThatDoesNotPlaceTheCommitmentUnderARecordedRootIsRefused() public {
         // tip-vectors.json, leaves[4] and proofs[7]: commitment 7 of a list of 8, three siblings.
-        PrrpMine.Proof memory honest = _published(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory honest = _published(UNDER_LEAVES_OF_8);
         bytes32 commitment = _commitment(UNDER_LEAVES_OF_8);
         mine.recordLeaves(EPOCH, vectorsVm.parseJsonBytes32Array(tips, _at("leaves", 4, ".commitments")));
         require(honest.position == 7 && honest.path.length == 3, "the published position and path");
@@ -460,7 +461,7 @@ contract PrrpMineProofTest is ProofVectors {
         mine.recordCommitment(EPOCH, honest.root);
         vm.warp(PROOFS_OPEN);
 
-        PrrpMine.Proof memory proof = _published(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory proof = _published(UNDER_LEAVES_OF_8);
         proof.path[1] = bytes32(uint256(proof.path[1]) ^ 1);
         _refusedAtThePath(proof, "a wrong path");
 
@@ -537,7 +538,7 @@ contract PrrpMineProofTest is ProofVectors {
         mine.recordCommitment(EPOCH, FALSE_TWO);
         vm.stopPrank();
         vm.warp(PROOFS_OPEN);
-        PrrpMine.Proof memory proof = _published(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proof = _published(TIP_WITH_PAYEE);
 
         require(mine.epoch(EPOCH).count == 0, "five commitments, no claim");
         mine.prove(proof);
@@ -545,8 +546,8 @@ contract PrrpMineProofTest is ProofVectors {
         (, uint256 tip, address paidTo) = mine.claim(EPOCH, proof.recipient);
         require(tip == 20e18 && paidTo == proof.payee, "with the terms of the commitment that was proven");
 
-        require(_refusal(_published(TIP_OF_B)) == PrrpMine.ClaimAlreadyVerified.selector, "the others give nothing");
-        require(_refusal(_published(ANOTHER_PAYEE)) == PrrpMine.ClaimAlreadyVerified.selector, "to anyone");
+        require(_refusal(_published(TIP_OF_B)) == CoreMine.ClaimAlreadyVerified.selector, "the others give nothing");
+        require(_refusal(_published(ANOTHER_PAYEE)) == CoreMine.ClaimAlreadyVerified.selector, "to anyone");
         require(mine.epoch(EPOCH).count == 1, "the count stays at one");
     }
 
@@ -556,33 +557,33 @@ contract PrrpMineProofTest is ProofVectors {
         mine.recordCommitment(EPOCH, _commitment(TIP_WITH_PAYEE));
         mine.recordCommitment(EPOCH, _commitment(TIP_OF_B));
         vm.warp(PROOFS_OPEN);
-        PrrpMine.Proof memory proof = _published(TIP_OF_B);
+        CoreMine.Proof memory proof = _published(TIP_OF_B);
 
         mine.prove(proof);
 
         (, uint256 tip,) = mine.claim(EPOCH, proof.recipient);
         require(tip == B, "the first proof to land decides the terms");
         require(
-            _refusal(_published(TIP_WITH_PAYEE)) == PrrpMine.ClaimAlreadyVerified.selector, "the miner's own is late"
+            _refusal(_published(TIP_WITH_PAYEE)) == CoreMine.ClaimAlreadyVerified.selector, "the miner's own is late"
         );
     }
 
     // ------------------------------------------------------------------ advance
 
     function testAValidProofSentAloneWhenAStartIsDueStartsTheEpochAndTheStartStands() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN + 5);
-        (uint256 number,,,,,, PrrpMine.Step due) = mine.latest();
-        require(number == 2 && due == PrrpMine.Step.StartEpoch, "the start of epoch 3 is due");
+        (uint256 number,,,,,, CoreMine.Step due) = mine.latest();
+        require(number == 2 && due == CoreMine.Step.StartEpoch, "the start of epoch 3 is due");
 
         mine.prove(proof);
 
         require(_verified(proof.recipient), "the proof is verified");
         require(mine.latestEpoch() == 3, "and it started epoch 3");
-        PrrpMine.Epoch memory third = mine.epoch(3);
+        CoreMine.Epoch memory third = mine.epoch(3);
         require(third.start == PROOFS_OPEN + 5 && third.startBlock == miningVm.getBlockNumber(), "in this block");
-        require(mine.stateOf(3) == PrrpMine.State.SeedPending, "whose seed is fixed in a later block");
+        require(mine.stateOf(3) == CoreMine.State.SeedPending, "whose seed is fixed in a later block");
     }
 
     function testARefusedProofSentAloneWhenAStartIsDueLeavesNoNewEpochBehind() public {
@@ -590,20 +591,20 @@ contract PrrpMineProofTest is ProofVectors {
         vm.warp(PROOFS_OPEN + 5);
 
         // A refusal at the commitment, and one at the very last check.
-        _refusedWithNothingRecorded(_published(ANOTHER_PAYEE), PrrpMine.CommitmentMissing.selector, "refused");
-        PrrpMine.Proof memory proof = _published(TIP_WITH_PAYEE);
+        _refusedWithNothingRecorded(_published(ANOTHER_PAYEE), CoreMine.CommitmentMissing.selector, "refused");
+        CoreMine.Proof memory proof = _published(TIP_WITH_PAYEE);
         proof.proofValue[255] = bytes1(uint8(proof.proofValue[255]) ^ 1);
-        _refusedWithNothingRecorded(proof, PrrpMine.ProofEquationNotSatisfied.selector, "refused at the equation");
+        _refusedWithNothingRecorded(proof, CoreMine.ProofEquationNotSatisfied.selector, "refused at the equation");
 
-        (uint256 number,,,,,, PrrpMine.Step due) = mine.latest();
-        require(number == 2 && due == PrrpMine.Step.StartEpoch, "no epoch was started, and the start is still due");
+        (uint256 number,,,,,, CoreMine.Step due) = mine.latest();
+        require(number == 2 && due == CoreMine.Step.StartEpoch, "no epoch was started, and the start is still due");
     }
 
     function testAValidProofFixesTheWaitingSeedOfTheNextEpoch() public {
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 3 starts");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 3 starts");
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_THREE);
         vm.roll(miningVm.getBlockNumber() + 1);
 
@@ -616,7 +617,7 @@ contract PrrpMineProofTest is ProofVectors {
     // ------------------------------------------------------------------ storage
 
     function testAClaimOccupiesOneStorageSlot() public {
-        PrrpMine.Proof memory proof = _published(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proof = _published(TIP_WITH_PAYEE);
         mine.recordCommitment(EPOCH, _commitment(TIP_WITH_PAYEE));
         vm.warp(PROOFS_OPEN);
         // Epoch 3 is started beforehand, so that the proof's own advance stores nothing.
@@ -644,8 +645,8 @@ contract PrrpMineProofTest is ProofVectors {
     // ------------------------------------------------------------------ helpers
 
     /// Refused at step 3: `commitment_missing`, with nothing recorded.
-    function _refusedAtThePath(PrrpMine.Proof memory proof, string memory label) internal {
-        _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, label);
+    function _refusedAtThePath(CoreMine.Proof memory proof, string memory label) internal {
+        _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, label);
     }
 }
 
@@ -671,7 +672,7 @@ contract PrrpMineProofOtherLengthsTest is ProofVectors {
 
     function testAProofValueOfOneIsAcceptedWhenItIsTheHonestValueOfAShortComputation() public {
         // vectors.json, `proof-value-one`: T = 100, so 2^T is below the prime.
-        PrrpMine.Proof memory proof = _acceptedOnItsOwnMine(7, 100, C_PROOF_VALUE_ONE);
+        CoreMine.Proof memory proof = _acceptedOnItsOwnMine(7, 100, C_PROOF_VALUE_ONE);
         bytes memory one = new bytes(256);
         one[255] = 0x01;
         require(keccak256(proof.proofValue) == keccak256(one), "the published proof value is one");
@@ -699,7 +700,7 @@ contract PrrpMineProofOtherLengthsTest is ProofVectors {
     /// vectors.json, accepted[index], on a mine with that entry's `T`.
     function _acceptedOnItsOwnMine(uint256 index, uint256 squarings, bytes32 commitment)
         internal
-        returns (PrrpMine.Proof memory proof)
+        returns (CoreMine.Proof memory proof)
     {
         require(vm.parseJsonUint(first, _at("accepted", index, ".mine.T")) == squarings, "the entry's T");
         _place(squarings, R);
@@ -721,8 +722,8 @@ contract PrrpMineProofOtherLengthsTest is ProofVectors {
         _openTheWorkWindowOfEpochTwo();
         mine.recordCommitment(EPOCH, C_SHORT_300);
         vm.warp(PROOFS_OPEN);
-        require(_firstRefused(index) == PrrpMine.CandidateNotPrime.selector, "the short proof's hint");
-        require(_firstRefused(index + 1) == PrrpMine.ProofEquationNotSatisfied.selector, "a hint that passes");
+        require(_firstRefused(index) == CoreMine.CandidateNotPrime.selector, "the short proof's hint");
+        require(_firstRefused(index + 1) == CoreMine.ProofEquationNotSatisfied.selector, "a hint that passes");
     }
 }
 
@@ -766,7 +767,7 @@ contract PrrpMineProofOnASilentLayerTest is ProofVectors {
         }
         vm.warp(PROOFS_OPEN);
         layered.setLayerReference(503);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 3 starts");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 3 starts");
         layered.setLayerReference(504);
 
         // The read fails; it returns nothing; it returns a zero hash; it returns five bytes.
@@ -776,15 +777,15 @@ contract PrrpMineProofOnASilentLayerTest is ProofVectors {
             MineOnALayerTheTestSets.Reply.Hash,
             MineOnALayerTheTestSets.Reply.FiveBytes
         ];
-        PrrpMine.SkipReason[4] memory reasons = [
-            PrrpMine.SkipReason.NoHash,
-            PrrpMine.SkipReason.NoHash,
-            PrrpMine.SkipReason.ZeroHash,
-            PrrpMine.SkipReason.MalformedReply
+        CoreMine.SkipReason[4] memory reasons = [
+            CoreMine.SkipReason.NoHash,
+            CoreMine.SkipReason.NoHash,
+            CoreMine.SkipReason.ZeroHash,
+            CoreMine.SkipReason.MalformedReply
         ];
         for (uint256 i = 0; i < 4; i++) {
             layered.setLayerReply(replies[i]);
-            PrrpMine.Proof memory proof = _published(indexes[i]);
+            CoreMine.Proof memory proof = _published(indexes[i]);
             proof.underRoot = false;
 
             miningVm.recordLogs();
@@ -803,7 +804,7 @@ contract PrrpMineProofOnASilentLayerTest is ProofVectors {
         // Once the layer answers, the next call fixes the seed.
         layered.setLayerReply(MineOnALayerTheTestSets.Reply.Hash);
         layered.setLayerHash(503, keccak256("starting block of epoch 3"));
-        require(mine.advance() == PrrpMine.Step.FixSeed, "the seed of epoch 3 is fixed afterwards");
+        require(mine.advance() == CoreMine.Step.FixSeed, "the seed of epoch 3 is fixed afterwards");
     }
 }
 
@@ -849,7 +850,7 @@ contract PrrpMinePrimalityTest is ProofVectors {
         _openTheWorkWindowOfEpochTwo();
         mine.recordCommitment(EPOCH, _commitment(NO_TIP));
         vm.warp(PROOFS_OPEN);
-        require(_firstRefused(10) == PrrpMine.CandidateNotPrime.selector, "the composite is refused by round 0");
+        require(_firstRefused(10) == CoreMine.CandidateNotPrime.selector, "the composite is refused by round 0");
         mine.prove(_published(NO_TIP));
         require(mine.epoch(EPOCH).count == 1, "and the honest proof is verified");
     }
@@ -871,15 +872,15 @@ contract PrrpMineProofLargeBudgetTest is ProofVectors {
         require(mine.maxTip() == largest, "the largest tip is the largest number of 88 bits");
         vm.warp(PROOFS_OPEN);
 
-        PrrpMine.Proof memory proof = _published(TIP_OF_B);
+        CoreMine.Proof memory proof = _published(TIP_OF_B);
         proof.tip = 1 << 88;
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TipAboveMaximum.selector, 1 << 88, largest));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TipAboveMaximum.selector, 1 << 88, largest));
         mine.prove(proof);
 
         // One base unit less passes the tip check and is refused for what comes next: nobody
         // recorded a commitment with that tip.
         proof.tip = largest;
         _authorize(proof);
-        _refusedWithNothingRecorded(proof, PrrpMine.CommitmentMissing.selector, "a tip of 88 bits is a tip");
+        _refusedWithNothingRecorded(proof, CoreMine.CommitmentMissing.selector, "a tip of 88 bits is a tip");
     }
 }

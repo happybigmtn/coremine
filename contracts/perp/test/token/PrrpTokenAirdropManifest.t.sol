@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -74,7 +75,7 @@ contract PrrpTokenAirdropManifestTest {
     function testALeafOfTheManifestWithOneBaseUnitMoreIsRefused() public {
         if (_skipped()) return;
         (address account, uint256 amount, uint256 position, bytes32[] memory path) = _read(0);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         token.claimAirdrop(account, amount + 1, position, path);
     }
 

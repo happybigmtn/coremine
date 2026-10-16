@@ -1,0 +1,592 @@
+Warning: AST source not found for /home/r/Projects/coremine/contracts/perp/test/chains/facts/elysium/ChainFacts.sol
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreToken.sol:236:83
+    │
+236 │         if (siblings > AIRDROP_LONGEST_PATH || position >> siblings != 0) return (false, bytes32(0));
+    │                                                                                   ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreToken.sol:147:13
+    │
+147 │         if (block.timestamp < earliestStart) return 0;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreToken.sol:150:13
+    │
+150 │         if (wholeEras >= LAST_ERA) return eraLength * _sumOfFirstHalvings(LAST_ERA);
+    │             ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreToken.sol:174:13
+    │
+174 │         if (block.timestamp < earliestStart) revert AirdropClosed();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreToken.sol:199:13
+    │
+199 │         if (block.timestamp > deadline) revert PermitExpired(deadline);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:553:53
+    │
+553 │         if (stateOf(number) != State.Final) return (false, 0);
+    │                                                     ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:556:17
+    │
+556 │         return (true, count == 0 ? 0 : stored.budget / count);
+    │                 ━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:922:57
+    │
+922 │         if (proof.result.length != VALUE_BYTES) return (false, ResultNot256Bytes.selector);
+    │                                                         ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:923:61
+    │
+923 │         if (proof.proofValue.length != VALUE_BYTES) return (false, ProofValueNot256Bytes.selector);
+    │                                                             ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:924:51
+    │
+924 │         if (proof.path.length > MAX_PATH) return (false, PathTooLong.selector);
+    │                                                   ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:926:57
+    │
+926 │         if (proof.tipAuthorization.length > 65) return (false, TipNotAuthorized.selector);
+    │                                                         ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+    ╭▸ contracts/perp/src/core/CoreMine.sol:948:50
+    │
+948 │         if (given < _miningItemMinGas()) return (false, ItemGasBelowMinimum.selector);
+    │                                                  ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1272:38
+     │
+1272 │             return (due, bytes32(0), false, reason);
+     │                                      ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1277:38
+     │
+1277 │             return (due, bytes32(0), false, reason);
+     │                                      ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1279:79
+     │
+1279 │         if (_seedDeadlinePassed(stored)) return (Step.StartEpoch, bytes32(0), false, reason);
+     │                                                                               ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1281:87
+     │
+1281 │         if (_blockReference() <= stored.startBlock) return (Step.Nothing, bytes32(0), false, reason);
+     │                                                                                       ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1284:56
+     │
+1284 │         if (!usable) return (Step.Nothing, bytes32(0), true, reason);
+     │                                                        ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1285:50
+     │
+1285 │         return (Step.FixSeed, startingBlockHash, false, reason);
+     │                                                  ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1324:45
+     │
+1324 │         if (!answered || size == 0) return (false, bytes32(0), SkipReason.NoHash);
+     │                                             ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1325:35
+     │
+1325 │         if (size != 0x20) return (false, bytes32(0), SkipReason.MalformedReply);
+     │                                   ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1326:46
+     │
+1326 │         if (blockHash == bytes32(0)) return (false, bytes32(0), SkipReason.ZeroHash);
+     │                                              ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1327:17
+     │
+1327 │         return (true, blockHash, reason);
+     │                 ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1414:38
+     │
+1414 │         if (recorded[value]) return (false, stored.digest);
+     │                                      ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1418:17
+     │
+1418 │         return (true, digest);
+     │                 ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1485:71
+     │
+1485 │         if (siblings > MAX_PATH || position >> siblings != 0) return (false, bytes32(0));
+     │                                                                       ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[boolean-cst]: misuse of a boolean constant
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1492:17
+     │
+1492 │         return (true, node);
+     │                 ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/boolean-cst
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:567:28
+    │
+567 │         state = ClaimState(uint8(stored));
+    │                            ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:568:15
+    │
+568 │         tip = uint88(stored >> CLAIM_TIP_SHIFT);
+    │               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint88' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:569:26
+    │
+569 │         paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:591:28
+    │
+591 │                 ClaimState(uint8(stored)),
+    │                            ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:592:17
+    │
+592 │                 uint88(stored >> CLAIM_TIP_SHIFT),
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint88' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:593:25
+    │
+593 │                 address(uint160(stored >> CLAIM_PAID_TO_SHIFT))
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreMine.sol:671:13
+    │
+671 │         if (block.timestamp < commitDeadline) return State.WorkWindow;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/perp/src/core/CoreMine.sol:672:13
+    │
+672 │         if (block.timestamp < commitDeadline + proofWindow) return State.ProofWindow;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:713:20
+    │
+713 │         if (added) emit CommitmentRecorded(number, commitment, digest);
+    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:721:20
+    │
+721 │         if (added) emit RootRecorded(number, root, digest);
+    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1355:9
+     │
+1355 │ ┏         emit EpochStarted(
+1356 │ ┃             number, startBlock, block.timestamp, block.timestamp + workWindow, block.timestamp + workWindow + proofWindow
+1357 │ ┃         );
+     │ ┗━━━━━━━━━━┛
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1370:9
+     │
+1370 │         emit SeedFixed(number, seed);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1301:13
+     │
+1301 │             emit AdvanceSkipped(reason);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:743:20
+    │
+743 │         if (added) emit RootRecorded(number, root, digest);
+    │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:744:9
+    │
+744 │         emit LeavesRecorded(number, root, commitments);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1003:9
+     │
+1003 │         emit ClaimVerified(number, proof.recipient, tip, paidTo, submitter);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:973:9
+    │
+973 │         emit Collected(number, recipient, reward - paid, paid, paidTo, caller);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:804:24
+    │
+804 │             if (!done) emit ProofSkipped(proof.number, proof.recipient, i, reason);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:849:24
+    │
+849 │             if (!done) emit CollectionSkipped(item.number, item.recipient, i, reason);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:853:24
+    │
+853 │             if (!done) emit ProofSkipped(proof.number, proof.recipient, 0, reason);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:858:24
+    │
+858 │             if (!done) emit CommitmentSkipped(commitment.number, commitment.commitment, reason);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/perp/src/core/CoreMine.sol:881:24
+    │
+881 │             if (!done) emit CollectionSkipped(item.number, item.recipient, i, reason);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:961:13
+    │
+961 │         if (uint8(stored) == uint8(ClaimState.None)) revert NoVerifiedClaim(number, recipient);
+    │             ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:962:13
+    │
+962 │         if (uint8(stored) != uint8(ClaimState.Verified)) revert AlreadyCollected(number, recipient);
+    │             ━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:968:23
+    │
+968 │         uint256 tip = uint88(stored >> CLAIM_TIP_SHIFT);
+    │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint88' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/perp/src/core/CoreMine.sol:970:34
+    │
+970 │         address paidTo = address(uint160(stored >> CLAIM_PAID_TO_SHIFT));
+    │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1083:34
+     │
+1083 │         return uint256(keccak256(abi.encodePacked(statement, g, y, hint))) | (1 << 255) | 3;
+     │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1162:40
+     │
+1162 │         if (!answered || size != 0x20) revert BuiltInOperationFailed();
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1096:46
+     │
+1096 │             if (power != 1 && power != last) revert CandidateNotPrime(prime);
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[encode-packed-collision]: `abi.encodePacked()` called with multiple dynamic type arguments; hash collisions possible
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1135:13
+     │
+1135 │             abi.encodePacked(base.length, exponent.length, modulus_.length, base, exponent, modulus_);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/encode-packed-collision
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1271:19
+     │
+1271 │             due = block.timestamp >= earliestStart ? Step.StartEpoch : Step.Nothing;
+     │                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1276:19
+     │
+1276 │             due = block.timestamp >= _commitDeadline(stored) ? Step.StartEpoch : Step.Nothing;
+     │                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1339:30
+     │
+1339 │         started.startBlock = uint64(startBlock);
+     │                              ━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1340:25
+     │
+1340 │         started.start = uint64(block.timestamp);
+     │                         ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1379:16
+     │
+1379 │             || block.timestamp >= _commitDeadline(stored);
+     │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/perp/src/core/CoreMine.sol:1413:13
+     │
+1413 │         if (block.timestamp >= commitDeadline) revert WorkWindowClosed(number, commitDeadline);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ contracts/perp/test/token/PrrpTokenAirdropProperties.t.sol:204:21
+    │
+204 │             vm.warp(block.timestamp + a);
+    │             ────────━━━━━━━━━━━━━━━───── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ contracts/perp/test/token/PrrpTokenAirdropProperties.t.sol:170:25
+    │
+170 │         bool expected = block.timestamp >= T0 && mine.currentEra() == 1 && !claimed[a % 7] && !wrong;
+    │                         ━━━━━━━━━━━━━━━
+    ‡
+251 │         vm.warp(T0 + 100);
+    │         ───────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
@@ -39,10 +41,10 @@ contract PrrpMineCollectionTest is CollectionMine {
 
     function testNobodyButTheMineCreatesMinedPrrp() public {
         vm.warp(PROOFS_CLOSED);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, STRANGER));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, STRANGER));
         vm.prank(STRANGER);
         token.mint(STRANGER, 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, address(this)));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, address(this)));
         token.mint(STRANGER, 1);
     }
 
@@ -69,7 +71,7 @@ contract PrrpMineCollectionTest is CollectionMine {
     /// tip-vectors.json, rewards `one-claim`: a tip below the reward, to a named payee.
     function testAThirdPartyCollectsAndTheTipGoesToTheNamedPayee() public {
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory proof = _commit(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proof = _commit(TIP_WITH_PAYEE);
         vm.warp(PROOFS_OPEN);
         vm.prank(RELAYER);
         mine.prove(proof);
@@ -89,13 +91,13 @@ contract PrrpMineCollectionTest is CollectionMine {
         require(token.balanceOf(COLLECTOR) == 0, "the sender of the collection receives nothing");
         require(token.balanceOf(RELAYER) == 0, "nor does the sender of the proof, who was not the payee named");
         require(token.minedTotal() == B && token.totalSupply() == B, "the two sum to the reward, the whole budget");
-        require(_stateOfClaim(EPOCH, proof.recipient) == PrrpMine.ClaimState.Collected, "the claim is marked");
+        require(_stateOfClaim(EPOCH, proof.recipient) == CoreMine.ClaimState.Collected, "the claim is marked");
     }
 
     /// tip-vectors.json, rewards `tip-of-B-one-claim`: a tip equal to the reward.
     function testATipEqualToTheRewardLeavesTheRecipientNothing() public {
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory proof = _commit(TIP_OF_B);
+        CoreMine.Proof memory proof = _commit(TIP_OF_B);
         vm.warp(PROOFS_OPEN);
         mine.prove(proof);
         (uint256 reward, uint256 toRecipient, uint256 toPayee) = _row(8, "tip-of-B-one-claim", B, 1, B);
@@ -117,9 +119,9 @@ contract PrrpMineCollectionTest is CollectionMine {
     /// and, for the claim with a tip of zero, the reward those two rows give.
     function testThreeClaimsWithATipBelowAboveAndOfZeroEachSumToTheReward() public {
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
-        PrrpMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
-        PrrpMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
         vm.warp(PROOFS_OPEN);
         vm.prank(RELAYER);
         mine.prove(open);
@@ -169,10 +171,10 @@ contract PrrpMineCollectionTest is CollectionMine {
         mine.collect(EPOCH, recipient);
         uint256 mined = token.minedTotal();
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.AlreadyCollected.selector, EPOCH, recipient));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.AlreadyCollected.selector, EPOCH, recipient));
         mine.collect(EPOCH, recipient);
         vm.warp(PROOFS_CLOSED + 50 * W);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.AlreadyCollected.selector, EPOCH, recipient));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.AlreadyCollected.selector, EPOCH, recipient));
         vm.prank(COLLECTOR);
         mine.collect(EPOCH, recipient);
         require(token.minedTotal() == mined && mined == B, "nothing more was created");
@@ -182,21 +184,21 @@ contract PrrpMineCollectionTest is CollectionMine {
         address recipient = _oneVerifiedClaim(NO_TIP);
 
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpMine.EpochNotFinal.selector, EPOCH, PrrpMine.State.ProofWindow)
+            abi.encodeWithSelector(CoreMine.EpochNotFinal.selector, EPOCH, CoreMine.State.ProofWindow)
         );
         mine.collect(EPOCH, recipient);
         // The last second of the proof window.
         vm.warp(PROOFS_CLOSED - 1);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpMine.EpochNotFinal.selector, EPOCH, PrrpMine.State.ProofWindow)
+            abi.encodeWithSelector(CoreMine.EpochNotFinal.selector, EPOCH, CoreMine.State.ProofWindow)
         );
         mine.collect(EPOCH, recipient);
-        require(token.minedTotal() == 0 && _stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Verified, "nothing");
+        require(token.minedTotal() == 0 && _stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Verified, "nothing");
 
         // One second later the epoch is final by the clock alone: the reads say so before any
         // transaction, and the first transaction after the proof is the collection itself.
         vm.warp(PROOFS_CLOSED);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final, "final with no transaction");
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final, "final with no transaction");
         (bool isFinal, uint256 reward) = mine.rewardOf(EPOCH);
         require(isFinal && reward == B, "the reward is readable");
         mine.collect(EPOCH, recipient);
@@ -205,22 +207,22 @@ contract PrrpMineCollectionTest is CollectionMine {
 
     function testInAFinalEpochARecipientWithNoProofOrOnlyARefusedProofCollectsNothing() public {
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory proven = _commit(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proven = _commit(TIP_WITH_PAYEE);
         // A proof whose commitment was never recorded: tip-vectors.json, under-leaves-root-of-5.
-        PrrpMine.Proof memory refused = _published(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory refused = _published(UNDER_LEAVES_OF_5);
         address neverProved = _published(UNDER_LEAVES_OF_8).recipient;
         vm.warp(PROOFS_OPEN);
         mine.prove(proven);
-        require(_refusal(refused) == PrrpMine.CommitmentMissing.selector, "its only proof is refused");
+        require(_refusal(refused) == CoreMine.CommitmentMissing.selector, "its only proof is refused");
         require(refused.recipient != proven.recipient && neverProved != proven.recipient, "three recipients");
 
         vm.warp(PROOFS_CLOSED);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final && mine.epoch(EPOCH).count == 1, "final, one claim");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.NoVerifiedClaim.selector, EPOCH, neverProved));
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final && mine.epoch(EPOCH).count == 1, "final, one claim");
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.NoVerifiedClaim.selector, EPOCH, neverProved));
         mine.collect(EPOCH, neverProved);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.NoVerifiedClaim.selector, EPOCH, refused.recipient));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.NoVerifiedClaim.selector, EPOCH, refused.recipient));
         mine.collect(EPOCH, refused.recipient);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.NoVerifiedClaim.selector, EPOCH, COLLECTOR));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.NoVerifiedClaim.selector, EPOCH, COLLECTOR));
         vm.prank(COLLECTOR);
         mine.collect(EPOCH, COLLECTOR);
         require(token.totalSupply() == 0, "nothing was created");
@@ -236,9 +238,9 @@ contract PrrpMineCollectionTest is CollectionMine {
         (bool isFinal, uint256 reward) = mine.rewardOf(1);
         require(!isFinal && reward == 0, "an epoch not started is not final");
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
-        PrrpMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
-        PrrpMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
         (isFinal, reward) = mine.rewardOf(EPOCH);
         require(!isFinal && reward == 0, "the work window");
 
@@ -272,18 +274,18 @@ contract PrrpMineCollectionTest is CollectionMine {
         address recipient = _oneVerifiedClaim(NO_TIP);
         vm.warp(PROOFS_CLOSED);
         // Epoch 1: final, no verified claim.
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.NoVerifiedClaim.selector, 1, recipient));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.NoVerifiedClaim.selector, 1, recipient));
         mine.collect(1, recipient);
         // Epoch 3: started by the proof, at the commitment deadline of epoch 2, and left without
         // a seed until its own commitment deadline, which is now.
-        require(mine.latestEpoch() == 3 && mine.stateOf(3) == PrrpMine.State.Void, "epoch 3 is void");
+        require(mine.latestEpoch() == 3 && mine.stateOf(3) == CoreMine.State.Void, "epoch 3 is void");
         vm.warp(PROOFS_CLOSED + W + P);
-        require(mine.stateOf(3) == PrrpMine.State.Void, "and stays void");
+        require(mine.stateOf(3) == CoreMine.State.Void, "and stays void");
         (bool isFinal, uint256 reward) = mine.rewardOf(3);
         require(!isFinal && reward == 0, "a void epoch is never final");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochNotFinal.selector, 3, PrrpMine.State.Void));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.EpochNotFinal.selector, 3, CoreMine.State.Void));
         mine.collect(3, recipient);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochNotFinal.selector, 9, PrrpMine.State.NotStarted));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.EpochNotFinal.selector, 9, CoreMine.State.NotStarted));
         mine.collect(9, recipient);
         require(token.totalSupply() == 0 && token.minedTotal() == 0, "nothing was created");
     }
@@ -300,16 +302,16 @@ contract PrrpMineCollectionTest is CollectionMine {
         for (uint256 number = 4; number <= 18; number++) {
             vm.warp(mine.epoch(number - 1).commitDeadline);
             vm.roll(miningVm.getBlockNumber() + 1);
-            require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == number, "the next epoch");
+            require(mine.advance() == CoreMine.Step.StartEpoch && mine.latestEpoch() == number, "the next epoch");
             if (number % 3 == 0) {
                 voidEpochs++;
                 continue;
             }
             miningVm.setBlockhash(miningVm.getBlockNumber(), keccak256(abi.encode("a later starting block", number)));
             vm.roll(miningVm.getBlockNumber() + 1);
-            require(mine.advance() == PrrpMine.Step.FixSeed, "with its seed");
+            require(mine.advance() == CoreMine.Step.FixSeed, "with its seed");
         }
-        require(voidEpochs == 6 && mine.stateOf(3) == PrrpMine.State.Void, "six of them void");
+        require(voidEpochs == 6 && mine.stateOf(3) == CoreMine.State.Void, "six of them void");
         require(mine.seededCount() == 12 && mine.currentEra() == 4, "the fourth era");
         require(mine.epoch(17).budget == B >> 3 && mine.epoch(EPOCH).budget == B, "budgets as stored at each start");
         vm.warp(mine.epoch(18).commitDeadline + 40 * W);
@@ -349,8 +351,8 @@ contract PrrpMineCollectionTest is CollectionMine {
 
         require(standIn.creations() == 0, "no creation stands, the first included");
         require(standIn.created(recipient) == 0 && standIn.created(PAYEE) == 0, "nothing was created for either");
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, recipient);
-        require(state == PrrpMine.ClaimState.Verified, "the claim is not marked collected");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(EPOCH, recipient);
+        require(state == CoreMine.ClaimState.Verified, "the claim is not marked collected");
         require(tip == 20 ether && paidTo == PAYEE, "and holds its terms");
         require(mine.latestEpoch() == latest, "the start the call carried is undone with it");
 
@@ -368,7 +370,7 @@ contract PrrpMineCollectionTest is CollectionMine {
         mine.collect(EPOCH, recipient);
         require(token.balanceOf(recipient) == toRecipient && token.balanceOf(PAYEE) == toPayee, "paid in full");
         require(token.minedTotal() == B, "the reward, once");
-        require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Collected, "and marked");
+        require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Collected, "and marked");
     }
 
     /// The same with the token itself: its ceiling refuses the second creation. The mine is made
@@ -384,13 +386,13 @@ contract PrrpMineCollectionTest is CollectionMine {
         token.mint(STRANGER, 3 * B - toRecipient);
 
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 3 * B + toPayee, 3 * B)
+            abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 3 * B + toPayee, 3 * B)
         );
         vm.prank(COLLECTOR);
         mine.collect(EPOCH, recipient);
         require(token.balanceOf(recipient) == 0 && token.balanceOf(PAYEE) == 0, "nothing created for either");
         require(token.minedTotal() == 3 * B - toRecipient, "the mined counter is where it was");
-        require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Verified, "the claim is not marked collected");
+        require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Verified, "the claim is not marked collected");
 
         // One work window later the schedule has room, and the same collection pays in full.
         vm.warp(PROOFS_CLOSED + W);
@@ -406,8 +408,8 @@ contract PrrpMineCollectionTest is CollectionMine {
         vm.roll(miningVm.getBlockNumber() + 1);
         // The proof started epoch 3 at the commitment deadline of epoch 2. It got no seed, so
         // it is void at its own commitment deadline, and epoch 4 can start.
-        (,,,,,, PrrpMine.Step due) = mine.latest();
-        require(due == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 3, "a start is due");
+        (,,,,,, CoreMine.Step due) = mine.latest();
+        require(due == CoreMine.Step.StartEpoch && mine.latestEpoch() == 3, "a start is due");
 
         vm.prank(COLLECTOR);
         mine.collect(EPOCH, recipient);
@@ -421,23 +423,23 @@ contract PrrpMineCollectionTest is CollectionMine {
         address recipient = _oneVerifiedClaim(NO_TIP);
         vm.warp(PROOFS_CLOSED);
         vm.roll(miningVm.getBlockNumber() + 1);
-        (,,,,,, PrrpMine.Step due) = mine.latest();
-        require(due == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 3, "a start is due");
+        (,,,,,, CoreMine.Step due) = mine.latest();
+        require(due == CoreMine.Step.StartEpoch && mine.latestEpoch() == 3, "a start is due");
 
         // A recipient with no verified claim, the void epoch, and an epoch not yet started.
-        require(_collectionRefusal(EPOCH, STRANGER) == PrrpMine.NoVerifiedClaim.selector, "no claim");
+        require(_collectionRefusal(EPOCH, STRANGER) == CoreMine.NoVerifiedClaim.selector, "no claim");
         require(mine.latestEpoch() == 3, "no new epoch");
-        require(_collectionRefusal(3, recipient) == PrrpMine.EpochNotFinal.selector, "a void epoch");
+        require(_collectionRefusal(3, recipient) == CoreMine.EpochNotFinal.selector, "a void epoch");
         require(mine.latestEpoch() == 3, "no new epoch");
         // Epoch 4 would exist had the start stood, and would then be refused as not final.
-        require(_collectionRefusal(4, recipient) == PrrpMine.EpochNotFinal.selector, "no such epoch");
+        require(_collectionRefusal(4, recipient) == CoreMine.EpochNotFinal.selector, "no such epoch");
         require(mine.latestEpoch() == 3 && mine.epoch(4).start == 0, "no new epoch");
 
         // In the same state the collection that pays starts it; and a second collection,
         // refused, undoes nothing that the first one did.
         mine.collect(EPOCH, recipient);
         require(mine.latestEpoch() == 4, "the collection that pays starts epoch 4");
-        require(_collectionRefusal(EPOCH, recipient) == PrrpMine.AlreadyCollected.selector, "a second collection");
+        require(_collectionRefusal(EPOCH, recipient) == CoreMine.AlreadyCollected.selector, "a second collection");
         require(mine.latestEpoch() == 4 && token.totalSupply() == B, "changes nothing");
     }
 
@@ -447,7 +449,7 @@ contract PrrpMineCollectionTest is CollectionMine {
     /// proved by the relayer.
     function _oneVerifiedClaim(uint256 index) internal returns (address recipient) {
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof memory proof = _commit(index);
+        CoreMine.Proof memory proof = _commit(index);
         vm.warp(PROOFS_OPEN);
         vm.prank(RELAYER);
         mine.prove(proof);

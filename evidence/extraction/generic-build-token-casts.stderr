@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error: Compiler error (/solidity/libsolidity/codegen/LValue.cpp:50): Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.
+   --> src/core/CoreMine.sol:443:21:
+    |
+443 |                     earliestStart_,
+    |                     ^^^^^^^^^^^^^^

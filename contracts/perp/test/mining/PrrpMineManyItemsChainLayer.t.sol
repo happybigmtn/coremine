@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -70,13 +71,13 @@ contract PrrpMineManyItemsChainLayerTest {
         require(mine.maxItems() == 0, "not set");
         vm.warp(T0);
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, 1, 0));
-        mine.proveMany(new PrrpMine.Proof[](1));
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, 1, 0));
-        mine.collectMany(new PrrpMine.Collection[](1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, 1, 0));
+        mine.proveMany(new CoreMine.Proof[](1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, 1, 0));
+        mine.collectMany(new CoreMine.Collection[](1));
         require(mine.latestEpoch() == 0, "the refused calls started nothing");
 
-        mine.collectMany(new PrrpMine.Collection[](0));
+        mine.collectMany(new CoreMine.Collection[](0));
         require(mine.latestEpoch() == 1, "a call with no item is advance");
     }
 }

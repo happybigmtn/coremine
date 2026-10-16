@@ -1,0 +1,36 @@
+Error: Compiler run failed:
+Error (7407): Type contract CoreToken is not implicitly convertible to expected type contract PrrpToken.
+  --> test/mining/CollectionMine.sol:95:17:
+   |
+95 |         token = mine.token();
+   |                 ^^^^^^^^^^^^
+
+Error (9574): Type contract CoreToken is not implicitly convertible to expected type contract PrrpToken.
+   --> test/mining/PrrpMineApprovedConfiguration.t.sol:292:9:
+    |
+292 |         PrrpToken token = mine.token();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9574): Type contract CoreToken is not implicitly convertible to expected type contract PrrpToken.
+   --> test/mining/PrrpMineApprovedConfiguration.t.sol:446:9:
+    |
+446 |         PrrpToken token = mine.token();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9574): Type contract CoreToken is not implicitly convertible to expected type contract PrrpToken.
+   --> test/mining/PrrpMineApprovedConfiguration.t.sol:459:9:
+    |
+459 |         PrrpToken token = mine.token();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (7407): Type contract CoreToken is not implicitly convertible to expected type contract PrrpToken.
+   --> test/mining/PrrpMineDeploymentRoute.t.sol:108:17:
+    |
+108 |         token = mine.token();
+    |                 ^^^^^^^^^^^^
+
+Error (9640): Explicit type conversion not allowed from "contract CoreToken" to "contract PrrpToken".
+  --> test/token/PrrpTokenAirdropZeroRoot.t.sol:35:17:
+   |
+35 |         token = PrrpToken(mine.token());
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^

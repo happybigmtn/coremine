@@ -6,3 +6,8 @@
 - Build the token/mine and their original contract tests independently of exchange contracts.
 - Keep the reference command focused on mining, tip and emission vectors.
 - Check all 55 original mining-reference assertions using a standalone arithmetic oracle.
+- Parameterize EVM token metadata and airdrop ceilings in one core implementation.
+- Preserve PRRP's named constructor/configuration compatibility adapters.
+- Build exact chain-bound unsigned artifacts for two independent currencies.
+- Retain real local interrupted-resume/commit/prove/collect/continue receipts on chains31337/31338.
+- Publish per-configuration reference vectors checked against native C proofs.

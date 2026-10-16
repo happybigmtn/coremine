@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -65,14 +66,14 @@ contract PrrpMineEntryChainLayerTest {
     function testOverALayerThatSetsNoNumberEveryCallWithACollectionIsRefused() public {
         PrrpMine mine = new MineWithoutMaxCollections(modulus, _values());
         vm.warp(T0);
-        PrrpMine.Commitment memory noCommitment;
-        PrrpMine.Proof memory noProof;
+        CoreMine.Commitment memory noCommitment;
+        CoreMine.Proof memory noProof;
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, 1, 0));
-        mine.mine(noCommitment, noProof, new PrrpMine.Collection[](1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, 1, 0));
+        mine.mine(noCommitment, noProof, new CoreMine.Collection[](1));
         require(mine.latestEpoch() == 0, "the refused call started nothing");
 
-        mine.mine(noCommitment, noProof, new PrrpMine.Collection[](0));
+        mine.mine(noCommitment, noProof, new CoreMine.Collection[](0));
         require(mine.latestEpoch() == 1, "a call with no collection is taken, and advances");
     }
 }

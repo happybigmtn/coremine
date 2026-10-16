@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -288,7 +289,7 @@ contract PrrpMineApprovedConfigurationTest {
     function testTheTokenOfAPublicDeploymentCarriesTheMinesBudgetWindowEraAndStart() public {
         vm.chainId(publicChain);
         PrrpMine mine = _deploy(rsa2048, _approved(), ROOT_PLACEHOLDER);
-        PrrpToken token = mine.token();
+        PrrpToken token = PrrpToken(address(mine.token()));
 
         require(token.creator() == address(mine), "the mine is the token's only mining creator");
         require(token.APPROVED_CONFIGURATION() == tokenFingerprint, "the token's fingerprint in the release");
@@ -411,15 +412,15 @@ contract PrrpMineApprovedConfigurationTest {
         require(mine.squarings() == 1000 && mine.primalityRounds() == 64, "1,000 squarings, 64 rounds");
         require(mine.modulusId() == RSA_2048_ID, "on the real modulus");
 
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 1 starts");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 1 starts");
         miningVm.setBlockhash(500, releaseVm.parseJsonBytes32(fixture, ".block_hash"));
         vm.roll(501);
-        require(mine.advance() == PrrpMine.Step.FixSeed, "its seed is fixed");
+        require(mine.advance() == CoreMine.Step.FixSeed, "its seed is fixed");
         require(mine.epoch(1).seed == releaseVm.parseJsonBytes32(fixture, ".seed"), "the reference model's seed");
 
         mine.recordCommitment(1, releaseVm.parseJsonBytes32(fixture, ".commitment"));
 
-        PrrpMine.Proof memory proof;
+        CoreMine.Proof memory proof;
         proof.number = 1;
         proof.recipient = recipient;
         proof.result = vm.parseJsonBytes(fixture, ".y");
@@ -434,7 +435,7 @@ contract PrrpMineApprovedConfigurationTest {
         require(mine.epoch(1).count == 1, "one verified claim");
 
         // The same result offered for another recipient is refused.
-        PrrpMine.Proof memory wrong = proof;
+        CoreMine.Proof memory wrong = proof;
         wrong.recipient = payee;
         vm.expectRevert();
         mine.prove(wrong);
@@ -442,7 +443,7 @@ contract PrrpMineApprovedConfigurationTest {
         vm.warp(start + W + P);
         vm.prank(ANYONE);
         mine.collect(1, recipient);
-        PrrpToken token = mine.token();
+        PrrpToken token = PrrpToken(address(mine.token()));
         require(token.balanceOf(recipient) == 41_646_666666666666666666, "the budget less the tip, to the recipient");
         require(token.balanceOf(payee) == 20 ether, "the tip, to the payee");
         require(token.minedTotal() == 41_666_666666666666666666, "one epoch budget created");
@@ -455,7 +456,7 @@ contract PrrpMineApprovedConfigurationTest {
     function testPrintsTheFingerprintAndEachValueBehindIt() public {
         vm.chainId(publicChain);
         PrrpMine mine = _deploy(rsa2048, _approved(), ROOT_PLACEHOLDER);
-        PrrpToken token = mine.token();
+        PrrpToken token = PrrpToken(address(mine.token()));
         emit log_named_string("build profile", profile);
         emit log_named_uint("public chain number", publicChain);
         emit log_named_bytes32("fingerprint of the mining configuration", mine.APPROVED_CONFIGURATION());

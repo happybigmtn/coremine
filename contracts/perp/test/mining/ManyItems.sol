@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -130,9 +131,9 @@ abstract contract ManyItems is ShortProofs {
     /// `from + count - 1`, each with `tip` and `payee`, and return the submissions.
     function _commitShort(Short memory short, uint256 from, uint256 count, uint256 tip, address payee)
         internal
-        returns (PrrpMine.Proof[] memory proofs)
+        returns (CoreMine.Proof[] memory proofs)
     {
-        proofs = new PrrpMine.Proof[](count);
+        proofs = new CoreMine.Proof[](count);
         for (uint256 i = 0; i < count; i++) {
             uint256 at = from + i;
             mine.recordCommitment(EPOCH, _commitmentWith(short.fingerprints[at], tip, payee));
@@ -144,9 +145,9 @@ abstract contract ManyItems is ShortProofs {
     /// The same with a payee of its own for each claim.
     function _commitShortWithPayees(Short memory short, uint256 count, uint256 tip)
         internal
-        returns (PrrpMine.Proof[] memory proofs)
+        returns (CoreMine.Proof[] memory proofs)
     {
-        proofs = new PrrpMine.Proof[](count);
+        proofs = new CoreMine.Proof[](count);
         for (uint256 i = 0; i < count; i++) {
             mine.recordCommitment(EPOCH, _commitmentWith(short.fingerprints[i], tip, _payeeOf(i)));
             proofs[i] =
@@ -154,10 +155,10 @@ abstract contract ManyItems is ShortProofs {
         }
     }
 
-    function _collections(PrrpMine.Proof[] memory proofs) internal pure returns (PrrpMine.Collection[] memory items) {
-        items = new PrrpMine.Collection[](proofs.length);
+    function _collections(CoreMine.Proof[] memory proofs) internal pure returns (CoreMine.Collection[] memory items) {
+        items = new CoreMine.Collection[](proofs.length);
         for (uint256 i = 0; i < proofs.length; i++) {
-            items[i] = PrrpMine.Collection(proofs[i].number, proofs[i].recipient);
+            items[i] = CoreMine.Collection(proofs[i].number, proofs[i].recipient);
         }
     }
 
@@ -169,11 +170,11 @@ abstract contract ManyItems is ShortProofs {
 
     /// Send `proveMany` from `SENDER` with `gasGiven` (all of it when zero) and return whether
     /// the call succeeded and what each item left in the events.
-    function _proveMany(PrrpMine.Proof[] memory proofs, uint256 gasGiven)
+    function _proveMany(CoreMine.Proof[] memory proofs, uint256 gasGiven)
         internal
         returns (bool succeeded, Outcome[] memory outcomes)
     {
-        bytes memory call_ = abi.encodeCall(PrrpMine.proveMany, (proofs));
+        bytes memory call_ = abi.encodeCall(CoreMine.proveMany, (proofs));
         miningVm.recordLogs();
         vm.prank(SENDER);
         if (gasGiven == 0) (succeeded,) = address(mine).call(call_);
@@ -187,11 +188,11 @@ abstract contract ManyItems is ShortProofs {
     }
 
     /// The same for `collectMany`.
-    function _collectMany(PrrpMine.Collection[] memory items, uint256 gasGiven)
+    function _collectMany(CoreMine.Collection[] memory items, uint256 gasGiven)
         internal
         returns (bool succeeded, Outcome[] memory outcomes)
     {
-        bytes memory call_ = abi.encodeCall(PrrpMine.collectMany, (items));
+        bytes memory call_ = abi.encodeCall(CoreMine.collectMany, (items));
         miningVm.recordLogs();
         vm.prank(SENDER);
         if (gasGiven == 0) (succeeded,) = address(mine).call(call_);

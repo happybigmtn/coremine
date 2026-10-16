@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
@@ -65,13 +66,13 @@ contract PrrpTokenTest {
     function testCreationByAnyoneButTheCreatorIsRefused() public {
         vm.warp(T0 + 10 * W);
         vm.prank(ALICE);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, ALICE));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, ALICE));
         token.mint(ALICE, 1);
 
         // Holding PRRP gives no right to create it.
         token.mint(BOB, 5 ether);
         vm.prank(BOB);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, BOB));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, BOB));
         token.mint(BOB, 1);
         require(token.minedTotal() == 5 ether, "only the creator's creation counted");
     }
@@ -80,7 +81,7 @@ contract PrrpTokenTest {
         if (caller == address(this)) return;
         vm.warp(T0 + 10 * W);
         vm.prank(caller);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, caller));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, caller));
         token.mint(to, amount);
     }
 
@@ -99,10 +100,10 @@ contract PrrpTokenTest {
 
     function testEvenACreationOfZeroIsRefusedBeforeOneWholeWorkWindowHasPassed() public {
         vm.warp(T0 - 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintBeforeFirstWindowEnds.selector, T0 - 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintBeforeFirstWindowEnds.selector, T0 - 1));
         token.mint(ALICE, 0);
         vm.warp(T0 + W - 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintBeforeFirstWindowEnds.selector, T0 + W - 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintBeforeFirstWindowEnds.selector, T0 + W - 1));
         token.mint(ALICE, 0);
     }
 
@@ -110,12 +111,12 @@ contract PrrpTokenTest {
         vm.warp(T0 + W);
         require(token.minedCeiling() == 1000 ether, "one window");
         token.mint(ALICE, 1000 ether);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
         token.mint(ALICE, 1);
 
         vm.warp(T0 + 2 * W - 1);
         require(token.minedCeiling() == 1000 ether, "a part of a window adds nothing");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
         token.mint(ALICE, 1);
 
         vm.warp(T0 + 2 * W);
@@ -125,11 +126,11 @@ contract PrrpTokenTest {
         // Three windows at 1,000 and two at 500.
         vm.warp(T0 + 5 * W + 37);
         require(token.minedCeiling() == 4000 ether, "five windows and a part");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 4000 ether + 1, 4000 ether));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 4000 ether + 1, 4000 ether));
         token.mint(ALICE, 3000 ether);
         token.mint(ALICE, 3000 ether - 1);
         require(token.minedTotal() == 4000 ether, "exactly at the ceiling");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 4000 ether + 1, 4000 ether));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 4000 ether + 1, 4000 ether));
         token.mint(ALICE, 1);
 
         // Three at 1,000, three at 500, one at 250.
@@ -221,7 +222,7 @@ contract PrrpTokenTest {
         (uint8 v, bytes32 r, bytes32 s) =
             signer.sign(HOLDER_KEY, _permitDigest(31337, holder, SPENDER, 250 ether, 0, deadline));
         vm.warp(deadline + 1);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.PermitExpired.selector, deadline));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.PermitExpired.selector, deadline));
         token.permit(holder, SPENDER, 250 ether, deadline, v, r, s);
 
         vm.warp(deadline); // the deadline itself is still in time
@@ -323,26 +324,26 @@ contract PrrpTokenTest {
         token.mint(ALICE, 1000 ether);
         vm.prank(ALICE);
         token.burn(1000 ether);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.MintAboveCeiling.selector, 1000 ether + 1, 1000 ether));
         token.mint(ALICE, 1);
     }
 
     // ---- constructor ----
 
     function testConstructorRefusesAZeroWorkWindowEraLengthOrCreator() public {
-        vm.expectRevert(PrrpToken.ZeroWorkWindow.selector);
+        vm.expectRevert(CoreToken.ZeroWorkWindow.selector);
         new PrrpToken(address(this), B, 0, H, T0, bytes32(0));
-        vm.expectRevert(PrrpToken.ZeroEraLength.selector);
+        vm.expectRevert(CoreToken.ZeroEraLength.selector);
         new PrrpToken(address(this), B, W, 0, T0, bytes32(0));
-        vm.expectRevert(PrrpToken.ZeroCreator.selector);
+        vm.expectRevert(CoreToken.ZeroCreator.selector);
         new PrrpToken(address(0), B, W, H, T0, bytes32(0));
     }
 
     /// A budget so large that the sum of the schedule would not fit in 256 bits.
     function testConstructorRefusesAScheduleWhoseSumWouldOverflow() public {
-        vm.expectRevert(PrrpToken.ScheduleTooLarge.selector);
+        vm.expectRevert(CoreToken.ScheduleTooLarge.selector);
         new PrrpToken(address(this), 1 << 254, W, 2, T0, bytes32(0));
-        vm.expectRevert(PrrpToken.ScheduleTooLarge.selector);
+        vm.expectRevert(CoreToken.ScheduleTooLarge.selector);
         new PrrpToken(address(this), type(uint256).max, W, 1, T0, bytes32(0));
         new PrrpToken(address(this), (1 << 254) - 1, W, 2, T0, bytes32(0));
     }

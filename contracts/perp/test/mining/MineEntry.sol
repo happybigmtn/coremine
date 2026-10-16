@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -48,14 +49,14 @@ abstract contract MineEntry is ManyItems {
         bytes[] proofValues;
         uint256[] hints;
         bytes32[] fingerprints;
-        PrrpMine.Proof[] earlier;
+        CoreMine.Proof[] earlier;
     }
 
     /// Epoch 2 with the history the file fixes and every one of its claims verified, and epoch
     /// 3 in its work window with the file's seed. `section` is `short` or `full`; `earlier` are
     /// the proofs of the fixture the section names, as many as the section has commitments,
     /// each already made out with `EARLIER_TIP` and the payee `_payeeOf(i)`.
-    function _reachEpochThree(string memory section, uint256 squarings, uint256 rounds, PrrpMine.Proof[] memory earlier)
+    function _reachEpochThree(string memory section, uint256 squarings, uint256 rounds, CoreMine.Proof[] memory earlier)
         internal
         returns (Later memory later)
     {
@@ -100,7 +101,7 @@ abstract contract MineEntry is ManyItems {
     function _later(Later memory later, uint256 index, uint256 tip, address payee)
         internal
         view
-        returns (PrrpMine.Proof memory proof, bytes32 commitment)
+        returns (CoreMine.Proof memory proof, bytes32 commitment)
     {
         proof = _submission(
             later.recipients[index], later.results[index], later.proofValues[index], later.hints[index], tip, payee
@@ -112,21 +113,21 @@ abstract contract MineEntry is ManyItems {
 
     /// The proof part of a call that carries no proof, and the commitment part of one that
     /// carries no commitment: epoch zero.
-    function _noProof() internal pure returns (PrrpMine.Proof memory proof) {}
+    function _noProof() internal pure returns (CoreMine.Proof memory proof) {}
 
-    function _noCommitment() internal pure returns (PrrpMine.Commitment memory commitment) {}
+    function _noCommitment() internal pure returns (CoreMine.Commitment memory commitment) {}
 
-    function _noCollections() internal pure returns (PrrpMine.Collection[] memory) {
-        return new PrrpMine.Collection[](0);
+    function _noCollections() internal pure returns (CoreMine.Collection[] memory) {
+        return new CoreMine.Collection[](0);
     }
 
     function _oneCollection(uint256 number, address recipient)
         internal
         pure
-        returns (PrrpMine.Collection[] memory items)
+        returns (CoreMine.Collection[] memory items)
     {
-        items = new PrrpMine.Collection[](1);
-        items[0] = PrrpMine.Collection(number, recipient);
+        items = new CoreMine.Collection[](1);
+        items[0] = CoreMine.Collection(number, recipient);
     }
 
     /// What one `mine` call left in the events: for each collection, for the proof and for the
@@ -144,12 +145,12 @@ abstract contract MineEntry is ManyItems {
 
     /// Send `mine` from `SENDER` with `gasGiven` (all of it when zero).
     function _mine(
-        PrrpMine.Commitment memory commitment,
-        PrrpMine.Proof memory proof,
-        PrrpMine.Collection[] memory items,
+        CoreMine.Commitment memory commitment,
+        CoreMine.Proof memory proof,
+        CoreMine.Collection[] memory items,
         uint256 gasGiven
     ) internal returns (Parts memory parts) {
-        bytes memory call_ = abi.encodeCall(PrrpMine.mine, (commitment, proof, items));
+        bytes memory call_ = abi.encodeCall(CoreMine.mine, (commitment, proof, items));
         miningVm.recordLogs();
         vm.prank(SENDER);
         if (gasGiven == 0) (parts.succeeded,) = address(mine).call(call_);
@@ -215,8 +216,8 @@ abstract contract MineEntry is ManyItems {
     }
 
     /// The four claims of epoch 2 of the `short` history, as submissions.
-    function _shortEarlier(Short memory short) internal view returns (PrrpMine.Proof[] memory earlier) {
-        earlier = new PrrpMine.Proof[](4);
+    function _shortEarlier(Short memory short) internal view returns (CoreMine.Proof[] memory earlier) {
+        earlier = new CoreMine.Proof[](4);
         for (uint256 i = 0; i < 4; i++) {
             earlier[i] = _submission(
                 short.recipients[i], short.results[i], short.one, short.hints[i], EARLIER_TIP, _payeeOf(i)

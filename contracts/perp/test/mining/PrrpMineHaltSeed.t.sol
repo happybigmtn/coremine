@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -76,7 +77,7 @@ contract PrrpMineHaltSeedTest is HostileChain {
         _nextBlock(LAST_BEFORE_HALT);
         miningVm.setBlockhash(miningVm.getBlockNumber(), before);
         _nextBlock(FIRST_AFTER_HALT);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final, "epoch 2 ended during the halt");
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final, "epoch 2 ended during the halt");
         return miningVm.getBlockNumber();
     }
 
@@ -94,8 +95,8 @@ contract PrrpMineHaltSeedTest is HostileChain {
 
     function testAfterAHaltTheNextEpochStartsInTheFirstBlockAndItsWorkWindowIsCountedFromThatBlock() public {
         uint256 firstAfter = _haltAcrossTheCommitmentDeadline(BEFORE_P);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
-        PrrpMine.Epoch memory third = mine.epoch(3);
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
+        CoreMine.Epoch memory third = mine.epoch(3);
         require(third.startBlock == firstAfter && third.start == 1_090_100, "in the first block after the halt");
         require(third.commitDeadline == 1_093_700, "an hour of work from that block's own time");
         require(third.prevSeed == SEED_TWO, "chained on the seed of epoch 2");
@@ -103,7 +104,7 @@ contract PrrpMineHaltSeedTest is HostileChain {
 
     function testAfterAHaltTheSeedChangesWhenOnlyTheHashOfTheStartingBlockChanges() public {
         _haltAcrossTheCommitmentDeadline(BEFORE_P);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
         uint256 state = miningVm.snapshotState();
         bytes32 withX = _seedInTheNextBlock(HASH_X);
         miningVm.revertToState(state);
@@ -117,12 +118,12 @@ contract PrrpMineHaltSeedTest is HostileChain {
     function testAfterAHaltTheSeedDoesNotDependOnTheHashThatWasPublicDuringTheHalt() public {
         uint256 state = miningVm.snapshotState();
         _haltAcrossTheCommitmentDeadline(BEFORE_P);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
         bytes32 afterP = _seedInTheNextBlock(HASH_X);
 
         miningVm.revertToState(state);
         _haltAcrossTheCommitmentDeadline(BEFORE_Q);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
         bytes32 afterQ = _seedInTheNextBlock(HASH_X);
 
         require(afterP == afterQ, "the same seed whatever the hash of the block before the start");
@@ -131,19 +132,19 @@ contract PrrpMineHaltSeedTest is HostileChain {
 
     function testASeedFixInTheStartingBlockIsRefused() public {
         _haltAcrossTheCommitmentDeadline(BEFORE_P);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
 
         // The same block. The hash of the block before it can be read, and nothing is made of it.
-        require(mine.advance() == PrrpMine.Step.Nothing, "a second advance in the starting block does nothing");
+        require(mine.advance() == CoreMine.Step.Nothing, "a second advance in the starting block does nothing");
         require(mine.epoch(3).seed == bytes32(0) && mine.seededCount() == 2, "epoch 3 has no seed");
-        require(mine.stateOf(3) == PrrpMine.State.SeedPending, "and waits for one");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 3));
+        require(mine.stateOf(3) == CoreMine.State.SeedPending, "and waits for one");
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 3));
         mine.recordCommitment(3, VALUE_A);
         require(mine.epoch(3).seed == bytes32(0), "a commitment in the starting block fixes no seed either");
 
         miningVm.setBlockhash(mine.epoch(3).startBlock, HASH_X);
         _nextBlock(miningVm.getBlockTimestamp());
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the seed in the block after the start");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the seed in the block after the start");
         require(mine.epoch(3).seed == SEED_THREE_X, "from the hash of the starting block");
     }
 
@@ -155,7 +156,7 @@ contract PrrpMineHaltSeedTest is HostileChain {
     /// 3's starting block, public for the whole halt, changes nothing.
     function testAHaltBetweenAStartAndItsSeedFixLeavesTheEpochVoidAndTheNextSeedFromItsOwnStartingBlock() public {
         _nextBlock(START_TWO + HOUR);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 3");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 3");
         uint256 startOfThree = miningVm.getBlockNumber();
         uint256 state = miningVm.snapshotState();
 
@@ -165,9 +166,9 @@ contract PrrpMineHaltSeedTest is HostileChain {
             miningVm.setBlockhash(startOfThree, duringTheHalt[i]);
             _nextBlock(START_TWO + HOUR + 86_400);
             require(mine.layerBlockHash(startOfThree) == duringTheHalt[i], "the starting block's hash is readable");
-            require(mine.stateOf(3) == PrrpMine.State.Void, "void: its commitment deadline passed during the halt");
+            require(mine.stateOf(3) == CoreMine.State.Void, "void: its commitment deadline passed during the halt");
 
-            require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 4, "advance starts epoch 4");
+            require(mine.advance() == CoreMine.Step.StartEpoch && mine.latestEpoch() == 4, "advance starts epoch 4");
             require(mine.epoch(3).seed == bytes32(0) && mine.seededCount() == 2, "the void epoch has no seed");
             require(mine.epoch(4).startBlock == startOfThree + 1, "epoch 4 starts in the first block after the halt");
             uint256 started = miningVm.snapshotState();

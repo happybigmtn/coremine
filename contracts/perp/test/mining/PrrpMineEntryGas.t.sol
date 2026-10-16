@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -98,8 +99,8 @@ contract PrrpMineEntryGasTest is MineEntry {
     uint256[9] used;
     uint256[9] leastLimits;
     address[] claimants;
-    PrrpMine.Proof bare;
-    PrrpMine.Proof dearest;
+    CoreMine.Proof bare;
+    CoreMine.Proof dearest;
 
     function setUp() public {
         _readVectors();
@@ -261,7 +262,7 @@ contract PrrpMineEntryGasTest is MineEntry {
         bytes[] memory results = shortProofsVm.parseJsonBytesArray(file, ".y");
         bytes[] memory proofValues = shortProofsVm.parseJsonBytesArray(file, ".pi");
         uint256[] memory hints = shortProofsVm.parseJsonUintArray(file, ".hints");
-        PrrpMine.Proof[] memory earlier = new PrrpMine.Proof[](CLAIMS);
+        CoreMine.Proof[] memory earlier = new CoreMine.Proof[](CLAIMS);
         for (uint256 i = 0; i < CLAIMS; i++) {
             earlier[i] = _submission(recipients[i], results[i], proofValues[i], hints[i], EARLIER_TIP, _payeeOf(i));
             claimants.push(recipients[i]);
@@ -314,7 +315,7 @@ contract PrrpMineEntryGasTest is MineEntry {
             _startAndFixSeed(HASH_FOUR);
             return;
         }
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 4 starts");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 4 starts");
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_FOUR);
         vm.roll(miningVm.getBlockNumber() + 1);
     }
@@ -327,24 +328,24 @@ contract PrrpMineEntryGasTest is MineEntry {
         internal
         returns (bool complete, uint256 gasUsed)
     {
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](composition.collections);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](composition.collections);
         for (uint256 i = 0; i < items.length; i++) {
-            items[i] = PrrpMine.Collection(EPOCH, claimants[i]);
+            items[i] = CoreMine.Collection(EPOCH, claimants[i]);
         }
-        PrrpMine.Proof memory proof = composition.dearestProof ? dearest : bare;
-        PrrpMine.Commitment memory commitment;
-        if (composition.commitment) commitment = PrrpMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
-        bytes memory call_ = abi.encodeCall(PrrpMine.mine, (commitment, proof, items));
+        CoreMine.Proof memory proof = composition.dearestProof ? dearest : bare;
+        CoreMine.Commitment memory commitment;
+        if (composition.commitment) commitment = CoreMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
+        bytes memory call_ = abi.encodeCall(CoreMine.mine, (commitment, proof, items));
         bool succeeded;
         vm.prank(SENDER);
         if (gasLimit == 0) (succeeded,) = address(mine).call(call_);
         else (succeeded,) = address(mine).call{gas: gasLimit}(call_);
         gasUsed = gasVm.lastFrameGas().gasTotalUsed;
         if (!succeeded) return (false, gasUsed);
-        (PrrpMine.ClaimState state,, address paidTo) = mine.claim(PROVEN, proof.recipient);
-        complete = token.totalSupply() == composition.collections * REWARD && state == PrrpMine.ClaimState.Verified
+        (CoreMine.ClaimState state,, address paidTo) = mine.claim(PROVEN, proof.recipient);
+        complete = token.totalSupply() == composition.collections * REWARD && state == CoreMine.ClaimState.Verified
             && paidTo == (composition.dearestProof ? SENDER : address(0)) && mine.latestEpoch() == LATEST
-            && (mine.stateOf(LATEST) == PrrpMine.State.WorkWindow) == (composition.carried != Carried.Start)
+            && (mine.stateOf(LATEST) == CoreMine.State.WorkWindow) == (composition.carried != Carried.Start)
             && mine.commitmentRecorded(LATEST, commitment.commitment)
                 == (composition.commitment && composition.carried != Carried.Start);
     }

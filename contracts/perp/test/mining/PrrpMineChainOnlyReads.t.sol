@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -90,7 +91,7 @@ abstract contract ClaimsHistory is CollectionMine {
             }
             if (number < 2) continue;
             for (uint256 i = h.firstClaim[number - 2]; i < h.firstClaim[number - 1]; i++) {
-                PrrpMine.Proof memory proof;
+                CoreMine.Proof memory proof;
                 proof.number = number - 1;
                 proof.recipient = h.recipients[i];
                 proof.result = h.results[i];
@@ -286,11 +287,11 @@ contract PrrpMineChainOnlyReadsTest is ClaimsHistory {
 
     /// Every entry a client reads when it walks `recipient`'s claims from epoch 1 in pages of
     /// `size` entries, one after the other, until a page comes back shorter than it asked for.
-    function _walk(address recipient, uint256 size) private view returns (PrrpMine.Claim[] memory all) {
-        all = new PrrpMine.Claim[](mine.latestEpoch() + 1);
+    function _walk(address recipient, uint256 size) private view returns (CoreMine.Claim[] memory all) {
+        all = new CoreMine.Claim[](mine.latestEpoch() + 1);
         uint256 count;
         while (true) {
-            PrrpMine.Claim[] memory page = mine.claims(recipient, 1 + count, size);
+            CoreMine.Claim[] memory page = mine.claims(recipient, 1 + count, size);
             require(page.length <= size, "a page is no longer than was asked for");
             for (uint256 i = 0; i < page.length; i++) {
                 all[count++] = page[i];
@@ -317,7 +318,7 @@ contract PrrpMineChainOnlyReadsTest is ClaimsHistory {
 
         uint256[4] memory sizes = [uint256(1), 7, 53, 100];
         for (uint256 s = 0; s < sizes.length; s++) {
-            PrrpMine.Claim[] memory all = _walk(watched, sizes[s]);
+            CoreMine.Claim[] memory all = _walk(watched, sizes[s]);
             require(all.length == 106, "one entry for each epoch, and no more");
             for (uint256 i = 0; i < all.length; i++) {
                 require(uint256(all[i].state) == states[i], "the state of the claim of epoch i + 1");
@@ -328,14 +329,14 @@ contract PrrpMineChainOnlyReadsTest is ClaimsHistory {
         // The file's entries by hand, one of each kind. Epoch 3: collected, an open tip, stored
         // for the sender of the proof. Epoch 4: the recipient is its own payee. Epoch 7: no
         // claim. Epoch 22: verified and never collected, a tip of one PRRP for the named payee.
-        PrrpMine.Claim[] memory few = mine.claims(watched, 3, 2);
+        CoreMine.Claim[] memory few = mine.claims(watched, 3, 2);
         require(few.length == 2, "two entries were asked for");
-        require(few[0].state == PrrpMine.ClaimState.Collected && few[0].tip == 1e18 && few[0].paidTo == RELAYER, "3");
-        require(few[1].state == PrrpMine.ClaimState.Collected && few[1].tip == 1e18 && few[1].paidTo == watched, "4");
+        require(few[0].state == CoreMine.ClaimState.Collected && few[0].tip == 1e18 && few[0].paidTo == RELAYER, "3");
+        require(few[1].state == CoreMine.ClaimState.Collected && few[1].tip == 1e18 && few[1].paidTo == watched, "4");
         few = mine.claims(watched, 7, 1);
-        require(few[0].state == PrrpMine.ClaimState.None && few[0].tip == 0 && few[0].paidTo == address(0), "7");
+        require(few[0].state == CoreMine.ClaimState.None && few[0].tip == 0 && few[0].paidTo == address(0), "7");
         few = mine.claims(watched, 22, 1);
-        require(few[0].state == PrrpMine.ClaimState.Verified && few[0].tip == 1e18 && few[0].paidTo == payee, "22");
+        require(few[0].state == CoreMine.ClaimState.Verified && few[0].tip == 1e18 && few[0].paidTo == payee, "22");
     }
 
     event log_named_uint(string key, uint256 val);
@@ -355,21 +356,21 @@ contract PrrpMineChainOnlyReadsTest is ClaimsHistory {
         _replay(h, h.hashes.length);
         require(mine.MAX_CLAIMS_PAGE() == 100, "the compiled number of entries");
 
-        PrrpMine.Claim[] memory page = mine.claims(steady, 1, 106);
+        CoreMine.Claim[] memory page = mine.claims(steady, 1, 106);
         require(page.length == 100, "106 entries asked for, 100 returned");
         require(mine.claims(steady, 1, type(uint256).max).length == 100, "and 100 for any larger number");
         uint256 steadyTip = vm.parseJsonUint(file, ".steady_tip");
         require(steadyTip == 0.5e18, "the file's tip of half a PRRP");
         for (uint256 i = 0; i < page.length; i++) {
-            require(page[i].state == PrrpMine.ClaimState.Collected, "every entry is a collected claim");
+            require(page[i].state == CoreMine.ClaimState.Collected, "every entry is a collected claim");
             require(page[i].tip == steadyTip && page[i].paidTo == payee, "with its tip and its payee");
         }
         // The next page begins where this one ended: epochs 101 to 104 with claims, 105 and 106,
         // which hold none, and nothing after the latest epoch.
         page = mine.claims(steady, 101, 100);
         require(page.length == 6, "the rest of the history");
-        require(page[3].state == PrrpMine.ClaimState.Collected && page[3].tip == steadyTip, "epoch 104");
-        require(page[4].state == PrrpMine.ClaimState.None && page[5].state == PrrpMine.ClaimState.None, "105, 106");
+        require(page[3].state == CoreMine.ClaimState.Collected && page[3].tip == steadyTip, "epoch 104");
+        require(page[4].state == CoreMine.ClaimState.None && page[5].state == CoreMine.ClaimState.None, "105, 106");
         require(mine.claims(steady, 107, 100).length == 0, "nothing after the latest epoch");
         require(mine.claims(steady, type(uint256).max, type(uint256).max).length == 0, "however far after");
         require(mine.claims(steady, 1, 0).length == 0, "and nothing when nothing is asked for");

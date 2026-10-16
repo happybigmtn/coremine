@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -44,7 +45,7 @@ contract PrrpMineEntryTest is MineEntry {
     /// of epoch 4 is due and has not happened.
     function _reachTheProofWindowOfEpochThree(uint256 index, uint256 tip, address payee)
         internal
-        returns (PrrpMine.Proof memory proof)
+        returns (CoreMine.Proof memory proof)
     {
         bytes32 commitment;
         (proof, commitment) = _later(later, index, tip, payee);
@@ -56,37 +57,37 @@ contract PrrpMineEntryTest is MineEntry {
     /// The same, then epoch 4 started and seeded: it is in its work window.
     function _threeEpochsSideBySide(uint256 index, uint256 tip, address payee)
         internal
-        returns (PrrpMine.Proof memory proof)
+        returns (CoreMine.Proof memory proof)
     {
         proof = _reachTheProofWindowOfEpochThree(index, tip, payee);
         _startAndFixSeed(HASH_FOUR);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final, "epoch 2 is final");
-        require(mine.stateOf(PROVEN) == PrrpMine.State.ProofWindow, "epoch 3 is in its proof window");
-        require(mine.stateOf(LATEST) == PrrpMine.State.WorkWindow, "epoch 4 is in its work window");
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final, "epoch 2 is final");
+        require(mine.stateOf(PROVEN) == CoreMine.State.ProofWindow, "epoch 3 is in its proof window");
+        require(mine.stateOf(LATEST) == CoreMine.State.WorkWindow, "epoch 4 is in its work window");
     }
 
-    function _aCommitmentForEpochFour() internal pure returns (PrrpMine.Commitment memory) {
-        return PrrpMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
+    function _aCommitmentForEpochFour() internal pure returns (CoreMine.Commitment memory) {
+        return CoreMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
     }
 
     /// The file's first proof for epoch 3 with no tip and no payee.
-    function _firstLater() internal view returns (PrrpMine.Proof memory proof) {
+    function _firstLater() internal view returns (CoreMine.Proof memory proof) {
         (proof,) = _later(later, 0, 0, address(0));
     }
 
     function _paidOfEpochTwo(uint256 i) internal view returns (bool) {
         return token.balanceOf(later.earlier[i].recipient) == TO_RECIPIENT_OF_FOUR
             && token.balanceOf(_payeeOf(i)) == EARLIER_TIP
-            && _stateOfClaim(EPOCH, later.earlier[i].recipient) == PrrpMine.ClaimState.Collected;
+            && _stateOfClaim(EPOCH, later.earlier[i].recipient) == CoreMine.ClaimState.Collected;
     }
 
     function _unpaidOfEpochTwo(uint256 i) internal view returns (bool) {
         return token.balanceOf(later.earlier[i].recipient) == 0 && token.balanceOf(_payeeOf(i)) == 0
-            && _stateOfClaim(EPOCH, later.earlier[i].recipient) == PrrpMine.ClaimState.Verified;
+            && _stateOfClaim(EPOCH, later.earlier[i].recipient) == CoreMine.ClaimState.Verified;
     }
 
     function _verifiedInEpochThree(address recipient) internal view returns (bool) {
-        return _stateOfClaim(PROVEN, recipient) == PrrpMine.ClaimState.Verified;
+        return _stateOfClaim(PROVEN, recipient) == CoreMine.ClaimState.Verified;
     }
 
     // ------------------------------------------------------------------ all three parts
@@ -94,8 +95,8 @@ contract PrrpMineEntryTest is MineEntry {
     /// One call near the end of the work window of the latest epoch, 4: a collection for epoch
     /// 2, a proof for epoch 3 and a commitment for epoch 4. All three complete.
     function testOneCallCollectsForAnOlderEpochProvesForThePreviousOneAndCommitsForTheLatest() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
 
         Parts memory parts = _mine(commitment, proof, _oneCollection(EPOCH, later.earlier[0].recipient), 0);
 
@@ -113,9 +114,9 @@ contract PrrpMineEntryTest is MineEntry {
     /// The same call with each part left out in turn: the other two complete, and the part left
     /// out is neither run nor reported. Then each part by itself.
     function testWithEachPartOmittedInTurnTheOthersComplete() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
-        PrrpMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
         bytes32 digest = mine.epoch(LATEST).digest;
 
         uint256 state = miningVm.snapshotState();
@@ -162,8 +163,8 @@ contract PrrpMineEntryTest is MineEntry {
     /// The order of the call, read from the mine's events: advance, here the seed fix of epoch
     /// 4; then the collection; then the proof; then the commitment.
     function testThePartsRunInOrderAdvanceThenCollectionsThenTheProofThenTheCommitment() public {
-        PrrpMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 4 starts");
+        CoreMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 4 starts");
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_FOUR);
         vm.roll(miningVm.getBlockNumber() + 1);
 
@@ -195,23 +196,23 @@ contract PrrpMineEntryTest is MineEntry {
     /// Collections that cannot be paid, between two that can: each is skipped for the reason a
     /// single `collect` refuses it for, and the others, the proof and the commitment stand.
     function testAFailingCollectionIsSkippedWithItsReasonAndEveryOtherPartStands() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
         vm.prank(COLLECTOR);
         mine.collect(EPOCH, later.earlier[1].recipient);
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](5);
-        items[0] = PrrpMine.Collection(EPOCH, STRANGER);
-        items[1] = PrrpMine.Collection(EPOCH, later.earlier[0].recipient);
-        items[2] = PrrpMine.Collection(EPOCH, later.earlier[1].recipient);
-        items[3] = PrrpMine.Collection(PROVEN, proof.recipient);
-        items[4] = PrrpMine.Collection(EPOCH, later.earlier[2].recipient);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](5);
+        items[0] = CoreMine.Collection(EPOCH, STRANGER);
+        items[1] = CoreMine.Collection(EPOCH, later.earlier[0].recipient);
+        items[2] = CoreMine.Collection(EPOCH, later.earlier[1].recipient);
+        items[3] = CoreMine.Collection(PROVEN, proof.recipient);
+        items[4] = CoreMine.Collection(EPOCH, later.earlier[2].recipient);
 
         Parts memory parts = _mine(commitment, proof, items, 0);
 
         require(parts.succeeded, "the call succeeds");
-        require(_isSkippedFor(parts.collections[0], PrrpMine.NoVerifiedClaim.selector), "no verified claim");
-        require(_isSkippedFor(parts.collections[2], PrrpMine.AlreadyCollected.selector), "collected before");
-        require(_isSkippedFor(parts.collections[3], PrrpMine.EpochNotFinal.selector), "an epoch not yet final");
+        require(_isSkippedFor(parts.collections[0], CoreMine.NoVerifiedClaim.selector), "no verified claim");
+        require(_isSkippedFor(parts.collections[2], CoreMine.AlreadyCollected.selector), "collected before");
+        require(_isSkippedFor(parts.collections[3], CoreMine.EpochNotFinal.selector), "an epoch not yet final");
         require(_isDone(parts.collections[1]) && _paidOfEpochTwo(0), "the first good collection is paid");
         require(_isDone(parts.collections[4]) && _paidOfEpochTwo(2), "and the last");
         require(token.totalSupply() == 3 * REWARD_OF_FOUR, "the one collected before and these two");
@@ -225,24 +226,24 @@ contract PrrpMineEntryTest is MineEntry {
     /// A proof that fails, in three ways: its collection and its commitment complete as they do
     /// beside a good proof, and the proof is skipped for the reason a single `prove` gives.
     function testAFailingProofIsSkippedWithItsReasonAndTheCollectionAndTheCommitmentStand() public {
-        PrrpMine.Proof memory good = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
-        PrrpMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
+        CoreMine.Proof memory good = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
 
         for (uint256 way = 0; way < 3; way++) {
             uint256 state = miningVm.snapshotState();
-            PrrpMine.Proof memory proof = _firstLater();
+            CoreMine.Proof memory proof = _firstLater();
             bytes4 reason;
             uint256 verified;
             if (way == 0) {
                 proof.proofValue = _two();
-                reason = PrrpMine.ProofEquationNotSatisfied.selector;
+                reason = CoreMine.ProofEquationNotSatisfied.selector;
             } else if (way == 1) {
                 proof.result = new bytes(255);
-                reason = PrrpMine.ResultNot256Bytes.selector;
+                reason = CoreMine.ResultNot256Bytes.selector;
             } else {
                 mine.prove(good);
-                reason = PrrpMine.ClaimAlreadyVerified.selector;
+                reason = CoreMine.ClaimAlreadyVerified.selector;
                 verified = 1;
             }
             Parts memory parts = _mine(commitment, proof, items, 0);
@@ -263,16 +264,16 @@ contract PrrpMineEntryTest is MineEntry {
     /// not started: the collection and the proof complete, and the commitment is skipped for
     /// the reason a single `recordCommitment` gives.
     function testARefusedCommitmentIsSkippedWithItsReasonAndTheCollectionAndTheProofStand() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
         bytes32 value = keccak256("a commitment that is refused");
 
         uint256[2] memory epochs = [PROVEN, 9];
-        bytes4[2] memory reasons = [PrrpMine.WorkWindowClosed.selector, PrrpMine.EpochNotStarted.selector];
+        bytes4[2] memory reasons = [CoreMine.WorkWindowClosed.selector, CoreMine.EpochNotStarted.selector];
         for (uint256 way = 0; way < 2; way++) {
             uint256 state = miningVm.snapshotState();
             bytes32 digest = mine.epoch(epochs[way]).digest;
-            Parts memory parts = _mine(PrrpMine.Commitment(epochs[way], value), proof, items, 0);
+            Parts memory parts = _mine(CoreMine.Commitment(epochs[way], value), proof, items, 0);
             require(parts.succeeded, "the call succeeds though its commitment is refused");
             require(_isSkippedFor(parts.commitment, reasons[way]), "the commitment is skipped, with the reason");
             require(!mine.commitmentRecorded(epochs[way], value), "and is not recorded");
@@ -288,7 +289,7 @@ contract PrrpMineEntryTest is MineEntry {
     /// single `recordCommitment` does: it is not skipped and emits no event.
     function testACommitmentAlreadyRecordedSucceedsAndChangesNothing() public {
         _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
         mine.recordCommitment(LATEST, commitment.commitment);
         bytes32 digest = mine.epoch(LATEST).digest;
 
@@ -301,9 +302,9 @@ contract PrrpMineEntryTest is MineEntry {
     /// can start. It never fails; a part is either done or reported as not started for want of
     /// gas, and a part that was not started leaves the parts before it as they were.
     function testAtAnyGasForTheCallEachPartIsDoneOrReportedAsNotStartedAndTheCallNeverFails() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
-        PrrpMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Collection[] memory items = _oneCollection(EPOCH, later.earlier[0].recipient);
         (uint256 least,) = mine.itemGas();
         uint256 enoughToReport = 3 * mine.itemReserveGas() + 100_000;
         uint256[4] memory seen;
@@ -316,21 +317,21 @@ contract PrrpMineEntryTest is MineEntry {
                 require(_paidOfEpochTwo(0), "a collection reported as paid is paid");
                 done++;
             } else {
-                require(_isSkippedFor(parts.collections[0], PrrpMine.ItemGasBelowMinimum.selector), "not started");
+                require(_isSkippedFor(parts.collections[0], CoreMine.ItemGasBelowMinimum.selector), "not started");
                 require(_unpaidOfEpochTwo(0) && token.totalSupply() == 0, "and nothing is created");
             }
             if (_isDone(parts.proof)) {
                 require(_verifiedInEpochThree(proof.recipient), "a proof reported as verified has its claim");
                 done++;
             } else {
-                require(_isSkippedFor(parts.proof, PrrpMine.ItemGasBelowMinimum.selector), "not started");
+                require(_isSkippedFor(parts.proof, CoreMine.ItemGasBelowMinimum.selector), "not started");
                 require(mine.epoch(PROVEN).count == 0, "and no claim is left");
             }
             if (_isDone(parts.commitment)) {
                 require(mine.commitmentRecorded(LATEST, commitment.commitment), "a commitment reported is recorded");
                 done++;
             } else {
-                require(_isSkippedFor(parts.commitment, PrrpMine.ItemGasBelowMinimum.selector), "not started");
+                require(_isSkippedFor(parts.commitment, CoreMine.ItemGasBelowMinimum.selector), "not started");
                 require(!mine.commitmentRecorded(LATEST, commitment.commitment), "and nothing is recorded");
             }
             seen[done]++;
@@ -345,10 +346,10 @@ contract PrrpMineEntryTest is MineEntry {
     /// sent alone is refused and starts nothing. The same commitment inside `mine` is skipped
     /// for the same reason, and the start of epoch 4 stands, with the collection and the proof.
     function testAsTheFirstCallAfterACommitmentDeadlineItStartsTheNextEpochAndItsCommitmentIsSkipped() public {
-        PrrpMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, LATEST));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, LATEST));
         mine.recordCommitment(LATEST, commitment.commitment);
         require(mine.latestEpoch() == PROVEN, "a refused commitment sent alone starts no epoch");
 
@@ -356,12 +357,12 @@ contract PrrpMineEntryTest is MineEntry {
 
         require(parts.succeeded && parts.epochStarted, "the call starts the next epoch");
         require(mine.latestEpoch() == LATEST, "epoch 4 is the latest");
-        require(mine.stateOf(LATEST) == PrrpMine.State.SeedPending, "and waits for its seed");
+        require(mine.stateOf(LATEST) == CoreMine.State.SeedPending, "and waits for its seed");
         require(mine.epoch(LATEST).start == THREE_PROOFS_OPEN, "started in this call");
         require(_isDone(parts.collections[0]) && _paidOfEpochTwo(0), "the collection is paid");
         require(_isDone(parts.proof) && _verifiedInEpochThree(proof.recipient), "the proof is verified");
         require(
-            _isSkippedFor(parts.commitment, PrrpMine.SeedNotAvailable.selector),
+            _isSkippedFor(parts.commitment, CoreMine.SeedNotAvailable.selector),
             "the commitment is skipped for the new epoch: seed_not_available"
         );
         require(!mine.commitmentRecorded(LATEST, commitment.commitment), "and is not recorded");
@@ -370,16 +371,16 @@ contract PrrpMineEntryTest is MineEntry {
     /// A call whose every part is refused, sent when a start is due, still starts the epoch.
     function testACallWhoseEveryPartIsRefusedStillStartsTheEpoch() public {
         _reachTheProofWindowOfEpochThree(0, 0, address(0));
-        PrrpMine.Proof memory proof = _firstLater();
+        CoreMine.Proof memory proof = _firstLater();
         proof.proofValue = _two();
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
 
         Parts memory parts = _mine(commitment, proof, _oneCollection(EPOCH, STRANGER), 0);
 
         require(parts.succeeded, "the call succeeds");
-        require(_isSkippedFor(parts.collections[0], PrrpMine.NoVerifiedClaim.selector), "the collection is skipped");
-        require(_isSkippedFor(parts.proof, PrrpMine.ProofEquationNotSatisfied.selector), "the proof is skipped");
-        require(_isSkippedFor(parts.commitment, PrrpMine.SeedNotAvailable.selector), "the commitment is skipped");
+        require(_isSkippedFor(parts.collections[0], CoreMine.NoVerifiedClaim.selector), "the collection is skipped");
+        require(_isSkippedFor(parts.proof, CoreMine.ProofEquationNotSatisfied.selector), "the proof is skipped");
+        require(_isSkippedFor(parts.commitment, CoreMine.SeedNotAvailable.selector), "the commitment is skipped");
         require(token.totalSupply() == 0 && mine.epoch(PROVEN).count == 0, "nothing is created or verified");
         require(parts.epochStarted && mine.latestEpoch() == LATEST, "and the start the call carried stands");
     }
@@ -387,16 +388,16 @@ contract PrrpMineEntryTest is MineEntry {
     /// Sent in a block after the start, the call fixes the waiting seed and then records its
     /// commitment for that epoch.
     function testInABlockAfterTheStartItFixesTheWaitingSeedAndItsCommitmentIsRecorded() public {
-        PrrpMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 4 starts");
+        CoreMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 4 starts");
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_FOUR);
         vm.roll(miningVm.getBlockNumber() + 1);
 
         Parts memory parts = _mine(commitment, proof, _oneCollection(EPOCH, later.earlier[0].recipient), 0);
 
         require(parts.succeeded && parts.seedFixed, "the call fixes the seed of epoch 4");
-        require(mine.stateOf(LATEST) == PrrpMine.State.WorkWindow, "whose work window is open");
+        require(mine.stateOf(LATEST) == CoreMine.State.WorkWindow, "whose work window is open");
         require(_isDone(parts.collections[0]) && _isDone(parts.proof), "the collection and the proof complete");
         require(
             _isDone(parts.commitment) && mine.commitmentRecorded(LATEST, commitment.commitment),
@@ -409,9 +410,9 @@ contract PrrpMineEntryTest is MineEntry {
     /// and the commitment for epoch 4, which has no seed, is skipped. Once the hash can be read,
     /// a later call fixes the seed and records the commitment.
     function testWithTheStartingBlocksHashUnreadableTheCollectionAndTheProofStillComplete() public {
-        PrrpMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
-        PrrpMine.Commitment memory commitment = _aCommitmentForEpochFour();
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "epoch 4 starts");
+        CoreMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
+        CoreMine.Commitment memory commitment = _aCommitmentForEpochFour();
+        require(mine.advance() == CoreMine.Step.StartEpoch, "epoch 4 starts");
         uint256 startBlock = miningVm.getBlockNumber();
         miningVm.setBlockhash(startBlock, bytes32(0));
         vm.roll(startBlock + 1);
@@ -420,10 +421,10 @@ contract PrrpMineEntryTest is MineEntry {
 
         require(parts.succeeded, "the call succeeds");
         require(parts.advanceSkipped && !parts.seedFixed, "advance fixed nothing and said so");
-        require(mine.stateOf(LATEST) == PrrpMine.State.SeedPending, "the seed still waits");
+        require(mine.stateOf(LATEST) == CoreMine.State.SeedPending, "the seed still waits");
         require(_isDone(parts.collections[0]) && _paidOfEpochTwo(0), "the collection for epoch 2 is paid");
         require(_isDone(parts.proof) && _verifiedInEpochThree(proof.recipient), "the proof for epoch 3 is verified");
-        require(_isSkippedFor(parts.commitment, PrrpMine.SeedNotAvailable.selector), "the commitment is skipped");
+        require(_isSkippedFor(parts.commitment, CoreMine.SeedNotAvailable.selector), "the commitment is skipped");
 
         miningVm.setBlockhash(startBlock, HASH_FOUR);
         parts = _mine(commitment, _noProof(), _noCollections(), 0);
@@ -437,13 +438,13 @@ contract PrrpMineEntryTest is MineEntry {
     /// collection sent later by someone else creates the tip for that sender and the rest,
     /// 41,659.666666666666666666 PRRP, for the recipient.
     function testAnOpenTipNamedInTheProofPartIsPaidAtTheLaterCollectionToTheSenderOfTheCall() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, address(0));
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, address(0));
 
         Parts memory parts = _mine(_noCommitment(), proof, _noCollections(), 0);
 
         require(parts.succeeded && _isDone(parts.proof), "the proof is verified");
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(PROVEN, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified && tip == 7 ether, "a verified claim with its tip");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(PROVEN, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified && tip == 7 ether, "a verified claim with its tip");
         require(paidTo == SENDER, "the address to pay is the sender of the call, not the mine");
 
         vm.warp(THREE_PROOFS_CLOSED);
@@ -457,7 +458,7 @@ contract PrrpMineEntryTest is MineEntry {
     /// The same, collected inside a later `mine` sent by a third address: the tip still goes to
     /// the address stored with the claim.
     function testTheTipIsPaidToTheStoredAddressWhoeverSendsTheCollectingCall() public {
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, address(0));
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, address(0));
         _mine(_noCommitment(), proof, _noCollections(), 0);
         vm.warp(THREE_PROOFS_CLOSED);
 
@@ -473,7 +474,7 @@ contract PrrpMineEntryTest is MineEntry {
     /// and no payee, the zero address is stored and the recipient is paid the whole reward.
     function testANamedPayeeIsStoredAsNamedAndNoTipStoresTheZeroAddress() public {
         uint256 state = miningVm.snapshotState();
-        PrrpMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, PAYEE);
+        CoreMine.Proof memory proof = _threeEpochsSideBySide(1, 7 ether, PAYEE);
         _mine(_noCommitment(), proof, _noCollections(), 0);
         (, uint256 tip, address paidTo) = mine.claim(PROVEN, proof.recipient);
         require(tip == 7 ether && paidTo == PAYEE, "the named payee");
@@ -497,20 +498,20 @@ contract PrrpMineEntryTest is MineEntry {
     /// The largest number of collections is the chain layer's. A call with one more is refused
     /// as a whole, before advance, so it starts no epoch; a call at the limit is taken.
     function testACallWithOneCollectionOverTheLimitIsRefusedAsAWhole() public {
-        PrrpMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
+        CoreMine.Proof memory proof = _reachTheProofWindowOfEpochThree(0, 0, address(0));
         uint256 limit = mine.maxCollections();
         require(limit != 0, "the HyperEVM layer sets the limit");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, limit + 1, limit));
-        mine.mine(_aCommitmentForEpochFour(), proof, new PrrpMine.Collection[](limit + 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, limit + 1, limit));
+        mine.mine(_aCommitmentForEpochFour(), proof, new CoreMine.Collection[](limit + 1));
         require(mine.latestEpoch() == PROVEN, "a refused call leaves no start behind");
         require(mine.epoch(PROVEN).count == 0, "and no claim");
 
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](limit);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](limit);
         for (uint256 i = 0; i < limit; i++) {
-            items[i] = PrrpMine.Collection(EPOCH, address(uint160(1000 + i)));
+            items[i] = CoreMine.Collection(EPOCH, address(uint160(1000 + i)));
         }
-        items[limit - 1] = PrrpMine.Collection(EPOCH, later.earlier[3].recipient);
+        items[limit - 1] = CoreMine.Collection(EPOCH, later.earlier[3].recipient);
         Parts memory parts = _mine(_noCommitment(), proof, items, 0);
         require(parts.succeeded && parts.collections[0].skipped, "a call at the limit is taken");
         require(_isDone(parts.collections[limit - 1]) && _paidOfEpochTwo(3), "to its last collection");
@@ -520,10 +521,10 @@ contract PrrpMineEntryTest is MineEntry {
     function testTheCommitmentsInnerEntryPointRefusesAnyCallerButTheMineItself() public {
         _threeEpochsSideBySide(0, 0, address(0));
         bytes32 value = keccak256("a commitment for epoch 4");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.OnlyTheMineItself.selector, address(this)));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.OnlyTheMineItself.selector, address(this)));
         mine.commitItem(LATEST, value);
         vm.prank(STRANGER);
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.OnlyTheMineItself.selector, STRANGER));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.OnlyTheMineItself.selector, STRANGER));
         mine.commitItem(LATEST, value);
         require(!mine.commitmentRecorded(LATEST, value), "nothing was recorded");
     }

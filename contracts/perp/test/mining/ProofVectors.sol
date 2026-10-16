@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -114,7 +115,7 @@ abstract contract ProofVectors {
         }
     }
 
-    function _authorize(PrrpMine.Proof memory proof) internal view {
+    function _authorize(CoreMine.Proof memory proof) internal view {
         uint256 key = _recipientKeys[proof.recipient];
         if (proof.tip == 0 || key == 0) return;
         // No call to the mine here: preparing an argument must not consume a one-shot prank
@@ -155,11 +156,11 @@ abstract contract ProofVectors {
     }
 
     function _startAndFixSeed(bytes32 startingBlockHash) internal returns (uint256 number) {
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts the next epoch");
         number = mine.latestEpoch();
         miningVm.setBlockhash(miningVm.getBlockNumber(), startingBlockHash);
         vm.roll(miningVm.getBlockNumber() + 1);
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the waiting seed");
     }
 
     // ------------------------------------------------------------------ the published submissions
@@ -170,7 +171,7 @@ abstract contract ProofVectors {
 
     /// Entry `index` of `proofs` in `tip-vectors.json` as a submission for epoch 2, with its tip,
     /// its payee and its membership.
-    function _published(uint256 index) internal view returns (PrrpMine.Proof memory proof) {
+    function _published(uint256 index) internal view returns (CoreMine.Proof memory proof) {
         proof.number = EPOCH;
         proof.recipient = proofVm.parseJsonAddress(tips, _at("proofs", index, ".recipient"));
         proof.result = vm.parseJsonBytes(tips, _at("proofs", index, ".y"));
@@ -191,7 +192,7 @@ abstract contract ProofVectors {
     /// Entry `index` of `accepted` in `vectors.json` as a submission for epoch 2. That file names
     /// no tip and no payee: the submission has a tip of zero and the zero address. Its membership
     /// is the file's, which is over work fingerprints.
-    function _firstAccepted(uint256 index) internal view returns (PrrpMine.Proof memory proof) {
+    function _firstAccepted(uint256 index) internal view returns (CoreMine.Proof memory proof) {
         proof.number = EPOCH;
         proof.recipient = proofVm.parseJsonAddress(first, _at("accepted", index, ".recipient"));
         proof.result = vm.parseJsonBytes(first, _at("accepted", index, ".result.y"));
@@ -200,7 +201,7 @@ abstract contract ProofVectors {
         _readMembership(proof, first, _at("accepted", index, ".membership"));
     }
 
-    function _readMembership(PrrpMine.Proof memory proof, string memory file, string memory at) private pure {
+    function _readMembership(CoreMine.Proof memory proof, string memory file, string memory at) private pure {
         string memory kind = vm.parseJsonString(file, string.concat(at, ".kind"));
         if (keccak256(bytes(kind)) != keccak256("root")) return;
         proof.underRoot = true;
@@ -213,7 +214,7 @@ abstract contract ProofVectors {
     /// it is refused for the reason the file gives, with nothing recorded. Returns that reason
     /// as the mine's refusal.
     function _firstRefused(uint256 index) internal returns (bytes4 reason) {
-        PrrpMine.Proof memory proof;
+        CoreMine.Proof memory proof;
         proof.number = EPOCH;
         proof.recipient = proofVm.parseJsonAddress(first, _at("refused", index, ".recipient"));
         proof.result = vm.parseJsonBytes(first, _at("refused", index, ".y"));
@@ -226,41 +227,41 @@ abstract contract ProofVectors {
     /// The mine's refusal for a reason as the reference model names it.
     function _refusalNamed(string memory name) internal pure returns (bytes4) {
         bytes32 reason = keccak256(bytes(name));
-        if (reason == keccak256("tip_above_maximum")) return PrrpMine.TipAboveMaximum.selector;
-        if (reason == keccak256("result_length")) return PrrpMine.ResultNot256Bytes.selector;
-        if (reason == keccak256("proof_length")) return PrrpMine.ProofValueNot256Bytes.selector;
-        if (reason == keccak256("result_out_of_range")) return PrrpMine.ResultOutOfRange.selector;
-        if (reason == keccak256("proof_out_of_range")) return PrrpMine.ProofValueOutOfRange.selector;
-        if (reason == keccak256("commitment_not_recorded")) return PrrpMine.CommitmentMissing.selector;
-        if (reason == keccak256("root_not_recorded")) return PrrpMine.CommitmentMissing.selector;
-        if (reason == keccak256("path_does_not_reach_root")) return PrrpMine.CommitmentMissing.selector;
-        if (reason == keccak256("candidate_not_prime")) return PrrpMine.CandidateNotPrime.selector;
-        if (reason == keccak256("equation_not_satisfied")) return PrrpMine.ProofEquationNotSatisfied.selector;
+        if (reason == keccak256("tip_above_maximum")) return CoreMine.TipAboveMaximum.selector;
+        if (reason == keccak256("result_length")) return CoreMine.ResultNot256Bytes.selector;
+        if (reason == keccak256("proof_length")) return CoreMine.ProofValueNot256Bytes.selector;
+        if (reason == keccak256("result_out_of_range")) return CoreMine.ResultOutOfRange.selector;
+        if (reason == keccak256("proof_out_of_range")) return CoreMine.ProofValueOutOfRange.selector;
+        if (reason == keccak256("commitment_not_recorded")) return CoreMine.CommitmentMissing.selector;
+        if (reason == keccak256("root_not_recorded")) return CoreMine.CommitmentMissing.selector;
+        if (reason == keccak256("path_does_not_reach_root")) return CoreMine.CommitmentMissing.selector;
+        if (reason == keccak256("candidate_not_prime")) return CoreMine.CandidateNotPrime.selector;
+        if (reason == keccak256("equation_not_satisfied")) return CoreMine.ProofEquationNotSatisfied.selector;
         revert(string.concat("a reason this test does not know: ", name));
     }
 
     // ------------------------------------------------------------------ what a proof left behind
 
     function _verified(address recipient) internal view returns (bool) {
-        (PrrpMine.ClaimState state,,) = mine.claim(EPOCH, recipient);
-        return state == PrrpMine.ClaimState.Verified;
+        (CoreMine.ClaimState state,,) = mine.claim(EPOCH, recipient);
+        return state == CoreMine.ClaimState.Verified;
     }
 
     /// Send `proof` and return the selector of its refusal; zero when it is not refused.
-    function _refusal(PrrpMine.Proof memory proof) internal returns (bytes4 selector) {
-        (bool accepted, bytes memory reply) = address(mine).call(abi.encodeCall(PrrpMine.prove, (proof)));
+    function _refusal(CoreMine.Proof memory proof) internal returns (bytes4 selector) {
+        (bool accepted, bytes memory reply) = address(mine).call(abi.encodeCall(CoreMine.prove, (proof)));
         if (accepted) return bytes4(0);
         require(reply.length >= 4, "a refusal names its reason");
         return bytes4(reply);
     }
 
     /// `proof` is refused for `reason`, and nothing is recorded: no claim, no count, no epoch.
-    function _refusedWithNothingRecorded(PrrpMine.Proof memory proof, bytes4 reason, string memory label) internal {
+    function _refusedWithNothingRecorded(CoreMine.Proof memory proof, bytes4 reason, string memory label) internal {
         uint256 count = mine.epoch(proof.number).count;
         uint256 latest = mine.latestEpoch();
         require(_refusal(proof) == reason, label);
-        (PrrpMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(proof.number, proof.recipient);
-        require(state == PrrpMine.ClaimState.None && tip == 0 && paidTo == address(0), "no claim is recorded");
+        (CoreMine.ClaimState state, uint256 tip, address paidTo) = mine.claim(proof.number, proof.recipient);
+        require(state == CoreMine.ClaimState.None && tip == 0 && paidTo == address(0), "no claim is recorded");
         require(mine.epoch(proof.number).count == count, "the count of verified claims is unchanged");
         require(mine.latestEpoch() == latest, "and the refused call left no epoch behind");
     }

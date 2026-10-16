@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -61,21 +62,21 @@ contract PrrpMineEntryReserveTest is MineEntry {
 
     function testACollectionThatUsesAllItsGasLeavesEnoughToReportTheProofAndTheCommitmentAtAnyGas() public {
         require(mine.itemReserveGas() == 7_000, "the small reserve of this test's layer");
-        (PrrpMine.Proof memory proof,) = _later(later, 0, 0, address(0));
+        (CoreMine.Proof memory proof,) = _later(later, 0, 0, address(0));
         proof.underRoot = true;
         proof.position = (1 << 24) - 1;
         proof.path = new bytes32[](24);
         vm.warp(THREE_PROOFS_OPEN);
         _startAndFixSeed(HASH_FOUR);
-        PrrpMine.Commitment memory commitment = PrrpMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
+        CoreMine.Commitment memory commitment = CoreMine.Commitment(LATEST, keccak256("a commitment for epoch 4"));
 
         vm.etch(address(token), address(new TokenThatFailsForOneAddress()).code);
         TokenThatFailsForOneAddress standIn = TokenThatFailsForOneAddress(address(token));
         address burns = later.earlier[1].recipient;
         standIn.failFor(burns, true);
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](2);
-        items[0] = PrrpMine.Collection(EPOCH, later.earlier[0].recipient);
-        items[1] = PrrpMine.Collection(EPOCH, burns);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](2);
+        items[0] = CoreMine.Collection(EPOCH, later.earlier[0].recipient);
+        items[1] = CoreMine.Collection(EPOCH, burns);
 
         uint256 ranOut;
         for (uint256 gasGiven = 900_000; gasGiven >= 60_000; gasGiven -= 1_000) {
@@ -85,7 +86,7 @@ contract PrrpMineEntryReserveTest is MineEntry {
             require(parts.collections[1].skipped, "the collection that cannot be paid is reported as skipped");
             require(standIn.created(burns) == 0, "and nothing is created for it");
             require(
-                _stateOfClaim(EPOCH, burns) == PrrpMine.ClaimState.Verified, "and its claim is not marked collected"
+                _stateOfClaim(EPOCH, burns) == CoreMine.ClaimState.Verified, "and its claim is not marked collected"
             );
             require(parts.proof.skipped, "the proof, which is under no recorded root, is reported as skipped");
             require(parts.commitment.done != parts.commitment.skipped, "the commitment is reported");

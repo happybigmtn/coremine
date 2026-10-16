@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error (9582): Member "SeedNotAvailable" not found or not visible after argument-dependent lookup in type(contract PrrpMine).
+   --> test/mining/PrrpMineCommitments.t.sol:185:48:
+    |
+185 |         vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^

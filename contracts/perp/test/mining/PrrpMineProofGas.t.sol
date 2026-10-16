@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -80,11 +81,11 @@ contract PrrpMineProofGasTest is ProofVectors {
         );
         vm.warp(PROOFS_OPEN);
 
-        PrrpMine.Proof memory first_ = _published(NO_TIP);
+        CoreMine.Proof memory first_ = _published(NO_TIP);
         used[0] = _prove(first_);
         require(mine.latestEpoch() == 3, "the first proof started epoch 3");
         used[1] = _prove(_firstAccepted(FIRST_PROOF_ABOVE_HALF));
-        PrrpMine.Proof memory direct = _published(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory direct = _published(UNDER_LEAVES_OF_3);
         direct.underRoot = false;
         used[2] = _prove(direct);
         direct = _published(UNDER_LEAVES_OF_5);
@@ -92,7 +93,7 @@ contract PrrpMineProofGasTest is ProofVectors {
         used[3] = _prove(direct);
         used[4] = _prove(_published(UNDER_LEAVES_OF_8));
         require(mine.epoch(EPOCH).count == 5, "five verified claims");
-        require(_refusal(first_) == PrrpMine.ClaimAlreadyVerified.selector, "the copy is refused");
+        require(_refusal(first_) == CoreMine.ClaimAlreadyVerified.selector, "the copy is refused");
         used[5] = gasVm.lastFrameGas().gasTotalUsed;
 
         string memory at = string.concat("R = ", vectorsVm.toString(rounds), ": ");
@@ -110,7 +111,7 @@ contract PrrpMineProofGasTest is ProofVectors {
         require(used[5] < 40_000, "a late copy costs little more than its call data");
     }
 
-    function _prove(PrrpMine.Proof memory proof) internal returns (uint256 used) {
+    function _prove(CoreMine.Proof memory proof) internal returns (uint256 used) {
         // Compare direct recipient proofs at the same authorization cost. The version 2
         // consent tests measure a signed relay proof separately.
         proof.tipAuthorization = hex"";

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -135,14 +136,14 @@ contract PrrpMineAdvancePropertiesTest {
                 layerReply = MineOnALayerTheTestSets.Reply(amount % 8 < 5 ? 0 : amount % 4);
                 mine.setLayerReply(layerReply);
             } else if (kind < 11) {
-                _call(caller, abi.encodeCall(PrrpMine.advance, ()), true, r);
+                _call(caller, abi.encodeCall(CoreMine.advance, ()), true, r);
             } else if (kind < 13) {
                 // The latest epoch as often as not, otherwise any epoch number.
                 uint256 number = amount % 2 == 0 ? knownEpochs : amount % (knownEpochs + 3);
-                _call(caller, abi.encodeCall(PrrpMine.recordCommitment, (number, bytes32(r))), false, r);
+                _call(caller, abi.encodeCall(CoreMine.recordCommitment, (number, bytes32(r))), false, r);
             } else if (kind < 15) {
                 uint256 number = amount % 2 == 0 ? knownEpochs : amount % (knownEpochs + 3);
-                _call(caller, abi.encodeCall(PrrpMine.recordRoot, (number, bytes32(r))), false, r);
+                _call(caller, abi.encodeCall(CoreMine.recordRoot, (number, bytes32(r))), false, r);
             } else {
                 _call(caller, abi.encodePacked(bytes4(uint32(amount)), r, amount), false, r);
             }
@@ -156,7 +157,7 @@ contract PrrpMineAdvancePropertiesTest {
 
     /// One call of the mine, and every check on what it did.
     function _call(address caller, bytes memory data, bool isAdvance, uint256 r) internal {
-        (,,,,,, PrrpMine.Step due) = mine.latest();
+        (,,,,,, CoreMine.Step due) = mine.latest();
         bytes32 before = _everythingStored();
 
         miningVm.recordLogs();
@@ -166,11 +167,11 @@ contract PrrpMineAdvancePropertiesTest {
 
         if (isAdvance) {
             require(ok, "advance() failed");
-            require(abi.decode(answer, (PrrpMine.Step)) == due, "advance() did not do what latest() said it would");
+            require(abi.decode(answer, (CoreMine.Step)) == due, "advance() did not do what latest() said it would");
         }
         if (!ok) {
             require(_everythingStored() == before, "a call that failed changed something");
-            if (due != PrrpMine.Step.Nothing) reachedUndone++;
+            if (due != CoreMine.Step.Nothing) reachedUndone++;
             return;
         }
 
@@ -184,8 +185,8 @@ contract PrrpMineAdvancePropertiesTest {
             if (logs[i].topics[0] == ADVANCE_SKIPPED) skips++;
         }
         require(starts + seeds + skips <= 1, "advance did two things in one call");
-        require(starts == (due == PrrpMine.Step.StartEpoch ? 1 : 0), "a start that latest() did not report as due");
-        require(seeds == (due == PrrpMine.Step.FixSeed ? 1 : 0), "a seed fix that latest() did not report as due");
+        require(starts == (due == CoreMine.Step.StartEpoch ? 1 : 0), "a start that latest() did not report as due");
+        require(seeds == (due == CoreMine.Step.FixSeed ? 1 : 0), "a seed fix that latest() did not report as due");
         if (skips == 1) {
             require(layerReply != MineOnALayerTheTestSets.Reply.Hash || layerHash[_latestStartBlock()] == bytes32(0), "a skip though the hash was usable");
             reachedSkips++;
@@ -213,7 +214,7 @@ contract PrrpMineAdvancePropertiesTest {
         uint256 seeded;
         uint256 newlySeeded;
         for (uint256 number = 1; number <= epochs; number++) {
-            PrrpMine.Epoch memory stored = mine.epoch(number);
+            CoreMine.Epoch memory stored = mine.epoch(number);
             bytes32 startRecord = keccak256(
                 abi.encode(
                     stored.startBlock,
@@ -262,7 +263,7 @@ contract PrrpMineAdvancePropertiesTest {
 
     /// The rule for starting, restated: epoch 1 from `t0`; a later epoch once the previous
     /// commitment deadline has passed, or at once if the previous epoch is void.
-    function _checkAStart(uint256 number, PrrpMine.Epoch memory stored) internal {
+    function _checkAStart(uint256 number, CoreMine.Epoch memory stored) internal {
         reachedStarts++;
         uint256 time = miningVm.getBlockTimestamp();
         require(stored.seed == bytes32(0), "a new epoch has no seed");
@@ -272,7 +273,7 @@ contract PrrpMineAdvancePropertiesTest {
         require(time >= 1_000_000, "an epoch started before t0");
         if (number == 1) return;
 
-        PrrpMine.Epoch memory previous = mine.epoch(number - 1);
+        CoreMine.Epoch memory previous = mine.epoch(number - 1);
         bool deadlinePassed = time >= previous.commitDeadline;
         if (previous.seed != bytes32(0)) {
             require(deadlinePassed, "an epoch started while the previous one had a seed and its work window was open");

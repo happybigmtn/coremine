@@ -1,0 +1,77 @@
+# Independent native EVM currencies
+
+`CoreMine` and `CoreToken` contain one mining/token implementation. Token name,
+symbol and airdrop ceiling are constructor parameters, alongside the original
+modulus, work length, windows, budget, era length, primality rounds, start and
+airdrop root. The core contracts have no owner or mutable configuration.
+
+The PRRP configuration adapters in `contracts/perp/configurations/prrp/` retain
+its historical constructor ABI, approval fingerprints, token name and airdrop
+ceiling. The six `PERP-*` proof labels and `PRRP-tip`, `PRRP-mine-tip` and
+`PRRP-airdrop` labels are cryptographic protocol bytes. Changing them would change
+published vectors and is outside this extraction's authority.
+
+The independent reference model's historical defaults are imported from the named
+`coremine/configurations/prrp.py` configuration. Generic vectors and deployments
+supply their own parameters explicitly. EVM amounts have 18 minor-unit decimals;
+Solana amounts will require a separate explicit deployment unit and checked u64
+conversion. Independently deployed currencies have independent supplies.
+
+## Build unsigned artifacts
+
+```
+uv sync --frozen
+uv run python -B -m coremine.build configurations/prrp-local.json --out build/prrp-local
+uv run python -B -m coremine.build configurations/copper-local.json --out build/copper-local
+```
+
+The output contains the ABI, compiler artifacts, generated chain layer, exact
+constructor approval fingerprints and `unsigned-deployment.json`. It verifies
+standard EVM runtime and initialization size limits. These commands create no
+account, read no signer and broadcast no transaction.
+
+The supplied examples use the throwaway modulus with public factors, short work
+and private Anvil chain numbers31337/31338. Their unsigned artifacts are local
+demonstrations. They are not approved public releases. A real release requires a
+modulus satisfying the setup assumption, reviewed configuration, chain-specific
+reference/hash behavior and gas qualification, then separate public-operation
+authorization. The build checks the compiler's source hash against the exact
+selected generated layer; a default layer cannot masquerade as a named build.
+
+## Run the local native lifecycle
+
+```
+uv run python -B -m coremine.local_demo configurations/prrp-local.json --out build/prrp-local/journey.json
+uv run python -B -m coremine.local_demo configurations/copper-local.json --out build/copper-local/journey.json
+```
+
+Each command starts its own loopback Anvil, deploys both actual contracts, starts
+and seeds an epoch, interrupts the C miner after a durable checkpoint, restarts
+its computation, records its commitment, obtains its proof after the boundary,
+submits the proof and collects its reward. It then completes a second viable
+epoch, checking token supply against recipient balances. The output retains
+actual deployment/commit/proof/collection receipts and resume progress.
+
+These isolated tests advance the local chain's time and use the published test
+modulus. They qualify the short local implementation behavior, not production
+work length, real network timing or capacity. The original direct/aggregator
+Python sending clients retain their local-only checks; this build does not turn
+them into general public-network workers.
+
+## Vectors and tests
+
+```
+uv run python -B -m coremine.vectors configurations/prrp-local.json --out build/prrp-vectors.json
+uv run python -B -m coremine.vectors configurations/copper-local.json --out build/copper-vectors.json
+forge test --root contracts/perp --offline
+uv run python -B -m unittest discover -s tests -v
+```
+
+The configured vector test compares the independent Python model's two fixed
+vectors against native C proofs and refuses reused chain, deployment, recipient
+and epoch bindings. Original failing extraction/build/test results are retained
+under `evidence/extraction/`. Original optional workload skips remain explicit.
+
+Native Solana verification, shared supply/bridging and the final PRRP pinned
+integration remain required subsequent work. This EVM extraction supplies no
+shared-currency mint authority or bridge substitute.

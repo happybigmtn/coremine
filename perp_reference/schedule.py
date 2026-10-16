@@ -7,11 +7,9 @@ is the bug.
 Every amount is a whole number of base units (one PRRP is 10^18). Times are seconds. Nothing here reads a chain.
 """
 
-BASE_UNITS = 10 ** 18
-FIRST_BUDGET = 1_000_000 * BASE_UNITS // 24      # B: the epoch budget of the first era
-WINDOW = 3600                                    # W, seconds
-ERA_LENGTH = 3500                                # H, seeded epochs, on every deployment meant for use
-REHEARSAL_ERA_LENGTH = 72                        # H in the throwaway rehearsal only
+from coremine.configurations.prrp import (BASE_UNITS, FIRST_BUDGET, WINDOW,
+                                        ERA_LENGTH, REHEARSAL_ERA_LENGTH)
+
 LAST_ERA = 76                                    # the last era whose epochs have a budget
 
 

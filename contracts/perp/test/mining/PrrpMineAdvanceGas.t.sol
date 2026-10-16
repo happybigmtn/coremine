@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -55,24 +56,24 @@ contract PrrpMineAdvanceGasTest {
 
     function testTheGasOfAStartAndOfASeedFixIsPrintedBesideThePlanningFigures() public {
         // Epoch 1: the first start and the first seed the mine ever stores.
-        uint256 firstStart = _advance(PrrpMine.Step.StartEpoch);
+        uint256 firstStart = _advance(CoreMine.Step.StartEpoch);
         miningVm.setBlockhash(500, keccak256("starting block of epoch 1"));
         vm.roll(501);
-        uint256 firstSeed = _advance(PrrpMine.Step.FixSeed);
+        uint256 firstSeed = _advance(CoreMine.Step.FixSeed);
 
         // Epoch 2, started at the commitment deadline of epoch 1: what every later hour costs.
         vm.warp(T0 + 1000);
         vm.roll(900);
-        uint256 laterStart = _advance(PrrpMine.Step.StartEpoch);
+        uint256 laterStart = _advance(CoreMine.Step.StartEpoch);
         miningVm.setBlockhash(900, keccak256("starting block of epoch 2"));
         vm.roll(901);
-        uint256 laterSeed = _advance(PrrpMine.Step.FixSeed);
+        uint256 laterSeed = _advance(CoreMine.Step.FixSeed);
 
         // A call that finds nothing to do, twice: the second costs what the first did only if
         // each was a transaction of its own.
         vm.roll(902);
-        uint256 nothing = _advance(PrrpMine.Step.Nothing);
-        uint256 nothingAgain = _advance(PrrpMine.Step.Nothing);
+        uint256 nothing = _advance(CoreMine.Step.Nothing);
+        uint256 nothingAgain = _advance(CoreMine.Step.Nothing);
         require(nothing == nothingAgain && nothing > 21_000, "run with forge's isolate setting on: one transaction a call");
 
         emit log_named_uint("planning figure, a transaction that starts an epoch", PLANNED_START);
@@ -90,8 +91,8 @@ contract PrrpMineAdvanceGasTest {
     }
 
     /// The gas of one `advance()`, which must do `expected`.
-    function _advance(PrrpMine.Step expected) internal returns (uint256 used) {
-        PrrpMine.Step done = mine.advance();
+    function _advance(CoreMine.Step expected) internal returns (uint256 used) {
+        CoreMine.Step done = mine.advance();
         used = gasVm.lastFrameGas().gasTotalUsed;
         require(done == expected, "advance did something else");
     }

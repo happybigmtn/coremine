@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
@@ -91,12 +92,12 @@ abstract contract CollectionMine is ProofVectors {
         require(built && code.length != 0, "the constructor ran at the vectors' address");
         vm.etch(VECTOR_MINE, code);
         mine = PrrpMine(VECTOR_MINE);
-        token = mine.token();
+        token = PrrpToken(address(mine.token()));
     }
 
     /// Send a collection and return the selector of its refusal; zero when it is not refused.
     function _collectionRefusal(uint256 number, address recipient) internal returns (bytes4 selector) {
-        (bool paid, bytes memory reply) = address(mine).call(abi.encodeCall(PrrpMine.collect, (number, recipient)));
+        (bool paid, bytes memory reply) = address(mine).call(abi.encodeCall(CoreMine.collect, (number, recipient)));
         if (paid) return bytes4(0);
         require(reply.length >= 4, "a refusal names its reason");
         return bytes4(reply);
@@ -126,7 +127,7 @@ abstract contract CollectionMine is ProofVectors {
     /// Record the commitment of the published submission `index` directly and return the
     /// submission as one for a direct commitment. The commitments the file places under a root
     /// stand as well by themselves.
-    function _commit(uint256 index) internal returns (PrrpMine.Proof memory proof) {
+    function _commit(uint256 index) internal returns (CoreMine.Proof memory proof) {
         mine.recordCommitment(EPOCH, _commitment(index));
         proof = _published(index);
         proof.underRoot = false;
@@ -152,7 +153,7 @@ abstract contract CollectionMine is ProofVectors {
         toPayee = vm.parseJsonUint(tips, _at("rewards", index, ".to_payee"));
     }
 
-    function _stateOfClaim(uint256 number, address recipient) internal view returns (PrrpMine.ClaimState state) {
+    function _stateOfClaim(uint256 number, address recipient) internal view returns (CoreMine.ClaimState state) {
         (state,,) = mine.claim(number, recipient);
     }
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -59,15 +60,15 @@ abstract contract HostileChain is CollectionMine {
         returns (address recipient, uint256 startBlock)
     {
         _openEpochTwo();
-        PrrpMine.Proof memory proof = _commit(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory proof = _commit(UNDER_LEAVES_OF_5);
         require(proof.tip == 0, "the claim names no tip");
         _nextBlock(START_TWO + HOUR + 3000);
         mine.prove(proof);
         startBlock = miningVm.getBlockNumber();
         require(mine.latestEpoch() == 3 && mine.epoch(3).startBlock == startBlock, "epoch 3 started in this block");
         _nextBlock(START_TWO + 2 * HOUR);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final, "epoch 2 is final");
-        require(mine.stateOf(3) == PrrpMine.State.SeedPending, "epoch 3 waits for its seed");
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final, "epoch 2 is final");
+        require(mine.stateOf(3) == CoreMine.State.SeedPending, "epoch 3 waits for its seed");
         return (proof.recipient, startBlock);
     }
 
@@ -78,11 +79,11 @@ abstract contract HostileChain is CollectionMine {
     function _theCollectionForEpochTwoPaysThoughNoSeedIsFixed(address recipient, string memory what) internal {
         uint256 before = token.balanceOf(recipient);
         miningVm.recordLogs();
-        (bool completed,) = address(mine).call(abi.encodeCall(PrrpMine.collect, (EPOCH, recipient)));
+        (bool completed,) = address(mine).call(abi.encodeCall(CoreMine.collect, (EPOCH, recipient)));
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
         require(completed, what);
         require(logs[0].emitter == address(mine) && logs[0].topics[0] == ADVANCE_SKIPPED, "advance reports the skip");
-        require(keccak256(logs[0].data) == keccak256(abi.encode(PrrpMine.SkipReason.ZeroHash)), "a zero hash");
+        require(keccak256(logs[0].data) == keccak256(abi.encode(CoreMine.SkipReason.ZeroHash)), "a zero hash");
         require(token.balanceOf(recipient) - before == 41_666_666666666666666666, "the collection pays the budget");
         require(mine.epoch(3).seed == bytes32(0) && mine.seededCount() == 2, "and no seed was fixed");
     }
@@ -91,10 +92,10 @@ abstract contract HostileChain is CollectionMine {
     /// has no seed and does not count, and advance starts epoch 4.
     function _epochThreeIsVoidAt257Blocks(uint256 startBlock) internal {
         vm.roll(startBlock + 256);
-        require(mine.stateOf(3) == PrrpMine.State.SeedPending, "256 blocks after its start the epoch still waits");
+        require(mine.stateOf(3) == CoreMine.State.SeedPending, "256 blocks after its start the epoch still waits");
         vm.roll(startBlock + 257);
-        require(mine.stateOf(3) == PrrpMine.State.Void, "257 blocks after its start the latest epoch is void");
-        require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 4, "and the next epoch starts");
+        require(mine.stateOf(3) == CoreMine.State.Void, "257 blocks after its start the latest epoch is void");
+        require(mine.advance() == CoreMine.Step.StartEpoch && mine.latestEpoch() == 4, "and the next epoch starts");
         require(mine.epoch(3).seed == bytes32(0) && mine.seededCount() == 2, "the void epoch never has a seed");
     }
 }

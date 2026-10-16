@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -70,10 +72,10 @@ contract PrrpTokenAirdropTest is AirdropLists {
         _send(claim);
         require(token.airdropClaimed(claim.account), "claimed afterwards");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAlreadyClaimed.selector, claim.account));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAlreadyClaimed.selector, claim.account));
         _send(claim);
         vm.prank(claim.account);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAlreadyClaimed.selector, claim.account));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAlreadyClaimed.selector, claim.account));
         token.claimAirdrop(claim.account, claim.amount, claim.position, claim.path);
 
         require(token.balanceOf(claim.account) == 117_182_268648721039239267, "created once");
@@ -185,7 +187,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         uint256[3] memory times = [uint256(1), T0 - 1000, T0 - 1];
         for (uint256 i = 0; i < times.length; i++) {
             vm.warp(times[i]);
-            vm.expectRevert(PrrpToken.AirdropClosed.selector);
+            vm.expectRevert(CoreToken.AirdropClosed.selector);
             _send(claim);
         }
         require(token.totalSupply() == 0 && !token.airdropClaimed(claim.account), "nothing created");
@@ -225,19 +227,19 @@ contract PrrpTokenAirdropTest is AirdropLists {
         require(token.airdroppedTotal() == created, "three entitlements created in the first era");
 
         // The seed is fixed, and the next claim is in the same block.
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the waiting seed");
         require(mine.currentEra() == 2, "the second era has begun");
-        vm.expectRevert(PrrpToken.AirdropClosed.selector);
+        vm.expectRevert(CoreToken.AirdropClosed.selector);
         _send(leaves[3]);
 
         // Nothing later creates the remainder: not the same claim again, not another leaf, not
         // after more epochs or a long time, not for an address that claimed in time.
         for (uint256 round = 0; round < 3; round++) {
             for (uint256 i = 0; i < leaves.length; i++) {
-                vm.expectRevert(PrrpToken.AirdropClosed.selector);
+                vm.expectRevert(CoreToken.AirdropClosed.selector);
                 _send(leaves[i]);
                 vm.prank(leaves[i].account);
-                vm.expectRevert(PrrpToken.AirdropClosed.selector);
+                vm.expectRevert(CoreToken.AirdropClosed.selector);
                 token.claimAirdrop(leaves[i].account, leaves[i].amount, leaves[i].position, leaves[i].path);
             }
             _fixSeed(_startNext());
@@ -271,7 +273,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         require(token.airdroppedTotal() == CEILING, "the ceiling reached exactly");
 
         // One base unit asked for, none left.
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAboveCeiling.selector, 1, 0));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAboveCeiling.selector, 1, 0));
         _send(leaves[2]);
         require(token.airdroppedTotal() == CEILING && token.totalSupply() == CEILING, "nothing above the ceiling");
         require(token.balanceOf(leaves[2].account) == 0, "the refused claim created nothing");
@@ -284,7 +286,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         _send(leaves[2]);
         _send(leaves[1]);
         // Four base units created, so ceiling - 3 asked for with ceiling - 4 left.
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAboveCeiling.selector, CEILING - 3, CEILING - 4));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAboveCeiling.selector, CEILING - 3, CEILING - 4));
         _send(leaves[0]);
         require(token.airdroppedTotal() == 4 && token.totalSupply() == 4, "four base units and no more");
     }
@@ -299,14 +301,14 @@ contract PrrpTokenAirdropTest is AirdropLists {
         require(token.totalSupply() == 3, "all but three base units destroyed");
         require(token.airdroppedTotal() == CEILING, "the counter is not lowered");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAboveCeiling.selector, 1, 0));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAboveCeiling.selector, 1, 0));
         _send(leaves[2]);
     }
 
     function testASingleEntitlementAboveTheCeilingIsRefused() public {
         Claim[] memory leaves = _overList("one_leaf_over");
         token = _token(leaves[0].root);
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAboveCeiling.selector, CEILING + 1, CEILING));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAboveCeiling.selector, CEILING + 1, CEILING));
         _send(leaves[0]);
         require(token.totalSupply() == 0, "nothing created");
     }
@@ -317,7 +319,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         token = _token(leaves[0].root);
         _send(leaves[0]);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpToken.AirdropAboveCeiling.selector, type(uint256).max, CEILING - 1)
+            abi.encodeWithSelector(CoreToken.AirdropAboveCeiling.selector, type(uint256).max, CEILING - 1)
         );
         _send(leaves[1]);
         require(token.airdroppedTotal() == 1 && token.totalSupply() == 1, "one base unit and no more");
@@ -378,10 +380,10 @@ contract PrrpTokenAirdropTest is AirdropLists {
         require(mine.currentEra() == 2, "the second era");
 
         Claim memory wrong = _refused("wrong-position");
-        vm.expectRevert(PrrpToken.AirdropClosed.selector);
+        vm.expectRevert(CoreToken.AirdropClosed.selector);
         _send(wrong);
         // Closed comes before already claimed too.
-        vm.expectRevert(PrrpToken.AirdropClosed.selector);
+        vm.expectRevert(CoreToken.AirdropClosed.selector);
         _send(leaves[0]);
     }
 
@@ -392,10 +394,10 @@ contract PrrpTokenAirdropTest is AirdropLists {
 
         Claim memory wrong = _refused("wrong-position");
         require(wrong.account == claim.account, "the same address");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAlreadyClaimed.selector, claim.account));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAlreadyClaimed.selector, claim.account));
         _send(wrong);
         wrong = _refused("wrong-amount");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAlreadyClaimed.selector, claim.account));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAlreadyClaimed.selector, claim.account));
         _send(wrong);
     }
 
@@ -403,7 +405,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         Claim memory wrong = _refused("wrong-position");
         token = _token(wrong.root);
         vm.warp(T0 - 1);
-        vm.expectRevert(PrrpToken.AirdropClosed.selector);
+        vm.expectRevert(CoreToken.AirdropClosed.selector);
         _send(wrong);
     }
 
@@ -415,7 +417,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         token = _token(claim.root);
         vm.warp(T0 - 1);
         airdropVm.expectCall(address(mine), abi.encodeWithSignature("currentEra()"), 0);
-        vm.expectRevert(PrrpToken.AirdropClosed.selector);
+        vm.expectRevert(CoreToken.AirdropClosed.selector);
         _send(claim);
     }
 
@@ -433,7 +435,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         address[2] memory creators = [STRANGER, address(this)];
         for (uint256 i = 0; i < creators.length; i++) {
             token = new PrrpToken(creators[i], B, W, H, T0, claim.root);
-            vm.expectRevert(PrrpToken.AirdropClosed.selector);
+            vm.expectRevert(CoreToken.AirdropClosed.selector);
             _send(claim);
             require(token.totalSupply() == 0, "nothing created");
         }
@@ -470,7 +472,7 @@ contract PrrpTokenAirdropTest is AirdropLists {
         uint256 latest = mine.latestEpoch();
         if (latest != 0) vm.warp(mine.epoch(latest).commitDeadline);
         vm.roll(miningVm.getBlockNumber() + 1);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts the next epoch");
         return mine.latestEpoch();
     }
 
@@ -479,14 +481,14 @@ contract PrrpTokenAirdropTest is AirdropLists {
         miningVm.setBlockhash(miningVm.getBlockNumber(), keccak256(abi.encode("starting block", number)));
         vm.roll(miningVm.getBlockNumber() + 1);
         require(number == mine.latestEpoch(), "only the latest epoch can receive a seed");
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the waiting seed");
     }
 
     /// A token built with the claim's root refuses the claim as `airdrop_not_entitled` and
     /// creates nothing.
     function _requireNotEntitled(Claim memory claim) internal {
         token = _token(claim.root);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         _send(claim);
         require(token.totalSupply() == 0 && token.airdroppedTotal() == 0, "nothing created");
         require(!token.airdropClaimed(claim.account), "not marked claimed");

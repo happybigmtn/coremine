@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error (9582): Member "Step" not found or not visible after argument-dependent lookup in type(contract PrrpMine).
+   --> test/mining/PrrpMineCommitments.t.sol:206:35:
+    |
+206 |         require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 2, "epoch 2 starts at once after a void epoch");
+    |                                   ^^^^^^^^^^^^^

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -147,7 +148,7 @@ contract PrrpMineErasPropertiesTest {
                 vm.roll(miningVm.getBlockNumber() + amount % 300);
             } else if (kind < 10) {
                 vm.prank(caller);
-                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+                (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.advance, ()));
                 require(ok, "advance succeeds whatever there is to do");
                 if (mine.latestEpoch() != knownEpochs) {
                     // One starting block in six has a hash the node returns as zero.
@@ -159,15 +160,15 @@ contract PrrpMineErasPropertiesTest {
                 // not, finds nothing to do.
                 vm.roll(miningVm.getBlockNumber() + amount % 2);
                 vm.prank(caller);
-                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+                (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.advance, ()));
                 require(ok, "advance succeeds whatever there is to do");
             } else if (kind == 13) {
                 vm.prank(caller);
-                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordCommitment, (knownEpochs, bytes32(r))));
+                (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.recordCommitment, (knownEpochs, bytes32(r))));
                 ok;
             } else if (kind == 14) {
                 vm.prank(caller);
-                (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.recordRoot, (knownEpochs, bytes32(r))));
+                (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.recordRoot, (knownEpochs, bytes32(r))));
                 ok;
             } else {
                 vm.prank(caller);
@@ -215,7 +216,7 @@ contract PrrpMineErasPropertiesTest {
         // Property 6: only a new seed moves the era, and by one seeded epoch.
         uint256 newlySeeded;
         for (uint256 number = 1; number <= epochs; number++) {
-            PrrpMine.Epoch memory stored = mine.epoch(number);
+            CoreMine.Epoch memory stored = mine.epoch(number);
             require(stored.budget == knownBudget[number], "a stored budget changed");
             if (!knownHasSeed[number] && stored.seed != bytes32(0)) {
                 knownHasSeed[number] = true;

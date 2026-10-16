@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -65,8 +66,8 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     uint256 least;
     uint256 most;
     uint256 reserve;
-    PrrpMine.Proof[] proofs;
-    PrrpMine.Proof dearest;
+    CoreMine.Proof[] proofs;
+    CoreMine.Proof dearest;
     /// Whether the fit of a block is measured over proofs or over collections.
     bool collecting;
 
@@ -146,7 +147,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
 
         vm.warp(PROOFS_OPEN);
         // The start of epoch 3 as part of a call with several items: an empty `proveMany`.
-        mine.proveMany(new PrrpMine.Proof[](0));
+        mine.proveMany(new CoreMine.Proof[](0));
         startCarried = gasVm.lastFrameGas().gasTotalUsed;
         require(mine.latestEpoch() == 3, "the empty call started epoch 3");
     }
@@ -177,8 +178,8 @@ contract PrrpMineManyItemsGasTest is ManyItems {
         require(eight / 8 < single, "at 8 a batched proof costs less than a proof sent by itself");
 
         // The gas one proof needs as an item: the item's own call, made as the mine makes it.
-        uint256 direct = _needOf(abi.encodeCall(PrrpMine.proveItem, (proofs[0], SENDER)));
-        uint256 underRoot = _needOf(abi.encodeCall(PrrpMine.proveItem, (dearest, SENDER)));
+        uint256 direct = _needOf(abi.encodeCall(CoreMine.proveItem, (proofs[0], SENDER)));
+        uint256 underRoot = _needOf(abi.encodeCall(CoreMine.proveItem, (dearest, SENDER)));
         emit log_named_uint("as a call: one proof, commitment recorded directly", direct);
         emit log_named_uint("as a call: one proof under a root, 24 siblings, open tip (the dearest proof)", underRoot);
         require(underRoot > direct, "the proof under a root is the dearer");
@@ -186,16 +187,16 @@ contract PrrpMineManyItemsGasTest is ManyItems {
 
         // What it takes to report an item and read the next: eight of the dearest proofs, sent
         // with so little gas that none is started, less the same call with no item.
-        PrrpMine.Proof[] memory eightDearest = new PrrpMine.Proof[](8);
+        CoreMine.Proof[] memory eightDearest = new CoreMine.Proof[](8);
         for (uint256 i = 0; i < 8; i++) {
             eightDearest[i] = dearest;
         }
         uint256 gasGiven = 8 * reserve + least / 2;
         (bool succeeded, uint256 reported) =
-            frame.used(address(0), address(mine), gasGiven, abi.encodeCall(PrrpMine.proveMany, (eightDearest)));
+            frame.used(address(0), address(mine), gasGiven, abi.encodeCall(CoreMine.proveMany, (eightDearest)));
         require(succeeded && mine.epoch(EPOCH).count == 0, "none was started, and the call did not fail");
         (, uint256 empty) =
-            frame.used(address(0), address(mine), gasGiven, abi.encodeCall(PrrpMine.proveMany, (new PrrpMine.Proof[](0))));
+            frame.used(address(0), address(mine), gasGiven, abi.encodeCall(CoreMine.proveMany, (new CoreMine.Proof[](0))));
         uint256 report = (reported - empty) / 8;
         emit log_named_uint("as a call: reporting one proof as not started and reading the next", report);
         require(report * RESERVE_OVER_REPORT <= reserve, "the reserve covers reporting an item twice over");
@@ -205,7 +206,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     /// `count` collections, as a transaction; the node is put back as it was.
     function _gasOfMany(uint256 count) internal returns (uint256 used) {
         if (count == 0) return 0;
-        PrrpMine.Proof[] memory list = new PrrpMine.Proof[](count);
+        CoreMine.Proof[] memory list = new CoreMine.Proof[](count);
         for (uint256 i = 0; i < count; i++) {
             list[i] = proofs[i];
         }
@@ -232,7 +233,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     // ------------------------------------------------------------------ collections
 
     function _verifyThemAll() internal {
-        PrrpMine.Proof[] memory list = new PrrpMine.Proof[](limit);
+        CoreMine.Proof[] memory list = new CoreMine.Proof[](limit);
         for (uint256 i = 0; i < limit; i++) {
             list[i] = proofs[i];
         }
@@ -272,7 +273,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
 
         // The dearest collection is the first the token ever serves: nothing has been created.
         require(token.totalSupply() == 0, "nothing has been created yet");
-        uint256 need = _needOf(abi.encodeCall(PrrpMine.collectItem, (EPOCH, proofs[0].recipient, SENDER)));
+        uint256 need = _needOf(abi.encodeCall(CoreMine.collectItem, (EPOCH, proofs[0].recipient, SENDER)));
         emit log_named_uint("as a call: one collection, two creations, the first the token serves (the dearest)", need);
         require(need * LEAST_OVER_NEED_PERCENT / 100 <= least, "the least gas of an item covers the dearest collection");
     }
@@ -358,13 +359,13 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     /// Whether a call of the first `count` items, sent as a transaction with this gas limit,
     /// succeeds with every item done; the node is put back as it was.
     function _everyItemIsDoneWithin(uint256 count, uint256 gasLimit) internal returns (bool done) {
-        PrrpMine.Proof[] memory list = new PrrpMine.Proof[](count);
+        CoreMine.Proof[] memory list = new CoreMine.Proof[](count);
         for (uint256 i = 0; i < count; i++) {
             list[i] = proofs[i];
         }
         bytes memory call_ = collecting
-            ? abi.encodeCall(PrrpMine.collectMany, (_collections(list)))
-            : abi.encodeCall(PrrpMine.proveMany, (list));
+            ? abi.encodeCall(CoreMine.collectMany, (_collections(list)))
+            : abi.encodeCall(CoreMine.proveMany, (list));
         uint256 state = miningVm.snapshotState();
         uint256 before = collecting ? token.totalSupply() : mine.epoch(EPOCH).count;
         vm.prank(SENDER);
@@ -384,7 +385,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
     /// back once fewer items are still to report.)
     function testOnThisChainLayerNoProofIsStartedWithTooLittleGasAtAnyGasForTheCall() public {
         _prepareTheProofs();
-        PrrpMine.Proof[] memory list = new PrrpMine.Proof[](3);
+        CoreMine.Proof[] memory list = new CoreMine.Proof[](3);
         list[0] = proofs[0];
         list[1] = proofs[1];
         list[2] = dearest;
@@ -401,7 +402,7 @@ contract PrrpMineManyItemsGasTest is ManyItems {
                     verified++;
                 } else {
                     require(
-                        _isSkippedFor(outcomes[i], PrrpMine.ItemGasBelowMinimum.selector),
+                        _isSkippedFor(outcomes[i], CoreMine.ItemGasBelowMinimum.selector),
                         "a proof that is not verified was not started: none ran out of gas"
                     );
                     require(!_verified(list[i].recipient), "and left no claim");

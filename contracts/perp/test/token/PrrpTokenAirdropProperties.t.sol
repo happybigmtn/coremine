@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {vm} from "../Vm.sol";
@@ -143,7 +144,7 @@ contract PrrpTokenAirdropPropertiesTest is AirdropLists {
         require(token.totalSupply() == CEILING - leaves[6].amount, "supply fell by what was destroyed");
         require(token.airdroppedTotal() == CEILING && token.minedTotal() == LIFETIME_MINED, "neither counter fell");
         require(!mine.ask(address(mine), 1), "no room to mine again");
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.AirdropAlreadyClaimed.selector, leaves[6].account));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.AirdropAlreadyClaimed.selector, leaves[6].account));
         token.claimAirdrop(leaves[6].account, leaves[6].amount, leaves[6].position, leaves[6].path);
     }
 

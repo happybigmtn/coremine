@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -126,7 +127,7 @@ contract PrrpMineAdversarialCompositeTest is ProofVectors {
 
         require(!accepted, "the composite is refused");
         require(
-            keccak256(reply) == keccak256(abi.encodeWithSelector(PrrpMine.CandidateNotPrime.selector, composite)),
+            keccak256(reply) == keccak256(abi.encodeWithSelector(CoreMine.CandidateNotPrime.selector, composite)),
             "with the mine's refusal for a candidate that is not prime, naming the composite"
         );
         require(written.length == 0, "no storage slot was written");
@@ -156,10 +157,10 @@ contract PrrpMineAdversarialCompositeTest is ProofVectors {
 
         // vectors.json, `composite-hint` (refused[10]): the mine's own `_requirePrime` refuses the
         // candidate that submission brings, and names it.
-        PrrpMine.Proof memory proof = _published(NO_TIP);
+        CoreMine.Proof memory proof = _published(NO_TIP);
         proof.hint = uint16(vm.parseJsonUint(first, ".refused[10].hint"));
         bytes memory refusal =
-            abi.encodeWithSelector(PrrpMine.CandidateNotPrime.selector, COMPOSITE_A_REAL_SUBMISSION_BRINGS);
+            abi.encodeWithSelector(CoreMine.CandidateNotPrime.selector, COMPOSITE_A_REAL_SUBMISSION_BRINGS);
         vm.expectRevert(refusal);
         mine.prove(proof);
         vm.expectRevert(refusal);

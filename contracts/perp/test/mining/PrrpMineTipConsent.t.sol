@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {CollectionMine} from "./CollectionMine.sol";
@@ -17,8 +18,8 @@ contract PrrpMineTipConsentTest is CollectionMine {
     }
 
     function testOutsiderCannotTakeTheRewardOrUseTheVictimsClaim() public {
-        PrrpMine.Proof memory theft = _published(TIP_OF_B);
-        PrrpMine.Proof memory honest = _published(TIP_OF_B);
+        CoreMine.Proof memory theft = _published(TIP_OF_B);
+        CoreMine.Proof memory honest = _published(TIP_OF_B);
         honest.tip = 0;
         honest.payee = address(0);
         honest.tipAuthorization = hex"";
@@ -53,7 +54,7 @@ contract PrrpMineTipConsentTest is CollectionMine {
     function testVersionTwoConsentVectorsMatchTheContract() public {
         string memory file = vm.readFile("../../docs/specs/perp-mining-vectors/tip-consent-v2.json");
         require(vm.parseJsonUint(file, ".interface_version") == mine.INTERFACE_VERSION(), "version 2");
-        PrrpMine.Proof memory proof;
+        CoreMine.Proof memory proof;
         proof.number = EPOCH;
         proof.recipient = proofVm.parseJsonAddress(file, ".recipient");
         proof.result = vm.parseJsonBytes(file, ".result");
@@ -76,7 +77,7 @@ contract PrrpMineTipConsentTest is CollectionMine {
             vm.prank(sender);
             bytes4 reason = _refusal(proof);
             bool accepted = proofVm.parseJsonBool(file, string.concat(at, ".accepted"));
-            require(reason == (accepted ? bytes4(0) : PrrpMine.TipNotAuthorized.selector),
+            require(reason == (accepted ? bytes4(0) : CoreMine.TipNotAuthorized.selector),
                     vm.parseJsonString(file, string.concat(at, ".name")));
             require(mine.epoch(EPOCH).count == (accepted ? 1 : 0), "only authorized proofs occupy a claim");
             if (accepted) {
@@ -90,7 +91,7 @@ contract PrrpMineTipConsentTest is CollectionMine {
         }
     }
 
-    function _consentedProof(uint256 index) internal view returns (PrrpMine.Proof memory proof) {
+    function _consentedProof(uint256 index) internal view returns (CoreMine.Proof memory proof) {
         string memory file = vm.readFile("../../docs/specs/perp-mining-vectors/tip-consent-v2.json");
         proof.number = EPOCH;
         proof.recipient = proofVm.parseJsonAddress(file, ".recipient");
@@ -110,7 +111,7 @@ contract PrrpMineTipConsentTest is CollectionMine {
 
     function testBatchRejectsUnauthorizedWorkAndStillAcceptsTheRecipientsSignedProof() public {
         _recordConsentedProof(0);
-        PrrpMine.Proof[] memory proofs = new PrrpMine.Proof[](2);
+        CoreMine.Proof[] memory proofs = new CoreMine.Proof[](2);
         proofs[0] = _consentedProof(3);
         proofs[1] = _consentedProof(0);
         vm.warp(PROOFS_OPEN);
@@ -123,17 +124,17 @@ contract PrrpMineTipConsentTest is CollectionMine {
 
     function testCombinedCallHonorsConsentFromTheOriginalSender() public {
         _recordConsentedProof(13);
-        PrrpMine.Proof memory proof = _consentedProof(13);
+        CoreMine.Proof memory proof = _consentedProof(13);
         vm.warp(PROOFS_OPEN);
         vm.prank(STRANGER);
-        mine.mine(PrrpMine.Commitment(0, bytes32(0)), proof, new PrrpMine.Collection[](0));
-        (PrrpMine.ClaimState state,, address paidTo) = mine.claim(EPOCH, proof.recipient);
-        require(state == PrrpMine.ClaimState.Verified && paidTo == STRANGER, "open tip pays original sender");
+        mine.mine(CoreMine.Commitment(0, bytes32(0)), proof, new CoreMine.Collection[](0));
+        (CoreMine.ClaimState state,, address paidTo) = mine.claim(EPOCH, proof.recipient);
+        require(state == CoreMine.ClaimState.Verified && paidTo == STRANGER, "open tip pays original sender");
     }
 
     function testProofGasWithAndWithoutARecipientSignature() public {
         _recordConsentedProof(0);
-        PrrpMine.Proof memory proof = _consentedProof(0);
+        CoreMine.Proof memory proof = _consentedProof(0);
         vm.warp(PROOFS_OPEN);
         mine.advance();
         uint256 snapshot = miningVm.snapshotState();

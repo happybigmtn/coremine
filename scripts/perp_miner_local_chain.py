@@ -86,7 +86,7 @@ class LocalChain:
     """One disposable Anvil that produces a block every second, by this machine's clock or `seconds_ahead` of it.
     `hardfork` names the rules it prices by; without it the node uses its own default, the newest it knows."""
 
-    def __init__(self, *, seconds_ahead=0, anvil=ANVIL, hardfork=None):
+    def __init__(self, *, seconds_ahead=0, anvil=ANVIL, hardfork=None, chain_id=LOCAL_CHAIN_ID):
         port = free_port()
         self.url = f'http://127.0.0.1:{port}'
         self.rpc = http_rpc(self.url)
@@ -98,7 +98,7 @@ class LocalChain:
             raise RuntimeError('Refusing to replace an existing RPC service')
         # A balance of the test accounts nobody else has shows that the process answering is the one started here.
         balance = 1_000 + secrets.randbelow(1_000_000)
-        command = [anvil, '--port', str(port), '--chain-id', str(LOCAL_CHAIN_ID), '--block-time', '1',
+        command = [anvil, '--port', str(port), '--chain-id', str(chain_id), '--block-time', '1',
                    '--balance', str(balance), '--silent']
         if seconds_ahead:
             command += ['--timestamp', str(int(time.time()) + seconds_ahead)]
@@ -115,7 +115,7 @@ class LocalChain:
                 except OSError:
                     time.sleep(.05)
             self.accounts = self.rpc('eth_accounts', [])
-            if (self.process.poll() is not None or int(self.rpc('eth_chainId', []), 16) != LOCAL_CHAIN_ID
+            if (self.process.poll() is not None or int(self.rpc('eth_chainId', []), 16) != chain_id
                     or int(self.rpc('eth_getBalance', [self.accounts[0], 'latest']), 16) != balance * 10 ** 18):
                 raise RuntimeError('The process started here is not the one answering')
         except BaseException:

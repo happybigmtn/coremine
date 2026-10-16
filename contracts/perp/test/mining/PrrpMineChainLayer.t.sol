@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -221,9 +222,9 @@ contract PrrpMineChainLayerTest {
         vm.roll(NODE_BLOCK + 5);
         miningVm.setBlockhash(NODE_BLOCK, HASH_ONE);
 
-        require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do in the layer's starting block");
+        require(mine.advance() == CoreMine.Step.Nothing, "nothing to do in the layer's starting block");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.SeedNotAvailable.selector, 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.SeedNotAvailable.selector, 1));
         mine.recordCommitment(1, bytes32(uint256(1)));
     }
 
@@ -235,15 +236,15 @@ contract PrrpMineChainLayerTest {
         // own block number has run.
         vm.roll(NODE_BLOCK + 100_000);
         mine.setLayerReference(LAYER_BLOCK + 256);
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending, "still pending at 256 layer blocks");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending, "still pending at 256 layer blocks");
 
         // One layer block more and the epoch is void, though the node's number is where it was.
         vm.roll(NODE_BLOCK + 1);
         mine.setLayerReference(LAYER_BLOCK + 257);
-        require(mine.stateOf(1) == PrrpMine.State.Void, "void at 257 layer blocks");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, 1));
+        require(mine.stateOf(1) == CoreMine.State.Void, "void at 257 layer blocks");
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.EpochVoid.selector, 1));
         mine.recordCommitment(1, bytes32(uint256(1)));
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts epoch 2 instead of fixing a seed");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts epoch 2 instead of fixing a seed");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed for the void epoch");
     }
 
@@ -253,7 +254,7 @@ contract PrrpMineChainLayerTest {
         miningVm.setBlockhash(NODE_BLOCK, HASH_ONE);
         mine.setLayerReference(LAYER_BLOCK + 1);
 
-        require(mine.advance() == PrrpMine.Step.Nothing, "advance fixes nothing and does not fail");
+        require(mine.advance() == CoreMine.Step.Nothing, "advance fixes nothing and does not fail");
         require(mine.epoch(1).seed == bytes32(0) && mine.seededCount() == 0, "no seed from the layer's zero hash");
     }
 

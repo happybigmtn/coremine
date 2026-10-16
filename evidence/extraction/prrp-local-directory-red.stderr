@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 131, in main
+    result = run(args.configuration)
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 80, in run
+    assert interrupted is not None, 'Interrupted process must reach a durable checkpoint'
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Interrupted process must reach a durable checkpoint

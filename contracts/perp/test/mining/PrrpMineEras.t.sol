@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {MineThatCreatesNoToken} from "./TokenlessMine.sol";
@@ -94,7 +95,7 @@ contract PrrpMineErasTest {
         uint256 void_ = _startNext();
         require(mine.epoch(void_).budget == B, "an epoch that will be void stores a budget at its start");
         vm.warp(mine.epoch(void_).commitDeadline);
-        require(mine.stateOf(void_) == PrrpMine.State.Void, "void at the commitment deadline");
+        require(mine.stateOf(void_) == CoreMine.State.Void, "void at the commitment deadline");
         require(mine.seededCount() == 1 && mine.currentEra() == 1, "a void epoch is not counted");
 
         // Epoch 3 takes the second place instead. Had the void epoch counted, it would be the
@@ -111,11 +112,11 @@ contract PrrpMineErasTest {
         require(mine.currentEra() == 2, "the second era begins with the third seeded epoch");
 
         // The void epoch accepts nothing afterwards, so nothing can ever be verified for it.
-        PrrpMine.Epoch memory stored = mine.epoch(void_);
+        CoreMine.Epoch memory stored = mine.epoch(void_);
         require(stored.seed == bytes32(0) && stored.budget == B, "the void epoch keeps its budget and has no seed");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, void_));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.EpochVoid.selector, void_));
         mine.recordCommitment(void_, bytes32(uint256(1)));
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.EpochVoid.selector, void_));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.EpochVoid.selector, void_));
         mine.recordRoot(void_, bytes32(uint256(1)));
     }
 
@@ -127,10 +128,10 @@ contract PrrpMineErasTest {
         uint256 void_ = _startNext();
         require(mine.epoch(void_).budget == HALF_B, "the budget of the second place");
         vm.roll(miningVm.getBlockNumber() + 257);
-        require(mine.stateOf(void_) == PrrpMine.State.Void, "void once the hash can no longer be read");
+        require(mine.stateOf(void_) == CoreMine.State.Void, "void once the hash can no longer be read");
 
         // The next epoch starts at once, inside the void epoch's work window.
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts the next epoch");
         uint256 after_ = mine.latestEpoch();
         require(mine.epoch(after_).budget == HALF_B, "the budget the void epoch would have had");
         require(mine.currentEra() == 1, "still the first era");
@@ -166,7 +167,7 @@ contract PrrpMineErasTest {
             vm.roll(miningVm.getBlockNumber() + 1);
             vm.warp(T0 + call * 9);
             vm.prank(address(uint160(0xC000 + call)));
-            require(mine.advance() == PrrpMine.Step.Nothing, "nothing to do for a seeded epoch");
+            require(mine.advance() == CoreMine.Step.Nothing, "nothing to do for a seeded epoch");
             require(mine.seededCount() == 1, "the count stays at one");
             require(mine.currentEra() == 1, "the era read is unchanged by a repeat");
             require(!mine.emissionEnded(), "and so is the report that emission has ended");
@@ -216,7 +217,7 @@ contract PrrpMineErasTest {
         vm.roll(miningVm.getBlockNumber() + 10_000);
         for (uint256 number = 1; number <= 7; number++) {
             mine.advance();
-            require(mine.stateOf(number) == (number == 3 ? PrrpMine.State.Void : PrrpMine.State.Final), "final or void");
+            require(mine.stateOf(number) == (number == 3 ? CoreMine.State.Void : CoreMine.State.Final), "final or void");
             require(mine.epoch(number).budget == expected[number - 1], "unchanged once final");
         }
     }
@@ -258,7 +259,7 @@ contract PrrpMineErasTest {
             require(mine.epoch(number).budget == 0, "zero from the seventy-seventh era on");
             _fixSeed(number);
             mine.recordCommitment(number, bytes32(era));
-            require(mine.stateOf(number) == PrrpMine.State.WorkWindow, "an ordinary work window");
+            require(mine.stateOf(number) == CoreMine.State.WorkWindow, "an ordinary work window");
             require(mine.currentEra() == era, "the era read goes on");
             require(mine.emissionEnded(), "and the report stays");
         }
@@ -309,7 +310,7 @@ contract PrrpMineErasTest {
     }
 
     function testAnEraLengthOfZeroIsRefused() public {
-        vm.expectRevert(PrrpMine.ZeroEraLength.selector);
+        vm.expectRevert(CoreMine.ZeroEraLength.selector);
         new PrrpMine(modulus, T, W, P, B, 0, R, T0, bytes32(0));
     }
 
@@ -425,7 +426,7 @@ contract PrrpMineErasTest {
         uint256 latest = mine.latestEpoch();
         if (latest != 0) vm.warp(mine.epoch(latest).commitDeadline);
         vm.roll(miningVm.getBlockNumber() + 1);
-        require(mine.advance() == PrrpMine.Step.StartEpoch, "advance starts the next epoch");
+        require(mine.advance() == CoreMine.Step.StartEpoch, "advance starts the next epoch");
         return mine.latestEpoch();
     }
 
@@ -434,7 +435,7 @@ contract PrrpMineErasTest {
         require(number == mine.latestEpoch(), "only the latest epoch can receive a seed");
         miningVm.setBlockhash(miningVm.getBlockNumber(), keccak256(abi.encode("starting block", number)));
         vm.roll(miningVm.getBlockNumber() + 1);
-        require(mine.advance() == PrrpMine.Step.FixSeed, "advance fixes the waiting seed");
+        require(mine.advance() == CoreMine.Step.FixSeed, "advance fixes the waiting seed");
     }
 
     /// One field of every row of a section of the vector file, in the file's order. The section's

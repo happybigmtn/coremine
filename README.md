@@ -44,3 +44,7 @@ neither signing nor capital deployment.
 
 Source extraction history and its exact mapping are described in
 [docs/provenance/README.md](docs/provenance/README.md).
+
+The [native EVM guide](docs/native-evm.md) documents generic configurations,
+unsigned builds and complete short local lifecycle commands for PRRP and Copper.
+Their supplies are independent. The examples use a public-factor test modulus.

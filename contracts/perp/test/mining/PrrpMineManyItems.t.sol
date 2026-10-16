@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -41,7 +42,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testAFailingProofAtTheFirstAMiddleAndTheLastPlaceLeavesEveryOtherProofVerified() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 5, 0, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 5, 0, address(0));
         vm.warp(PROOFS_OPEN);
 
         uint256[3] memory places = [uint256(0), 2, 4];
@@ -52,17 +53,17 @@ contract PrrpMineManyItemsTest is ManyItems {
             (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, 0);
             require(succeeded, "the call succeeds though an item fails");
             for (uint256 i = 0; i < 5; i++) {
-                (PrrpMine.ClaimState claimed, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[i].recipient);
+                (CoreMine.ClaimState claimed, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[i].recipient);
                 if (i == places[p]) {
                     require(
-                        _isSkippedFor(outcomes[i], PrrpMine.ProofEquationNotSatisfied.selector),
+                        _isSkippedFor(outcomes[i], CoreMine.ProofEquationNotSatisfied.selector),
                         "the failing proof is reported as skipped, with its place and the reason"
                     );
-                    require(claimed == PrrpMine.ClaimState.None, "and leaves no claim");
+                    require(claimed == CoreMine.ClaimState.None, "and leaves no claim");
                 } else {
                     require(_isDone(outcomes[i]), "every other proof is verified");
                     require(
-                        claimed == PrrpMine.ClaimState.Verified && tip == 0 && paidTo == address(0),
+                        claimed == CoreMine.ClaimState.Verified && tip == 0 && paidTo == address(0),
                         "with the claim it has when all five are good"
                     );
                 }
@@ -84,7 +85,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testEachRefusedProofIsSkippedForTheReasonASingleProofIsRefusedFor() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 8, 0, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 8, 0, address(0));
         vm.warp(PROOFS_OPEN);
         mine.prove(proofs[1]);
         proofs[2].number = 1;
@@ -96,12 +97,12 @@ contract PrrpMineManyItemsTest is ManyItems {
         (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, 0);
         require(succeeded, "the call succeeds");
         require(_isDone(outcomes[0]) && _isDone(outcomes[7]), "the good proofs at both ends are verified");
-        require(_isSkippedFor(outcomes[1], PrrpMine.ClaimAlreadyVerified.selector), "already verified");
-        require(_isSkippedFor(outcomes[2], PrrpMine.NotInProofWindow.selector), "an epoch that is final");
-        require(_isSkippedFor(outcomes[3], PrrpMine.TipAboveMaximum.selector), "a tip above the maximum");
-        require(_isSkippedFor(outcomes[4], PrrpMine.CommitmentMissing.selector), "another recipient's result");
-        require(_isSkippedFor(outcomes[5], PrrpMine.CandidateNotPrime.selector), "a hint that gives no prime");
-        require(_isSkippedFor(outcomes[6], PrrpMine.NotInProofWindow.selector), "an epoch not started");
+        require(_isSkippedFor(outcomes[1], CoreMine.ClaimAlreadyVerified.selector), "already verified");
+        require(_isSkippedFor(outcomes[2], CoreMine.NotInProofWindow.selector), "an epoch that is final");
+        require(_isSkippedFor(outcomes[3], CoreMine.TipAboveMaximum.selector), "a tip above the maximum");
+        require(_isSkippedFor(outcomes[4], CoreMine.CommitmentMissing.selector), "another recipient's result");
+        require(_isSkippedFor(outcomes[5], CoreMine.CandidateNotPrime.selector), "a hint that gives no prime");
+        require(_isSkippedFor(outcomes[6], CoreMine.NotInProofWindow.selector), "an epoch not started");
         require(mine.epoch(EPOCH).count == 3, "the one proved before, and the two good proofs");
         require(_verified(proofs[1].recipient), "the claim proved before stands as it was");
     }
@@ -111,7 +112,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testAProofOfTheWrongSizeIsSkippedBeforeItIsStarted() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 4, 0, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 4, 0, address(0));
         vm.warp(PROOFS_OPEN);
         proofs[0].result = new bytes(255);
         proofs[1].proofValue = new bytes(100_000);
@@ -119,9 +120,9 @@ contract PrrpMineManyItemsTest is ManyItems {
 
         (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, 0);
         require(succeeded, "the call succeeds");
-        require(_isSkippedFor(outcomes[0], PrrpMine.ResultNot256Bytes.selector), "a result of 255 bytes");
-        require(_isSkippedFor(outcomes[1], PrrpMine.ProofValueNot256Bytes.selector), "a proof value of 100,000");
-        require(_isSkippedFor(outcomes[2], PrrpMine.PathTooLong.selector), "a path of 25 siblings");
+        require(_isSkippedFor(outcomes[0], CoreMine.ResultNot256Bytes.selector), "a result of 255 bytes");
+        require(_isSkippedFor(outcomes[1], CoreMine.ProofValueNot256Bytes.selector), "a proof value of 100,000");
+        require(_isSkippedFor(outcomes[2], CoreMine.PathTooLong.selector), "a path of 25 siblings");
         require(_isDone(outcomes[3]) && mine.epoch(EPOCH).count == 1, "the good proof after them is verified");
     }
 
@@ -133,7 +134,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// call of its own would take about ten reserves.
     function testReportingAProofOfAnySizeCostsLessThanTheReserveKeptForIt() public {
         _startAndFixSeed(HASH_ONE);
-        PrrpMine.Proof[] memory proofs = new PrrpMine.Proof[](2);
+        CoreMine.Proof[] memory proofs = new CoreMine.Proof[](2);
         proofs[0] = _submission(STRANGER, new bytes(256), new bytes(300_000), 0, 0, address(0));
         proofs[1] = _submission(RELAYER, new bytes(300_000), new bytes(256), 0, 0, address(0));
         proofs[0].number = 1;
@@ -141,11 +142,11 @@ contract PrrpMineManyItemsTest is ManyItems {
         FrameGas frame = new FrameGas();
 
         (bool succeeded, uint256 none) =
-            frame.used(address(0), address(mine), 0, abi.encodeCall(PrrpMine.proveMany, (new PrrpMine.Proof[](0))));
+            frame.used(address(0), address(mine), 0, abi.encodeCall(CoreMine.proveMany, (new CoreMine.Proof[](0))));
         require(succeeded, "a call with no item");
         miningVm.recordLogs();
         (succeeded,) = frame.used(
-            address(0), address(mine), none + 2 * mine.itemReserveGas(), abi.encodeCall(PrrpMine.proveMany, (proofs))
+            address(0), address(mine), none + 2 * mine.itemReserveGas(), abi.encodeCall(CoreMine.proveMany, (proofs))
         );
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
         require(succeeded, "the call does not fail: reporting each proof took less than one reserve");
@@ -162,15 +163,15 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testAnOpenTipSentInsideProveManyIsStoredForAndPaidToTheSenderOfTheTransaction() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 1, 20 ether, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 1, 20 ether, address(0));
         vm.warp(PROOFS_OPEN);
 
         miningVm.recordLogs();
         vm.prank(RELAYER);
         mine.proveMany(proofs);
         _claimVerifiedWas(proofs[0].recipient, 20 ether, RELAYER, RELAYER);
-        (PrrpMine.ClaimState claimed, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[0].recipient);
-        require(claimed == PrrpMine.ClaimState.Verified && tip == 20 ether, "a verified claim with its tip");
+        (CoreMine.ClaimState claimed, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[0].recipient);
+        require(claimed == CoreMine.ClaimState.Verified && tip == 20 ether, "a verified claim with its tip");
         require(paidTo == RELAYER, "the address to pay is the sender of the transaction");
         require(paidTo != address(mine), "never the mining contract itself");
 
@@ -192,7 +193,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testTheInnerEntryPointsRefuseAnyCallerButTheMineItself() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 2, 20 ether, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 2, 20 ether, address(0));
         vm.warp(PROOFS_OPEN);
         mine.prove(proofs[1]);
         address[5] memory callers = [RELAYER, address(token), proofs[0].recipient, address(0), address(this)];
@@ -200,7 +201,7 @@ contract PrrpMineManyItemsTest is ManyItems {
         for (uint256 i = 0; i < callers.length; i++) {
             for (uint256 named = 0; named < 2; named++) {
                 vm.prank(callers[i]);
-                vm.expectRevert(abi.encodeWithSelector(PrrpMine.OnlyTheMineItself.selector, callers[i]));
+                vm.expectRevert(abi.encodeWithSelector(CoreMine.OnlyTheMineItself.selector, callers[i]));
                 mine.proveItem(proofs[0], named == 0 ? callers[i] : address(mine));
             }
         }
@@ -209,11 +210,11 @@ contract PrrpMineManyItemsTest is ManyItems {
         vm.warp(PROOFS_CLOSED);
         for (uint256 i = 0; i < callers.length; i++) {
             vm.prank(callers[i]);
-            vm.expectRevert(abi.encodeWithSelector(PrrpMine.OnlyTheMineItself.selector, callers[i]));
+            vm.expectRevert(abi.encodeWithSelector(CoreMine.OnlyTheMineItself.selector, callers[i]));
             mine.collectItem(EPOCH, proofs[1].recipient, callers[i]);
         }
         require(token.totalSupply() == 0, "a payable collection sent to the inner entry point creates nothing");
-        require(_stateOfClaim(EPOCH, proofs[1].recipient) == PrrpMine.ClaimState.Verified, "and marks nothing");
+        require(_stateOfClaim(EPOCH, proofs[1].recipient) == CoreMine.ClaimState.Verified, "and marks nothing");
 
         // The same two items are taken through the entry points that carry them.
         mine.collectMany(_collections(proofs));
@@ -228,7 +229,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testInAFinalEpochAnItemForARecipientWithNoProofOrOnlyARefusedProofIsSkipped() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 2, 20 ether, PAYEE);
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 2, 20 ether, PAYEE);
         vm.warp(PROOFS_OPEN);
         proofs[1].proofValue = _two();
         (, Outcome[] memory proved) = _proveMany(proofs, 0);
@@ -236,21 +237,21 @@ contract PrrpMineManyItemsTest is ManyItems {
         (, uint256 toRecipient, uint256 toPayee) = _row(5, "one-claim", B, 1, 20 ether);
 
         vm.warp(PROOFS_CLOSED);
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](3);
-        items[0] = PrrpMine.Collection(EPOCH, STRANGER);
-        items[1] = PrrpMine.Collection(EPOCH, proofs[0].recipient);
-        items[2] = PrrpMine.Collection(EPOCH, proofs[1].recipient);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](3);
+        items[0] = CoreMine.Collection(EPOCH, STRANGER);
+        items[1] = CoreMine.Collection(EPOCH, proofs[0].recipient);
+        items[2] = CoreMine.Collection(EPOCH, proofs[1].recipient);
         (bool succeeded, Outcome[] memory outcomes) = _collectMany(items, 0);
 
         require(succeeded, "the call succeeds");
-        require(_isSkippedFor(outcomes[0], PrrpMine.NoVerifiedClaim.selector), "no proof: skipped");
+        require(_isSkippedFor(outcomes[0], CoreMine.NoVerifiedClaim.selector), "no proof: skipped");
         require(_isDone(outcomes[1]), "the verified claim is paid");
-        require(_isSkippedFor(outcomes[2], PrrpMine.NoVerifiedClaim.selector), "only a refused proof: skipped");
+        require(_isSkippedFor(outcomes[2], CoreMine.NoVerifiedClaim.selector), "only a refused proof: skipped");
         require(token.balanceOf(STRANGER) == 0 && token.balanceOf(proofs[1].recipient) == 0, "nothing for either");
         require(token.balanceOf(proofs[0].recipient) == toRecipient && token.balanceOf(PAYEE) == toPayee, "the row");
         require(token.minedTotal() == B && token.totalSupply() == B, "one reward was created and nothing else");
-        require(_stateOfClaim(EPOCH, STRANGER) == PrrpMine.ClaimState.None, "no claim appears for the stranger");
-        require(_stateOfClaim(EPOCH, proofs[1].recipient) == PrrpMine.ClaimState.None, "nor for the refused one");
+        require(_stateOfClaim(EPOCH, STRANGER) == CoreMine.ClaimState.None, "no claim appears for the stranger");
+        require(_stateOfClaim(EPOCH, proofs[1].recipient) == CoreMine.ClaimState.None, "nor for the refused one");
     }
 
     /// tip-vectors.json, rewards `three-claims`. Items for a reward already collected, a void
@@ -258,7 +259,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testACollectionThatCannotBePaidIsSkippedForTheReasonASingleCollectionIsRefusedFor() public {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShortWithPayees(short, 3, 20 ether);
+        CoreMine.Proof[] memory proofs = _commitShortWithPayees(short, 3, 20 ether);
         vm.warp(PROOFS_OPEN);
         mine.proveMany(proofs);
         (uint256 reward, uint256 toRecipient, uint256 toPayee) = _row(6, "three-claims", B, 3, 20 ether);
@@ -266,22 +267,22 @@ contract PrrpMineManyItemsTest is ManyItems {
         vm.warp(PROOFS_CLOSED);
         mine.collect(EPOCH, proofs[1].recipient);
         // Epoch 3 started with the proofs and got no seed; the single collection started epoch 4.
-        require(mine.stateOf(3) == PrrpMine.State.Void && mine.latestEpoch() == 4, "a void epoch and a new one");
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](6);
-        items[0] = PrrpMine.Collection(EPOCH, proofs[0].recipient);
-        items[1] = PrrpMine.Collection(EPOCH, proofs[1].recipient);
-        items[2] = PrrpMine.Collection(3, proofs[0].recipient);
-        items[3] = PrrpMine.Collection(4, proofs[0].recipient);
-        items[4] = PrrpMine.Collection(77, proofs[0].recipient);
-        items[5] = PrrpMine.Collection(EPOCH, proofs[2].recipient);
+        require(mine.stateOf(3) == CoreMine.State.Void && mine.latestEpoch() == 4, "a void epoch and a new one");
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](6);
+        items[0] = CoreMine.Collection(EPOCH, proofs[0].recipient);
+        items[1] = CoreMine.Collection(EPOCH, proofs[1].recipient);
+        items[2] = CoreMine.Collection(3, proofs[0].recipient);
+        items[3] = CoreMine.Collection(4, proofs[0].recipient);
+        items[4] = CoreMine.Collection(77, proofs[0].recipient);
+        items[5] = CoreMine.Collection(EPOCH, proofs[2].recipient);
         (bool succeeded, Outcome[] memory outcomes) = _collectMany(items, 0);
 
         require(succeeded, "the call succeeds");
         require(_isDone(outcomes[0]) && _isDone(outcomes[5]), "the two rewards not yet collected are paid");
-        require(_isSkippedFor(outcomes[1], PrrpMine.AlreadyCollected.selector), "already collected");
-        require(_isSkippedFor(outcomes[2], PrrpMine.EpochNotFinal.selector), "a void epoch");
-        require(_isSkippedFor(outcomes[3], PrrpMine.EpochNotFinal.selector), "an epoch just started");
-        require(_isSkippedFor(outcomes[4], PrrpMine.EpochNotFinal.selector), "an epoch not started");
+        require(_isSkippedFor(outcomes[1], CoreMine.AlreadyCollected.selector), "already collected");
+        require(_isSkippedFor(outcomes[2], CoreMine.EpochNotFinal.selector), "a void epoch");
+        require(_isSkippedFor(outcomes[3], CoreMine.EpochNotFinal.selector), "an epoch just started");
+        require(_isSkippedFor(outcomes[4], CoreMine.EpochNotFinal.selector), "an epoch not started");
         for (uint256 i = 0; i < 3; i++) {
             require(token.balanceOf(proofs[i].recipient) == toRecipient, "each recipient has its share once");
             require(token.balanceOf(_payeeOf(i)) == toPayee, "each payee has its tip once");
@@ -296,7 +297,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// creation of that item: the item is undone alone, with its first creation and its mark,
     /// and the other two stand. In turn the first, the middle and the last item.
     function testWhenACreationFailsForOneItemThatItemIsUndoneAloneWithBothCreationsAndTheMark() public {
-        (PrrpMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
+        (CoreMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
         (, uint256 toRecipient, uint256 toPayee) = _row(6, "three-claims", B, 3, 20 ether);
 
         for (uint256 failing = 0; failing < 3; failing++) {
@@ -313,12 +314,12 @@ contract PrrpMineManyItemsTest is ManyItems {
                     );
                     require(standIn.created(recipient) == 0, "its first creation is undone");
                     require(standIn.created(_payeeOf(i)) == 0, "its second never stood");
-                    require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Verified, "the mark is undone");
+                    require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Verified, "the mark is undone");
                 } else {
                     require(_isDone(outcomes[i]), "the other items are paid");
                     require(standIn.created(recipient) == toRecipient, "the recipient's amount of the row");
                     require(standIn.created(_payeeOf(i)) == toPayee, "the payee's amount of the row");
-                    require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Collected, "and marked");
+                    require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Collected, "and marked");
                 }
             }
             require(standIn.creations() == 4, "four creations stand: two for each of the other items");
@@ -328,7 +329,7 @@ contract PrrpMineManyItemsTest is ManyItems {
 
     /// The same when the creation that fails is the item's first, the recipient's.
     function testWhenTheFirstCreationOfAnItemFailsTheItemIsUndoneAndTheOthersStand() public {
-        (PrrpMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
+        (CoreMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
         (, uint256 toRecipient, uint256 toPayee) = _row(6, "three-claims", B, 3, 20 ether);
         standIn.failFor(proofs[1].recipient, false);
 
@@ -336,7 +337,7 @@ contract PrrpMineManyItemsTest is ManyItems {
         require(succeeded && _isDone(outcomes[0]) && _isDone(outcomes[2]), "the first and the last are paid");
         require(_isSkippedFor(outcomes[1], TokenThatFailsForOneAddress.CreationRefused.selector), "the middle is not");
         require(standIn.created(proofs[1].recipient) == 0 && standIn.created(_payeeOf(1)) == 0, "nothing for it");
-        require(_stateOfClaim(EPOCH, proofs[1].recipient) == PrrpMine.ClaimState.Verified, "and no mark");
+        require(_stateOfClaim(EPOCH, proofs[1].recipient) == CoreMine.ClaimState.Verified, "and no mark");
         require(standIn.created(proofs[0].recipient) == toRecipient && standIn.created(_payeeOf(2)) == toPayee, "rows");
         require(standIn.creations() == 4, "four creations stand");
     }
@@ -350,7 +351,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// runs out is reported as skipped and leaves nothing; and every other item is either paid in
     /// full or reported as not started for want of gas, never left half done.
     function testAnItemThatRunsOutOfGasIsRecordedAndUndoesNoOtherItemAtAnyPlaceAndAnyGas() public {
-        (PrrpMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
+        (CoreMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
         (, uint256 toRecipient, uint256 toPayee) = _row(6, "three-claims", B, 3, 20 ether);
         (, uint256 most) = mine.itemGas();
         // With this the call has, beside its reserve for three items, what its advance and the
@@ -371,16 +372,16 @@ contract PrrpMineManyItemsTest is ManyItems {
                         require(i != failing, "the item that runs out is never paid");
                         require(standIn.created(recipient) == toRecipient, "a paid item is paid in full");
                         require(standIn.created(_payeeOf(i)) == toPayee, "to its payee too");
-                        require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Collected, "and marked");
+                        require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Collected, "and marked");
                         paid++;
                     } else {
                         require(
-                            outcomes[i].reason == bytes4(0) || outcomes[i].reason == PrrpMine.ItemGasBelowMinimum.selector,
+                            outcomes[i].reason == bytes4(0) || outcomes[i].reason == CoreMine.ItemGasBelowMinimum.selector,
                             "skipped: it ran out of gas, or was not started"
                         );
                         require(i == failing || outcomes[i].reason != bytes4(0), "only the failing item runs out");
                         require(standIn.created(recipient) == 0 && standIn.created(_payeeOf(i)) == 0, "nothing");
-                        require(_stateOfClaim(EPOCH, recipient) == PrrpMine.ClaimState.Verified, "and no mark");
+                        require(_stateOfClaim(EPOCH, recipient) == CoreMine.ClaimState.Verified, "and no mark");
                     }
                 }
                 require(standIn.creations() == 2 * paid, "exactly the creations of the paid items stand");
@@ -410,7 +411,7 @@ contract PrrpMineManyItemsTest is ManyItems {
         );
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 3, 0, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 3, 0, address(0));
         vm.warp(PROOFS_OPEN);
 
         uint256[4] memory ranOut;
@@ -437,8 +438,8 @@ contract PrrpMineManyItemsTest is ManyItems {
                 } else {
                     require(!_verified(proofs[i].recipient), "a skipped proof leaves no claim");
                     bytes4 reason = outcomes[i].reason;
-                    if (reason == bytes4(0) || reason == PrrpMine.BuiltInOperationFailed.selector) outOfGas++;
-                    else require(reason == PrrpMine.ItemGasBelowMinimum.selector, "or was not started");
+                    if (reason == bytes4(0) || reason == CoreMine.BuiltInOperationFailed.selector) outOfGas++;
+                    else require(reason == CoreMine.ItemGasBelowMinimum.selector, "or was not started");
                 }
             }
             require(mine.epoch(EPOCH).count == verified, "the count is the number verified");
@@ -464,7 +465,7 @@ contract PrrpMineManyItemsTest is ManyItems {
         require(mine.itemReserveGas() == 20_000, "the reserve this test's amounts are worked from");
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();
-        PrrpMine.Proof[] memory proofs = _commitShort(short, 0, 1, 0, address(0));
+        CoreMine.Proof[] memory proofs = _commitShort(short, 0, 1, 0, address(0));
         vm.warp(PROOFS_OPEN);
         mine.advance();
 
@@ -473,7 +474,7 @@ contract PrrpMineManyItemsTest is ManyItems {
         uint256 state = miningVm.snapshotState();
         (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, 5_090_000);
         require(succeeded, "the call succeeds");
-        require(_isSkippedFor(outcomes[0], PrrpMine.ItemGasBelowMinimum.selector), "the item is not started");
+        require(_isSkippedFor(outcomes[0], CoreMine.ItemGasBelowMinimum.selector), "the item is not started");
         miningVm.revertToState(state);
 
         (succeeded, outcomes) = _proveMany(proofs, 5_200_000);
@@ -487,25 +488,25 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// that kept one reserve for the whole call would succeed while no item can start, and fail
     /// once the hungry item starts and leaves too little to report those after it.
     function testACallAtTheLargestNumberOfItemsNeverFailsOnceItCanReportThemWhateverOneItemUses() public {
-        (PrrpMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
+        (CoreMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn) = _threeClaimsAndAStandInToken();
         standIn.failFor(_payeeOf(0), true);
         uint256 limit = mine.maxItems();
         uint256[2] memory places = [uint256(0), limit / 2];
 
         for (uint256 p = 0; p < 2; p++) {
-            PrrpMine.Collection[] memory items = new PrrpMine.Collection[](limit);
+            CoreMine.Collection[] memory items = new CoreMine.Collection[](limit);
             for (uint256 i = 0; i < limit; i++) {
-                items[i] = PrrpMine.Collection(EPOCH, address(uint160(0x57A46E00 + i)));
+                items[i] = CoreMine.Collection(EPOCH, address(uint160(0x57A46E00 + i)));
             }
-            items[places[p]] = PrrpMine.Collection(EPOCH, proofs[0].recipient);
+            items[places[p]] = CoreMine.Collection(EPOCH, proofs[0].recipient);
             require(_sweepUpward(items, places[p]) != 0, "the sweep reached amounts at which the hungry item ran out");
-            require(_stateOfClaim(EPOCH, proofs[0].recipient) == PrrpMine.ClaimState.Verified, "no mark is left");
+            require(_stateOfClaim(EPOCH, proofs[0].recipient) == CoreMine.ClaimState.Verified, "no mark is left");
         }
     }
 
     /// Send `items` with more and more gas. Returns at how many amounts the item at `hungry` ran
     /// out of gas.
-    function _sweepUpward(PrrpMine.Collection[] memory items, uint256 hungry) internal returns (uint256 ranOut) {
+    function _sweepUpward(CoreMine.Collection[] memory items, uint256 hungry) internal returns (uint256 ranOut) {
         (uint256 least, uint256 most) = mine.itemGas();
         uint256 highest = least + most + items.length * mine.itemReserveGas();
         bool reportsAll;
@@ -531,23 +532,23 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// are skipped and the start stands.
     function testACallWhoseEveryItemIsRefusedSentWhenAStartIsDueStillStartsTheEpoch() public {
         Short memory short = _readShortProofs();
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](2);
-        items[0] = PrrpMine.Collection(1, STRANGER);
-        items[1] = PrrpMine.Collection(2, STRANGER);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](2);
+        items[0] = CoreMine.Collection(1, STRANGER);
+        items[1] = CoreMine.Collection(2, STRANGER);
         require(mine.latestEpoch() == 0, "no epoch yet");
         (bool succeeded, Outcome[] memory outcomes) = _collectMany(items, 0);
         require(succeeded && outcomes[0].skipped && outcomes[1].skipped, "both items are skipped");
         require(mine.latestEpoch() == 1, "and the start the call carried stands");
-        require(mine.stateOf(1) == PrrpMine.State.SeedPending, "epoch 1 waits for its seed");
+        require(mine.stateOf(1) == CoreMine.State.SeedPending, "epoch 1 waits for its seed");
 
         // The seed that is waiting is fixed by a `proveMany` whose one proof is refused.
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_ONE);
         vm.roll(miningVm.getBlockNumber() + 1);
-        PrrpMine.Proof[] memory proofs = new PrrpMine.Proof[](1);
+        CoreMine.Proof[] memory proofs = new CoreMine.Proof[](1);
         proofs[0] = _submission(short.recipients[0], short.results[0], short.one, short.hints[0], 0, address(0));
         (succeeded, outcomes) = _proveMany(proofs, 0);
-        require(succeeded && _isSkippedFor(outcomes[0], PrrpMine.NotInProofWindow.selector), "the proof is skipped");
-        require(mine.stateOf(1) == PrrpMine.State.WorkWindow, "and the seed fix the call carried stands");
+        require(succeeded && _isSkippedFor(outcomes[0], CoreMine.NotInProofWindow.selector), "the proof is skipped");
+        require(mine.stateOf(1) == CoreMine.State.WorkWindow, "and the seed fix the call carried stands");
 
         // Epoch 1's commitment deadline passes; a `proveMany` of refused proofs starts epoch 2.
         vm.warp(T0 + W);
@@ -558,13 +559,13 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// A call with no item is advance and nothing else.
     function testACallWithNoItemAdvancesAndDoesNothingElse() public {
         miningVm.recordLogs();
-        mine.proveMany(new PrrpMine.Proof[](0));
+        mine.proveMany(new CoreMine.Proof[](0));
         MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
         require(logs.length == 1 && logs[0].topics[0] == EPOCH_STARTED, "one event: the start of epoch 1");
         miningVm.setBlockhash(miningVm.getBlockNumber(), HASH_ONE);
         vm.roll(miningVm.getBlockNumber() + 1);
-        mine.collectMany(new PrrpMine.Collection[](0));
-        require(mine.stateOf(1) == PrrpMine.State.WorkWindow, "the second fixed the seed");
+        mine.collectMany(new CoreMine.Collection[](0));
+        require(mine.stateOf(1) == CoreMine.State.WorkWindow, "the second fixed the seed");
     }
 
     /// The chain layer's read of the starting block's hash fails while a seed is waiting.
@@ -579,21 +580,21 @@ contract PrrpMineManyItemsTest is ManyItems {
         layered.setLayerReference(9_000_001);
         layered.setLayerReply(MineOnALayerTheTestSets.Reply.Fails);
 
-        PrrpMine.Proof[] memory proofs = new PrrpMine.Proof[](1);
+        CoreMine.Proof[] memory proofs = new CoreMine.Proof[](1);
         proofs[0] = _submission(STRANGER, new bytes(256), new bytes(256), 0, 0, address(0));
         proofs[0].number = 1;
         (bool succeeded, bytes4 advanceSkipped, bytes4 itemSkipped) =
-            _sendAndReadTwoEvents(abi.encodeCall(PrrpMine.proveMany, (proofs)), PROOF_SKIPPED);
+            _sendAndReadTwoEvents(abi.encodeCall(CoreMine.proveMany, (proofs)), PROOF_SKIPPED);
         require(succeeded && advanceSkipped == bytes4(ADVANCE_SKIPPED), "advance was skipped and said so");
-        require(itemSkipped == PrrpMine.NotInProofWindow.selector, "and the proof was looked at and skipped");
+        require(itemSkipped == CoreMine.NotInProofWindow.selector, "and the proof was looked at and skipped");
 
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](1);
-        items[0] = PrrpMine.Collection(1, STRANGER);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](1);
+        items[0] = CoreMine.Collection(1, STRANGER);
         (succeeded, advanceSkipped, itemSkipped) =
-            _sendAndReadTwoEvents(abi.encodeCall(PrrpMine.collectMany, (items)), COLLECTION_SKIPPED);
+            _sendAndReadTwoEvents(abi.encodeCall(CoreMine.collectMany, (items)), COLLECTION_SKIPPED);
         require(succeeded && advanceSkipped == bytes4(ADVANCE_SKIPPED), "the same for a collection");
-        require(itemSkipped == PrrpMine.EpochNotFinal.selector, "which was looked at and skipped");
-        require(layered.stateOf(1) == PrrpMine.State.SeedPending, "the seed still waits");
+        require(itemSkipped == CoreMine.EpochNotFinal.selector, "which was looked at and skipped");
+        require(layered.stateOf(1) == CoreMine.State.SeedPending, "the seed still waits");
     }
 
     // ------------------------------------------------------------------ the limit on items
@@ -603,15 +604,15 @@ contract PrrpMineManyItemsTest is ManyItems {
     function testACallWithMoreItemsThanTheLimitIsRefusedAsAWhole() public {
         uint256 limit = mine.maxItems();
         require(limit != 0, "the HyperEVM layer sets the limit");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, limit + 1, limit));
-        mine.proveMany(new PrrpMine.Proof[](limit + 1));
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.TooManyItems.selector, limit + 1, limit));
-        mine.collectMany(new PrrpMine.Collection[](limit + 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, limit + 1, limit));
+        mine.proveMany(new CoreMine.Proof[](limit + 1));
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.TooManyItems.selector, limit + 1, limit));
+        mine.collectMany(new CoreMine.Collection[](limit + 1));
         require(mine.latestEpoch() == 0, "a refused call leaves no start behind");
 
-        PrrpMine.Collection[] memory items = new PrrpMine.Collection[](limit);
+        CoreMine.Collection[] memory items = new CoreMine.Collection[](limit);
         for (uint256 i = 0; i < limit; i++) {
-            items[i] = PrrpMine.Collection(1, address(uint160(1000 + i)));
+            items[i] = CoreMine.Collection(1, address(uint160(1000 + i)));
         }
         (bool succeeded, Outcome[] memory outcomes) = _collectMany(items, 0);
         require(succeeded && outcomes[limit - 1].skipped, "a call at the limit is taken, to its last item");
@@ -624,7 +625,7 @@ contract PrrpMineManyItemsTest is ManyItems {
     /// own, and the stand-in token's code at the token's address.
     function _threeClaimsAndAStandInToken()
         internal
-        returns (PrrpMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn)
+        returns (CoreMine.Proof[] memory proofs, TokenThatFailsForOneAddress standIn)
     {
         Short memory short = _readShortProofs();
         _openTheWorkWindowOfEpochTwo();

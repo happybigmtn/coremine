@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -27,9 +28,9 @@ contract PrrpMineCollectionLastEraTest is CollectionMine {
     /// The token's code is replaced by a single invalid instruction, so that any call to it
     /// would fail the collection.
     function testABudgetSmallerThanTheCountMarksEachClaimCollectedAndDoesNotCallTheToken() public {
-        PrrpMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
-        PrrpMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
-        PrrpMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory open = _commit(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory none = _commit(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory whole = _commit(UNDER_LEAVES_OF_8);
         vm.warp(PROOFS_OPEN);
         vm.startPrank(RELAYER);
         mine.prove(open);
@@ -54,8 +55,8 @@ contract PrrpMineCollectionLastEraTest is CollectionMine {
             vm.prank(COLLECTOR);
             mine.collect(EPOCH, recipients[i]);
             _collectedWas(EPOCH, recipients[i], 0, 0, paidTo[i], COLLECTOR);
-            require(_stateOfClaim(EPOCH, recipients[i]) == PrrpMine.ClaimState.Collected, "marked collected");
-            vm.expectRevert(abi.encodeWithSelector(PrrpMine.AlreadyCollected.selector, EPOCH, recipients[i]));
+            require(_stateOfClaim(EPOCH, recipients[i]) == CoreMine.ClaimState.Collected, "marked collected");
+            vm.expectRevert(abi.encodeWithSelector(CoreMine.AlreadyCollected.selector, EPOCH, recipients[i]));
             mine.collect(EPOCH, recipients[i]);
         }
 
@@ -67,7 +68,7 @@ contract PrrpMineCollectionLastEraTest is CollectionMine {
     /// one base unit: the payee receives the base unit and the recipient nothing. The era has
     /// ended by then, and the reward is still paid from the epoch's stored budget.
     function testTheOneBaseUnitOfTheLastEraGoesToThePayeeAfterEmissionHasEnded() public {
-        PrrpMine.Proof memory proof = _commit(TIP_WITH_PAYEE);
+        CoreMine.Proof memory proof = _commit(TIP_WITH_PAYEE);
         vm.warp(PROOFS_OPEN);
         vm.prank(RELAYER);
         mine.prove(proof);
@@ -131,7 +132,7 @@ contract PrrpMineCollectionOnASilentLayerTest is CollectionMine {
         vm.warp(PROOFS_OPEN);
         layered.setLayerReference(503);
         for (uint256 i = 0; i < 4; i++) {
-            PrrpMine.Proof memory proof = _published(indexes[i]);
+            CoreMine.Proof memory proof = _published(indexes[i]);
             proof.underRoot = false;
             recipients[i] = proof.recipient;
             vm.prank(RELAYER);
@@ -141,10 +142,10 @@ contract PrrpMineCollectionOnASilentLayerTest is CollectionMine {
         // 4 starts there, and in the next block its seed is waiting.
         vm.warp(PROOFS_CLOSED);
         layered.setLayerReference(504);
-        require(mine.advance() == PrrpMine.Step.StartEpoch && mine.latestEpoch() == 4, "epoch 4 starts");
+        require(mine.advance() == CoreMine.Step.StartEpoch && mine.latestEpoch() == 4, "epoch 4 starts");
         layered.setLayerReference(505);
-        (,,,,, PrrpMine.State state,) = mine.latest();
-        require(state == PrrpMine.State.SeedPending, "its seed is waiting");
+        (,,,,, CoreMine.State state,) = mine.latest();
+        require(state == CoreMine.State.SeedPending, "its seed is waiting");
 
         // The read fails; it returns nothing; it returns a zero hash; it returns five bytes.
         MineOnALayerTheTestSets.Reply[4] memory replies = [
@@ -153,11 +154,11 @@ contract PrrpMineCollectionOnASilentLayerTest is CollectionMine {
             MineOnALayerTheTestSets.Reply.Hash,
             MineOnALayerTheTestSets.Reply.FiveBytes
         ];
-        PrrpMine.SkipReason[4] memory reasons = [
-            PrrpMine.SkipReason.NoHash,
-            PrrpMine.SkipReason.NoHash,
-            PrrpMine.SkipReason.ZeroHash,
-            PrrpMine.SkipReason.MalformedReply
+        CoreMine.SkipReason[4] memory reasons = [
+            CoreMine.SkipReason.NoHash,
+            CoreMine.SkipReason.NoHash,
+            CoreMine.SkipReason.ZeroHash,
+            CoreMine.SkipReason.MalformedReply
         ];
         for (uint256 i = 0; i < 4; i++) {
             layered.setLayerReply(replies[i]);
@@ -171,7 +172,7 @@ contract PrrpMineCollectionOnASilentLayerTest is CollectionMine {
             require(logs[0].emitter == address(mine) && logs[0].topics[0] == ADVANCE_SKIPPED, "first the skip");
             require(abi.decode(logs[0].data, (uint8)) == uint8(reasons[i]), "with its reason");
             require(logs[logs.length - 1].topics[0] == COLLECTED, "then, after the token's own events, the collection");
-            require(_stateOfClaim(EPOCH, recipients[i]) == PrrpMine.ClaimState.Collected, "the claim is collected");
+            require(_stateOfClaim(EPOCH, recipients[i]) == CoreMine.ClaimState.Collected, "the claim is collected");
             // The budget over four claims: 41,666.666666666666666666 / 4, the remainder dropped.
             require(token.minedTotal() == 10_416_666666666666666666 * (i + 1), "the reward was created");
             require(mine.epoch(4).seed == bytes32(0) && mine.seededCount() == 2, "and epoch 4 still has no seed");

@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error (9582): Member "prove" not found or not visible after argument-dependent lookup in type(contract PrrpMine).
+   --> test/mining/ProofVectors.sol:252:81:
+    |
+252 |         (bool accepted, bytes memory reply) = address(mine).call(abi.encodeCall(PrrpMine.prove, (proof)));
+    |                                                                                 ^^^^^^^^^^^^^^

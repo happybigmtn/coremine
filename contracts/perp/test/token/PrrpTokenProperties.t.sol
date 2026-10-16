@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {vm} from "../Vm.sol";
@@ -238,9 +239,9 @@ contract PrrpTokenPropertiesTest {
     /// compiled interface, is recorded in the ticket; the others are views.
     function _writeSelectors() internal pure returns (bytes4[6] memory) {
         return [
-            PrrpToken.mint.selector,
-            PrrpToken.burn.selector,
-            PrrpToken.permit.selector,
+            CoreToken.mint.selector,
+            CoreToken.burn.selector,
+            CoreToken.permit.selector,
             bytes4(keccak256("transfer(address,uint256)")),
             bytes4(keccak256("transferFrom(address,address,uint256)")),
             bytes4(keccak256("approve(address,uint256)"))

@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
@@ -103,7 +105,7 @@ contract PrrpMineDeploymentRouteTest {
         (made, createGas) = new Deployer().create(creation);
         require(made != address(0), "the one creation succeeded");
         mine = PrrpMine(made);
-        token = mine.token();
+        token = PrrpToken(address(mine.token()));
     }
 
     // ------------------------------------------------------------------ each names the other
@@ -111,8 +113,8 @@ contract PrrpMineDeploymentRouteTest {
     function testOneCreationLeavesAMineAndATokenThatNameEachOther() public {
         require(address(mine).code.length != 0 && address(token).code.length != 0, "both have code");
         emit log_named_address("the mine", address(mine));
-        emit log_named_address("PrrpMine.token()", address(token));
-        emit log_named_address("PrrpToken.creator()", token.creator());
+        emit log_named_address("CoreMine.token()", address(token));
+        emit log_named_address("CoreToken.creator()", token.creator());
         require(token.creator() == address(mine), "the token names the mine as its only mining creator");
         // The address of the first contract an address creates: the hash of the list of that
         // address and the count 1, in the chain's list encoding.
@@ -130,7 +132,7 @@ contract PrrpMineDeploymentRouteTest {
         );
         require(token.airdropRoot() == ROOT_PLACEHOLDER, "the airdrop root the mine was given");
 
-        vm.expectRevert(abi.encodeWithSelector(PrrpToken.NotCreator.selector, address(this)));
+        vm.expectRevert(abi.encodeWithSelector(CoreToken.NotCreator.selector, address(this)));
         token.mint(address(this), 1);
     }
 

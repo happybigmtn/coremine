@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 133, in main
+    result = run(args.configuration)
+  File "/home/r/Projects/coremine/coremine/local_demo.py", line 89, in run
+    committed = chain.send({'to': mine, 'data': selector('commit(uint256,bytes32)') +
+        encode(['uint256', 'bytes32'], [number, bytes.fromhex(result['commitment'][2:])]).hex(),
+        'gas': hex(1_000_000)})
+  File "/home/r/Projects/coremine/scripts/perp_miner_local_chain.py", line 177, in send
+    raise RuntimeError(f'Local transaction was refused: {transaction}')
+RuntimeError: Local transaction was refused: {'to': '0x5fbdb2315678afecb367f032d93f642f64180aa3', 'data': '0xf2f03877000000000000000000000000000000000000000000000000000000000000000150f3c6063467e53f33453c217201bed11efce6891714ec63afcdd9d9188be065', 'gas': '0xf4240'}

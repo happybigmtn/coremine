@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreToken} from "../../src/core/CoreToken.sol";
 
 import {PrrpToken} from "../../src/token/PrrpToken.sol";
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
@@ -31,24 +32,24 @@ contract PrrpTokenAirdropZeroRootTest {
         PrrpMine mine = new PrrpMine(
             vm.parseJsonBytes(vm.readFile("test/fixtures/test_modulus.json"), ".n"), 1000, W, 1000, B, H, 8, T0, bytes32(0)
         );
-        token = PrrpToken(mine.token());
+        token = PrrpToken(address(mine.token()));
         require(token.airdropRoot() == bytes32(0), "the compiled root is zero");
     }
 
     function testAPathOfThirtyThreeSiblingsIsRefusedUnderAZeroRoot() public {
         uint256 ceiling = token.AIRDROP_CEILING();
         vm.prank(STRANGER);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         token.claimAirdrop(ANYONE, ceiling, 0, new bytes32[](33));
         _requireNothingCreated();
     }
 
     function testAPositionBeyondThePathIsRefusedUnderAZeroRoot() public {
         vm.prank(STRANGER);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         token.claimAirdrop(ANYONE, 5, 1, new bytes32[](0));
         vm.prank(STRANGER);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         token.claimAirdrop(ANYONE, 5, 1 << 255, new bytes32[](3));
         _requireNothingCreated();
     }
@@ -65,7 +66,7 @@ contract PrrpTokenAirdropZeroRootTest {
             path[i] = sibling;
         }
         vm.prank(STRANGER);
-        vm.expectRevert(PrrpToken.AirdropNotEntitled.selector);
+        vm.expectRevert(CoreToken.AirdropNotEntitled.selector);
         token.claimAirdrop(account, amount, position, path);
         _requireNothingCreated();
     }

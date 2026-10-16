@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -26,22 +27,22 @@ contract PrrpMineHostileChainTest is HostileChain {
         public
     {
         _openEpochTwo();
-        PrrpMine.Epoch memory second = mine.epoch(EPOCH);
+        CoreMine.Epoch memory second = mine.epoch(EPOCH);
         require(second.start == 1_003_600, "epoch 2 starts at the chain's time");
         require(second.commitDeadline == 1_007_200 && second.proofDeadline == 1_010_800, "an hour and an hour");
 
         // The one second a miner has. Two miners that already hold a result commit in it.
         _nextBlock(1_003_601);
-        PrrpMine.Proof memory inTime = _commit(NO_TIP);
-        PrrpMine.Proof memory tooLate = _commit(UNDER_LEAVES_OF_5);
-        require(_refusal(inTime) == PrrpMine.NotInProofWindow.selector, "a proof before its window is refused");
+        CoreMine.Proof memory inTime = _commit(NO_TIP);
+        CoreMine.Proof memory tooLate = _commit(UNDER_LEAVES_OF_5);
+        require(_refusal(inTime) == CoreMine.NotInProofWindow.selector, "a proof before its window is refused");
         require(!_verified(inTime.recipient), "and no claim is recorded");
         require(miningVm.getBlockTimestamp() == 1_003_601, "the last block dated inside the work window");
 
         // The jump: the chain's next block is dated 3,600 seconds later.
         _nextBlock(1_007_201);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.ProofWindow, "the work window ended by the chain's clock");
-        vm.expectRevert(abi.encodeWithSelector(PrrpMine.WorkWindowClosed.selector, EPOCH, 1_007_200));
+        require(mine.stateOf(EPOCH) == CoreMine.State.ProofWindow, "the work window ended by the chain's clock");
+        vm.expectRevert(abi.encodeWithSelector(CoreMine.WorkWindowClosed.selector, EPOCH, 1_007_200));
         mine.recordCommitment(EPOCH, _commitment(UNDER_LEAVES_OF_3));
 
         // The proof window opened by the same clock: the proof is accepted now, and the call
@@ -52,8 +53,8 @@ contract PrrpMineHostileChainTest is HostileChain {
 
         // A second jump of 3,600 seconds: the proof window is over.
         _nextBlock(1_010_801);
-        require(mine.stateOf(EPOCH) == PrrpMine.State.Final, "the proof window ended by the chain's clock");
-        require(_refusal(tooLate) == PrrpMine.NotInProofWindow.selector, "a proof after its window is refused");
+        require(mine.stateOf(EPOCH) == CoreMine.State.Final, "the proof window ended by the chain's clock");
+        require(_refusal(tooLate) == CoreMine.NotInProofWindow.selector, "a proof after its window is refused");
         require(!_verified(tooLate.recipient) && mine.epoch(EPOCH).count == 1, "and no claim is recorded");
     }
 
@@ -64,9 +65,9 @@ contract PrrpMineHostileChainTest is HostileChain {
     /// claim is paid the whole budget. Rewards: tip-vectors.json, `three-claims` and `one-claim`.
     function testWithEveryProofButOneKeptOutForAProofWindowTheOneAdmittedClaimIsPaidTheWholeEpochBudget() public {
         _openEpochTwo();
-        PrrpMine.Proof memory keptOut = _commit(UNDER_LEAVES_OF_3);
-        PrrpMine.Proof memory admitted = _commit(UNDER_LEAVES_OF_5);
-        PrrpMine.Proof memory alsoKeptOut = _commit(UNDER_LEAVES_OF_8);
+        CoreMine.Proof memory keptOut = _commit(UNDER_LEAVES_OF_3);
+        CoreMine.Proof memory admitted = _commit(UNDER_LEAVES_OF_5);
+        CoreMine.Proof memory alsoKeptOut = _commit(UNDER_LEAVES_OF_8);
         require(admitted.tip == 0, "the admitted claim names no tip, so its reward is all its recipient's");
         (uint256 ofThree,,) = _row(6, "three-claims", B, 3, 20 ether);
         (uint256 ofOne,,) = _row(5, "one-claim", B, 1, 20 ether);
@@ -88,8 +89,8 @@ contract PrrpMineHostileChainTest is HostileChain {
         _nextBlock(START_TWO + HOUR);
         mine.prove(admitted);
         _nextBlock(START_TWO + 2 * HOUR);
-        require(_refusal(keptOut) == PrrpMine.NotInProofWindow.selector, "a proof kept out for the window is refused");
-        require(_refusal(alsoKeptOut) == PrrpMine.NotInProofWindow.selector, "and so is the other");
+        require(_refusal(keptOut) == CoreMine.NotInProofWindow.selector, "a proof kept out for the window is refused");
+        require(_refusal(alsoKeptOut) == CoreMine.NotInProofWindow.selector, "and so is the other");
         require(mine.epoch(EPOCH).count == 1, "one verified claim");
 
         mine.collect(EPOCH, admitted.recipient);
@@ -97,7 +98,7 @@ contract PrrpMineHostileChainTest is HostileChain {
         require(token.balanceOf(admitted.recipient) == ofOne, "the one admitted claim is paid the whole epoch budget");
         require(token.minedTotal() == ofOne, "and nothing else is created for the epoch");
         require(
-            _collectionRefusal(EPOCH, keptOut.recipient) == PrrpMine.NoVerifiedClaim.selector,
+            _collectionRefusal(EPOCH, keptOut.recipient) == CoreMine.NoVerifiedClaim.selector,
             "nothing to collect for a miner kept out"
         );
         require(token.balanceOf(keptOut.recipient) == 0 && token.balanceOf(alsoKeptOut.recipient) == 0, "nothing");

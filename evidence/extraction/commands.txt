@@ -22,3 +22,28 @@ canonical test-slot -- env PYTHONPATH=tests timeout 180 .venv/bin/python -B -m u
 
 All five existing reference vector files regenerate byte-identically (exit0):
 .venv/bin/python -B -m perp_reference check --vectors all
+
+Generic core/refactor full existing Foundry suite:
+canonical test-slot -- forge test --root contracts/perp --offline
+349PASS, 0FAIL, 2original optional public-airdrop-manifest skips.
+Original and final captured logs retained separately.
+
+Named exact-layer local lifecycle (2viable epochs each; genuine C65536squarings,
+64primalityrounds, process killed after durable checkpoint64 then resumed):
+canonical test-slot -- .venv/bin/python -B -m coremine.local_demo configurations/prrp-local.json --out evidence/extraction/prrp-local-journey.json
+canonical test-slot -- .venv/bin/python -B -m coremine.local_demo configurations/copper-local.json --out evidence/extraction/copper-local-journey.json
+Both PASS; each includes genuine deploy/commit/prove/collect receipts and conserved
+recipient/token supply. The intervening unseeded epoch2 is void; continuation is
+in seeded epoch3, not a claim of uninterrupted pipelining.
+Earlier remapping failure and default-layer success are retained separately,
+without counting them as exact named-layer acceptance.
+
+Configured native/vector proofs and wrong-domain refusals:
+.venv/bin/python -B -m unittest discover -s tests -p test_coremine_configured_vectors.py -v
+2PASS3.205s; final repeated after named reference defaults were isolated.
+
+Unsigned artifact build (no signing/network sending):
+.venv/bin/python -B -m coremine.build configurations/prrp-local.json --out build/prrp-local
+.venv/bin/python -B -m coremine.build configurations/copper-local.json --out build/copper-local
+Each runtime17252bytes; init+constructor29821bytes; generated-chain source hash
+verified against compiler metadata before artifacts/localchain execution.

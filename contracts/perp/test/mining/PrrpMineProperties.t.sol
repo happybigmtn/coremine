@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
+import {CoreMine} from "../../src/core/CoreMine.sol";
 
 import {PrrpMine} from "../../src/mining/PrrpMine.sol";
 import {vm} from "../Vm.sol";
@@ -118,13 +119,13 @@ contract PrrpMinePropertiesTest {
             } else if (kind == 13) {
                 vm.prank(caller);
                 (bool ok,) = address(mine).call(
-                    abi.encodeCall(PrrpMine.recordCommitment, (amount % (knownEpochs + 2), bytes32(r)))
+                    abi.encodeCall(CoreMine.recordCommitment, (amount % (knownEpochs + 2), bytes32(r)))
                 );
                 ok;
             } else if (kind == 14) {
                 vm.prank(caller);
                 (bool ok,) =
-                    address(mine).call(abi.encodeCall(PrrpMine.recordRoot, (amount % (knownEpochs + 2), bytes32(r))));
+                    address(mine).call(abi.encodeCall(CoreMine.recordRoot, (amount % (knownEpochs + 2), bytes32(r))));
                 ok;
             } else {
                 vm.prank(caller);
@@ -139,7 +140,7 @@ contract PrrpMinePropertiesTest {
     function _advance(address caller) internal {
         if (knownSeed[knownEpochs] != bytes32(0)) reachedRepeats++;
         vm.prank(caller);
-        (bool ok,) = address(mine).call(abi.encodeCall(PrrpMine.advance, ()));
+        (bool ok,) = address(mine).call(abi.encodeCall(CoreMine.advance, ()));
         // Property 5: a repeated call for a seeded epoch succeeds. So does every other advance.
         require(ok, "advance succeeds whatever there is to do");
     }
@@ -162,7 +163,7 @@ contract PrrpMinePropertiesTest {
         uint256 seeded;
         uint256 newlySeeded;
         for (uint256 number = 1; number <= epochs; number++) {
-            PrrpMine.Epoch memory stored = mine.epoch(number);
+            CoreMine.Epoch memory stored = mine.epoch(number);
             bytes32 startRecord = keccak256(
                 abi.encode(
                     stored.startBlock,
@@ -205,7 +206,7 @@ contract PrrpMinePropertiesTest {
 
     /// The rule for starting, restated: epoch 1 from `t0`; a later epoch once the previous
     /// commitment deadline has passed, or at once if the previous epoch is void.
-    function _checkAStart(uint256 number, PrrpMine.Epoch memory stored) internal {
+    function _checkAStart(uint256 number, CoreMine.Epoch memory stored) internal {
         require(stored.seed == bytes32(0), "a new epoch has no seed");
         require(stored.startBlock == miningVm.getBlockNumber() && stored.start == miningVm.getBlockTimestamp(), "start is here and now");
         require(stored.commitDeadline == miningVm.getBlockTimestamp() + 1000, "commitment deadline is start + W");
@@ -214,7 +215,7 @@ contract PrrpMinePropertiesTest {
             require(miningVm.getBlockTimestamp() >= 1_000_000, "epoch 1 started before t0");
             return;
         }
-        PrrpMine.Epoch memory previous = mine.epoch(number - 1);
+        CoreMine.Epoch memory previous = mine.epoch(number - 1);
         bool deadlinePassed = miningVm.getBlockTimestamp() >= previous.commitDeadline;
         bool hashGone = previous.seed == bytes32(0) && miningVm.getBlockNumber() - previous.startBlock > 256;
         if (hashGone && !deadlinePassed) reachedVoid++;
