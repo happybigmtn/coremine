@@ -1,0 +1,1568 @@
+test_canonical_strings_and_integers_bind_the_same_exact_deployment_values (configuration_unit_regression.ConfigurationUnits.test_canonical_strings_and_integers_bind_the_same_exact_deployment_values) ... ERROR
+test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) ... 
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=True) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=False) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=1.5) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=18.0) ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='01') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='+1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=' 1') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1 ') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1.0') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1e3') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='0x10') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='') ... FAIL
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=None) ... ERROR
+  test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='decimals', value=18.0) ... FAIL
+test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) ... 
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='chain_id', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='epoch_budget', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='work_window', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='proof_window', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='era_length', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='squarings', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='primality_rounds', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='earliest_start', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+  test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='airdrop_ceiling', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999") ... FAIL
+
+======================================================================
+ERROR: test_canonical_strings_and_integers_bind_the_same_exact_deployment_values (configuration_unit_regression.ConfigurationUnits.test_canonical_strings_and_integers_bind_the_same_exact_deployment_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 47, in test_canonical_strings_and_integers_bind_the_same_exact_deployment_values
+    left, right = self.read(integers), self.read(strings)
+                                       ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 24, in load
+    raise ValueError('The EVM token uses 18 minor-unit decimals')
+ValueError: The EVM token uses 18 minor-unit decimals
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+ERROR: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 33, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    self.read(offered)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 24, in read
+    return load(self.path)
+  File "/home/r/Projects/coremine/coremine/configuration.py", line 18, in load
+    value = config[field] = int(config[field])
+                            ~~~^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=False)
+----------------------------------------------------------------------
+ValueError: Chain, windows, era length and work must be positive
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "Chain, windows, era length and work must be positive"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='chain_id', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "epoch_budget" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "epoch_budget" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "epoch_budget" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='epoch_budget', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "epoch_budget" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=False)
+----------------------------------------------------------------------
+ValueError: Chain, windows, era length and work must be positive
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "Chain, windows, era length and work must be positive"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='work_window', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=False)
+----------------------------------------------------------------------
+ValueError: Chain, windows, era length and work must be positive
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "Chain, windows, era length and work must be positive"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='proof_window', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=False)
+----------------------------------------------------------------------
+ValueError: Chain, windows, era length and work must be positive
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "Chain, windows, era length and work must be positive"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='era_length', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=False)
+----------------------------------------------------------------------
+ValueError: Chain, windows, era length and work must be positive
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "Chain, windows, era length and work must be positive"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='squarings', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=True)
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=False)
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=1.5)
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=18.0)
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='01')
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='+1')
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value=' 1')
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1 ')
+----------------------------------------------------------------------
+ValueError: Named deployments require the existing 64-round primality workload
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Named deployments require the existing 64-round primality workload"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='primality_rounds', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "earliest_start" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "earliest_start" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "earliest_start" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='earliest_start', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "earliest_start" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1.0')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1.0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "airdrop_ceiling" does not match "invalid literal for int() with base 10: '1.0'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='1e3')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '1e3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "airdrop_ceiling" does not match "invalid literal for int() with base 10: '1e3'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='0x10')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: '0x10'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "airdrop_ceiling" does not match "invalid literal for int() with base 10: '0x10'"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='airdrop_ceiling', value='')
+----------------------------------------------------------------------
+ValueError: invalid literal for int() with base 10: ''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "airdrop_ceiling" does not match "invalid literal for int() with base 10: ''"
+
+======================================================================
+FAIL: test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (configuration_unit_regression.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) (field='decimals', value=18.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 32, in test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='chain_id', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "chain_id" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='epoch_budget', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "epoch_budget" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='work_window', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "work_window" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='proof_window', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "proof_window" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='era_length', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "era_length" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='squarings', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "squarings" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='primality_rounds', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "primality_rounds" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='earliest_start', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "earliest_start" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+======================================================================
+FAIL: test_negative_or_overflowing_integers_and_strings_are_refused (configuration_unit_regression.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) (field='airdrop_ceiling', value="'9999999999999999999999999999999999999999999999999999999999999999999999999999999")
+----------------------------------------------------------------------
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-config-correction/test_coremine_configuration_units.py", line 41, in test_negative_or_overflowing_integers_and_strings_are_refused
+    with self.assertRaisesRegex(ValueError, field):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: "airdrop_ceiling" does not match "Exceeds the limit (4300 digits) for integer string conversion: value has 10000 digits; use sys.set_int_max_str_digits() to increase the limit"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.042s
+
+FAILED (failures=118, errors=10)

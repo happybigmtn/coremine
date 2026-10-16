@@ -75,3 +75,25 @@ under `evidence/extraction/`. Original optional workload skips remain explicit.
 Native Solana verification, shared supply/bridging and the final PRRP pinned
 integration remain required subsequent work. This EVM extraction supplies no
 shared-currency mint authority or bridge substitute.
+
+## Supported configuration domain
+
+JSON numeric inputs are exact integers or canonical unsigned decimal strings.
+Booleans, floats, signs, whitespace, leading zeroes and overflowing values are
+refused. The same normalized values feed approval hashes and constructor ABI.
+The generic deployment domain is positive B<2^88; chain/T/W/P in1..2^63-1;
+t0 in0..2^63-1; H positive; R exactly64. The original B<=uint256.max/2/H
+arithmetic guard remains, and the exact76-era mined ceiling plus airdrop must
+fit uint256. Loading checks t0+W+P; constructors also check the later of t0 and
+the actual deployment timestamp. Every actual epoch start checks its complete
+native signed64 deadline before persisting the epoch.
+
+Only the fixed named PRRP adapters on local chain31337 retain inherited toy
+parameters for the original mathematical/compatibility fixtures, including
+R0 and very large budgets. Generic CoreMine/CoreToken deployments have no such
+exception, including deployments named PRRP; public PRRP is strict. Original
+maxTip/proof/storage88-bit limits and token arithmetic guards are unchanged.
+The historical huge-budget proof fixture still proves that an88-bit-overflowing
+tip is refused even when below that fixture budget. Public chain-layer test
+mocks use64 primality rounds and their matching exact test approval fingerprint;
+their chain-constant assertions remain intact.

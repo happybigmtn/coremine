@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
+import {CoreConfiguration} from "./CoreConfiguration.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
@@ -125,6 +126,9 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         // Every ceiling is below 2 x B x H, so no later sum can overflow. It also keeps B below
         // 2^255, which `_onesIn` relies on.
         if (epochBudget_ > type(uint256).max / 2 / eraLength_) revert ScheduleTooLarge();
+        if (!_legacyLocalFixtures()) {
+            CoreConfiguration.schedule(epochBudget_, workWindow_, eraLength_, earliestStart_, metadata_.airdropCeiling);
+        }
         creator = creator_;
         epochBudget = epochBudget_;
         workWindow = workWindow_;
@@ -133,6 +137,10 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         airdropRoot = airdropRoot_;
         AIRDROP_CEILING = metadata_.airdropCeiling;
     }
+
+    /// Only the fixed PRRP adapter overrides this for its inherited local fixtures.
+    /// Generic deployments cannot enable the exception through metadata or arguments.
+    function _legacyLocalFixtures() internal view virtual returns (bool) { return false; }
 
     function _deploymentFingerprint(bytes32 legacy, string memory name_, string memory symbol_, uint256 airdropCeiling_)
         internal pure virtual returns (bytes32)

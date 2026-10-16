@@ -8,6 +8,10 @@ contract PrrpToken is CoreToken {
         CoreToken(creator_, budget_, window_, era_, start_, root_, CoreToken.Metadata("PRRP", "PRRP", 15_350_877_192982456140344000))
     {}
 
+    // Legacy toy fixture parameters remain available only through this named
+    // adapter on the established local test chain, never generic/public builds.
+    function _legacyLocalFixtures() internal view override returns (bool) { return block.chainid == 31337; }
+
     function APPROVED_CONFIGURATION() public pure override returns (bytes32) {
         return _approvedConfiguration("PrrpToken");
     }

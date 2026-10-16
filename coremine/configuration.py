@@ -1,12 +1,27 @@
 """Validate named independent EVM deployments and generate their build layer."""
 import argparse
 import json
+import re
 from pathlib import Path
 from eth_abi import encode
 from eth_utils import keccak
 from perp_reference.schedule import lifetime_mined
 
 ROOT = Path(__file__).resolve().parents[1]
+NATIVE_MAX = (1 << 63) - 1
+
+
+def exact_uint(value, field):
+    """Accept a JSON integer or its canonical unsigned decimal spelling."""
+    if type(value) is int:
+        result = value
+    elif type(value) is str and len(value) <= 78 and re.fullmatch(r"0|[1-9][0-9]*", value):
+        result = int(value)
+    else:
+        raise ValueError(f'{field} must be an integer or canonical unsigned decimal string')
+    if not 0 <= result < 1 << 256:
+        raise ValueError(f'{field} must fit uint256')
+    return result
 
 
 def load(path):
@@ -14,10 +29,8 @@ def load(path):
     if config['mode'] != 'independent-native':
         raise ValueError('This configuration creates a separate native currency, not shared global supply.')
     for field in ('chain_id', 'epoch_budget', 'work_window', 'proof_window', 'era_length',
-                  'squarings', 'primality_rounds', 'earliest_start', 'airdrop_ceiling'):
-        value = config[field] = int(config[field])
-        if not 0 <= value < 1 << 256:
-            raise ValueError(f'{field} must fit uint256')
+                  'squarings', 'primality_rounds', 'earliest_start', 'airdrop_ceiling', 'decimals'):
+        config[field] = exact_uint(config[field], field)
     if not config['name'] or not config['symbol']:
         raise ValueError('Token name and symbol must be nonempty')
     if config['decimals'] != 18:
@@ -25,6 +38,13 @@ def load(path):
     if min(config['chain_id'], config['work_window'], config['proof_window'],
            config['era_length'], config['squarings']) <= 0:
         raise ValueError('Chain, windows, era length and work must be positive')
+    for field in ('chain_id', 'squarings', 'work_window', 'proof_window', 'earliest_start'):
+        if config[field] > NATIVE_MAX:
+            raise ValueError(f'{field} exceeds the native miner signed64 domain')
+    if not 0 < config['epoch_budget'] < 1 << 88:
+        raise ValueError('epoch_budget must be positive and below2^88')
+    if config['earliest_start'] + config['work_window'] + config['proof_window'] > NATIVE_MAX:
+        raise ValueError('earliest_start/work_window/proof_window exceed the native deadline domain')
     if config['primality_rounds'] != 64:
         raise ValueError('Named deployments require the existing 64-round primality workload')
     if config['epoch_budget'] > ((1 << 256) - 1) // 2 // config['era_length']:

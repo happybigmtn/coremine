@@ -1,0 +1,591 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+Compiling 38 files with Solc 0.8.30
+Solc 0.8.30 finished in 25.54s
+Compiler run successful!
+
+Ran 6 tests for test/core/CoreConfiguration.t.sol:CoreConfigurationTest
+[PASS] testExactLifetimeAndAirdropConservation() (gas: 102889)
+[PASS] testFutureAndActualDeploymentStartAreBothBounded() (gas: 102568)
+[PASS] testGenericNativeIntegerBounds() (gas: 305634)
+[PASS] testLegacyLocalToyRoundsPreservedButMineTipDomainIsNotLoosened() (gas: 11040765)
+[PASS] testReferenceBudgetBoundsCannotBeEnabledByPrpMetadata() (gas: 125982)
+[PASS] testValidBoundaryDeploymentAndLateEpochGuard() (gas: 241871)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 4.63ms (2.65ms CPU time)
+
+Ran 28 tests for test/mining/PrrpMine.t.sol:PrrpMineTest
+[PASS] testADifferentStartingBlockHashGivesADifferentSeed() (gas: 276099)
+[PASS] testAHaltLongerThanTheWorkWindowVoidsTheEpochThoughFewBlocksPassed() (gas: 737611)
+[PASS] testAModulusThatIsNot256BytesIsRefused() (gas: 559074)
+[PASS] testAPublicChainRefusesTheMineWhileNoConfigurationIsApproved() (gas: 1140060)
+[PASS] testASecondAndAHundredthAdvanceForASeededEpochSucceedAndChangeNothing() (gas: 9167508)
+[PASS] testAVoidEpochLetsTheNextEpochStartAtOnce() (gas: 485204)
+[PASS] testAVoidEpochNeverAddsToTheCount() (gas: 731684)
+[PASS] testAZeroBlockHashFixesNoSeed() (gas: 213268)
+[PASS] testAdvanceBeforeTheEarliestStartStartsNothing() (gas: 35395)
+[PASS] testAnEpochWhoseSeedIsNeverFixedIsVoidAndAcceptsNoSeedAfterwards() (gas: 608997)
+[PASS] testAnEpochWithASeedPassesThroughWorkWindowProofWindowAndFinal() (gas: 519394)
+[PASS] testAnEpochWithoutASeedIsSeedPendingUntilEitherLimitAndVoidFromIt() (gas: 375082)
+[PASS] testAnyValuesAreAcceptedOnALocalChain() (gas: 5542643)
+[PASS] testAnyoneCanStartEpochOneFromTheEarliestStart() (gas: 181446)
+[PASS] testBeforeEpochOneTheMineIsNotStarted() (gas: 68986)
+[PASS] testDeadlinesAreSetAtTheStartAndALateStartOfTheNextEpochLeavesThemUnchanged() (gas: 647564)
+[PASS] testFurtherAdvancesChangeNoSeededEpochOnceLaterEpochsExist() (gas: 625323)
+[PASS] testNoEpochStartsWhileThePreviousSeedCanStillBeFixed() (gas: 261035)
+[PASS] testNoEpochStartsWhileThePreviousWorkWindowIsOpen() (gas: 454646)
+[PASS] testNoSeedIsFixedInTheStartingBlock() (gas: 210475)
+[PASS] testTheCountRisesByExactlyOneWhenASeedIsFirstFixed() (gas: 515690)
+[PASS] testTheFirstSeedIsThePublishedVector() (gas: 275643)
+[PASS] testTheFixedValuesAreTheConstructorArguments() (gas: 75177)
+[PASS] testTheNextSeedChainsOnThePreviousSeedAndDigest() (gas: 507708)
+[PASS] testTheReadFollowsTheLatestEpochWhileAnEarlierOneIsStillInItsProofWindow() (gas: 477476)
+[PASS] testTheSeedIsFixedInTheLastBlockThatReadsTheHashAndNotInTheNext() (gas: 437043)
+[PASS] testTheSeedIsFixedInTheLastSecondBeforeTheCommitmentDeadlineAndNotAtIt() (gas: 437774)
+[PASS] testTheStartIsAnnouncedWithItsBlockAndDeadlines() (gas: 152154)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 11.18ms (8.73ms CPU time)
+
+Ran 18 tests for test/mining/PrrpMineAdvance.t.sol:PrrpMineAdvanceTest
+[PASS] testACommitmentInTheBlockAfterTheStartFixesTheSeedOfTheNewEpochAndRecordsInOneCall() (gas: 756169)
+[PASS] testACommitmentSentAloneInALaterBlockFixesTheWaitingSeedAndRecords() (gas: 447720)
+[PASS] testACommitmentSentAloneWhenAStartIsDueIsRefusedAndNoEpochStarts() (gas: 711124)
+[PASS] testAHashTheLayerCannotReadIsSkippedWithItsReasonAndTheCallCompletes() (gas: 1234918)
+[PASS] testAMalformedReplyIsSkippedWithItsReasonAndTheCallCompletes() (gas: 1235126)
+[PASS] testAReferenceBelowTheStartingBlocksFailsNoCall() (gas: 319723)
+[PASS] testARefusedSingleItemCallUndoesTheAdvanceItCarried() (gas: 3427363)
+[PASS] testARootSentAloneInALaterBlockFixesTheWaitingSeedAndRecords() (gas: 433436)
+[PASS] testARootSentAloneWhenAStartIsDueIsRefusedAndNoEpochStarts() (gas: 711206)
+[PASS] testASkippedSeedIsFixedByALaterCallOnceTheHashCanBeRead() (gas: 533037)
+[PASS] testAZeroHashIsSkippedWithItsReasonAndTheCallCompletes() (gas: 1186112)
+[PASS] testAdvanceStartsTheEpochThatIsDueAndTheStartStands() (gas: 171904)
+[PASS] testAfterAdvanceStartsTheEpochACommitmentInTheSameBlockIsRefusedAndTheStartStays() (gas: 653412)
+[PASS] testAnEmptyReplyIsSkippedAsNoHashAndTheCallCompletes() (gas: 1234522)
+[PASS] testLatestReportsWhatAdvanceWouldDoNow() (gas: 1048740)
+[PASS] testTheInterfaceVersionReadsBackAsTheCompiledConstant() (gas: 11004)
+[PASS] testTheStartAndTheBlockReferenceAreStoredIn64Bits() (gas: 444593)
+[PASS] testWithNoUsableHashACommitmentGoesOnToItsOwnWorkAndIsRefusedThere() (gas: 343534)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 5.24ms (4.31ms CPU time)
+
+Ran 1 test for test/mining/PrrpMineAdvanceGas.t.sol:PrrpMineAdvanceGasTest
+[PASS] testTheGasOfAStartAndOfASeedFixIsPrintedBesideThePlanningFigures() (gas: 549743)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 679.69µs (128.86µs CPU time)
+
+Ran 1 test for test/mining/PrrpMineCollectionEdges.t.sol:PrrpMineCollectionOnASilentLayerTest
+[PASS] testWithTheBlockHashUnreadableARewardOfAnOlderEpochIsStillCollected() (gas: 16656023)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 44.51ms (31.81ms CPU time)
+
+Ran 19 tests for test/mining/PrrpMineCommitments.t.sol:PrrpMineCommitmentsTest
+[PASS] testACommitmentForAVoidEpochIsRefusedWithEpochVoid() (gas: 860662)
+[PASS] testACommitmentForAnEpochNotStartedIsRefused() (gas: 501625)
+[PASS] testACommitmentForAnEpochThatHasItsSeedLeavesTheSeedAndTheCountUntouched() (gas: 442625)
+[PASS] testACommitmentInTheLastSecondOfTheWorkWindowIsAcceptedAndInTheFirstOfTheProofWindowRefused() (gas: 1090599)
+[PASS] testACommitmentInTheStartingBlockIsRefusedWithSeedNotAvailable() (gas: 244346)
+[PASS] testADirectCommitmentIsRecordedInTheWorkWindowAndReadableAfterwards() (gas: 386627)
+[PASS] testAFirstCommitmentIsRefusedWhenTheStartingBlocksHashIsZero() (gas: 208326)
+[PASS] testARepeatUnderTheSameKindSucceedsAndLeavesTheDigestUnchanged() (gas: 505515)
+[PASS] testARepeatWritesNothingAndEmitsNothing() (gas: 451623)
+[PASS] testARootCopiedIntoADirectCommitmentFirstDoesNotStopTheRoot() (gas: 436116)
+[PASS] testARootIsRecordedInTheWorkWindowAndReadableAfterwards() (gas: 454061)
+[PASS] testEachNewRecordIsAnnouncedWithItsEpochValueAndTheDigestAfterIt() (gas: 384267)
+[PASS] testRecordsBelongToTheirEpoch() (gas: 731774)
+[PASS] testTheFirstCommitmentOfAnEpochWithNoSeedFixesTheSeedInTheSameTransaction() (gas: 375364)
+[PASS] testTheFirstRootOfAnEpochWithNoSeedFixesTheSeedInTheLastBlockThatReadsTheHash() (gas: 314465)
+[PASS] testTheNextSeedUsesTheDigestFrozenAtTheCommitmentDeadline() (gas: 825071)
+[PASS] testThePublishedRecordsOfEpochTwoGiveThePublishedDigests() (gas: 1237239)
+[PASS] testTheSameValueUnderTheOtherKindIsANewRecord() (gas: 505292)
+[PASS] testTrueAndFalseCommitmentsForOneRecipientCoexist() (gas: 1025550)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 3.41ms (2.55ms CPU time)
+
+Ran 3 tests for test/mining/PrrpMineDeploymentRoute.t.sol:PrrpMineDeploymentRouteTest
+[PASS] testOneCreationLeavesAMineAndATokenThatNameEachOther() (gas: 103905)
+[PASS] testTheCreationProgramOfBothContractsIsWithinTheLimitOnCreationCode() (gas: 41011)
+[PASS] testTheDeploymentFitsTheLargestKindOfBlockOfTheChainsSettingsFile() (gas: 30633976)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 48.60ms (46.97ms CPU time)
+
+Ran 4 tests for test/mining/PrrpMineEntryChainLayer.t.sol:PrrpMineEntryChainLayerTest
+[PASS] testOverALayerThatSetsNoNumberEveryCallWithACollectionIsRefused() (gas: 4160063)
+[PASS] testTheMineRefusesAPublicChainWhileTheNumberIsUnset() (gas: 8381726)
+[PASS] testTheMineReportsTheNumberTheHyperEvmLayerDeclares() (gas: 5522982)
+[PASS] testTheNumberIsTheChainLayersAndNotTheMines() (gas: 5528038)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.00ms (1.22ms CPU time)
+
+Ran 2 tests for test/mining/PrrpMineCollectionEdges.t.sol:PrrpMineCollectionLastEraTest
+[PASS] testABudgetSmallerThanTheCountMarksEachClaimCollectedAndDoesNotCallTheToken() (gas: 15645828)
+[PASS] testTheOneBaseUnitOfTheLastEraGoesToThePayeeAfterEmissionHasEnded() (gas: 6923998)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 51.81ms (39.12ms CPU time)
+
+Ran 12 tests for test/mining/PrrpMineCommitments.t.sol:PrrpMineLeavesTest
+[PASS] testAListAtTheLimitAndALongListThatIsNoPowerOfTwoGiveTheReferenceModelsRoots() (gas: 6546682)
+[PASS] testAListIsRecordedOnlyWhenARootWouldBe() (gas: 13203970)
+[PASS] testAListSentAloneInALaterBlockThanTheStartFixesTheWaitingSeedAndRecordsItsRoot() (gas: 5147665)
+[PASS] testAListSentAloneWhenAStartIsDueIsRefusedWithSeedNotAvailableAndNoEpochStarts() (gas: 8467000)
+[PASS] testAPathOfTwentyFiveSiblingsAndAPositionPastThePathAreRefused() (gas: 8564619)
+[PASS] testAPathThatEndsAtThePaddingIsRefused() (gas: 18634471)
+[PASS] testARepeatedListEmitsItsEventAgainAndLeavesTheDigest() (gas: 4759902)
+[PASS] testAfterAStrangerRecordedTheBareRootFirstTheListStillEmitsItsEventAndLeavesTheDigest() (gas: 4835693)
+[PASS] testAnEmptyListAndAListOneLongerThanTheLimitAreRefused() (gas: 2244200)
+[PASS] testEachPublishedTreesRootIsRecordedAndEveryPathRebuiltFromTheEventIsAccepted() (gas: 98997761)
+[PASS] testTheLimitIsNeverAboveTwoToTheTwentyFourthWhateverTheChainLayerNames() (gas: 11051151)
+[PASS] testWhileTheChainLayerSetsNoLimitEveryListIsRefused() (gas: 9803687)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 56.41ms (54.31ms CPU time)
+
+Ran 5 tests for test/mining/PrrpMineAdversarialComposite.t.sol:PrrpMineAdversarialCompositeTest
+[PASS] testEveryFixedTestValuePassesItsRoundOnTheComposite() (gas: 1233588)
+[PASS] testTheCompositePassesExactlyTheDerivedRoundsTheReferenceModelRecords() (gas: 2911703)
+[PASS] testTheFixtureNamesACompositeOfTheFormOfACandidatePrime() (gas: 1261762)
+[PASS] testTheHarnessDecidesAsTheMineDoesOnCandidatesARealSubmissionBrings() (gas: 41182400)
+[PASS] testTheMinesDerivedTestValuesRefuseTheCompositeWithNothingRecorded() (gas: 96108)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 32.72ms (23.77ms CPU time)
+
+Ran 12 tests for test/mining/PrrpMineApprovedConfiguration.t.sol:PrrpMineApprovedConfigurationTest
+[PASS] testALocalChainAcceptsShortEpochsAndTheTestModulusInTheSameBuild() (gas: 5580275)
+[PASS] testAMineWhoseTokenWouldCarryAnotherValueFailsToDeployOnAPublicChain() (gas: 8166865)
+[PASS] testATokenDeployedAloneOnAPublicChainTakesOnlyTheApprovedSchedule() (gas: 3061766)
+[PASS] testPrintsTheFingerprintAndEachValueBehindIt() (gas: 5637430)
+[PASS] testTheMineAsBuiltRefusesAnotherConfigurationWithTheFingerprintItOffered() (gas: 1142754)
+[PASS] testTheMineAsBuiltWaitsForTheLeavesLimitOfItsChainUntilThatChainHasSetIt() (gas: 5553447)
+[PASS] testThePublicChainAcceptsTheApprovedConfiguration() (gas: 5621923)
+[PASS] testThePublicChainRefusesEachOtherValue() (gas: 5638449)
+[PASS] testTheRealModulusRunsAShortComputationEndToEndOnALocalChain() (gas: 3536791)
+[PASS] testTheTokenOfAPublicDeploymentCarriesTheMinesBudgetWindowEraAndStart() (gas: 5603980)
+[PASS] testThisBuildRefusesThePublicChainNumberOfTheOtherChainsLayer() (gas: 1983201)
+[PASS] testThisReleaseRefusesTheEraLengthOfTheOtherRelease() (gas: 11663117)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 11.28ms (9.55ms CPU time)
+
+Ran 9 tests for test/mining/PrrpMineChainLayer.t.sol:PrrpMineChainLayerTest
+[PASS] testAZeroHashFromTheLayerFixesNoSeedWhateverTheNodeWouldAnswer() (gas: 239199)
+[PASS] testAnApprovedMineWithItsConstantsSetStillRefusesOtherValuesAndOtherChains() (gas: 857049)
+[PASS] testAnEpochIsVoidWhenTheLayersReferenceHasMovedPastTheReadableHashes() (gas: 572609)
+[PASS] testAnEpochsStartingBlockIsTheLayersReference() (gas: 165514)
+[PASS] testAnUnsetConstantHoldsUpNoLocalDeployment() (gas: 7941764)
+[PASS] testTheMineDeploysOnAPublicChainWithEveryExchangeConstantUnset() (gas: 3999506)
+[PASS] testTheMineRefusesAPublicChainWhileAnyOneOfItsOwnConstantsIsUnset() (gas: 1689900)
+[PASS] testTheSeedFollowsTheLayersHashOfTheLayersReference() (gas: 352811)
+[PASS] testTheSeedIsNotAvailableWhileTheLayersReferenceHasNotMoved() (gas: 293040)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 2.93ms (1.51ms CPU time)
+
+Ran 18 tests for test/mining/PrrpMineEntry.t.sol:PrrpMineEntryTest
+[PASS] testACallWhoseEveryPartIsRefusedStillStartsTheEpoch() (gas: 1414465)
+[PASS] testACallWithNoPartAdvancesAndDoesNothingElse() (gas: 710472)
+[PASS] testACallWithOneCollectionOverTheLimitIsRefusedAsAWhole() (gas: 1956228)
+[PASS] testACommitmentAlreadyRecordedSucceedsAndChangesNothing() (gas: 958235)
+[PASS] testAFailingCollectionIsSkippedWithItsReasonAndEveryOtherPartStands() (gas: 1563780)
+[PASS] testAFailingProofIsSkippedWithItsReasonAndTheCollectionAndTheCommitmentStand() (gas: 3462695)
+[PASS] testANamedPayeeIsStoredAsNamedAndNoTipStoresTheZeroAddress() (gas: 2662945)
+[PASS] testARefusedCommitmentIsSkippedWithItsReasonAndTheCollectionAndTheProofStand() (gas: 1771480)
+[PASS] testAnOpenTipNamedInTheProofPartIsPaidAtTheLaterCollectionToTheSenderOfTheCall() (gas: 1366281)
+[PASS] testAsTheFirstCallAfterACommitmentDeadlineItStartsTheNextEpochAndItsCommitmentIsSkipped() (gas: 1300582)
+[PASS] testAtAnyGasForTheCallEachPartIsDoneOrReportedAsNotStartedAndTheCallNeverFails() (gas: 102127571)
+[PASS] testInABlockAfterTheStartItFixesTheWaitingSeedAndItsCommitmentIsRecorded() (gas: 1160263)
+[PASS] testOneCallCollectsForAnOlderEpochProvesForThePreviousOneAndCommitsForTheLatest() (gas: 1288831)
+[PASS] testTheCommitmentsInnerEntryPointRefusesAnyCallerButTheMineItself() (gas: 864909)
+[PASS] testThePartsRunInOrderAdvanceThenCollectionsThenTheProofThenTheCommitment() (gas: 1132917)
+[PASS] testTheTipIsPaidToTheStoredAddressWhoeverSendsTheCollectingCall() (gas: 1353286)
+[PASS] testWithEachPartOmittedInTurnTheOthersComplete() (gas: 2495461)
+[PASS] testWithTheStartingBlocksHashUnreadableTheCollectionAndTheProofStillComplete() (gas: 1252350)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 633.35ms (524.29ms CPU time)
+
+Ran 30 tests for test/mining/PrrpMineProof.t.sol:PrrpMineProofTest
+[PASS] testAClaimOccupiesOneStorageSlot() (gas: 6715889)
+[PASS] testACommitmentPresentedAtAPaddedPositionIsRefused() (gas: 12656119)
+[PASS] testALateCopyOfAProofIsRefusedAfterOneStorageRead() (gas: 6701589)
+[PASS] testANamedPayeeIsStoredWhoeverSubmits() (gas: 6652843)
+[PASS] testAPathThatDoesNotPlaceTheCommitmentUnderARecordedRootIsRefused() (gas: 41109170)
+[PASS] testAProofForAnEpochThatHasNotStartedIsRefused() (gas: 6290604)
+[PASS] testAProofForAnotherChainFindsNoCommitment() (gas: 6878289)
+[PASS] testAProofForAnotherChainIsRefusedWhenTheForgerCommittedToIt() (gas: 6947045)
+[PASS] testAProofForAnotherDeploymentFindsNoCommitment() (gas: 10674428)
+[PASS] testAProofForAnotherDeploymentIsRefusedWhenTheForgerCommittedToIt() (gas: 10743248)
+[PASS] testAProofForAnotherEpochFindsNoCommitment() (gas: 10414795)
+[PASS] testAProofForAnotherEpochIsRefusedWhenTheForgerCommittedToIt() (gas: 10484852)
+[PASS] testAProofIsAcceptedInTheFirstAndTheLastSecondOfTheProofWindowOnly() (gas: 29550153)
+[PASS] testAProofResubmittedWithAnotherTipOrAnotherPayeeIsRefused() (gas: 21523974)
+[PASS] testARefusedProofSentAloneWhenAStartIsDueLeavesNoNewEpochBehind() (gas: 12642565)
+[PASS] testATipForWhoeverSubmitsIsStoredForTheSenderOfTheProof() (gas: 6652558)
+[PASS] testATipOfTheFirstEraBudgetIsAcceptedAndOneBaseUnitMoreIsRefused() (gas: 9854948)
+[PASS] testATipOfZeroStoresTheZeroAddress() (gas: 6642989)
+[PASS] testAValidProofFixesTheWaitingSeedOfTheNextEpoch() (gas: 6726419)
+[PASS] testAValidProofSentAloneWhenAStartIsDueStartsTheEpochAndTheStartStands() (gas: 6691405)
+[PASS] testAValidProofUnderADirectCommitmentIsVerifiedOnce() (gas: 6726944)
+[PASS] testAValidProofUnderARootRecordedWithRecordLeavesIsVerifiedOnce() (gas: 19958783)
+[PASS] testAValidProofUnderARootRecordedWithRecordRootIsVerifiedOnce() (gas: 6414657)
+[PASS] testAWorkFingerprintRecordedWithoutTipTermsIsNotACommitment() (gas: 6626552)
+[PASS] testAmongCompetingCommitmentsOnlyTheProvenOneCounts() (gas: 15638180)
+[PASS] testAnHonestProofWithNoCommitmentIsRefused() (gas: 30372002)
+[PASS] testAnyPassingHintIsAccepted() (gas: 19752151)
+[PASS] testEachPublishedRefusalIsRefusedForItsReasonWithNothingRecorded() (gas: 234960985)
+[PASS] testNoProofOfTheFirstVectorsIsAcceptedAgainstWhatThoseVectorsRecorded() (gas: 399161399)
+[PASS] testWhenTwoCommitmentsOverOneFingerprintAreRecordedTheProofCountsAgainstTheOneItNames() (gas: 12770315)
+Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 775.40ms (764.81ms CPU time)
+
+Ran 2 tests for test/mining/PrrpMineProofGas.t.sol:PrrpMineProofGasTest
+[PASS] testTheGasOfASingleProofAtSixteenPrimalityRoundsIsPrinted() (gas: 51821174)
+[PASS] testTheGasOfASingleProofAtSixtyFourPrimalityRoundsIsPrintedBesideThePlanningFigure() (gas: 52336414)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 103.35ms (98.56ms CPU time)
+
+Ran 1 test for test/mining/PrrpMineEntryReserve.t.sol:PrrpMineEntryReserveTest
+[PASS] testACollectionThatUsesAllItsGasLeavesEnoughToReportTheProofAndTheCommitmentAtAnyGas() (gas: 293050375)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 926.60ms (821.01ms CPU time)
+
+Ran 2 tests for test/token/PrrpTokenAirdropManifest.t.sol:PrrpTokenAirdropManifestTest
+[SKIP] testALeafOfTheManifestWithOneBaseUnitMoreIsRefused() (gas: 0)
+[SKIP] testTheTokenAcceptsEveryLeafOfTheManifestAndCreatesTheCeilingExactly() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 2 skipped; finished in 388.40µs (23.71µs CPU time)
+
+Ran 2 tests for test/mining/PrrpMineEntryGas.t.sol:PrrpMineEntryGasTest
+[PASS] testTheCompiledNumberOfCollectionsIsNoLargerThanWhatFitsAnOrdinaryBlockWithHeadroom() (gas: 58874895)
+[PASS] testTheWorstCaseGasOfEachCompositionIsRecordedAndTheLargestCallFitsAnOrdinaryBlock() (gas: 313306632)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.01s (1.00s CPU time)
+
+Ran 17 tests for test/mining/PrrpMineEras.t.sol:PrrpMineErasTest
+[PASS] testABudgetLargeEnoughToSurviveSeventySixHalvingsIsStillZeroInEra77() (gas: 6029624)
+[PASS] testAHundredAdvancesForOneSeededEpochCountItOnceAndLeaveTheEraWhereItWas() (gas: 11686486)
+[PASS] testAStoredBudgetNeverChangesAfterTheStart() (gas: 9434916)
+[PASS] testAVoidEpochInTheLastEraDoesNotEndEmission() (gas: 6283682)
+[PASS] testAVoidEpochStoresABudgetAndTheNextEpochGetsTheBudgetItWouldHaveHad() (gas: 6790424)
+[PASS] testAnEpochLeftVoidBecauseItsStartingBlockHashIsGoneDoesNotAdvanceTheEraEither() (gas: 6320613)
+[PASS] testAnEpochNotYetStartedHasNoBudget() (gas: 5738319)
+[PASS] testAnEraLengthOfZeroIsRefused() (gas: 581593)
+[PASS] testAtAHalvingTheEraReadFollowsTheSeedNotTheStart() (gas: 6936195)
+[PASS] testCommitmentsAndRootsForASeededEpochDoNotCountItsSeedAgain() (gas: 17931649)
+[PASS] testEveryPublishedBudgetIsStoredAtItsPlace() (gas: 187631247)
+[PASS] testEveryPublishedReportedEraIsReadAtItsCount() (gas: 133590554)
+[PASS] testManyVoidEpochsInARowLeaveTheEraAndTheNextBudgetWhereTheyWere() (gas: 10938118)
+[PASS] testTheBudgetAndTheEraAreDefinedForEveryCountOfSeededEpochs() (gas: 9094914)
+[PASS] testThePublishedRowsOfTheRehearsalEraAreReproducedByRealEpochs() (gas: 178120497)
+[PASS] testWithAnEraOfFourTwelveSeededEpochsStoreFourBudgetsOfEachOfThreeEras() (gas: 9180405)
+[PASS] testWithAnEraOfOneTheBudgetIsOneBaseUnitInEra76AndZeroInEra77AndTheMineKeepsRunning() (gas: 156322702)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 682.52ms (681.18ms CPU time)
+
+Ran 5 tests for test/mining/PrrpMineTipConsent.t.sol:PrrpMineTipConsentTest
+[PASS] testBatchRejectsUnauthorizedWorkAndStillAcceptsTheRecipientsSignedProof() (gas: 728027)
+[PASS] testCombinedCallHonorsConsentFromTheOriginalSender() (gas: 657915)
+[PASS] testOutsiderCannotTakeTheRewardOrUseTheVictimsClaim() (gas: 9076858)
+[PASS] testProofGasWithAndWithoutARecipientSignature() (gas: 1112702)
+[PASS] testVersionTwoConsentVectorsMatchTheContract() (gas: 6185574)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 50.15ms (42.86ms CPU time)
+
+Ran 18 tests for test/token/PrrpToken.t.sol:PrrpTokenTest
+[PASS] testASignedApprovalCannotBeUsedTwice() (gas: 269082)
+[PASS] testASignedApprovalIsRefusedAfterItsDeadline() (gas: 207084)
+[PASS] testASignedApprovalIsRefusedWhenAnythingDiffersFromWhatWasSigned() (gas: 485577)
+[PASS] testApprovalBySignatureNeedsNoTransactionFromTheHolder() (gas: 280544)
+[PASS] testCeilingRisesByOneBudgetPerWholeWorkWindowAndTheBudgetHalvesEachEra() (gas: 356999)
+[PASS] testConstructorRefusesAScheduleWhoseSumWouldOverflow() (gas: 2204552)
+[PASS] testConstructorRefusesAZeroWorkWindowEraLengthOrCreator() (gas: 836257)
+[PASS] testCreationByAnyoneButTheCreatorIsRefused() (gas: 149970)
+[PASS] testDestroyingDoesNotMakeRoomUnderTheCeiling() (gas: 154820)
+[PASS] testEvenACreationOfZeroIsRefusedBeforeOneWholeWorkWindowHasPassed() (gas: 56153)
+[PASS] testFuzzCreationByAnyOtherAddressIsRefused(address,address,uint256) (runs: 256, μ: 31839, ~: 31854)
+[PASS] testHolderCannotDestroyMoreThanItHolds() (gas: 186623)
+[PASS] testHolderDestroysItsOwnPerp() (gas: 218574)
+[PASS] testNoConfigurationIsApprovedForAPublicChainYet() (gas: 560027)
+[PASS] testNobodyDestroysAnotherHoldersPerp() (gas: 401347)
+[PASS] testNothingIsCreatedBeforeOneWholeWorkWindowHasPassed() (gas: 150202)
+[PASS] testReadsNameTheCreatorAndTheSchedule() (gas: 43752)
+[PASS] testTransferMovesExactlyTheStatedAmount() (gas: 175937)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 7.31ms (6.95ms CPU time)
+
+Ran 6 tests for test/token/PrrpTokenAirdropProperties.t.sol:PrrpTokenAirdropPropertiesTest
+[PASS] testAClaimNeverUsesTheMinedAllowance() (gas: 2116014)
+[PASS] testAWrittenSequenceKeepsTheBooks() (gas: 1026517)
+[PASS] testBothLifetimeCeilingsAreReachedExactlyAndDestroyingRestoresNeither() (gas: 2202181)
+[PASS] testFuzzSupplyEqualsMinedPlusAirdroppedLessDestroyed(uint256[]) (runs: 256, μ: 6343593, ~: 7020167)
+[PASS] testTheMineCannotUseTheAirdropAllowance() (gas: 1385700)
+[PASS] testTheMineSendingAClaimCreatesNothingForItself() (gas: 253338)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 499.96ms (489.09ms CPU time)
+
+Ran 3 tests for test/token/PrrpTokenAirdropZeroRoot.t.sol:PrrpTokenAirdropZeroRootTest
+[PASS] testAPathOfThirtyThreeSiblingsIsRefusedUnderAZeroRoot() (gas: 69759)
+[PASS] testAPositionBeyondThePathIsRefusedUnderAZeroRoot() (gas: 89862)
+[PASS] testFuzzNoClaimIsAcceptedUnderAZeroRoot(address,uint256,uint256,uint8,bytes32) (runs: 256, μ: 66203, ~: 63568)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 12.29ms (11.71ms CPU time)
+
+Ran 29 tests for test/token/PrrpTokenAirdrop.t.sol:PrrpTokenAirdropTest
+[PASS] testAClaimBeforeTheEarliestStartIsRefused() (gas: 6362707)
+[PASS] testAClaimEmitsAirdropClaimedAndATransferFromNowhere() (gas: 6404163)
+[PASS] testAClaimSentByAThirdPartyCreatesTheAmountForTheEntitledAddressOnly() (gas: 6431630)
+[PASS] testAClaimSucceedsAtTheEarliestStartBeforeAnyEpochHasStarted() (gas: 6418444)
+[PASS] testACreatorThatReportsNoEraKeepsClaimsClosed() (gas: 7981909)
+[PASS] testALeafPresentedAsAnInnerNodeIsRefused() (gas: 5770757)
+[PASS] testAPathOfThirtyThreeSiblingsIsRefused() (gas: 9623627)
+[PASS] testAPathReadWithAWrongPositionIsRefused() (gas: 6879910)
+[PASS] testAPositionAtOrAboveTwoToThePathLengthIsRefused() (gas: 20051931)
+[PASS] testASecondClaimForTheSameAddressIsRefused() (gas: 9933510)
+[PASS] testASingleEntitlementAboveTheCeilingIsRefused() (gas: 2132405)
+[PASS] testAWrongAmountIsRefused() (gas: 6326338)
+[PASS] testAWrongPathAboveTheCeilingIsRefusedAsNotEntitled() (gas: 6326403)
+[PASS] testAWrongPathIsRefused() (gas: 32136672)
+[PASS] testAfterTheSecondEraHasBegunAWrongPathIsRefusedAsClosed() (gas: 11271280)
+[PASS] testAnAddressThatIsNotOnTheListIsRefused() (gas: 6326177)
+[PASS] testBeforeTheEarliestStartAWrongPathIsRefusedAsClosed() (gas: 6853015)
+[PASS] testClaimsCloseWhenTheFirstSeedOfTheSecondEraIsFixed() (gas: 8526306)
+[PASS] testDestroyingPrrpDoesNotMakeRoomUnderTheCeiling() (gas: 2414201)
+[PASS] testFromTheEarliestStartTheMineIsAskedForItsEraOnce() (gas: 6399302)
+[PASS] testInTheFirstEraAnAddressThatHasClaimedAndPresentsAWrongPathIsRefusedAsAlreadyClaimed() (gas: 10337584)
+[PASS] testPrintsTheTokenCodeSizeWithTheClaim() (gas: 1676707)
+[PASS] testReadsReturnTheRootTheCeilingTheCounterAndWhoHasClaimed() (gas: 5276821)
+[PASS] testTheCeilingIsReachedExactlyAndTheClaimThatWouldCrossItIsRefused() (gas: 2402396)
+[PASS] testTheClaimThatWouldCrossTheCeilingIsRefusedInAnotherOrder() (gas: 2377210)
+[PASS] testTheLargestAmountALeafCanStateIsRefused() (gas: 2275372)
+[PASS] testThePublishedTreeVectorsAreReproduced() (gas: 33167820)
+[PASS] testTheTimeIsCheckedBeforeTheEra() (gas: 6300306)
+[PASS] testVoidEpochsDoNotCloseClaims() (gas: 7256350)
+Suite result: ok. 29 passed; 0 failed; 0 skipped; finished in 216.87ms (215.35ms CPU time)
+
+Ran 14 tests for test/token/PrrpTokenSchedule.t.sol:PrrpTokenScheduleTest
+[PASS] testCeilingAfterOneDayIsTwentyFourBudgets() (gas: 19285)
+[PASS] testCeilingAtTheFirstHalving() (gas: 29112)
+[PASS] testCeilingAtTheSecondHalving() (gas: 38794)
+[PASS] testCeilingInTheFiftiethEra() (gas: 29111)
+[PASS] testCeilingIsZeroUntilOneWholeWindowHasPassed() (gas: 45641)
+[PASS] testCeilingStopsForGoodAfterTheSeventySixthEra() (gas: 47282)
+[PASS] testCreationBeforeOneWholeWindowIsRefusedWhateverIsAsked() (gas: 984536)
+[PASS] testCreationOneBaseUnitAboveTheCeilingIsRefusedAcrossTheSchedule() (gas: 1633880)
+[PASS] testFuzzCeilingEqualsTheSlotBySlotSum(uint256,uint8,uint16,uint8) (runs: 256, μ: 1699967, ~: 1681756)
+[PASS] testFuzzCeilingNeverExceedsTheLargestMinedSupply(uint64) (runs: 256, μ: 8866, ~: 8509)
+[PASS] testFuzzCeilingNeverFallsAsTimePasses(uint64,uint64) (runs: 256, μ: 17513, ~: 17852)
+[PASS] testReadingTheCeilingCostsTheSameInTheFirstEraAndTheFiftieth() (gas: 42492)
+[PASS] testReadsTheFourScheduleValues() (gas: 21398)
+[PASS] testSlotsAfterTheSeventySixthEraAddNothingEvenForALargeBudget() (gas: 1696568)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 56.36ms (56.04ms CPU time)
+
+Ran 3 tests for test/TestModulus.t.sol:TestModulusTest
+[PASS] testTheFixtureSaysItIsNotForDeployment() (gas: 5307)
+[PASS] testTheMultiplicationUsedHereAgreesWithKnownProducts() (gas: 829754)
+[PASS] testTheTwoFactorsMultiplyToTheModulus() (gas: 407468)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.76ms (2.70ms CPU time)
+
+Ran 4 tests for test/mining/PrrpMineManyItemsChainLayer.t.sol:PrrpMineManyItemsChainLayerTest
+[PASS] testOverALayerThatSetsNoLimitEveryCallWithAnItemIsRefused() (gas: 4181990)
+[PASS] testTheFiguresAreTheChainLayersAndNotTheMines() (gas: 3980049)
+[PASS] testTheMineRefusesAPublicChainWhileTheReserveIsUnset() (gas: 8381542)
+[PASS] testTheMineReportsTheFiguresTheHyperEvmLayerDeclares() (gas: 5529408)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.93ms (1.17ms CPU time)
+
+Ran 9 tests for test/token/PrrpTokenProperties.t.sol:PrrpTokenPropertiesTest
+[PASS] testCreatorItselfCannotChangeTheCreatorOrTheSchedule() (gas: 238043)
+[PASS] testFuzzMisbehavingCreatorStaysUnderTheCeiling(uint32,uint256) (runs: 256, μ: 1259222, ~: 1402397)
+[PASS] testFuzzNoArbitraryCallChangesTheCreatorOrTheSchedule(address,bytes,uint256) (runs: 256, μ: 65085, ~: 65035)
+[PASS] testFuzzNoCallToAnyFunctionChangesTheCreatorOrTheSchedule(address,uint8,bytes,uint32) (runs: 256, μ: 131019, ~: 154948)
+[PASS] testFuzzSupplyEqualsCreatedLessDestroyed(uint256[]) (runs: 256, μ: 3090504, ~: 3354506)
+[PASS] testMisbehavingCreatorAskingInPiecesStopsAtTheCeiling() (gas: 475654)
+[PASS] testMisbehavingCreatorGetsNothingBeforeOneWorkWindowHasPassed() (gas: 4072901)
+[PASS] testMisbehavingCreatorNeverPassesTheCeilingAtSeveralTimes() (gas: 7293115)
+[PASS] testPrintsTheTokenCodeSize() (gas: 11746)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 842.17ms (841.75ms CPU time)
+
+Ran 4 tests for test/mining/PrrpMineHostileChain.t.sol:PrrpMineHostileChainTest
+[PASS] testABlockReferenceAbove2To32IsStoredWholeAndItsHashGivesTheSeed() (gas: 755696)
+[PASS] testAfterAClockJumpOf3600SecondsTheWindowsEndByTheChainsClockAndNoProofIsAcceptedOutsideItsWindow() (gas: 14246330)
+[PASS] testWithAZeroHashACollectionForAnOlderEpochInTheSameCallStillPaysAndTheLatestEpochBecomesVoid() (gas: 7796005)
+[PASS] testWithEveryProofButOneKeptOutForAProofWindowTheOneAdmittedClaimIsPaidTheWholeEpochBudget() (gas: 19536436)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 66.61ms (59.88ms CPU time)
+
+Ran 1 test for test/mining/PrrpMineLeavesGas.t.sol:PrrpMineLeavesGasTest
+[PASS] testTheGasOfAListOfLeavesIsPrintedBesideThePlanningFigure() (gas: 25346665)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 27.66ms (26.99ms CPU time)
+
+Ran 1 test for test/mining/PrrpMineProof.t.sol:PrrpMineProofLargeBudgetTest
+[PASS] testATipThatDoesNotFitEightyEightBitsIsRefusedEvenBelowTheBudget() (gas: 6053517)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.85ms (4.12ms CPU time)
+
+Ran 17 tests for test/mining/PrrpMineCollection.t.sol:PrrpMineCollectionTest
+[PASS] testACollectionThatPaysSentAloneWhenAStartIsDueStartsTheEpoch() (gas: 7617942)
+[PASS] testARefusedCollectionSentAloneWhenAStartIsDueLeavesNoNewEpochBehind() (gas: 8145638)
+[PASS] testARewardIsCollectedManyEpochsLaterSomeOfThemVoidFromItsOwnEpochsBudget() (gas: 16958974)
+[PASS] testASecondCollectionIsRefusedAndCreatesNothing() (gas: 7815691)
+[PASS] testAThirdPartyCollectsAndTheTipGoesToTheNamedPayee() (gas: 9922375)
+[PASS] testATipEqualToTheRewardLeavesTheRecipientNothing() (gas: 9869505)
+[PASS] testAnEpochWithNoVerifiedClaimAndAVoidEpochCreateNothing() (gas: 7859515)
+[PASS] testCollectionIsRefusedUntilTheProofDeadlineAndNeedsNoTransactionAfterIt() (gas: 7688697)
+[PASS] testInAFinalEpochARecipientWithNoProofOrOnlyARefusedProofCollectsNothing() (gas: 12747695)
+[PASS] testNobodyButTheMineCreatesMinedPrrp() (gas: 54309)
+[PASS] testPrintsTheCreationCodeSizeOfTheCombinedDeployment() (gas: 52148)
+[PASS] testRewardOfReportsFinalityAndTheRewardOfEachClaim() (gas: 13892381)
+[PASS] testTheMineNamesTheTokenAndTheTokenNamesTheMineAsItsOnlyMiningCreator() (gas: 50179)
+[PASS] testThreeClaimsWithATipBelowAboveAndOfZeroEachSumToTheReward() (gas: 18619079)
+[PASS] testWhenTheFirstCreationFailsNothingIsCreatedAndTheClaimStaysCollectable() (gas: 13922583)
+[PASS] testWhenTheSecondCreationFailsNothingIsCreatedAndTheClaimStaysCollectable() (gas: 13946169)
+[PASS] testWhenTheTokensCeilingRefusesTheSecondCreationTheFirstIsUndone() (gas: 13643967)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 197.70ms (191.71ms CPU time)
+
+Ran 1 test for test/mining/PrrpMineProof.t.sol:PrrpMineProofOnASilentLayerTest
+[PASS] testWithTheBlockHashUnreadableAValidProofForAnOlderEpochIsStillVerified() (gas: 26537471)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 40.39ms (31.48ms CPU time)
+
+Ran 6 tests for test/mining/PrrpMineProof.t.sol:PrrpMineProofOtherLengthsTest
+[PASS] testAProofForALongComputationIsVerified() (gas: 40189959)
+[PASS] testAProofValueOfOneIsAcceptedWhenItIsTheHonestValueOfAShortComputation() (gas: 40135099)
+[PASS] testTheProofForThreeHundredSquaringsIsRefusedWhereTheLengthsAgreeModuloThePrimeLessOne() (gas: 62992527)
+[PASS] testTheProofForThreeHundredSquaringsIsRefusedWhereTheMineAsksForSixHundred() (gas: 62991968)
+[PASS] testTheProofForThreeHundredSquaringsIsRefusedWhereTheMineAsksForThreeHundredAndOne() (gas: 62992088)
+[PASS] testTheValidProofForThreeHundredSquaringsIsVerifiedWhereTheMineAsksForThreeHundred() (gas: 40189081)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 162.91ms (158.32ms CPU time)
+
+Ran 2 tests for test/mining/PrrpMineCollectionCounts.t.sol:PrrpMineCollectionPropertiesTest
+[PASS] testFuzzTheSumCollectedIsTheRewardTimesTheRecipientsThatCollected(uint256) (runs: 256, μ: 6458927, ~: 6857768)
+[PASS] testTheDrawsReachEveryCountAndCollectMostClaims() (gas: 96782992)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.49s (2.59s CPU time)
+
+Ran 4 tests for test/mining/PrrpMineChainOnlyReads.t.sol:PrrpMineChainOnlyReadsTest
+[PASS] testAClientReconstructsEveryPaymentToOneAddressAcrossFiftyEpochsFromFilteredQueriesAlone() (gas: 318185363)
+[PASS] testAPageHoldsAtMostTheCompiledNumberOfEntriesAndTheGasOfTheWorstPageIsBounded() (gas: 368419989)
+[PASS] testTheClaimsWhoseTipIsOwedToOneAddressAreFoundByAFilteredQueryOfClaimVerified() (gas: 287030615)
+[PASS] testThePagedViewReturnsARecipientsClaimOfEveryEpochExactlyOnceInEpochOrderWhateverThePageSize() (gas: 371996280)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.42s (2.41s CPU time)
+
+Ran 2 tests for test/mining/PrrpMineProof.t.sol:PrrpMinePrimalityTest
+[PASS] testAMineWithOneRoundRunsRoundZero() (gas: 36717926)
+[PASS] testThePublishedTestValuesOfAllSixtyFourRoundsAreReproduced() (gas: 1067296121)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 436.05ms (431.27ms CPU time)
+
+Ran 2 tests for test/mining/PrrpMineProperties.t.sol:PrrpMinePropertiesTest
+[PASS] testFuzzNoSequenceOfCallsChangesAFixedValueOrBreaksTheSeedRules(uint256) (runs: 256, μ: 20533565, ~: 20277764)
+[PASS] testTheSequencesReachSeededEpochsVoidEpochsAndRepeatedCalls() (gas: 455076242)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.92s (2.08s CPU time)
+
+Ran 5 tests for test/mining/PrrpMineHaltSeed.t.sol:PrrpMineHaltSeedTest
+[PASS] testAHaltBetweenAStartAndItsSeedFixLeavesTheEpochVoidAndTheNextSeedFromItsOwnStartingBlock() (gas: 1126264)
+[PASS] testASeedFixInTheStartingBlockIsRefused() (gas: 416626)
+[PASS] testAfterAHaltTheNextEpochStartsInTheFirstBlockAndItsWorkWindowIsCountedFromThatBlock() (gas: 196480)
+[PASS] testAfterAHaltTheSeedChangesWhenOnlyTheHashOfTheStartingBlockChanges() (gas: 418320)
+[PASS] testAfterAHaltTheSeedDoesNotDependOnTheHashThatWasPublicDuringTheHalt() (gas: 594505)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.66ms (1.45ms CPU time)
+
+Ran 4 tests for test/mining/PrrpMineCollectionCounts.t.sol:PrrpMineCollectionCountsTest
+[PASS] testAThousandClaimsCreateAThousandRewardsAndLeave666BaseUnitsUncreated() (gas: 458197579)
+[PASS] testOneClaimTakesTheWholeBudget() (gas: 50532791)
+[PASS] testSevenClaimsOfWhichFiveCollectCreateFiveRewards() (gas: 53163754)
+[PASS] testThreeClaimsCreateThreeRewardsAndLeaveTwoBaseUnitsUncreated() (gas: 51384049)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.89s (1.85s CPU time)
+
+Ran 3 tests for test/mining/PrrpMineErasProperties.t.sol:PrrpMineErasPropertiesTest
+[PASS] testFuzzNoSequenceOfCallsChangesBOrHOrAStoredBudgetOrMovesTheEraWithoutASeed(uint256) (runs: 256, μ: 36338094, ~: 36047715)
+[PASS] testFuzzTheSamePropertiesHoldAcrossTheEndOfEmission(uint256) (runs: 256, μ: 35401100, ~: 35067910)
+[PASS] testTheSequencesReachHalvingsVoidEpochsAndTheEndOfEmission() (gas: 689047599)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 4.10s (4.46s CPU time)
+
+Ran 2 tests for test/mining/PrrpMineAdvanceProperties.t.sol:PrrpMineAdvancePropertiesTest
+[PASS] testFuzzNoSequenceOfCallsBreaksTheRulesOfAdvance(uint256) (runs: 256, μ: 20059514, ~: 19603522)
+[PASS] testTheSequencesReachStartsSeedsVoidEpochsSkipsAndRefusedCalls() (gas: 505765239)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.08s (4.24s CPU time)
+
+Ran 18 tests for test/mining/PrrpMineManyItems.t.sol:PrrpMineManyItemsTest
+[PASS] testACallAtTheLargestNumberOfItemsNeverFailsOnceItCanReportThemWhateverOneItemUses() (gas: 398312809)
+[PASS] testACallWhoseEveryItemIsRefusedSentWhenAStartIsDueStillStartsTheEpoch() (gas: 43833987)
+[PASS] testACallWithMoreItemsThanTheLimitIsRefusedAsAWhole() (gas: 2496578)
+[PASS] testACallWithNoItemAdvancesAndDoesNothingElse() (gas: 262908)
+[PASS] testACollectionThatCannotBePaidIsSkippedForTheReasonASingleCollectionIsRefusedFor() (gas: 51243154)
+[PASS] testAFailingProofAtTheFirstAMiddleAndTheLastPlaceLeavesEveryOtherProofVerified() (gas: 48958997)
+[PASS] testAProofOfTheWrongSizeIsSkippedBeforeItIsStarted() (gas: 45098606)
+[PASS] testAProofStartedWithTooLittleGasRunsOutIsRecordedAndUndoesNoEarlierProof() (gas: 115848169)
+[PASS] testAnItemIsNotStartedWhenTheLeastGasIsLeftButCouldNotBeHandedOn() (gas: 46971214)
+[PASS] testAnItemThatRunsOutOfGasIsRecordedAndUndoesNoOtherItemAtAnyPlaceAndAnyGas() (gas: 183823917)
+[PASS] testAnOpenTipSentInsideProveManyIsStoredForAndPaidToTheSenderOfTheTransaction() (gas: 50447613)
+[PASS] testEachRefusedProofIsSkippedForTheReasonASingleProofIsRefusedFor() (gas: 45480131)
+[PASS] testInAFinalEpochAnItemForARecipientWithNoProofOrOnlyARefusedProofIsSkipped() (gas: 50741063)
+[PASS] testNeitherEntryPointIsFailedByAnAdvanceThatCannotReadTheStartingBlocksHash() (gas: 6003303)
+[PASS] testReportingAProofOfAnySizeCostsLessThanTheReserveKeptForIt() (gas: 12567322)
+[PASS] testTheInnerEntryPointsRefuseAnyCallerButTheMineItself() (gas: 45261115)
+[PASS] testWhenACreationFailsForOneItemThatItemIsUndoneAloneWithBothCreationsAndTheMark() (gas: 52133058)
+[PASS] testWhenTheFirstCreationOfAnItemFailsTheItemIsUndoneAndTheOthersStand() (gas: 51358590)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 2.15s (2.13s CPU time)
+
+Ran 2 tests for test/mining/PrrpMineManyItemsGas.t.sol:PrrpMineManyItemsGasTest
+[PASS] testOnThisChainLayerNoProofIsStartedWithTooLittleGasAtAnyGasForTheCall() (gas: 539718070)
+[PASS] testTheGasOfSeveralItemsIsRecordedWithWhatFitsEachKindOfBlock() (gas: 256237366)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 3.27s (4.68s CPU time)
+
+╭--------------------------------------+--------+--------+---------╮
+| Test Suite                           | Passed | Failed | Skipped |
++==================================================================+
+| TestModulusTest                      | 3      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| CoreConfigurationTest                | 6      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineTest                         | 28     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineAdvanceTest                  | 18     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineAdvanceGasTest               | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineAdvancePropertiesTest        | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineAdversarialCompositeTest     | 5      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineApprovedConfigurationTest    | 12     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineChainLayerTest               | 9      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineChainOnlyReadsTest           | 4      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCollectionTest               | 17     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCollectionCountsTest         | 4      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCollectionPropertiesTest     | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCollectionLastEraTest        | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCollectionOnASilentLayerTest | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineCommitmentsTest              | 19     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineLeavesTest                   | 12     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineDeploymentRouteTest          | 3      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineEntryTest                    | 18     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineEntryChainLayerTest          | 4      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineEntryGasTest                 | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineEntryReserveTest             | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineErasTest                     | 17     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineErasPropertiesTest           | 3      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineHaltSeedTest                 | 5      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineHostileChainTest             | 4      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineLeavesGasTest                | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineManyItemsTest                | 18     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineManyItemsChainLayerTest      | 4      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineManyItemsGasTest             | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMinePrimalityTest                | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineProofLargeBudgetTest         | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineProofOnASilentLayerTest      | 1      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineProofOtherLengthsTest        | 6      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineProofTest                    | 30     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineProofGasTest                 | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMinePropertiesTest               | 2      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpMineTipConsentTest               | 5      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenTest                        | 18     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenAirdropTest                 | 29     | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenAirdropManifestTest         | 0      | 0      | 2       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenAirdropPropertiesTest       | 6      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenAirdropZeroRootTest         | 3      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenPropertiesTest              | 9      | 0      | 0       |
+|--------------------------------------+--------+--------+---------|
+| PrrpTokenScheduleTest                | 14     | 0      | 0       |
+╰--------------------------------------+--------+--------+---------╯
+

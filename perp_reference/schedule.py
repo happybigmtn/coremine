@@ -8,7 +8,7 @@ Every amount is a whole number of base units (one PRRP is 10^18). Times are seco
 """
 
 from coremine.configurations.prrp import (BASE_UNITS, FIRST_BUDGET, WINDOW,
-                                        ERA_LENGTH, REHEARSAL_ERA_LENGTH)
+                                        ERA_LENGTH, REHEARSAL_ERA_LENGTH, AIRDROP_CEILING)
 
 LAST_ERA = 76                                    # the last era whose epochs have a budget
 
@@ -102,5 +102,4 @@ def break_even_count(epoch_budget: int, tip: int):
 
 
 MINED_CEILING = lifetime_mined(FIRST_BUDGET, ERA_LENGTH)
-AIRDROP_CEILING = 15_350_877_192982456140344000      # one nineteenth of the mined ceiling, 5% of the largest supply
 LARGEST_SUPPLY = MINED_CEILING + AIRDROP_CEILING

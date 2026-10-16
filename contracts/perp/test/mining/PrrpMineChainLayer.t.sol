@@ -60,7 +60,7 @@ contract MineWithItsOwnConstantsSet is PrrpMine {
                 uint256(1000),
                 uint256(41_666_666666666666666666),
                 uint256(3),
-                uint256(8),
+                uint256(64),
                 // the hint width and the longest path, which ticket 39 added to the fingerprint
                 uint256(16),
                 uint256(24),
@@ -183,7 +183,7 @@ contract PrrpMineChainLayerTest {
     bytes modulus;
 
     function _values() internal pure returns (uint256[7] memory) {
-        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 8, T0];
+        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 64, T0];
     }
 
     function setUp() public {

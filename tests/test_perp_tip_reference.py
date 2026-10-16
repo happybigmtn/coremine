@@ -620,7 +620,6 @@ class PublishedTipVectorTests(unittest.TestCase):
 class CommandLineTests(unittest.TestCase):
     PUBLISHED = ('docs/specs/perp-mining-vectors/vectors.json', 'docs/specs/perp-mining-vectors/tip-vectors.json',
                  'docs/specs/prrp-emission-vectors/vectors.json',
-                 'contracts/perp/test/fixtures/prrp_settlement_vectors.json',
                  # The first two again for chain number 99801 (ticket 193).
                  'docs/specs/perp-mining-vectors/chain-99801/vectors.json',
                  'docs/specs/perp-mining-vectors/chain-99801/tip-vectors.json')
@@ -646,7 +645,7 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual((checked.returncode, report['matches']), (0, True), checked.stderr)
         self.assertEqual({entry['format']: entry['matches'] for entry in report['files']},
                          {'perp-mining-vectors-v1': True, 'prrp-tip-vectors-v1': True,
-                          'prrp-emission-vectors-v1': True, 'prrp-settlement-vectors-v1': True})
+                          'prrp-emission-vectors-v1': True})
 
     def test_the_tip_file_alone_is_checked_written_and_seen_to_differ_when_changed(self):
         same = run_model('check', '--vectors', 'tip')

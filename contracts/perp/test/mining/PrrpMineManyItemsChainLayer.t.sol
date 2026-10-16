@@ -33,14 +33,14 @@ contract PrrpMineManyItemsChainLayerTest {
     }
 
     function _values() internal pure returns (uint256[7] memory) {
-        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 8, T0];
+        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 64, T0];
     }
 
     /// The figures ticket 38 states for the HyperEVM layer, as the mine of this build reports
     /// them. The gas record (`PrrpMineManyItemsGasTest`) holds them against what it measures.
     function testTheMineReportsTheFiguresTheHyperEvmLayerDeclares() public {
         PrrpMine mine =
-            new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 8, T0, bytes32(0));
+            new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 64, T0, bytes32(0));
         (uint256 least, uint256 most) = mine.itemGas();
         require(mine.maxItems() == 48, "48 items");
         require(least == 450_000 && most == 500_000, "450,000 and 500,000 gas");

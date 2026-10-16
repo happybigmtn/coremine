@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error (9640): Explicit type conversion not allowed from "int64" to "uint256".
+ --> src/core/CoreConfiguration.sol:7:44:
+  |
+7 |     uint256 internal constant NATIVE_MAX = uint256(type(int64).max);
+  |                                            ^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,15 @@
+test_canonical_strings_and_integers_bind_the_same_exact_deployment_values (tests.test_coremine_configuration_units.ConfigurationUnits.test_canonical_strings_and_integers_bind_the_same_exact_deployment_values) ... ok
+test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (tests.test_coremine_configuration_units.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) ... ok
+test_native_consumer_and_reference_bounds_are_enforced_before_approval (tests.test_coremine_configuration_units.ConfigurationUnits.test_native_consumer_and_reference_bounds_are_enforced_before_approval) ... ok
+test_negative_or_overflowing_integers_and_strings_are_refused (tests.test_coremine_configuration_units.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) ... ok
+test_window_addition_and_combined_lifetime_ceiling_are_checked (tests.test_coremine_configuration_units.ConfigurationUnits.test_window_addition_and_combined_lifetime_ceiling_are_checked) ... ok
+test_every_name_the_measurement_scripts_import_from_the_shared_view_still_exists (tests.test_perp_endpoint_comparison.SharedViewTest.test_every_name_the_measurement_scripts_import_from_the_shared_view_still_exists) ... ok
+test_check_of_every_file_passes_and_names_each_one (tests.test_perp_tip_reference.CommandLineTests.test_check_of_every_file_passes_and_names_each_one) ... ok
+test_one_command_regenerates_every_vector_file_and_a_second_run_gives_the_same_bytes (tests.test_perp_tip_reference.CommandLineTests.test_one_command_regenerates_every_vector_file_and_a_second_run_gives_the_same_bytes) ... ok
+test_the_tip_file_alone_is_checked_written_and_seen_to_differ_when_changed (tests.test_perp_tip_reference.CommandLineTests.test_the_tip_file_alone_is_checked_written_and_seen_to_differ_when_changed) ... ok
+test_with_no_choice_the_command_still_acts_on_the_first_file (tests.test_perp_tip_reference.CommandLineTests.test_with_no_choice_the_command_still_acts_on_the_first_file) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 15.213s
+
+OK

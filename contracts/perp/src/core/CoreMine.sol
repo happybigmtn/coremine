@@ -2,6 +2,7 @@
 pragma solidity ^0.8.30;
 
 import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
+import {CoreConfiguration} from "./CoreConfiguration.sol";
 import {CoreToken} from "./CoreToken.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {MessageHashUtils} from "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
@@ -446,6 +447,18 @@ contract CoreMine is PrrpChainLayer {
         );
         _requireMiningConstants();
         if (eraLength_ == 0) revert ZeroEraLength();
+        if (!_legacyLocalFixtures()) {
+            CoreConfiguration.schedule(epochBudget_, workWindow_, eraLength_, earliestStart_, metadata_.airdropCeiling);
+            if (squarings_ == 0 || squarings_ > CoreConfiguration.NATIVE_MAX)
+                revert CoreConfiguration.UnsupportedConfiguration("squarings");
+            if (proofWindow_ == 0 || proofWindow_ > CoreConfiguration.NATIVE_MAX)
+                revert CoreConfiguration.UnsupportedConfiguration("proof_window");
+            if (primalityRounds_ != 64) revert CoreConfiguration.UnsupportedConfiguration("primality_rounds");
+            if (uint8(modulus_[0]) & 128 == 0 || uint8(modulus_[255]) & 1 == 0)
+                revert CoreConfiguration.UnsupportedConfiguration("modulus");
+            CoreConfiguration.deadline(earliestStart_ > block.timestamp ? earliestStart_ : block.timestamp,
+                workWindow_, proofWindow_);
+        }
         uint256[8] memory words = abi.decode(modulus_, (uint256[8]));
         (_n0, _n1, _n2, _n3) = (words[0], words[1], words[2], words[3]);
         (_n4, _n5, _n6, _n7) = (words[4], words[5], words[6], words[7]);
@@ -477,6 +490,8 @@ contract CoreMine is PrrpChainLayer {
     ) internal virtual returns (CoreToken) {
         return new CoreToken(address(this), epochBudget_, workWindow_, eraLength_, earliestStart_, airdropRoot_, metadata_);
     }
+
+    function _legacyLocalFixtures() internal view virtual returns (bool) { return false; }
 
     function _deploymentFingerprint(bytes32 legacy, string memory name_, string memory symbol_, uint256 airdropCeiling_)
         internal pure virtual returns (bytes32)
@@ -1331,6 +1346,8 @@ contract CoreMine is PrrpChainLayer {
     /// digest, the seed and digest of the most recent seeded epoch, and its budget.
     function _startNextEpoch(uint256 previous) private {
         uint256 number = previous + 1;
+        // Refuse before persisting an unrepresentable native timestamp/deadline.
+        CoreConfiguration.deadline(block.timestamp, workWindow, proofWindow);
         latestEpoch = number;
         StoredEpoch storage started = _epochs[number];
         uint256 startBlock = _blockReference();

@@ -33,13 +33,13 @@ contract PrrpMineEntryChainLayerTest {
     }
 
     function _values() internal pure returns (uint256[7] memory) {
-        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 8, T0];
+        return [uint256(1000), 1000, 1000, 41_666_666666666666666666, 3, 64, T0];
     }
 
     /// The figure ticket 202 states for the HyperEVM layer, as the mine of this build reports
     /// it. The gas record (`PrrpMineEntryGasTest`) holds it against what it measures.
     function testTheMineReportsTheNumberTheHyperEvmLayerDeclares() public {
-        PrrpMine mine = new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 8, T0, bytes32(0));
+        PrrpMine mine = new PrrpMine(modulus, 1000, 1000, 1000, 41_666_666666666666666666, 3, 64, T0, bytes32(0));
         require(mine.maxCollections() == 24, "24 collections");
     }
 
