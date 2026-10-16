@@ -1,0 +1,44 @@
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:125:15
+    |
+125 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `solana` (lib) generated 1 warning (run `cargo fix --lib -p solana` to apply 1 suggestion)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+error[E0425]: cannot find function `id` in crate `solana_loader_v3_interface`
+  --> programs/solana/tests/loader_acceptance.rs:39:53
+   |
+39 |         account.owner = solana_loader_v3_interface::id();
+   |                                                     ^^ not found in `solana_loader_v3_interface`
+   |
+help: consider importing this function
+   |
+ 3 + use std::process::id;
+   |
+help: if you import `id`, refer to it directly
+   |
+39 -         account.owner = solana_loader_v3_interface::id();
+39 +         account.owner = id();
+   |
+
+error[E0425]: cannot find function `id` in crate `solana_loader_v3_interface`
+  --> programs/solana/tests/loader_acceptance.rs:84:67
+   |
+84 |             assert_eq!(account.owner, solana_loader_v3_interface::id());
+   |                                                                   ^^ not found in `solana_loader_v3_interface`
+   |
+help: consider importing this function
+   |
+ 3 + use std::process::id;
+   |
+help: if you import `id`, refer to it directly
+   |
+84 -             assert_eq!(account.owner, solana_loader_v3_interface::id());
+84 +             assert_eq!(account.owner, id());
+   |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `solana` (test "loader_acceptance") due to 2 previous errors

@@ -1,0 +1,98 @@
+{
+  "observed_utc": "2026-10-16T23:31:53.757049+00:00",
+  "scope": "one lower-request-count getMultipleAccounts per endpoint after failed five-method batch; no further retries in this check",
+  "reads": [
+    {
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getMultipleAccounts",
+        "params": [
+          [
+            "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+            "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+            "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g"
+          ],
+          {
+            "encoding": "base64",
+            "commitment": "finalized"
+          }
+        ]
+      },
+      "http_status": 200,
+      "retry_after": null,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.3.0\",\"slot\":457821419},\"value\":[{\"data\":[\"AYA7PhUAAAAA\",\"base64\"],\"executable\":false,\"lamports\":39297520,\"owner\":\"Feature111111111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":9},{\"data\":[\"AYCnkRkAAAAA\",\"base64\"],\"executable\":false,\"lamports\":953520,\"owner\":\"Feature111111111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":9},null]},\"id\":1}\n",
+      "decoded": [
+        {
+          "feature_id": "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+          "present": true,
+          "owner": "Feature111111111111111111111111111111111111",
+          "data_hex": "01803b3e1500000000",
+          "activation_slot": 356400000
+        },
+        {
+          "feature_id": "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+          "present": true,
+          "owner": "Feature111111111111111111111111111111111111",
+          "data_hex": "0180a7911900000000",
+          "activation_slot": 428976000
+        },
+        {
+          "feature_id": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+          "present": false
+        }
+      ],
+      "context": {
+        "apiVersion": "4.3.0",
+        "slot": 457821419
+      }
+    },
+    {
+      "endpoint": "https://api.devnet.solana.com",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "getMultipleAccounts",
+        "params": [
+          [
+            "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+            "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+            "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g"
+          ],
+          {
+            "encoding": "base64",
+            "commitment": "finalized"
+          }
+        ]
+      },
+      "http_status": 200,
+      "retry_after": null,
+      "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.0-beta.0\",\"slot\":511877963},\"value\":[{\"data\":[\"AQBFoxcAAAAA\",\"base64\"],\"executable\":false,\"lamports\":953520,\"owner\":\"Feature111111111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":9},{\"data\":[\"AYChhhsAAAAA\",\"base64\"],\"executable\":false,\"lamports\":953520,\"owner\":\"Feature111111111111111111111111111111111111\",\"rentEpoch\":18446744073709551615,\"space\":9},null]},\"id\":1}\n",
+      "decoded": [
+        {
+          "feature_id": "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+          "present": true,
+          "owner": "Feature111111111111111111111111111111111111",
+          "data_hex": "010045a31700000000",
+          "activation_slot": 396576000
+        },
+        {
+          "feature_id": "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+          "present": true,
+          "owner": "Feature111111111111111111111111111111111111",
+          "data_hex": "0180a1861b00000000",
+          "activation_slot": 461808000
+        },
+        {
+          "feature_id": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+          "present": false
+        }
+      ],
+      "context": {
+        "apiVersion": "4.4.0-beta.0",
+        "slot": 511877963
+      }
+    }
+  ]
+}

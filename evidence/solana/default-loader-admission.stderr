@@ -1,0 +1,12 @@
+   Compiling solana v0.1.0 (/home/r/Projects/coremine/solana/programs/solana)
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:134:15
+    |
+134 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `solana` (lib) generated 1 warning (run `cargo fix --lib -p solana` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests/loader_acceptance.rs (solana/target/debug/deps/loader_acceptance-63c98ce622a4bca8)

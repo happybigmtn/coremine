@@ -1,0 +1,114 @@
+{
+  "observed_utc": "2026-10-16T23:31:19.577737+00:00",
+  "scope": "bounded public read-only RPC bank observations; no signing or transactions",
+  "clusters": {
+    "mainnet": {
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "request": [
+        {
+          "jsonrpc": "2.0",
+          "id": "enable_sbpf_v2_deployment_and_execution",
+          "method": "getAccountInfo",
+          "params": [
+            "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "enable_sbpf_v3_deployment_and_execution",
+          "method": "getAccountInfo",
+          "params": [
+            "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "disable_sbpf_v0_v1_v2_deployment",
+          "method": "getAccountInfo",
+          "params": [
+            "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "getVersion",
+          "method": "getVersion",
+          "params": []
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "getGenesisHash",
+          "method": "getGenesisHash",
+          "params": []
+        }
+      ],
+      "error": "429 Client Error: Too Many Requests for url: https://api.mainnet-beta.solana.com/"
+    },
+    "devnet": {
+      "endpoint": "https://api.devnet.solana.com",
+      "request": [
+        {
+          "jsonrpc": "2.0",
+          "id": "enable_sbpf_v2_deployment_and_execution",
+          "method": "getAccountInfo",
+          "params": [
+            "F6UVKh1ujTEFK3en2SyAL3cdVnqko1FVEXWhmdLRu6WP",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "enable_sbpf_v3_deployment_and_execution",
+          "method": "getAccountInfo",
+          "params": [
+            "5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "disable_sbpf_v0_v1_v2_deployment",
+          "method": "getAccountInfo",
+          "params": [
+            "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+            {
+              "commitment": "finalized",
+              "encoding": "base64"
+            }
+          ]
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "getVersion",
+          "method": "getVersion",
+          "params": []
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "getGenesisHash",
+          "method": "getGenesisHash",
+          "params": []
+        }
+      ],
+      "error": "429 Client Error: Too Many Requests for url: https://api.devnet.solana.com/"
+    }
+  }
+}
