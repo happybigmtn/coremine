@@ -1,0 +1,39 @@
+test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) ... 
+  test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='0x', uppercase=True) ... FAIL
+  test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='', uppercase=False) ... FAIL
+  test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='', uppercase=True) ... FAIL
+
+======================================================================
+FAIL: test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='0x', uppercase=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-hex-correction/test_coremine_configuration_hex.py", line 29, in test_optional_prefix_and_hex_case_preserve_exact_validated_bytes
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'mod[51 chars]: '0xBFA5DEF06D65121E8C2EE2A951EB428060F0C82CC[935 chars]cal'} != {'mod[51 chars]: '0xbfa5def06d65121e8c2ee2a951eb428060f0c82cc[935 chars]cal'}
+Diff is 1717 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='', uppercase=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-hex-correction/test_coremine_configuration_hex.py", line 29, in test_optional_prefix_and_hex_case_preserve_exact_validated_bytes
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'mod[49 chars]s': 'bfa5def06d65121e8c2ee2a951eb428060f0c82cc[933 chars]cal'} != {'mod[49 chars]s': '0xbfa5def06d65121e8c2ee2a951eb428060f0c82[937 chars]cal'}
+Diff is 1756 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_optional_prefix_and_hex_case_preserve_exact_validated_bytes (configuration_hex_regression.ConfigurationHex.test_optional_prefix_and_hex_case_preserve_exact_validated_bytes) (prefix='', uppercase=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/.cache/coremine-hex-correction/test_coremine_configuration_hex.py", line 29, in test_optional_prefix_and_hex_case_preserve_exact_validated_bytes
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'mod[49 chars]s': 'BFA5DEF06D65121E8C2EE2A951EB428060F0C82CC[933 chars]cal'} != {'mod[49 chars]s': '0xbfa5def06d65121e8c2ee2a951eb428060f0c82[937 chars]cal'}
+Diff is 1713 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.016s
+
+FAILED (failures=3)

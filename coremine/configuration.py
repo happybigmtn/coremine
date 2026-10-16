@@ -57,6 +57,10 @@ def load(path):
     root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
     if len(root) != 32:
         raise ValueError('Airdrop root must be 32 bytes')
+    # Store the exact validated bytes in the one representation consumed by
+    # fingerprints, constructor encoding and native command-line arguments.
+    config['modulus'] = '0x' + modulus.hex()
+    config['airdrop_root'] = '0x' + root.hex()
     return config
 
 
