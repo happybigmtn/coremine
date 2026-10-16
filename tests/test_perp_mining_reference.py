@@ -2,8 +2,7 @@
 
 Expected hashes are rebuilt here with web3's packed encoder from Solidity types (string, uint256, address, bytes32,
 bytes, uint16, uint8), which is how a contract would write the same inputs and is not how the model builds them.
-Arithmetic is compared with the research prototype's prover where the construction is unchanged: canonical form,
-repeated squaring, the proof value, the final equation and its fixed-base primality test.
+Arithmetic is compared with an independent test oracle using Python integers and PyCryptodome's primality test: canonical form, repeated squaring, the proof value and the final equation.
 
 The modulus is the research prototype's throwaway test modulus, whose factors are published. Nothing here says
 anything about the real modulus or the setup assumption.
@@ -18,11 +17,9 @@ import unittest
 from web3 import Web3
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PROTOTYPE = ROOT / 'docs/research/perp-expansion/core-time-mining/raw/prototype'
 VECTORS = ROOT / 'docs/specs/perp-mining-vectors/vectors.json'
-sys.path.insert(0, str(PROTOTYPE / 'prover'))
 
-import vdf  # noqa: E402  (the research prototype's prover, read for reference)
+import mining_arithmetic_oracle as vdf
 
 from perp_reference import mining  # noqa: E402
 from perp_reference.mining import Mine, Refused  # noqa: E402

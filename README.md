@@ -1,0 +1,38 @@
+# Coremine
+
+Coremine extracts the core-time mining contracts, native miner, reference model
+and test vectors from PRRP. Mining rewards require a verifiable delay computation;
+a mined claim can be collected once its epoch is final.
+
+Development is in progress. The current extraction builds independently of the
+exchange and retains its original mining semantics. Generic named deployments,
+native Solana Anchor v2 mining and shared-currency interoperability remain required
+work. Independent per-chain deployment supplies are separate currencies. A shared
+currency requires an authenticated conservation mechanism and is a later stage.
+
+## Local build and verification
+
+Install Python 3.11+, uv, a C compiler, make, GMP development headers, and Foundry
+with Solidity 0.8.30. Resolve the Python environment with `uv sync --frozen`.
+
+```
+forge build --root contracts/perp --offline
+uv run python -B -m unittest discover -s tests -p test_perp_mining_reference.py -v
+uv run python -B -m perp_reference check --vectors all
+```
+
+The reference test checks the published encodings and proof equations using an
+independent arithmetic oracle. Native miner and local-chain integration commands
+will be qualified separately; a reference pass does not qualify a deployment.
+
+## Security assumptions
+
+A deployment needs an RSA2048 modulus whose factorization nobody knows. The
+published fixture's factors are public and are suitable only for local tests.
+The mining contract and token have no owner, pause or repair path. Invalid fixed
+parameters cannot be repaired after deployment. Real-chain deployment requires
+independent review and separate authorization; this repository's tests authorize
+neither signing nor capital deployment.
+
+Source extraction history and its exact mapping are described in
+[docs/provenance/README.md](docs/provenance/README.md).

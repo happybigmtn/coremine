@@ -29,9 +29,9 @@ import json
 import pathlib
 import sys
 
-from . import chain_vectors, emission_vectors, settlement_vectors, tip_vectors, vectors
+from . import chain_vectors, emission_vectors, tip_vectors, vectors
 
-FILES = {'mining': vectors, 'tip': tip_vectors, 'emission': emission_vectors, 'settlement': settlement_vectors,
+FILES = {'mining': vectors, 'tip': tip_vectors, 'emission': emission_vectors,
          'mining-99801': chain_vectors.MINING, 'tip-99801': chain_vectors.TIP}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 

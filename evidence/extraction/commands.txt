@@ -1,0 +1,12 @@
+Source baseline: PRRP da870b9b952f7573600166716874001759243d0c
+Filtered baseline: docs/provenance/extracted-baseline.txt
+
+Original incomplete closure (exit 1 each):
+forge build --root contracts/perp --offline
+/home/r/.local/share/papertrade-tooling/venv/bin/python -B -m unittest discover -s tests -p test_perp_mining_reference.py
+
+Closed Foundry import closure (exit 0; Solidity0.8.30, 76files,27.67s):
+/home/r/.local/share/papertrade-tooling/venv/bin/python -B /home/r/Projects/papertrade-sim/scripts/prrp_codex_fleet.py test-slot /home/r/.cache/prrp-tmp/prrp-build-fleet-20261014 -- forge build --root contracts/perp --offline
+
+Standalone reference after CLI/oracle adaptations (exit0;55tests,3.325s):
+/home/r/.local/share/papertrade-tooling/venv/bin/python -B -m unittest discover -s tests -p test_perp_mining_reference.py
