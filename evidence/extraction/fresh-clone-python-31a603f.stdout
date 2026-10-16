@@ -1,0 +1,19 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+faster_started_late: epoch 3: c = 25.9, m = 10, P = 40, d = 8, c + m <= P - d: False; 2 transaction(s)
+faster_started_late: epoch 4: c = 25.9, m = 10, P = 40, d = 8, c + m <= P - d: False; 2 transaction(s)
+faster_started_late: epoch 5: c = 25.9, m = 10, P = 40, d = 8, c + m <= P - d: False; 2 transaction(s)
+faster_started_late: epoch 6: c = 26.0, m = 10, P = 40, d = 8, c + m <= P - d: False; 2 transaction(s)
+faster_started_late: epoch 7: c = 25.9, m = 10, P = 40, d = 8, c + m <= P - d: False; 2 transaction(s)
+faster_started_late: transactions of the miner in epochs 3 to 7: [2, 2, 2, 2, 2]
+faster: epoch 3: c = 25.7, m = 10, P = 40, d = 0, c + m <= P - d: True; 1 transaction(s)
+faster: epoch 4: c = 25.8, m = 10, P = 40, d = 0, c + m <= P - d: True; 1 transaction(s)
+faster: epoch 5: c = 25.9, m = 10, P = 40, d = 0, c + m <= P - d: True; 1 transaction(s)
+faster: epoch 6: c = 25.8, m = 10, P = 40, d = 0, c + m <= P - d: True; 1 transaction(s)
+faster: epoch 7: c = 25.8, m = 10, P = 40, d = 0, c + m <= P - d: True; 1 transaction(s)
+faster: transactions of the miner in epochs 3 to 7: [1, 1, 1, 1, 1]
+reference: epoch 3: c = 33.8, m = 10, P = 40, d = 0, c + m <= P - d: False; 2 transaction(s)
+reference: epoch 4: c = 33.8, m = 10, P = 40, d = 0, c + m <= P - d: False; 2 transaction(s)
+reference: epoch 5: c = 33.7, m = 10, P = 40, d = 0, c + m <= P - d: False; 2 transaction(s)
+reference: epoch 6: c = 33.9, m = 10, P = 40, d = 0, c + m <= P - d: False; 2 transaction(s)
+reference: epoch 7: c = 33.8, m = 10, P = 40, d = 0, c + m <= P - d: False; 2 transaction(s)
+reference: transactions of the miner in epochs 3 to 7: [2, 2, 2, 2, 2]
