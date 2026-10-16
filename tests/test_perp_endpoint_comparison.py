@@ -386,7 +386,8 @@ class SourceTest(unittest.TestCase):
             document = json.loads(path.read_text())
             values |= {str(document['chain_id'])} | {endpoint['url'] for endpoint in document['endpoints']}
             values |= {str(kind['gas_limit']) for kind in document['block_kinds']}
-        self.assertLessEqual({'998', '31337', '3000000', '30000000', 'https://rpc.hyperliquid-testnet.xyz/evm'}, values)
+        self.assertLessEqual({'998', '31337', '3000000', '30000000',
+                              'https://998.rpc.thirdweb.com', 'https://hyperliquid-testnet.drpc.org'}, values)
         for name, source in self.sources().items():
             plain = source.replace('_', '')
             for value in values:
