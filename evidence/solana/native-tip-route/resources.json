@@ -368,5 +368,6 @@
       "fees_lamports": 1100000
     }
   },
-  "limits": "Finite owned SVM controls; counts include all lifecycle tests and repeated bounded cases, not a worker throughput or live-window claim."
+  "limits": "Finite owned SVM controls; counts include all lifecycle tests and repeated bounded cases, not a worker throughput or live-window claim.",
+  "paid_collection_measurement_boundary": "Existing ATAs: Rust controls created them separately. Actual atomic ATA+paid-collection client bundle execution and signed size are UNQUALIFIED; Node collection check covers ordering only. Admission signed packets and earlier v3 ATA+airdrop-claim evidence are distinct."
 }
