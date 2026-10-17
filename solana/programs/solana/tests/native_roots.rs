@@ -925,3 +925,32 @@ fn native_root_staged_controls(
         Some(6008),
     );
 }
+
+#[test]
+fn native_root_record_lifetime_refunds_original_payer_without_recreation() {
+    for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
+        let mut svm=LiteSVM::new();let payer=Keypair::new();let stranger=Keypair::new();
+        svm.airdrop(&payer.pubkey(),5_000_000_000).unwrap();svm.airdrop(&stranger.pubkey(),1_000_000).unwrap();
+        svm.add_program(coremine_token_gate::ID,include_bytes!("../../../target/deploy/coremine_token_gate.so")).unwrap();
+        svm.add_program(solana::id(),include_bytes!("../../../target/deploy/solana.so")).unwrap();
+        time(&mut svm,100,10);let mut params=parameters([112;32]);params.earliest_start=100;
+        let currency=currency_address(&payer,&params);let mint=mint_address(currency,&params.genesis);
+        send(&mut svm,&payer,None,create_for_token(&payer,&mint,params,token));
+        let epoch=start(&mut svm,&payer,currency,1,None,None);seed(&mut svm,&payer,currency,epoch);
+        let value=[51;32];let root=native_root_address(epoch,&value);
+        root_send(&mut svm,&payer,currency,root_record(&payer,currency,epoch,value,None));
+        let original=svm.get_account(&root).unwrap();let e:solana::NativeEpoch=state(&svm,epoch);
+        let close=ix(solana::instruction::CloseNativeRoot{},solana::accounts::CloseNativeRootAccountConstraints {
+            currency,root,refund:payer.pubkey(),instructions:solana_sdk_ids::sysvar::instructions::id(),
+        });
+        time(&mut svm,e.proof_deadline as i64-1,20);
+        root_refused(&svm,&payer,currency,close.clone(),"root record early close",Some(6012));
+        time(&mut svm,e.proof_deadline as i64,21);
+        let mut redirected=close.clone();redirected.accounts[2].pubkey=stranger.pubkey();
+        root_refused(&svm,&payer,currency,redirected,"root record redirected refund",None);
+        root_send(&mut svm,&payer,currency,close);
+        assert!(svm.get_account(&root).is_none());
+        root_refused(&svm,&payer,currency,root_record(&payer,currency,epoch,value,None),"root record late recreation",Some(6008));
+        println!("{}",json!({"root_record_lifetime":{"token":token.to_string(),"data_bytes":original.data.len(),"original_refunded_rent":original.lamports,"proof_deadline":e.proof_deadline,"refund_payer":payer.pubkey().to_string(),"late_recreation_refused":true}}));
+    }
+}

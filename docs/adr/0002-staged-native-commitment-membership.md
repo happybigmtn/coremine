@@ -8,7 +8,7 @@ Native mining must retain the ordered 0–24-sibling membership domain of
 [token-and-mining sections3.5–3.6](../specs/prrp/token-and-mining.md). An actual
 signed candidate consisting of paid admission plus all24siblings measured1,403B
 (829B data), above the1,232B legacy/v0 transaction limit. That baseline is a serialization
-measurement, not a generated/accepted program ABI. The current finite Kit client uses v0; this is a legacy-compatible transport choice, not a universal Solana size limit. Official Solana documentation describes v1 messages with a4,096B limit; their actual pinned client/runtime/feature support remains a separate qualification. Shortening the path would
+measurement, not a generated/accepted program ABI. The current finite Kit client uses v0; this is a legacy-compatible transport choice, not a universal Solana size limit. [Official Solana documentation](https://solana.com/docs/core/transactions/versioned-transactions) describes v1 messages with a4,096B limit; their actual pinned client/runtime/feature support remains a separate qualification. Shortening the path would
 change the required domain. Lookup-table assumptions and trusted membership
 signatures are not accepted substitutes.
 
