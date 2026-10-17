@@ -146,6 +146,57 @@ class NativeMinerTests(unittest.TestCase):
                     other["result"]["commitment"], original["result"]["commitment"]
                 )
 
+    def test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary(self):
+        # Actual old worker evidence: direct computation still releases only
+        # after independently supplied finalized boundary reports.
+        direct = self.run_miner("native-run")
+        self.assertNotIn("release", direct)
+        released = self.run_miner("native-prove", *RELEASED)
+        self.assertIn("release", released)
+        self.assertIn("proof", released)
+        from perp_reference.mining import keccak, word
+        fingerprint = bytes.fromhex(released["release"]["fingerprint"][2:])
+        expected = "0x" + keccak(b"Coremine-solana-tip-v1" + fingerprint + word(2) + bytes([0]) + bytes(32)).hex()
+        paid = self.run_miner("native-run", "--tip", "2", "--budget", "5")
+        self.assertEqual(paid["result"]["commitment"], expected)
+        self.assertTrue(paid["resume"]["resumed"])
+        for row in paid.values():
+            self.assertTrue(set(row).isdisjoint({"y", "fingerprint", "prime", "hint", "pi"}))
+        guarded = self.run_miner("native-prove", "--tip", "2", "--budget", "5",
+            "--commit-deadline", "9999999999", "--settled-tag", "finalized", expected=2)
+        for key in ["release", "prime", "proof"]:
+            self.assertNotIn(key, guarded)
+        proof = self.run_miner("native-prove", "--tip", "2", "--budget", "5", *RELEASED)
+        self.assertEqual(proof["result"]["commitment"], expected)
+        self.assertEqual(proof["release"]["fingerprint"], released["release"]["fingerprint"])
+        self.assertEqual(proof["proof"]["pi"], released["proof"]["pi"])
+        self.assertEqual(proof["result"]["squarings_this_run"], 0)
+        self.assertEqual(self.run_miner("native-run")["result"]["commitment"], direct["result"]["commitment"])
+
+    def test_native_paid_route_tag_full_address_units_and_caps(self):
+        from perp_reference.mining import keccak, word
+        released = self.run_miner("native-prove", *RELEASED)
+        fingerprint = bytes.fromhex(released["release"]["fingerprint"][2:])
+        commitments = []
+        for payee in [bytes(32), bytes([12])*32]:
+            with self.subTest(payee=payee.hex()):
+                opts = ["--tip", "2", "--budget", "5", "--native-payee", "0x"+payee.hex()]
+                paid = self.run_miner("native-run", *opts)
+                expected = "0x"+keccak(b"Coremine-solana-tip-v1"+fingerprint+word(2)+bytes([1])+payee).hex()
+                self.assertEqual(paid["result"]["commitment"], expected)
+                self.assertEqual(paid["terms"]["payee"], "0x"+payee.hex())
+                self.assertTrue(paid["terms"]["payee_present"])
+                commitments.append(expected)
+        open_route = self.run_miner("native-run", "--tip", "2", "--budget", "5")
+        self.assertNotIn(open_route["result"]["commitment"], commitments)
+        for opts in [ ["--tip",str(1<<64),"--budget",str(1<<64)],
+            ["--tip","6","--budget","5"], ["--tip","2"],
+            ["--tip","0","--native-payee","0x"+"00"*32],
+            ["--tip","2","--budget","5","--native-payee","0x"+"ab"*20] ]:
+            with self.subTest(refused=opts): self.run_miner("native-run", *opts, expected=2)
+        maximal = self.run_miner("native-run", "--tip",str((1<<64)-1),"--budget",str((1<<64)-1))
+        self.assertEqual(maximal["result"]["commitment"], "0x"+keccak(b"Coremine-solana-tip-v1"+fingerprint+word((1<<64)-1)+bytes([0])+bytes(32)).hex())
+
     def test_native_refuses_partial_primality_and_nonzero_tip(self):
         self.run_miner("native-run", "--rounds", "63", expected=2)
         self.run_miner("native-run", "--tip", "1", expected=2)
