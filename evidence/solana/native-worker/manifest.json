@@ -1,0 +1,17 @@
+{
+  "source_commit": "88cf8aef48a9c48c22ac4c7fa2460c2208844e1a",
+  "outcomes": {
+    "native": "5PASS1.017s",
+    "original_C": "24tests8.994s1originaloptinskip",
+    "original_release_tip": "50PASS1.096s"
+  },
+  "scope": "Focused short local correctness/checkpoint tests; no production performance or source clearance.",
+  "artifact_sha256": {
+    "worker.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker.stderr": "25f09469b2ee5b0beeae07cf33633b39a3ac77b6bc134e67e6d456de0a9c2415",
+    "regression.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "regression.stderr": "a331a45458d96d8a1ab870169a8c7e464d70859baa3837f78b80c07b629a206f",
+    "release-regression.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "release-regression.stderr": "167b9439b7932e117ddda13b39125b9b86bbdd132b2f45faeb15488b50531d7b"
+  }
+}

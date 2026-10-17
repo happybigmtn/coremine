@@ -1,0 +1,37 @@
+test_disk_space_used_is_printed (test_perp_miner.OutputTests.test_disk_space_used_is_printed)
+1,000 squarings at a spacing of 64: the base and 15 more values of 256 bytes each. ... ok
+test_fraction_after_a_resume_is_against_the_whole_computation (test_perp_miner.OutputTests.test_fraction_after_a_resume_is_against_the_whole_computation)
+A run that squared only part of the length scales its measured time to the whole length. ... ok
+test_fraction_is_null_when_this_run_squared_nothing (test_perp_miner.OutputTests.test_fraction_is_null_when_this_run_squared_nothing) ... ok
+test_proving_time_is_reported_as_a_fraction_of_computing_time (test_perp_miner.OutputTests.test_proving_time_is_reported_as_a_fraction_of_computing_time) ... ok
+test_saved_lines_count_the_values_on_disk_so_far (test_perp_miner.OutputTests.test_saved_lines_count_the_values_on_disk_so_far) ... ok
+test_start_repeats_the_statement_and_names_the_spacing_as_provisional (test_perp_miner.OutputTests.test_start_repeats_the_statement_and_names_the_spacing_as_provisional) ... ok
+test_steps_and_field_names (test_perp_miner.OutputTests.test_steps_and_field_names) ... ok
+test_malformed_statement_is_refused_before_any_work (test_perp_miner.RefusalTests.test_malformed_statement_is_refused_before_any_work) ... ok
+test_missing_value_and_unknown_argument_are_refused (test_perp_miner.RefusalTests.test_missing_value_and_unknown_argument_are_refused) ... ok
+test_no_passing_hint_is_reported (test_perp_miner.RefusalTests.test_no_passing_hint_is_reported)
+From 65,535 only one candidate is left, and for this statement it is composite (the vector's hint is ... ok
+test_spacing_must_be_a_multiple_of_the_digit_width (test_perp_miner.RefusalTests.test_spacing_must_be_a_multiple_of_the_digit_width) ... ok
+test_a_damaged_last_saved_value_is_discarded_on_resume (test_perp_miner.ResumeTests.test_a_damaged_last_saved_value_is_discarded_on_resume)
+A machine that loses power can leave a last value that was never fully written. ... ok
+test_a_file_that_does_not_start_with_the_base_is_not_used (test_perp_miner.ResumeTests.test_a_file_that_does_not_start_with_the_base_is_not_used) ... ok
+test_a_finished_run_started_again_squares_nothing_and_gives_the_same_proof (test_perp_miner.ResumeTests.test_a_finished_run_started_again_squares_nothing_and_gives_the_same_proof) ... ok
+test_a_first_run_says_it_did_not_resume (test_perp_miner.ResumeTests.test_a_first_run_says_it_did_not_resume) ... ok
+test_a_proof_built_from_a_damaged_saved_value_is_never_printed (test_perp_miner.ResumeTests.test_a_proof_built_from_a_damaged_saved_value_is_never_printed)
+Only the end of the file is checked on resume. A wrong value elsewhere gives a wrong proof, which the ... ok
+test_killed_run_resumes_from_its_last_saved_value_and_gives_the_same_proof (test_perp_miner.ResumeTests.test_killed_run_resumes_from_its_last_saved_value_and_gives_the_same_proof) ... ok
+test_saved_values_lost_as_zeros_are_discarded_on_resume (test_perp_miner.ResumeTests.test_saved_values_lost_as_zeros_are_discarded_on_resume)
+Zero squared is zero, so a run of zeroed values agrees with itself and must still not be trusted. ... ok
+test_saved_values_of_another_seed_are_not_used (test_perp_miner.ResumeTests.test_saved_values_of_another_seed_are_not_used) ... ok
+test_base_of_each_proof_vector (test_perp_miner.VectorTests.test_base_of_each_proof_vector) ... ok
+test_long_vector_by_squaring (test_perp_miner.VectorTests.test_long_vector_by_squaring)
+The vector made with the factors of the test modulus, reproduced here by the sequential work. ... skipped 'set PERP_MINER_LONG=1 to square 2^30 times (about twenty minutes on one core)'
+test_proof_is_the_same_at_any_spacing_of_saved_values (test_perp_miner.VectorTests.test_proof_is_the_same_at_any_spacing_of_saved_values)
+Spacings below, equal to and above the length, lengths that are not a multiple of the spacing or of the ... ok
+test_proof_value_and_hint_of_each_proof_vector (test_perp_miner.VectorTests.test_proof_value_and_hint_of_each_proof_vector) ... ok
+test_result_and_work_fingerprint_of_each_proof_vector (test_perp_miner.VectorTests.test_result_and_work_fingerprint_of_each_proof_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 8.994s
+
+OK (skipped=1)
