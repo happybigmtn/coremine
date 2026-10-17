@@ -248,9 +248,11 @@ const journeyDirectory = join(
   phase === "expired-new-worker" ? "expired-journey" : "journey",
 );
 const storedEpoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
-const detachedConsent=detached?Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
-  nativeTipAuthorizationHashV1({genesis:new Uint8Array(32).fill(7),miningProgram:PROGRAM,
-    currency:addresses.currency,epoch:addresses.epoch,number:storedEpoch.number,recipient},2n,payee))):undefined;
+const tipDomain={genesis:new Uint8Array(32).fill(7),miningProgram:PROGRAM,
+  currency:addresses.currency,epoch:addresses.epoch,number:storedEpoch.number,recipient};
+const signConsent=async(amount:bigint,route:Address|null)=>Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
+  nativeTipAuthorizationHashV1(tipDomain,amount,route)));
+const detachedConsent=detached?await signConsent(2n,payee):undefined;
 const clientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
@@ -258,22 +260,37 @@ const clientOptions={
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
 };
 if(detached && phase==="setup-commit") {
-  const badDirectory=join(directory,"invalid-consent");
-  const before=broadcasts;
-  let refusal:unknown;
-  try {
-    const invalid=await NativeMiningClient.open({...clientOptions,directory:badDirectory,
-      paidTip:{amount:2n,payee,detachedConsent:new Uint8Array(64)}});
-    await invalid.tick();
-  }catch(error){refusal=error;}
-  const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
-    if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
-    throw error instanceof Error?error:new Error(String(error));
-  });
-  console.error(JSON.stringify({invalid_consent_before_work:{workerStarted,broadcasts:broadcasts-before,
-    refused:refusal instanceof Error?refusal.message:null}}));
-  assert.ok(refusal instanceof Error && /consent/.test(refusal.message),"invalid detached consent must refuse BEFORE work");
-  assert.equal(workerStarted,false);assert.equal(broadcasts,before);
+  const digest=nativeTipAuthorizationHashV1(tipDomain,2n,payee);
+  const wrongDomains=[{...tipDomain,genesis:new Uint8Array(32)}, {...tipDomain,miningProgram:payee},
+    {...tipDomain,currency:addresses.epoch},{...tipDomain,epoch:addresses.currency},
+    {...tipDomain,number:storedEpoch.number+1n},{...tipDomain,recipient:signer.address}];
+  const invalidConsents=[new Uint8Array(64),new Uint8Array(63),
+    Uint8Array.from(await signBytes(signer.keyPair.privateKey,digest)),
+    await signConsent(1n,payee),await signConsent(2n,null),
+    ...await Promise.all(wrongDomains.map(async domain=>Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
+      nativeTipAuthorizationHashV1(domain,2n,payee)))))];
+  let signs=0;
+  const countedSigner={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+    signs+=1;return signer.signTransactions(...args);
+  }};
+  for(const [index,consent] of invalidConsents.entries()) {
+    const badDirectory=join(directory,`invalid-consent-${index}`);
+    const before=broadcasts;
+    let refusal:unknown;
+    try {
+      const invalid=await NativeMiningClient.open({...clientOptions,signer:countedSigner,directory:badDirectory,
+        paidTip:{amount:2n,payee,detachedConsent:consent}});
+      await invalid.tick();
+    }catch(error){refusal=error;}
+    const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
+      if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
+      throw error instanceof Error?error:new Error(String(error));
+    });
+    console.error(JSON.stringify({invalid_consent_before_work:{case:index,workerStarted,broadcasts:broadcasts-before,
+      signatures:signs,refused:refusal instanceof Error?refusal.message:null}}));
+    assert.ok(refusal instanceof Error && /consent/.test(refusal.message),"invalid detached consent must refuse BEFORE work");
+    assert.equal(workerStarted,false);assert.equal(broadcasts,before);assert.equal(signs,0);
+  }
 }
 const client = await NativeMiningClient.open({
   rpc,
@@ -316,7 +333,7 @@ if(phase==="observed-route") {
   assert.equal(await unsettled.tick(),"collected");
   assert.equal(broadcasts,before,"terminal observations must not sign/submit or clean up from provisional evidence");
   const wrong=await NativeMiningClient.open({...client.options,directory:join(directory,"wrong-observed-terms"),
-    recoverRent:false,paidTip:{...client.options.paidTip!,amount:1n}});
+    recoverRent:false,paidTip:{...client.options.paidTip!,amount:1n,...(detached?{detachedConsent:await signConsent(1n,payee)}:{})}});
   await assert.rejects(wrong.tick(),/Stored paid-tip route differs/);
   const fresh=await NativeMiningClient.open({...client.options,directory:join(directory,"correct-observed-terms"),recoverRent:false});
   assert.equal(await fresh.tick(),"collected");
@@ -370,7 +387,9 @@ for (let ticks = 0; ticks < 400; ticks++) {
 if (phase === "setup-commit") {
   assert.equal(final, "committed");
   if(paid){
-    for(const paidTip of [{...client.options.paidTip!,amount:1n},{...client.options.paidTip!,payee:null}]) {
+    for(const paidTip of [
+      {...client.options.paidTip!,amount:1n,...(detached?{detachedConsent:await signConsent(1n,payee)}:{})},
+      {...client.options.paidTip!,payee:null,...(detached?{detachedConsent:await signConsent(2n,null)}:{})}]) {
       await assert.rejects(NativeMiningClient.open({...client.options,paidTip}),/binding differs/);
     }
   }

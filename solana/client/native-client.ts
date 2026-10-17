@@ -3,6 +3,9 @@ import { join } from "node:path";
 import { Program, type IdlAccounts } from "@anchor-lang/core";
 import {
   address,
+  assertIsSignatureBytes,
+  getPublicKeyFromAddress,
+  verifySignature,
   getAddressEncoder,
   getBase58Decoder,
   getBase58Encoder,
@@ -30,7 +33,7 @@ import {
   type FinalizedBoundary,
 } from "./miner.js";
 import { getCreateAssociatedTokenIdempotentInstruction } from "@solana-program/token";
-import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1 } from "./tip-v1.js";
+import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
 import {
   DurableTransactions,
   SimulationRefused,
@@ -94,8 +97,11 @@ export class NativeMiningClient {
   private checkpoint?: JourneyCheckpoint;
   private genesis?: string;
   private lease?: JourneyLease;
+  private readonly paidTip?: NativePaidTipPlanV1;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
+    this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
+      ...(options.paidTip.detachedConsent?{detachedConsent:Uint8Array.from(options.paidTip.detachedConsent)}:{})}):undefined;
     this.store = options.paidTip ? new CheckpointFile(options.directory, {
       filename:"paid-tip-v1.json",
       initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",completedActions:[]}),
@@ -142,6 +148,18 @@ export class NativeMiningClient {
       throw new Error(
         "Actual RPC genesis differs from immutable currency domain",
       );
+    if(client.paidTip) {
+      const plan=client.paidTip;
+      if(plan.amount>config.epochBudget)throw new Error("Tip exceeds immutable deployment maximum");
+      if(plan.detachedConsent) {
+        const signature=plan.detachedConsent;
+        assertIsSignatureBytes(signature);
+        const digest=nativeTipAuthorizationHashV1({genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
+          currency:options.currency,epoch:options.epoch,number:epoch.number,recipient:options.recipient},plan.amount,plan.payee);
+        if(!await verifySignature(await getPublicKeyFromAddress(options.recipient),signature,digest))
+          throw new Error("Invalid detached recipient consent for exact native domain and terms");
+      }
+    }
     const immutable = Object.fromEntries(
       Object.entries(config).filter(
         ([key]) =>
@@ -227,7 +245,7 @@ export class NativeMiningClient {
       squarings: config.squarings,
       epoch: epoch.number,
       seed: new Uint8Array(epoch.seed),
-      ...(this.options.paidTip?{paidTip:{...this.options.paidTip,budget:config.epochBudget}}:{}),
+      ...(this.paidTip?{paidTip:{...this.paidTip,budget:config.epochBudget}}:{}),
     };
   }
   private async submit(
@@ -428,13 +446,13 @@ export class NativeMiningClient {
         return "pending";
       const previous = BigInt(state.minimumContextSlot ?? "0");
       let fence=finalClaimRead.context.slot>previous?finalClaimRead.context.slot:previous;
-      if(this.options.paidTip) {
+      if(this.paidTip) {
         if(finalClaim.data.admitted!==2n)throw new Error("Stored paid-tip route differs: direct claim");
         const termsRead=await this.program.account.nativeTip.fetchNullableAndContext(
           await deriveNativeTipV1(claim,PROGRAM),{commitment:"finalized",minContextSlot:fence});
         const terms=termsRead.account;
         if(terms.exists) {
-          const plan=this.options.paidTip;
+          const plan=this.paidTip;
           if(terms.data.currency!==this.options.currency || terms.data.epoch!==this.options.epoch
             || terms.data.claim!==claim || terms.data.recipient!==this.options.recipient
             || terms.data.tip!==plan.amount || terms.data.paidTo!==(plan.payee??this.options.signer.address)
@@ -476,7 +494,7 @@ export class NativeMiningClient {
             },
           }),
         );
-      if (this.options.paidTip) {
+      if (this.paidTip) {
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=await this.program.account.nativeTip.fetchNullable(tipTerms,this.readOptions());
         if(terms.exists)return this.submit("close-tip",this.program.instruction.closeNativeTip({accounts:{
@@ -540,7 +558,7 @@ export class NativeMiningClient {
         })
       )[0];
       if (existingClaim.data.admitted===2n) {
-        const plan=this.options.paidTip;
+        const plan=this.paidTip;
         if(!plan)throw new Error("Paid claim requires its exact immutable paid-tip journey");
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=(await this.program.account.nativeTip.fetch(tipTerms,this.readOptions())).data;
@@ -561,7 +579,7 @@ export class NativeMiningClient {
           destination,payeeDestination,tokenProgram,instructions:INSTRUCTIONS,
         }}),preparation);
       }
-      if(this.options.paidTip)throw new Error("Existing direct claim cannot be relabeled as paid");
+      if(this.paidTip)throw new Error("Existing direct claim cannot be relabeled as paid");
       return this.submit(
         "collect",
         this.program.instruction.collectNativeClaim({
@@ -745,8 +763,8 @@ export class NativeMiningClient {
           },
         }),
       );
-    if(this.options.paidTip) {
-      const plan=this.options.paidTip;
+    if(this.paidTip) {
+      const plan=this.paidTip;
       const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
       const placeholder=this.program.instruction.checkEpochAdvance({accounts:{currency:this.options.currency,
         latestEpoch:PROGRAM,slotHashes:SLOT_HASHES}});
