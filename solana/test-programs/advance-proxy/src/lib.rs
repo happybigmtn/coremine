@@ -24,7 +24,7 @@ pub mod coremine_advance_proxy {
         ).invoke(&coremine_program::instruction::RecordCommitment { value }.data())
     }
     /// The fixture signs only its genuine recipient PDA; it cannot sign a wallet.
-    pub fn forward_tip(
+    pub fn admit_native_tip(
         context: &mut Context<ForwardTipAccountConstraints>,
         tip: u64,
         payee: Option<Address>,
