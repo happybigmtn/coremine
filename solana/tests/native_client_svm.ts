@@ -400,6 +400,17 @@ const client = await NativeMiningClient.open({
   ...(aggregate?{aggregate:aggregatePlan}:{}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
+if (aggregate && phase === "setup-commit") {
+  const exposedPlan = client.options.aggregate;
+  assert.ok(exposedPlan);
+  // The original aggregatePlan remains the independent root oracle below.
+  const exposedWord = exposedPlan.kind === "root"
+    ? exposedPlan.siblings[0]
+    : exposedPlan.commitments[0];
+  assert.ok(exposedWord);
+  exposedWord.fill(0xa5);
+  console.error(JSON.stringify({ public_aggregate_plan_mutation: exposedPlan.kind }));
+}
 if(phase==="retire-prework") {
   const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp",[epoch.proofDeadline+1n]);
