@@ -1,0 +1,89 @@
+{
+  "base_commit": "cc211e65de297ebabe146d4976fb526229268908",
+  "source_commit": "ba87dc0a7a941d4aad0fe440489c2e64e4a8af38",
+  "implementation_commit": "33cfe77",
+  "red_test_commit": "0c733a9",
+  "original_manifest_sha256": "34160c6dd62d8cdf2c00b587d37f104ce70ef09ae99232775cc285652e93e091",
+  "source_sha256": {
+    "docs/native-token-gate.md": "f91bb577281227a9894b84e6b3a547890886ad3784abbc2bc976f6308c8e1b29",
+    "solana/Cargo.lock": "f285ec9e90f7560af8c30882b8df33e31e977832301eba95e889fae72e9b1fd9",
+    "solana/programs/solana/Cargo.toml": "aeb27c72040f6689b3b1f492603b1ff6355b7ca6ed241a3efe2b506252e29521",
+    "solana/programs/solana/src/instructions/native.rs": "fddf58e8ce50469115b353df9a597a44fcaf74cbd802b14022cc335003ce39d3",
+    "solana/programs/solana/tests/native_lifecycle.rs": "fa5c7ce226b514435a12454fdb2a75a4fd3c909a80e462fb7cbffb2091f85c01",
+    "solana/programs/solana/tests/token_gate.rs": "2bd34bc7c5c31f48cd24ee515322a89560782907aa562fe065247a8ad9ba3b18",
+    "solana/programs/token-gate/src/instructions.rs": "45e6a12ca0cb3610f6ab1bc30df4cc86322fb8c61caf313e797c34d328bbfff0",
+    "solana/programs/token-gate/src/lib.rs": "2f24f6030157236eb561338f1cdfb820d41e0189dd6065d319db5d25755dad28",
+    "solana/test-programs/faulty-mine/src/lib.rs": "dca7e42ff345fda89f30d4dae82c3214965bb7314f04972588c595d7f53c190c"
+  },
+  "unchanged_source_sha256": {
+    "solana/programs/solana/src/software.rs": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49",
+    "solana/programs/solana/src/state/native.rs": "c9c6009927dfde6823c80c851774deeaa226ca46a08e38a1854f420b1dcde291",
+    "solana/client/native-client.ts": "4dd862a5f21a183f87f942526d256956c9a41fcad766bdc14d971abfade469ef",
+    "solana/client/transactions.ts": "1a1f3acd8277aac25d0dc557c6dbfde511ea5822ddf9e5b28150c92981694980",
+    "solana/client/checkpoint.ts": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d",
+    "solana/idl/coremine.json": "78e25e3f2e89e3ce8ae9e3f260c3362d065e1be0ebd17b6567f8a140ac5b2ce9",
+    "solana/idl/coremine.ts": "ebef57a4473f4b51b8646fe6e83c8749024f84d46fa1f38273ddc6e4e423f543",
+    "solana/programs/solana/tests/native_client.rs": "c8c62868b407461dc85edfa2263e9489f50f765c7e5f3eea9fc1e867102374d7"
+  },
+  "artifact_sha256": {
+    "build.stderr": "b6482735568561b41e5e72f6ef7f07d575a6fb3ae37512a0ae63680048c99fd0",
+    "build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "green-exact.stderr": "8ebfe44ee8bb4eebe30e766350c70548977af9ed7eeee161b92f0f1d62fea3bf",
+    "green-exact.stdout": "23546c72394a7df392ca6a4f79b5ef5e1a26bcb95de1180b0d26eecf8cf540f5",
+    "green.stderr": "2212a8bc3926d01773db36ed91a9ee139f66d0f5399f86400bedee0b2e35b8f0",
+    "green.stdout": "2c14216b87180e5247f76f96051dc982b7ea3fad4fa9c5b5bbb848572c13196a",
+    "idl.stderr": "0e84e49f6d19712638639e01a6e32a46ba9f07c2fb3530cb998f1c566a10d0c2",
+    "idl.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "red.stderr": "9b54e941aec0d9f4dbdcfe0f1cb6c17649769080daec328ede8a2105f19e5957",
+    "red.stdout": "60e0c7d68069d1c03843d0567a51b23951a23b9ccbdc0bb9346c25e4467651ae"
+  },
+  "program_elfs": {
+    "solana": {
+      "sha256": "bb8ccaf30f5888c0266d072e38cdd27df3a4bbb96934b17043e92021c14fb082",
+      "bytes": 372760,
+      "local_path": "/home/r/Projects/coremine-native-token-gate-auth-20261017/solana/target/deploy/solana.so"
+    },
+    "coremine_token_gate": {
+      "sha256": "f74280ff93ffaa37515734c615580349aa4315a0323f91e64e82cfe8be0f2d17",
+      "bytes": 61296,
+      "local_path": "/home/r/Projects/coremine-native-token-gate-auth-20261017/solana/target/deploy/coremine_token_gate.so"
+    },
+    "coremine_faulty_mine": {
+      "sha256": "5acd8712b6444dbd6636887bf52d3ee6cdb3d3865a3d7f322d64165209f0d605",
+      "bytes": 81376,
+      "local_path": "/home/r/Projects/coremine-native-token-gate-auth-20261017/solana/target/deploy/coremine_faulty_mine.so"
+    }
+  },
+  "finding": "CRYPTO-NATIVE-GATE-001: owner+Signer does not prove Mine execution. Canonical Mine currency PDA binding now required at initialization; later mint bound to immutable admitted currency.",
+  "red": {
+    "source": "0c733a9 (test-only after originalcc)",
+    "gate_elf_sha256": "9c893ea6315e20218cf5f5055007e8a3792b1df9a437c2a3b76433b20633b6d2",
+    "command": "canonical test-slot -- env CARGO_TARGET_DIR=/home/r/Projects/coremine-native-client-20261016/solana/target cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test token_gate external_mine_owned_keypair -- --nocapture",
+    "exit_code": 101,
+    "result": "0PASS1FAIL: genuine SystemCreateAccount, on-curve external key, Mine ownership, Mine not installed/invoked; direct signed Gate init succeeds and creates mint+gate contrary to refusal assertion"
+  },
+  "correction": {
+    "rule": "InitializeSupply founder+identity args; seeds=[native-currency,founder,identity], canonical bump and seeds::program=MINING_PROGRAM_ID plus owner and Signer. Existing immutable supply.currency pins subsequent mint.",
+    "first_green": "exit101 loader1PASS and gate3PASS1FAIL: attack correctly refused with runtime InvalidSeeds; test had incorrectly expected Anchor custom2006. Raw kept, no failing security result hidden.",
+    "exact_green": "exit0 gate4PASS0.97s +real nativeCreate1PASS0.34s loops both Classic/Extensions; external signer refused InvalidSeeds and partial initialized state rolled back; faulty Mine canonical seeding still passes all original caps/burn/reset/bypass tests",
+    "loader": "actual corrected Mine/Gate ELFs accepted by pinned genuine loader under observed-policy bank, refused in explicit future-v3-only bank (auth-green loader1PASS0.56s; no public admission)",
+    "idl": "exit0 actual regenerated root IDL byteidentical after generated comment normalization; outer Create args/layout/client unchanged",
+    "focused_command": "canonical test-slot -- [same host target] cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test token_gate -- --nocapture; cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test native_lifecycle native_currency_creates_real_spl_mint -- --nocapture",
+    "build_commands": [
+      "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/token-gate/Cargo.toml --sbf-out-dir solana/target/deploy",
+      "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+      "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/test-programs/faulty-mine/Cargo.toml --sbf-out-dir solana/target/deploy"
+    ],
+    "resource_samples": {
+      "native_initialization_packet_bytes": 898,
+      "native_initialization_CU_Classic_Extensions": [
+        19005,
+        21442
+      ],
+      "gate_state_bytes": 136,
+      "gate_rent_lamports": 1341120
+    }
+  },
+  "reuse_limits": "Earlier full-native proof/client/resource assertions remain exactly bound to a588/cc. Only initialization caller admission/inner arguments, adversarial seed path and focused tests changed; software math, account layouts, collection and client/recovery sources unchanged. Old proxyELF only copied as host include prerequisite for filtered test; no current proxy acceptance/replay claimed.",
+  "security_scope": "Pending affected independent clearance; canonical new admission only, no existing local vulnerable-state migration/public upgrade. No new public or wallet authority. All native/window/shared residuals retained."
+}

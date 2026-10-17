@@ -1,0 +1,13 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 1 test
+{"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":true,"mint_created":true,"supply_created":true}}
+test external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda ... FAILED
+
+failures:
+
+failures:
+    external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.17s
+

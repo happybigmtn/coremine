@@ -1,0 +1,50 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"actual_upgradeable_loader_accepted_v2":true,"compute_units":2820,"fee_lamports":10000,"loaded_account_bytes":373382,"packet_bytes":543,"program":"mine","program_bytes":372760,"test_limit":"preloaded buffer; final loader admission executed; no public deployment or upload/network measurement"}
+{"feature_is_not_observed_active_on_target_clusters":true,"loader_refused_v2_under_explicit_future_v3_only_policy":"FailedTransactionMetadata { err: InstructionError(2, InvalidAccountData), meta: TransactionMetadata { signature: Na6a53VMaMi96jPgcaXu1VUKRnHb8VKPdUyd5Yne5mEgdLpLiDef51esDdD3R25xW5wdpkfhtyjUQoYoUvM1V5C, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Program ComputeBudget111111111111111111111111111111 success\", \"Program 11111111111111111111111111111111 invoke [1]\", \"Program 11111111111111111111111111111111 success\", \"Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]\", \"Program 11111111111111111111111111111111 invoke [2]\", \"Program 11111111111111111111111111111111 success\", \"Detected sbpf_version required by the executable which are not enabled\", \"Program BPFLoaderUpgradeab1e11111111111111111111111 failed: invalid account data for instruction\"], inner_instructions: [[], [], [InnerInstruction { instruction: CompiledInstruction { program_id_index: 4, accounts: [0, 2, 3], data: [0, 0, 0, 0, 56, 197, 235, 112, 0, 0, 0, 0, 69, 176, 5, 0, 0, 0, 0, 0, 2, 168, 246, 145, 78, 136, 161, 176, 226, 16, 21, 62, 247, 99, 174, 43, 0, 194, 185, 61, 22, 193, 36, 210, 192, 83, 122, 16, 4, 128, 0, 0] }, stack_height: 2 }]], compute_units_consumed: 2820, return_data: TransactionReturnData { program_id: 11111111111111111111111111111111, data: [] }, fee: 10000, loaded_accounts_data_size: 373382 } }","packet_bytes":543}
+{"actual_upgradeable_loader_accepted_v2":true,"compute_units":2820,"fee_lamports":10000,"loaded_account_bytes":61918,"packet_bytes":543,"program":"token_gate","program_bytes":61296,"test_limit":"preloaded buffer; final loader admission executed; no public deployment or upload/network measurement"}
+{"feature_is_not_observed_active_on_target_clusters":true,"loader_refused_v2_under_explicit_future_v3_only_policy":"FailedTransactionMetadata { err: InstructionError(2, InvalidAccountData), meta: TransactionMetadata { signature: 52MCodJZyJq86oDczNYENyWBJvv8y9oRMBDNCjenQKpZpY4hqQq3n3tDvaZ1SfLTmgkSwxhTCknrxc2cjJ5HK87X, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Program ComputeBudget111111111111111111111111111111 success\", \"Program 11111111111111111111111111111111 invoke [1]\", \"Program 11111111111111111111111111111111 success\", \"Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]\", \"Program 11111111111111111111111111111111 invoke [2]\", \"Program 11111111111111111111111111111111 success\", \"Detected sbpf_version required by the executable which are not enabled\", \"Program BPFLoaderUpgradeab1e11111111111111111111111 failed: invalid account data for instruction\"], inner_instructions: [[], [], [InnerInstruction { instruction: CompiledInstruction { program_id_index: 4, accounts: [0, 3, 2], data: [0, 0, 0, 0, 120, 191, 156, 18, 0, 0, 0, 0, 157, 239, 0, 0, 0, 0, 0, 0, 2, 168, 246, 145, 78, 136, 161, 176, 226, 16, 21, 62, 247, 99, 174, 43, 0, 194, 185, 61, 22, 193, 36, 210, 192, 83, 122, 16, 4, 128, 0, 0] }, stack_height: 2 }]], compute_units_consumed: 2820, return_data: TransactionReturnData { program_id: 11111111111111111111111111111111, data: [] }, fee: 10000, loaded_accounts_data_size: 61918 } }","packet_bytes":543}
+test actual_upgradeable_loader_accepts_observed_v2_policy_and_refuses_v3_only_policy ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+
+running 4 tests
+{"independent_token_initialize":{"bytes":136,"compute_units":16299,"rent_lamports":1341120,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_initialize":{"bytes":136,"compute_units":14922,"rent_lamports":1341120,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25840}}
+{"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":false,"mint_created":false,"supply_created":false}}
+test external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda ... FAILED
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7683}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25911}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25911}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7683}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":25921}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7743}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7685}}
+{"token_gate_reset_refused":"InstructionError(0, Custom(0))"}
+{"independent_token_gate":{"burned":3,"ever_mined":48,"outstanding":45,"proof_acceptance_in_this_faulty_bank":false,"reserved_airdrop":7,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_initialize":{"bytes":136,"compute_units":16709,"rent_lamports":1341120,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":19691}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":19691}}
+test independent_token_exact_u64_lifetime_limit_does_not_wrap_or_reopen_after_burn ... ok
+{"independent_token_initialize":{"bytes":136,"compute_units":15656,"rent_lamports":1341120,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31672}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31743}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31743}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":31753}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9251}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9193}}
+{"token_gate_reset_refused":"InstructionError(0, Custom(0))"}
+{"independent_token_gate":{"burned":3,"ever_mined":48,"outstanding":45,"proof_acceptance_in_this_faulty_bank":false,"reserved_airdrop":7,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+test separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reopen_allowance ... ok
+test independent_token_schedule_rejects_unsupported_units_and_overflow_without_partial_accounts ... ok
+
+failures:
+
+failures:
+    external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
