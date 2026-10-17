@@ -1,0 +1,58 @@
+test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) ... 
+  test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) (payee='0000000000000000000000000000000000000000000000000000000000000000') ... FAIL
+  test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) (payee='0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c') ... FAIL
+test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) ... FAIL
+test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary (test_coremine_solana_miner.NativeMinerTests.test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary) ... FAIL
+
+======================================================================
+FAIL: test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) (payee='0000000000000000000000000000000000000000000000000000000000000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 184, in test_native_paid_route_tag_full_address_units_and_caps
+    paid = self.run_miner("native-run", *opts)
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 87, in run_miner
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {"step":"refused","code":"invalid_field","field":"native-payee","detail":"unknown argument"}
+
+
+======================================================================
+FAIL: test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps) (payee='0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 184, in test_native_paid_route_tag_full_address_units_and_caps
+    paid = self.run_miner("native-run", *opts)
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 87, in run_miner
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {"step":"refused","code":"invalid_field","field":"native-payee","detail":"unknown argument"}
+
+
+======================================================================
+FAIL: test_native_paid_route_tag_full_address_units_and_caps (test_coremine_solana_miner.NativeMinerTests.test_native_paid_route_tag_full_address_units_and_caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 190, in test_native_paid_route_tag_full_address_units_and_caps
+    open_route = self.run_miner("native-run", "--tip", "2", "--budget", "5")
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 87, in run_miner
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {"step":"refused","code":"invalid_field","field":"tip","detail":"this native slice supports direct zero-tip commitments only"}
+
+
+======================================================================
+FAIL: test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary (test_coremine_solana_miner.NativeMinerTests.test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 160, in test_native_paid_terms_are_committed_before_release_and_reproduced_after_boundary
+    paid = self.run_miner("native-run", "--tip", "2", "--budget", "5")
+  File "/home/r/Projects/coremine-native-paid-tip-client-20261017/tests/test_coremine_solana_miner.py", line 87, in run_miner
+    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {"step":"refused","code":"invalid_field","field":"tip","detail":"this native slice supports direct zero-tip commitments only"}
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.605s
+
+FAILED (failures=4)
