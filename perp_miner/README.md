@@ -1052,3 +1052,24 @@ Its result, hint (89) and proof value equal the vector's, which the reference mo
 - No full-length run has been made. The longest run is 2^30 squarings, a little over half the planned length.
 - These are timings of computing and then proving, one after the other, on a machine that was also running other
   jobs. The sustained job with both at once is the benchmark's measurement ("The benchmark" above).
+
+## Independent native Solana domain
+
+`native-run` and `native-prove` reuse this miner's GMP arithmetic, saved-value
+validation and post-window release checks. Their required statement uses
+`--genesis`, `--program`, `--currency`, `--seed` and `--recipient` as exact 32-byte
+hex values, plus `--modulus`, `--squarings`, `--rounds 64`, `--epoch` and `--dir`.
+The explicit native mode uses the versioned native transcript defined in
+`docs/native-solana.md`; it does not convert 20-byte addresses. The current bounded
+program accepts direct zero-tip commitments, so this mode refuses nonzero tips
+and payees. Native tips/routes remain required later work.
+
+`native-run` releases only the commitment. `native-prove` additionally requires
+the existing confirmed-boundary release inputs and this machine's clock to pass.
+The chain-facing client must derive those inputs from matching canonical finalized
+Solana block observations, rather than fabricate them. Saved files remain owner
+read/write and directories owner-only. Their names bind the complete native domain;
+changing any deployment, epoch, seed or recipient cannot reuse another statement's
+checkpoint. Kill/restart tests resume actual saved squarings and compare the C proof
+with the independent Python native transcript oracle. Local short tests are not a
+production workload or live-window performance qualification.

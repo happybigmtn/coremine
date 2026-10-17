@@ -172,9 +172,11 @@ static void keccak(const uint8_t *data, size_t length, uint8_t out[32]) {
 
 /* ------------------------------------------------------------------ byte strings for hashing */
 
-typedef struct { uint8_t bytes[800]; size_t length; } Buffer;
+typedef struct { uint8_t bytes[1024]; size_t length; } Buffer;
 
 static void put(Buffer *buffer, const void *bytes, size_t length) {
+    if (buffer->length > sizeof buffer->bytes || length > sizeof buffer->bytes - buffer->length)
+        refuse("invalid_field", "hash_input", "transcript exceeds the bounded hash buffer");
     memcpy(buffer->bytes + buffer->length, bytes, length);
     buffer->length += length;
 }
@@ -200,7 +202,9 @@ static void mpz_from_bytes(mpz_t number, const uint8_t *bytes, size_t width) {
 
 typedef struct {
     uint64_t chain_id, epoch, squarings, rounds;      /* squarings is T, rounds is R */
-    uint8_t mine[20], recipient[20], seed[32], modulus_id[32];
+    uint8_t mine[20], recipient[32], seed[32], modulus_id[32];
+    uint8_t genesis[32], program[32], currency[32];
+    int native_solana;
     mpz_t modulus, half;
     uint64_t spacing, digit_bits, report_every, hint_from;
     const char *directory;
@@ -228,9 +232,20 @@ typedef struct {
 } ChainWord;
 
 static void put_tag(Buffer *buffer, const Statement *st, const char *label) {
-    put(buffer, label, strlen(label));
-    put_word(buffer, st->chain_id);
-    put(buffer, st->mine, 20);
+    if (st->native_solana) {
+        const char *native_label = !strcmp(label, "PERP-base") ? "Coremine-solana-base-v1"
+            : !strcmp(label, "PERP-commit") ? "Coremine-solana-work-v1"
+            : !strcmp(label, "PERP-prime") ? "Coremine-solana-prime-v1" : NULL;
+        if (!native_label) refuse("invalid_field", "domain", "unknown native transcript label");
+        put(buffer, native_label, strlen(native_label));
+        put(buffer, st->genesis, 32);
+        put(buffer, st->program, 32);
+        put(buffer, st->currency, 32);
+    } else {
+        put(buffer, label, strlen(label));
+        put_word(buffer, st->chain_id);
+        put(buffer, st->mine, 20);
+    }
 }
 
 static void canonical(mpz_t number, const Statement *st) {
@@ -248,7 +263,7 @@ static void compute_base(const Statement *st, uint8_t h[32], mpz_t g) {
     put_word(&input, st->epoch);
     put(&input, st->seed, 32);
     put_word(&input, st->squarings);
-    put(&input, st->recipient, 20);
+    put(&input, st->recipient, st->native_solana ? 32 : 20);
     keccak(input.bytes, input.length, h);
     for (uint64_t i = 0; i < BASE_BLOCKS; i++) {
         block.length = 0;
@@ -270,7 +285,7 @@ static void compute_fingerprint(const Statement *st, const mpz_t y, uint8_t w[32
     uint8_t bytes[VALUE_BYTES];
     put_tag(&input, st, "PERP-commit");
     put_word(&input, st->epoch);
-    put(&input, st->recipient, 20);
+    put(&input, st->recipient, st->native_solana ? 32 : 20);
     mpz_to_bytes(y, bytes, VALUE_BYTES);
     put(&input, bytes, VALUE_BYTES);
     keccak(input.bytes, input.length, w);
@@ -667,7 +682,7 @@ static void candidate_prime(const Statement *st, const mpz_t g, const mpz_t y, u
     put_word(&input, st->epoch);
     put(&input, st->seed, 32);
     put_word(&input, st->squarings);
-    put(&input, st->recipient, 20);
+    put(&input, st->recipient, st->native_solana ? 32 : 20);
     mpz_to_bytes(g, bytes, VALUE_BYTES);
     put(&input, bytes, VALUE_BYTES);
     mpz_to_bytes(y, bytes, VALUE_BYTES);
@@ -956,8 +971,11 @@ static void check_statement(Statement *st, const uint8_t modulus[VALUE_BYTES]) {
 
 /* The statement of one computation, and for `prove` (chain not NULL) what the caller read from the chain. */
 static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
-    const char *names[] = {"chain-id", "mine", "modulus", "squarings", "rounds", "epoch", "seed", "recipient", "dir"};
-    int seen[9] = {0};
+    const char *evm_names[] = {"chain-id", "mine", "modulus", "squarings", "rounds", "epoch", "seed", "recipient", "dir"};
+    const char *native_names[] = {"genesis", "program", "currency", "modulus", "squarings", "rounds", "epoch", "seed", "recipient", "dir"};
+    const char **names = st->native_solana ? native_names : evm_names;
+    int name_count = st->native_solana ? 10 : 9;
+    int seen[10] = {0};
     uint8_t modulus[VALUE_BYTES];
     st->spacing = DEFAULT_SPACING;
     st->digit_bits = DEFAULT_DIGIT_BITS;
@@ -968,8 +986,11 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
         const char *name = argv[i], *text = i + 1 < argc ? argv[i + 1] : NULL;
         if (strncmp(name, "--", 2) || !text) refuse("invalid_field", name, "arguments are pairs: --name value");
         name += 2;
-        for (int k = 0; k < 9; k++) if (!strcmp(name, names[k])) seen[k] = 1;
-        if (!strcmp(name, "chain-id")) st->chain_id = parse_number(name, text);
+        for (int k = 0; k < name_count; k++) if (!strcmp(name, names[k])) seen[k] = 1;
+        if (st->native_solana && !strcmp(name, "genesis")) parse_hex(name, text, st->genesis, 32);
+        else if (st->native_solana && !strcmp(name, "program")) parse_hex(name, text, st->program, 32);
+        else if (st->native_solana && !strcmp(name, "currency")) parse_hex(name, text, st->currency, 32);
+        else if (!st->native_solana && !strcmp(name, "chain-id")) st->chain_id = parse_number(name, text);
         else if (!strcmp(name, "epoch")) st->epoch = parse_number(name, text);
         else if (!strcmp(name, "squarings")) st->squarings = parse_number(name, text);
         else if (!strcmp(name, "rounds")) st->rounds = parse_number(name, text);
@@ -978,8 +999,8 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
         else if (!strcmp(name, "report-every")) st->report_every = parse_number(name, text);
         else if (!strcmp(name, "hint-from")) st->hint_from = parse_number(name, text);
         else if (!strcmp(name, "dir")) st->directory = text;
-        else if (!strcmp(name, "mine")) parse_hex(name, text, st->mine, 20);
-        else if (!strcmp(name, "recipient")) parse_hex(name, text, st->recipient, 20);
+        else if (!st->native_solana && !strcmp(name, "mine")) parse_hex(name, text, st->mine, 20);
+        else if (!strcmp(name, "recipient")) parse_hex(name, text, st->recipient, st->native_solana ? 32 : 20);
         else if (!strcmp(name, "seed")) parse_hex(name, text, st->seed, 32);
         else if (!strcmp(name, "modulus")) parse_hex(name, text, modulus, VALUE_BYTES);
         else if (!strcmp(name, "tip")) parse_amount(name, text, st->tip);
@@ -989,8 +1010,16 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
             st->has_budget = 1;
         } else if (!chain || !parse_chain_word(name, text, chain)) refuse("invalid_field", name, "unknown argument");
     }
-    for (int k = 0; k < 9; k++) if (!seen[k]) refuse("invalid_field", names[k], "required");
+    for (int k = 0; k < name_count; k++) if (!seen[k]) refuse("invalid_field", names[k], "required");
     if (chain) require_chain_word(chain);
+    if (st->native_solana) {
+        if (st->rounds != 64) refuse("invalid_field", "rounds", "native mining requires all 64 rounds");
+        if (st->epoch == 0) refuse("invalid_field", "epoch", "native mining epoch is positive");
+        int nonzero_payee = 0;
+        for (size_t i = 0; i < sizeof st->payee; i++) nonzero_payee |= st->payee[i];
+        if (mpz_sgn(st->tip) || nonzero_payee)
+            refuse("invalid_field", "tip", "this native slice supports direct zero-tip commitments only");
+    }
     check_statement(st, modulus);
 }
 
@@ -1023,8 +1052,8 @@ static void print_withheld(const Withheld *held, uint64_t deadline) {
  * `run` computes and commits. `prove` does the same and then asks for the result and the proof, which it gets only
  * if the release rule allows it; the clock it gives the rule is this machine's own and cannot be passed in. */
 
-static int run(int argc, char **argv, int prove) {
-    Statement st = {0};
+static int run(int argc, char **argv, int prove, int native_solana) {
+    Statement st = {.native_solana = native_solana};
     ChainWord chain = {0};
     char text[2 + 2 * VALUE_BYTES + 1], text2[2 + 2 * VALUE_BYTES + 1], text3[2 + 64 + 1], text4[2 + 64 + 1];
     uint8_t h[32], w[32], c[32], bytes[VALUE_BYTES];
@@ -1035,6 +1064,13 @@ static int run(int argc, char **argv, int prove) {
     parse(argc, argv, &st, prove ? &chain : NULL);
     mpz_inits(g, y, ell, proof, NULL);
     set_modulus(st.modulus);
+    if (st.native_solana) {
+        emit("{\"step\":\"start\",\"program\":\"perp-miner\",\"version\":\"%s\",\"domain\":\"coremine-solana-v1\""
+             ",\"genesis\":\"%s\",\"program_address\":\"%s\",\"currency\":\"%s\",\"recipient\":\"%s\""
+             ",\"epoch\":%" PRIu64 ",\"squarings\":%" PRIu64 ",\"rounds\":%" PRIu64 ",\"spacing\":%" PRIu64 "}",
+             VERSION, hex(st.genesis,32,text),hex(st.program,32,text2),hex(st.currency,32,text3),
+             hex(st.recipient,32,text4),st.epoch,st.squarings,st.rounds,st.spacing);
+    } else
     emit("{\"step\":\"start\",\"program\":\"perp-miner\",\"version\":\"%s\",\"chain_id\":%" PRIu64
          ",\"mine\":\"%s\",\"modulus_identifier\":\"%s\",\"epoch\":%" PRIu64 ",\"seed\":\"%s\",\"recipient\":\"%s\""
          ",\"squarings\":%" PRIu64 ",\"rounds\":%" PRIu64 ",\"spacing\":%" PRIu64
@@ -1073,7 +1109,12 @@ static int run(int argc, char **argv, int prove) {
     value_to_mpz(y, x);
     canonical(y, &st);
     compute_fingerprint(&st, y, w);
-    compute_commitment(w, st.tip, st.payee, c);
+    if (st.native_solana) {
+        Buffer commitment = {.length = 0};
+        const uint8_t zero_payee[32] = {0};
+        put(&commitment,w,32); put_word(&commitment,0); put(&commitment,zero_payee,32);
+        keccak(commitment.bytes,commitment.length,c);
+    } else compute_commitment(w, st.tip, st.payee, c);
     /* Of everything computed from the result, only the commitment is printed here. */
     printf("{\"step\":\"result\",\"commitment\":\"%s\",\"squarings_this_run\":%" PRIu64
            ",\"compute_seconds\":%.6f,\"saved_values\":%" PRIu64 ",\"disk_bytes\":%" PRIu64
@@ -1536,8 +1577,10 @@ static int arithmetic_command(void) {
 
 int main(int argc, char **argv) {
     const char *command = argc >= 2 ? argv[1] : "";
-    if (!strcmp(command, "run")) return run(argc - 2, argv + 2, 0);
-    if (!strcmp(command, "prove")) return run(argc - 2, argv + 2, 1);
+    if (!strcmp(command, "run")) return run(argc - 2, argv + 2, 0, 0);
+    if (!strcmp(command, "prove")) return run(argc - 2, argv + 2, 1, 0);
+    if (!strcmp(command, "native-run")) return run(argc - 2, argv + 2, 0, 1);
+    if (!strcmp(command, "native-prove")) return run(argc - 2, argv + 2, 1, 1);
     if (!strcmp(command, "tip")) return tip_command(argc - 2, argv + 2);
     if (!strcmp(command, "wait-rule")) return wait_command(argc - 2, argv + 2);
     if (!strcmp(command, "proof-margin-rule")) return margin_command(argc - 2, argv + 2);
@@ -1550,7 +1593,7 @@ int main(int argc, char **argv) {
         return 0;
     }
     refuse("invalid_field", "command",
-           "usage: perp-miner run|prove|tip|wait-rule|proof-margin-rule|release-rule|benchmark|benchmark-rule"
+           "usage: perp-miner run|prove|native-run|native-prove|tip|wait-rule|proof-margin-rule|release-rule|benchmark|benchmark-rule"
            " --name value ... | version | arithmetic");
     return 2;
 }

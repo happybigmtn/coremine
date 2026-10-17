@@ -14,3 +14,4 @@
 - Add an Anchor v2 native32-byte deployment/epoch/recipient mining lifecycle with real token minting.
 - Keep all 64 primality witnesses and RSA2048 verification in resumable proof progress.
 - Check duplicate admission, delayed collection, integer dust and account-rent recovery in local SVM.
+- Extend the checkpointed GMP miner with explicit native Solana transcript commands, retaining release checks.
