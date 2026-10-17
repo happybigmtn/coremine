@@ -35,7 +35,7 @@ function cursor(data: IdlAccounts<CoremineTokenGate>["nativeAirdropProofV3"]): A
   return { ...data, genesis: Uint8Array.from(data.genesis), root: Uint8Array.from(data.root),
     node: Uint8Array.from(data.node), transcript: Uint8Array.from(data.transcript) };
 }
-export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "expired" | "waiting-start";
+export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "expired" | "waiting-start" | "waiting-finality";
 export interface AirdropClientOptionsV3 {
   rpc: NativeRpc;
   signer: TransactionSigner;
@@ -88,7 +88,13 @@ export class NativeAirdropClientV3 {
       // Loading the durable fence precedes all context-dependent account reads.
       await client.configuration();
       return client;
-    } catch (error) { await release(); throw error; }
+    } catch (thrownObject) {
+      await release();
+      // In JS it is possible to throw anything. Preserve actual Errors while
+      // normalizing programmer/transport mistakes before exposing the refusal.
+      throw thrownObject instanceof Error
+        ? thrownObject : new Error(`Non-Error thrown: ${String(thrownObject)}`);
+    }
   }
   async close(): Promise<void> {
     if (this.active) throw new Error("Cannot close during an active airdrop step");
@@ -96,28 +102,35 @@ export class NativeAirdropClientV3 {
     this.closed = true;
     await this.release();
   }
-  private readOptions() {
-    return { commitment: "confirmed" as const,
+  private readOptions(commitment: "confirmed" | "finalized" = "confirmed") {
+    return { commitment,
       minContextSlot: BigInt(this.checkpoint.minimumContextSlot ?? "0") };
   }
   private transactions() {
     return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
       this.checkpoint, this.options.maximumPriorityMicroLamports);
   }
-  private async configuration() {
+  private async retainFinalizedFence(slot: bigint): Promise<void> {
+    this.checkpoint.minimumContextSlot = (
+      slot > BigInt(this.checkpoint.minimumContextSlot ?? "0")
+        ? slot : BigInt(this.checkpoint.minimumContextSlot ?? "0")
+    ).toString();
+    await this.store.save(this.checkpoint);
+  }
+  private async configuration(commitment: "confirmed" | "finalized" = "confirmed") {
     const { domain } = this.plan;
     const [currency, config, mint] = await Promise.all([
-      this.mine.account.nativeCurrency.fetch(domain.currency, this.readOptions()),
-      this.gate.account.nativeAirdropV3.fetch(this.plan.airdrop, this.readOptions()),
-      fetchMint(this.options.rpc, domain.mint, this.readOptions()),
+      this.mine.account.nativeCurrency.fetchAndContext(domain.currency, this.readOptions(commitment)),
+      this.gate.account.nativeAirdropV3.fetch(this.plan.airdrop, this.readOptions(commitment)),
+      fetchMint(this.options.rpc, domain.mint, this.readOptions(commitment)),
     ]);
-    const c = currency.data, a = config.data;
+    const c = currency.account.data, a = config.data;
     const supply = (await getProgramDerivedAddress({ programAddress: GATE,
       seeds: [new TextEncoder().encode("native-supply"), bytes(domain.currency)] }))[0];
-    const actualSupply = await this.gate.account.nativeSupply.fetch(supply, this.readOptions());
+    const actualSupply = await this.gate.account.nativeSupply.fetch(supply, this.readOptions(commitment));
     const s = actualSupply.data;
     const genesis = await this.options.rpc.getGenesisHash().send();
-    if (currency.programAddress !== MINE || config.programAddress !== GATE
+    if (currency.account.programAddress !== MINE || config.programAddress !== GATE
       || actualSupply.programAddress !== GATE || mint.programAddress !== this.options.tokenProgram
       || !equal(getBase58Encoder().encode(genesis), domain.genesis)
       || !equal(c.genesis, domain.genesis) || c.mint !== domain.mint || c.supply !== supply
@@ -131,7 +144,7 @@ export class NativeAirdropClientV3 {
       || mint.data.decimals !== domain.decimals || mint.data.mintAuthority.__option !== "Some"
       || mint.data.mintAuthority.value !== supply)
       throw new Error("Actual immutable currency/Gate/mint/domain configuration differs");
-    return { currency: c, airdrop: a, supply };
+    return { currency: c, airdrop: a, supply, slot: currency.context.slot };
   }
   async tick(): Promise<AirdropClientStateV3> {
     if (this.closed) throw new Error("Airdrop client is closed");
@@ -143,15 +156,22 @@ export class NativeAirdropClientV3 {
     if (this.checkpoint.pending && await this.transactions().reconcile() === "pending") return "pending";
     const config = await this.configuration();
     const claim = await deriveNativeAirdropClaimV3(this.plan.airdrop, this.plan.recipient, GATE);
-    const receipt = await this.gate.account.nativeAirdropClaimV3.fetchNullable(claim, this.readOptions());
-    const progress = await this.gate.account.nativeAirdropProofV3.fetchNullable(this.plan.proof, this.readOptions());
-    if (progress.exists && progress.programAddress !== GATE) throw new Error("Wrong proof owner");
+    const finalizedReceipt = await this.gate.account.nativeAirdropClaimV3.fetchNullableAndContext(
+      claim, this.readOptions("finalized"));
+    const receipt = finalizedReceipt.account.exists ? finalizedReceipt.account
+      : await this.gate.account.nativeAirdropClaimV3.fetchNullable(claim, this.readOptions());
     if (receipt.exists) {
       const r = receipt.data;
       if (receipt.programAddress !== GATE || r.airdrop !== this.plan.airdrop
         || r.recipient !== this.plan.recipient || r.amount !== this.plan.amount || r.claimed !== 1)
         throw new Error("Persistent airdrop receipt binding differs");
-      // Proof closure cannot close the permanent receipt or reopen entitlement.
+      if (!finalizedReceipt.account.exists) return "waiting-finality";
+      // An external sponsor or fresh journal has no local pending signature.
+      // Persist the finalized account context before any terminal/cleanup action.
+      await this.retainFinalizedFence(finalizedReceipt.context.slot);
+      await this.configuration();
+      const progress = await this.gate.account.nativeAirdropProofV3.fetchNullable(this.plan.proof, this.readOptions());
+      if (progress.exists && progress.programAddress !== GATE) throw new Error("Wrong proof owner");
       if (progress.exists && this.options.recoverRent !== false) {
         validateAirdropProofCursorV3(this.plan, cursor(progress.data));
         await this.transactions().submit("close-proof", buildCloseAirdropProofV3(this.gate, this.plan));
@@ -160,8 +180,15 @@ export class NativeAirdropClientV3 {
       return "complete";
     }
     const clock = await fetchSysvarClock(this.options.rpc, this.readOptions());
-    if (config.currency.seededCount > config.currency.eraLength) return "expired";
+    if (config.currency.seededCount > config.currency.eraLength) {
+      const finalizedConfig = await this.configuration("finalized");
+      if (finalizedConfig.currency.seededCount <= finalizedConfig.currency.eraLength)
+        return "waiting-finality";
+      await this.retainFinalizedFence(finalizedConfig.slot);
+      return "expired";
+    }
     if (clock.unixTimestamp < config.currency.earliestStart) return "waiting-start";
+    const progress = await this.gate.account.nativeAirdropProofV3.fetchNullable(this.plan.proof, this.readOptions());
     if (!progress.exists) {
       await this.transactions().submit("begin-proof", buildBeginAirdropProofV3(this.gate, this.plan));
       return "submitted";

@@ -41,6 +41,7 @@ const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
 let broadcasts = 0;
 let staleRefusals = 0;
+let receiptFinalizedSlot: bigint | undefined;
 let nextId = 1;
 const input = createInterface({ input: process.stdin });
 input.on("line", (line) => {
@@ -77,7 +78,15 @@ const transport: RpcTransport = async <TResponse>({
   payload,
 }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
   const p = payload as { method: string; params: Array<unknown>; id: string };
-  if (p.method === "sendTransaction") broadcasts += 1;
+  if (p.method === "sendTransaction") {
+    broadcasts += 1;
+    if (phase === "external-final") {
+      const saved=JSON.parse(await readFile(join(directory,"external-journal","airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
+      assert.ok(receiptFinalizedSlot !== undefined);
+      assert.ok(BigInt(saved.minimumContextSlot) >= receiptFinalizedSlot,
+        "finalized receipt context must be durable before cleanup is signed/broadcast");
+    }
+  }
   if (p.method === "getAccountInfo" && staleReadFence !== undefined) {
     const config = p.params[1] as { minContextSlot?: bigint };
     assert.ok(
@@ -97,6 +106,11 @@ const transport: RpcTransport = async <TResponse>({
     } as TResponse;
   }
   const result = await request(p.method, p.params);
+  if (phase === "external-final" && p.method === "getAccountInfo" && p.params[0] === claim) {
+    const config=p.params[1] as {commitment?:string};
+    const account=result as {context:{slot:number};value:unknown};
+    if(config.commitment === "finalized" && account.value !== null) receiptFinalizedSlot=BigInt(account.context.slot);
+  }
   if (phase === "resume" && p.method === "getSignatureStatuses") {
     const statuses = result as { value: Array<{ slot: number; confirmationStatus: string } | null> };
     if (statuses.value[0]?.confirmationStatus === "finalized") staleReadFence = BigInt(statuses.value[0].slot);
