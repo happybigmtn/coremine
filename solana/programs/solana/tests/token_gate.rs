@@ -123,7 +123,7 @@ fn attempt_setup(
     time(&mut svm, 80);
     let identity = [71u8; 32];
     let currency = Address::find_program_address(
-        &[b"faulty-currency", payer.pubkey().as_ref(), &identity],
+        &[b"native-currency", payer.pubkey().as_ref(), &identity],
         &faulty::id(),
     )
     .0;
@@ -463,6 +463,8 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     let initialize = instruction(
         gate::id(),
         gate::instruction::InitializeSupply {
+            founder: payer.pubkey(),
+            identity: [71u8; 32],
             schedule: schedule(),
         },
         gate::accounts::InitializeSupplyAccountConstraints {
@@ -493,9 +495,9 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     let failure = result.expect_err(
         "Externally signable Mine-owned account must not be admitted as canonical Mine currency",
     );
-    assert!(
-        format!("{:?}", failure.err).contains("Custom(2006)"),
-        "{failure:?}"
+    assert_eq!(
+        format!("{:?}", failure.err),
+        "InstructionError(0, InvalidSeeds)"
     );
     assert!(svm.get_account(&supply).is_none());
     assert!(svm.get_account(&mint.pubkey()).is_none());

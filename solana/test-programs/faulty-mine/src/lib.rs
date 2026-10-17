@@ -33,7 +33,7 @@ pub mod coremine_faulty_mine {
         accounts.currency.bump = context.bumps.currency;
         let bump = [context.bumps.currency];
         let seeds = [
-            b"faulty-currency".as_ref(),
+            b"native-currency".as_ref(),
             founder.as_ref(),
             identity.as_ref(),
             bump.as_ref(),
@@ -50,7 +50,14 @@ pub mod coremine_faulty_mine {
             },
             &[&seeds[..]],
         )
-        .invoke(&gate::instruction::InitializeSupply { schedule }.data())
+        .invoke(
+            &gate::instruction::InitializeSupply {
+                founder,
+                identity,
+                schedule,
+            }
+            .data(),
+        )
     }
 
     pub fn mint_without_work(
@@ -62,7 +69,7 @@ pub mod coremine_faulty_mine {
         let identity = accounts.currency.identity;
         let bump = [accounts.currency.bump];
         let seeds = [
-            b"faulty-currency".as_ref(),
+            b"native-currency".as_ref(),
             founder.as_ref(),
             identity.as_ref(),
             bump.as_ref(),
@@ -90,7 +97,7 @@ pub mod coremine_faulty_mine {
         let identity = accounts.currency.identity;
         let bump = [accounts.currency.bump];
         let seeds = [
-            b"faulty-currency".as_ref(),
+            b"native-currency".as_ref(),
             founder.as_ref(),
             identity.as_ref(),
             bump.as_ref(),
@@ -116,7 +123,7 @@ pub mod coremine_faulty_mine {
 pub struct InitializeCurrencyAccountConstraints {
     #[account(mut)]
     pub payer: Signer,
-    #[account(init_if_needed,payer=payer,seeds=[b"faulty-currency",payer.address().as_ref(),&identity],bump)]
+    #[account(init_if_needed,payer=payer,seeds=[b"native-currency",payer.address().as_ref(),&identity],bump)]
     pub currency: Account<FaultyCurrency>,
     /// CHECK: the actual token gate initializes and validates its PDA.
     #[account(mut)]

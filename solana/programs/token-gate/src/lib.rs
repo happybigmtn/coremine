@@ -24,6 +24,8 @@ pub mod coremine_token_gate {
 
     pub fn initialize_supply(
         context: &mut Context<InitializeSupplyAccountConstraints>,
+        founder: Address,
+        identity: [u8; 32],
         schedule: SupplySchedule,
     ) -> Result<()> {
         instructions::initialize_supply(context, schedule)

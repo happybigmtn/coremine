@@ -95,64 +95,70 @@ fn create_for_token(
 
 #[test]
 fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
-    let mut svm = LiteSVM::new();
-    let payer = Keypair::new();
-    let mint = Keypair::new();
-    svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
-    svm.add_program(
-        coremine_token_gate::ID,
-        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
-    )
-    .unwrap();
-    svm.add_program(
-        solana::id(),
-        include_bytes!("../../../target/deploy/solana.so"),
-    )
-    .unwrap();
-    let parameters = parameters([1; 32]);
-    let currency = currency_address(&payer, &parameters);
-    let instruction = create(&payer, &mint, parameters);
-    let message = Message::new_with_blockhash(
-        &[instruction],
-        Some(&payer.pubkey()),
-        &svm.latest_blockhash(),
-    );
-    let transaction =
-        VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint]).unwrap();
-    let packet = wincode::serialize(&transaction).unwrap().len();
-    assert!(packet <= 1232);
-    let measured = svm.send_transaction(transaction).unwrap();
-    let account = svm.get_account(&currency).unwrap();
-    let state: &solana::NativeCurrency = bytemuck::from_bytes(&account.data[8..]);
-    assert_eq!(state.mint, mint.pubkey());
-    assert_eq!(state.supply, supply_address(currency));
-    let gate_state: coremine_token_gate::NativeSupply = self::state(&svm, state.supply);
-    assert_eq!(gate_state.currency, currency);
-    assert_eq!(gate_state.mined_lifetime, state.mined_lifetime);
-    assert_eq!(gate_state.mined_total, 0);
-    assert_eq!(state.founder, payer.pubkey());
-    assert_eq!(state.mined_lifetime, 291_666_666_602_500);
-    assert_eq!(state.mined_total, 0);
-    assert_eq!(state.decimals, 6);
-    assert_eq!(state.airdrop_ceiling, 15_350_877_192_982);
-    let mint_state = svm.get_account(&mint.pubkey()).unwrap();
-    assert_eq!(mint_state.owner, anchor_spl::token::Token::id());
-    assert_eq!(&mint_state.data[4..36], supply_address(currency).as_ref());
-    assert_eq!(
-        u64::from_le_bytes(mint_state.data[36..44].try_into().unwrap()),
-        0
-    );
-    assert_eq!(mint_state.data[44], 6);
-    assert_eq!(mint_state.data[45], 1);
-    assert_eq!(&mint_state.data[46..50], &[0u8; 4]);
-    println!(
-        "{}",
-        json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.pubkey().to_string(),
+    for token_program in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut svm = LiteSVM::new();
+        let payer = Keypair::new();
+        let mint = Keypair::new();
+        svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
+        svm.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        let parameters = parameters([1; 32]);
+        let currency = currency_address(&payer, &parameters);
+        let instruction = create_for_token(&payer, &mint, parameters, token_program);
+        let message = Message::new_with_blockhash(
+            &[instruction],
+            Some(&payer.pubkey()),
+            &svm.latest_blockhash(),
+        );
+        let transaction =
+            VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint])
+                .unwrap();
+        let packet = wincode::serialize(&transaction).unwrap().len();
+        assert!(packet <= 1232);
+        let measured = svm.send_transaction(transaction).unwrap();
+        let account = svm.get_account(&currency).unwrap();
+        let state: &solana::NativeCurrency = bytemuck::from_bytes(&account.data[8..]);
+        assert_eq!(state.mint, mint.pubkey());
+        assert_eq!(state.supply, supply_address(currency));
+        let gate_state: coremine_token_gate::NativeSupply = self::state(&svm, state.supply);
+        assert_eq!(gate_state.currency, currency);
+        assert_eq!(gate_state.mined_lifetime, state.mined_lifetime);
+        assert_eq!(gate_state.mined_total, 0);
+        assert_eq!(state.founder, payer.pubkey());
+        assert_eq!(state.mined_lifetime, 291_666_666_602_500);
+        assert_eq!(state.mined_total, 0);
+        assert_eq!(state.decimals, 6);
+        assert_eq!(state.airdrop_ceiling, 15_350_877_192_982);
+        let mint_state = svm.get_account(&mint.pubkey()).unwrap();
+        assert_eq!(mint_state.owner, token_program);
+        assert_eq!(&mint_state.data[4..36], supply_address(currency).as_ref());
+        assert_eq!(
+            u64::from_le_bytes(mint_state.data[36..44].try_into().unwrap()),
+            0
+        );
+        assert_eq!(mint_state.data[44], 6);
+        assert_eq!(mint_state.data[45], 1);
+        assert_eq!(&mint_state.data[46..50], &[0u8; 4]);
+        println!(
+            "{}",
+            json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.pubkey().to_string(),
         "decimals":6,"independent_supply":true,"mined_lifetime_minor":state.mined_lifetime,
         "airdrop_reserved_minor":state.airdrop_ceiling,"packet_bytes":packet,"compute_units":measured.compute_units_consumed,
         "currency_rent_lamports":account.lamports,"mint_rent_lamports":mint_state.lamports,
         "supply_gate":state.supply.to_string(),"gate_bytes":svm.get_account(&state.supply).unwrap().data.len(),"gate_rent_lamports":svm.get_account(&state.supply).unwrap().lamports}})
-    );
+        );
+    }
 }
 
 #[test]

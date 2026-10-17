@@ -147,6 +147,8 @@ pub fn create_currency(
     )
     .invoke(
         &gate::instruction::InitializeSupply {
+            founder,
+            identity,
             schedule: gate::SupplySchedule {
                 epoch_budget: parameters.epoch_budget,
                 work_window: parameters.work_window,

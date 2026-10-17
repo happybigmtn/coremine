@@ -162,14 +162,14 @@ pub fn mint_mined(context: &mut Context<MintMinedAccountConstraints>, amount: u6
 }
 
 #[derive(Accounts)]
-#[instruction(schedule: SupplySchedule)]
+#[instruction(founder: Address, identity: [u8;32], schedule: SupplySchedule)]
 pub struct InitializeSupplyAccountConstraints {
     #[account(mut)]
     pub payer: Signer,
 
-    // Only the real mine can sign for an account that it owns. The gate then
-    // keeps an independent immutable schedule and never trusts its later totals.
-    #[account(owner=MINING_PROGRAM_ID)]
+    // Ownership alone permits externally signed accounts. Canonical PDA seeds
+    // additionally require this fixed Mine program to sign for its own currency.
+    #[account(owner=MINING_PROGRAM_ID,seeds=[b"native-currency",founder.as_ref(),&identity],bump,seeds::program=MINING_PROGRAM_ID)]
     pub currency: Signer,
 
     #[account(init,payer=payer,seeds=[b"native-supply",currency.address().as_ref()],bump)]
