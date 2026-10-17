@@ -1067,8 +1067,9 @@ and payees. Native tips/routes remain required later work.
 `native-run` releases only the commitment. `native-prove` additionally requires
 the existing confirmed-boundary release inputs and this machine's clock to pass.
 The chain-facing client must derive those inputs from matching canonical finalized
-Solana block observations, rather than fabricate them. Saved files remain owner
-read/write and directories owner-only. Their names bind the complete native domain;
+Solana block observations, rather than fabricate them. Saved files are owner
+read/write. Newly created directories have mode0700; an existing directory keeps
+its permissions and the caller must ensure it is private. Saved-file names bind the complete native domain;
 changing any deployment, epoch, seed or recipient cannot reuse another statement's
 checkpoint. Kill/restart tests resume actual saved squarings and compare the C proof
 with the independent Python native transcript oracle. Local short tests are not a
