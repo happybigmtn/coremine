@@ -2900,3 +2900,115 @@ fn detached_tip_transaction(
     )
     .unwrap()
 }
+
+#[test]
+fn native_pda_recipient_requires_genuine_positive_tip_self_authorization() {
+    for token in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut svm = LiteSVM::new();
+        let sponsor = Keypair::new();
+        svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
+        let controller = Address::from_str_const("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
+        let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
+        svm.airdrop(&recipient, 1).unwrap();
+        svm.add_program(
+            controller,
+            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        time(&mut svm, 100, 10);
+        let mut params = parameters([55; 32]);
+        params.epoch_budget = 5;
+        params.era_length = 2;
+        params.airdrop_ceiling = 0;
+        params.earliest_start = 100;
+        let currency = currency_address(&sponsor, &params);
+        let mint = mint_address(currency, &params.genesis);
+        send(
+            &mut svm,
+            &sponsor,
+            None,
+            create_for_token(&sponsor, &mint, params, token),
+        );
+        let epoch = start(&mut svm, &sponsor, currency, 1, None, None);
+        seed(&mut svm, &sponsor, currency, epoch);
+        let mut p = proof(&svm, &sponsor, currency, epoch, recipient);
+        p.commitment = tip_commitment_for_test(&svm, currency, epoch, &p, 2, None);
+        let commitment = commitment(&mut svm, &sponsor, currency, epoch, &p);
+        let e: solana::NativeEpoch = state(&svm, epoch);
+        time(&mut svm, e.commit_deadline as i64, 12);
+        upload(&mut svm, &sponsor, currency, epoch, &p);
+        let mut step = 0;
+        while state::<solana::NativeVerification>(&svm, p.address)
+            .core
+            .verified
+            == 0
+        {
+            send(&mut svm, &sponsor, None, advance(currency, epoch, &p, step));
+            step += 1;
+        }
+        let legacy = admit_tip(
+            &sponsor,
+            Some(recipient),
+            currency,
+            epoch,
+            &p,
+            commitment,
+            2,
+            None,
+        );
+        let mut forwarded = legacy.clone();
+        forwarded.program_id = controller;
+        forwarded.data[..8]
+            .copy_from_slice(&solana_keccak_hasher::hash(b"global:forward_tip").to_bytes()[..8]);
+        for account in &mut forwarded.accounts {
+            if account.pubkey == recipient {
+                account.is_signer = false;
+            }
+        }
+        forwarded.accounts.push(
+            anchor_lang::solana_program::instruction::AccountMeta::new_readonly(
+                solana::id(),
+                false,
+            ),
+        );
+        let instructions = vec![
+            solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(
+                1_400_000,
+            ),
+            automatic_prefix(&svm, &sponsor, &legacy).unwrap(),
+            forwarded,
+        ];
+        let transaction = VersionedTransaction::try_new(
+            VersionedMessage::Legacy(Message::new_with_blockhash(
+                &instructions,
+                Some(&sponsor.pubkey()),
+                &svm.latest_blockhash(),
+            )),
+            &[&sponsor],
+        )
+        .unwrap();
+        let result = svm.send_transaction(transaction);
+        println!(
+            "{}",
+            json!({"pda_tip_baseline":{"token_program":token.to_string(),"error":result.as_ref().err().map(|e|format!("{:?}",e.err)),
+            "logs":result.as_ref().err().map(|e|e.meta.logs.clone()),"full_verifier_steps":step}})
+        );
+        // This is the missing native criterion: the genuine PDA cannot currently
+        // self-submit its positive-tip proof through the preserved top-level guard.
+        result.unwrap();
+        assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 1);
+    }
+}
