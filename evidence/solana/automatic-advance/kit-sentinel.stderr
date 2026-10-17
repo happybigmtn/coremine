@@ -1,0 +1,41 @@
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:349:15
+    |
+349 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:375:15
+    |
+375 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:763:15
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:763:35
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:763:54
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:221:15
+    |
+221 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 6 warnings (run `cargo fix --lib -p solana` to apply 6 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running tests/native_client.rs (solana/target/debug/deps/native_client-cf9e21740e8b66ec)

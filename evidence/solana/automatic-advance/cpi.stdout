@@ -1,0 +1,16 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 1 test
+{"native_transaction":{"compute_units":8029,"fee_lamports":10000,"loaded_account_bytes":476501,"packet_bytes":872,"stage":"create_currency","writable_accounts":["Ar3UY1bsW8Xhu5hEojaMGPwgDFtcqe83FRKq3pj8uXvb","CbgDWuLitD623oGGo1z6Pko7h86MCY3R5wSbHPCtZQcT","9qHHUrrqBSNWa8QbsvK49thL3exxVQVd1xHuSHMuYftV"]}}
+{"native_transaction":{"compute_units":6563,"fee_lamports":5000,"loaded_account_bytes":397172,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["Ar3UY1bsW8Xhu5hEojaMGPwgDFtcqe83FRKq3pj8uXvb","9qHHUrrqBSNWa8QbsvK49thL3exxVQVd1xHuSHMuYftV","HphWKbNU135Xj4CLR59pTauVaQqtLhnLxEMgDN7NyKpz"]}}
+{"native_transaction":{"compute_units":4448,"fee_lamports":5000,"loaded_account_bytes":397423,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["Ar3UY1bsW8Xhu5hEojaMGPwgDFtcqe83FRKq3pj8uXvb","9qHHUrrqBSNWa8QbsvK49thL3exxVQVd1xHuSHMuYftV","HphWKbNU135Xj4CLR59pTauVaQqtLhnLxEMgDN7NyKpz"]}}
+{"native_atomic_refusal":{"error":"InstructionError(2, Custom(2012))","expected":5,"units":8901}}
+test native_automatic_advance_refuses_cpi_and_forged_instructions_sysvar ... FAILED
+
+failures:
+
+failures:
+    native_automatic_advance_refuses_cpi_and_forged_instructions_sysvar
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.18s
+

@@ -1,0 +1,78 @@
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:349:15
+    |
+349 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:375:15
+    |
+375 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:763:15
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:763:35
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:763:54
+    |
+763 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:221:15
+    |
+221 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 6 warnings (run `cargo fix --lib -p solana` to apply 6 suggestions)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-client-20261016/solana/programs/solana)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running tests/native_client.rs (solana/target/debug/deps/native_client-d5dd437e60895590)
+/home/r/Projects/coremine-native-client-20261016/solana/client/transactions.ts:178
+      throw new SimulationRefused(action, simulation.value.err, simulation.value.logs);
+            ^
+
+SimulationRefused [Error]: Simulation refused begin: {"err":"InstructionError(2, Custom(6017))","logs":["Program ComputeBudget111111111111111111111111111111 invoke [1]","Program ComputeBudget111111111111111111111111111111 success","Program ComputeBudget111111111111111111111111111111 invoke [1]","Program ComputeBudget111111111111111111111111111111 success","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]","Program log: Instruction: check_epoch_advance","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3170 of 1399700 compute units","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: custom program error: 0x1781"]}
+    at DurableTransactions.submit (/home/r/Projects/coremine-native-client-20261016/solana/client/transactions.ts:178:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async NativeMiningClient.submit (/home/r/Projects/coremine-native-client-20261016/solana/client/native-client.ts:207:16)
+    at async NativeMiningClient.tick (/home/r/Projects/coremine-native-client-20261016/solana/client/native-client.ts:274:14)
+    at async <anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/native_client_svm.ts:265:11) {
+  rpcError: 'InstructionError(2, Custom(6017))'
+}
+
+Node.js v26.8.2
+/home/r/Projects/coremine-native-client-20261016/solana/client/transactions.ts:178
+      throw new SimulationRefused(action, simulation.value.err, simulation.value.logs);
+            ^
+
+SimulationRefused [Error]: Simulation refused begin: {"err":"InstructionError(2, Custom(6017))","logs":["Program ComputeBudget111111111111111111111111111111 invoke [1]","Program ComputeBudget111111111111111111111111111111 success","Program ComputeBudget111111111111111111111111111111 invoke [1]","Program ComputeBudget111111111111111111111111111111 success","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]","Program log: Instruction: check_epoch_advance","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3170 of 1399700 compute units","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: custom program error: 0x1781"]}
+    at DurableTransactions.submit (/home/r/Projects/coremine-native-client-20261016/solana/client/transactions.ts:178:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async NativeMiningClient.submit (/home/r/Projects/coremine-native-client-20261016/solana/client/native-client.ts:207:16)
+    at async NativeMiningClient.tick (/home/r/Projects/coremine-native-client-20261016/solana/client/native-client.ts:274:14)
+    at async <anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/native_client_svm.ts:265:11) {
+  rpcError: 'InstructionError(2, Custom(6017))'
+}
+
+Node.js v26.8.2
+
+thread 'real_kit_client_restarts_after_upload_and_uncertain_committed_submission' (1902725) panicked at programs/solana/tests/native_client.rs:209:13:
+client phase upload failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'real_kit_client_collects_token_extensions_rewards_after_restart' (1902724) panicked at programs/solana/tests/native_client.rs:209:13:
+client phase upload failed
+error: test failed, to rerun pass `--test native_client`

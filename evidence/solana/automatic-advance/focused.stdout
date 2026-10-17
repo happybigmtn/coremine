@@ -1,0 +1,29 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 2 tests
+{"native_transaction":{"compute_units":8029,"fee_lamports":10000,"loaded_account_bytes":476181,"packet_bytes":872,"stage":"create_currency","writable_accounts":["BJLySqsQejtJ2oQPQCfe4inUUWoEMV42DFbybcpi3MSV","BW9wicb99HiknjfXycokCbd48bALT2U8u3TfNUwyPY6t","86sfsyAiXC4jcxR4u6y27K4KwYByUHBUGfhHMmgCsGf7"]}}
+{"native_atomic_refusal":{"error":"InstructionError(1, Custom(6017))","expected":6017,"units":3274}}
+{"native_transaction":{"compute_units":8370,"fee_lamports":10000,"loaded_account_bytes":476181,"packet_bytes":872,"stage":"create_currency","writable_accounts":["8V5GqwwpfqYXm7idVL9HDgcqincsZedwxoWLDjT7UaDF","BcMrLfhCJRBC4fmWMMf7HcwnsjY6VtMsbQ6m7eQCt3NN","Fc3L2QrwzMWdhnWgA1udy3CZ9cC8LxMLDnjrGW1srfMb"]}}
+{"native_atomic_refusal":{"error":"InstructionError(2, Custom(6008))","expected":6008,"units":21458}}
+{"native_transaction":{"compute_units":6897,"fee_lamports":5000,"loaded_account_bytes":396852,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["8V5GqwwpfqYXm7idVL9HDgcqincsZedwxoWLDjT7UaDF","9ziYhDJ8QprCdfXf1MbpRN2BCzdi4cbybUYJ74zaFTkV","Fc3L2QrwzMWdhnWgA1udy3CZ9cC8LxMLDnjrGW1srfMb"]}}
+{"native_transaction":{"compute_units":6229,"fee_lamports":5000,"loaded_account_bytes":396852,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["BJLySqsQejtJ2oQPQCfe4inUUWoEMV42DFbybcpi3MSV","5Z29RLF7c9XGph9o1nQTURHojJRmy7uscQDNGhvTzkcr","86sfsyAiXC4jcxR4u6y27K4KwYByUHBUGfhHMmgCsGf7"]}}
+{"native_transaction":{"compute_units":4448,"fee_lamports":5000,"loaded_account_bytes":397103,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["8V5GqwwpfqYXm7idVL9HDgcqincsZedwxoWLDjT7UaDF","9ziYhDJ8QprCdfXf1MbpRN2BCzdi4cbybUYJ74zaFTkV","Fc3L2QrwzMWdhnWgA1udy3CZ9cC8LxMLDnjrGW1srfMb"]}}
+{"native_transaction":{"compute_units":4448,"fee_lamports":5000,"loaded_account_bytes":397103,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["BJLySqsQejtJ2oQPQCfe4inUUWoEMV42DFbybcpi3MSV","5Z29RLF7c9XGph9o1nQTURHojJRmy7uscQDNGhvTzkcr","86sfsyAiXC4jcxR4u6y27K4KwYByUHBUGfhHMmgCsGf7"]}}
+{"native_atomic_refusal":{"error":"InstructionError(1, Custom(6017))","expected":6017,"units":5547}}
+{"native_transaction":{"compute_units":5962,"fee_lamports":5000,"loaded_account_bytes":397188,"packet_bytes":392,"stage":"start_epoch","writable_accounts":["BJLySqsQejtJ2oQPQCfe4inUUWoEMV42DFbybcpi3MSV","86sfsyAiXC4jcxR4u6y27K4KwYByUHBUGfhHMmgCsGf7","ADxXtAwSMUox8ZZbsmDYYvhavSrRhQzwJ5HqN8RR54qg"]}}
+{"native_atomic_refusal":{"error":"InstructionError(1, Custom(6017))","expected":6017,"units":3392}}
+{"native_atomic_refusal":{"error":"InstructionError(1, MissingAccount)","expected":6008,"units":6721}}
+{"native_transaction":{"compute_units":8029,"fee_lamports":10000,"loaded_account_bytes":476181,"packet_bytes":872,"stage":"create_currency","writable_accounts":["8V5GqwwpfqYXm7idVL9HDgcqincsZedwxoWLDjT7UaDF","2BdAgGsQV1oPTEcaBP5h4Mrso5uHqjVuX2mSAi8Tn3hq","3xuwEHouKWMZsbHMLUH8rLVXYmvX7PvkXE6fWkkEpBQx"]}}
+test native_automatic_start_and_seed_rollback_with_refused_single_action ... FAILED
+{"native_atomic_refusal":{"error":"InstructionError(2, Custom(6007))","expected":6007,"units":21413}}
+{"native_atomic_refusal":{"error":"InstructionError(3, Custom(6017))","expected":6017,"units":8856}}
+{"native_readonly_advance":{"currency_write_locked":false,"packet_bytes":461,"units":9084}}
+test native_automatic_advance_requires_adjacent_exact_currency_prefix_and_keeps_noop_readonly ... ok
+
+failures:
+
+failures:
+    native_automatic_start_and_seed_rollback_with_refused_single_action
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.23s
+
