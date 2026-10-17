@@ -1,0 +1,609 @@
+{
+  "local-suite": {
+    "scope": "aggregate transaction rows from this test log, not a single claim or network throughput",
+    "native_stages": {
+      "create_currency_v2": {
+        "transactions": 13,
+        "total_execution_units": 270336,
+        "peak_execution_units": 22322,
+        "max_packet_bytes": 874,
+        "total_fee_lamports": 65000
+      },
+      "start_epoch": {
+        "transactions": 15,
+        "total_execution_units": 100461,
+        "peak_execution_units": 10024,
+        "max_packet_bytes": 392,
+        "total_fee_lamports": 75000
+      },
+      "advance_epoch": {
+        "transactions": 11,
+        "total_execution_units": 141556,
+        "peak_execution_units": 23996,
+        "max_packet_bytes": 417,
+        "total_fee_lamports": 55000
+      },
+      "fix_seed": {
+        "transactions": 13,
+        "total_execution_units": 55939,
+        "peak_execution_units": 4445,
+        "max_packet_bytes": 316,
+        "total_fee_lamports": 65000
+      },
+      "record_commitment": {
+        "transactions": 5,
+        "total_execution_units": 48982,
+        "peak_execution_units": 10754,
+        "max_packet_bytes": 498,
+        "total_fee_lamports": 25000
+      },
+      "begin_native_proof": {
+        "transactions": 14,
+        "total_execution_units": 174830,
+        "peak_execution_units": 24195,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 70000
+      },
+      "write_native_proof": {
+        "transactions": 70,
+        "total_execution_units": 497140,
+        "peak_execution_units": 7102,
+        "max_packet_bytes": 757,
+        "total_fee_lamports": 350000
+      },
+      "close_native_proof": {
+        "transactions": 12,
+        "total_execution_units": 83696,
+        "peak_execution_units": 7206,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 60000
+      },
+      "advance_native_proof": {
+        "transactions": 622,
+        "total_execution_units": 607691948,
+        "peak_execution_units": 1243156,
+        "max_packet_bytes": 504,
+        "total_fee_lamports": 3110000
+      },
+      "admit_native_proof": {
+        "transactions": 4,
+        "total_execution_units": 48344,
+        "peak_execution_units": 12257,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 20000
+      },
+      "collect_native_claim": {
+        "transactions": 4,
+        "total_execution_units": 196272,
+        "peak_execution_units": 61562,
+        "max_packet_bytes": 793,
+        "total_fee_lamports": 30000
+      },
+      "close_native_claim": {
+        "transactions": 4,
+        "total_execution_units": 29196,
+        "peak_execution_units": 7299,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 20000
+      },
+      "close_native_commitment": {
+        "transactions": 4,
+        "total_execution_units": 29176,
+        "peak_execution_units": 7294,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 20000
+      },
+      "close_native_epoch": {
+        "transactions": 2,
+        "total_execution_units": 13884,
+        "peak_execution_units": 6942,
+        "max_packet_bytes": 464,
+        "total_fee_lamports": 10000
+      }
+    },
+    "lifecycle_assertions": [
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      },
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      }
+    ],
+    "creation_and_loader": [
+      {
+        "actual_upgradeable_loader_accepted_v2": true,
+        "compute_units": 2820,
+        "fee_lamports": 10000,
+        "loaded_account_bytes": 373558,
+        "packet_bytes": 543,
+        "program": "mine",
+        "program_bytes": 372936,
+        "test_limit": "preloaded buffer; final loader admission executed; no public deployment or upload/network measurement"
+      },
+      {
+        "actual_upgradeable_loader_accepted_v2": true,
+        "compute_units": 2820,
+        "fee_lamports": 10000,
+        "loaded_account_bytes": 62742,
+        "packet_bytes": 543,
+        "program": "token_gate",
+        "program_bytes": 62120,
+        "test_limit": "preloaded buffer; final loader admission executed; no public deployment or upload/network measurement"
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 22514,
+          "currency": "BH8iTiQh3Ra5TUmjnP9CnpC5qweqGMTPjwJvrHCeW4Ns",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "2qef2cR33WVuunVZeTBsq36EUCVwFWN877FtLHb3x8Fs",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "1SKiFBJXhgR4gZpgQzr99MkpLwQ75adRD3nod6iyXzz"
+        }
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 20518,
+          "currency": "HQBfaMzUbMcsitoebmQCY9xUPyT187zbjzQTk9CHByC7",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "5sLsheiDEzLKweGf9gdXdtSRnaQTW3ksgmXbcy9zJMjf",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "5p4xNcGnXJyn2JMX9KD15XV1VigJ8oRDE5A3abcmqux9"
+        }
+      }
+    ]
+  },
+  "legacy": {
+    "scope": "aggregate transaction rows from this test log, not a single claim or network throughput",
+    "native_stages": {
+      "start_epoch": {
+        "transactions": 2,
+        "total_execution_units": 12458,
+        "peak_execution_units": 6229,
+        "max_packet_bytes": 360,
+        "total_fee_lamports": 10000
+      },
+      "fix_seed": {
+        "transactions": 4,
+        "total_execution_units": 17780,
+        "peak_execution_units": 4445,
+        "max_packet_bytes": 316,
+        "total_fee_lamports": 20000
+      },
+      "record_commitment": {
+        "transactions": 4,
+        "total_execution_units": 37544,
+        "peak_execution_units": 10412,
+        "max_packet_bytes": 498,
+        "total_fee_lamports": 20000
+      },
+      "begin_native_proof": {
+        "transactions": 6,
+        "total_execution_units": 83278,
+        "peak_execution_units": 22707,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 30000
+      },
+      "write_native_proof": {
+        "transactions": 30,
+        "total_execution_units": 213060,
+        "peak_execution_units": 7102,
+        "max_packet_bytes": 757,
+        "total_fee_lamports": 150000
+      },
+      "advance_native_proof": {
+        "transactions": 534,
+        "total_execution_units": 518741748,
+        "peak_execution_units": 1183648,
+        "max_packet_bytes": 504,
+        "total_fee_lamports": 2670000
+      },
+      "admit_native_proof": {
+        "transactions": 4,
+        "total_execution_units": 48686,
+        "peak_execution_units": 12257,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 20000
+      },
+      "close_native_proof": {
+        "transactions": 6,
+        "total_execution_units": 42542,
+        "peak_execution_units": 7206,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 30000
+      },
+      "advance_epoch": {
+        "transactions": 2,
+        "total_execution_units": 33672,
+        "peak_execution_units": 17170,
+        "max_packet_bytes": 417,
+        "total_fee_lamports": 10000
+      },
+      "collect_native_claim": {
+        "transactions": 4,
+        "total_execution_units": 184281,
+        "peak_execution_units": 49562,
+        "max_packet_bytes": 793,
+        "total_fee_lamports": 30000
+      },
+      "close_native_claim": {
+        "transactions": 4,
+        "total_execution_units": 29196,
+        "peak_execution_units": 7299,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 20000
+      },
+      "close_native_commitment": {
+        "transactions": 4,
+        "total_execution_units": 29176,
+        "peak_execution_units": 7294,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 20000
+      },
+      "close_native_epoch": {
+        "transactions": 2,
+        "total_execution_units": 13884,
+        "peak_execution_units": 6942,
+        "max_packet_bytes": 464,
+        "total_fee_lamports": 10000
+      }
+    },
+    "lifecycle_assertions": [
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      },
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      }
+    ],
+    "creation_and_loader": [
+      {
+        "legacy_v1_created_then_v2_loaded": {
+          "currency": "4YrFufwpq61N4dx5wS5oF1uvAcS3YRKFEK6LeLEoweF5",
+          "initialization_compute_units": 20838,
+          "initialization_fee_lamports": 10000,
+          "packet_bytes": 938,
+          "state_bytes_unchanged": true,
+          "stored_mint": "5bYytXcVNhnxcEi3GtroeFYqa9ZLHm1gDnBnfcXbks7W",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      },
+      {
+        "legacy_v1_created_then_v2_loaded": {
+          "currency": "BmAraDfd4fnKfJuu858N59cPJuKc2ditkiHFjDKmKEzE",
+          "initialization_compute_units": 20588,
+          "initialization_fee_lamports": 10000,
+          "packet_bytes": 938,
+          "state_bytes_unchanged": true,
+          "stored_mint": "CNKipaXbvMATkFb8R2wFUtWeSt2nJ2uBSbowABYp2hYb",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      }
+    ]
+  },
+  "creation": {
+    "scope": "aggregate transaction rows from this test log, not a single claim or network throughput",
+    "native_stages": {},
+    "lifecycle_assertions": [],
+    "creation_and_loader": [
+      {
+        "v2_wrong_genesis_mint_refused": {
+          "compute_units": 14783,
+          "error": "InstructionError(1, InvalidSeeds)",
+          "no_partial_state": true,
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 19779,
+          "currency": "MStkFmj5AuojL6Vqzin7ekGoSZVKQgTspwsaZaLLTUN",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "B2J5HAfJnuwiML7cAyini9sURgeAiAqedyb9uxE4xqfQ",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "CMedUJUQG8rpxQmKGaxsuWz52ZidYwnzXPfbQcKa4kmm"
+        }
+      },
+      {
+        "v2_wrong_genesis_mint_refused": {
+          "compute_units": 15148,
+          "error": "InstructionError(1, InvalidSeeds)",
+          "no_partial_state": true,
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 22233,
+          "currency": "7b1Qoiskmqm7PSkmftecAYS26wGFRh42Aa38gPNCjpUx",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "CuH8hup338KbH5h94Wsx6RrPSBF4kkuPRE6fGeYufgGQ",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "3Muu3YcwAiFWtrnkZ4fhCN6yN7nwh3gDXSkfhEH5Esjc"
+        }
+      }
+    ]
+  },
+  "final-native": {
+    "scope": "aggregate test rows, not one claim or scheduler/network throughput",
+    "native_stages": {
+      "create_currency_v2": {
+        "transactions": 13,
+        "total_execution_units": 269331,
+        "peak_execution_units": 24083,
+        "max_packet_bytes": 874,
+        "total_fee_lamports": 65000
+      },
+      "start_epoch": {
+        "transactions": 17,
+        "total_execution_units": 115257,
+        "peak_execution_units": 11694,
+        "max_packet_bytes": 392,
+        "total_fee_lamports": 85000
+      },
+      "advance_epoch": {
+        "transactions": 13,
+        "total_execution_units": 175562,
+        "peak_execution_units": 23996,
+        "max_packet_bytes": 417,
+        "total_fee_lamports": 65000
+      },
+      "fix_seed": {
+        "transactions": 17,
+        "total_execution_units": 73719,
+        "peak_execution_units": 4445,
+        "max_packet_bytes": 316,
+        "total_fee_lamports": 85000
+      },
+      "record_commitment": {
+        "transactions": 9,
+        "total_execution_units": 84132,
+        "peak_execution_units": 10412,
+        "max_packet_bytes": 498,
+        "total_fee_lamports": 45000
+      },
+      "begin_native_proof": {
+        "transactions": 20,
+        "total_execution_units": 252452,
+        "peak_execution_units": 23003,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 100000
+      },
+      "write_native_proof": {
+        "transactions": 100,
+        "total_execution_units": 710200,
+        "peak_execution_units": 7102,
+        "max_packet_bytes": 757,
+        "total_fee_lamports": 500000
+      },
+      "close_native_proof": {
+        "transactions": 18,
+        "total_execution_units": 126238,
+        "peak_execution_units": 7206,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 90000
+      },
+      "advance_native_proof": {
+        "transactions": 1156,
+        "total_execution_units": 1115201859,
+        "peak_execution_units": 1242157,
+        "max_packet_bytes": 504,
+        "total_fee_lamports": 5780000
+      },
+      "admit_native_proof": {
+        "transactions": 8,
+        "total_execution_units": 98398,
+        "peak_execution_units": 13967,
+        "max_packet_bytes": 564,
+        "total_fee_lamports": 40000
+      },
+      "collect_native_claim": {
+        "transactions": 8,
+        "total_execution_units": 386544,
+        "peak_execution_units": 52562,
+        "max_packet_bytes": 793,
+        "total_fee_lamports": 60000
+      },
+      "close_native_claim": {
+        "transactions": 8,
+        "total_execution_units": 58392,
+        "peak_execution_units": 7299,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 40000
+      },
+      "close_native_commitment": {
+        "transactions": 8,
+        "total_execution_units": 58352,
+        "peak_execution_units": 7294,
+        "max_packet_bytes": 496,
+        "total_fee_lamports": 40000
+      },
+      "close_native_epoch": {
+        "transactions": 4,
+        "total_execution_units": 27768,
+        "peak_execution_units": 6942,
+        "max_packet_bytes": 464,
+        "total_fee_lamports": 20000
+      }
+    },
+    "lifecycle_assertions": [
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      },
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      },
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      },
+      {
+        "claims": 2,
+        "epoch_budget_minor": 5,
+        "epoch_rent_recovered": 2032000,
+        "independent_progress_interleaving": true,
+        "minted_minor": 4,
+        "network_throughput_measured": false,
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "unminted_dust_minor": 1,
+        "verification_transactions_each": 89
+      }
+    ],
+    "creation_and_legacy": [
+      {
+        "legacy_v1_created_then_v2_loaded": {
+          "currency": "3uX94EZsU7TSvtWm9Rsj8Rk8EVQiujzNFSiwwWn3L8dn",
+          "initialization_compute_units": 19480,
+          "initialization_fee_lamports": 10000,
+          "packet_bytes": 938,
+          "state_bytes_unchanged": true,
+          "stored_mint": "Bx4g3bqpPYP7K8PxmyxD5igweaLQozBnyCnHsrcPCC1d",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      },
+      {
+        "v2_wrong_genesis_mint_refused": {
+          "compute_units": 15138,
+          "error": "InstructionError(1, InvalidSeeds)",
+          "no_partial_state": true,
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 20814,
+          "currency": "8ZbM7eRQ4ywKDGBKEHVUbvEG9pfjBCydrNThad4ycj9o",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "H8pH3m2FytetwQ2dEM6DeXgrWrwTUmZzYeZRWrsxZ71Z",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "BmYxcCwmzUFhRXQtvXhbe5WhfW8Cz6tENSD37B4EsZPc"
+        }
+      },
+      {
+        "v2_wrong_genesis_mint_refused": {
+          "compute_units": 15813,
+          "error": "InstructionError(1, InvalidSeeds)",
+          "no_partial_state": true,
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      },
+      {
+        "native_currency_initialized": {
+          "airdrop_reserved_minor": 15350877192982,
+          "compute_units": 22898,
+          "currency": "GSi6c3dBnq3wF62iVqNm7srX6rkz3xUua11nMCUmstNn",
+          "currency_rent_lamports": 3738880,
+          "decimals": 6,
+          "gate_bytes": 136,
+          "gate_rent_lamports": 1341120,
+          "independent_supply": true,
+          "mined_lifetime_minor": 291666666602500,
+          "mint": "RekiZgfVQh4dAvuH8wvex5mUoz7WGk4YKoTcz1pJJ8d",
+          "mint_rent_lamports": 1066800,
+          "packet_bytes": 834,
+          "supply_gate": "ETAxhHjuN5JRZNs2X622WquYzPqaSttcGnnZdgP1tYh7"
+        }
+      },
+      {
+        "legacy_v1_created_then_v2_loaded": {
+          "currency": "Am1vLWBrAfJEpc6UB5nUKc1H8q3xgsWWa5kva9gKfihn",
+          "initialization_compute_units": 21267,
+          "initialization_fee_lamports": 10000,
+          "packet_bytes": 938,
+          "state_bytes_unchanged": true,
+          "stored_mint": "C86tNCkmAat4Z2gkcN1MmhjLQ55yv4egbCdJ7uCUJK2e",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      }
+    ]
+  }
+}

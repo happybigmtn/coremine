@@ -1,0 +1,10 @@
+
+running 1 test
+{"v2_wrong_genesis_mint_refused":{"compute_units":14783,"error":"InstructionError(1, InvalidSeeds)","no_partial_state":true,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"native_currency_initialized":{"airdrop_reserved_minor":15350877192982,"compute_units":19779,"currency":"MStkFmj5AuojL6Vqzin7ekGoSZVKQgTspwsaZaLLTUN","currency_rent_lamports":3738880,"decimals":6,"gate_bytes":136,"gate_rent_lamports":1341120,"independent_supply":true,"mined_lifetime_minor":291666666602500,"mint":"B2J5HAfJnuwiML7cAyini9sURgeAiAqedyb9uxE4xqfQ","mint_rent_lamports":1066800,"packet_bytes":834,"supply_gate":"CMedUJUQG8rpxQmKGaxsuWz52ZidYwnzXPfbQcKa4kmm"}}
+{"v2_wrong_genesis_mint_refused":{"compute_units":15148,"error":"InstructionError(1, InvalidSeeds)","no_partial_state":true,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+{"native_currency_initialized":{"airdrop_reserved_minor":15350877192982,"compute_units":22233,"currency":"7b1Qoiskmqm7PSkmftecAYS26wGFRh42Aa38gPNCjpUx","currency_rent_lamports":3738880,"decimals":6,"gate_bytes":136,"gate_rent_lamports":1341120,"independent_supply":true,"mined_lifetime_minor":291666666602500,"mint":"CuH8hup338KbH5h94Wsx6RrPSBF4kkuPRE6fGeYufgGQ","mint_rent_lamports":1066800,"packet_bytes":834,"supply_gate":"3Muu3YcwAiFWtrnkZ4fhCN6yN7nwh3gDXSkfhEH5Esjc"}}
+test native_currency_creates_real_spl_mint_with_independent_u64_supply_units ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.32s
+

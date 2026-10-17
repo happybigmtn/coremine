@@ -1,0 +1,564 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling libc v0.2.190
+   Compiling typenum v1.20.1
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling zerocopy v0.8.63
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling thiserror v2.0.21
+   Compiling getrandom v0.3.4
+   Compiling winnow v1.0.4
+   Compiling semver v1.0.28
+   Compiling hashbrown v0.17.1
+   Compiling rustc_version v0.4.1
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling feature-probe v0.1.1
+   Compiling indexmap v2.14.2
+   Compiling bv v0.11.1
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling wincode v0.6.3
+   Compiling cfg_aliases v0.2.2
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling borsh v1.8.1
+   Compiling pastey v0.2.3
+   Compiling once_cell v1.21.4
+   Compiling five8_core v1.0.0
+   Compiling solana-sanitize v3.0.1
+   Compiling five8 v1.0.0
+   Compiling autocfg v1.5.1
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling rand_core v0.9.5
+   Compiling five8_const v1.0.0
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling sha2-const-stable v0.1.0
+   Compiling num-traits v0.2.19
+   Compiling either v1.19.0
+   Compiling hybrid-array v0.4.15
+   Compiling foldhash v0.1.5
+   Compiling allocator-api2 v0.2.21
+   Compiling proc-macro-crate v3.5.0
+   Compiling cmov v0.5.4
+   Compiling hashbrown v0.15.5
+   Compiling ctutils v0.4.3
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling cpufeatures v0.3.1
+   Compiling bs58 v0.5.1
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling solana-ed25519 v0.2.4
+   Compiling base64 v0.22.1
+   Compiling rand v0.10.3
+   Compiling lazy_static v1.5.1
+   Compiling solana-program-memory v3.1.0
+   Compiling memchr v2.8.3
+   Compiling find-msvc-tools v0.1.14
+   Compiling digest v0.11.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling byteorder v1.5.0
+   Compiling sha2 v0.11.1
+   Compiling shlex v2.0.1
+   Compiling rand_chacha v0.9.0
+   Compiling darling_core v0.23.0
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.9.5
+   Compiling rand v0.8.8
+   Compiling cc v1.8.0
+   Compiling log v0.4.34
+   Compiling arrayvec v0.7.8
+   Compiling solana-define-syscall v4.0.1
+   Compiling solana-msg v3.1.0
+   Compiling bitflags v2.13.2
+   Compiling ahash v0.8.12
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.18
+   Compiling num-integer v0.1.47
+   Compiling thiserror v1.0.69
+   Compiling constant_time_eq v0.4.2
+   Compiling opaque-debug v0.3.1
+   Compiling num-bigint v0.4.8
+   Compiling serde_bytes v0.11.19
+   Compiling keccak v0.1.6
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck_derive v1.12.1
+   Compiling borsh-derive v1.8.1
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.1
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling solana-sdk-macro v3.0.1
+   Compiling bytemuck v1.25.2
+   Compiling blake3 v1.8.7
+   Compiling darling_macro v0.23.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling solana-nullable v1.3.0
+   Compiling digest v0.10.7
+   Compiling num-derive v0.4.2
+   Compiling darling v0.23.0
+   Compiling thiserror-impl v1.0.69
+   Compiling wincode-derive v0.5.1
+   Compiling sha2 v0.10.9
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling hmac v0.12.1
+   Compiling pbkdf2 v0.11.0
+   Compiling solana-seed-phrase v3.0.0
+   Compiling inout v0.1.4
+   Compiling radium v0.7.0
+   Compiling paste v1.0.15
+   Compiling cipher v0.4.4
+   Compiling sha3 v0.10.9
+   Compiling percent-encoding v2.3.2
+   Compiling fnv v1.0.7
+   Compiling solana-program-error v3.0.1
+   Compiling void v1.0.2
+   Compiling tap v1.0.1
+   Compiling syn v1.0.109
+   Compiling unreachable v1.0.0
+   Compiling uriparse v0.6.4
+   Compiling wyz v0.5.1
+   Compiling qstring v0.7.2
+   Compiling universal-hash v0.5.1
+   Compiling derivation-path v0.2.0
+   Compiling solana-svm-feature-set v4.3.2
+   Compiling funty v2.0.0
+   Compiling ascii v0.9.3
+   Compiling solana-instruction-error v2.5.0
+   Compiling bincode v1.3.3
+   Compiling solana-transaction-error v3.4.0
+   Compiling combine v3.8.1
+   Compiling bitvec v1.1.1
+   Compiling solana-derivation-path v3.0.0
+   Compiling polyval v0.6.2
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling aead v0.5.2
+   Compiling enum-iterator-derive v1.5.0
+   Compiling hash32 v0.3.1
+   Compiling rustc-demangle v0.1.28
+   Compiling aes-gcm-siv v0.11.1
+   Compiling solana-seed-derivable v3.0.0
+   Compiling merlin v3.0.0
+   Compiling solana-precompile-error v3.0.0
+   Compiling itertools v0.14.0
+   Compiling rand_xorshift v0.3.0
+   Compiling eager v0.1.0
+   Compiling solana-fee-structure v4.1.0
+   Compiling enum-iterator v2.3.0
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling solana-svm-log-collector v4.3.2
+   Compiling solana-svm-type-overrides v4.3.2
+   Compiling solana-svm-measure v4.3.2
+   Compiling ff v0.13.1
+   Compiling rustversion v1.0.23
+   Compiling crunchy v0.2.4
+   Compiling group v0.13.0
+   Compiling solana-hash v4.6.0
+   Compiling solana-signature v3.5.2
+   Compiling solana-fee-calculator v3.3.0
+   Compiling solana-short-vec v3.3.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling enum-ordinalize v4.4.2
+   Compiling ark-serialize-derive v0.5.0
+   Compiling ark-std v0.5.0
+   Compiling solana-address v2.7.0
+   Compiling educe v0.6.0
+   Compiling solana-pubkey v4.3.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-signer v3.0.1
+   Compiling solana-instruction v3.5.1
+   Compiling solana-account-info v3.1.1
+   Compiling solana-clock v4.0.0
+   Compiling solana-epoch-schedule v3.3.0
+   Compiling solana-clock v3.2.1
+   Compiling solana-rent v4.4.0
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-message v4.6.0
+   Compiling solana-sbpf v0.23.0
+   Compiling solana-address v1.1.0
+   Compiling solana-sysvar v4.2.0
+   Compiling solana-instructions-sysvar v4.0.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-stable-layout v3.0.1
+   Compiling solana-loader-v3-interface v7.0.0
+   Compiling solana-svm-timings v4.3.2
+   Compiling solana-account v4.7.0
+   Compiling ark-serialize v0.5.0
+   Compiling solana-transaction v4.3.0
+   Compiling solana-svm-callback v4.3.2
+   Compiling ark-ff-macros v0.5.0
+   Compiling der v0.7.10
+   Compiling ark-ff-asm v0.5.0
+   Compiling solana-svm-transaction v5.0.0
+   Compiling num_enum_derive v0.7.6
+   Compiling ark-std v0.4.0
+   Compiling itertools v0.13.0
+   Compiling arrayref v0.3.9
+   Compiling blst v0.3.17
+   Compiling digest v0.9.0
+   Compiling itertools v0.10.5
+   Compiling num_cpus v1.17.0
+   Compiling num_enum v0.7.6
+   Compiling ark-serialize-derive v0.4.2
+   Compiling ark-ff-asm v0.4.2
+   Compiling ark-ff-macros v0.4.2
+   Compiling derivative v2.2.0
+   Compiling threadpool v1.8.1
+   Compiling ark-serialize v0.4.2
+   Compiling ark-ff v0.5.0
+   Compiling solana-transaction-context v4.3.2
+   Compiling libsecp256k1-core v0.3.0
+   Compiling solana-program-runtime v4.3.2
+   Compiling spki v0.7.3
+   Compiling solana-account-view v2.1.0
+   Compiling spl-discriminator-syn v0.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling solana-borsh v3.0.2
+   Compiling solana-zero-copy v1.3.0
+   Compiling hashbrown v0.13.2
+   Compiling darling_core v0.24.1
+   Compiling ark-ff v0.4.2
+   Compiling itertools v0.12.1
+   Compiling anyhow v1.0.104
+   Compiling base16ct v0.2.0
+   Compiling sec1 v0.7.3
+   Compiling solana-keypair v3.1.2
+   Compiling spl-discriminator-derive v0.2.0
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-zk-sdk v4.0.0
+   Compiling pkcs8 v0.10.2
+   Compiling pairing v0.23.0
+   Compiling crypto-bigint v0.5.5
+   Compiling byte-slice-cast v1.2.3
+   Compiling solana-program-option v3.1.0
+   Compiling blstrs v0.7.1
+   Compiling spl-discriminator v0.5.2
+   Compiling agave-feature-set v4.3.2
+   Compiling elliptic-curve v0.13.8
+   Compiling libsecp256k1-gen-genmult v0.3.0
+   Compiling libsecp256k1-gen-ecmult v0.3.0
+   Compiling solana-packet v4.3.0
+   Compiling darling_macro v0.24.1
+   Compiling rfc6979 v0.4.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling ecdsa v0.16.9
+   Compiling libsecp256k1 v0.7.2
+   Compiling darling v0.24.1
+   Compiling serde_with_macros v3.24.0
+   Compiling anchor-lang-idl-spec v0.1.0
+   Compiling ark-poly v0.5.0
+   Compiling heck v0.3.3
+   Compiling block-buffer v0.9.0
+   Compiling sha2 v0.9.9
+   Compiling k256 v0.13.4
+   Compiling anchor-lang-idl v0.2.0
+   Compiling serde_with v3.24.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-poly v0.4.2
+   Compiling spl-type-length-value v0.9.1
+   Compiling pinocchio v0.11.2
+   Compiling solana-instructions-sysvar v3.0.1
+   Compiling ark-ec v0.4.2
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-curve25519 v3.1.14
+   Compiling solana-bincode v3.1.0
+   Compiling spl-pod v0.7.4
+   Compiling solana-program-pack v3.1.0
+   Compiling solana-zk-sdk-pod v0.1.2
+   Compiling cfg_eval v0.1.2
+   Compiling solana-hash-512 v1.2.0
+   Compiling solana-sha512-hasher v1.0.1
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling solana-zk-elgamal-proof-interface v0.1.3
+   Compiling spl-token-confidential-transfer-proof-generation v0.5.1
+   Compiling pinocchio-system v0.6.1
+   Compiling ark-bn254 v0.5.0
+   Compiling solana-secp256k1-recover v3.3.0
+   Compiling solana-bls12-381-syscall v0.1.1
+   Compiling spl-token-group-interface v0.7.2
+   Compiling solana-cpi v3.1.0
+   Compiling aho-corasick v1.1.5
+   Compiling solana-nonce v3.3.0
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling solana-wincode-varint v1.1.0
+   Compiling solana-curve25519 v4.0.1
+   Compiling light-poseidon v0.4.1
+   Compiling solana-bn254 v3.2.1
+   Compiling solana-serde-varint v3.0.1
+   Compiling ark-bn254 v0.4.0
+   Compiling hkdf v0.12.4
+   Compiling solana-big-mod-exp v4.0.0
+   Compiling regex-syntax v0.8.11
+   Compiling solana-define-syscall v5.2.0
+   Compiling anchor-derive-accounts v2.0.0-rc.2
+   Compiling solana-zk-sdk v7.0.1
+   Compiling solana-vote-interface v6.1.0
+   Compiling light-poseidon v0.2.0
+   Compiling solana-nonce-account v4.3.0
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling solana-bls-signatures v3.4.0
+   Compiling solana-poseidon v4.0.0
+   Compiling spl-token-interface v2.0.0
+   Compiling solana-syscalls v4.3.2
+   Compiling regex-automata v0.4.18
+   Compiling solana-builtins-default-costs v4.3.2
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling pinocchio-token v0.6.0
+   Compiling solana-compute-budget v4.3.2
+   Compiling solana-compute-budget-interface v3.1.0
+   Compiling qualifier_attr v0.2.2
+   Compiling bytes v1.12.1
+   Compiling solana-compute-budget-instruction v4.3.2
+   Compiling solana-vote-program v4.3.2
+   Compiling solana-zk-elgamal-proof-program v4.3.2
+   Compiling solana-bpf-loader-program v4.3.2
+   Compiling agave-transaction-view v6.1.0
+   Compiling solana-system-program v4.3.2
+   Compiling solana-zk-token-proof-program v4.3.2
+   Compiling solana-compute-budget-program v4.3.2
+   Compiling solana-builtins v4.3.2
+   Compiling solana-runtime-transaction v4.3.2
+   Compiling agave-reserved-account-keys v4.3.2
+   Compiling regex v1.13.1
+   Compiling solana-fee v4.3.2
+   Compiling solana-feature-gate-interface v4.0.0
+   Compiling solana-loader-v3-interface v8.1.1
+   Compiling solana-loader-v4-interface v3.1.0
+   Compiling solana-address-lookup-table-interface v3.2.0
+   Compiling itertools v0.15.0
+   Compiling cpubits v0.1.1
+   Compiling solana-native-token v3.0.0
+   Compiling ansi_term v0.12.1
+   Compiling crypto-bigint v0.7.5
+   Compiling hex v0.4.3
+   Compiling solana-program-log-macro v1.1.0
+   Compiling solana-program-log v1.2.0
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling litesvm v0.18.0
+   Compiling anchor-spl v2.0.0-rc.2
+   Compiling anchor-v2-testing v0.1.0 (https://github.com/otter-sec/anchor?tag=v2.0.0-rc.2#a2066021)
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/programs/token-gate)
+warning: unused variable: `founder`
+   --> programs/token-gate/src/instructions.rs:165:15
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `identity`
+   --> programs/token-gate/src/instructions.rs:165:33
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+   --> programs/token-gate/src/instructions.rs:165:52
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: unused variable: `founder`
+  --> programs/token-gate/src/lib.rs:30:9
+   |
+30 |         founder: Address,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+
+warning: unused variable: `identity`
+  --> programs/token-gate/src/lib.rs:31:9
+   |
+31 |         identity: [u8; 32],
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+  --> programs/token-gate/src/lib.rs:32:9
+   |
+32 |         genesis: [u8; 32],
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: `coremine-token-gate` (lib) generated 6 warnings (run `cargo fix --lib -p coremine-token-gate` to apply 6 suggestions)
+   Compiling coremine-faulty-mine v0.1.0 (/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/test-programs/faulty-mine)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/programs/solana)
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:13:1
+   |
+13 | #[account]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `account` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the attribute macro `account` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qurt`, `redox`, `rtems`, `solaris`, and `solid_asp3` and 14 more
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:123:10
+    |
+123 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:142:10
+    |
+142 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `identity`
+   --> test-programs/faulty-mine/src/lib.rs:124:15
+    |
+124 | #[instruction(identity: [u8;32])]
+    |               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `coremine-faulty-mine` (lib) generated 7 warnings (run `cargo fix --lib -p coremine-faulty-mine` to apply 1 suggestion)
+warning: unused variable: `parameters`
+   --> programs/solana/src/instructions/native.rs:184:15
+    |
+184 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:415:15
+    |
+415 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:441:15
+    |
+441 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:829:15
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:829:35
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:829:54
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:221:15
+    |
+221 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 7 warnings (run `cargo fix --lib -p solana` to apply 7 suggestions)
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+  --> programs/solana/tests/verifier_cost.rs:89:38
+   |
+89 |             .filter(|(i, _)| message.is_maybe_writable(*i, None))
+   |                                      ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_lifecycle.rs:382:32
+    |
+382 |             .filter(|(i, _)| m.is_maybe_writable(*i, None))
+    |                                ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+    --> programs/solana/tests/native_lifecycle.rs:1793:22
+     |
+1793 |             !message.is_maybe_writable(position, None),
+     |                      ^^^^^^^^^^^^^^^^^
+
+warning: `solana` (test "native_lifecycle") generated 2 warnings
+warning: `solana` (test "verifier_cost") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.94s
+     Running tests/loader_acceptance.rs (target/debug/deps/loader_acceptance-c884e6be00848bd8)
+     Running tests/native_lifecycle.rs (target/debug/deps/native_lifecycle-72fffb1a09c06ecd)
+     Running tests/token_gate.rs (target/debug/deps/token_gate-e8250018b68a61b6)
+     Running tests/verifier_cost.rs (target/debug/deps/verifier_cost-64acc5240bcc66a1)

@@ -1,0 +1,524 @@
+{
+  "baseline": "84916e189fca5947ffff9bc8c47bd3760ed13ad8",
+  "test_source_commit": "c686eb72cefbf1b51f0337ea5be586e689257d32",
+  "source_docs_head": "6d48365ac5e574dc7c284fdced7b7cfdad8dcae9",
+  "scope": "Owned local offline LiteSVM/program-loader correctness only, disposable synthetic accounts/signatures; no external systems/network/real keys/funds/public deployment/liveworker.",
+  "production_and_idl_unchanged_from_baseline": true,
+  "source": [
+    {
+      "path": "solana/programs/solana/tests/native_lifecycle.rs",
+      "sha256": "0ccbd9c0dd21038025d1f0bb5bd3a3f00091b4eb5e3614214c8634beffaa938e",
+      "bytes": 69007
+    },
+    {
+      "path": "solana/programs/solana/tests/token_gate.rs",
+      "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72",
+      "bytes": 18389
+    },
+    {
+      "path": "solana/programs/solana/tests/loader_acceptance.rs",
+      "sha256": "9d04d85a7e7aef1cb35730b14fa043058d93d15e2d5208c22f5d61880df54987",
+      "bytes": 5207
+    },
+    {
+      "path": "solana/programs/solana/tests/verifier_cost.rs",
+      "sha256": "69108351f95fff29515b61e43b5f4bc280ac892661583e70445df4441c604fb1",
+      "bytes": 23993
+    },
+    {
+      "path": "solana/programs/solana/src/lib.rs",
+      "sha256": "bddc6629dfc89555ba6e081928f2dcc6f107f22e02aa079679c87b586f92195a",
+      "bytes": 8905
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "sha256": "c6598315e636e3ce4467399464d3924c58f9116be8e93da1f575cd64d3e1ca79",
+      "bytes": 39259
+    },
+    {
+      "path": "solana/programs/token-gate/src/lib.rs",
+      "sha256": "41af68a72397bba0a04dc089ae4cdd18dbc152cb5698fe10eabf88fa294c00ad",
+      "bytes": 1467
+    },
+    {
+      "path": "solana/programs/token-gate/src/instructions.rs",
+      "sha256": "9826eb52fb0c735e37b630b5faeb1e0b902fea2f60bf004c211d31786c19dce2",
+      "bytes": 7803
+    },
+    {
+      "path": "solana/test-programs/faulty-mine/src/lib.rs",
+      "sha256": "3eea2f46c99b7611b7cb58350174fb56a7293b28e897c1f39c75e504c1484810",
+      "bytes": 5952
+    },
+    {
+      "path": "solana/test-programs/advance-proxy/src/lib.rs",
+      "sha256": "4dae92fe72ace788fab8b9b776e8b6863c50c3fe79aa2d8392696768ecb74068",
+      "bytes": 1810
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "sha256": "f285ec9e90f7560af8c30882b8df33e31e977832301eba95e889fae72e9b1fd9",
+      "bytes": 113852
+    },
+    {
+      "path": "solana/Cargo.toml",
+      "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be",
+      "bytes": 439
+    },
+    {
+      "path": "solana/programs/solana/Cargo.toml",
+      "sha256": "aeb27c72040f6689b3b1f492603b1ff6355b7ca6ed241a3efe2b506252e29521",
+      "bytes": 2085
+    },
+    {
+      "path": "solana/programs/token-gate/Cargo.toml",
+      "sha256": "a5437ab6624bb8530fd16502584dc0c3b78ee61342ec179fa5fc54ceae618fb9",
+      "bytes": 627
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "sha256": "c34c39d07c27c9046832e36df6d32989f8f5f9f5872f49e519bb1047165fda9b",
+      "bytes": 37792
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "sha256": "b8aa8cfae2f3cd55812decab20506086563dfca70291277e63b6af4e689e7279",
+      "bytes": 37917
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "sha256": "ea185a86de2c71297cf352b0262a86901e8736a4a712b591295b7ebc0900dcd1",
+      "bytes": 8161
+    },
+    {
+      "path": "solana/idl/token-gate.ts",
+      "sha256": "36fbd83984b29a04073d7ca0bc040dfc1e46b631cc98084d7fbd9157e60c6f5a",
+      "bytes": 8393
+    },
+    {
+      "path": "coremine/solana_reference.py",
+      "sha256": "b4f5c97a1dbf6f50b514d43df3ebbf094d0f15429ab71d13311988c0284632c2",
+      "bytes": 4760
+    },
+    {
+      "path": "docs/specs/perp-mining-vectors/vectors.json",
+      "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc",
+      "bytes": 207089
+    }
+  ],
+  "binary_and_legacy_inputs": [
+    {
+      "label": "raw current Gate",
+      "path": "/home/r/Projects/coremine-native-mint-pda-offline-build-20261017/solana/target/offline-elf/coremine_token_gate.so",
+      "sha256": "7f7060f8d81dcceeb42f95ed49ec7e44e2dd5684c0dcdbd1e4557d7314a741bc",
+      "bytes": 77928
+    },
+    {
+      "label": "raw current Mine",
+      "path": "/home/r/Projects/coremine-native-mint-pda-offline-build-20261017/solana/target/offline-elf/solana.so",
+      "sha256": "cf43def86ed234e9a81c48e048aafd37dd49b4bfd467158e7a4fc8b0be3ce2c1",
+      "bytes": 413128
+    },
+    {
+      "label": "stripped Gate",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/deploy/coremine_token_gate.so",
+      "sha256": "f8cc87c21594473e9a432f1f60ba2ec806cee4f6b1fec042f25720382bd9a0f3",
+      "bytes": 62120
+    },
+    {
+      "label": "stripped Mine",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/deploy/solana.so",
+      "sha256": "dd525afdf4dc4f1a1db52e06db08395c14c09e4c2815dcb877f3162cccceb7da",
+      "bytes": 372936
+    },
+    {
+      "label": "raw faulty initialization fixture",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/raw-fixtures/coremine_faulty_mine.so",
+      "sha256": "a2ea0c50a0de82a7754ff2eb92f0803cada4e63f9b1d6d25819f61df1c5d4014",
+      "bytes": 102512
+    },
+    {
+      "label": "stripped faulty initialization fixture",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/deploy/coremine_faulty_mine.so",
+      "sha256": "cd7fc04a38cc1a79cbd410d493766264be0d28b525691e8ee8ab1b16c809f46b",
+      "bytes": 81648
+    },
+    {
+      "label": "raw existing CPI proxy",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/raw-fixtures/coremine_advance_proxy.so",
+      "sha256": "db28d98b22cc9cbf453854095c3fee1600e51eb40062fd75213f73392777c585",
+      "bytes": 424512
+    },
+    {
+      "label": "stripped existing CPI proxy",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/deploy/coremine_advance_proxy.so",
+      "sha256": "6193b71bb02b2ec35037cd934d9209d4c3f3e2577535e27730b313d6d9294918",
+      "bytes": 385880
+    },
+    {
+      "label": "legacy ba87 Gate",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/legacy-ba87/coremine_token_gate.so",
+      "sha256": "f74280ff93ffaa37515734c615580349aa4315a0323f91e64e82cfe8be0f2d17",
+      "bytes": 61296
+    },
+    {
+      "label": "legacy ba87 Mine",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/legacy-ba87/solana.so",
+      "sha256": "bb8ccaf30f5888c0266d072e38cdd27df3a4bbb96934b17043e92021c14fb082",
+      "bytes": 372760
+    },
+    {
+      "label": "legacy actual generated IDL",
+      "path": "/home/r/Projects/coremine-native-mint-pda-local-validation-20261017/solana/target/legacy-ba87/coremine.json",
+      "sha256": "78e25e3f2e89e3ce8ae9e3f260c3362d065e1be0ebd17b6567f8a140ac5b2ce9",
+      "bytes": 37692
+    }
+  ],
+  "derivation": "Cached platform-tools1.57 llvm-objcopy --strip-all; original raw ELFs unchanged; actual fixture source compiled offline. No patches. commands.sh records exact operations.",
+  "stages": {
+    "strip-gate": {
+      "seconds": 0.005,
+      "exit": 0
+    },
+    "strip-mine": {
+      "seconds": 0.002,
+      "exit": 0
+    },
+    "fixture-faulty": {
+      "seconds": 14.687,
+      "exit": 0
+    },
+    "strip-faulty": {
+      "seconds": 0.002,
+      "exit": 0
+    },
+    "fixture-proxy": {
+      "seconds": 8.965,
+      "exit": 0
+    },
+    "strip-proxy": {
+      "seconds": 0.002,
+      "exit": 0
+    },
+    "local-suite": {
+      "seconds": 31.864,
+      "exit": 0
+    },
+    "legacy": {
+      "seconds": 14.931,
+      "exit": 0
+    },
+    "legacy-compiler-red": {
+      "seconds": 0.398,
+      "exit": 101
+    },
+    "creation": {
+      "seconds": 1.086,
+      "exit": 0
+    },
+    "final-native": {
+      "seconds": 15.45,
+      "exit": 0
+    }
+  },
+  "active_recorded_seconds": 87.392,
+  "active_phase_limit_seconds": 600,
+  "existing_gate": {
+    "loader_pass": 1,
+    "native_pass": 15,
+    "gate_pass": 4,
+    "verifier_pass": 5,
+    "original_diagnostic_ignored": 2,
+    "source": "84916e1"
+  },
+  "final_native_gate": {
+    "pass": 16,
+    "fail": 0,
+    "source": "c686eb7"
+  },
+  "compatibility": "Actual ba87/68f8 Gate-era initialization and immutable stored-address lifecycle only. Pre-Gate a134 layouts, upgrade authority/procedure, pending creation-wire migration and durable-client replay are unqualified.",
+  "artifacts": [
+    {
+      "path": "evidence/solana/mint-pda-local-validation/commands-initial.sh",
+      "sha256": "5895cd2ff7d3caf1bfa04dd3f47262d72a6c8302ac695b57d6c5870226bb9612",
+      "bytes": 2559
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/commands.sh",
+      "sha256": "f6a0d00381963b4e9ebe06c692d0c1ca8172b9eeb7033ef822cc0a7f2097e138",
+      "bytes": 2559
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/creation-command.sh",
+      "sha256": "13de6ac338e5f02851becb054485ad5be52c875272717504316e7b624a76befb",
+      "bytes": 924
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/creation.meta",
+      "sha256": "46032459064df9bb2c66adc51b4576df77d9d2d9bde63181d4edfc3a49a5b99c",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/creation.stderr",
+      "sha256": "7dbab53c663d7bcba5f587fe45df0e83729b1c49e8e271586b8006b49ac428db",
+      "bytes": 10199
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/creation.stdout",
+      "sha256": "a7b9ec10e5a4b5f4c0debfd26ff9372ba8930e340c332bc499b83ee945cd5df1",
+      "bytes": 1520
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/final-native-command.sh",
+      "sha256": "1edf6e912be28556af143f7cfbff42cd017222c7fccdc96dd6514bf6aa303bce",
+      "bytes": 868
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/final-native.meta",
+      "sha256": "b995e9499654a832987aa9588393c6aa93e886b2197ff6e8584781ffbcafb754",
+      "bytes": 30
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/final-native.stderr",
+      "sha256": "3a2af437f7782f20340c2482f0431a3235dd449006d625db96bb8a0023205ed4",
+      "bytes": 10199
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/final-native.stdout",
+      "sha256": "ef58afe3bdcda66e5b8affbc05b4fdce1098885d8e72ba2efc1edc83ba726c4c",
+      "bytes": 655039
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-faulty.meta",
+      "sha256": "043e782fb2c521d17696ffeae29faf4e3212aa54c2f0ffed77a5756ee751f1a3",
+      "bytes": 30
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-faulty.stderr",
+      "sha256": "f033d511bf79247cd157d1fbe4d9c775afba340643c9215ac69a8ff4169bc4bf",
+      "bytes": 11936
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-faulty.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-proxy.meta",
+      "sha256": "6233dc21f1fba89dcb89295b1e5e57b5250d0cb2234db20aa6eae86bc6b635c5",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-proxy.stderr",
+      "sha256": "644bda733e0268623b63d2fcce0b7f8d9079edd0b581ca2e5087affee60106c7",
+      "bytes": 9070
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/fixture-proxy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/initial-harness.stderr",
+      "sha256": "b2a88ad8e348a45829d4649f4bfcd95326fc9a1c20963caf3e2ade892513de90",
+      "bytes": 176
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/initial-harness.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-command.sh",
+      "sha256": "ddfabdca50b2da6dfc0679a64d0c08f395fbaeb6844baae926d1ab3585a5cc63",
+      "bytes": 915
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-compiler-red.meta",
+      "sha256": "c42bcbe8612494b9fcbcd6353f318eb07bf39e6ef59332191c972a010330eaab",
+      "bytes": 31
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-compiler-red.patch",
+      "sha256": "6342007a7c108b83a508eaf0e88006f71f976cdf0b89d20b1a558e35bd746037",
+      "bytes": 7902
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-compiler-red.stderr",
+      "sha256": "12d79713212dd8173df3b12128612c82227293243bf7b76a4bc17630a9ad97e6",
+      "bytes": 11508
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-compiler-red.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy-fixture-preparation.sh",
+      "sha256": "8141ab79f3b7a61767aa1d1b1af4bfc5a1c8326ec6a1855fd6212a28ea050478",
+      "bytes": 515
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy.meta",
+      "sha256": "3b7f2db75ac15b971740999644f148aa0576e7ebb8c9230d88af8307a7b83cf1",
+      "bytes": 30
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy.stderr",
+      "sha256": "3423d67a980eb734416f645fd1a579900e80fdb649a44044081fbc0cb31c9476",
+      "bytes": 10199
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/legacy.stdout",
+      "sha256": "d7103524e52ba9106ec1407bb124135ac926311bdd5775b26cd50e24c942662a",
+      "bytes": 284427
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/local-suite.meta",
+      "sha256": "41b396bb676cdfb282edf5fad211a5a2d089550d06474fdd6d809a329ae4a049",
+      "bytes": 30
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/local-suite.stderr",
+      "sha256": "745c086957fad7e73dd7eca4c7dcede63ff38de3dfce26a5eb71d9a5c87c30dc",
+      "bytes": 23876
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/local-suite.stdout",
+      "sha256": "197d167706e336027eaa4d88894a3fc8f2e12d7079e4aafbd40b18e4453f4bc4",
+      "bytes": 483937
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/outcome.md",
+      "sha256": "b6c78ebc7c0ef2034179224701e1a0195da2f6cc99ae400410c113ab019f6e7e",
+      "bytes": 1943
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/resources.json",
+      "sha256": "6377036adca71204b03935826d0666e24c50cb04bd267fcb175e808732f4d50b",
+      "bytes": 20416
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/runtime-inputs.json",
+      "sha256": "0015461bbb6a1aa074e27104a7247235c79ee2c011e3eb06964412aed856b8e7",
+      "bytes": 6538
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-faulty.meta",
+      "sha256": "de559e31d88a074bab71a6872e73925b689d012994b89bd9607d26442749d074",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-faulty.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-faulty.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-gate.meta",
+      "sha256": "d598b7be72aa37c0fc30b409447f55bf8eb2b5ed05b62f7d9b94d37fc700542c",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-gate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-gate.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-mine.meta",
+      "sha256": "de559e31d88a074bab71a6872e73925b689d012994b89bd9607d26442749d074",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-mine.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-mine.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-proxy.meta",
+      "sha256": "de559e31d88a074bab71a6872e73925b689d012994b89bd9607d26442749d074",
+      "bytes": 29
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-proxy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/strip-proxy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-creation-20261017.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-creation-20261017.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-final-native-20261017.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-final-native-20261017.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-legacy-20261017-second.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-legacy-20261017-second.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-legacy-20261017.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-legacy-20261017.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-local-validation-20261017-second.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/solana/mint-pda-local-validation/wrapper-coremine-mint-pda-local-validation-20261017-second.stdout",
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+      "bytes": 52
+    }
+  ],
+  "deferred": [
+    "Required independent affected Standards/funds Source/Data review; no self-clearance of P3.",
+    "Updated Kit creation/durable checkpoint/recovery integration execution.",
+    "Actual upgrade authority and release-version/migration policy; pre-Gate account layouts.",
+    "Live10s work/14s proof windows,95/104 transaction finality and network/scheduler throughput.",
+    "All prior full native/shared/public acceptance and original worker/window/provider holds."
+  ]
+}
