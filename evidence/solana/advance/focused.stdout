@@ -1,0 +1,16 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 2 tests
+{"native_transaction":{"compute_units":8023,"fee_lamports":10000,"loaded_account_bytes":435637,"packet_bytes":872,"stage":"create_currency","writable_accounts":["GtYHYdC6H2F5sSLuAnmbQyVpRR3G5UExwFaKSc4Lvz3L","HPQWxRVR1wkkLrcaWYsWSBde9QTaCXztBuwaPSskny8K","Fi3j7S4ZvEPur9RBhhsMzWXwU5PdnmtyUbHKBKFrLjVy"]}}
+test native_advance_skips_unusable_hash_and_replaces_only_genuinely_void_epoch ... FAILED
+{"native_transaction":{"compute_units":8023,"fee_lamports":10000,"loaded_account_bytes":435637,"packet_bytes":872,"stage":"create_currency","writable_accounts":["2ora8ucmpBhJqk2ZtcUjEunrW8xHANq2o38eh2ytmCyY","6d38EaqhWgqbdq7ocaQQRLmauKfr95RwN6eJRGAeGtox","5TjUpZZp4urg32pdyZ3wmRy25ELqFEhMJjo3zJ2FJChi"]}}
+test native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot ... FAILED
+
+failures:
+
+failures:
+    native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot
+    native_advance_skips_unusable_hash_and_replaces_only_genuinely_void_epoch
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.16s
+

@@ -1,0 +1,21 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 2 tests
+{"native_transaction":{"compute_units":8370,"fee_lamports":10000,"loaded_account_bytes":453189,"packet_bytes":872,"stage":"create_currency","writable_accounts":["EzSG9KqYee1Qy6qxaRHtX48ZWaNbQS5J9Ym6zUR961D1","Ea8dAgvjF7WXXKvC3widzbgHevRDEx3qjvq6bbhyszEL","5pQ3FKHiFnFZaaesUaujsaxqHmQpSBKpwXQ8p3esMuZe"]}}
+{"native_transaction":{"compute_units":8370,"fee_lamports":10000,"loaded_account_bytes":453189,"packet_bytes":872,"stage":"create_currency","writable_accounts":["8Vb14oBzLU6uiAVkhQNRzxAN6dyLfa7m3uKvE9zRbymS","9rvqutXJ2CqRRaJE8vnifiJcmUhHzHXHFZUqtk1EK4cP","6qGdH3Gm2G7ywVGz4f6YgzpnsAYGDWMRP1AWNMpd9RpR"]}}
+{"native_transaction":{"compute_units":16971,"fee_lamports":5000,"loaded_account_bytes":373860,"packet_bytes":352,"stage":"advance_epoch","writable_accounts":["EzSG9KqYee1Qy6qxaRHtX48ZWaNbQS5J9Ym6zUR961D1","5pQ3FKHiFnFZaaesUaujsaxqHmQpSBKpwXQ8p3esMuZe","CqfpnjkXyhaDScbUgP8q5KcHx4prwwn53Z6GWLtDmdka"]}}
+{"native_transaction":{"compute_units":15969,"fee_lamports":5000,"loaded_account_bytes":373860,"packet_bytes":352,"stage":"advance_epoch","writable_accounts":["8Vb14oBzLU6uiAVkhQNRzxAN6dyLfa7m3uKvE9zRbymS","6qGdH3Gm2G7ywVGz4f6YgzpnsAYGDWMRP1AWNMpd9RpR","D49WdJGSvFbFY78Wfs5Vm5efkobF11FcwbxDo8Mv2iHp"]}}
+{"native_transaction":{"compute_units":3516,"fee_lamports":5000,"loaded_account_bytes":374196,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["EzSG9KqYee1Qy6qxaRHtX48ZWaNbQS5J9Ym6zUR961D1","5pQ3FKHiFnFZaaesUaujsaxqHmQpSBKpwXQ8p3esMuZe","CqfpnjkXyhaDScbUgP8q5KcHx4prwwn53Z6GWLtDmdka","Fg4Ly4RXQhwav8M5nmBXKX14yvQexJa6LRy8ezLCz6V8"]}}
+{"native_transaction":{"compute_units":3866,"fee_lamports":5000,"loaded_account_bytes":374196,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8Vb14oBzLU6uiAVkhQNRzxAN6dyLfa7m3uKvE9zRbymS","6qGdH3Gm2G7ywVGz4f6YgzpnsAYGDWMRP1AWNMpd9RpR","6y3f4a6aRtLQnHZe8QGLv2fNbGkYqDSxXDvLmeBKsHVk","D49WdJGSvFbFY78Wfs5Vm5efkobF11FcwbxDo8Mv2iHp"]}}
+{"native_transaction":{"compute_units":11175,"fee_lamports":5000,"loaded_account_bytes":374196,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["EzSG9KqYee1Qy6qxaRHtX48ZWaNbQS5J9Ym6zUR961D1","5pQ3FKHiFnFZaaesUaujsaxqHmQpSBKpwXQ8p3esMuZe","CqfpnjkXyhaDScbUgP8q5KcHx4prwwn53Z6GWLtDmdka","Fg4Ly4RXQhwav8M5nmBXKX14yvQexJa6LRy8ezLCz6V8"]}}
+{"native_transaction":{"compute_units":24543,"fee_lamports":5000,"loaded_account_bytes":374196,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8Vb14oBzLU6uiAVkhQNRzxAN6dyLfa7m3uKvE9zRbymS","6qGdH3Gm2G7ywVGz4f6YgzpnsAYGDWMRP1AWNMpd9RpR","6y3f4a6aRtLQnHZe8QGLv2fNbGkYqDSxXDvLmeBKsHVk","D49WdJGSvFbFY78Wfs5Vm5efkobF11FcwbxDo8Mv2iHp"]}}
+test native_advance_skips_unusable_hash_and_replaces_only_genuinely_void_epoch ... ok
+test native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot ... FAILED
+
+failures:
+
+failures:
+    native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.18s
+

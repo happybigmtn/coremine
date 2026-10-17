@@ -1,0 +1,59 @@
+{
+  "source_commit": "4779429993183d16e3d6b1e1da5840dcfcab962d",
+  "base_commit": "8c66c27741f1ac8ee77e27a8e958c9304b84e96d",
+  "source_sha256": {
+    "CHANGELOG.md": "ad77ccd197e6a8ba998418609217f5db3cb9f4c61e61e5c9597a61ffad74b057",
+    "README.md": "65f057e76066fe31e9e378098669fc4915fba70eaef29949a6633621e16d4852",
+    "docs/native-advance-acceptance.md": "95774251966ec982bcd2dab67e45578f3651eb218e78665a212b1a12160efb65",
+    "docs/native-solana-client.md": "49921e8067bb6a4e0cf34951d8a04a35a86c45681945e6238dd86a0fae91a2f2",
+    "solana/idl/coremine.json": "431384e61bd3fa309b829b7ff3c8a08341027315f0d74d90e7c8bceb792fa221",
+    "solana/idl/coremine.ts": "dea184117168e8ac327c1d64ca8754692bfea3c47ef76a2bbe6c78fef321ae73",
+    "solana/programs/solana/src/instructions/advance.rs": "30a0c55b94e4664ebd8384e62d952154d795633912df050bd39db98c1a1101cf",
+    "solana/programs/solana/src/instructions/mod.rs": "8b1c75d78428c77859a09f4e1f2ec7c115112d648c84e4740c125e2a44c1f7da",
+    "solana/programs/solana/src/lib.rs": "f0df4cb876a4fd8511d9e98a7b904d5abbc6b442918bd10a9195676534f89dfa",
+    "solana/programs/solana/tests/native_lifecycle.rs": "f225b00204fe9c55ec108d9c0cc37165d24af21615d54c512f8e85e3e7278e3d"
+  },
+  "program_elf": {
+    "bytes": 353000,
+    "sha256": "8d257589b3e525763893d2fd195ef3ccf730d66b01400b04dd042e3db8c204d8"
+  },
+  "commands": {
+    "build": "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+    "focused": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_advance_ -- --nocapture",
+    "idl": "canonical test-slot -- anchor idl build -p solana --out idl/coremine.json --out-ts idl/coremine.ts -- --lib (cwd solana; generated comment path normalized)",
+    "gates": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle --test verifier_cost --test loader_acceptance --test native_client -- --nocapture",
+    "types": "npm --prefix solana run check"
+  },
+  "outcomes": {
+    "focused": "exit101 before handler: test instrumentation missing AdvanceEpoch discriminator; retained, not an arithmetic or stale-ELF assertion",
+    "runtime": "exit101:1PASS1FAIL; real2040 duplicate mutable alias when last-seeded equals latest",
+    "runtime-corrected": "exit0;2PASS after omitting redundant outer account and internally reusing typed CPI handle",
+    "idl/gates": "exit1 immediately: both canonical slots occupied, no underlying test launched",
+    "idl-green": "exit0 actual Anchor2.0.0-rc.2 generation",
+    "gates-green": "exit0:loader1PASS0.29s,two-tokenKit2PASS5.94s,native11PASS5.45s,originalverifier5PASS2originaldiagnosticIGNORED2.03s",
+    "types": "exit0"
+  },
+  "scope": "Standalone one-step start/seed/no-op/skip/early-void only; existing economic handlers remain unchanged, automatic all-entry advancement NOT implemented or accepted. Mapping includes every original and split proof/closure path. No live-window, scheduler throughput, full native/shared/public acceptance. Original failed evidence retained.",
+  "artifacts_sha256": {
+    "build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "build.stderr": "ed271f69ace7d73f9490682d0c8a37f338f3174edfb769c74e2d62fa2d73660d",
+    "build-corrected.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "build-corrected.stderr": "e4f075d120ca139c26a327ff4a230ed544be245798bb44979f83c490cb1a9249",
+    "focused.stdout": "349677eae5d5678e2e9fb71726209ba5ec6beb253f9600491a9fae09e0ef47f8",
+    "focused.stderr": "b598b26f290f764acb3ff5b746b786aa65d0bd0b56a9445bc42c616d11d0545d",
+    "runtime.stdout": "d70d2c9d698e381399953aec5f9ad05e1a2a7dd7fb501a5bbe643f6d7f8b6292",
+    "runtime.stderr": "e5a224fefbbb3512d3ca04f70ecffea0899e16352c9bed62cb790656c3c51ca6",
+    "runtime-corrected.stdout": "a6afde52e59389a22377fcdfb948ad6c4ef044106c6d2cc5187970373ff43eb2",
+    "runtime-corrected.stderr": "6438ab1a5f2a081f567c7618763e67cfd86d3796b113723e6c1c43221f7e644d",
+    "idl.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "idl.stderr": "bce36521df4d470fa1648d5c2960a45759377f5e2570cd1ce64a676ec1eb7dc9",
+    "gates.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gates.stderr": "bce36521df4d470fa1648d5c2960a45759377f5e2570cd1ce64a676ec1eb7dc9",
+    "idl-green.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "idl-green.stderr": "4704c787344d01aea84a52b35dbc23bc9413de4d22ea3919c223c054d1a38950",
+    "gates-green.stdout": "9588709bd3cfb775df8cade981cd658417fd0c3d2c1db78a7a3e21bd2167e84d",
+    "gates-green.stderr": "5680d155f6822acb5342a7a9e9c6c7bc580772b240f136eeb4451077ecfc1bcc",
+    "types.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "types.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

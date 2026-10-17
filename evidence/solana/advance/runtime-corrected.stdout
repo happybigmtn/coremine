@@ -1,0 +1,18 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 2 tests
+{"native_transaction":{"compute_units":8370,"fee_lamports":10000,"loaded_account_bytes":453965,"packet_bytes":872,"stage":"create_currency","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","HpGA3ECCv9U8gPona7Z3kQhTvwuRF9iAJrpyozHJyiTE","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+{"native_transaction":{"compute_units":8370,"fee_lamports":10000,"loaded_account_bytes":453965,"packet_bytes":872,"stage":"create_currency","writable_accounts":["39RZspSEoXAo5HjUKE9LdvUtnwA7fy5Y3JKZ1mibwcDX","DxdygCyEe2voQbNBiGEuQ4VcghrkS6KEp8qgeFEWpRJp","EL5LBhjnJXe6hKKT8sUHr9Qxz8HCXYDYaa8FQp1mEM9Z"]}}
+{"native_transaction":{"compute_units":16642,"fee_lamports":5000,"loaded_account_bytes":374636,"packet_bytes":352,"stage":"advance_epoch","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","4VbuVFi6muo279yZiVPczJXDyygzDsJbbn5DZU6xYdFe","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+{"native_transaction":{"compute_units":15974,"fee_lamports":5000,"loaded_account_bytes":374636,"packet_bytes":352,"stage":"advance_epoch","writable_accounts":["39RZspSEoXAo5HjUKE9LdvUtnwA7fy5Y3JKZ1mibwcDX","9hyLznfrbmq3inXSmvKQewBXq137yRg2JtZx7sj1g6Wk","EL5LBhjnJXe6hKKT8sUHr9Qxz8HCXYDYaa8FQp1mEM9Z"]}}
+{"native_transaction":{"compute_units":3508,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","4VbuVFi6muo279yZiVPczJXDyygzDsJbbn5DZU6xYdFe","7AnZdi4V4dFsbNzErFsnPpapog7tSjEFkPFckK7ikY8m","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+{"native_transaction":{"compute_units":3858,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["39RZspSEoXAo5HjUKE9LdvUtnwA7fy5Y3JKZ1mibwcDX","9hyLznfrbmq3inXSmvKQewBXq137yRg2JtZx7sj1g6Wk","DqxUsPtq5jtTxNAoD5qb6Pg14x6FDA9RzCqmJhoXjKwn","EL5LBhjnJXe6hKKT8sUHr9Qxz8HCXYDYaa8FQp1mEM9Z"]}}
+{"native_transaction":{"compute_units":11167,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","4VbuVFi6muo279yZiVPczJXDyygzDsJbbn5DZU6xYdFe","7AnZdi4V4dFsbNzErFsnPpapog7tSjEFkPFckK7ikY8m","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+{"native_transaction":{"compute_units":24212,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["39RZspSEoXAo5HjUKE9LdvUtnwA7fy5Y3JKZ1mibwcDX","9hyLznfrbmq3inXSmvKQewBXq137yRg2JtZx7sj1g6Wk","DqxUsPtq5jtTxNAoD5qb6Pg14x6FDA9RzCqmJhoXjKwn","EL5LBhjnJXe6hKKT8sUHr9Qxz8HCXYDYaa8FQp1mEM9Z"]}}
+test native_advance_skips_unusable_hash_and_replaces_only_genuinely_void_epoch ... ok
+{"native_transaction":{"compute_units":3483,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","4VbuVFi6muo279yZiVPczJXDyygzDsJbbn5DZU6xYdFe","7AnZdi4V4dFsbNzErFsnPpapog7tSjEFkPFckK7ikY8m","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+{"native_transaction":{"compute_units":16478,"fee_lamports":5000,"loaded_account_bytes":374972,"packet_bytes":384,"stage":"advance_epoch","writable_accounts":["8G1LNeSAjySbZXxrmF27ubkDbGFSAqRKond4fEtdcE6P","4VbuVFi6muo279yZiVPczJXDyygzDsJbbn5DZU6xYdFe","7AnZdi4V4dFsbNzErFsnPpapog7tSjEFkPFckK7ikY8m","G4z7wLcpNdFyz7CsUgd1q468v8p7AHj5fh4khp4KTWkL"]}}
+test native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.19s
+
