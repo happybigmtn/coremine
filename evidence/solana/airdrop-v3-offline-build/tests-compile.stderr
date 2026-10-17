@@ -1,0 +1,550 @@
+   Compiling libc v0.2.191
+   Compiling getrandom v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling getrandom v0.4.3
+   Compiling num_cpus v1.17.0
+   Compiling rand v0.10.3
+   Compiling rand_core v0.9.5
+   Compiling ahash v0.8.12
+   Compiling rand_core v0.6.4
+   Compiling threadpool v1.8.1
+   Compiling rand_chacha v0.9.0
+   Compiling crypto-common v0.1.7
+   Compiling rand_chacha v0.3.1
+   Compiling rand_xorshift v0.3.0
+   Compiling merlin v3.0.0
+   Compiling ff v0.13.1
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling rand v0.9.5
+   Compiling rand v0.8.8
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling curve25519-dalek v4.1.3
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling hmac v0.12.1
+   Compiling pbkdf2 v0.11.0
+   Compiling solana-ed25519 v0.2.4
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-seed-phrase v3.0.0
+   Compiling sha3 v0.10.9
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling hashbrown v0.13.2
+   Compiling solana-svm-type-overrides v4.3.2
+   Compiling blst v0.3.17
+   Compiling crypto-bigint v0.5.5
+   Compiling solana-sbpf v0.23.0
+   Compiling group v0.13.0
+   Compiling aes-gcm-siv v0.11.1
+   Compiling ark-std v0.5.0
+   Compiling ark-std v0.4.0
+   Compiling pairing v0.23.0
+   Compiling solana-address v2.7.0
+   Compiling ark-serialize v0.5.0
+   Compiling ark-serialize v0.4.2
+   Compiling solana-pubkey v4.3.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-signature v3.5.2
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-instruction v3.5.1
+   Compiling solana-clock v4.0.0
+   Compiling solana-signer v3.0.1
+   Compiling solana-epoch-schedule v3.3.0
+   Compiling solana-clock v3.2.1
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-rent v4.4.0
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-message v4.6.0
+   Compiling solana-instructions-sysvar v4.0.0
+   Compiling solana-address v1.1.0
+   Compiling solana-stable-layout v3.0.1
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-loader-v3-interface v7.0.0
+   Compiling solana-sysvar v4.2.0
+   Compiling solana-svm-timings v4.3.2
+   Compiling ark-ff v0.5.0
+   Compiling ark-ff v0.4.2
+   Compiling solana-account-view v2.1.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling solana-account v4.7.0
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-keypair v3.1.2
+   Compiling solana-zk-sdk v4.0.0
+   Compiling solana-transaction v4.3.0
+   Compiling solana-svm-callback v4.3.2
+   Compiling agave-feature-set v4.3.2
+   Compiling elliptic-curve v0.13.8
+   Compiling solana-svm-transaction v5.0.0
+   Compiling solana-packet v4.3.0
+   Compiling blstrs v0.7.1
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-transaction-context v4.3.2
+   Compiling solana-program-runtime v4.3.2
+   Compiling spl-discriminator v0.5.2
+   Compiling rfc6979 v0.4.0
+   Compiling spl-type-length-value v0.9.1
+   Compiling ecdsa v0.16.9
+   Compiling pinocchio v0.11.2
+   Compiling solana-instructions-sysvar v3.0.1
+   Compiling solana-curve25519 v3.1.14
+   Compiling k256 v0.13.4
+   Compiling pinocchio-system v0.6.1
+   Compiling spl-token-group-interface v0.7.2
+   Compiling solana-bls12-381-syscall v0.1.1
+   Compiling solana-secp256k1-recover v3.3.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-zk-elgamal-proof-interface v0.1.3
+   Compiling solana-nonce v3.3.0
+   Compiling solana-curve25519 v4.0.1
+   Compiling libsecp256k1 v0.7.2
+   Compiling solana-sha512-hasher v1.0.1
+   Compiling hkdf v0.12.4
+   Compiling solana-zk-sdk v7.0.1
+   Compiling solana-nonce-account v4.3.0
+   Compiling solana-compute-budget v4.3.2
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling solana-bls-signatures v3.4.0
+   Compiling solana-builtins-default-costs v4.3.2
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling pinocchio-token v0.6.0
+   Compiling spl-pod v0.7.4
+   Compiling ark-poly v0.5.0
+   Compiling ark-poly v0.4.2
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-confidential-transfer-proof-generation v0.5.1
+   Compiling solana-vote-interface v6.1.0
+   Compiling spl-token-interface v2.0.0
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling solana-compute-budget-interface v3.1.0
+   Compiling solana-compute-budget-instruction v4.3.2
+   Compiling ark-ec v0.4.2
+   Compiling ark-ec v0.5.0
+   Compiling solana-zk-elgamal-proof-program v4.3.2
+   Compiling solana-system-program v4.3.2
+   Compiling solana-zk-token-proof-program v4.3.2
+   Compiling solana-compute-budget-program v4.3.2
+   Compiling agave-transaction-view v6.1.0
+   Compiling agave-reserved-account-keys v4.3.2
+   Compiling solana-fee v4.3.2
+   Compiling solana-feature-gate-interface v4.0.0
+   Compiling anchor-spl v2.0.0-rc.2
+   Compiling solana-runtime-transaction v4.3.2
+   Compiling solana-loader-v3-interface v8.1.1
+   Compiling solana-loader-v4-interface v3.1.0
+   Compiling solana-address-lookup-table-interface v3.2.0
+   Compiling solana-vote-program v4.3.2
+   Compiling ark-bn254 v0.4.0
+   Compiling ark-bn254 v0.5.0
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-airdrop-offline-build-20261017/solana/programs/token-gate)
+   Compiling light-poseidon v0.2.0
+   Compiling light-poseidon v0.4.1
+   Compiling solana-bn254 v3.2.1
+warning: unused variable: `founder`
+   --> programs/token-gate/src/instructions.rs:165:15
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `identity`
+   --> programs/token-gate/src/instructions.rs:165:33
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+   --> programs/token-gate/src/instructions.rs:165:52
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: unused variable: `recipient_address`
+   --> programs/token-gate/src/airdrop.rs:128:15
+    |
+128 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `recipient_address`
+  --> programs/token-gate/src/staged_airdrop.rs:94:15
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `amount`
+  --> programs/token-gate/src/staged_airdrop.rs:94:41
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_amount`
+
+warning: unused variable: `position`
+  --> programs/token-gate/src/staged_airdrop.rs:94:52
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_position`
+
+warning: unused variable: `depth`
+  --> programs/token-gate/src/staged_airdrop.rs:94:65
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_depth`
+
+warning: unused variable: `transcript`
+  --> programs/token-gate/src/staged_airdrop.rs:94:74
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                          ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `founder`
+  --> programs/token-gate/src/lib.rs:34:9
+   |
+34 |         founder: Address,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+
+warning: unused variable: `identity`
+  --> programs/token-gate/src/lib.rs:35:9
+   |
+35 |         identity: [u8; 32],
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+  --> programs/token-gate/src/lib.rs:36:9
+   |
+36 |         genesis: [u8; 32],
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+   Compiling solana-poseidon v4.0.0
+warning: `coremine-token-gate` (lib) generated 12 warnings (run `cargo fix --lib -p coremine-token-gate` to apply 12 suggestions)
+   Compiling coremine-faulty-mine v0.1.0 (/home/r/Projects/coremine-native-airdrop-offline-build-20261017/solana/test-programs/faulty-mine)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-airdrop-offline-build-20261017/solana/programs/solana)
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:13:1
+   |
+13 | #[account]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `account` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the attribute macro `account` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qurt`, `redox`, `rtems`, `solaris`, and `solid_asp3` and 14 more
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:123:10
+    |
+123 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:142:10
+    |
+142 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+   Compiling solana-syscalls v4.3.2
+warning: unused variable: `identity`
+   --> test-programs/faulty-mine/src/lib.rs:124:15
+    |
+124 | #[instruction(identity: [u8;32])]
+    |               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `coremine-faulty-mine` (lib) generated 7 warnings (run `cargo fix --lib -p coremine-faulty-mine` to apply 1 suggestion)
+   Compiling solana-bpf-loader-program v4.3.2
+warning: unused variable: `parameters`
+   --> programs/solana/src/instructions/native.rs:184:15
+    |
+184 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:415:15
+    |
+415 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:441:15
+    |
+441 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:829:15
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:829:35
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:829:54
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+   Compiling solana-builtins v4.3.2
+warning: unused variable: `recipient_address`
+   --> programs/solana/src/instructions/airdrop.rs:107:15
+    |
+107 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+   Compiling litesvm v0.18.0
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:240:15
+    |
+240 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+   Compiling anchor-v2-testing v0.1.0 (https://github.com/otter-sec/anchor?tag=v2.0.0-rc.2#a2066021)
+warning: `solana` (lib) generated 8 warnings (run `cargo fix --lib -p solana` to apply 8 suggestions)
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+  --> programs/solana/tests/native_client.rs:43:9
+   |
+43 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+  --> programs/solana/tests/native_client.rs:48:9
+   |
+48 |         include_bytes!("../../../target/deploy/solana.so"),
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:118:13
+    |
+118 |             include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:123:13
+    |
+123 |             include_bytes!("../../../target/deploy/solana.so"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_faulty_mine.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/token_gate.rs:123:9
+    |
+123 |         include_bytes!("../../../target/deploy/coremine_faulty_mine.so"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/token_gate.rs:128:9
+    |
+128 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+  --> programs/solana/tests/native_airdrop.rs:76:34
+   |
+76 |     svm.add_program(solana::id(),include_bytes!("../../../target/deploy/solana.so")).unwrap();
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+  --> programs/solana/tests/native_airdrop.rs:77:30
+   |
+77 |     svm.add_program(gate::ID,include_bytes!("../../../target/deploy/coremine_token_gate.so")).unwrap();
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:211:9
+    |
+211 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:216:9
+    |
+216 |         include_bytes!("../../../target/deploy/solana.so"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/token_gate.rs:453:9
+    |
+453 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/legacy-ba87/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:758:13
+    |
+758 |             include_bytes!("../../../target/legacy-ba87/coremine_token_gate.so").as_slice()
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:760:13
+    |
+760 |             include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice()
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/legacy-ba87/solana.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:767:13
+    |
+767 |             include_bytes!("../../../target/legacy-ba87/solana.so").as_slice()
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:769:13
+    |
+769 |             include_bytes!("../../../target/deploy/solana.so").as_slice()
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/legacy-ba87/coremine.json`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:790:34
+    |
+790 |             serde_json::from_str(include_str!("../../../target/legacy-ba87/coremine.json"))
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:821:13
+    |
+821 |             include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+   --> programs/solana/tests/native_lifecycle.rs:826:13
+    |
+826 |             include_bytes!("../../../target/deploy/solana.so"),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1330:9
+     |
+1330 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1335:9
+     |
+1335 |         include_bytes!("../../../target/deploy/solana.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1455:9
+     |
+1455 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1460:9
+     |
+1460 |         include_bytes!("../../../target/deploy/solana.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_token_gate.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1524:9
+     |
+1524 |         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/solana.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:1529:9
+     |
+1529 |         include_bytes!("../../../target/deploy/solana.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `programs/solana/tests/../../../target/deploy/coremine_advance_proxy.so`: No such file or directory (os error 2)
+    --> programs/solana/tests/native_lifecycle.rs:2020:9
+     |
+2020 |         include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `solana` (test "native_client") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `solana` (test "token_gate") due to 3 previous errors
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_lifecycle.rs:405:32
+    |
+405 |             .filter(|(i, _)| m.is_maybe_writable(*i, None))
+    |                                ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_airdrop.rs:496:38
+    |
+496 |                     assert!(!message.is_maybe_writable(index,None));
+    |                                      ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+    --> programs/solana/tests/native_lifecycle.rs:1922:22
+     |
+1922 |             !message.is_maybe_writable(position, None),
+     |                      ^^^^^^^^^^^^^^^^^
+
+warning: `solana` (test "native_airdrop") generated 1 warning
+error: could not compile `solana` (test "native_airdrop") due to 2 previous errors; 1 warning emitted
+warning: `solana` (test "native_lifecycle") generated 2 warnings
+error: could not compile `solana` (test "native_lifecycle") due to 18 previous errors; 2 warnings emitted

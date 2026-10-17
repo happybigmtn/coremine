@@ -1,0 +1,70 @@
+{
+  "coremine": {
+    "instructions": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "claim_native_airdrop",
+        "claim_native_airdrop_staged",
+        "create_currency_v3"
+      ]
+    },
+    "accounts": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "NativeAirdropProofV3",
+        "NativeAirdropV3"
+      ]
+    },
+    "types": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "NativeAirdropProofV3",
+        "NativeAirdropV3"
+      ]
+    },
+    "errors": {
+      "existing_entries_byte_value_identical": true,
+      "added": []
+    }
+  },
+  "token-gate": {
+    "instructions": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "append_airdrop_proof_v3",
+        "begin_airdrop_proof_v3",
+        "claim_airdrop_v3",
+        "claim_staged_airdrop_v3",
+        "close_airdrop_proof_v3",
+        "initialize_airdrop_v3"
+      ]
+    },
+    "accounts": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "NativeAirdropClaimV3",
+        "NativeAirdropProofV3",
+        "NativeAirdropV3"
+      ]
+    },
+    "types": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "NativeAirdropClaimV3",
+        "NativeAirdropProofV3",
+        "NativeAirdropV3"
+      ]
+    },
+    "errors": {
+      "existing_entries_byte_value_identical": true,
+      "added": [
+        "AirdropAlreadyClaimed",
+        "AirdropClosed",
+        "AirdropNotEntitled",
+        "AirdropProofChunk",
+        "AirdropProofIncomplete",
+        "AirdropProofSequence"
+      ]
+    }
+  }
+}
