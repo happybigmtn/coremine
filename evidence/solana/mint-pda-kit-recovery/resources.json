@@ -1,0 +1,34 @@
+{
+  "actual_transaction_rows": 208,
+  "grouping": "first writable static account is the transaction fee payer; each bank has its own synthetic payer",
+  "banks": [
+    {
+      "synthetic_payer": "DPKDvuoN9QH6WfW5mHHnPYpeVrfAMK6vXbxCpLkUFkJg",
+      "committed_transactions": 104,
+      "indices": {
+        "first": 1,
+        "last": 104
+      },
+      "total_execution_units": 87191586,
+      "peak_execution_units": 1242176,
+      "max_packet_bytes": 836,
+      "max_loaded_account_bytes": 663800,
+      "total_fee_lamports": 520000,
+      "scope": "One finite synthetic IPC/SVM bank; not live latency or scheduler throughput"
+    },
+    {
+      "synthetic_payer": "39MLALWzmhinTvCFw6BY2xXpzMEc9jhFvVBACJFkoU7X",
+      "committed_transactions": 104,
+      "indices": {
+        "first": 1,
+        "last": 104
+      },
+      "total_execution_units": 86564020,
+      "peak_execution_units": 1183244,
+      "max_packet_bytes": 836,
+      "max_loaded_account_bytes": 1179424,
+      "total_fee_lamports": 520000,
+      "scope": "One finite synthetic IPC/SVM bank; not live latency or scheduler throughput"
+    }
+  ]
+}

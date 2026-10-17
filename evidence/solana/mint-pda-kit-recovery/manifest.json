@@ -1,0 +1,192 @@
+{
+  "baseline": "f14016ca5e73c753684420bdb27e5413f645cf27",
+  "scope": "Exactly two existing finite owned-local IPC/LiteSVM Kit tests; no external/live worker, network/listener, real wallet/funds or public deployment.",
+  "source_corrections": [],
+  "source_unchanged_from_baseline": true,
+  "source": [
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 11571,
+      "sha256": "c8c62868b407461dc85edfa2263e9489f50f765c7e5f3eea9fc1e867102374d7"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 11835,
+      "sha256": "05e790fea4962a33bbb79632b0dae55ce559b3d040651d6ba090b350aeff2088"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 22844,
+      "sha256": "4dd862a5f21a183f87f942526d256956c9a41fcad766bdc14d971abfade469ef"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 6211,
+      "sha256": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 8014,
+      "sha256": "1a1f3acd8277aac25d0dc557c6dbfde511ea5822ddf9e5b28150c92981694980"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 3764,
+      "sha256": "7a05b83adafc8e31e6a10603b38d578bbde16dc7713e24ab707fed682f7887aa"
+    },
+    {
+      "path": "solana/client/mint-v2.ts",
+      "bytes": 731,
+      "sha256": "964608a4b92e1c023319c21b857f539031efd73f843c62fcdf2a927d039be060"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 37792,
+      "sha256": "c34c39d07c27c9046832e36df6d32989f8f5f9f5872f49e519bb1047165fda9b"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 37917,
+      "sha256": "b8aa8cfae2f3cd55812decab20506086563dfca70291277e63b6af4e689e7279"
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "bytes": 8161,
+      "sha256": "ea185a86de2c71297cf352b0262a86901e8736a4a712b591295b7ebc0900dcd1"
+    },
+    {
+      "path": "solana/idl/token-gate.ts",
+      "bytes": 8393,
+      "sha256": "36fbd83984b29a04073d7ca0bc040dfc1e46b631cc98084d7fbd9157e60c6f5a"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 113852,
+      "sha256": "f285ec9e90f7560af8c30882b8df33e31e977832301eba95e889fae72e9b1fd9"
+    },
+    {
+      "path": "solana/Cargo.toml",
+      "bytes": 439,
+      "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be"
+    },
+    {
+      "path": "solana/programs/solana/Cargo.toml",
+      "bytes": 2085,
+      "sha256": "aeb27c72040f6689b3b1f492603b1ff6355b7ca6ed241a3efe2b506252e29521"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 79297,
+      "sha256": "6844c455c436ac3b065f8adb6c95ec65e72d44f0756ca31c29236902bd01d692"
+    },
+    {
+      "path": "perp_miner/Makefile",
+      "bytes": 515,
+      "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+    },
+    {
+      "path": "docs/specs/perp-mining-vectors/vectors.json",
+      "bytes": 207089,
+      "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 372936,
+      "sha256": "dd525afdf4dc4f1a1db52e06db08395c14c09e4c2815dcb877f3162cccceb7da"
+    },
+    {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 62120,
+      "sha256": "f8cc87c21594473e9a432f1f60ba2ec806cee4f6b1fec042f25720382bd9a0f3"
+    },
+    {
+      "path": "perp_miner/build/perp-miner",
+      "bytes": 71568,
+      "sha256": "d1c74afe41ae1bc0e261ae4d4b1a1f51a51040fbfe9cde65883bb3e1a42e52cf"
+    }
+  ],
+  "runtime": "Pinned unchanged Cargo.lock: Anchor2.0.0-rc.2, anchor-v2-testing a2066021, LiteSVM0.18.0, Agave4.3.2; runtime-inputs.json in retained prior local-phase packet.",
+  "result": {
+    "exit": 0,
+    "tests_passed": 2,
+    "tests_failed": 0,
+    "runtime_test_seconds": 7.1,
+    "active_command_seconds": 10.01,
+    "phase_limit_seconds": 600,
+    "transactions": 208,
+    "transactions_per_test": 104,
+    "finite_phases_each": 7,
+    "lost_committed_response_each": 1,
+    "source_corrections": 0
+  },
+  "artifacts": [
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/command.sh",
+      "bytes": 868,
+      "sha256": "1d031afb31c789a08fb0029006ecac8d7201e8bc6301af4ce3cbd2a4a5d10ce8"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/outcome.md",
+      "bytes": 1790,
+      "sha256": "8e3b27549c61e4999a3e1d2b497a3fe70baf542075389d259a201026dd6978fa"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/preparation.sh",
+      "bytes": 625,
+      "sha256": "1e96798497d502058ab42485de311882dd59dd401d6f449e272061c9d3b8744b"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/resources.json",
+      "bytes": 1116,
+      "sha256": "c2b283b7aa626a0b46f4cb0c9acc8259bdef0c5d3ad481e39fabad3189582d71"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/tests.meta",
+      "bytes": 30,
+      "sha256": "6aa98731c0eaaa468e8eabfb90cfa3f01e34583fc0fb174910453e3bd073afff"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/tests.stderr",
+      "bytes": 9706,
+      "sha256": "ad3e415fab11d6a8cfdf37b60613580f4bf0e5e3f77d39aba358967bcbcf214c"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/tests.stdout",
+      "bytes": 56508,
+      "sha256": "9327edc8fcb805ce3fc53c383a7474150543fd3e327782f8b59e65f68d2e465f"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/tool-versions.json",
+      "bytes": 767,
+      "sha256": "173bfd6dcc752d9d5ed8742550d9d8418e41b7ed9e109afdac8ecf250bce7159"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/mint-pda-kit-recovery/wrapper.stdout",
+      "bytes": 58,
+      "sha256": "bdeb781a1ce56db0353a7d588df02842e72c7ec935802e8b1a9d9aa194821e18"
+    }
+  ],
+  "deferred": [
+    "Independent affected original Standards and funds Source/Data reviews.",
+    "Pre-Gate a134 accounts, pending-v1 creation-wire migration and public upgrade procedures.",
+    "Live10s/14s and network/scheduler throughput; no continuous/external worker resumption.",
+    "Full native/shared/public acceptance and original provider holds."
+  ]
+}
