@@ -226,18 +226,24 @@ export class NativeMiningClient {
     let result;
     try {
       result = await tx.submit(action, instruction, check);
-    } catch (failure) {
+    } catch (thrownObject) {
+      // In JS it is possible to throw anything. Preserve actual Errors and
+      // normalize programmer/RPC mistakes before exposing this API refusal.
+      const error =
+        thrownObject instanceof Error
+          ? thrownObject
+          : new Error(`Non-Error thrown: ${String(thrownObject)}`);
       const advanceError = idl.errors.find(
         (entry) => entry.name === "EpochAdvanceRequired",
       );
       // The two compute-budget instructions precede the check at index 2.
       // Only that exact unsigned-check refusal permits rebuilding a new probe.
       if (
-        !(failure instanceof SimulationRefused) ||
+        !(error instanceof SimulationRefused) ||
         !advanceError ||
-        !failure.instructionCustomError(2, advanceError.code)
+        !error.instructionCustomError(2, advanceError.code)
       )
-        throw failure;
+        throw error;
       const last =
         config.lastSeededEpoch === 0n ||
         config.lastSeededEpoch === config.latestEpoch
