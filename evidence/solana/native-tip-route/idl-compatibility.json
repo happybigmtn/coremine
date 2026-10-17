@@ -1,0 +1,63 @@
+{
+  "coremine": {
+    "instructions": {
+      "existing_entries_identical": true,
+      "added": [
+        "admit_native_tip",
+        "close_native_tip",
+        "collect_native_tip"
+      ]
+    },
+    "accounts": {
+      "existing_entries_identical": true,
+      "added": [
+        "NativeTip"
+      ]
+    },
+    "types": {
+      "existing_entries_identical": true,
+      "added": [
+        "NativeTip",
+        "NativeTipCollected",
+        "NativeTipVerified"
+      ]
+    },
+    "errors": {
+      "existing_entries_identical": true,
+      "added": [
+        "InvalidTipRoute",
+        "TipAboveMaximum",
+        "TipNotAuthorized"
+      ]
+    },
+    "events": {
+      "existing_entries_identical": true,
+      "added": [
+        "NativeTipCollected",
+        "NativeTipVerified"
+      ]
+    }
+  },
+  "token-gate": {
+    "instructions": {
+      "existing_entries_identical": true,
+      "added": []
+    },
+    "accounts": {
+      "existing_entries_identical": true,
+      "added": []
+    },
+    "types": {
+      "existing_entries_identical": true,
+      "added": []
+    },
+    "errors": {
+      "existing_entries_identical": true,
+      "added": []
+    },
+    "events": {
+      "existing_entries_identical": true,
+      "added": []
+    }
+  }
+}

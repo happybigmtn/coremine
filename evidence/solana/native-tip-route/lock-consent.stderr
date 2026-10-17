@@ -1,0 +1,14 @@
+error: failed to select a version for `solana-signature`.
+    ... required by package `solana-secp256k1-program v3.1.0`
+    ... which satisfies dependency `solana-secp256k1-program = "^3.0.1"` of package `agave-precompiles v4.3.2`
+    ... which satisfies dependency `agave-precompiles = "^4.3.0"` of package `litesvm v0.18.0`
+    ... which satisfies dependency `litesvm = "=0.18.0"` of package `solana v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/solana)`
+versions that meet the requirements `^3.6.0` are: 3.6.0
+
+all possible versions conflict with previously selected packages
+
+  previously selected package `solana-signature v3.5.2`
+    ... which satisfies dependency `solana-signature = "~3.5.2"` of package `litesvm v0.18.0`
+    ... which satisfies dependency `litesvm = "=0.18.0"` of package `solana v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/solana)`
+
+failed to select a version for `solana-signature` which could resolve this conflict

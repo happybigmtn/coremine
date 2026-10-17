@@ -1,0 +1,28 @@
+[
+  {
+    "raw": {
+      "path": "solana/target/offline-elf/solana.so",
+      "bytes": 557920,
+      "sha256": "6466fc51e5969c5bb1967bb1d03d1ce586b5b396dd0bb658a13e55589c9284b5"
+    },
+    "stripped": {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 498576,
+      "sha256": "8c051c9856630de89caa06498273888ea7807ea974863acf3a1c67787e4a7a18"
+    },
+    "allocated_sections_exact": true
+  },
+  {
+    "raw": {
+      "path": "solana/target/offline-elf/coremine_token_gate.so",
+      "bytes": 146352,
+      "sha256": "77bfc82b219167c215633aeedd3905defa307bc816e4aca8d59fc2524f02f2c0"
+    },
+    "stripped": {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    },
+    "allocated_sections_exact": true
+  }
+]

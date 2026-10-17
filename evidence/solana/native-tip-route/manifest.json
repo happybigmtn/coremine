@@ -1,0 +1,1228 @@
+{
+  "scope": "Native recipient-authorized tip/routing; owned-local offline only",
+  "baseline": "a19b7da8fe68692a63d6fcc85ef58ee1d0387b07",
+  "source_commit": "8a29030e95390193409a3a976a4a4a5b953b4783",
+  "source_paths": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3463,
+      "sha256": "5ddbd8dc4d4e8bf9cd725d6fd3f69e8c001d98f193042d8b2f1b128d1cdbbd83"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5760,
+      "sha256": "297d62a06975496c51cbd5b963f066887b809d644196a90dd6790f4b9cdd3b1b"
+    },
+    {
+      "path": "docs/native-advance-acceptance.md",
+      "bytes": 5124,
+      "sha256": "f3d906ac429a0564058963731d5a2d9d94e09fe6ccdcb034919904130e5b9192"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 12037,
+      "sha256": "f98b320c9ade17a49d5a690f01491c67c82aa7258e2a775bb816d13268f62d12"
+    },
+    {
+      "path": "docs/native-tip-routing.md",
+      "bytes": 6530,
+      "sha256": "825dc3378ff0aa5ba8f474f5b9ab80fff5d730c21813fabeb322ecb4123bd240"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    {
+      "path": "solana/client/tip-v1.ts",
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 54566,
+      "sha256": "71877a071de6be08077bab0e94d961bae25fdc085825be3f50b6f59c3489bd7f"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 54646,
+      "sha256": "aff5c2dd84dff7a307fd05f83703478d7fa4fe8614f164be087eeaefa025ee80"
+    },
+    {
+      "path": "solana/programs/solana/Cargo.toml",
+      "bytes": 2335,
+      "sha256": "58c2069596fa859dca346e8365fec71d4891e61ca168361a2d654a4a3d21e899"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/mod.rs",
+      "bytes": 92,
+      "sha256": "2d3004e141cf6710b69f79efd146e08d0ac36ddb6120f16d318b23cc41d8af77"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/tip.rs",
+      "bytes": 15844,
+      "sha256": "f5e257477b36942e5b12dc0a89ecfe29fb51954dbb65e655e6630a06b9b0e01b"
+    },
+    {
+      "path": "solana/programs/solana/src/lib.rs",
+      "bytes": 10523,
+      "sha256": "94b40df698fb9e90e823a7726e205b5afc1e515df807ec31af5c1c2cde392830"
+    },
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "bytes": 2828,
+      "sha256": "9d2470839b706d59b41018e623850e5e5fa2b4ca0906bc0b4ee569ad3023e1ea"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_lifecycle.rs",
+      "bytes": 103016,
+      "sha256": "b9b514579563424450ab7b02924c89f3014df88bdd7bd088af706891153bfb8b"
+    },
+    {
+      "path": "solana/tests/tip-v1.test.ts",
+      "bytes": 6036,
+      "sha256": "7cd20287aaf765608f9aff106a847c93f7252c1c2217537801270fa65d753724"
+    }
+  ],
+  "unchanged_inputs": [
+    {
+      "path": "solana/programs/solana/src/software.rs",
+      "bytes": 10837,
+      "sha256": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/airdrop.rs",
+      "bytes": 10726,
+      "sha256": "e598a8600281bc5a0074fa83af1bc73cb9679b7f0a3af21c167d73b4847df950"
+    },
+    {
+      "path": "solana/programs/token-gate/src/lib.rs",
+      "bytes": 3155,
+      "sha256": "b0fd575f57ce54b50c8dce1909fd4904654fbaf18b9ea5bc3e083b383eabf312"
+    },
+    {
+      "path": "solana/programs/token-gate/src/state.rs",
+      "bytes": 1892,
+      "sha256": "5392a813ba5af2b8b77ee5aa105d1634e0bf66990eb06b7a7d39bccd9df1abcc"
+    },
+    {
+      "path": "solana/programs/token-gate/src/instructions.rs",
+      "bytes": 7803,
+      "sha256": "9826eb52fb0c735e37b630b5faeb1e0b902fea2f60bf004c211d31786c19dce2"
+    },
+    {
+      "path": "solana/programs/token-gate/src/airdrop.rs",
+      "bytes": 8187,
+      "sha256": "00635823c30706dbc386543870ae5434810aab95308d8513cbd3011288104627"
+    },
+    {
+      "path": "solana/programs/token-gate/src/staged_airdrop.rs",
+      "bytes": 8064,
+      "sha256": "abd170e0484c45d7f449b7df6aa5d30ba79973aef4eed26446c4c2d418e1fa35"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_airdrop.rs",
+      "bytes": 40548,
+      "sha256": "b1c8f28a8bad8c898e5f73fd892ec0a9afef52388cafd0c14930ee2446b09b50"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 11571,
+      "sha256": "c8c62868b407461dc85edfa2263e9489f50f765c7e5f3eea9fc1e867102374d7"
+    },
+    {
+      "path": "solana/programs/solana/tests/token_gate.rs",
+      "bytes": 18389,
+      "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72"
+    },
+    {
+      "path": "solana/programs/solana/tests/verifier_cost.rs",
+      "bytes": 23993,
+      "sha256": "69108351f95fff29515b61e43b5f4bc280ac892661583e70445df4441c604fb1"
+    },
+    {
+      "path": "solana/programs/solana/tests/loader_acceptance.rs",
+      "bytes": 5207,
+      "sha256": "9d04d85a7e7aef1cb35730b14fa043058d93d15e2d5208c22f5d61880df54987"
+    },
+    {
+      "path": "solana/client/airdrop-v3.ts",
+      "bytes": 13877,
+      "sha256": "2c98394797cca59895c29bb69aa5719fd9ff5162dc234ac47dfc79d4a05728dd"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 22844,
+      "sha256": "4dd862a5f21a183f87f942526d256956c9a41fcad766bdc14d971abfade469ef"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 6211,
+      "sha256": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 8014,
+      "sha256": "1a1f3acd8277aac25d0dc557c6dbfde511ea5822ddf9e5b28150c92981694980"
+    },
+    {
+      "path": "coremine/solana_reference.py",
+      "bytes": 4760,
+      "sha256": "b4f5c97a1dbf6f50b514d43df3ebbf094d0f15429ab71d13311988c0284632c2"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 79297,
+      "sha256": "6844c455c436ac3b065f8adb6c95ec65e72d44f0756ca31c29236902bd01d692"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 11835,
+      "sha256": "05e790fea4962a33bbb79632b0dae55ce559b3d040651d6ba090b350aeff2088"
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "bytes": 24541,
+      "sha256": "58f98ebd435aa7ad11d993f27a86926da29f4e1be297237e274705bf1f0f7d1d"
+    },
+    {
+      "path": "solana/idl/token-gate.ts",
+      "bytes": 24745,
+      "sha256": "18188a13112ae3f29b0a0f1ce7d52da2c18e78ddb720d47800d1fa1c7dbab015"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    }
+  ],
+  "stages": [
+    {
+      "name": "client-typed-final",
+      "elapsed_seconds": 0.393,
+      "exit": 0
+    },
+    {
+      "name": "client-typed",
+      "elapsed_seconds": 0.403,
+      "exit": 1
+    },
+    {
+      "name": "gate-build-resolved-imports-consent-graph-typed-final",
+      "elapsed_seconds": 1.735,
+      "exit": 0
+    },
+    {
+      "name": "gate-build-resolved-imports-consent-graph-typed",
+      "elapsed_seconds": 1.748,
+      "exit": 0
+    },
+    {
+      "name": "gate-build-resolved-imports-consent-graph",
+      "elapsed_seconds": 1.768,
+      "exit": 0
+    },
+    {
+      "name": "gate-build-resolved-imports",
+      "elapsed_seconds": 1.705,
+      "exit": 0
+    },
+    {
+      "name": "gate-build-resolved",
+      "elapsed_seconds": 1.857,
+      "exit": 0
+    },
+    {
+      "name": "gate-idl-imports-consent-graph-typed-final",
+      "elapsed_seconds": 0.162,
+      "exit": 0
+    },
+    {
+      "name": "gate-idl-imports-consent-graph-typed",
+      "elapsed_seconds": 0.178,
+      "exit": 0
+    },
+    {
+      "name": "gate-idl-imports-consent-graph",
+      "elapsed_seconds": 0.165,
+      "exit": 0
+    },
+    {
+      "name": "gate-idl-imports",
+      "elapsed_seconds": 0.951,
+      "exit": 0
+    },
+    {
+      "name": "lock-consent-graph-typed-final",
+      "elapsed_seconds": 0.29,
+      "exit": 0
+    },
+    {
+      "name": "lock-consent-graph-typed",
+      "elapsed_seconds": 0.3,
+      "exit": 0
+    },
+    {
+      "name": "lock-consent-graph",
+      "elapsed_seconds": 0.331,
+      "exit": 0
+    },
+    {
+      "name": "lock-consent",
+      "elapsed_seconds": 0.092,
+      "exit": 101
+    },
+    {
+      "name": "mine-build-imports-consent-graph-typed-final",
+      "elapsed_seconds": 6.075,
+      "exit": 0
+    },
+    {
+      "name": "mine-build-imports-consent-graph-typed",
+      "elapsed_seconds": 6.102,
+      "exit": 0
+    },
+    {
+      "name": "mine-build-imports-consent-graph",
+      "elapsed_seconds": 6.071,
+      "exit": 0
+    },
+    {
+      "name": "mine-build-imports",
+      "elapsed_seconds": 5.996,
+      "exit": 0
+    },
+    {
+      "name": "mine-build",
+      "elapsed_seconds": 2.576,
+      "exit": 101
+    },
+    {
+      "name": "mine-idl-imports-consent-graph-typed-final",
+      "elapsed_seconds": 1.587,
+      "exit": 0
+    },
+    {
+      "name": "mine-idl-imports-consent-graph-typed",
+      "elapsed_seconds": 0.212,
+      "exit": 0
+    },
+    {
+      "name": "mine-idl-imports-consent-graph",
+      "elapsed_seconds": 33.511,
+      "exit": 0
+    },
+    {
+      "name": "mine-idl-imports",
+      "elapsed_seconds": 2.657,
+      "exit": 0
+    },
+    {
+      "name": "native-final",
+      "elapsed_seconds": 49.352,
+      "exit": 0
+    },
+    {
+      "name": "node-final",
+      "elapsed_seconds": 5.027,
+      "exit": 0
+    },
+    {
+      "name": "red",
+      "elapsed_seconds": 5.75,
+      "exit": 101
+    },
+    {
+      "name": "regression-final",
+      "elapsed_seconds": 20.496,
+      "exit": 0
+    },
+    {
+      "name": "strip-gate-imports-consent-graph-typed-final",
+      "elapsed_seconds": 0.003,
+      "exit": 0
+    },
+    {
+      "name": "strip-gate-imports-consent-graph-typed",
+      "elapsed_seconds": 0.007,
+      "exit": 0
+    },
+    {
+      "name": "strip-gate-imports",
+      "elapsed_seconds": 0.004,
+      "exit": 0
+    },
+    {
+      "name": "strip-mine-imports-consent-graph-typed-final",
+      "elapsed_seconds": 0.004,
+      "exit": 0
+    },
+    {
+      "name": "strip-mine-imports-consent-graph-typed",
+      "elapsed_seconds": 0.004,
+      "exit": 0
+    },
+    {
+      "name": "strip-mine-imports",
+      "elapsed_seconds": 0.004,
+      "exit": 0
+    },
+    {
+      "name": "tip-initial-imports-consent-graph-typed",
+      "elapsed_seconds": 80.008,
+      "exit": 0
+    },
+    {
+      "name": "tip-initial-imports",
+      "elapsed_seconds": 4.999,
+      "exit": 101
+    },
+    {
+      "name": "types-imports-consent-graph-typed-final",
+      "elapsed_seconds": 0.324,
+      "exit": 0
+    },
+    {
+      "name": "types-imports-consent-graph-typed",
+      "elapsed_seconds": 0.325,
+      "exit": 0
+    },
+    {
+      "name": "types-imports-consent-graph",
+      "elapsed_seconds": 0.336,
+      "exit": 1
+    },
+    {
+      "name": "types-imports",
+      "elapsed_seconds": 0.357,
+      "exit": 0
+    }
+  ],
+  "active_seconds": 243.865,
+  "active_bound_seconds": 900,
+  "final_results": {
+    "native_lifecycle": 18,
+    "tip_subcases": 14,
+    "loader": 1,
+    "airdrop": 10,
+    "native_mining_kit": 2,
+    "token_gate": 4,
+    "verifier": 5,
+    "original_diagnostic_ignores": 2,
+    "node_tests": 21,
+    "strict_typescript": "PASS"
+  },
+  "primary_and_requirements": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-tip-route/spec-requirements.md",
+      "bytes": 4196,
+      "sha256": "ab748ffb2206daa33c2a4f492b87e2f913c49692f73b5af49228b72a24322a49"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-tip-route/spec-requirements.json",
+      "bytes": 8467,
+      "sha256": "ba34fc1ca39f2f1d034517901ac2fe0f2cee18738ba5e27b2711e049698342e2"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-public-precompile-graph-20261017/result.json",
+      "bytes": 349,
+      "sha256": "71cba5a8bbd030c1fe0a6fe0786b9455f225de03f9906c0cef4c52eda0e76a13"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-public-precompile-graph-20261017/verified-inputs.json",
+      "bytes": 56217,
+      "sha256": "23616eb5d6eabac14aff0c77ddf18942edf52d05bf0707f952af686a3d473e53"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-ed25519-program-3.0.0/src/lib.rs",
+      "bytes": 4180,
+      "sha256": "10ef25395e089cb73918e93e719df1dae63b1a6ad9b86c649d11c33de2858a8a"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/agave-precompiles-4.3.2/src/ed25519.rs",
+      "bytes": 17084,
+      "sha256": "d044c226a6228fd6ba7838164b2ef1a6785c132527748acaf8faa5e330b50dc9"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs",
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/precompiles.rs",
+      "bytes": 667,
+      "sha256": "0c9adb3e4ad26b8a4e8444ca137f769913dbfef2721b542ee924e6c93af3ce8d"
+    }
+  ],
+  "binary_inputs": {
+    "path": "evidence/solana/native-tip-route/binaries.json",
+    "bytes": 837,
+    "sha256": "a59cbf6e7ac0bb475d95009335435e38c9df9a071cc141c5e0a357ffc13f429d"
+  },
+  "idl_compatibility": {
+    "path": "evidence/solana/native-tip-route/idl-compatibility.json",
+    "bytes": 1247,
+    "sha256": "ab2d636d91c02766bab2bf6469fac045ccbb72b2f6258fca572f6d7cc145d808"
+  },
+  "resources": {
+    "path": "evidence/solana/native-tip-route/resources.json",
+    "bytes": 13239,
+    "sha256": "461e11a442bd0797201eac51f70197cd407e1dcca8325540458fcaa88abe6c95"
+  },
+  "outcome": {
+    "path": "evidence/solana/native-tip-route/outcome.md",
+    "bytes": 3106,
+    "sha256": "b1272128b575c409e495108a871a24df44860adbc1a673797aae54d2719a188b"
+  },
+  "raw_artifacts": [
+    {
+      "path": "evidence/solana/native-tip-route/binaries.json",
+      "bytes": 837,
+      "sha256": "a59cbf6e7ac0bb475d95009335435e38c9df9a071cc141c5e0a357ffc13f429d"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/build-consent.sh",
+      "bytes": 2739,
+      "sha256": "0c2deb7587db6dca3bf461e1745dbde7e8eb40ffc35103cda0752e527bb4bc26"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/build-graph.sh",
+      "bytes": 2793,
+      "sha256": "27d2c3d177f18f7702f02b44520b6e25df291ba32db3a7323ba65b55d0afcdcb"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/build-imports.sh",
+      "bytes": 2576,
+      "sha256": "fe45b3efbf5bf1692360ed16d2400c75480a7453fb310d6e71b63582e9bad7db"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/build-initial.sh",
+      "bytes": 2512,
+      "sha256": "9a78e19c28ab849772124ffcb759c1ead576b17f0e34e0f977061bfa39da7755"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/build-typed.sh",
+      "bytes": 2917,
+      "sha256": "96678b74a00e60b2e24b343e21f3a47d07a1cb3d76fa7ba65af049a2ec25c1fe"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed-final.meta",
+      "bytes": 29,
+      "sha256": "f1e89a87b835e8ad814661252ba05176c3938677e9add33b872168f33d0ace2e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed-final.stdout",
+      "bytes": 393,
+      "sha256": "a901e70ebb0ea7d316eba6ff2d1371c571f8f585a7903066dbfb36d5a1044a5f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed.meta",
+      "bytes": 29,
+      "sha256": "f2022d7edd06a734581470d903e4da32ca0093d1eba2276b64aff16f7916928c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/client-typed.stdout",
+      "bytes": 2241,
+      "sha256": "7206a49616a36dcef6f17312351ae294e36a8db625faf948df370ebbecd1a629"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/final.sh",
+      "bytes": 3167,
+      "sha256": "969e2aa2f9d6c814ea81576d000fd66c1e9252ae1373965900c8a2f49fd2d888"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "5cd08b2d93046a4c2e7aaf0c0354e9fb28a8e414efcd5060aeab0b9b9adc7f93"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed-final.stderr",
+      "bytes": 4992,
+      "sha256": "6aa9a7c3951be0c83794f10b35cd46371d747356c11a51cde83f59db88e4c083"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "427b94f4a2971e76fd57cc74ae268ad3c9af75953a2cacdbaa4f5f1cb1dc8486"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed.stderr",
+      "bytes": 4992,
+      "sha256": "6aa9a7c3951be0c83794f10b35cd46371d747356c11a51cde83f59db88e4c083"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph.meta",
+      "bytes": 29,
+      "sha256": "99162808f6640c1686ce78b107b7e29fa9468c2f199fad6d9b406e929ce4c32d"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph.stderr",
+      "bytes": 4992,
+      "sha256": "993a60032250e15a1b01a9bff38e3926f6a8057be2c0a5e3caf8778693a0c21f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports-consent-graph.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports.meta",
+      "bytes": 29,
+      "sha256": "b2c25c610c9dc57fbde2037a72b3c4f86a47cfefbed49f4764adbaa947fb5a1e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports.stderr",
+      "bytes": 4992,
+      "sha256": "43bd49b4dadc56bdc045c6f0f6fc90d8bc62a8825e5aa4df8f7ed41c2ff1109a"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved.meta",
+      "bytes": 29,
+      "sha256": "e597ff573a33cd3e5d215a8f9c67af4fafa9c263c9abce293f23ac7d7041637e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved.stderr",
+      "bytes": 4992,
+      "sha256": "40a72ec085c28cb964ed1208c91ca8780ab77ccd9dc260a9648d5a3c4637b8e3"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-build-resolved.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "8393c16865eab77b6d00b5525ce371a73b97eb0b2bca86e73795cc5d467d3077"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed-final.stderr",
+      "bytes": 465,
+      "sha256": "784a13c9c36f68051f5ed5c154093e58b1e8890c388392c2c22e67d86ed15428"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "4c07b3613cedf16eef8a9e15fb4809e62a0b5b296cb25b27e193be5230a9c5c2"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed.stderr",
+      "bytes": 465,
+      "sha256": "d4406dc8b8e9bdfc53f5a320b093477cd3823a87207197a9dd1a59729a8eb94c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph.meta",
+      "bytes": 29,
+      "sha256": "a7c362ea5c8460a7158fb756c8680c4fbd991e952c993b87ca4dd66c68c12bad"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph.stderr",
+      "bytes": 465,
+      "sha256": "784a13c9c36f68051f5ed5c154093e58b1e8890c388392c2c22e67d86ed15428"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports-consent-graph.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports.meta",
+      "bytes": 29,
+      "sha256": "46f1cd0a01ff1202b62891ff24b46482598d92c0b3a028e158cfc02c3ff6a1d5"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports.stderr",
+      "bytes": 586,
+      "sha256": "215833c8140a4231681b900b555ae04ff024d275eed8ed58a62f85276f6ea67a"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/gate-idl-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/idl-compatibility.json",
+      "bytes": 1247,
+      "sha256": "ab2d636d91c02766bab2bf6469fac045ccbb72b2f6258fca572f6d7cc145d808"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "a5642f02b669f33e9c112208ad25f67985a8f716f3f56fbc057c6960777cabe4"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed-final.stderr",
+      "bytes": 674,
+      "sha256": "abeecfc8b04cd85eaaa61d938ac5bbdf6576ad9e8f16feef8caef7362c86be76"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "1a854666909e3e4780c1529701ee94dab8a079b570bce57fa7ec9d5d7f0d0fbb"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed.stderr",
+      "bytes": 674,
+      "sha256": "abeecfc8b04cd85eaaa61d938ac5bbdf6576ad9e8f16feef8caef7362c86be76"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph.meta",
+      "bytes": 29,
+      "sha256": "b0c3aaf91cbd013197b4a9eb5cc934039ea1c6c01d9a2e0f8f42ec33063d7558"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph.stderr",
+      "bytes": 674,
+      "sha256": "abeecfc8b04cd85eaaa61d938ac5bbdf6576ad9e8f16feef8caef7362c86be76"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent-graph.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent.meta",
+      "bytes": 31,
+      "sha256": "41ca9333eb69b4160e1eb3f0fc8706015bf72927b592d0e9f7193990aa45df97"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent.stderr",
+      "bytes": 1006,
+      "sha256": "d2e4b6ab58917cf5682e88ed5f1f3e268ca5b3a37422c97757a4f7fda78bf35d"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/lock-consent.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "73bd22484d3f2687e57e4012fab7215cac0a4078f3982fb632204a587219ae16"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed-final.stderr",
+      "bytes": 6323,
+      "sha256": "598f87258bc59d5caa4186471a9dd65052843dc4c69848e72e52f8edae7cd142"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "84618bd9a7e3c524ec9d4263e30787baa3d9bd9d293f7655c4babc62e9157196"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed.stderr",
+      "bytes": 6323,
+      "sha256": "d8b75bd491d288d0ac65a4d3469411bfe94840cbd2d18cce5b5daf292fe3c446"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph.meta",
+      "bytes": 29,
+      "sha256": "251e6ac77eb6d5b9039b1a0a9153d124ea51624f9c685368957c3d8f94b9e83e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph.stderr",
+      "bytes": 6366,
+      "sha256": "ab98c5dea06c84058771386e47c25e4823103e51a822eddac0375682c3b59bb8"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports-consent-graph.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports.meta",
+      "bytes": 29,
+      "sha256": "f7651f7f816e150b635fb89ddc0e40b75eff2ca2376ce71becc8c9bf2687a7a8"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports.stderr",
+      "bytes": 6323,
+      "sha256": "c927ad1926b4657bde4aaab0c8061b8af668a0c4e302e0cec460acad11b6c82e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build.meta",
+      "bytes": 31,
+      "sha256": "647b55adba669bcbd6f65abe4c1b7037134a02da22d34461de941691f8f1e1ae"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build.stderr",
+      "bytes": 23023,
+      "sha256": "a586197548e9a6d1d2ebe4d2fb731e0a04b88f246fe84c9fa9c5d7423e41526c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "b99a4f174e983d1b32dc038c5593a044e91bb139b8029d0f2f837429d3e6feb9"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed-final.stderr",
+      "bytes": 805,
+      "sha256": "8f909d025bb25023ad0fa90cad55dc3f1a75eb3a84bda8ba90a502f2cdbabe17"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "0a478b08f336746b1415e784f5d767a9772a5fd85f05b1b586cf81494b30961e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed.stderr",
+      "bytes": 452,
+      "sha256": "321fa6b7dd8026a98c0a1fdb7a2e20e90b51914200d0633ba12587f864cd0f21"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph.meta",
+      "bytes": 30,
+      "sha256": "7dff2648c457c7234859b5b34e5dace1284a7247fbc929224ae1be470d647524"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph.stderr",
+      "bytes": 2840,
+      "sha256": "3043451ff12214fe8b5e2a795da0ffa0fbde958e78cacfa4ee858031b91826e7"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports-consent-graph.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports.meta",
+      "bytes": 29,
+      "sha256": "fd67ad79727b1c51248b04a21f75f231185ba3ce7f4d3b7ef91bffc59dd24d98"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports.stderr",
+      "bytes": 805,
+      "sha256": "e776a6ab152b45781de7c1672ec2ed17d76353b4952d7cd4c2568d2603a6717b"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/mine-idl-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/native-final.meta",
+      "bytes": 30,
+      "sha256": "7fabe7fb76f8c9ae575a0b61bd3295e9e44fe553608623130b1182bbcc078a61"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/native-final.stderr",
+      "bytes": 12653,
+      "sha256": "5983e78f82056b573a64d37864add17acfc153e27f586994fe67bf87017e675d"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/native-final.stdout",
+      "bytes": 1816557,
+      "sha256": "8aa376b55f7553f37a5204f3e0f0af610292b2d84b7f9ed7873b78545774b7c5"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/node-final.meta",
+      "bytes": 29,
+      "sha256": "ebd6b52d2249b56c128cb122e67b885fda91767349dd83a29ac4c8bce0d068e9"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/node-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/node-final.stdout",
+      "bytes": 2049,
+      "sha256": "c7fcb78fc164a1e0070ecf5a20f4821d6bffce5c36e19ad80322e3d3c635790e"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/outcome.md",
+      "bytes": 3106,
+      "sha256": "b1272128b575c409e495108a871a24df44860adbc1a673797aae54d2719a188b"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/red.meta",
+      "bytes": 31,
+      "sha256": "1e1f804d3577a890f409c223aa801f9a8b31477fd399232291c0cc7c71ad27d9"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/red.sh",
+      "bytes": 833,
+      "sha256": "56d4d64b6d07befb4502a0dd85500e521d384dee6593480fb2b1f4085cc25842"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/red.stderr",
+      "bytes": 14528,
+      "sha256": "047ad88c26ce935362a1238c305d328008ff85488ded2f7314f8dd8c132243f7"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/red.stdout",
+      "bytes": 45341,
+      "sha256": "b632aba3194ffc695c44891efbf0f71885c8121fa9a4f4cecb1f2a413502e08b"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/regression-final.meta",
+      "bytes": 30,
+      "sha256": "3ff6af5a9f9ee2d335ead46a290b60a04a70e9f50add47022e8efa3ad170f89d"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/regression-final.stderr",
+      "bytes": 12886,
+      "sha256": "56a094c0ffd4e38772fe2643dc68a16c05d7d171dc1a9d4840927e157c34021c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/regression-final.stdout",
+      "bytes": 454022,
+      "sha256": "4a39c85ae7b7d9e706a713f687f114d889e93ca141c273cdc5aa844a9b34ff10"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/resources.json",
+      "bytes": 13239,
+      "sha256": "461e11a442bd0797201eac51f70197cd407e1dcca8325540458fcaa88abe6c95"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "68e4c49f0232aad1e22714af4f71520cb843c09372b2032ab5934aa98e90b798"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "9e79ec70041f979d6fdf5b5dac387d30374941f087aa0a61827250c40a8dfc9b"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports.meta",
+      "bytes": 29,
+      "sha256": "e1dde02d2bb89606fa312586a573ddcda8fdfcd16bfe09894fd9ec230079118f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-gate-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "e1dde02d2bb89606fa312586a573ddcda8fdfcd16bfe09894fd9ec230079118f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed-final.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "e1dde02d2bb89606fa312586a573ddcda8fdfcd16bfe09894fd9ec230079118f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports-consent-graph-typed.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports.meta",
+      "bytes": 29,
+      "sha256": "e1dde02d2bb89606fa312586a573ddcda8fdfcd16bfe09894fd9ec230079118f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/strip-mine-imports.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports-consent-graph-typed.meta",
+      "bytes": 30,
+      "sha256": "25cc28e890c34c8bc8c509d5376153440c4ee0db679d1a4d0d06b1a3199c759f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports-consent-graph-typed.stderr",
+      "bytes": 14688,
+      "sha256": "0a72054025aeb39b384b8e279b819a297d109c307112e481848ceb7b971195c9"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports-consent-graph-typed.stdout",
+      "bytes": 873600,
+      "sha256": "4bc7d52b1db10a4a471faa88abf9dcb9ce604bc586552f300ff20cd14d2fa24c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports.meta",
+      "bytes": 31,
+      "sha256": "c4d5fc4df76a6d598d15a0b3f23f3d55c30275d8a4b67b7206ecd997648c9eb3"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports.stderr",
+      "bytes": 12968,
+      "sha256": "86e731dd56523bbf4994dce567370ad4b13ca74ead00cb65c059745370fc6b9f"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/tip-initial-imports.stdout",
+      "bytes": 46231,
+      "sha256": "93115e5861e83abd1226d85094a502616f84352c9b120cba647107f8818955a5"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed-final.meta",
+      "bytes": 29,
+      "sha256": "a1234b1727822844a9293a6e620188415d52a204d90bf1bd6c7a714c95b7a649"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed-final.stdout",
+      "bytes": 47,
+      "sha256": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed.meta",
+      "bytes": 29,
+      "sha256": "d7ebd0b931264463263a0339262b77c555eb2314e54ec460dcbb833df573fbc0"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph-typed.stdout",
+      "bytes": 47,
+      "sha256": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph.meta",
+      "bytes": 29,
+      "sha256": "67df3623b19657a6d33a6253a1a00ace4a2f9cd1edb062b60b52d067412e097b"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports-consent-graph.stdout",
+      "bytes": 1198,
+      "sha256": "46e0b1a65018f2f4ae8cb71fa12d8ec52928c967e994841c7f604b6c2b4ea238"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports.meta",
+      "bytes": 29,
+      "sha256": "de8e084359c0f073830d0c7a1c484dc931c638154b8bb7337278b0ba4627e1f1"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/types-imports.stdout",
+      "bytes": 47,
+      "sha256": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-build.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-consent.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-consent.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-final.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-graph.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-graph.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-imports.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-imports.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-red.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-typed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-tip-route/wrapper-typed.stdout",
+      "bytes": 52,
+      "sha256": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c"
+    }
+  ],
+  "open": [
+    "Authentic PDA/program recipient self-authorization",
+    "Durable paid-tip client/multi-epoch worker",
+    "Durable v3 airdrop client recovery",
+    "Roots/leaves/batches/combined native families",
+    "Immutable deployments/live windows/shared supply/full native/public acceptance"
+  ],
+  "independent_source_or_data_clearance": false,
+  "holds_preserved": true
+}
