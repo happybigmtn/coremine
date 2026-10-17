@@ -1,0 +1,419 @@
+{
+  "address": "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs",
+  "metadata": {
+    "name": "coremine_token_gate",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "initialize_supply_v2",
+      "discriminator": [
+        50,
+        227,
+        177,
+        59,
+        22,
+        84,
+        130,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "signer": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  99,
+                  117,
+                  114,
+                  114,
+                  101,
+                  110,
+                  99,
+                  121
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "founder"
+              },
+              {
+                "kind": "arg",
+                "path": "identity"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                220,
+                181,
+                16,
+                229,
+                188,
+                42,
+                170,
+                90,
+                191,
+                18,
+                50,
+                100,
+                235,
+                230,
+                196,
+                157,
+                149,
+                110,
+                82,
+                117,
+                154,
+                33,
+                108,
+                144,
+                231,
+                162,
+                239,
+                44,
+                252,
+                15,
+                238,
+                19
+              ]
+            }
+          }
+        },
+        {
+          "name": "supply",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  115,
+                  117,
+                  112,
+                  112,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  109,
+                  105,
+                  110,
+                  116,
+                  45,
+                  118,
+                  50
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "arg",
+                "path": "genesis"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "founder",
+          "type": "pubkey"
+        },
+        {
+          "name": "identity",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "genesis",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "schedule",
+          "type": {
+            "defined": {
+              "name": "SupplySchedule"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mint_mined",
+      "discriminator": [
+        219,
+        252,
+        126,
+        241,
+        63,
+        187,
+        78,
+        193
+      ],
+      "accounts": [
+        {
+          "name": "currency",
+          "signer": true,
+          "relations": [
+            "supply"
+          ]
+        },
+        {
+          "name": "supply",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  115,
+                  117,
+                  112,
+                  112,
+                  108,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "supply"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "NativeSupply",
+      "discriminator": [
+        50,
+        163,
+        86,
+        29,
+        57,
+        50,
+        131,
+        197
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidSchedule"
+    },
+    {
+      "code": 6001,
+      "name": "ArithmeticOverflow"
+    },
+    {
+      "code": 6002,
+      "name": "BeforeFirstWindow"
+    },
+    {
+      "code": 6003,
+      "name": "AboveCeiling"
+    },
+    {
+      "code": 6004,
+      "name": "Conservation"
+    },
+    {
+      "code": 6005,
+      "name": "WrongDomain"
+    }
+  ],
+  "types": [
+    {
+      "name": "NativeSupply",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch_budget",
+            "type": "u64"
+          },
+          {
+            "name": "work_window",
+            "type": "u64"
+          },
+          {
+            "name": "era_length",
+            "type": "u64"
+          },
+          {
+            "name": "earliest_start",
+            "type": "u64"
+          },
+          {
+            "name": "airdrop_ceiling",
+            "type": "u64"
+          },
+          {
+            "name": "mined_lifetime",
+            "type": "u64"
+          },
+          {
+            "name": "mined_total",
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SupplySchedule",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "epoch_budget",
+            "type": "u64"
+          },
+          {
+            "name": "work_window",
+            "type": "u64"
+          },
+          {
+            "name": "era_length",
+            "type": "u64"
+          },
+          {
+            "name": "earliest_start",
+            "type": "u64"
+          },
+          {
+            "name": "airdrop_ceiling",
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

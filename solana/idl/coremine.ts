@@ -2,7 +2,7 @@
  * Program IDL in camelCase format in order to be used in JS/TS.
  *
  * Note that this is only a type helper and is not the actual IDL. The original
- * IDL can be found at `solana/idl/coremine.json`.
+ * IDL can be found at `target/idl/solana.json`.
  */
 export type Solana = {
   "address": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
@@ -527,16 +527,16 @@ export type Solana = {
       "args": []
     },
     {
-      "name": "createCurrency",
+      "name": "createCurrencyV2",
       "discriminator": [
+        127,
         148,
-        249,
-        90,
-        34,
-        172,
-        92,
-        48,
-        196
+        15,
+        162,
+        216,
+        60,
+        182,
+        15
       ],
       "accounts": [
         {
@@ -550,8 +550,10 @@ export type Solana = {
         },
         {
           "name": "mint",
-          "writable": true,
-          "signer": true
+          "docs": [
+            "CHECK: initialized/validated by the fixed Gate, then loaded as Mint above."
+          ],
+          "writable": true
         },
         {
           "name": "supply",

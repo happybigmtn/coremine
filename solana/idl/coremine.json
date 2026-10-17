@@ -521,16 +521,16 @@
       "args": []
     },
     {
-      "name": "create_currency",
+      "name": "create_currency_v2",
       "discriminator": [
+        127,
         148,
-        249,
-        90,
-        34,
-        172,
-        92,
-        48,
-        196
+        15,
+        162,
+        216,
+        60,
+        182,
+        15
       ],
       "accounts": [
         {
@@ -544,8 +544,10 @@
         },
         {
           "name": "mint",
-          "writable": true,
-          "signer": true
+          "docs": [
+            "CHECK: initialized/validated by the fixed Gate, then loaded as Mint above."
+          ],
+          "writable": true
         },
         {
           "name": "supply",

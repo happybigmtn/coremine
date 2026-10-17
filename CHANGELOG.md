@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Propose initialization-only v2 Gate-derived mint PDAs; source only, with actual IDL generation, compilation, runtime checks and independent reviews deferred.
+- Compile initialization-only v2 Gate-derived mint PDAs offline and generate their actual Anchor v2 interfaces; strict TypeScript compilation passes. Runtime checks and independent affected reviews remain deferred.
 
 - Add an independent native supply-gate program owning mint authority, immutable schedule snapshots and burn-resistant cumulative ceilings; verify genuine mining collection and durable-client recovery through the gate.
 
