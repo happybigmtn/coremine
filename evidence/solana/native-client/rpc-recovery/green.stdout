@@ -1,0 +1,13 @@
+✔ simulation refusal preserves its original error and returned program logs (20.712327ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (3.049592ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (8.187157ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.187615ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (2.52119ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.861514

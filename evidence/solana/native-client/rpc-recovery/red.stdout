@@ -1,0 +1,76 @@
+✔ simulation refusal preserves its original error and returned program logs (18.851714ms)
+✖ simulation receives unsigned bytes and a refusal never invokes the signer (3.495527ms)
+✖ confirmed upload rollback retains the same journaled wire until finalized (5.8705ms)
+✖ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.6221ms)
+✖ finalized failure remains journaled and cannot authorize a replacement (3.868785ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.686067
+
+✖ failing tests:
+
+test at tests/transactions.test.ts:1:3746
+✖ simulation receives unsigned bytes and a refusal never invokes the signer (3.495527ms)
+  AssertionError [ERR_ASSERTION]: simulation must not expose a broadcastable signature
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:151:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/transactions.test.ts:1:4533
+✖ confirmed upload rollback retains the same journaled wire until finalized (5.8705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'confirmed'
+  - 'pending'
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:167:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'confirmed',
+    expected: 'pending',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/transactions.test.ts:1:5811
+✖ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.6221ms)
+  Error: Transaction upload failed: {"InstructionError":["2",{"Custom":"6008"}]}
+      at DurableTransactions.reconcile (/home/r/Projects/coremine-native-client-20261016/solana/client/transactions.ts:50:13)
+      at async TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:192:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/transactions.test.ts:1:6663
+✖ finalized failure remains journaled and cannot authorize a replacement (3.868785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:215:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

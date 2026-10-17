@@ -1,0 +1,43 @@
+{
+  "source_commit": "1eb27783b87521cbffd1ca208964f8c38803144f",
+  "base_commit": "bafbb1da0230b46054d104788acd8ee74dd797d8",
+  "finding_ids": [
+    "CRYPTO-NATIVE-CLIENT-001",
+    "CRYPTO-NATIVE-CLIENT-002"
+  ],
+  "source_sha256": {
+    "CHANGELOG.md": "8e5702eff14e755ca91564b745d30f326a434b64b7cbdaf4ca0cada5af75f699",
+    "docs/native-solana-client.md": "13a691a5db3fb769b93778d646cf05e74bfbeeaebf3b75b3c4bb2567fdb1b684",
+    "solana/client/native-client.ts": "587ec7cd5c04183186628ebff3bb52d6ca176bc406ba3c3882e016ef402409e6",
+    "solana/client/transactions.ts": "9e17c2f76c0b903543072bc52932d515d40364e261c6e8300afbe7a5da96ad30",
+    "solana/programs/solana/tests/native_client.rs": "cc5494e3182f59e10124d184b60f488db66473bc5289b6c32a7582cbe1893dd6",
+    "solana/tests/transactions.test.ts": "4f94e34c91942734ce7a093b15433373cd6d231304a136cf25f0e9fc767907b1"
+  },
+  "commands": {
+    "red": "node --import tsx --test tests/transactions.test.ts (original baf implementation; newly added controls before formatting)",
+    "green": "node --import tsx --test tests/transactions.test.ts",
+    "typecheck": "npm --prefix solana run check",
+    "eleven_tests": "npm --prefix solana test",
+    "svm": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture"
+  },
+  "outcomes": {
+    "red": "exit1;1PASS/4FAIL: signer called for refused simulation; confirmed upload prematurely completed; provisional error thrown; two signing calls",
+    "green": "exit0;5PASS",
+    "typecheck": "exit0",
+    "eleven_tests": "exit0;11PASS4.906s; offchain file bytes identical to final source",
+    "svm": "exit0;1PASS104 actual committed transactions; final exact source, unsigned probes refused by signature-verified cloned bank; signature checks disabled only for simulation"
+  },
+  "scope": "Controlled rollback/status transitions test recovery without claiming a network fork experiment. Real SVM uses exact unchanged program/SBF and actual signed Kit transactions; synthetic transport, controlled clocks, no network-window or public deployment qualification. Original failed and successful evidence retained. New test controls retain journaled wire through confirmed rollback, provisional errors, exact expiry boundary and finalized failure; broadcast callback checks fsynced journal equality.",
+  "artifacts_sha256": {
+    "red.stdout": "ffb39564e9895807cce97459df3a2335a886273b697e572d4edb2af649461d94",
+    "red.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "green.stdout": "31f661b23511eb5676b2750e240cf6bbc83c940849475c2c7f4b7ef84a349dca",
+    "green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "typecheck.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eleven-tests.stdout": "375153539cf38e83a9710d19b8ba5bf787b4b166d6c9232e74a844ffd22ea0a0",
+    "eleven-tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "svm.stdout": "707ad9ea19335fde2f05958f89e6342761c7ef485be52e256caea1d55d9c60e7",
+    "svm.stderr": "0c466c80006d9fb565ec9251e3e70624c279b104f5acc37d22a999cf06397105"
+  }
+}
