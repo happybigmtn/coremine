@@ -103,6 +103,34 @@ repairs advisories in Anchor's transitive parser; a focused test checks the actu
 Anchor configuration parse API. The original audit reported two high findings;
 the corrected lock audit reports zero. This does not constitute independent review.
 
+## Window and confirmation qualification
+
+The work window ends at `commitDeadline`: a commitment must be included before
+that boundary. The client reconciles its signed submission through **finalized**
+status and persists the resulting read fence before signing dependent work. Proof
+release also waits for two providers to agree on a finalized boundary block and
+for the local clock to reach the commitment deadline. Those recovery and
+nondisclosure guarantees remain required.
+
+The measured example has 104 ordered submissions: 3 setup, 1 commitment,
+96 proof-phase submissions (1 begin, 5 uploads, 89 verifier advances and 1 admission),
+1 collection and 3 rent closures. Its longest proof dependency chain is those
+96 serial finalized submissions: every next upload/progress cursor is read behind
+the preceding durable finality fence. They must all be included within
+`commitDeadline <= now < proofDeadline`. Commitment finalization and the boundary
+release guard can consume part of that proof window before the chain even begins.
+These are counts for the measured fixture, not a universal proof-size bound.
+
+Collection opens at `proofDeadline` and has no expiry; it does not need to fit in
+the proof window. Rent closures follow their eligibility and confirmed collection
+state. The 10-second work / 14-second proof example is **unqualified for live use**.
+Local SVM reports finalized immediately under controlled Clock inputs; its elapsed
+runtime and 104-transaction resource count do not measure network confirmation
+latency or prove this deadline feasible. Authorized live qualification must measure
+the entire dependency chain, retries, two-provider boundary agreement and finality
+with unchanged deadlines, journal retirement and read fences. No public run is
+authorized by this clarification.
+
 ## Remaining native and shared acceptance
 
 Owner: the dedicated Coremine implementation lane. Each row remains required;
