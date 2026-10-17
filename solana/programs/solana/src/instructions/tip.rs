@@ -122,45 +122,91 @@ pub fn admit_native_tip(
             ),
         MiningError::TipNotAuthorized
     );
+    complete_tip_admission(
+        TipAdmission {
+            currency: &context.accounts.currency,
+            epoch: &mut context.accounts.epoch,
+            verification: &context.accounts.verification,
+            commitment: &context.accounts.commitment,
+            claim: &mut context.accounts.claim,
+            terms: &mut context.accounts.tip_terms,
+            payer: &context.accounts.payer,
+            claim_bump: context.bumps.claim,
+            terms_bump: context.bumps.tip_terms,
+        },
+        tip,
+        payee,
+        *context.accounts.payer.address(),
+    )
+}
+
+// Both recipient-key and authenticated PDA paths share exactly one claim/count
+// and immutable route implementation. This context has no account initialization.
+pub(crate) struct TipAdmission<'a> {
+    pub currency: &'a Account<NativeCurrency>,
+    pub epoch: &'a mut Account<NativeEpoch>,
+    pub verification: &'a Account<NativeVerification>,
+    pub commitment: &'a Account<NativeCommitment>,
+    pub claim: &'a mut Account<NativeClaim>,
+    pub terms: &'a mut Account<NativeTip>,
+    pub payer: &'a Signer,
+    pub claim_bump: u8,
+    pub terms_bump: u8,
+}
+
+pub(crate) fn complete_tip_admission(
+    accounts: TipAdmission<'_>,
+    tip: u64,
+    payee: Option<Address>,
+    logical_submitter: Address,
+) -> Result<()> {
+    let config = accounts.currency;
+    let epoch = &*accounts.epoch;
+    let proof = accounts.verification;
+    require!(
+        tip > 0 && tip <= config.epoch_budget,
+        MiningError::TipAboveMaximum
+    );
     let fingerprint = verified_work(config, epoch, proof, config.address(), epoch.address())?;
     require!(
-        context.accounts.commitment.epoch == *epoch.address()
-            && context.accounts.commitment.registered == 1
-            && context.accounts.commitment.value == tip_commitment(&fingerprint, tip, payee),
+        accounts.commitment.epoch == *epoch.address()
+            && accounts.commitment.registered == 1
+            && accounts.commitment.value == tip_commitment(&fingerprint, tip, payee),
         MiningError::CommitmentMissing
     );
     let currency = *config.address();
     let recipient = proof.recipient;
-    let paid_to = payee.unwrap_or(*context.accounts.payer.address());
+    let paid_to = payee.unwrap_or(logical_submitter);
     register_claim(
         currency,
-        &mut context.accounts.epoch,
+        accounts.epoch,
         proof,
-        &mut context.accounts.claim,
-        *context.accounts.payer.address(),
-        context.bumps.claim,
+        accounts.claim,
+        *accounts.payer.address(),
+        accounts.claim_bump,
         TIPPED_CLAIM,
     )?;
-    let terms = &mut context.accounts.tip_terms;
+    let terms = accounts.terms;
     terms.currency = currency;
-    terms.epoch = *context.accounts.epoch.address();
-    terms.claim = *context.accounts.claim.address();
+    terms.epoch = *accounts.epoch.address();
+    terms.claim = *accounts.claim.address();
     terms.recipient = recipient;
     terms.paid_to = paid_to;
-    terms.rent_recipient = *context.accounts.payer.address();
+    terms.rent_recipient = *accounts.payer.address();
     terms.tip = tip;
-    terms.expires = context.accounts.epoch.proof_deadline;
-    terms.bump = context.bumps.tip_terms;
+    terms.expires = accounts.epoch.proof_deadline;
+    terms.bump = accounts.terms_bump;
     emit!(NativeTipVerified {
         currency,
         epoch: terms.epoch,
         recipient,
         tip,
         paid_to,
-        submitter: *context.accounts.payer.address()
+        submitter: logical_submitter
     });
     Ok(())
 }
+
 fn mint_piece(
     currency: &Account<NativeCurrency>,
     supply: &mut Account<gate::NativeSupply>,

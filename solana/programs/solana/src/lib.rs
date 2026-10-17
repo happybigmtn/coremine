@@ -111,6 +111,21 @@ pub mod solana {
     ) -> Result<()> {
         instructions::tip::admit_native_tip(context, tip, payee)
     }
+    pub fn authorize_native_pda_tip(
+        context: &mut Context<AuthorizeNativePdaTipAccountConstraints>,
+        tip: u64,
+        payee: Option<Address>,
+    ) -> Result<()> {
+        instructions::pda_tip::authorize_native_pda_tip(context, tip, payee)
+    }
+    pub fn admit_native_pda_tip(
+        context: &mut Context<AdmitNativePdaTipAccountConstraints>,
+        tip: u64,
+        payee: Option<Address>,
+    ) -> Result<()> {
+        instructions::pda_tip::admit_native_pda_tip(context, tip, payee)
+    }
+
     pub fn collect_native_tip(
         context: &mut Context<CollectNativeTipAccountConstraints>,
     ) -> Result<()> {
@@ -306,4 +321,5 @@ pub enum MiningError {
     TipAboveMaximum,
     TipNotAuthorized,
     InvalidTipRoute,
+    InvalidPdaTipConsent,
 }

@@ -121,3 +121,18 @@ pub struct NativeTip {
     pub bump: u8,
     pub padding: [u8; 7],
 }
+
+// Transaction-local consent: successful admission consumes/closes it. There is
+// no standalone close/reuse API and no change to any existing account layout.
+#[account]
+pub struct NativePdaTipConsent {
+    pub binding: [u8; 32],
+    pub recipient: Address,
+    pub rent_recipient: Address,
+    pub controller: Address,
+    pub slot: u64,
+    pub timestamp: u64,
+    pub instruction_index: u16,
+    pub bump: u8,
+    pub padding: [u8; 5],
+}

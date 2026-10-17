@@ -48,6 +48,38 @@ pub mod coremine_advance_proxy {
             }, &[&seeds[..]],
         ).invoke(&coremine_program::instruction::AdmitNativeTip { tip, payee }.data())
     }
+    pub fn authorize_native_pda_tip(
+        context: &mut Context<ForwardPdaConsentAccountConstraints>,
+        tip: u64,
+        payee: Option<Address>,
+        sign_recipient: bool,
+        catch_error: bool,
+    ) -> Result<()> {
+        let bump = [context.bumps.recipient];
+        let seeds = [b"tip-recipient".as_ref(), bump.as_ref()];
+        let accounts = &mut context.accounts;
+        let cpi_accounts = coremine_program::instructions::pda_tip::__cpi_accounts_authorizenativepdatipaccountconstraints::AuthorizeNativePdaTipAccountConstraints {
+            payer: accounts.payer.try_to_cpi_handle_mut()?,
+            currency: accounts.currency.to_cpi_handle(), epoch: accounts.epoch.to_cpi_handle(),
+            verification: accounts.verification.to_cpi_handle(), commitment: accounts.commitment.to_cpi_handle(),
+            claim: accounts.claim.to_cpi_handle(), tip_terms: accounts.tip_terms.to_cpi_handle(),
+            consent: accounts.consent.try_to_cpi_handle_mut()?, recipient: accounts.recipient.to_cpi_handle(),
+            system_program: accounts.system_program.to_cpi_handle(), instructions: accounts.instructions.to_cpi_handle(),
+        };
+        let data = coremine_program::instruction::AuthorizeNativePdaTip { tip, payee }.data();
+        let result = if sign_recipient {
+            CpiContext::new_with_signer(&coremine_program::ID, cpi_accounts, &[&seeds[..]])
+                .invoke(&data)
+        } else {
+            CpiContext::new(&coremine_program::ID, cpi_accounts).invoke(&data)
+        };
+        if catch_error {
+            let _ = result;
+            Ok(())
+        } else {
+            result
+        }
+    }
 }
 
 #[derive(Accounts)]
@@ -96,6 +128,42 @@ pub struct ForwardTipAccountConstraints {
     pub system_program: Program<System>,
 
     /// CHECK: forwarded to the Mine's fixed canonical Instructions sysvar constraint.
+    pub instructions: UncheckedAccount,
+
+    #[account(executable)]
+    pub mining_program: Program<coremine_program::NativeMiningProgram>,
+}
+
+#[derive(Accounts)]
+pub struct ForwardPdaConsentAccountConstraints {
+    #[account(mut)]
+    pub payer: Signer,
+
+    pub currency: Account<coremine_program::NativeCurrency>,
+
+    pub epoch: Account<coremine_program::NativeEpoch>,
+
+    pub verification: Account<coremine_program::NativeVerification>,
+
+    pub commitment: Account<coremine_program::NativeCommitment>,
+
+    /// CHECK: the Mine validates its canonical future claim address.
+    pub claim: UncheckedAccount,
+
+    /// CHECK: the Mine validates its canonical future terms address.
+    pub tip_terms: UncheckedAccount,
+
+    /// CHECK: only the Mine initializes and binds its ephemeral consent PDA.
+    #[account(mut)]
+    pub consent: UncheckedAccount,
+
+    /// CHECK: actual invoke_signed uses these exact controller-owned seeds.
+    #[account(seeds=[b"tip-recipient"],bump)]
+    pub recipient: UncheckedAccount,
+
+    pub system_program: Program<System>,
+
+    /// CHECK: the Mine validates the fixed Instructions address and sequence.
     pub instructions: UncheckedAccount,
 
     #[account(executable)]
