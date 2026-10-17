@@ -1,0 +1,17 @@
+
+> coremine-solana@0.1.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ checkpoint survives reload with private modes and rejects another binding (7.998147ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.443541ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (8.854003ms)
+✔ independent journeys do not contend on one process-global lock (4.15494ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (7.797283ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.711509

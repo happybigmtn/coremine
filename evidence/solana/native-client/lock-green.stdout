@@ -1,0 +1,12 @@
+✔ checkpoint survives reload with private modes and rejects another binding (8.863754ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.354269ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (8.072641ms)
+✔ independent journeys do not contend on one process-global lock (4.168205ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.332619

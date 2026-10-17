@@ -1,0 +1,41 @@
+
+> coremine-solana@0.1.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ checkpoint survives reload with private modes and rejects another binding (8.65108ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.435551ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (8.79766ms)
+✔ independent journeys do not contend on one process-global lock (3.905467ms)
+✖ patched transitive TOML parser retains the pinned Anchor configuration API (10.586656ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.580623
+
+✖ failing tests:
+
+test at tests/checkpoint.test.ts:1:2471
+✖ patched transitive TOML parser retains the pinned Anchor configuration API (10.586656ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [Object: null prototype] {
+  - {
+      anchor_version: '2.0.0-rc.2',
+      package_manager: 'npm'
+    }
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/checkpoint.test.ts:105:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { anchor_version: '2.0.0-rc.2', package_manager: 'npm' },
+    expected: { anchor_version: '2.0.0-rc.2', package_manager: 'npm' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

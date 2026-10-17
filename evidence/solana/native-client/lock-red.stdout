@@ -1,0 +1,22 @@
+✔ checkpoint survives reload with private modes and rejects another binding (8.600382ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.3568ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (60.906917ms)
+✖ independent journeys do not contend on one process-global lock (24.759396ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.621335
+
+✖ failing tests:
+
+test at tests/checkpoint.test.ts:1:2066
+✖ independent journeys do not contend on one process-global lock (24.759396ms)
+  Error: Journey already has a live worker or flock failed
+      at ChildProcess.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/client/checkpoint.ts:134:15)
+      at ChildProcess.emit (node:events:514:20)
+      at maybeClose (node:internal/child_process:1125:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:305:5)

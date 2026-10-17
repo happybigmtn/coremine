@@ -1,0 +1,99 @@
+{
+  "recorded_utc": "2026-10-17T00:55:31.658262+00:00",
+  "source_commit": "94e5ede7233755b08606a76ef16ab913d1de23bb",
+  "base_commit": "ed71d3fe2b4ef7047a02e0a4b738d86a6b7817da",
+  "source_sha256": {
+    "CHANGELOG.md": "3732c1b17a1beb83f03d29fb5112bde251d39024be7510716e3b960712da4cbc",
+    "README.md": "912d8eda66d72b00f867994c797c45c9742572a0bcc80c2da01b7d8236c26078",
+    "docs/native-solana-client.md": "1df8935262a41283846063681eb5edfe416ab03973744e7969e9dfe24641faff",
+    "solana/Cargo.lock": "2863f2ae309837e8c136663803971754745afe71228773a652b4fbb8727cc95a",
+    "solana/client/checkpoint.ts": "c31388a51d8e7296d194e5c41046e4288e30c1a5cc33315da6fd39c6f11369e8",
+    "solana/client/miner.ts": "a8103c75fd8c263b97e0f62ac10b5de883726a6556ba0bc5223b349021c651ad",
+    "solana/client/native-client.ts": "bb15efec56d12015cb2a29082b814a453c74347d9e4d7e1a3323a9962e37556f",
+    "solana/client/transactions.ts": "1ba9a4ff46b356c662bd38a69de3899a698a02886fb48213e7a0af3a4cdfc874",
+    "solana/idl/coremine.json": "1bd986f08cd22785788fca49020ce204175c86d4093833d53c1b1a84e8a086e2",
+    "solana/idl/coremine.ts": "4ddda34d74f90e8638eb500c8c84b0e7db03d55183d05c895f79c5e27fe58ba5",
+    "solana/package-lock.json": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6",
+    "solana/package.json": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f",
+    "solana/programs/solana/Cargo.toml": "bd9edb275e3c538ce7885280d178c563ed1ba6e5958c0572ad1375ddea6e633a",
+    "solana/programs/solana/tests/native_client.rs": "14f7a736023d09a93b41f32f2a64959c08e28460cfdca6c28989de358ef25067",
+    "solana/tests/checkpoint.test.ts": "3f88867978872c05e2828048a99eed3e69a3126f18779d24615563d1d2a78ccb",
+    "solana/tests/native_client_svm.ts": "abf9f7a144485d6114b205483563a75c54e4f53aa6a8a6416de81bd72e7759d4",
+    "solana/tsconfig.json": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+  },
+  "reused_program_source": "5ff9bbadf7fbba1e72f953722006c33e86b3cdfe",
+  "program_source_unchanged": true,
+  "elf_sha256": "3ea84f204ecbe73bbfae13d2391e5aa11474bcc41790c1a4076e808a0192c029",
+  "elf_provenance": "Exact already-cleared artifact copied from frozen original clone, asserted sha3ea84f204ecbe73bbfae13d2391e5aa11474bcc41790c1a4076e808a0192c029 before use. Runtime program sources unchanged; only directbase64dev dependency reference added to existing lock package.",
+  "native_c_source_sha256": "6844c455c436ac3b065f8adb6c95ec65e72d44f0756ca31c29236902bd01d692",
+  "commands": {
+    "idl": "anchor idl build -p solana --out idl/coremine.json --out-ts idl/coremine.ts -- --lib",
+    "typecheck": "npm --prefix solana run check",
+    "node": "npm --prefix solana test",
+    "svm": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture"
+  },
+  "outcomes": {
+    "typecheck": "exit0",
+    "node": "5PASS0FAIL",
+    "actual_signed_wire_svm": "1PASS0FAIL6.47s;104actualcommittedtransactions"
+  },
+  "actual_committed_transactions": {
+    "count": 104,
+    "execution_compute_sum": 86821637,
+    "execution_compute_peak": 1177335,
+    "fees_lamports_sum": 525000,
+    "packet_bytes_max": 834,
+    "loaded_account_bytes_max": 540511,
+    "shared_setup": 3,
+    "complete_claim_including_three_closures": 101,
+    "proof_progress": 89,
+    "proof_begin_upload_progress": 95,
+    "through_collect": 98
+  },
+  "controls": [
+    "All protocol-owned state created by actual program instructions; actual tokenCPIs, actualKit-signature verification and existing fullRSA2048/all64 primality predicate.",
+    "C worker computes native transcript from actual configured modulus/domain/seed/recipient; independent oracle parity and interrupted checkpoint tests reused from cleared88cf.",
+    "SeparateNodeprocess restarts after commitment and partialupload.",
+    "SIGKILL during a lost response AFTER actual SVM commitment, with durable pending signature and kernel lock live; fresh process reconciles without duplicate append or mint.",
+    "Same epoch count1, collectedcount1, cumulative issued5, actualMintSupply5, recipientTokenBalance5.",
+    "Three stateclosures; subsequent freshprocess produces no new transaction; a fresh empty worker for expiredclosedepoch returns expired without mint.",
+    "Owner-only checkpoint/value directories/files, wrongbinding and symlink refusal, samejourney exclusion and independentjourney concurrentlocks.",
+    "Everyclient instruction simulated;10percent headroom boundedby1.4m, actualwritableaccount prioritypercentile capped, signedpacket<=1232."
+  ],
+  "retained_failures": {
+    "idl_initial": "IDL command initially compiled integrationtests before an ELF existed. Corrected command -- --lib generates realIDL without weakening runtime suite.",
+    "optional_accounts": "RawAnchorinstruction namespace requires programIDsentinel for absent optionalaccounts; null caused frontend validation failure before second SVMtransaction. Testfixture now uses correct Anchoroptional encoding.",
+    "fixture_path": "Lexical .. parent path incorrectly selected programs/perp_miner; canonicalized fixture root. No program/client workaround.",
+    "lock": "Initialflock invocation used filename3 and serialized unrelatedjourneys. Distinguishing RED retained; corrected descriptor-only invocation holds shared open-file description, excludes samejourney and permits distinctjourneys; SIGKILL recovery tested. Accidental empty untracked3file deleted, excludedfromGit.",
+    "toml_test": "Patchedparser returned null-prototypeobjects; initial strictprototype equality assertion failed although fields matched. Corrected test checks actualconfiguration values without requiring a vulnerable prototype."
+  },
+  "limits": [
+    "Clock/SlotHashes controlled in localSVM;14second liveproofwindow unqualified.",
+    "TwoIPCobservations share one syntheticbank; no real provider independence, networklatency, schedulerTPS or publicqualification claim.",
+    "Existingprogram/SBFclearance carries forward; newclient/source still needs both affectedindependent reviews.",
+    "Automaticadvance/idempotentseed/earlyvoid, tokeninterfaces, independenttokenceiling/immutability, tips/routes/airdrop, completeboundarymatrix,multi-epochworker and sharedglobalcurrency remain required.",
+    "No publicnetworksigning/keys/funds/deployment. Ephemeral localtestsigner only; neverpersisted or includedinlogs."
+  ],
+  "artifacts_sha256": {
+    "svm-green.stdout": "93dc76edb227fa6910b75a9ac575016048e49e37439216eeb75eb27330856449",
+    "svm-green.stderr": "8f052957eab9eed6cae99dac9a43928e18b259a8f74c554ac83e464d203ec0a2",
+    "node-green.stdout": "0261a9440a19713bf25f417f4965724354571b906db504056c77fa5a81575866",
+    "node-green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck-green.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "typecheck-green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lock-red.stdout": "39997126b38623aa079701f28d46a42f73988dc67eea44fb0129cd58a8e846f0",
+    "lock-red.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lock-green.stdout": "398475495b9a8efd609ac638ea2e8ea3dc03b886e382e742db617cce5e3df9f2",
+    "lock-green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial-idl-optional-red.stdout": "0bfe6a5da82a59e35b15212e25cc3286705ba78bb7023ae3dfc0380abe65940e",
+    "initial-idl-optional-red.stderr": "aac096928497cb3eed2d51845f0db86da88ce90898f9b5026bbfc3cfbc9c64da",
+    "fixture-path-red.stdout": "6d5e8cb1ffc5d447d43671e67492de1a903ddb2c6db7fb303df4db6f5733e8d4",
+    "fixture-path-red.stderr": "fb575010530d6cf5c92f7fffcc6072c0d82131085431aa972b11035defc7360d",
+    "toml-test-prototype-red.stdout": "5ec88993633240d383a5cd6c47f72b457525f087f8e76800fc394dd43f14b541",
+    "toml-test-prototype-red.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "idl-initial-build-red.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "idl-initial-build-red.stderr": "5883d372a08239aa6116bc2e2b8a96e2ae90a8476a841883337095014bd2aa31",
+    "idl-lib-green.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "idl-lib-green.stderr": "45773b4606e47f4c69a2c1b377a3fa794986e31e488dfb410f1111c4274e15de"
+  }
+}

@@ -1,0 +1,9 @@
+WARNING: `idl-build` feature of `anchor-spl` is not enabled. This is likely to result in cryptic compile errors.
+
+	To solve, add `anchor-spl/idl-build` to the `idl-build` feature list:
+
+	[features]
+	idl-build = ["anchor-spl/idl-build", ...]
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-6f69a8e87e1b4c75)
