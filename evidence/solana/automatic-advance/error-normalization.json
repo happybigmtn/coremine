@@ -1,0 +1,15 @@
+{
+  "source_commit": "eac76d99a5d9ade59f8d15a1463670e8c1bfd017",
+  "base_evidence_commit": "e576991eb3e8b0a3708e9d987672f3a0e0f1cfce",
+  "prior_manifest_sha256": "2fad3961c61ba751292bc982ae47a1d9681ebda62b4b0813d114d36f2769fb23",
+  "source_sha256": {
+    "solana/client/native-client.ts": "65e96e219f79d4e3e758627b3fcc4939c40596a1ef60909b7946800eecfa50ef"
+  },
+  "command": "npm --prefix solana run check",
+  "result": "exit0",
+  "scope": "Diagnostic-only P3 normalization per Solana TYPESCRIPT.md; preserve actual Error/SimulationRefused instances, exact prefix index/code decision unchanged. No program/IDL/miner/wire/finality/accounting changes; prior runtime/evidence preserved, no whole-journey replay. Independent original review and affected same-role clearance required.",
+  "artifacts_sha256": {
+    "error-normalization.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "error-normalization.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
