@@ -31,6 +31,10 @@ pub mod solana {
         instructions::airdrop::claim_native_airdrop(context, recipient_address, amount, position, path)
     }
 
+    pub fn claim_native_airdrop_staged(context:&mut Context<ClaimNativeAirdropStagedAccountConstraints>)->Result<()> {
+        instructions::airdrop::claim_native_airdrop_staged(context)
+    }
+
     pub fn create_currency_v2(
         context: &mut Context<CreateCurrencyV2AccountConstraints>,
         parameters: CurrencyParameters,

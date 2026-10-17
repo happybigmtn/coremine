@@ -1,7 +1,8 @@
 # Coremine
 
 This branch adds an uncompiled [native airdrop v3 source proposal](docs/native-airdrop-source-proposal.md).
-Its new instructions, tests and client builder have not run. Generated interfaces
+Its source includes affected alias corrections and depth-preserving staged proofs.
+New instructions, tests and client builders have not run. Generated interfaces
 and all earlier v2 results remain at their sealed baseline; they do not validate v3.
 
 This branch contains a [mint initialization v2 proposal](docs/native-mint-pda-source-proposal.md).

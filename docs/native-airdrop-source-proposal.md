@@ -57,8 +57,9 @@ The claim forwarder reads canonical Mine currency state and signs only for its P
 Gate independently validates that signer against the existing canonical Gate supply,
 Merkle proof, mint/recipient and reserve. It does not use a trusted offchain signer.
 Like the EVM Token claim's readonly `currentEra()` query, it does not advance or
-mutate Mine epoch state. This new entry must be mapped explicitly in the required
-Spec review; this authorship is not a waiver of the original advancement criterion.
+mutate Mine epoch state. The original independent Spec source review cleared this token-issuance mapping
+without changing epoch progression; staged finalization uses the same readonly
+decision. The affected changes still need their original independent review axes.
 
 ## Conservation and permanent storage
 
@@ -108,12 +109,58 @@ Standards and funds/Spec reviews remain, followed only when eligible by actual
 lock/IDL generation, separate leaf SBF builds, strict all-helper TypeScript checks,
 real loader admission and the authored/new plus original lifecycle/recovery suites.
 
-The logical32-sibling proof maximum matches EVM, but a single native transaction
-with a long path and all claim accounts can exceed1232 bytes. This source proposal
-does not claim full-depth transport feasibility. Exact packet/account/CU measurement
-and, if required, a bounded staged-proof design preserving the same immutable leaf,
-ordered path and one-claim registry are an explicit remaining native acceptance
-item; no smaller proof policy or fake completion is substituted.
+The initial one-shot proposal could not transport the full32 siblings: the original
+review calculated1084B of instruction data and at least1313B even with an optimistic
+v0 lookup arrangement. The affected source adds staged transport without reducing
+depth: begin an immutable proof account, append at most8 ordered siblings per call
+with a checked expected offset, then finalize against the same root/recipient/amount.
+One-shot small paths remain available. Actual packet and compute/rent measurements
+are still unrun; source authorship alone does not close the review finding.
+
+## Affected source correction after independent reviews
+
+Baseline for corrections is `638c5404`. Installed Anchor2.0.0-rc.2's derive marks
+`unsafe(dup)` writable and opts only that slot out of its mutable-alias mask. Both
+payer and recipient slots now opt in in the Mine and Gate one-shot/finalize contexts;
+they are untyped-wallet views without aliased data borrows. The Mine forwards the
+recipient with `try_to_cpi_handle_mut()` to the Gate's actual mutable CPI slot.
+A valid self-paid claim is authored for both Token programs. Over-cap tests assert
+actual expected `AboveCeiling`6003 so an alias error cannot masquerade as a cap check.
+New Gate account declarations move into `state.rs` without changing the names/fields
+of either earlier airdrop type. Original v2 account definitions remain intact.
+
+The new `NativeAirdropProofV3` stores authority, airdrop, currency, mint, genesis,
+root, recipient, amount, position, depth, transcript, rolling node and processed
+cursor. Its PDA includes the fixed Gate, airdrop, authority and full context digest.
+The digest includes the full bound leaf, configured root, position and depth.
+Begin is idempotent for exactly the same binding and never resets progress. An
+append authenticates the buffer authority and context, requires the expected cursor,
+and hashes1..8 siblings in order. It cannot skip/replay an offset or exceed depth32.
+Changed sibling contents can create only an invalid accumulated root; finalization
+must refuse it. There is no trusted signer or accepted offchain verification flag.
+
+Finalization reads the stored claim fields, rechecks current Mine seeded era and
+Gate time, completeness, full root, permanent recipient receipt, independent caps
+and exact token deltas atomically. It shares the same checked issuance helper as
+the one-shot path. Uploading before earliest start or finishing after era2 cannot
+bypass final eligibility. Existing mining rewards/proof semantics are untouched.
+
+Only the buffer authority can close its progress account and recover its rent,
+including while partial or after invalid input. Recreating the buffer creates no
+claim eligibility: the separate permanent receipt survives every allowed buffer/
+ATA closure. A successful claimant can rebuild the full proof but cannot mint again.
+Receipts/configuration retain their permanent-rent limitation; no new close/reset
+path is added for them.
+
+The client authors finite begin/append/finalize/close builders and validates an
+observed cursor against the immutable plan and ordered-prefix hash before selecting
+the next chunk. It does not run a worker or weaken finalized journaling/read fences.
+New source tests exercise both-token depth32 completion with packet assertions,
+interrupted/idempotent resume, missing/reordered/altered chunks, bad bindings,
+current time/era, checked overflow/caps, authority refusal, buffer close/recreation
+and duplicate receipts. All are UNRUN source. The original source reports/failures
+remain retained; required same-role affected reviews and actual future generation,
+compilation and handler execution still determine acceptance.
 
 No command is executed here. Future validation includes the genuine
 `cargo test -p solana --test native_airdrop --test native_lifecycle --test native_client`

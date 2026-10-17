@@ -1,7 +1,8 @@
 import type { Program } from "@anchor-lang/core";
 import { keccak_256 } from "@noble/hashes/sha3.js";
-import { getAddressEncoder, getProgramDerivedAddress, type Address } from "@solana/kit";
+import { address, getAddressEncoder, getProgramDerivedAddress, type Address } from "@solana/kit";
 import type { Solana } from "../idl/coremine.js";
+import type { CoremineTokenGate } from "../idl/token-gate.js";
 
 export interface AirdropDomainV3 {
   genesis: Uint8Array;
@@ -93,4 +94,101 @@ export function buildNativeAirdropClaimV3(
   if (input.recipient !== accounts.recipient) throw new Error("Recipient binding mismatch");
   return program.instruction.claimNativeAirdrop(input.recipient, input.amount, input.position,
     input.path.map((sibling) => Array.from(sibling)), { accounts });
+}
+
+export interface PreparedAirdropProofV3 {
+  domain: AirdropDomainV3; root: Uint8Array; airdrop: Address; authority: Address;
+  recipient: Address; amount: bigint; position: bigint; path: ReadonlyArray<Uint8Array>;
+  transcript: Uint8Array; proof: Address;
+}
+export interface AirdropProofCursorV3 {
+  authority: Address; airdrop: Address; recipient: Address; currency: Address; mint: Address;
+  genesis: Uint8Array; root: Uint8Array; node: Uint8Array; transcript: Uint8Array;
+  amount: bigint; position: bigint; depth: number; processed: number; initialized: number;
+}
+const sameBytes = (left: Uint8Array, right: Uint8Array) =>
+  left.length === right.length && left.every((byte, index) => byte === right[index]);
+export function airdropProofTranscriptV3(
+  domain: AirdropDomainV3, root: Uint8Array, airdrop: Address,
+  recipient: Address, amount: bigint, position: bigint, depth: number,
+): Uint8Array {
+  if (!Number.isInteger(depth) || depth < 0 || depth > 32 || position < 0n
+    || position >> BigInt(depth) !== 0n) throw new Error("Unreadable proof depth/position");
+  const encodedPosition = new Uint8Array(8);
+  new DataView(encodedPosition.buffer).setBigUint64(0, position, false);
+  return keccak_256(concatenate([text("Coremine-Solana-airdrop-proof-v3"),
+    new Uint8Array(encodeAddress.encode(airdrop)), bytes32(root),
+    airdropLeafV3(domain, recipient, amount), encodedPosition, new Uint8Array([depth])]));
+}
+export async function prepareNativeAirdropProofV3(
+  domain: AirdropDomainV3, root: Uint8Array, airdrop: Address, authority: Address,
+  recipient: Address, amount: bigint, position: bigint, path: ReadonlyArray<Uint8Array>,
+): Promise<PreparedAirdropProofV3> {
+  if (airdrop !== await deriveNativeAirdropV3(domain.currency, domain.tokenGateProgram))
+    throw new Error("Airdrop deployment PDA mismatch");
+  const siblings = path.map((sibling) => new Uint8Array(bytes32(sibling)));
+  const leaf = airdropLeafV3(domain, recipient, amount);
+  if (!sameBytes(airdropRootV3(leaf, position, siblings), bytes32(root)))
+    throw new Error("Entitlement does not reach the configured root");
+  const transcript = airdropProofTranscriptV3(domain, root, airdrop, recipient, amount, position, siblings.length);
+  const proof = (await getProgramDerivedAddress({ programAddress: domain.tokenGateProgram,
+    seeds: [text("airdrop-proof-v3"), encodeAddress.encode(airdrop), encodeAddress.encode(authority), transcript] }))[0];
+  return { domain: { ...domain, genesis: new Uint8Array(domain.genesis) }, root: new Uint8Array(root),
+    airdrop, authority, recipient, amount, position, path: siblings, transcript, proof };
+}
+export function validateAirdropProofCursorV3(plan: PreparedAirdropProofV3, cursor: AirdropProofCursorV3): void {
+  if (!sameBytes(airdropProofTranscriptV3(plan.domain, plan.root, plan.airdrop, plan.recipient,
+    plan.amount, plan.position, plan.path.length), plan.transcript)
+    || !sameBytes(airdropRootV3(airdropLeafV3(plan.domain, plan.recipient, plan.amount), plan.position, plan.path), plan.root))
+    throw new Error("Prepared proof context/path was altered");
+  if (cursor.initialized !== 1 || cursor.authority !== plan.authority || cursor.airdrop !== plan.airdrop
+    || cursor.recipient !== plan.recipient || cursor.currency !== plan.domain.currency || cursor.mint !== plan.domain.mint
+    || cursor.amount !== plan.amount || cursor.position !== plan.position || cursor.depth !== plan.path.length
+    || !Number.isInteger(cursor.processed) || cursor.processed < 0 || cursor.processed > cursor.depth
+    || !sameBytes(cursor.genesis, plan.domain.genesis) || !sameBytes(cursor.root, plan.root)
+    || !sameBytes(cursor.transcript, plan.transcript)) throw new Error("Immutable proof checkpoint binding mismatch");
+  const mask = (1n << BigInt(cursor.processed)) - 1n;
+  const expected = airdropRootV3(airdropLeafV3(plan.domain, plan.recipient, plan.amount),
+    plan.position & mask, plan.path.slice(0, cursor.processed));
+  if (!sameBytes(cursor.node, expected)) throw new Error("Proof cursor does not match ordered siblings");
+}
+
+// Builders produce finite instructions only; callers retain finalized journaling/read fences.
+// After interruption, fetch the actual Gate-owned proof account and validate its cursor
+// before selecting the next offset. Never assume an unconfirmed append took effect.
+export function buildBeginAirdropProofV3(gate: Program<CoremineTokenGate>, plan: PreparedAirdropProofV3) {
+  return gate.instruction.beginAirdropProofV3(plan.recipient, plan.amount, plan.position,
+    plan.path.length, Array.from(plan.transcript), { accounts: {
+      authority: plan.authority, airdrop: plan.airdrop, proof: plan.proof,
+      systemProgram: address("11111111111111111111111111111111"),
+    } });
+}
+export function buildAppendAirdropProofV3(
+  gate: Program<CoremineTokenGate>, plan: PreparedAirdropProofV3, cursor: AirdropProofCursorV3,
+) {
+  validateAirdropProofCursorV3(plan, cursor);
+  if (cursor.processed === plan.path.length) throw new Error("Proof already complete");
+  const chunk = plan.path.slice(cursor.processed, cursor.processed + 8);
+  return gate.instruction.appendAirdropProofV3(cursor.processed,
+    chunk.map((sibling) => Array.from(sibling)), { accounts: {
+      authority: plan.authority, airdrop: plan.airdrop, proof: plan.proof,
+    } });
+}
+export function buildFinalizeAirdropProofV3(
+  mine: Program<Solana>, plan: PreparedAirdropProofV3, cursor: AirdropProofCursorV3,
+  accounts: { payer: Address; currency: Address; supply: Address; airdrop: Address; proof: Address;
+    claim: Address; mint: Address; recipient: Address; destination: Address; tokenGateProgram: Address;
+    tokenProgram: Address; associatedTokenProgram: Address; systemProgram: Address },
+) {
+  validateAirdropProofCursorV3(plan, cursor);
+  if (cursor.processed !== plan.path.length || !sameBytes(cursor.node, plan.root))
+    throw new Error("Proof is not completely verified");
+  if (accounts.currency !== plan.domain.currency || accounts.mint !== plan.domain.mint
+    || accounts.airdrop !== plan.airdrop || accounts.proof !== plan.proof
+    || accounts.recipient !== plan.recipient || accounts.tokenGateProgram !== plan.domain.tokenGateProgram)
+    throw new Error("Finalization deployment/recipient binding mismatch");
+  return mine.instruction.claimNativeAirdropStaged({ accounts });
+}
+export function buildCloseAirdropProofV3(gate: Program<CoremineTokenGate>, plan: PreparedAirdropProofV3) {
+  return gate.instruction.closeAirdropProofV3({ accounts: { authority: plan.authority, proof: plan.proof } });
 }

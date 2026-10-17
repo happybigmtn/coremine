@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Propose immutable native airdrop-v3 state and permissionless Merkle claims with durable recipient receipts; source only, with compilation, actual IDL generation and runtime acceptance pending.
+- Propose immutable native airdrop-v3 claims with durable recipient receipts, wallet-alias corrections and depth-preserving staged proof transport; source only, with independent affected reviews, generation, compilation and runtime acceptance pending.
 
 - Compile initialization-only v2 Gate-derived mint PDAs and generate actual Anchor v2 interfaces; retain owned local loader, both-token initialization, wrong-domain rollback and genuine old-state lifecycle results. Independent affected reviews and full release qualification remain open.
 

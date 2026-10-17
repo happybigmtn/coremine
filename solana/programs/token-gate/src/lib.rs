@@ -1,6 +1,8 @@
 use anchor_lang::{address, prelude::*};
 pub mod instructions;
 pub mod airdrop;
+pub mod staged_airdrop;
+pub use staged_airdrop::*;
 pub use airdrop::*;
 pub mod state;
 pub use instructions::*;
@@ -51,6 +53,23 @@ pub mod coremine_token_gate {
         airdrop::claim_airdrop_v3(context, recipient_address, amount, position, path)
     }
 
+    pub fn begin_airdrop_proof_v3(
+        context:&mut Context<BeginAirdropProofV3AccountConstraints>, recipient_address:Address,
+        amount:u64,position:u64,depth:u8,transcript:[u8;32],
+    )->Result<()> {
+        staged_airdrop::begin_airdrop_proof_v3(context,recipient_address,amount,position,depth,transcript)
+    }
+    pub fn append_airdrop_proof_v3(context:&mut Context<AppendAirdropProofV3AccountConstraints>,
+        expected_offset:u8,siblings:Vec<[u8;32]>)->Result<()> {
+        staged_airdrop::append_airdrop_proof_v3(context,expected_offset,siblings)
+    }
+    pub fn claim_staged_airdrop_v3(context:&mut Context<ClaimStagedAirdropV3AccountConstraints>)->Result<()> {
+        staged_airdrop::claim_staged_airdrop_v3(context)
+    }
+    pub fn close_airdrop_proof_v3(context:&mut Context<CloseAirdropProofV3AccountConstraints>)->Result<()> {
+        staged_airdrop::close_airdrop_proof_v3(context)
+    }
+
     pub fn mint_mined(
         context: &mut Context<MintMinedAccountConstraints>,
         amount: u64,
@@ -70,4 +89,7 @@ pub enum SupplyError {
     AirdropClosed,
     AirdropAlreadyClaimed,
     AirdropNotEntitled,
+    AirdropProofSequence,
+    AirdropProofIncomplete,
+    AirdropProofChunk,
 }

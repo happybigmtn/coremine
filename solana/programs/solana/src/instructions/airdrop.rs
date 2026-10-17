@@ -69,7 +69,7 @@ pub fn claim_native_airdrop(
         airdrop: context.accounts.airdrop.try_to_cpi_handle_mut()?,
         claim: context.accounts.claim.try_to_cpi_handle_mut()?,
         mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-        recipient: context.accounts.recipient.to_cpi_handle(),
+        recipient: context.accounts.recipient.try_to_cpi_handle_mut()?,
         destination: context.accounts.destination.try_to_cpi_handle_mut()?,
         token_program: context.accounts.token_program.to_cpi_handle(),
         associated_token_program: context.accounts.associated_token_program.to_cpi_handle(),
@@ -108,7 +108,7 @@ pub struct CreateCurrencyV3AccountConstraints {
 #[derive(Accounts)]
 #[instruction(recipient_address: Address)]
 pub struct ClaimNativeAirdropAccountConstraints {
-    #[account(mut)]
+    #[account(unsafe(dup))]
     pub payer: Signer,
     #[account(seeds=[b"native-currency",currency.founder.as_ref(),&currency.identity],bump=currency.bump)]
     pub currency: Account<NativeCurrency>,
@@ -138,4 +138,66 @@ pub struct ClaimNativeAirdropAccountConstraints {
 
 pub fn airdrop_address(currency: &Address) -> Address {
     Address::find_program_address(&[gate::AIRDROP_SEED_V3, currency.as_ref()], &gate::ID).0
+}
+
+pub fn claim_native_airdrop_staged(
+    context:&mut Context<ClaimNativeAirdropStagedAccountConstraints>,
+)->Result<()> {
+    use gate::staged_airdrop::__cpi_accounts_claimstagedairdropv3accountconstraints::ClaimStagedAirdropV3AccountConstraints as StagedClaimCpi;
+    let currency=&context.accounts.currency;
+    let now=u64::try_from(Clock::get()?.unix_timestamp).map_err(|_|gate::SupplyError::AirdropClosed)?;
+    require!(now>=currency.earliest_start && currency.seeded_count<=currency.era_length,
+        gate::SupplyError::AirdropClosed);
+    require!(context.accounts.airdrop.genesis==currency.genesis
+        && context.accounts.airdrop.ceiling==currency.airdrop_ceiling
+        && context.accounts.airdrop.decimals==currency.decimals,MiningError::WrongDomain);
+    let bump=[currency.bump];
+    let seeds=[b"native-currency".as_ref(),currency.founder.as_ref(),currency.identity.as_ref(),bump.as_ref()];
+    CpiContext::new_with_signer(&gate::ID,StagedClaimCpi {
+        payer:context.accounts.payer.try_to_cpi_handle_mut()?,currency:currency.to_cpi_handle(),
+        supply:context.accounts.supply.to_cpi_handle(),airdrop:context.accounts.airdrop.try_to_cpi_handle_mut()?,
+        proof:context.accounts.proof.to_cpi_handle(),claim:context.accounts.claim.try_to_cpi_handle_mut()?,
+        mint:context.accounts.mint.try_to_cpi_handle_mut()?,recipient:context.accounts.recipient.try_to_cpi_handle_mut()?,
+        destination:context.accounts.destination.try_to_cpi_handle_mut()?,
+        token_program:context.accounts.token_program.to_cpi_handle(),
+        associated_token_program:context.accounts.associated_token_program.to_cpi_handle(),
+        system_program:context.accounts.system_program.to_cpi_handle(),
+    },&[&seeds[..]]).invoke(&gate::instruction::ClaimStagedAirdropV3{}.data())?;
+    context.accounts.airdrop.revalidate_after_cpi()?;
+    context.accounts.mint.revalidate_after_cpi()?;
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct ClaimNativeAirdropStagedAccountConstraints {
+    #[account(unsafe(dup))]
+    pub payer:Signer,
+    #[account(seeds=[b"native-currency",currency.founder.as_ref(),&currency.identity],bump=currency.bump)]
+    pub currency:Account<NativeCurrency>,
+    #[account(address=currency.supply)]
+    pub supply:Account<gate::NativeSupply>,
+    #[account(mut,address=airdrop_address(currency.address()),
+        constraint=airdrop.currency==*currency.address() @ MiningError::WrongDomain,
+        constraint=airdrop.mint==currency.mint @ MiningError::WrongDomain,
+        constraint=airdrop.supply==currency.supply @ MiningError::WrongDomain)]
+    pub airdrop:Account<gate::NativeAirdropV3>,
+    #[account(constraint=proof.airdrop==*airdrop.address() @ MiningError::WrongDomain,
+        constraint=proof.currency==*currency.address() @ MiningError::WrongDomain,
+        constraint=proof.mint==currency.mint @ MiningError::WrongDomain)]
+    pub proof:Account<gate::NativeAirdropProofV3>,
+    /// CHECK: the fixed Gate validates the permanent recipient receipt during issuance.
+    #[account(mut)]
+    pub claim:UncheckedAccount,
+    #[account(mut,address=currency.mint,mint::authority=supply,mint::decimals=currency.decimals,mint::token_program=token_program)]
+    pub mint:InterfaceAccount<Mint>,
+    /// CHECK: exact immutable buffered recipient; alias opt-in matches the payer and Gate slots.
+    #[account(unsafe(dup),address=proof.recipient)]
+    pub recipient:UncheckedAccount,
+    /// CHECK: Gate validates/initializes the selected-token recipient ATA.
+    #[account(mut)]
+    pub destination:UncheckedAccount,
+    pub token_gate_program:Program<gate::TokenGateProgram>,
+    pub token_program:Interface<'static,TokenInterface>,
+    pub associated_token_program:Program<anchor_spl::associated_token::AssociatedToken>,
+    pub system_program:Program<System>,
 }

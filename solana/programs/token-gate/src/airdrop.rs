@@ -1,4 +1,4 @@
-use crate::{NativeSupply, SupplyError, MINING_PROGRAM_ID};
+use crate::{NativeSupply, NativeAirdropV3, NativeAirdropClaimV3, SupplyError, MINING_PROGRAM_ID};
 use anchor_lang::{prelude::*, CpiContext};
 use anchor_spl::{mint, token, token_interface::{self, Mint, TokenAccount, TokenInterface}};
 
@@ -6,32 +6,6 @@ pub const AIRDROP_SEED_V3: &[u8] = b"native-airdrop-v3";
 pub const AIRDROP_CLAIM_SEED_V3: &[u8] = b"airdrop-claim-v3";
 pub const AIRDROP_LABEL_V3: &[u8] = b"Coremine-Solana-airdrop-v3";
 pub const AIRDROP_LONGEST_PATH: usize = 32;
-
-// Separate account types preserve every existing NativeSupply byte and discriminator.
-#[account]
-pub struct NativeAirdropV3 {
-    pub currency: Address,
-    pub supply: Address,
-    pub mint: Address,
-    pub genesis: [u8; 32],
-    pub root: [u8; 32],
-    pub ceiling: u64,
-    pub airdropped_total: u64,
-    pub decimals: u8,
-    pub bump: u8,
-    pub padding: [u8; 6],
-}
-
-// Permanent receipts have no close/reset handler: rent recovery cannot reopen a claim.
-#[account]
-pub struct NativeAirdropClaimV3 {
-    pub airdrop: Address,
-    pub recipient: Address,
-    pub amount: u64,
-    pub claimed: u8,
-    pub bump: u8,
-    pub padding: [u8; 6],
-}
 
 pub fn leaf_v3(
     genesis: &[u8; 32], currency: &Address, mint: &Address,
@@ -88,13 +62,29 @@ pub fn claim_airdrop_v3(
     require!(airdrop.ceiling == supply.airdrop_ceiling && airdrop.decimals == supply.decimals, SupplyError::WrongDomain);
     let leaf = leaf_v3(&airdrop.genesis, &supply.currency, &supply.mint, &recipient_address, amount, supply.decimals);
     require!(root_from_v3(leaf, position, &path)? == airdrop.root, SupplyError::AirdropNotEntitled);
+    issue_claim_v3(&mut context.accounts.airdrop, &context.accounts.supply,
+        &mut context.accounts.claim, &mut context.accounts.mint, &mut context.accounts.destination,
+        context.accounts.token_program.address(), recipient_address, amount, context.bumps.claim)
+}
+
+pub(crate) fn issue_claim_v3(
+    airdrop: &mut Account<NativeAirdropV3>, supply: &Account<NativeSupply>,
+    receipt: &mut Account<NativeAirdropClaimV3>, mint: &mut InterfaceAccount<Mint>,
+    destination: &mut InterfaceAccount<TokenAccount>, token_program: &Address,
+    recipient_address: Address, amount: u64, claim_bump: u8,
+) -> Result<()> {
+    let timestamp=u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| SupplyError::AirdropClosed)?;
+    require!(timestamp>=supply.earliest_start, SupplyError::AirdropClosed);
+    require!(receipt.claimed==0, SupplyError::AirdropAlreadyClaimed);
+    require!(recipient_address!=anchor_lang::programs::System::id(), SupplyError::WrongDomain);
+    require!(airdrop.ceiling==supply.airdrop_ceiling && airdrop.decimals==supply.decimals, SupplyError::WrongDomain);
     let after = airdrop.airdropped_total.checked_add(amount).ok_or(SupplyError::AboveCeiling)?;
     require!(after <= airdrop.ceiling, SupplyError::AboveCeiling);
     let total_after = supply.mined_total.checked_add(after).ok_or(SupplyError::AboveCeiling)?;
     let lifetime = supply.mined_lifetime.checked_add(airdrop.ceiling).ok_or(SupplyError::AboveCeiling)?;
     require!(total_after <= lifetime, SupplyError::AboveCeiling);
-    let before = context.accounts.mint.supply();
-    let balance = context.accounts.destination.amount();
+    let before = mint.supply();
+    let balance = destination.amount();
     let total_before = supply.mined_total.checked_add(airdrop.airdropped_total).ok_or(SupplyError::AboveCeiling)?;
     require!(before <= total_before, SupplyError::Conservation);
     airdrop.airdropped_total = after;
@@ -102,20 +92,20 @@ pub fn claim_airdrop_v3(
     receipt.recipient = recipient_address;
     receipt.amount = amount;
     receipt.claimed = 1;
-    receipt.bump = context.bumps.claim;
+    receipt.bump = claim_bump;
     let bump = [supply.bump];
     let seeds = [b"native-supply".as_ref(), supply.currency.as_ref(), bump.as_ref()];
     token_interface::mint_to_checked(
-        CpiContext::new_with_signer(context.accounts.token_program.address(), token_interface::MintToChecked {
-            mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-            to: context.accounts.destination.try_to_cpi_handle_mut()?, authority: supply.to_cpi_handle(),
+        CpiContext::new_with_signer(token_program, token_interface::MintToChecked {
+            mint: mint.try_to_cpi_handle_mut()?,
+            to: destination.try_to_cpi_handle_mut()?, authority: supply.to_cpi_handle(),
         }, &[&seeds[..]]), amount, supply.decimals,
     )?;
-    context.accounts.mint.revalidate_after_cpi()?;
-    context.accounts.destination.revalidate_after_cpi()?;
-    require!(context.accounts.mint.supply() == before.checked_add(amount).ok_or(SupplyError::ArithmeticOverflow)?
-        && context.accounts.destination.amount() == balance.checked_add(amount).ok_or(SupplyError::ArithmeticOverflow)?
-        && context.accounts.mint.supply() <= total_after, SupplyError::Conservation);
+    mint.revalidate_after_cpi()?;
+    destination.revalidate_after_cpi()?;
+    require!(mint.supply() == before.checked_add(amount).ok_or(SupplyError::ArithmeticOverflow)?
+        && destination.amount() == balance.checked_add(amount).ok_or(SupplyError::ArithmeticOverflow)?
+        && mint.supply() <= total_after, SupplyError::Conservation);
     Ok(())
 }
 
@@ -138,7 +128,7 @@ pub struct InitializeAirdropV3AccountConstraints {
 #[derive(Accounts)]
 #[instruction(recipient_address: Address)]
 pub struct ClaimAirdropV3AccountConstraints {
-    #[account(mut)]
+    #[account(unsafe(dup))]
     pub payer: Signer,
     // Only the fixed Mine's canonical currency signer can attest its seeded era.
     #[account(address=supply.currency,owner=MINING_PROGRAM_ID)]
