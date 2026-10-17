@@ -1,0 +1,162 @@
+{
+  "task": "Bounded native-airdrop SOURCE ONLY, purpose disclosed mining currency.",
+  "baseline": "5dcc806e2ec4f149d0238b71d124dd77ccf1ae7d",
+  "initial_source_commit": "7a1b52ca5db116da072451ccdb03b6ae0acaea00",
+  "final_source_commit": "da002932aade60cce6950d3081cdfaf171819cde",
+  "checkout": "/home/r/Projects/coremine-native-airdrop-source-20261017",
+  "source_path_count": 13,
+  "source": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2927,
+      "sha256": "c352ad5c7c66fcebcbcbd41075f591dd2c8001d34190a0699b9a36c048c70b3e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4994,
+      "sha256": "678c9282155eaf3269eba0b47eab3a98d6e71bdb50993b0479510d545a13f114"
+    },
+    {
+      "path": "docs/native-airdrop-source-proposal.md",
+      "bytes": 8511,
+      "sha256": "7f1c642871e5dda2659d4ff50353b77da00c2341619d87be17132ba8ca55dc78"
+    },
+    {
+      "path": "solana/client/airdrop-v3.ts",
+      "bytes": 4974,
+      "sha256": "89fc29b9159a4a5c2ed22f83a0a0d3365bbc7e81dd5c7aabe63e6ed2a0a0c0e3"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/airdrop.rs",
+      "bytes": 7760,
+      "sha256": "27f96e3f3a5f88f2014bb6357a614996116ec5202cd07415edd9d14f22ecb0fa"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/mod.rs",
+      "bytes": 78,
+      "sha256": "faad92cb704ab5e57245c1626fb96800ddcbb842516e4b09a2be665b1b4906a9"
+    },
+    {
+      "path": "solana/programs/solana/src/lib.rs",
+      "bytes": 9535,
+      "sha256": "8e2e7424444dc32f5e66ad904bca13a0041de79d64fde7f33fa419fe8a5df4a2"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_airdrop.rs",
+      "bytes": 16608,
+      "sha256": "401413523c6c3cffca2d3a3e0f19aa35fea04a380886418e4bbe703bdeb873f5"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_lifecycle.rs",
+      "bytes": 72088,
+      "sha256": "3c8eae82283d003d935b493ab0be3344a755b9f839a0fe2bb4219dd507e36496"
+    },
+    {
+      "path": "solana/programs/token-gate/Cargo.toml",
+      "bytes": 741,
+      "sha256": "430cbac5f6069e909d601b611feefe4555dc742399c3f3b3f6d16ffe984006b1"
+    },
+    {
+      "path": "solana/programs/token-gate/src/airdrop.rs",
+      "bytes": 8045,
+      "sha256": "73e1a9f3a8e0d72803105af98bbc9f7f082ea78bc4d83786ebec3c321ee802db"
+    },
+    {
+      "path": "solana/programs/token-gate/src/lib.rs",
+      "bytes": 2107,
+      "sha256": "48fa56753398b93ee23a1a1d1e342bd3476aa973cdc00e9894b961aeacc67754"
+    },
+    {
+      "path": "solana/tests/airdrop-v3.test.ts",
+      "bytes": 2133,
+      "sha256": "3892a166481757941d91d4ba7643a70c77d8b3bdfe7f0654c97f0dc0ab4b2f4d"
+    }
+  ],
+  "preserved_exact": [
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "sha256": "c6598315e636e3ce4467399464d3924c58f9116be8e93da1f575cd64d3e1ca79"
+    },
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "sha256": "c9c6009927dfde6823c80c851774deeaa226ca46a08e38a1854f420b1dcde291"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    {
+      "path": "solana/programs/solana/src/software.rs",
+      "sha256": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49"
+    },
+    {
+      "path": "solana/programs/token-gate/src/instructions.rs",
+      "sha256": "9826eb52fb0c735e37b630b5faeb1e0b902fea2f60bf004c211d31786c19dce2"
+    },
+    {
+      "path": "solana/programs/token-gate/src/state.rs",
+      "sha256": "28b2806d0d09136136a45354a94ae2500a1205abd6bb20e04e220d3e57fab72d"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "sha256": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "sha256": "1a1f3acd8277aac25d0dc557c6dbfde511ea5822ddf9e5b28150c92981694980"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "sha256": "7a05b83adafc8e31e6a10603b38d578bbde16dc7713e24ab707fed682f7887aa"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "sha256": "4dd862a5f21a183f87f942526d256956c9a41fcad766bdc14d971abfade469ef"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "sha256": "c34c39d07c27c9046832e36df6d32989f8f5f9f5872f49e519bb1047165fda9b"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "sha256": "b8aa8cfae2f3cd55812decab20506086563dfca70291277e63b6af4e689e7279"
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "sha256": "ea185a86de2c71297cf352b0262a86901e8736a4a712b591295b7ebc0900dcd1"
+    },
+    {
+      "path": "solana/idl/token-gate.ts",
+      "sha256": "36fbd83984b29a04073d7ca0bc040dfc1e46b631cc98084d7fbd9157e60c6f5a"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "sha256": "f285ec9e90f7560af8c30882b8df33e31e977832301eba95e889fae72e9b1fd9"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "sha256": "6844c455c436ac3b065f8adb6c95ec65e72d44f0756ca31c29236902bd01d692"
+    }
+  ],
+  "performed": [
+    "Local source/docs authorship and read-only source inspection.",
+    "Git history-preserving isolated worktree, text whitespace check and commits."
+  ],
+  "not_performed": [
+    "Formatter, compile/build, dependency/IDL generation, tests, SVM/target/miner execution.",
+    "Network/RPC/listener/external systems, credentials/real keys/funds/signing/deployment/remotes.",
+    "New agents or provider/model/replacement attempts."
+  ],
+  "provider_status": "No rejection of this specific source-only task observed. Original refused external/continuous worker/window scope remains held, as do123/238/SERVER/211.",
+  "compatibility": "V2 record layouts and entrypoints unchanged; separate NativeAirdropV3/NativeAirdropClaimV3 accounts. New-currency-only creation-v3, no old-wire/account migration.",
+  "open_acceptance": [
+    "Independent original Standards and funds/Spec Source review.",
+    "Actual pinned lockfile/IDL generation, separate leaf SBF builds, strict TS including all changed helpers.",
+    "Actual owned SVM both-token and full original/v3 lifecycle/recovery controls; no authored test result claimed.",
+    "CPI generated identifiers, typed borrows/depth, new account layout and immutable domain/release guarantees.",
+    "Logical32-sibling path packet feasibility and preserving staged-proof transport if necessary.",
+    "Readonly era-forwarder mapping versus original advancement criteria, without a semantic waiver.",
+    "Full native/shared/live/public acceptance and all original holds."
+  ],
+  "outcome_sha256": "867ed9250c5e0230ab5307f3e155cc9864d41391590e5153ceb34878e1ca1426"
+}
