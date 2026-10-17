@@ -66,7 +66,7 @@
     "rule": "InitializeSupply founder+identity args; seeds=[native-currency,founder,identity], canonical bump and seeds::program=MINING_PROGRAM_ID plus owner and Signer. Existing immutable supply.currency pins subsequent mint.",
     "first_green": "exit101 loader1PASS and gate3PASS1FAIL: attack correctly refused with runtime InvalidSeeds; test had incorrectly expected Anchor custom2006. Raw kept, no failing security result hidden.",
     "exact_green": "exit0 gate4PASS0.97s +real nativeCreate1PASS0.34s loops both Classic/Extensions; external signer refused InvalidSeeds and partial initialized state rolled back; faulty Mine canonical seeding still passes all original caps/burn/reset/bypass tests",
-    "loader": "actual corrected Mine/Gate ELFs accepted by pinned genuine loader under observed-policy bank, refused in explicit future-v3-only bank (auth-green loader1PASS0.56s; no public admission)",
+    "loader": "actual corrected Mine/Gate ELFs accepted by pinned genuine loader under observed-policy bank, refused in explicit future-v3-only bank (auth-green loader1PASS0.55s; no public admission)",
     "idl": "exit0 actual regenerated root IDL byteidentical after generated comment normalization; outer Create args/layout/client unchanged",
     "focused_command": "canonical test-slot -- [same host target] cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test token_gate -- --nocapture; cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test native_lifecycle native_currency_creates_real_spl_mint -- --nocapture",
     "build_commands": [
