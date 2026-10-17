@@ -1074,3 +1074,16 @@ changing any deployment, epoch, seed or recipient cannot reuse another statement
 checkpoint. Kill/restart tests resume actual saved squarings and compare the C proof
 with the independent Python native transcript oracle. Local short tests are not a
 production workload or live-window performance qualification.
+
+Native positive-tip commitments use `--tip <u64> --budget <u64>` with
+`0 < tip <= budget`. An absent `--native-payee` means the authorized logical
+proof submitter; `--native-payee 0x<64 hex digits>` binds an explicit32-byte
+recipient, including the all-zero System address, with a presence tag. The
+legacy EVM `--payee` remains20 bytes and retains its existing semantics. Native
+zero-tip commitment bytes and output remain unchanged; its legacy zero-valued
+20-byte `--payee` remains accepted. Native explicit routes require positive tips.
+Saved work remains keyed by the immutable mathematical computation, so changing
+terms reuses the same private values but creates a different commitment. A
+client must separately bind immutable terms in its durable journey. Before the
+finalized release boundary the worker still emits no result, fingerprint,
+prime, hint or proof apart from the commitment itself.

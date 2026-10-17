@@ -197,7 +197,7 @@ class NativeMinerTests(unittest.TestCase):
         maximal = self.run_miner("native-run", "--tip",str((1<<64)-1),"--budget",str((1<<64)-1))
         self.assertEqual(maximal["result"]["commitment"], "0x"+keccak(b"Coremine-solana-tip-v1"+fingerprint+word((1<<64)-1)+bytes([0])+bytes(32)).hex())
 
-    def test_native_refuses_partial_primality_and_nonzero_tip(self):
+    def test_native_refuses_partial_primality_and_positive_tip_without_budget(self):
         self.run_miner("native-run", "--rounds", "63", expected=2)
         self.run_miner("native-run", "--tip", "1", expected=2)
         self.run_miner("native-run", "--recipient", "0x" + "ab" * 20, expected=2)

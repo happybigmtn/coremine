@@ -209,7 +209,9 @@ typedef struct {
     uint64_t spacing, digit_bits, report_every, hint_from;
     const char *directory;
     mpz_t tip, budget;                                /* PRRP base units; the budget only if it was given */
-    uint8_t payee[20];
+    uint8_t payee[20];                            /* unchanged EVM/legacy option */
+    uint8_t native_payee[32];
+    int native_payee_present;
     int has_budget;
 } Statement;
 
@@ -1005,6 +1007,10 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
         else if (!strcmp(name, "modulus")) parse_hex(name, text, modulus, VALUE_BYTES);
         else if (!strcmp(name, "tip")) parse_amount(name, text, st->tip);
         else if (!strcmp(name, "payee")) parse_hex(name, text, st->payee, 20);
+        else if (st->native_solana && !strcmp(name, "native-payee")) {
+            parse_hex(name, text, st->native_payee, 32);
+            st->native_payee_present = 1;
+        }
         else if (!strcmp(name, "budget")) {
             parse_amount(name, text, st->budget);
             st->has_budget = 1;
@@ -1017,8 +1023,14 @@ static void parse(int argc, char **argv, Statement *st, ChainWord *chain) {
         if (st->epoch == 0) refuse("invalid_field", "epoch", "native mining epoch is positive");
         int nonzero_payee = 0;
         for (size_t i = 0; i < sizeof st->payee; i++) nonzero_payee |= st->payee[i];
-        if (mpz_sgn(st->tip) || nonzero_payee)
-            refuse("invalid_field", "tip", "this native slice supports direct zero-tip commitments only");
+        if (nonzero_payee)
+            refuse("invalid_field", "payee", "native explicit routes use native-payee with exactly 32 bytes");
+        if (mpz_sizeinbase(st->tip, 2) > 64 || (st->has_budget && mpz_sizeinbase(st->budget, 2) > 64))
+            refuse("invalid_field", "tip", "native amounts must fit u64 deployment units");
+        if (mpz_sgn(st->tip) > 0 && (!st->has_budget || mpz_cmp(st->tip, st->budget) > 0))
+            refuse("invalid_field", "tip", "native positive tips require an explicit budget not smaller than the tip");
+        if (!mpz_sgn(st->tip) && st->native_payee_present)
+            refuse("invalid_field", "native-payee", "zero-tip native commitments retain the legacy absent route");
     }
     check_statement(st, modulus);
 }
@@ -1083,8 +1095,14 @@ static int run(int argc, char **argv, int prove, int native_solana) {
     for (int i = 0; i < 20; i++) payee_named |= st.payee[i];
     printf("{\"step\":\"terms\",\"tip\":");
     print_amount(st.tip);
-    printf(",\"payee\":\"%s\",\"paid_to\":\"%s\",\"budget\":", hex(st.payee, 20, text),
-           mpz_sgn(st.tip) == 0 ? "nobody" : payee_named ? "payee" : "whoever_submits_the_proof");
+    if (st.native_solana && mpz_sgn(st.tip) > 0) {
+        printf(",\"payee\":\"%s\",\"payee_present\":%s,\"paid_to\":\"%s\",\"budget\":",
+               hex(st.native_payee,32,text),st.native_payee_present ? "true" : "false",
+               st.native_payee_present ? "payee" : "whoever_submits_the_proof");
+    } else {
+        printf(",\"payee\":\"%s\",\"paid_to\":\"%s\",\"budget\":", hex(st.payee, 20, text),
+               mpz_sgn(st.tip) == 0 ? "nobody" : payee_named ? "payee" : "whoever_submits_the_proof");
+    }
     if (st.has_budget) {
         print_amount(st.budget);
         printf(",\"break_even_count\":");
@@ -1112,7 +1130,19 @@ static int run(int argc, char **argv, int prove, int native_solana) {
     if (st.native_solana) {
         Buffer commitment = {.length = 0};
         const uint8_t zero_payee[32] = {0};
-        put(&commitment,w,32); put_word(&commitment,0); put(&commitment,zero_payee,32);
+        if (mpz_sgn(st.tip) > 0) {
+            const char tag[] = "Coremine-solana-tip-v1";
+            uint8_t amount[32], present = (uint8_t)st.native_payee_present;
+            put(&commitment, tag, sizeof tag - 1);
+            put(&commitment, w, 32);
+            mpz_to_bytes(st.tip, amount, sizeof amount);
+            put(&commitment, amount, sizeof amount);
+            put(&commitment, &present, 1);
+            put(&commitment, st.native_payee, sizeof st.native_payee);
+        } else {
+            /* Byte-for-byte original zero-tip commitment; no tagged remapping. */
+            put(&commitment,w,32); put_word(&commitment,0); put(&commitment,zero_payee,32);
+        }
         keccak(commitment.bytes,commitment.length,c);
     } else compute_commitment(w, st.tip, st.payee, c);
     /* Of everything computed from the result, only the commitment is printed here. */
@@ -1145,7 +1175,8 @@ static int run(int argc, char **argv, int prove, int native_solana) {
     print_amount(st.tip);
     printf(",\"payee\":\"%s\",\"commit_deadline\":%" PRIu64 ",\"clock\":%" PRIu64 ",\"boundary_block\":%" PRIu64
          ",\"boundary_hash\":\"%s\",\"boundary_timestamp\":%" PRIu64 ",\"endpoints\":%zu",
-         hex(st.payee, 20, text3), chain.deadline, clock, chain.reports[0].number,
+         hex(st.native_solana && mpz_sgn(st.tip)>0 ? st.native_payee : st.payee,
+             st.native_solana && mpz_sgn(st.tip)>0 ? 32 : 20, text3), chain.deadline, clock, chain.reports[0].number,
          hex(chain.reports[0].hash, 32, text4), chain.reports[0].timestamp, chain.count);
     if (chain.settled_tag)
         printf(",\"settled_rule\":{\"rule\":\"chain_tag\",\"tag\":\"%s\"}", chain.settled_tag);
