@@ -21,7 +21,7 @@ The receipt remains immutable through `proofDeadline`. Close/refund is permitted
 
 ## Required distinguishing controls
 
-Design acceptance only: implementation and all controls below are unrun at this commit. This ADR supplies no implementation, executable, proof, economic or public-operation clearance.
+At design-only acceptance (`f007a00`), implementation and all controls below were unrun. Subsequent bounded implementation/results are described in [the native pre-work notes](../native-pda-prework.md). This ADR supplies no implementation, executable, proof, economic or public-operation clearance.
 
 1. First RED: in an owned seeded epoch with no C values/proof, the current post-proof handoff cannot create pre-work consent and the paid client refuses the PDA before work. Retain exact refusal and zero computation/transaction-signing/submission effects.
 2. Actual controller `invoke_signed` creates approval before the work deadline. Forged/on-curve or merely Mine-owned signers, wrong controller/deployment/epoch/seed/recipient/u64 amount/tagged route and late/unseeded initialization and over-budget tips refuse. Assert no partial receipt/rent/economic writes after refusal, distinguishing a separately valid standalone Advance.
