@@ -482,6 +482,11 @@ fn begin(payer: &Keypair, currency: Address, epoch: Address, p: &Proof) -> Instr
 }
 fn upload(svm: &mut LiteSVM, payer: &Keypair, currency: Address, epoch: Address, p: &Proof) {
     send(svm, payer, None, begin(payer, currency, epoch, p));
+    let account = svm.get_account(&p.address).unwrap();
+    println!(
+        "{}",
+        json!({"native_progress_account":{"address":p.address.to_string(),"bytes":account.data.len(),"rent_lamports":account.lamports}})
+    );
     for chunk in p.data.chunks(256) {
         send(
             svm,
@@ -757,6 +762,17 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
     );
     for (payer, p, commit) in [(&founder, &a, ca), (&second, &b, cb)] {
         let claim = claim_address(epoch, p.recipient);
+        for (kind, address) in [
+            ("progress", p.address),
+            ("claim", claim),
+            ("commitment", commit),
+        ] {
+            let account = svm.get_account(&address).unwrap();
+            println!(
+                "{}",
+                json!({"native_closed_account":{"kind":kind,"address":address.to_string(),"bytes":account.data.len(),"refunded_lamports":account.lamports}})
+            );
+        }
         let rent = svm.get_account(&p.address).unwrap().lamports
             + svm.get_account(&claim).unwrap().lamports
             + svm.get_account(&commit).unwrap().lamports;
