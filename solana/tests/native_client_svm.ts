@@ -292,6 +292,27 @@ if(detached && phase==="setup-commit") {
     assert.equal(workerStarted,false);assert.equal(broadcasts,before);assert.equal(signs,0);
   }
 }
+if(paid && !detached && phase==="setup-commit") {
+  let signs=0;
+  const transactionOnly={address:signer.address,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+    signs+=1;return signer.signTransactions(...args);
+  }};
+  const before=broadcasts;
+  const badDirectory=join(directory,"transaction-only-self");
+  let refusal:unknown;
+  try {
+    const invalid=await NativeMiningClient.open({...clientOptions,signer:transactionOnly,directory:badDirectory});
+    await invalid.tick();
+  }catch(error){refusal=error;}
+  const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
+    if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
+    throw error instanceof Error?error:new Error(String(error));
+  });
+  console.error(JSON.stringify({invalid_self_before_work:{workerStarted,transactionSignatures:signs,
+    broadcasts:broadcasts-before,refused:refusal instanceof Error?refusal.message:null}}));
+  assert.ok(refusal instanceof Error && /authorization|consent/.test(refusal.message),"self requires actual exact-terms authorization BEFORE computation");
+  assert.equal(workerStarted,false);assert.equal(signs,0);assert.equal(broadcasts,before);
+}
 const client = await NativeMiningClient.open({
   rpc,
   boundaryRpcs: [
