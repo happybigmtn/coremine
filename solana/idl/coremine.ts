@@ -106,6 +106,9 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "miningProgram"
         }
       ],
       "args": []

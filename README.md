@@ -65,3 +65,5 @@ instructions remains tracked in the native acceptance matrix.
 The [native Solana client guide](docs/native-solana-client.md) documents the
 checkpointed GMP/Kit client, actual process-crash recovery test and remaining
 native/shared acceptance matrix. Live-window qualification remains outstanding.
+
+Standalone advancement explicitly carries its executable program account for self-CPI, including the case where both latest and previous seeded epochs are present.

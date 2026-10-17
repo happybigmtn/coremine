@@ -164,4 +164,17 @@ pub struct AdvanceEpochAccountConstraints {
     pub slot_hashes: UncheckedAccount,
 
     pub system_program: Program<System>,
+
+    // Self-CPI needs this executable in the caller account list even when both
+    // optional epochs are present (no program-ID sentinel then remains).
+    #[account(executable)]
+    pub mining_program: Program<NativeMiningProgram>,
+}
+
+/// The Anchor v2 program wrapper validates this fixed self-CPI target.
+pub struct NativeMiningProgram;
+impl anchor_lang::Id for NativeMiningProgram {
+    fn id() -> Address {
+        crate::ID
+    }
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix standalone native advancement when distinct latest/last-seeded epochs leave no optional program-account sentinel; require the actual executable explicitly.
+
 - Preserve mining-only source history from PRRP and the original extraction failures.
 - Build the token/mine and their original contract tests independently of exchange contracts.
 - Keep the reference command focused on mining, tip and emission vectors.

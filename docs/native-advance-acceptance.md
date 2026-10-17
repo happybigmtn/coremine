@@ -6,7 +6,8 @@ using the cleared explicit handlers through direct self-CPI. A no-op creates no
 future account. Missing/zero or unreadable retained history emits
 `NativeAdvanceSkipped` and succeeds. A last-seeded account equal to the latest
 account is omitted from its outer arguments; the existing typed handle supplies
-both readonly inner snapshot slots.
+both readonly inner snapshot slots. An explicit typed executable mining-program
+account supports self-CPI even when both optional epochs are distinct and present.
 
 This standalone result does not qualify automatic advancement on mining actions.
 The native composition must enforce the same Clock and one step before the
