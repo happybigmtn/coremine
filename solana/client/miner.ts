@@ -1,0 +1,119 @@
+import { spawn } from "node:child_process";
+import type { Address } from "@solana/kit";
+import { getAddressEncoder } from "@solana/kit";
+import { CheckpointStore } from "./checkpoint.js";
+
+export interface MiningStatement {
+  genesis: Uint8Array;
+  program: Address;
+  currency: Address;
+  recipient: Address;
+  modulus: Uint8Array;
+  squarings: bigint;
+  epoch: bigint;
+  seed: Uint8Array;
+}
+export interface FinalizedBoundary {
+  slot: bigint;
+  hash: string;
+  timestamp: bigint;
+  finalizedSlot: bigint;
+}
+const hex = (bytes: Uint8Array) => `0x${Buffer.from(bytes).toString("hex")}`;
+export class NativeMiner {
+  constructor(
+    readonly executable: string,
+    readonly directory: string,
+  ) {}
+  async run(
+    statement: MiningStatement,
+    boundaries?: Array<FinalizedBoundary>,
+    deadline?: bigint,
+  ): Promise<Map<string, Record<string, unknown>>> {
+    await new CheckpointStore(this.directory).initialize();
+    const bytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
+    const args = [
+      boundaries ? "native-prove" : "native-run",
+      "--dir",
+      this.directory,
+      "--genesis",
+      hex(statement.genesis),
+      "--program",
+      hex(bytes(statement.program)),
+      "--currency",
+      hex(bytes(statement.currency)),
+      "--recipient",
+      hex(bytes(statement.recipient)),
+      "--modulus",
+      hex(statement.modulus),
+      "--squarings",
+      statement.squarings.toString(),
+      "--rounds",
+      "64",
+      "--epoch",
+      statement.epoch.toString(),
+      "--seed",
+      hex(statement.seed),
+    ];
+    if (boundaries) {
+      if (deadline === undefined || boundaries.length < 2)
+        throw new Error(
+          "Two independently observed finalized boundary reports required",
+        );
+      args.push(
+        "--commit-deadline",
+        deadline.toString(),
+        "--settled-tag",
+        "finalized",
+      );
+      for (const report of boundaries)
+        args.push(
+          "--tag-boundary-report",
+          `${report.slot}:${report.hash}:${report.timestamp}:${report.finalizedSlot}`,
+        );
+    }
+    const child = spawn(this.executable, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      shell: false,
+    });
+    let output = "";
+    let errors = "";
+    child.stdout.setEncoding("utf8");
+    child.stderr.setEncoding("utf8");
+    child.stdout.on("data", (chunk: string) => {
+      output += chunk;
+    });
+    child.stderr.on("data", (chunk: string) => {
+      errors += chunk;
+    });
+    const exit = await new Promise<number | null>((resolve, reject) => {
+      child.on("error", reject);
+      child.on("close", resolve);
+    });
+    const records = new Map<string, Record<string, unknown>>();
+    for (const line of output.trim().split("\n")) {
+      const row: unknown = JSON.parse(line);
+      if (
+        typeof row !== "object" ||
+        row === null ||
+        !("step" in row) ||
+        typeof row.step !== "string"
+      )
+        throw new Error("Invalid native miner output");
+      records.set(row.step, row as Record<string, unknown>);
+    }
+    if (exit !== 0)
+      throw new Error(
+        `Native miner refused or failed: ${String(records.get("refused")?.code ?? records.get("failed")?.what ?? errors)}`,
+      );
+    return records;
+  }
+}
+export function textField(
+  record: Record<string, unknown> | undefined,
+  name: string,
+): string {
+  if (typeof record?.[name] !== "string")
+    throw new Error(`Native miner missing ${name}`);
+  return record[name];
+}

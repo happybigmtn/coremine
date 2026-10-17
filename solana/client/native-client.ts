@@ -1,0 +1,558 @@
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import { Program, type IdlAccounts } from "@anchor-lang/core";
+import {
+  address,
+  getAddressEncoder,
+  getBase58Decoder,
+  getBase58Encoder,
+  getProgramDerivedAddress,
+  getU64Encoder,
+  type Address,
+  type Instruction,
+  type TransactionSigner,
+} from "@solana/kit";
+import { fetchSysvarClock } from "@solana/sysvars";
+import { keccak_256 } from "@noble/hashes/sha3.js";
+import idl from "../idl/coremine.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import { CheckpointStore, type JourneyCheckpoint } from "./checkpoint.js";
+import {
+  NativeMiner,
+  textField,
+  type MiningStatement,
+  type FinalizedBoundary,
+} from "./miner.js";
+import { DurableTransactions, type NativeRpc } from "./transactions.js";
+
+export const PROGRAM = address(idl.address);
+const SYSTEM = address("11111111111111111111111111111111");
+const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
+const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
+const raw = (a: string) =>
+  new Uint8Array(Buffer.from(a.replace(/^0x/, ""), "hex"));
+const concat = (...values: Array<Uint8Array>) =>
+  new Uint8Array(Buffer.concat(values));
+const utf8 = (a: string) => new TextEncoder().encode(a);
+type Currency = IdlAccounts<Solana>["nativeCurrency"];
+type Epoch = IdlAccounts<Solana>["nativeEpoch"];
+export type ClientState =
+  | "committed"
+  | "waiting-boundary"
+  | "submitted"
+  | "pending"
+  | "verified"
+  | "admitted"
+  | "waiting-finality"
+  | "collected"
+  | "closed"
+  | "expired";
+export interface NativeClientOptions {
+  rpc: NativeRpc;
+  boundaryRpcs: readonly [
+    { identity: string; rpc: NativeRpc },
+    { identity: string; rpc: NativeRpc },
+  ];
+  signer: TransactionSigner;
+  currency: Address;
+  epoch: Address;
+  recipient: Address;
+  directory: string;
+  minerExecutable: string;
+  maximumPriorityMicroLamports: bigint;
+  recoverRent?: boolean;
+}
+export class NativeMiningClient {
+  readonly program: Program<Solana>;
+  readonly store: CheckpointStore;
+  private checkpoint?: JourneyCheckpoint;
+  private genesis?: string;
+  private constructor(readonly options: NativeClientOptions) {
+    this.program = new Program<Solana>(idl, { rpc: options.rpc });
+    this.store = new CheckpointStore(options.directory);
+  }
+  static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
+    if (options.recipient === SYSTEM)
+      throw new Error("Native reward recipient must be nonzero");
+    if (
+      options.boundaryRpcs[0].identity === options.boundaryRpcs[1].identity ||
+      options.boundaryRpcs[0].rpc === options.boundaryRpcs[1].rpc
+    )
+      throw new Error(
+        "Distinct boundary provider identities and transports required",
+      );
+    const client = new NativeMiningClient(options);
+    const config = await client.currency();
+    const epoch = await client.epoch();
+    if (epoch.currency !== options.currency)
+      throw new Error("Epoch belongs to another currency");
+    const genesis = await options.rpc.getGenesisHash().send();
+    if (
+      hex(new Uint8Array(getBase58Encoder().encode(genesis))) !==
+      hex(new Uint8Array(config.genesis))
+    )
+      throw new Error(
+        "Actual RPC genesis differs from immutable currency domain",
+      );
+    const immutable = Object.fromEntries(
+      Object.entries(config).filter(
+        ([key]) =>
+          ![
+            "minedTotal",
+            "latestEpoch",
+            "seededCount",
+            "lastSeededEpoch",
+          ].includes(key),
+      ),
+    );
+    client.genesis = genesis;
+    const binding = createHash("sha256")
+      .update(
+        JSON.stringify(
+          {
+            program: PROGRAM,
+            currency: options.currency,
+            epoch: options.epoch,
+            recipient: options.recipient,
+            payer: options.signer.address,
+            genesis,
+            configuration: immutable,
+            epochSeed: epoch.seed,
+            epochNumber: epoch.number,
+          },
+          (_, value: unknown) =>
+            typeof value === "bigint" ? value.toString() : value,
+        ),
+      )
+      .digest("hex");
+    // Only immutable fields enter the binding. Operational counters must not
+    // invalidate a restart after another miner admitted or collected a claim.
+    client.checkpoint = await client.store.load(binding);
+    return client;
+  }
+  private async currency(): Promise<Currency> {
+    return (
+      await this.program.account.nativeCurrency.fetch(this.options.currency, {
+        commitment: "confirmed",
+      })
+    ).data;
+  }
+  private async epoch(): Promise<Epoch> {
+    return (
+      await this.program.account.nativeEpoch.fetch(this.options.epoch, {
+        commitment: "confirmed",
+      })
+    ).data;
+  }
+  private state(): JourneyCheckpoint {
+    if (!this.checkpoint) throw new Error("Client not initialized");
+    return this.checkpoint;
+  }
+  private async pda(
+    label: string,
+    ...seeds: Array<Uint8Array>
+  ): Promise<Address> {
+    return (
+      await getProgramDerivedAddress({
+        programAddress: PROGRAM,
+        seeds: [utf8(label), ...seeds],
+      })
+    )[0];
+  }
+  private statement(config: Currency, epoch: Epoch): MiningStatement {
+    return {
+      genesis: new Uint8Array(config.genesis),
+      program: PROGRAM,
+      currency: this.options.currency,
+      recipient: this.options.recipient,
+      modulus: new Uint8Array(config.modulus),
+      squarings: config.squarings,
+      epoch: epoch.number,
+      seed: new Uint8Array(epoch.seed),
+    };
+  }
+  private async submit(
+    action: string,
+    instruction: Instruction,
+  ): Promise<ClientState> {
+    const tx = new DurableTransactions(
+      this.options.rpc,
+      this.options.signer,
+      this.store,
+      this.state(),
+      this.options.maximumPriorityMicroLamports,
+    );
+    return (await tx.submit(action, instruction)) === "confirmed"
+      ? "submitted"
+      : "pending";
+  }
+  private async finalizedBoundaries(
+    epoch: Epoch,
+  ): Promise<Array<FinalizedBoundary> | null> {
+    const reports: Array<FinalizedBoundary> = [];
+    // Both observations query one identical finalized slot; a single configured
+    // transport must not be disguised as two independent providers by callers.
+    const slots = await Promise.all(
+      this.options.boundaryRpcs.map((r) =>
+        r.rpc.getSlot({ commitment: "finalized" }).send(),
+      ),
+    );
+    const slot = slots[0] < slots[1] ? slots[0] : slots[1];
+    for (const provider of this.options.boundaryRpcs) {
+      const rpc = provider.rpc;
+      if ((await rpc.getGenesisHash().send()) !== this.genesis)
+        throw new Error("Boundary provider belongs to another genesis");
+      const clock = await fetchSysvarClock(rpc, {
+        commitment: "finalized",
+        minContextSlot: slot,
+      });
+      if (clock.unixTimestamp < epoch.commitDeadline) return null;
+      const block = await rpc
+        .getBlock(slot, {
+          commitment: "finalized",
+          transactionDetails: "none",
+          rewards: false,
+          maxSupportedTransactionVersion: 0,
+        })
+        .send();
+      if (
+        !block ||
+        block.blockTime === null ||
+        block.blockTime < epoch.commitDeadline
+      )
+        return null;
+      reports.push({
+        slot,
+        hash: `0x${hex(new Uint8Array(getBase58Encoder().encode(block.blockhash)))}`,
+        timestamp: block.blockTime,
+        finalizedSlot: slot,
+      });
+    }
+    if (
+      reports[0].hash !== reports[1].hash ||
+      reports[0].timestamp !== reports[1].timestamp
+    )
+      throw new Error("Finalized boundary providers disagree");
+    return reports;
+  }
+  async tick(): Promise<ClientState> {
+    const release = await this.store.lock();
+    try {
+      return await this.tickLocked();
+    } finally {
+      await release();
+    }
+  }
+  private async tickLocked(): Promise<ClientState> {
+    // Reload under the process lock: a restarted or concurrent caller cannot
+    // overwrite the last durable transaction prepared by its predecessor.
+    this.checkpoint = await this.store.load(this.state().binding);
+    const state = this.state();
+    if (state.failure)
+      throw new Error(`Retained transaction failure: ${state.failure}`);
+    if (state.pending) {
+      const tx = new DurableTransactions(
+        this.options.rpc,
+        this.options.signer,
+        this.store,
+        state,
+        this.options.maximumPriorityMicroLamports,
+      );
+      const epoch = await this.epoch();
+      const clock = await fetchSysvarClock(this.options.rpc, {
+        commitment: "confirmed",
+      });
+      const action = state.pending.action;
+      const proofAction =
+        action === "begin" ||
+        action === "admit" ||
+        action.startsWith("upload:") ||
+        action.startsWith("advance:");
+      const mayResend =
+        action === "commit"
+          ? clock.unixTimestamp < epoch.commitDeadline
+          : proofAction
+            ? clock.unixTimestamp < epoch.proofDeadline
+            : true;
+      await tx.reconcile(mayResend);
+      return state.pending ? "pending" : "submitted";
+    }
+    const config = await this.currency(),
+      epoch = await this.epoch();
+    const clock = await fetchSysvarClock(this.options.rpc, {
+      commitment: "confirmed",
+    });
+    const claim = await this.pda(
+      "native-claim",
+      addrBytes(this.options.epoch),
+      addrBytes(this.options.recipient),
+    );
+    const existingClaim = await this.program.account.nativeClaim.fetchNullable(
+      claim,
+      { commitment: "confirmed" },
+    );
+    if (existingClaim.exists && existingClaim.data.collected === 1n) {
+      const finalClaim = await this.program.account.nativeClaim.fetchNullable(
+        claim,
+        { commitment: "finalized" },
+      );
+      if (!finalClaim.exists || finalClaim.data.collected !== 1n)
+        return "pending";
+      state.collected = true;
+      await this.store.save(state);
+    }
+    if (state.collected) {
+      if (!this.options.recoverRent) return "collected";
+      if (!state.transcript || !state.commitment)
+        throw new Error("Missing rent-recovery transcript");
+      const verification = await this.pda(
+        "native-proof",
+        addrBytes(this.options.currency),
+        addrBytes(this.options.epoch),
+        addrBytes(this.options.signer.address),
+        raw(state.transcript),
+      );
+      const progress =
+        await this.program.account.nativeVerification.fetchNullable(
+          verification,
+          { commitment: "confirmed" },
+        );
+      if (progress.exists)
+        return this.submit(
+          "close-progress",
+          this.program.instruction.closeNativeProof({
+            accounts: { verification, refund: this.options.signer.address },
+          }),
+        );
+      if (existingClaim.exists)
+        return this.submit(
+          "close-claim",
+          this.program.instruction.closeNativeClaim({
+            accounts: { claim, refund: existingClaim.data.rentRecipient },
+          }),
+        );
+      const commitment = await this.pda(
+        "native-commit",
+        addrBytes(this.options.epoch),
+        raw(state.commitment),
+      );
+      const registered =
+        await this.program.account.nativeCommitment.fetchNullable(commitment, {
+          commitment: "confirmed",
+        });
+      if (registered.exists)
+        return this.submit(
+          "close-commitment",
+          this.program.instruction.closeNativeCommitment({
+            accounts: { commitment, refund: registered.data.rentRecipient },
+          }),
+        );
+      return "closed";
+    }
+    if (existingClaim.exists && existingClaim.data.admitted === 1n) {
+      if (clock.unixTimestamp < epoch.proofDeadline) return "waiting-finality";
+      const mintAccount = await this.options.rpc
+        .getAccountInfo(config.mint, {
+          encoding: "base64",
+          commitment: "confirmed",
+        })
+        .send();
+      if (!mintAccount.value)
+        throw new Error("Configured token mint is absent");
+      const tokenProgram = mintAccount.value.owner;
+      const destination = (
+        await getProgramDerivedAddress({
+          programAddress: ASSOCIATED,
+          seeds: [
+            addrBytes(this.options.recipient),
+            addrBytes(tokenProgram),
+            addrBytes(config.mint),
+          ],
+        })
+      )[0];
+      return this.submit(
+        "collect",
+        this.program.instruction.collectNativeClaim({
+          accounts: {
+            payer: this.options.signer.address,
+            currency: this.options.currency,
+            epoch: this.options.epoch,
+            claim,
+            mint: config.mint,
+            recipient: this.options.recipient,
+            destination,
+            tokenProgram,
+            associatedTokenProgram: ASSOCIATED,
+            systemProgram: SYSTEM,
+          },
+        }),
+      );
+    }
+    if (clock.unixTimestamp >= epoch.proofDeadline) return "expired";
+    if (!new Uint8Array(epoch.seed).some(Boolean))
+      throw new Error("Native epoch has no immutable seed");
+    const miner = new NativeMiner(
+      this.options.minerExecutable,
+      join(this.options.directory, "values"),
+    );
+    if (!state.commitment) {
+      if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
+      const computed = await miner.run(this.statement(config, epoch));
+      state.commitment = textField(computed.get("result"), "commitment");
+      await this.store.save(state);
+    }
+    const commitment = await this.pda(
+      "native-commit",
+      addrBytes(this.options.epoch),
+      raw(state.commitment),
+    );
+    const existingCommit =
+      await this.program.account.nativeCommitment.fetchNullable(commitment, {
+        commitment: "confirmed",
+      });
+    if (!existingCommit.exists) {
+      if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
+      return this.submit(
+        "commit",
+        this.program.instruction.recordCommitment(
+          Array.from(raw(state.commitment)),
+          {
+            accounts: {
+              payer: this.options.signer.address,
+              currency: this.options.currency,
+              epoch: this.options.epoch,
+              commitment,
+              systemProgram: SYSTEM,
+            },
+          },
+        ),
+      );
+    }
+    if (clock.unixTimestamp < epoch.commitDeadline) return "committed";
+    if (!state.proofData) {
+      const boundary = await this.finalizedBoundaries(epoch);
+      if (!boundary) return "waiting-boundary";
+      const rows = await miner.run(
+        this.statement(config, epoch),
+        boundary,
+        epoch.commitDeadline,
+      );
+      if (textField(rows.get("result"), "commitment") !== state.commitment)
+        throw new Error("Native checkpoint commitment differs");
+      const little = (value: string, width: number) =>
+        Buffer.from(
+          value.replace(/^0x/, "").padStart(width * 2, "0"),
+          "hex",
+        ).reverse();
+      const hint = rows.get("prime")?.hint;
+      if (
+        typeof hint !== "number" ||
+        !Number.isSafeInteger(hint) ||
+        hint < 0 ||
+        hint > 65535
+      )
+        throw new Error("Invalid native prime hint");
+      state.hint = hint;
+      const data = concat(
+        little(`0x${hex(new Uint8Array(config.modulus))}`, 256),
+        little(textField(rows.get("base"), "g"), 256),
+        little(textField(rows.get("release"), "y"), 256),
+        little(textField(rows.get("proof"), "pi"), 256),
+        little(textField(rows.get("prime"), "prime"), 32),
+        new Uint8Array(getU64Encoder().encode(config.squarings)),
+        new Uint8Array(getU64Encoder().encode(64n)),
+        new Uint8Array(config.genesis),
+        addrBytes(this.options.currency),
+        addrBytes(this.options.recipient),
+      );
+      if (data.length !== 1168)
+        throw new Error("Invalid native proof payload length");
+      state.proofData = hex(data);
+      const hintBytes = new Uint8Array([hint >> 8, hint & 255]);
+      state.transcript = hex(
+        keccak_256(
+          concat(
+            utf8("Coremine-solana-proof-v1"),
+            addrBytes(PROGRAM),
+            addrBytes(this.options.currency),
+            addrBytes(this.options.epoch),
+            addrBytes(this.options.recipient),
+            hintBytes,
+            data,
+          ),
+        ),
+      );
+      await this.store.save(state);
+    }
+    if (state.hint === undefined || !state.transcript)
+      throw new Error("Incomplete native proof checkpoint");
+    const verification = await this.pda(
+      "native-proof",
+      addrBytes(this.options.currency),
+      addrBytes(this.options.epoch),
+      addrBytes(this.options.signer.address),
+      raw(state.transcript),
+    );
+    const current = await this.program.account.nativeVerification.fetchNullable(
+      verification,
+      { commitment: "confirmed" },
+    );
+    if (!current.exists)
+      return this.submit(
+        "begin",
+        this.program.instruction.beginNativeProof(
+          Array.from(raw(state.transcript)),
+          this.options.recipient,
+          state.hint,
+          {
+            accounts: {
+              payer: this.options.signer.address,
+              currency: this.options.currency,
+              epoch: this.options.epoch,
+              verification,
+              systemProgram: SYSTEM,
+            },
+          },
+        ),
+      );
+    if (current.data.core.length < 1168n) {
+      const offset = Number(current.data.core.length);
+      const data = raw(state.proofData);
+      return this.submit(
+        `upload:${offset}`,
+        this.program.instruction.writeNativeProof(
+          data.slice(offset, offset + 256),
+          {
+            accounts: { authority: this.options.signer.address, verification },
+          },
+        ),
+      );
+    }
+    if (current.data.core.verified === 0n)
+      return this.submit(
+        `advance:${current.data.sequence}`,
+        this.program.instruction.advanceNativeProof(current.data.sequence, {
+          accounts: {
+            currency: this.options.currency,
+            epoch: this.options.epoch,
+            verification,
+          },
+        }),
+      );
+    return this.submit(
+      "admit",
+      this.program.instruction.admitNativeProof({
+        accounts: {
+          payer: this.options.signer.address,
+          currency: this.options.currency,
+          epoch: this.options.epoch,
+          verification,
+          commitment,
+          claim,
+          systemProgram: SYSTEM,
+        },
+      }),
+    );
+  }
+}

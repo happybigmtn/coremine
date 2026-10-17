@@ -52,3 +52,7 @@ Their supplies are independent. The examples use a public-factor test modulus.
 
 The [native Solana guide](docs/native-solana.md) describes the bounded local
 commitment, proof, delayed collection and account-rent lifecycle and its limits.
+
+The [native Solana client guide](docs/native-solana-client.md) documents the
+checkpointed GMP/Kit client, actual process-crash recovery test and remaining
+native/shared acceptance matrix. Live-window qualification remains outstanding.

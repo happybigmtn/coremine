@@ -1,0 +1,299 @@
+// The Rust integration test owns the SVM and synthetic signer. This IPC adapter
+// transports Kit JSON-RPC payloads to actual transaction execution, without a server.
+import assert from "node:assert/strict";
+import { createInterface } from "node:readline";
+import { readFile, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import {
+  address,
+  createSolanaRpcFromTransport,
+  createKeyPairSignerFromBytes,
+  generateKeyPairSigner,
+  getProgramDerivedAddress,
+  getAddressEncoder,
+  getU64Encoder,
+  getBase64EncodedWireTransaction,
+  createTransactionMessage,
+  setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash,
+  appendTransactionMessageInstructions,
+  addSignersToTransactionMessage,
+  signTransactionMessageWithSigners,
+  type RpcTransport,
+  type Address,
+  type Instruction,
+  type KeyPairSigner,
+} from "@solana/kit";
+import { Program } from "@anchor-lang/core";
+import { fetchMint, fetchToken } from "@solana-program/token";
+import idl from "../idl/coremine.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import { NativeMiningClient, PROGRAM } from "../client/native-client.js";
+
+const pending = new Map<string, (value: unknown) => void>();
+let nextId = 1;
+const input = createInterface({ input: process.stdin });
+input.on("line", (line) => {
+  const response: unknown = JSON.parse(line);
+  if (typeof response === "object" && response !== null && "id" in response)
+    pending.get(String(response.id))?.(response);
+});
+async function request(
+  method: string,
+  params: Array<unknown> = [],
+): Promise<unknown> {
+  const id = String(nextId++);
+  const response = await new Promise<unknown>((resolve) => {
+    pending.set(id, resolve);
+    process.stdout.write(
+      JSON.stringify({ jsonrpc: "2.0", id, method, params }, (_, v: unknown) =>
+        typeof v === "bigint" ? Number(v) : v,
+      ) + "\n",
+    );
+  });
+  pending.delete(id);
+  if (
+    typeof response !== "object" ||
+    response === null ||
+    !("result" in response)
+  ) {
+    if (phase === "uncertain-submit" && method === "sendTransaction")
+      process.kill(process.pid, "SIGKILL");
+    throw new Error("IPC test RPC error");
+  }
+  return response.result;
+}
+const transport: RpcTransport = async <TResponse>({
+  payload,
+}: Parameters<RpcTransport>[0]): Promise<TResponse> => {
+  const p = payload as { method: string; params: Array<unknown>; id: string };
+  const result = await request(p.method, p.params);
+  return { jsonrpc: "2.0", id: p.id, result } as TResponse;
+};
+const rpc = createSolanaRpcFromTransport(transport);
+const otherRpc = createSolanaRpcFromTransport(async (config) =>
+  transport(config),
+);
+const phase = process.argv[2],
+  directory = process.argv[3];
+const wallet = (await request("testWallet")) as { bytes: Array<number> };
+const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
+const program = new Program<Solana>(idl, { rpc });
+const bytes = (a: Address) => getAddressEncoder().encode(a);
+const pda = async (label: string, ...seeds: Array<Uint8Array>) =>
+  (
+    await getProgramDerivedAddress({
+      programAddress: PROGRAM,
+      seeds: [new TextEncoder().encode(label), ...seeds],
+    })
+  )[0];
+const addressFile = join(directory, "addresses.json");
+let addresses: { currency: Address; epoch: Address; mint: Address };
+async function submit(
+  instruction: Instruction,
+  extra: Array<KeyPairSigner> = [],
+) {
+  const blockhash = (await rpc.getLatestBlockhash().send()).value;
+  const message = addSignersToTransactionMessage(
+    extra,
+    appendTransactionMessageInstructions(
+      [instruction],
+      setTransactionMessageLifetimeUsingBlockhash(
+        blockhash,
+        setTransactionMessageFeePayerSigner(
+          signer,
+          createTransactionMessage({ version: 0 }),
+        ),
+      ),
+    ),
+  );
+  const tx = await signTransactionMessageWithSigners(message);
+  await rpc
+    .sendTransaction(getBase64EncodedWireTransaction(tx), {
+      encoding: "base64",
+    })
+    .send();
+}
+if (phase === "setup-commit") {
+  const mint = await generateKeyPairSigner();
+  const currency = await pda(
+    "native-currency",
+    new Uint8Array(bytes(signer.address)),
+    new Uint8Array(32).fill(42),
+  );
+  const epoch = await pda(
+    "native-epoch",
+    new Uint8Array(bytes(currency)),
+    new Uint8Array(getU64Encoder().encode(1n)),
+  );
+  const vector = JSON.parse(
+    await readFile(
+      resolve("../docs/specs/perp-mining-vectors/vectors.json"),
+      "utf8",
+    ),
+  ) as { modulus: { N: string } };
+  const name = new Array<number>(64).fill(0);
+  name.splice(0, 10, ...new TextEncoder().encode("Kit native"));
+  const symbol = new Array<number>(16).fill(0);
+  symbol.splice(0, 3, 75, 73, 84);
+  const genesis = new Array<number>(32).fill(7);
+  await submit(
+    program.instruction.createCurrency(
+      {
+        identity: new Array<number>(32).fill(42),
+        genesis,
+        name,
+        symbol,
+        modulus: Array.from(Buffer.from(vector.modulus.N.slice(2), "hex")),
+        decimals: 6,
+        epochBudget: 5n,
+        eraLength: 2n,
+        squarings: 1000n,
+        workWindow: 10n,
+        proofWindow: 14n,
+        earliestStart: 0n,
+        airdropCeiling: 0n,
+      },
+      {
+        accounts: {
+          payer: signer.address,
+          currency,
+          mint: mint.address,
+          tokenProgram: address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+          systemProgram: address("11111111111111111111111111111111"),
+        },
+      },
+    ),
+    [mint],
+  );
+  await submit(
+    program.instruction.startEpoch(1n, {
+      accounts: {
+        payer: signer.address,
+        currency,
+        epoch,
+        previousEpoch: PROGRAM,
+        lastSeededEpoch: PROGRAM,
+        systemProgram: address("11111111111111111111111111111111"),
+      },
+    }),
+  );
+  const stored = (await program.account.nativeEpoch.fetch(epoch)).data;
+  await request("testWarp", [stored.startTime + 1n]);
+  await submit(
+    program.instruction.fixSeed({
+      accounts: {
+        currency,
+        epoch,
+        slotHashes: address("SysvarS1otHashes111111111111111111111111111"),
+      },
+    }),
+  );
+  addresses = { currency, epoch, mint: mint.address };
+  await writeFile(addressFile, JSON.stringify(addresses), { mode: 0o600 });
+} else
+  addresses = JSON.parse(
+    await readFile(addressFile, "utf8"),
+  ) as typeof addresses;
+const journeyDirectory = join(
+  directory,
+  phase === "expired-new-worker" ? "expired-journey" : "journey",
+);
+const client = await NativeMiningClient.open({
+  rpc,
+  boundaryRpcs: [
+    { identity: "synthetic-local-observation-a", rpc },
+    { identity: "synthetic-local-observation-b", rpc: otherRpc },
+  ],
+  signer,
+  currency: addresses.currency,
+  epoch: addresses.epoch,
+  recipient: signer.address,
+  directory: journeyDirectory,
+  minerExecutable: resolve("../perp_miner/build/perp-miner"),
+  maximumPriorityMicroLamports: 0n,
+  recoverRent: true,
+});
+let final = "";
+if (phase === "upload") {
+  const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+  await request("testWarp", [epoch.commitDeadline]);
+}
+if (phase === "uncertain-submit") await request("testDropNextSendResponse");
+if (phase === "collect") {
+  const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+  await request("testWarp", [epoch.proofDeadline]);
+}
+for (let ticks = 0; ticks < 400; ticks++) {
+  final = await client.tick();
+  if (phase === "expired-new-worker") {
+    assert.equal(final, "expired");
+    break;
+  }
+  const checkpoint = JSON.parse(
+    await readFile(join(directory, "journey", "journey.json"), "utf8"),
+  ) as { completedActions: Array<string> };
+  if (phase === "setup-commit" && final === "committed") break;
+  if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
+    break;
+  if (phase === "verify-resume" && final === "waiting-finality") break;
+  if ((phase === "collect" || phase === "closed-restart") && final === "closed")
+    break;
+  if (ticks === 399)
+    throw new Error(`Client did not finish phase ${phase}: ${final}`);
+}
+if (phase === "setup-commit") assert.equal(final, "committed");
+if (phase === "verify-resume") assert.equal(final, "waiting-finality");
+if (phase === "collect" || phase === "closed-restart") {
+  assert.equal(final, "closed");
+  const currency = (
+    await program.account.nativeCurrency.fetch(addresses.currency)
+  ).data;
+  assert.equal(currency.minedTotal, 5n);
+  const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+  assert.equal(epoch.count, 1n);
+  assert.equal(epoch.collectedCount, 1n);
+  const mint = (await fetchMint(rpc, addresses.mint)).data;
+  assert.equal(mint.supply, 5n);
+  const destination = (
+    await getProgramDerivedAddress({
+      programAddress: address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
+      seeds: [
+        bytes(signer.address),
+        bytes(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")),
+        bytes(addresses.mint),
+      ],
+    })
+  )[0];
+  const tokens = (await fetchToken(rpc, destination)).data;
+  assert.equal(tokens.amount, 5n);
+  assert.equal(tokens.owner, signer.address);
+  assert.equal(tokens.mint, addresses.mint);
+  const checkpoint = JSON.parse(
+    await readFile(join(directory, "journey", "journey.json"), "utf8"),
+  ) as { completedActions: Array<string> };
+  for (const action of [
+    "commit",
+    "begin",
+    "admit",
+    "collect",
+    "close-progress",
+    "close-claim",
+    "close-commitment",
+  ])
+    assert.equal(
+      checkpoint.completedActions.filter((a) => a === action).length,
+      1,
+    );
+  assert.equal(
+    checkpoint.completedActions.filter((a) => a.startsWith("advance:")).length,
+    89,
+  );
+  assert.equal(checkpoint.completedActions.length, 101);
+}
+if (phase === "expired-new-worker") {
+  assert.equal((await fetchMint(rpc, addresses.mint)).data.supply, 5n);
+}
+await request("testResult", [{ phase, result: final }]);
+input.close();
+process.stdin.unref();

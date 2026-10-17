@@ -1,0 +1,1578 @@
+{
+  "address": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
+  "metadata": {
+    "name": "solana",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "admit_native_proof",
+      "discriminator": [
+        164,
+        20,
+        128,
+        240,
+        99,
+        33,
+        68,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "commitment"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "advance_native_proof",
+      "discriminator": [
+        45,
+        199,
+        167,
+        116,
+        142,
+        116,
+        227,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_sequence",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "begin_native_proof",
+      "discriminator": [
+        161,
+        140,
+        205,
+        236,
+        41,
+        235,
+        213,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  114,
+                  111,
+                  111,
+                  102
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "transcript"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "transcript",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "hint",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "close_native_claim",
+      "discriminator": [
+        45,
+        185,
+        131,
+        54,
+        148,
+        99,
+        182,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: fixed original rent recipient; this account receives lamports only."
+          ],
+          "writable": true,
+          "address": "claim.rent_recipient"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_native_commitment",
+      "discriminator": [
+        254,
+        222,
+        82,
+        146,
+        128,
+        190,
+        101,
+        28
+      ],
+      "accounts": [
+        {
+          "name": "commitment",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: fixed original rent recipient; this account receives lamports only."
+          ],
+          "writable": true,
+          "address": "commitment.rent_recipient"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_native_epoch",
+      "discriminator": [
+        54,
+        173,
+        231,
+        31,
+        111,
+        137,
+        54,
+        143
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: fixed original rent recipient; this account receives lamports only."
+          ],
+          "writable": true,
+          "address": "epoch.rent_recipient"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_native_proof",
+      "discriminator": [
+        186,
+        228,
+        221,
+        240,
+        99,
+        18,
+        181,
+        65
+      ],
+      "accounts": [
+        {
+          "name": "verification",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "writable": true,
+          "signer": true,
+          "address": "verification.rent_recipient"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collect_native_claim",
+      "discriminator": [
+        219,
+        144,
+        208,
+        143,
+        98,
+        110,
+        34,
+        9
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "recipient",
+          "docs": [
+            "CHECK: full32-byte immutable claim recipient determines the token owner."
+          ],
+          "writable": true,
+          "relations": [
+            "claim"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_currency",
+      "discriminator": [
+        148,
+        249,
+        90,
+        34,
+        172,
+        92,
+        48,
+        196
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "parameters",
+          "type": {
+            "defined": {
+              "name": "CurrencyParameters"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fix_seed",
+      "discriminator": [
+        164,
+        58,
+        15,
+        44,
+        251,
+        238,
+        136,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "slot_hashes",
+          "docs": [
+            "CHECK: canonical SlotHashes sysvar identity is enforced; bytes are bounded and parsed above."
+          ],
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_verification",
+      "discriminator": [
+        128,
+        22,
+        164,
+        95,
+        180,
+        128,
+        48,
+        21
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "verification",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  114,
+                  105,
+                  102,
+                  105,
+                  99,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "transcript"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "transcript",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "measure_modexp",
+      "discriminator": [
+        18,
+        53,
+        2,
+        227,
+        147,
+        227,
+        49,
+        107
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "record_commitment",
+      "discriminator": [
+        73,
+        240,
+        201,
+        91,
+        242,
+        96,
+        145,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "commitment",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "arg",
+                "path": "value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "software_multiply",
+      "discriminator": [
+        34,
+        31,
+        53,
+        192,
+        129,
+        198,
+        192,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "repetitions",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "software_prime",
+      "discriminator": [
+        113,
+        141,
+        110,
+        214,
+        78,
+        56,
+        110,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "rounds",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "start_epoch",
+      "discriminator": [
+        204,
+        248,
+        232,
+        82,
+        251,
+        45,
+        164,
+        113
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "epoch",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  101,
+                  112,
+                  111,
+                  99,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "arg",
+                "path": "number"
+              }
+            ]
+          }
+        },
+        {
+          "name": "previous_epoch",
+          "optional": true
+        },
+        {
+          "name": "last_seeded_epoch",
+          "optional": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "number",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "verify_software_chunk",
+      "discriminator": [
+        25,
+        195,
+        53,
+        197,
+        93,
+        217,
+        192,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "write_native_proof",
+      "discriminator": [
+        109,
+        249,
+        113,
+        65,
+        128,
+        26,
+        224,
+        117
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "address": "verification.core.authority"
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "chunk",
+          "type": {
+            "vec": "u8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "write_verification",
+      "discriminator": [
+        216,
+        155,
+        20,
+        82,
+        122,
+        71,
+        46,
+        233
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "verification",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "chunk",
+          "type": {
+            "vec": "u8"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "NativeClaim",
+      "discriminator": [
+        159,
+        187,
+        221,
+        14,
+        133,
+        21,
+        106,
+        141
+      ]
+    },
+    {
+      "name": "NativeCommitment",
+      "discriminator": [
+        106,
+        95,
+        182,
+        97,
+        198,
+        191,
+        5,
+        150
+      ]
+    },
+    {
+      "name": "NativeCurrency",
+      "discriminator": [
+        241,
+        28,
+        71,
+        137,
+        34,
+        232,
+        241,
+        183
+      ]
+    },
+    {
+      "name": "NativeEpoch",
+      "discriminator": [
+        152,
+        218,
+        111,
+        225,
+        190,
+        138,
+        146,
+        121
+      ]
+    },
+    {
+      "name": "NativeVerification",
+      "discriminator": [
+        187,
+        233,
+        214,
+        72,
+        176,
+        107,
+        68,
+        244
+      ]
+    },
+    {
+      "name": "Verification",
+      "discriminator": [
+        230,
+        33,
+        140,
+        88,
+        132,
+        240,
+        116,
+        178
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidLength"
+    },
+    {
+      "code": 6001,
+      "name": "AlreadyVerified"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidOperand"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidPrime"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidProof"
+    },
+    {
+      "code": 6005,
+      "name": "ModexpProbeDisabled"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidConfiguration"
+    },
+    {
+      "code": 6007,
+      "name": "WrongDomain"
+    },
+    {
+      "code": 6008,
+      "name": "WrongWindow"
+    },
+    {
+      "code": 6009,
+      "name": "SeedUnavailable"
+    },
+    {
+      "code": 6010,
+      "name": "CommitmentMissing"
+    },
+    {
+      "code": 6011,
+      "name": "DuplicateClaim"
+    },
+    {
+      "code": 6012,
+      "name": "NotFinal"
+    },
+    {
+      "code": 6013,
+      "name": "SupplyExceeded"
+    },
+    {
+      "code": 6014,
+      "name": "IntegerOverflow"
+    },
+    {
+      "code": 6015,
+      "name": "ClockOutOfRange"
+    }
+  ],
+  "types": [
+    {
+      "name": "CurrencyParameters",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "identity",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "genesis",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          },
+          {
+            "name": "modulus",
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "epoch_budget",
+            "type": "u64"
+          },
+          {
+            "name": "era_length",
+            "type": "u64"
+          },
+          {
+            "name": "squarings",
+            "type": "u64"
+          },
+          {
+            "name": "work_window",
+            "type": "u64"
+          },
+          {
+            "name": "proof_window",
+            "type": "u64"
+          },
+          {
+            "name": "earliest_start",
+            "type": "u64"
+          },
+          {
+            "name": "airdrop_ceiling",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeClaim",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "admitted",
+            "type": "u64"
+          },
+          {
+            "name": "collected",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeCommitment",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "value",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "registered",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeCurrency",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "founder",
+            "type": "pubkey"
+          },
+          {
+            "name": "identity",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "genesis",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "symbol",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          },
+          {
+            "name": "modulus",
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          },
+          {
+            "name": "epoch_budget",
+            "type": "u64"
+          },
+          {
+            "name": "era_length",
+            "type": "u64"
+          },
+          {
+            "name": "squarings",
+            "type": "u64"
+          },
+          {
+            "name": "work_window",
+            "type": "u64"
+          },
+          {
+            "name": "proof_window",
+            "type": "u64"
+          },
+          {
+            "name": "earliest_start",
+            "type": "u64"
+          },
+          {
+            "name": "airdrop_ceiling",
+            "type": "u64"
+          },
+          {
+            "name": "mined_lifetime",
+            "type": "u64"
+          },
+          {
+            "name": "mined_total",
+            "type": "u64"
+          },
+          {
+            "name": "latest_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "seeded_count",
+            "type": "u64"
+          },
+          {
+            "name": "last_seeded_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeEpoch",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "number",
+            "type": "u64"
+          },
+          {
+            "name": "start_slot",
+            "type": "u64"
+          },
+          {
+            "name": "start_time",
+            "type": "u64"
+          },
+          {
+            "name": "commit_deadline",
+            "type": "u64"
+          },
+          {
+            "name": "proof_deadline",
+            "type": "u64"
+          },
+          {
+            "name": "budget",
+            "type": "u64"
+          },
+          {
+            "name": "count",
+            "type": "u64"
+          },
+          {
+            "name": "collected_count",
+            "type": "u64"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "previous_seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "previous_digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeVerification",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "core",
+            "type": {
+              "defined": {
+                "name": "Verification"
+              }
+            }
+          },
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "number",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "sequence",
+            "type": "u64"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "hint",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Verification",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "length",
+            "type": "u64"
+          },
+          {
+            "name": "verified",
+            "type": "u64"
+          },
+          {
+            "name": "data",
+            "type": {
+              "array": [
+                "u8",
+                1168
+              ]
+            }
+          },
+          {
+            "name": "software_result",
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          },
+          {
+            "name": "transcript",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "phase",
+            "type": "u64"
+          },
+          {
+            "name": "next_round",
+            "type": "u64"
+          },
+          {
+            "name": "processed_bits",
+            "type": "u64"
+          },
+          {
+            "name": "accumulator",
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          },
+          {
+            "name": "first_power",
+            "type": {
+              "array": [
+                "u8",
+                256
+              ]
+            }
+          },
+          {
+            "name": "residual",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

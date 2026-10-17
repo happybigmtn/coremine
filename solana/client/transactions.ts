@@ -1,0 +1,170 @@
+import {
+  AccountRole,
+  appendTransactionMessageInstructions,
+  createTransactionMessage,
+  createSolanaRpc,
+  getBase64EncodedWireTransaction,
+  getSignatureFromTransaction,
+  setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash,
+  signTransactionMessageWithSigners,
+  signature,
+  type Base64EncodedWireTransaction,
+  type Instruction,
+  type TransactionSigner,
+} from "@solana/kit";
+import {
+  getSetComputeUnitLimitInstruction,
+  getSetComputeUnitPriceInstruction,
+} from "@solana-program/compute-budget";
+import type { CheckpointStore, JourneyCheckpoint } from "./checkpoint.js";
+
+export type NativeRpc = ReturnType<typeof createSolanaRpc>;
+export type SubmissionResult = "confirmed" | "pending" | "expired";
+/** A single durable pending transaction is reconciled before a replacement is signed. */
+export class DurableTransactions {
+  constructor(
+    readonly rpc: NativeRpc,
+    readonly signer: TransactionSigner,
+    readonly store: CheckpointStore,
+    readonly state: JourneyCheckpoint,
+    readonly maximumPriorityMicroLamports: bigint,
+  ) {
+    if (maximumPriorityMicroLamports < 0n)
+      throw new Error("Priority fee cap must be nonnegative");
+  }
+  async reconcile(mayResend = true): Promise<SubmissionResult> {
+    const pending = this.state.pending;
+    if (!pending) return "confirmed";
+    const statuses = await this.rpc
+      .getSignatureStatuses([signature(pending.signature)], {
+        searchTransactionHistory: true,
+      })
+      .send();
+    const observed = statuses.value[0];
+    if (observed?.err) {
+      this.state.failure = JSON.stringify(observed.err, (_, v: unknown) =>
+        typeof v === "bigint" ? v.toString() : v,
+      );
+      await this.store.save(this.state);
+      throw new Error(
+        `Transaction ${pending.action} failed: ${this.state.failure}`,
+      );
+    }
+    if (
+      observed?.confirmationStatus === "confirmed" ||
+      observed?.confirmationStatus === "finalized"
+    ) {
+      this.state.completedActions.push(pending.action);
+      delete this.state.pending;
+      await this.store.save(this.state);
+      return "confirmed";
+    }
+    const finalizedHeight = await this.rpc
+      .getBlockHeight({ commitment: "finalized" })
+      .send();
+    if (finalizedHeight > BigInt(pending.lastValidBlockHeight)) {
+      // No replacement before the old signature is outside its finalized
+      // lifetime. The caller must reread authoritative account state next.
+      delete this.state.pending;
+      await this.store.save(this.state);
+      return "expired";
+    }
+    if (!mayResend) return "pending";
+    try {
+      const returned = await this.rpc
+        .sendTransaction(pending.wireBase64 as Base64EncodedWireTransaction, {
+          encoding: "base64",
+          preflightCommitment: "confirmed",
+          maxRetries: 0n,
+        })
+        .send();
+      if (returned !== pending.signature)
+        throw new Error("RPC returned a different transaction signature");
+    } catch (error) {
+      // An RPC failure does not establish whether the transaction landed.
+      // Keep the exact signed bytes and query its signature on the next tick.
+      if (!(error instanceof Error))
+        throw new Error(`Non-Error RPC failure: ${String(error)}`);
+      return "pending";
+    }
+    return "pending";
+  }
+  async submit(
+    action: string,
+    instruction: Instruction,
+  ): Promise<SubmissionResult> {
+    if (this.state.pending) return this.reconcile();
+    const blockhash = (
+      await this.rpc.getLatestBlockhash({ commitment: "confirmed" }).send()
+    ).value;
+    const writable = [
+      this.signer.address,
+      ...(instruction.accounts ?? [])
+        .filter(
+          (account) =>
+            account.role === AccountRole.WRITABLE ||
+            account.role === AccountRole.WRITABLE_SIGNER,
+        )
+        .map((account) => account.address),
+    ];
+    const fees = await this.rpc
+      .getRecentPrioritizationFees([...new Set(writable)])
+      .send();
+    const sorted = fees
+      .map((row) => row.prioritizationFee)
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const recent = sorted[Math.floor(sorted.length * 0.75)] ?? 0n;
+    const priority =
+      recent > this.maximumPriorityMicroLamports
+        ? this.maximumPriorityMicroLamports
+        : recent;
+    const message = (limit: number) =>
+      appendTransactionMessageInstructions(
+        [
+          getSetComputeUnitLimitInstruction({ units: limit }),
+          getSetComputeUnitPriceInstruction({ microLamports: priority }),
+          instruction,
+        ],
+        setTransactionMessageLifetimeUsingBlockhash(
+          blockhash,
+          setTransactionMessageFeePayerSigner(
+            this.signer,
+            createTransactionMessage({ version: 0 }),
+          ),
+        ),
+      );
+    const probe = await signTransactionMessageWithSigners(message(1_400_000));
+    const simulation = await this.rpc
+      .simulateTransaction(getBase64EncodedWireTransaction(probe), {
+        encoding: "base64",
+        commitment: "confirmed",
+        sigVerify: true,
+      })
+      .send();
+    if (simulation.value.err || simulation.value.unitsConsumed === undefined)
+      throw new Error(
+        `Simulation refused ${action}: ${JSON.stringify(simulation.value.err)}`,
+      );
+    const measured = Number(simulation.value.unitsConsumed);
+    const limit = Math.ceil(measured * 1.1);
+    if (!Number.isSafeInteger(limit) || limit > 1_400_000)
+      throw new Error(
+        "Measured instruction lacks 10% compute headroom; do not weaken proof work",
+      );
+    const signed = await signTransactionMessageWithSigners(
+      message(Math.max(1, limit)),
+    );
+    const wire = getBase64EncodedWireTransaction(signed);
+    if (Buffer.from(wire, "base64").length > 1232)
+      throw new Error("Signed transaction exceeds packet limit");
+    this.state.pending = {
+      action,
+      signature: getSignatureFromTransaction(signed),
+      wireBase64: wire,
+      lastValidBlockHeight: blockhash.lastValidBlockHeight.toString(),
+    };
+    await this.store.save(this.state);
+    return this.reconcile();
+  }
+}

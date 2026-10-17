@@ -1,0 +1,120 @@
+# Native Solana miner and client
+
+The client uses pinned `@anchor-lang/core@2.0.0-rc.2` and Solana Kit 8.3.0 with
+an IDL generated from the actual native program. It operates on one already seeded
+currency/epoch/recipient statement. The native GMP miner performs the sequential
+work and builds the real proof; the client records the commitment, releases proof
+data only after matching finalized-boundary observations, uploads and advances
+all 64 primality witnesses plus RSA2048 verification, admits the claim, collects
+after the fixed proof deadline and optionally recovers progress/claim/commit rent.
+
+## Build and exercise the client
+
+From the repository root:
+
+```
+uv sync --frozen
+make -C perp_miner
+npm --prefix solana ci --ignore-scripts
+npm --prefix solana run check
+npm --prefix solana test
+cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy
+cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture
+```
+
+The integration test sends actual Kit-signed wire transactions to a persistent
+local SVM through an IPC adapter. Currency, epoch, seed, commitment, proof progress
+and claim state are created by real instruction handlers. It restarts separate
+Node processes after commitment and partial upload, kills the submitting process
+with SIGKILL after a transaction commits but before the response is accepted, then
+reconciles the saved signature before continuing. Kernel file locks exclude a second
+worker on the same journey, while independent journey directories do not contend.
+The final restart after state closure produces no further transactions or mint.
+A fresh worker presented with the expired closed epoch refuses to mine it.
+
+The test checks exactly 104 committed transactions: three shared setup transactions
+plus 101 commitment/proof/admission/collection/closure submissions. Of those 101,
+89 advance proof progress; begin and five uploads bring the proof path to 95;
+commitment, admission and collection bring it to 98; three account closures bring
+it to 101. The actual token account and token mint both contain 5 minor units, matching
+the cumulative mining counter and one collected claim. Simulation requests and
+failed/lost RPC responses are not counted as committed transactions.
+
+The current tests control local Clock/SlotHashes and use a public-factor modulus
+and short work length. They do **not** qualify the example 14-second proof window
+for live operation. No local SVM elapsed time is a network latency or throughput
+measurement. The client refuses further proof work once it observes the unchanged
+deadline; it never changes deployment windows or substitutes a signer for proof
+verification.
+
+The initial client requires a POSIX host with `flock`, Node>=22.12 and the native
+miner's GMP/compiler prerequisites. `flock` locks an inherited descriptor whose
+open-file description remains held by the parent; SIGKILL closes the descriptor.
+It does not rely on unsafe stale-PID-file deletion or a shared process-global lock.
+Original failed checks and corrected controls are retained with the client evidence.
+
+## Embedding
+
+`solana/client/native-client.ts` exports `NativeMiningClient.open(options)` and
+`tick()`. Callers supply actual Kit RPC objects, a Kit transaction signer, two
+separately identified boundary providers, the currency/epoch/recipient addresses,
+a private state directory, native miner executable and a priority-fee cap. The
+module itself reads no private key file and prints no private proof or signer.
+The caller owns endpoint selection and signer provisioning. Distinct configured
+provider identities are a requirement, not proof of organizational independence;
+the two local test transports deliberately observe one synthetic SVM bank.
+
+The client checks the RPC genesis against the currency's immutable 32-byte genesis
+domain. It binds the checkpoint to the program, immutable configuration, epoch,
+seed, recipient and payer. Operational counters are excluded from that binding so
+other miners and a later collection do not invalidate a legitimate restart.
+Each tick rereads onchain state instead of assuming that a local receipt remains
+canonical. Collection is observed at finalized commitment before its durable
+completion marker permits rent cleanup.
+
+The journal is fsynced before a prepared signed transaction is sent. A lost response
+keeps its exact signature and bytes. Restart queries that signature and may resend
+the same wire; a replacement is not signed until the old lifetime has expired at
+finalized block height. The caller then rereads state before choosing the next
+checked sequence or action. Confirmed failures are retained in the checkpoint.
+
+Every instruction is simulated, given 10% measured compute headroom, and refused if
+that exceeds the transaction's 1.4-million limit. Priority fees use the recent 75th
+percentile for the actual writable accounts, capped by the configured maximum.
+No fee estimate guarantees inclusion. Checkpoints and saved values use owner-only
+files/directories; unsafe links or broad directory permissions are refused by the
+client. The separate arithmetic CLI's treatment of pre-existing directories is
+documented in `perp_miner/README.md`.
+
+The npm lock retains the required Anchor/Kit versions. A pinned TOML 4.2.0 override
+repairs advisories in Anchor's transitive parser; a focused test checks the actual
+Anchor configuration parse API. The original audit reported two high findings;
+the corrected lock audit reports zero. This does not constitute independent review.
+
+## Remaining native and shared acceptance
+
+Owner: the dedicated Coremine implementation lane. Each row remains required;
+local passing tests and private publication do not grant public deployment.
+
+| Requirement | Current result | Next executable action / acceptance |
+| --- | --- | --- |
+| Native EVM kit, two independent currencies | Published; native restart/lifecycle tests pass | Preserve compatibility when PRRP later pins Coremine |
+| Native32 proof/claim/token/rent path | Local full-predicate lifecycle and client pass | Independent affected client reviews, then complete residual semantics |
+| Automatic advance on state-changing actions | Missing | Port one-step advance and single-item rollback behavior; actual SVM assertions |
+| Repeated seed fix | Current explicit fix refuses repetition | Make it idempotent without changing seeded count/era; SVM regression |
+| Early void after starting-slot hash expiry | Missing before deadline | Detect genuine SlotHashes expiry; permit next epoch immediately without counting void |
+| Classic and Token Extensions compatibility | Classic-only native wrappers | Use v2 token interfaces in a separate affected source commit; both token programs pass |
+| Independent token-side emission ceiling | Current currency authority enforces ceiling in the mine program | Add separately enforced immutable token admission/counters; faulty-mine refusal and burn accounting |
+| Deployment immutability and code/version admission | No public deployment qualified | Prepare actual immutable-loader/code-hash controls; verify unsigned artifacts and admission |
+| Native tips and authorization | Direct zero-tip only | Full32-byte recipient-bound tip authorization, capped payout and conservation |
+| Native commitment roots/routes and batch semantics | Missing | Ordered membership/domain/position limits and isolated success/failure behavior |
+| Native airdrop | Ceiling reserved, distribution missing | Immutable root, native32 leaves, once-only epoch-bound claims and supply conservation |
+| Automatic multi-epoch worker progression | One configured seeded epoch | Use completed advance semantics; interrupted continuation across epochs |
+| Native runtime boundary matrix | Covered selected limits/windows and invalid proofs | Complete every exact boundary, overflow, replay, closure and contention criterion |
+| Public workload/window/operating qualification | 14-second example unqualified | Measure authorized actual scheduling and full workload before choosing deployment parameters |
+| Shared currency across EVM/Solana | Not implemented; native supplies independent | Select a real authenticated interoperability mechanism, then conserve global supply with domain/replay/failure recovery tests |
+
+The next implementation order is client review, native progression and token-interface
+corrections, independent token admission/immutability, then the remaining native
+claim families and multi-epoch worker. Shared supply follows as a separate mode
+and must not turn the native independent supplies into one implied global supply.

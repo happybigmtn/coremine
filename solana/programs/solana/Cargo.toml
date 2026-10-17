@@ -30,6 +30,7 @@ solana-keccak-hasher = "=3.1.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+base64 = "=0.22.1"
 solana-clock = "=4.0.0"
 solana-slot-hashes = { version = "=3.2.0", features = ["wincode"] }
 solana-sdk-ids = "=3.1.0"
