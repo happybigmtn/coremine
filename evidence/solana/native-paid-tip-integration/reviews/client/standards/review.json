@@ -1,0 +1,254 @@
+{
+  "axis": "Standards affected finite client Source plus retained DATA/Evidence",
+  "git": {
+    "base": "0625f4fc8e6d2946e161232e44325205ed4a435c",
+    "initial_reviewed": "91ec323fbda05c35dbff97a0b48ad4ba3e168c1b",
+    "source": "9bfe27c933dfcda7bd3c328c0e22761cd54e7426",
+    "evidence": "479311b6a89044520f59b84696102f2aa3e3ad2b",
+    "diff_sha256": "72c35e7e3ab3479bc4566ea55fa1edead37ae8869d7ba0e7d02d1bc494ee9b54",
+    "commits": [
+      "479311b6a89044520f59b84696102f2aa3e3ad2b Seal finite paid client authorization recovery rent and atomic ATA evidence",
+      "9bfe27c933dfcda7bd3c328c0e22761cd54e7426 Isolate wallet buffers and retain exact pre-computation authorization binding",
+      "d8b69da27c6e54049656692b6b08f1429eb46c1b Guard recipient authorization digest against wallet message-buffer mutation",
+      "fa9ae2826aa35fa05ab694640cb63638ab0c599f Require and retain verified recipient terms signature for self paid work",
+      "e12d0b9f0acd934a98971c0f19813765c5e72525 Specify exact self-recipient authorization before native paid work",
+      "650b2fbfaf25e8d13ca0baa29e465629472f190d Document pre-computation consent validation and retained native limits",
+      "35d9a630c121411daaa70b4844d3479ec908e3cb Verify full-domain detached recipient consent before native computation",
+      "fcfa601d0189cd24bd8d7b62078d829850253125 Specify detached-consent refusal before any native work or submission",
+      "fb603ef57dccd9bac40aa2fd4a0c77d9e28ce7f9 Honor Kit default finalized and selected bank context in owned fixture",
+      "6cd5cfe7d5834ad426bd8adfbbb282632765125f Exercise genuine pre-collection bank finality and exact paid terms",
+      "a1651ab0c6781273ac815dbbdc04b1f1a76fca79 Bind paid journey kind and finalized external claim terms before completion",
+      "91ec323fbda05c35dbff97a0b48ad4ba3e168c1b WIP finite paid-tip client with observed-terms regression"
+    ]
+  },
+  "votes": {
+    "source": "CLEAR_WITH_NONBLOCKING_P3",
+    "data": "CLEAR_BOUNDED_RETAINED_IDENTITIES",
+    "evidence": "PASS_FINITE_OWNED_LOCAL_CONTROLS_ONLY",
+    "spec_funds": "SEPARATE_ORIGINAL_AXIS_VOTE_REQUIRED",
+    "full_C_Python": "SEPARATE_PENDING_OR_UNREVIEWED_NOT_ADOPTED"
+  },
+  "findings": [
+    {
+      "id": "STD-NATIVE-PAID-CLIENT-001",
+      "priority": "P3",
+      "classification": "Possible Duplicated Code; heuristic judgment, not documented hard breach",
+      "status": "OPEN_NONBLOCKING_DEFERRED",
+      "path": "solana/client/native-client.ts",
+      "line": 589,
+      "through_line": 600,
+      "evidence": "preparation=[getCreateAssociatedTokenIdempotentInstruction(...)], optional second ATA and collection/sentinel repeat existing tip-v1.ts:73\u201382 builder",
+      "action": "Reuse buildNativeTipCollectionInstructionsV1 during a genuine follow-up while preserving exact dynamic prefix and all current assertions; no extra campaign required merely for advisory"
+    }
+  ],
+  "corrected_findings": [
+    {
+      "id": "STD-NATIVE-PAID-FIXTURE-001",
+      "priority": "P2",
+      "classification": "Affected test/control correctness",
+      "status": "CORRECTED",
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "evidence": "Omitted/default finalized now selects saved bank; returned context comes from selected bank Clock; absent checkpoint cannot establish completion",
+      "rule": "Canonical AGENTS.md Delivery discipline: choose verification resolving a specific acceptance question; prrp-goal.md requires meaningful red/green and exact evidence",
+      "retained_adverse": "final-native-client and final-native-client-default each2PASS/4FAIL; remain failed"
+    }
+  ],
+  "separate_funds_findings": {
+    "CRYPTO-NATIVE-PAID-CLIENT-001": "Externally observed collected-claim exact terms; correction inspected, no substitute closure vote",
+    "CRYPTO-NATIVE-PAID-CLIENT-002": "Detached authorization before computation; correction inspected, no substitute closure vote",
+    "CRYPTO-NATIVE-PAID-CLIENT-003": "Self message authorization and mutable callback buffers; correction inspected, no substitute closure vote"
+  },
+  "source_controls": {
+    "private_authorization": "Copied message input and returned signature; verify original private complete native digest before store/work/transaction signing/submission",
+    "journal": "Separate paid-tip-v1 file/kind, exact terms/signature/domain binding, no legacy migration",
+    "collection": "Finalized collected claim plus matching settled terms at same-or-later persisted fence before fresh completion/cleanup",
+    "transactions": "Original unsigned simulation and exact pending wire finality/expiry preserved; retry index accounts for Ed25519/ATA preparation",
+    "C_and_program_source": "Exact prior cleared Cffb and unchanged Rust programs/IDLs/ELFs; no dirty source reviewed"
+  },
+  "verified": {
+    "source_at_evidence_matches_final": 5,
+    "unchanged_exact_base": 34,
+    "retained_artifacts": 116,
+    "actual_binary_inputs": 4,
+    "resource_transactions_reconciled": 628,
+    "resource_fee_total": 3160000,
+    "payer_equations_checked": 628,
+    "resource_negative_multiset_checked": 32,
+    "negative_C_work_transaction_signing_submissions": 0,
+    "old_original_C_packet_pin_matches": true
+  },
+  "final_streams": {
+    "script": "client-complete.sh",
+    "strict": "complete-client-strict",
+    "Node": "complete-client-node",
+    "native": "complete-native-client",
+    "airdrop": "complete-airdrop-client",
+    "note": "Earlier sealed-* names are historical pre003 results, retained without promotion; complete-* streams contain final32 refusal controls and Ed25519 fees."
+  },
+  "results": {
+    "strict_TS_exit": 0,
+    "Node_pass": 25,
+    "native_journeys": 6,
+    "native_test_seconds": 8.62,
+    "native_shell_seconds": 8.823,
+    "airdrop_client_pass": 4,
+    "airdrop_test_seconds": 4.07,
+    "airdrop_shell_seconds": 4.274,
+    "native_shell_exit": 0,
+    "airdrop_shell_exit": 0,
+    "paid_journeys": 4,
+    "paid_transactions_each": 105,
+    "paid_fees_each": 530000,
+    "direct_journeys": 2,
+    "direct_transactions_each": 104,
+    "direct_fees_each": 520000,
+    "atomic_paid_collections": 4,
+    "atomic_collection_instructions_each": 6,
+    "atomic_collection_packet_bytes": [
+      794,
+      826
+    ],
+    "atomic_collection_compute_units": [
+      79591,
+      103156
+    ],
+    "auth_refusals": {
+      "detached": 22,
+      "self": 10
+    },
+    "paid_SIGKILL_after_actual_commit": 12,
+    "reward_tip_example": [
+      5,
+      2
+    ],
+    "recorded_active_seconds": 120.638,
+    "active_bound_seconds": 900
+  },
+  "failure_lineage": {
+    "observed_terms_red": "91ec323fbda05c35dbff97a0b48ad4ba3e168c1b",
+    "detached_red": "fcfa601d0189cd24bd8d7b62078d829850253125",
+    "self_red": "e12d0b9f0acd934a98971c0f19813765c5e72525",
+    "mutable_buffer_red": "d8b69da27c6e54049656692b6b08f1429eb46c1b",
+    "other": "Original C refusal, typed account diagnostic, default-finalized and absent-checkpoint2/4 failures, changed-plan0/4 failure all retained"
+  },
+  "artifact_pins": {
+    "evidence/solana/native-paid-tip-client/manifest.json": {
+      "sha256": "6f04e3ae24a2cdd910f4234788ae8d319d2c073d74cb54bdf60ff7b1475ea2b5",
+      "bytes": 35455
+    },
+    "evidence/solana/native-paid-tip-client/outcome.md": {
+      "sha256": "1a3f41a5c5dc6fd0bf9be19becc658f563f5da0b0e9ed4651d00efdc4cfab8af",
+      "bytes": 3426
+    },
+    "evidence/solana/native-paid-tip-client/resources.json": {
+      "sha256": "bd3cd40b23ff4cef951819956dd67368c2df4ca87af863993955f399b75110bd",
+      "bytes": 32168
+    },
+    "evidence/solana/native-paid-tip-client/binary-inputs.json": {
+      "sha256": "edd18c55785a3e6f7705d016e28e491850d07503ce81b8e8152a239550866818",
+      "bytes": 673
+    },
+    "evidence/solana/native-paid-tip-client/stages.json": {
+      "sha256": "8e838f8a2ab6c496158270b8f6206bbab7c7ddd6d5583f0f75098a1eb4187c4f",
+      "bytes": 3057
+    },
+    "evidence/solana/native-paid-tip-client/client-complete.sh": {
+      "sha256": "a7b51a888e11c7e7fb03a09028cb4ec96ba971f1ecbeb83992c376d4e5cc981c",
+      "bytes": 1161
+    },
+    "evidence/solana/native-paid-tip-client/complete-client-strict.meta": {
+      "sha256": "918ed8f0b85a01a663e65c08052b715e8c8c8c761010dd5248c1782cd3385cbe",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-client/complete-client-node.stdout": {
+      "sha256": "62ac2968bf0f17ad62893b67a24b41fe8d0760347c291749d499e3c719d20dbf",
+      "bytes": 2784
+    },
+    "evidence/solana/native-paid-tip-client/complete-client-node.meta": {
+      "sha256": "6c16c4bc2068a6548bba3ceee6664d1badf114a8e6a015a98f8a6bb2a417ad90",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-client/complete-native-client.stdout": {
+      "sha256": "f0bbc786c93ae66b349a93b9e5d1679e2282965f6f2da9a4aa91cba2255c70a9",
+      "bytes": 412151
+    },
+    "evidence/solana/native-paid-tip-client/complete-native-client.stderr": {
+      "sha256": "a1381b55749ece65ec2fa1d3fb037517a5b3044a834ca504872b5a7917820093",
+      "bytes": 16992
+    },
+    "evidence/solana/native-paid-tip-client/complete-native-client.meta": {
+      "sha256": "cbcb6b527d62668abd02b3d18d24ebb049804d7a1ce1a31e28b802a5ccce98e3",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-client/complete-airdrop-client.stdout": {
+      "sha256": "248978186f4d34743d4d3ab77e72025b6779d1a3978f437de6711a7ec19b96eb",
+      "bytes": 18119
+    },
+    "evidence/solana/native-paid-tip-client/complete-airdrop-client.meta": {
+      "sha256": "d4e1f3a75ea5002ac58490201695a8e33ebb2b6a78e7401f6014d8b950b0b071",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-client/observed-terms-red-svm.stderr": {
+      "sha256": "350958e2d19deb9ec9c893af1fc0ee93a6339b3758cfc1f11bee083a4c6a1903",
+      "bytes": 12414
+    },
+    "evidence/solana/native-paid-tip-client/consent-red-svm.stderr": {
+      "sha256": "0446192f98115702f9505f0ce8d1191873131d1e85eae98ff068fdf45c68a03c",
+      "bytes": 12353
+    },
+    "evidence/solana/native-paid-tip-client/self-consent-red-svm.stderr": {
+      "sha256": "2371488bb6921c04d0467802865c6d5f4aaa0ce5787427adee4788bba13561e9",
+      "bytes": 12407
+    },
+    "evidence/solana/native-paid-tip-client/mutable-consent-red-svm.stderr": {
+      "sha256": "f555947202402202e45347214ca9cfb6d832a30ad910a4e7d17c12c94e33b7b2",
+      "bytes": 12416
+    },
+    "evidence/solana/native-paid-tip-client/final-native-client.stdout": {
+      "sha256": "5de2f84062e103be7058fcc8558336ed69cefb0bf614800f8a9ef76aea67a378",
+      "bytes": 400554
+    },
+    "evidence/solana/native-paid-tip-client/final-native-client-default.stdout": {
+      "sha256": "82bae4c418876febcae098a5f780fd8c5175760ad8e5ddce99282903e3c599df",
+      "bytes": 400370
+    }
+  },
+  "prior_review_pins": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/standards/review.md": "feb908b78d6f3d128ed25f8f468d196db0b57fd28f6517e151ecdf03f0152347",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/standards/review.json": "c9bbf4f4194130d7c448c1880ab4c1b5bde910fb26ba8900449112a35624ff2e",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-pda-tip/standards/review.md": "21c936322451956eb9b87ea9926dd33cc36abf4aed4b0be1683858677fd48554",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-airdrop-client-finality/standards/review.md": "62baad1fa7cbda3480cd60acf1beb550da5a7307f9bdcf673fa589da901f47a6",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef"
+  },
+  "standards_pins": {
+    "/home/r/Projects/papertrade-sim/AGENTS.md": "9d289815c635ef604d1b4eb4259f32a883f0fe6f7dfaee24ef257c716b97a4a0",
+    "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md": "e0a0ec8c401d389e51eca0668c20cd31c0acf1d0dfc1e075790286fd405e1013",
+    "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md": "e1334652afb2fb3ba382a65dad1973adea17105c56f5b2e0d3aaccca50e7e1be",
+    "/home/r/.codex/skills/code-review/SKILL.md": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50",
+    "/home/r/.agents/skills/solana/TYPESCRIPT.md": "0c03c013888ea54f63e828cb4030c8a565c3af42d2b93f670ecd114cc58281c5"
+  },
+  "heuristics_considered": [
+    "Mysterious Name",
+    "Duplicated Code",
+    "Feature Envy",
+    "Data Clumps",
+    "Primitive Obsession",
+    "Repeated Switches",
+    "Shotgun Surgery",
+    "Divergent Change",
+    "Speculative Generality",
+    "Message Chains",
+    "Middle Man",
+    "Refused Bequest"
+  ],
+  "limits": [
+    "No new saturation/clipping-boundary result; exact earlier onchain cases carry independently",
+    "Full C Python terminal separately allocated by Root and not reviewed here",
+    "No durable PDA orchestration or before-work PDA-adapter authorization",
+    "No full native/batch/root/leaves/combined/shared global supply/public acceptance",
+    "Controlled owned banks/public test modulus and synthetic accounts only; no outside provider independence/consensus/TPS/live10s14s qualification",
+    "Original cyber refusal/external/continuous/live/RPC/window and123/238/SERVER/211 holds unchanged",
+    "No target execution/import/build/test/network/RPC/keys/signing/funds/deployment/exploit development/remote/source edits by reviewer"
+  ],
+  "review_markdown_sha256": "379df9d8d4d21187fac5943b6858046725cc2148813fb2738af03e8f5a8b6859"
+}

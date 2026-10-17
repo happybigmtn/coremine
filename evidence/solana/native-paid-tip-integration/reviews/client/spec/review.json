@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "axis": "Spec/funds/crypto",
+  "scope": "Finite native signing-key paid client; affected Source plus retained owned-local DATA",
+  "base": "0625f4fc8e6d2946e161232e44325205ed4a435c",
+  "source": "9bfe27c933dfcda7bd3c328c0e22761cd54e7426",
+  "evidence": "479311b6a89044520f59b84696102f2aa3e3ad2b",
+  "source_vote": "CLEAR_AFFECTED_SCOPE",
+  "data_vote": "CLEAR_BOUNDED_RETAINED_RESULTS",
+  "outstanding_findings": [],
+  "resolved_findings": [
+    {
+      "id": "CRYPTO-NATIVE-PAID-CLIENT-001",
+      "priority": "P2",
+      "original_source": "91ec323fbda05c35dbff97a0b48ad4ba3e168c1b",
+      "resolution": "Finalized collected paid claim plus fenced finalized settled domain/amount/effective-route terms before completion; genuine forked-bank and wrong-plan controls."
+    },
+    {
+      "id": "CRYPTO-NATIVE-PAID-CLIENT-002",
+      "priority": "P2",
+      "original_source": "fcfa601d0189cd24bd8d7b62078d829850253125",
+      "resolution": "Actual Ed25519 verification over full selected domain/terms before computation and submission."
+    },
+    {
+      "id": "CRYPTO-NATIVE-PAID-CLIENT-003",
+      "priority": "P2",
+      "original_source": "e12d0b9f0acd934a98971c0f19813765c5e72525",
+      "mutable_wallet_red": "d8b69da27c6e54049656692b6b08f1429eb46c1b",
+      "resolution": "Self message authority required and verified before work; copied buffers protect original digest; exact signature stored/bound and passed to admission."
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "docs/native-paid-tip-client-v1.md",
+      "bytes": 3578,
+      "sha256": "a11579eb11d9c4ae1e21190f8891666db83847a133ef8e56f0ce54a7d027adbd"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 31866,
+      "sha256": "178bbf7317085f621e84f45c4e8d6de82f948202441f7fb941d5cf6307abe234"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 17285,
+      "sha256": "d55299ad67bd6fdf13ddc33d865d54a8de186b6e05486befb2092f7c6dfbaae8"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 21163,
+      "sha256": "1350c341b629ae2f6489ccf0a82ef9b953c8e762ab2ed7179c800c32927773fe"
+    }
+  ],
+  "verified_counts": {
+    "source": 5,
+    "unchanged": 34,
+    "raw": 116,
+    "retained_sbf_binaries": 4
+  },
+  "references": [
+    {
+      "path": "evidence/solana/native-paid-tip-client/manifest.json",
+      "sha256": "6f04e3ae24a2cdd910f4234788ae8d319d2c073d74cb54bdf60ff7b1475ea2b5"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/outcome.md",
+      "sha256": "1a3f41a5c5dc6fd0bf9be19becc658f563f5da0b0e9ed4651d00efdc4cfab8af"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/resources.json",
+      "sha256": "bd3cd40b23ff4cef951819956dd67368c2df4ca87af863993955f399b75110bd"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/binary-inputs.json",
+      "sha256": "edd18c55785a3e6f7705d016e28e491850d07503ce81b8e8152a239550866818"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/client-complete.sh",
+      "sha256": "a7b51a888e11c7e7fb03a09028cb4ec96ba971f1ecbeb83992c376d4e5cc981c"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/complete-client-strict.meta",
+      "sha256": "918ed8f0b85a01a663e65c08052b715e8c8c8c761010dd5248c1782cd3385cbe"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/complete-client-node.stdout",
+      "sha256": "62ac2968bf0f17ad62893b67a24b41fe8d0760347c291749d499e3c719d20dbf"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/complete-native-client.stdout",
+      "sha256": "f0bbc786c93ae66b349a93b9e5d1679e2282965f6f2da9a4aa91cba2255c70a9"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/complete-native-client.stderr",
+      "sha256": "a1381b55749ece65ec2fa1d3fb037517a5b3044a834ca504872b5a7917820093"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/complete-airdrop-client.stdout",
+      "sha256": "248978186f4d34743d4d3ab77e72025b6779d1a3978f437de6711a7ec19b96eb"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/observed-terms-red-svm.stderr",
+      "sha256": "350958e2d19deb9ec9c893af1fc0ee93a6339b3758cfc1f11bee083a4c6a1903"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/consent-red-svm.stderr",
+      "sha256": "0446192f98115702f9505f0ce8d1191873131d1e85eae98ff068fdf45c68a03c"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/self-consent-red-svm.stderr",
+      "sha256": "2371488bb6921c04d0467802865c6d5f4aaa0ce5787427adee4788bba13561e9"
+    },
+    {
+      "path": "evidence/solana/native-paid-tip-client/mutable-consent-red-svm.stderr",
+      "sha256": "f555947202402202e45347214ca9cfb6d832a30ad910a4e7d17c12c94e33b7b2"
+    }
+  ],
+  "preserved_review_records": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/spec/initial-source-findings.md",
+      "sha256": "833e631277c5d448cb22bbb410c73ce7c06388e321e6cef2daa5a21ab2459122"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/spec/initial-source-findings.json",
+      "sha256": "0fc01facb55e3bfd85421fe8621e2d56f98e0f83047a44b53330974e2ce6e5e7"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/spec/self-consent-finding.md",
+      "sha256": "d1c337f27d0e2275fbd2a8d2d44e4f9b377c76d2ff1ed16f76190224e835e551"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/spec/self-consent-finding.json",
+      "sha256": "2c46dafd0316b80fd0c764c3b623dee3481ad977c3e1ce30485a304a4b240b82"
+    }
+  ],
+  "final_results": {
+    "stream_prefix": "complete-",
+    "strict_typescript_exit": 0,
+    "node_pass": 25,
+    "native_client_pass": 6,
+    "native_client_test_seconds": 8.62,
+    "airdrop_client_pass": 4,
+    "airdrop_client_test_seconds": 4.07,
+    "paid_journeys": 4,
+    "direct_journeys": 2,
+    "native_transactions": 628,
+    "native_total_fees_lamports": 3160000,
+    "paid_transactions_each": 105,
+    "paid_fees_lamports_each": 530000,
+    "paid_post_commit_sigkills": 12,
+    "invalid_consent_controls": 32,
+    "invalid_consent_worker_txsign_send_counts": [
+      0,
+      0,
+      0
+    ],
+    "paid_collect_packet_bytes": [
+      794,
+      826
+    ],
+    "paid_collect_compute_units": [
+      79591,
+      103156
+    ],
+    "measured_payout": {
+      "reward": 5,
+      "recipient": 3,
+      "payee": 2
+    },
+    "raw_to_resources_mismatches": 0,
+    "payer_fee_net_rent_equations_checked": 628,
+    "recorded_active_seconds": 120.638
+  },
+  "identity_reuse": "34 unchanged pins equal0625; production Rust, IDL, locks, transactions/checkpoint engine and C source unchanged. C vote ffb80db/0625 retained; no new as-run C binary provenance claim. Four SBF binary hashes checked against retained files.",
+  "spec": {
+    "canonical_path": "docs/specs/prrp/token-and-mining.md",
+    "sections": [
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.9"
+    ],
+    "precompute_line": 273
+  },
+  "limitations": [
+    "Synthetic owned SVM/IPC and public test modulus; no public consensus or network timing",
+    "Paid cases use explicit System-address payee; open-route and alias client recovery not newly executed",
+    "Reward5/tip2 is3+2, not a newly exercised saturation boundary",
+    "C full Python gate separate and unadopted here",
+    "Durable PDA orchestration, roots/leaves/batches/combined/full-native/shared/public/live-window acceptance remain open",
+    "Original provider refusal and specific123/238/SERVER/211 plus external/continuous/live/RPC/window holds preserved"
+  ],
+  "review_execution": "Only immutable Git/source/local primary/raw JSON/hash inspection and report writes; no target execution, tests, network, keys, signing, funds, source edits or publication."
+}

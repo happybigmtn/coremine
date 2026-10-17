@@ -1,0 +1,13 @@
+# Finite paid client: affected Standards review
+
+**Source: CLEAR with nonblocking P3. DATA/Evidence: CLEAR for the retained finite owned-local scope.** Base `0625f4fc8e6d2946e161232e44325205ed4a435c` → Source `9bfe27c933dfcda7bd3c328c0e22761cd54e7426`; evidence `479311b6a89044520f59b84696102f2aa3e3ad2b`. Five affected paths; cleared C/program/IDL/ELF/journal inputs carry unchanged.
+
+**STD-NATIVE-PAID-CLIENT-001/P3 — possible Duplicated Code, judgment only.** `native-client.ts:589–600` rebuilds the recipient/payee ATA, route sentinel and collection sequence already owned by `tip-v1.ts:73–82`. Reuse that builder during a genuine follow-up, preserving dynamic prefix placement and all controls. This does not block the frozen slice or require a replay. All12 heuristics considered; no other substantial actionable smell or documented-rule breach remains.
+
+**STD-NATIVE-PAID-FIXTURE-001/P2 corrected.** The bank fixture now recognizes omitted/default finalized commitment and returns the selected bank’s Clock context. Missing initial storage still means no completion marker. Original2PASS/4FAIL results remain. This resolves the control-validity issue under AGENTS delivery discipline: verification must resolve its actual acceptance question.
+
+The final client verifies the exact private digest before work or transaction signing, isolates wallet/message/signature buffers, persists authorization in a separately typed/bound paid journal, and includes it in admission. Fresh observed collection requires finalized matching settled terms at the same-or-later fence. Unsigned simulation, exact prefix-error retry, pending-wire finality/expiry, inherited child lease and original direct path remain. Formal funds001/002/003 closure remains the independent reviewer’s vote.
+
+Verified5 Source,34 unchanged,116 retained-file and4 binary pins. Final **`complete-*`** streams support strictTS/Node25/native6/airdrop-client4. Independently reconciled all628 transactions and3,160,000lamports fees, including four105-transaction paid journeys at530,000 each. All628 payer fee/rent equations hold;32 invalid authorizations record0 C work/transaction-signatures/sends. Four atomic2ATA+collect packets measure794–826B/79,591–103,156CU; reward5/tip2 gives3+2, not a new clipping-boundary result. All terms/authorization/mutable-wallet REDs and intermediate failures remain intact.
+
+Recorded stages total120.638/900 active seconds; no live-window claim. Root’s full C Python gate is separate and unreviewed here. Durable PDA orchestration, complete native/shared/public scope and all original refusal/provider boundaries remain open. No reviewer execution, mutation or provider exception occurred.
