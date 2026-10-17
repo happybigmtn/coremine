@@ -1,0 +1,62 @@
+{
+  "source_commit": "9d1e02a378604c745b171b4be2ded8a45c0e7c91",
+  "base_commit": "6746eececf1f27b49323699b805224f3354cf380",
+  "finding": "CRYPTO-NATIVE-ADVANCE-001",
+  "source_sha256": {
+    "CHANGELOG.md": "cf289383c6ef99b4be411015c43f263d27962faa10a36da3e27983aee261031e",
+    "README.md": "737d8c23d488d5fe8d698aa7e8a852645aaa9c701b2ff3051fbaae6e4f3879f1",
+    "docs/native-advance-acceptance.md": "0e45ab00d61dd49cb29f0022a9c3a4bbd5a63af2dc9c32109717a4e7e0bbd71d",
+    "solana/idl/coremine.json": "fc1a978a853b71428f0a6b2670556d118b1e33e7a3668c3ed6aa74b400ff7684",
+    "solana/idl/coremine.ts": "29262a180825829e903c8f51041f787dcfe871ea2d78d47a33a25556cb3bc0c6",
+    "solana/programs/solana/src/instructions/advance.rs": "26869b965fe0bf41b569ea04c6ef3c8933f76161051dc8a5205e3b97d3217608",
+    "solana/programs/solana/tests/native_lifecycle.rs": "be8464f2f7a2245bed33b9ed9642f1465e781d1c23d86efc5cf37e9e616e0bf9"
+  },
+  "program_elf": {
+    "bytes": 353320,
+    "sha256": "b22510017332a93a5355728ba0f7207ffbee385e77c0836a8292e0f75fb4fc01"
+  },
+  "commands": {
+    "build": "CARGO_TARGET_DIR=/home/r/Projects/coremine-native-client-20261016/solana/target canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+    "red": "same host target+slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_advance_fixes_latest_seed_when_previous_seeded_epoch_is_distinct -- --nocapture",
+    "green": "same target+slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_advance_ -- --nocapture",
+    "affected_gates": "same target+slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle --test loader_acceptance -- --nocapture",
+    "idl": "same target+slot -- anchor idl build -p solana --out idl/coremine.json --out-ts idl/coremine.ts -- --lib (cwd solana; generated comment path normalized)",
+    "types": "npm --prefix solana run check"
+  },
+  "outcomes": {
+    "baseline-red": "exit101 INVALID BASELINE: inadvertently selected existing8c ELF without AdvanceEpoch; no477 behavioral assertion supported",
+    "red-build/red": "build exit0 genuine477 production bytes; exact bothSome regression exit101 MissingAccount/Unknown program before any repair",
+    "green-build/green": "exit1/101 compile failure: attempted stale v1 generatedprogram/lifetime API, retained; corrected to actual pinned v2 Program<T>+fixedId marker",
+    "green-build-corrected": "exit0 typed fixed-ID executable wrapper",
+    "green-corrected": "exit0 focused3PASS0.19s, prior2 plus genuine distinctBothSome fixes exactlyone seed/count and creates no third epoch",
+    "idl": "exit0 actual Anchor2rc2; only miningProgram added to AdvanceEpoch accounts",
+    "affected-gates": "exit101 loader1PASS/native9PASS3FAIL: isolated checkout lacked .venv/bin/python (proof oracle prerequisite), no failed assertion observed",
+    "affected-gates-corrected": "exit0 after linking existing unchanged Python deps:loader1PASS0.29s/native12PASS5.53s",
+    "types": "exit0 using existing unchanged Node deps"
+  },
+  "scope": "Minimal standalone self-CPI executable account correction only, isolated674 lineage; dirty automatic advancement and client successor excluded. All original gap map/residuals retained, no full all-entry/native/live-window/shared/public acceptance. Prior477 source reviews superseded only on named finding. Original failed evidence retained.",
+  "artifacts_sha256": {
+    "baseline-red.stdout": "f7b7078bd43eb6b8ab6c938b56b3c83d16e91a50ecde74c697f5cee0179cce57",
+    "baseline-red.stderr": "905060e396bc8eba7ba5b91fbfeb4203fdcf32bc6d1ce3f82a34bc5f2b7d47e7",
+    "red-build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "red-build.stderr": "74be9c216d70d49163ce8f9e98fafb6ed0ffab7ba743c839ec85c3f96c46d1d3",
+    "red.stdout": "d4ccff8eb3b2ea3e079093b9001e11ff8c6fd2ae36f1f7c1f0d875b386abf162",
+    "red.stderr": "eae244fd25031cd343775f1206b53dbca007a2fa0c948a107c6fe1bc5dfe5cca",
+    "green-build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "green-build.stderr": "93751c6dbea24e6c80fed31020a19af3aec7b89719654623bd34482f2b2bb067",
+    "green.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "green.stderr": "328f77bd2764c50040634069e5eff4d810dd4806b804c986e08f44c7c77852e6",
+    "green-build-corrected.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "green-build-corrected.stderr": "3209f1a24fc0ed2b44915274ba86f9f4e5f663457533425a8108b3b290c03cd8",
+    "green-corrected.stdout": "5b4260091367ad26373a9cf88b9ff2d10b3f21dafb32b0939beaa6a09e786e1f",
+    "green-corrected.stderr": "d401d0d704d344fe1d39c8e8c653eca272b6c4599bf8bc0ee884cf33c5512a58",
+    "idl.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "idl.stderr": "347d1ff347b4581ac62ce294f388f3759548819529a62e0ec61f0e311256f6a7",
+    "affected-gates.stdout": "111d93d5029ddd9f9d758b47714b5156e7481d0f9c0ba00856f5d0cc6784da30",
+    "affected-gates.stderr": "bc126e9c36c6b0b9a7f19e3a770ddcbc44c7d9e1fd444b5a8fdef8427ba13ef6",
+    "affected-gates-corrected.stdout": "6b01884709abfa6df97a0e2ceaee436a79c9d6063daff898c4322fd6fa3a21a1",
+    "affected-gates-corrected.stderr": "ce82bad5454153a38313d949f738d8b2cef3de423f130147c6160c0d1a003433",
+    "types.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "types.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
