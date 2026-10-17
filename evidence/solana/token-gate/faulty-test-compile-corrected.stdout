@@ -1,0 +1,18 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 1 test
+{"independent_token_initialize":{"bytes":136,"compute_units":14078,"rent_lamports":1341120,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25857}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25928}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":25928}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":25938}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7760}}
+test separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reopen_allowance ... FAILED
+
+failures:
+
+failures:
+    separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reopen_allowance
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

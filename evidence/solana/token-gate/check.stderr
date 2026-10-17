@@ -1,0 +1,123 @@
+    Checking bytemuck v1.25.2
+    Checking solana-hash v4.6.0
+    Checking solana-nullable v1.3.0
+    Checking solana-zero-copy v1.3.0
+    Checking solana-curve25519 v3.1.14
+    Checking solana-sha256-hasher v3.1.0
+    Checking solana-address v2.7.0
+    Checking spl-discriminator v0.5.2
+    Checking solana-sdk-ids v3.1.0
+    Checking solana-pubkey v4.3.0
+    Checking solana-get-sysvar v1.0.0
+    Checking solana-account-info v3.1.1
+    Checking solana-address v1.1.0
+    Checking solana-account-view v2.1.0
+    Checking solana-pubkey v3.0.0
+    Checking solana-instruction v4.0.0
+    Checking solana-signer v3.0.1
+    Checking solana-serialize-utils v3.1.2
+    Checking spl-type-length-value v0.9.1
+    Checking solana-instruction-view v2.1.0
+    Checking solana-program-entrypoint v3.1.1
+    Checking solana-sysvar-id v3.1.0
+    Checking solana-instruction v3.5.1
+    Checking solana-clock v4.0.0
+    Checking solana-rent v4.4.0
+    Checking solana-last-restart-slot v3.2.0
+    Checking solana-slot-hashes v3.2.0
+    Checking solana-zk-sdk v4.0.0
+    Checking solana-instructions-sysvar v3.0.1
+    Checking pinocchio v0.11.2
+    Checking solana-slot-history v3.2.0
+    Checking solana-epoch-schedule v3.3.0
+    Checking solana-clock v3.2.1
+    Checking solana-epoch-rewards v3.2.0
+    Checking solana-stake-history v1.1.0
+    Checking solana-system-interface v3.3.0
+    Checking spl-token-group-interface v0.7.2
+    Checking pinocchio-token v0.6.0
+    Checking pinocchio-token-2022 v0.3.1
+    Checking spl-token-interface v2.0.0
+    Checking solana-sysvar v4.2.0
+    Checking pinocchio-system v0.6.1
+    Checking anchor-lang v2.0.0-rc.2
+    Checking spl-pod v0.7.4
+    Checking spl-token-confidential-transfer-proof-generation v0.5.1
+    Checking spl-token-metadata-interface v0.8.0
+    Checking spl-token-confidential-transfer-proof-extraction v0.5.1
+    Checking spl-token-2022-interface v2.1.0
+    Checking anchor-spl v2.0.0-rc.2
+    Checking coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/programs/token-gate)
+error: cannot find macro `address` in this scope
+ --> programs/token-gate/src/lib.rs:9:40
+  |
+9 | pub const MINING_PROGRAM_ID: Address = address!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
+  |                                        ^^^^^^^
+
+error[E0433]: cannot find `wincode` in the crate root
+ --> programs/token-gate/src/state.rs:3:10
+  |
+3 | #[derive(SchemaRead, SchemaWrite, Clone, IdlType)]
+  |          ^^^^^^^^^^ could not find `wincode` in the list of imported crates
+  |
+  = note: this error originates in the derive macro `SchemaRead` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find `wincode` in the crate root
+ --> programs/token-gate/src/state.rs:3:22
+  |
+3 | #[derive(SchemaRead, SchemaWrite, Clone, IdlType)]
+  |                      ^^^^^^^^^^^ could not find `wincode` in the list of imported crates
+  |
+  = note: this error originates in the derive macro `SchemaWrite` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> programs/token-gate/src/lib.rs:16:1
+   |
+16 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `idl-build`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: requested on the command line with `-W unexpected-cfgs`
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0223]: ambiguous associated type
+ --> programs/token-gate/src/state.rs:3:10
+  |
+3 | #[derive(SchemaRead, SchemaWrite, Clone, IdlType)]
+  |          ^^^^^^^^^^
+  |
+  = note: this error originates in the derive macro `SchemaRead` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0223]: ambiguous associated type
+ --> programs/token-gate/src/state.rs:3:22
+  |
+3 | #[derive(SchemaRead, SchemaWrite, Clone, IdlType)]
+  |                      ^^^^^^^^^^^
+  |
+  = note: this error originates in the derive macro `SchemaWrite` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find module or crate `mint` in this scope
+  --> programs/token-gate/src/instructions.rs:82:10
+   |
+82 | #[derive(Accounts)]
+   |          ^^^^^^^^ use of unresolved module or unlinked crate `mint`
+   |
+   = help: if you wanted to use a crate named `mint`, use `cargo add mint` to add it to your `Cargo.toml`
+   = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0433]: cannot find module or crate `token` in this scope
+   --> programs/token-gate/src/instructions.rs:104:10
+    |
+104 | #[derive(Accounts)]
+    |          ^^^^^^^^ use of unresolved module or unlinked crate `token`
+    |
+    = help: if you wanted to use a crate named `token`, use `cargo add token` to add it to your `Cargo.toml`
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0223, E0433.
+For more information about an error, try `rustc --explain E0223`.
+warning: `coremine-token-gate` (lib) generated 1 warning
+error: could not compile `coremine-token-gate` (lib) due to 8 previous errors; 1 warning emitted

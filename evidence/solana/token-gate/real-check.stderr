@@ -1,0 +1,457 @@
+    Checking solana-instruction-error v2.5.0
+    Checking solana-instruction v3.5.1
+    Checking solana-transaction-error v3.4.0
+    Checking solana-serialize-utils v3.1.2
+    Checking solana-bincode v3.1.0
+    Checking solana-sysvar v4.2.0
+    Checking solana-system-interface v3.3.0
+    Checking solana-loader-v3-interface v7.0.0
+    Checking solana-stable-layout v3.0.1
+    Checking solana-cpi v3.1.0
+    Checking solana-zk-elgamal-proof-interface v0.1.3
+    Checking spl-token-group-interface v0.7.2
+    Checking solana-compute-budget-interface v3.1.0
+    Checking spl-token-interface v2.0.0
+    Checking solana-address-lookup-table-interface v3.2.0
+    Checking solana-loader-v4-interface v3.1.0
+    Checking solana-instructions-sysvar v4.0.0
+    Checking solana-instructions-sysvar v3.0.1
+    Checking solana-signer v3.0.1
+    Checking solana-message v4.6.0
+    Checking solana-zk-sdk v4.0.0
+    Checking solana-keypair v3.1.2
+    Checking solana-account v4.7.0
+    Checking solana-zk-sdk v7.0.1
+    Checking agave-feature-set v4.3.2
+    Checking solana-vote-interface v6.1.0
+    Checking anchor-lang v2.0.0-rc.2
+    Checking solana-loader-v3-interface v8.1.1
+    Checking solana-svm-callback v4.3.2
+    Checking solana-transaction-context v4.3.2
+    Checking solana-nonce-account v4.3.0
+    Checking solana-feature-gate-interface v4.0.0
+    Checking solana-transaction v4.3.0
+    Checking solana-svm-transaction v5.0.0
+    Checking solana-program-runtime v4.3.2
+    Checking agave-transaction-view v6.1.0
+    Checking solana-fee v4.3.2
+    Checking solana-builtins-default-costs v4.3.2
+    Checking agave-reserved-account-keys v4.3.2
+    Checking spl-pod v0.7.4
+    Checking spl-token-confidential-transfer-proof-generation v0.5.1
+    Checking spl-token-confidential-transfer-proof-extraction v0.5.1
+    Checking spl-token-metadata-interface v0.8.0
+    Checking solana-compute-budget v4.3.2
+    Checking solana-syscalls v4.3.2
+    Checking solana-system-program v4.3.2
+    Checking solana-compute-budget-program v4.3.2
+    Checking solana-zk-token-proof-program v4.3.2
+    Checking solana-zk-elgamal-proof-program v4.3.2
+    Checking spl-token-2022-interface v2.1.0
+    Checking solana-compute-budget-instruction v4.3.2
+    Checking solana-runtime-transaction v4.3.2
+    Checking solana-vote-program v4.3.2
+    Checking solana-bpf-loader-program v4.3.2
+    Checking solana-builtins v4.3.2
+    Checking litesvm v0.18.0
+    Checking anchor-spl v2.0.0-rc.2
+    Checking coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/programs/token-gate)
+    Checking anchor-v2-testing v0.1.0 (https://github.com/otter-sec/anchor?tag=v2.0.0-rc.2#a2066021)
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> programs/token-gate/src/lib.rs:18:1
+   |
+18 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `idl-build`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: requested on the command line with `-W unexpected-cfgs`
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `coremine-token-gate` (lib) generated 1 warning
+    Checking coremine-faulty-mine v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/faulty-mine)
+    Checking solana v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/programs/solana)
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:13:1
+   |
+13 | #[account]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `account` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the attribute macro `account` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qurt`, `redox`, `rtems`, `solaris`, and `solid_asp3` and 14 more
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:114:10
+    |
+114 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:132:10
+    |
+132 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `identity`
+   --> test-programs/faulty-mine/src/lib.rs:115:15
+    |
+115 | #[instruction(identity: [u8;32])]
+    |               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `coremine-faulty-mine` (lib) generated 7 warnings (run `cargo fix --lib -p coremine-faulty-mine` to apply 1 suggestion)
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-15398828542922633080.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-4570850910100181612.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-17121611903086829006.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-13207895460397193588.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-14610087321577145520.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-ec7c94014243eb6b.long-type-18219996070718290403.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `parameters`
+   --> programs/solana/src/instructions/native.rs:178:15
+    |
+178 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:408:15
+    |
+408 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:434:15
+    |
+434 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:822:15
+    |
+822 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:822:35
+    |
+822 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:822:54
+    |
+822 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-6553032385917259209.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-13129588286067815436.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&Box<Box<Box<Box<Box<Box<Box<...>>>>>>>`, found `&Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected reference `&Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>>`
+               found reference `&Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:809:8
+    |
+809 |     fn check(_account: &A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-3634587123854106299.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-3340706732050429597.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-598105147970299919.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |          |
+    |          expected `&mut Box<Box<Box<Box<Box<Box<...>>>>>>`, found `&mut Slab<Interface<Mint>>`
+    |          arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<Box<...>>>>>>>>>>>>`
+               found mutable reference `&mut Slab<anchor_spl::Interface<anchor_spl::Mint>>`
+note: associated function defined here
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/traits.rs:829:8
+    |
+829 |     fn exit(_account: &mut A, _value: &Self::Value) -> core::result::Result<(), ProgramError> {
+    |        ^^^^
+    = note: the full name for the type has been written to '/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/solana-c3bab10ec0948437.long-type-11384524809219948418.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:221:15
+    |
+221 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+error[E0433]: cannot find module or crate `mint` in this scope
+   --> programs/solana/src/instructions/native.rs:877:10
+    |
+877 | #[derive(Accounts)]
+    |          ^^^^^^^^ use of unresolved module or unlinked crate `mint`
+    |
+    = help: if you wanted to use a crate named `mint`, use `cargo add mint` to add it to your `Cargo.toml`
+    = note: this error originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0308, E0433.
+For more information about an error, try `rustc --explain E0308`.
+warning: `solana` (lib) generated 7 warnings
+error: could not compile `solana` (lib) due to 7 previous errors; 7 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+warning: `solana` (lib test) generated 7 warnings (7 duplicates)
+error: could not compile `solana` (lib test) due to 7 previous errors; 7 warnings emitted

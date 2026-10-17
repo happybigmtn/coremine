@@ -1,0 +1,224 @@
+[2026-10-17T02:24:08.043673572Z WARN  cargo_build_sbf] Package 'coremine-advance-proxy' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling equivalent v1.0.3
+   Compiling winnow v1.0.4
+   Compiling hashbrown v0.17.1
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling cfg_aliases v0.2.2
+   Compiling borsh v1.8.1
+   Compiling once_cell v1.21.4
+   Compiling five8_core v1.0.0
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling five8 v1.0.0
+   Compiling solana-define-syscall v4.0.1
+   Compiling thiserror v2.0.21
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling solana-define-syscall v5.2.0
+   Compiling pastey v0.2.3
+   Compiling five8_const v1.0.0
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-sanitize v3.0.1
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling autocfg v1.5.1
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling indexmap v2.14.2
+   Compiling generic-array v0.14.7
+   Compiling cfg-if v1.0.5
+   Compiling bs58 v0.5.1
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling wincode v0.6.3
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling rustversion v1.0.23
+   Compiling solana-program-memory v3.1.0
+   Compiling thiserror v1.0.69
+   Compiling memchr v2.8.3
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling zmij v1.0.23
+   Compiling feature-probe v0.1.1
+   Compiling anyhow v1.0.104
+   Compiling semver v1.0.28
+   Compiling bv v0.11.1
+   Compiling serde_json v1.0.154
+   Compiling base64 v0.22.1
+   Compiling rustc_version v0.4.1
+   Compiling proc-macro-crate v3.5.0
+   Compiling solana-program-option v3.1.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling solana-msg v3.1.0
+   Compiling itoa v1.0.18
+   Compiling unicode-segmentation v1.13.3
+   Compiling subtle v2.6.1
+   Compiling solana-define-syscall v3.0.0
+   Compiling log v0.4.34
+   Compiling aho-corasick v1.1.5
+   Compiling heck v0.3.3
+   Compiling solana-fee-calculator v3.4.0
+   Compiling regex-syntax v0.8.11
+   Compiling solana-address v2.9.0
+   Compiling bincode v1.3.3
+   Compiling arrayref v0.3.9
+   Compiling lazy_static v1.5.1
+   Compiling cmov v0.5.4
+   Compiling cpubits v0.1.1
+   Compiling ctutils v0.4.3
+   Compiling crypto-bigint v0.7.5
+   Compiling bytemuck_derive v1.12.1
+   Compiling borsh-derive v1.8.1
+   Compiling darling_core v0.23.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck v1.25.2
+   Compiling solana-hash v4.7.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-nullable v1.3.0
+   Compiling solana-curve25519 v3.1.14
+   Compiling regex-automata v0.4.18
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-sdk-macro v3.0.1
+   Compiling thiserror-impl v1.0.69
+   Compiling num-derive v0.4.2
+   Compiling num_enum_derive v0.7.6
+   Compiling solana-program-error v3.0.1
+   Compiling solana-instruction-error v2.5.0
+   Compiling spl-discriminator-syn v0.2.1
+   Compiling solana-zero-copy v1.3.0
+   Compiling darling_macro v0.23.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling spl-discriminator-derive v0.2.0
+   Compiling darling v0.23.0
+   Compiling wincode-derive v0.5.1
+   Compiling spl-discriminator v0.5.2
+   Compiling num_enum v0.7.6
+   Compiling solana-program-pack v3.1.0
+   Compiling solana-borsh v3.0.2
+   Compiling regex v1.13.1
+   Compiling anchor-lang-idl-spec v0.1.0
+   Compiling solana-program-log-macro v1.1.0
+   Compiling solana-program-log v1.2.0
+   Compiling anchor-lang-idl v0.2.0
+   Compiling anchor-derive-accounts v2.0.0-rc.2
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-address v1.1.0
+   Compiling solana-account-view v2.1.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-instruction v3.5.1
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-sysvar-id v3.1.0
+   Compiling spl-type-length-value v0.9.1
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-clock v4.0.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling pinocchio v0.11.2
+   Compiling solana-clock v3.2.1
+   Compiling solana-epoch-schedule v3.4.0
+   Compiling solana-zk-sdk v4.0.0
+   Compiling solana-instructions-sysvar v3.0.1
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-rent v4.5.0
+   Compiling pinocchio-system v0.6.1
+   Compiling spl-token-group-interface v0.7.2
+   Compiling solana-sysvar v4.3.0
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling pinocchio-token v0.6.0
+   Compiling spl-token-interface v2.0.0
+   Compiling spl-pod v0.7.4
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling anchor-spl v2.0.0-rc.2
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/programs/token-gate)
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> src/lib.rs:18:1
+   |
+18 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `idl-build`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = help: the attribute macro `program` may come from an old version of the `anchor_derive_accounts` crate, try updating your dependency with `cargo update -p anchor_derive_accounts`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: requested on the command line with `-W unexpected-cfgs`
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `coremine-token-gate` (lib) generated 1 warning
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-token-ceiling-20261017/solana/programs/solana)
+warning: unused variable: `parameters`
+   --> src/instructions/native.rs:181:15
+    |
+181 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> src/instructions/native.rs:411:15
+    |
+411 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> src/instructions/native.rs:437:15
+    |
+437 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> src/instructions/native.rs:825:15
+    |
+825 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> src/instructions/native.rs:825:35
+    |
+825 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> src/instructions/native.rs:825:54
+    |
+825 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> src/lib.rs:221:15
+    |
+221 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+error: linking with `rust-lld` failed: exit status: 1
+  |
+  = note:  "rust-lld" "-flavor" "gnu" "--version-script=/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/rustcygo2Co/list" "--no-undefined-version" "--threads=1" "-z" "notext" "--Bdynamic" "-z" "max-page-size=4096" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/rustcygo2Co/symbols.o" "<2 object files omitted>" "--as-needed" "-Bstatic" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/{libsolana_keccak_hasher-e8c2f13baab0483e,libcrypto_bigint-68825685559fda8c,libctutils-c3ac1f26409d7c37,libcmov-cb07d20727fa9fd4,libcpubits-5ea7e8a04f459ea4,libcoremine_token_gate,libanchor_spl-aa7570186737615f,libpinocchio_token-65e3e071849e6dbd,libpinocchio_token_2022-6c7b28e2526ad769,libspl_token_interface-21c9e6632c69f18b,libspl_token_2022_interface-83c53d50fe5b5c5e,libarrayref-b0355454b800a936,libspl_token_metadata_interface-40f801f7cf79512b,libsolana_borsh-8ed0e712c3d76000,libspl_type_length_value-08f693dca83522d5,libspl_token_group_interface-d8944e2e231ebc85,libspl_discriminator-59bdb5b83034b220,libsolana_program_pack-bd1b3f5140610776,libspl_token_confidential_transfer_proof_extraction-a3af5058880d847e,libsolana_curve25519-e9b494a2140f9b12,libsolana_define_syscall-a12002e448a1f862,libspl_pod-1b2b695271757a59,libnum_enum-50a143417b2a64f5,libsolana_zero_copy-fbab27fbfb9b3b65,libsolana_program_option-74c7acc1eb2b1e14,libsolana_instructions_sysvar-5421785047377a2c,libsolana_serialize_utils-9c9957cbb77a3334,libsolana_zk_sdk-7c7980c918b96d8d}.rlib" "<sysroot>/lib/rustlib/sbpfv2-solana-solana/lib/libpanic_abort-*.rlib" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/{libsolana_pubkey-2fc6a1bd7d53c555,libsolana_address-9a3e26d4f93725df,libbase64-a635c9790b745173,libanchor_lang-e92e0adcad6533af,libpinocchio_system-02c8177e18ab66aa,libsolana_sysvar-10f37037b466a743,libsolana_stake_history-4faa682ce02dada0,libsolana_slot_history-413613c08f0a1189,libbv-0c51707f21eb8abb,libsolana_slot_hashes-27c3345c24809e2c,libsolana_rent-47f44b8fa365636f,libsolana_last_restart_slot-965899c0ec4f4309,libsolana_fee_calculator-ca565a433b204c2f,liblog-29b72689b3335426,libsolana_program_entrypoint-a30394b5edcbaa3c,libsolana_account_info-c37651ba00cf72e8,libsolana_epoch_schedule-855cae6744d446ab,libsolana_epoch_rewards-613cae12677a3a10,libsolana_clock-c423c17bbc81cc69,libsolana_clock-259f5a32be300beb,libsolana_sysvar_id-e0c46134f90fc301,libsolana_sdk_ids-96d49fc3ae37443a,libsolana_get_sysvar-b4e9d04b96be43cf,libsolana_system_interface-802a2ca2df5cac62,libsolana_msg-c283d4b9d4b5cd9c,libsolana_instruction-1e44f765b9935d97,libsolana_instruction-ff91ca21324cc45f,libbincode-1bd117a9d58cad90,libsolana_pubkey-e7e2f5d0daa2dd30,libsolana_instruction_error-b9e3c843945d572e,libnum_traits-50c59f9876906219,libsolana_program_memory-bb359b296269900b,libpinocchio-3c2e120e0eb8c0da,libsolana_instruction_view-bbad36a425237de3,libsolana_account_view-2833295030576aa9,libsolana_address-9768800ee2303c88,libsolana_nullable-011ccce6ec419469,libfive8_const-239f40dedf42ada8,libsolana_sanitize-25bdfd702b2d2934,libserde-e83a07e4dc9a8260,libserde_core-c738c7dda5bdbdff,libsolana_atomic_u64-e4ffcf30098de46b,libsolana_sha256_hasher-31ceee1949aed491,libsolana_hash-533e863767c6d992,libbytemuck-70e8fd416985cd39,libfive8-149a5df36b5901a6,libfive8_core-286940775ec50e46,libsolana_define_syscall-adc3b57443c7895b,libsha2_const_stable-aae2a0760c3b062d,libsolana_define_syscall-037d7e90f44b2e72,libwincode-1d5f5153bdbeb870,libthiserror-88785737ca524ba2,libsolana_program_error-8e862f7a665379a0,libborsh-1d74512a7700c834}.rlib" "<sysroot>/lib/rustlib/sbpfv2-solana-solana/lib/{libstd-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-L" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/rustcygo2Co/raw-dylibs" "-Bdynamic" "-z" "noexecstack" "-o" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/solana.so" "--gc-sections" "-shared" "--entry=entrypoint" "-O1" "--strip-debug" "--script" "/home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/rustcygo2Co/rustc-sbf-linkfile.ld"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: rust-lld: error: duplicate symbol: __anchor_dispatch
+          >>> defined at solana.68fa9ee890aabcaa-cgu.0
+          >>>            /home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/solana.solana.68fa9ee890aabcaa-cgu.0.rcgu.o:(__anchor_dispatch)
+          >>> defined at coremine_token_gate.3905c6eff9bc1723-cgu.0
+          >>>            coremine_token_gate.coremine_token_gate.3905c6eff9bc1723-cgu.0.rcgu.o:(.text.__anchor_dispatch+0x0) in archive /home/r/Projects/coremine-native-token-ceiling-20261017/solana/test-programs/advance-proxy/target/sbpfv2-solana-solana/release/deps/libcoremine_token_gate.rlib
+          
+
+warning: `solana` (lib) generated 7 warnings
+error: could not compile `solana` (lib) due to 1 previous error; 7 warnings emitted
