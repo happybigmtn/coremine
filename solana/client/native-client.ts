@@ -110,10 +110,12 @@ export class NativeMiningClient {
   private genesis?: string;
   private lease?: JourneyLease;
   private readonly paidTip?: NativePaidTipPlanV1;
+  readonly #aggregatePlan?: NativeAggregatePlanV1;
   private precomputeConsent?: Uint8Array;
   private preworkReceipt?:Address;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
+    this.#aggregatePlan = options.aggregate ? copyNativeAggregatePlanV1(options.aggregate) : undefined;
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
       ...(options.paidTip.pdaAuthorization?{pdaAuthorization:Object.freeze({...options.paidTip.pdaAuthorization})}:{}),
       ...(options.paidTip.detachedConsent?{detachedConsent:Uint8Array.from(options.paidTip.detachedConsent)}:{})}):undefined;
@@ -231,7 +233,7 @@ export class NativeMiningClient {
             epoch: options.epoch,
             recipient: options.recipient,
             payer: options.signer.address,
-            ...(options.aggregate?{aggregate:nativeAggregateBindingV1(options.aggregate)}:{}),
+            ...(client.#aggregatePlan?{aggregate:nativeAggregateBindingV1(client.#aggregatePlan)}:{}),
             genesis,
             ...(client.preworkReceipt?{pdaReceipt:client.preworkReceipt}:{}),
             configuration: immutable,
@@ -252,12 +254,12 @@ export class NativeMiningClient {
     return client;
   }
   private aggregate() {
-    const plan=this.options.aggregate;
+    const plan=this.#aggregatePlan;
     if(!plan || !this.state().commitment)throw new Error("Missing aggregate commitment plan");
     return prepareNativeAggregateV1(plan,raw(this.state().commitment!));
   }
   private async aggregatePath(config:Currency,epoch:Epoch,verification:Address) {
-    const plan=this.options.aggregate, state=this.state();
+    const plan=this.#aggregatePlan, state=this.state();
     if(!plan || !state.transcript)throw new Error("Missing aggregate transcript");
     const prepared=this.aggregate();
     const root=await deriveNativeRootV1(PROGRAM,this.options.epoch,prepared.value);
@@ -606,7 +608,7 @@ export class NativeMiningClient {
         addrBytes(this.options.signer.address),
         raw(state.transcript),
       );
-      if(this.options.aggregate) {
+      if(this.#aggregatePlan) {
         const path=await this.aggregatePath(config,epoch,verification);
         const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
         if(membership.exists)return this.submit("close-root-path",this.program.instruction.closeNativeRootPath({accounts:{
@@ -649,7 +651,7 @@ export class NativeMiningClient {
             },
           }),
         );
-      if(this.options.aggregate) {
+      if(this.#aggregatePlan) {
         const prepared=this.aggregate();
         const root=await deriveNativeRootV1(PROGRAM,this.options.epoch,prepared.value);
         const registered=await this.program.account.nativeRoot.fetchNullable(root,this.readOptions());
@@ -773,10 +775,10 @@ export class NativeMiningClient {
       state.commitment = textField(computed.get("result"), "commitment");
       await this.store.save(state);
     }
-    const commitment = this.options.aggregate
+    const commitment = this.#aggregatePlan
       ? await deriveNativeRootV1(PROGRAM,this.options.epoch,this.aggregate().value)
       : await this.pda("native-commit",addrBytes(this.options.epoch),raw(state.commitment));
-    if(this.options.aggregate) {
+    if(this.#aggregatePlan) {
       const prepared=this.aggregate();
       const registered=await this.program.account.nativeRoot.fetchNullable(commitment,this.readOptions());
       if(registered.exists) {
@@ -941,18 +943,18 @@ export class NativeMiningClient {
           },
         }),
       );
-    if(this.options.aggregate) {
+    if(this.#aggregatePlan) {
       const path=await this.aggregatePath(config,epoch,verification);
       const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
       if(!membership.exists)return this.submit("root-path-begin",this.program.instruction.beginNativeRootPath(
-        Array.from(path.binding),this.options.aggregate.position,BigInt(path.siblings.length),Array.from(path.pathHash),
+        Array.from(path.binding),this.#aggregatePlan.position,BigInt(path.siblings.length),Array.from(path.pathHash),
         this.paidTip?.amount??0n,this.paidTip?.payee??null,{accounts:{payer:this.options.signer.address,currency:this.options.currency,
           epoch:this.options.epoch,root:path.root,verification,membership:path.membership,systemProgram:SYSTEM,instructions:INSTRUCTIONS}}));
       const stored=membership.data;
       if(stored.currency!==this.options.currency || stored.epoch!==this.options.epoch || stored.verification!==verification
         || stored.recipient!==this.options.recipient || stored.authority!==this.options.signer.address || stored.root!==path.root
         || hex(new Uint8Array(stored.binding))!==hex(path.binding) || hex(new Uint8Array(stored.pathHash))!==hex(path.pathHash)
-        || stored.position!==this.options.aggregate.position || stored.length!==BigInt(path.siblings.length)
+        || stored.position!==this.#aggregatePlan.position || stored.length!==BigInt(path.siblings.length)
         || stored.cursor>stored.length || stored.tip!==(this.paidTip?.amount??0n)
         || stored.payeePresent!==(this.paidTip?.payee?1:0) || stored.payee!==(this.paidTip?.payee??SYSTEM))
         throw new Error("Aggregate membership domain/terms/cursor differs");
