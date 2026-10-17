@@ -159,7 +159,10 @@ if(phase === "setup") {
       tokenProgram,systemProgram:SYSTEM,miningProgram:PROGRAM}}));
   await request("testWarp",[99]);
 } else {
-  const options={rpc,signer,plan,tokenProgram,directory,maximumPriorityMicroLamports:0n};
+  if (phase === "external-final") await request("testFinalizeCurrent");
+  const clientDirectory = ["external-receipt", "external-final", "external-era"].includes(phase)
+    ? join(directory, "external-journal") : directory;
+  const options={rpc,signer,plan,tokenProgram,directory:clientDirectory,maximumPriorityMicroLamports:0n};
   const client=await NativeAirdropClientV3.open(options);
   try {
     if(phase === "begin") {
@@ -187,11 +190,42 @@ if(phase === "setup") {
       assert.ok(BigInt(saved.minimumContextSlot)>0n);
       assert.equal(await client.tick(),"submitted");
       assert.equal((await gate.account.nativeAirdropProofV3.fetch(plan.proof)).data.processed,32);
-    } else if(phase === "claim-resume") {
-      // The lost ATA+claim response must reconcile to the same receipt, never mint again.
+    } else if (phase === "external-receipt") {
+      assert.equal(await client.tick(), "waiting-finality");
+      assert.equal(broadcasts,0,"confirmed receipt must not close proof or acknowledge completion");
+      assert.equal((await gate.account.nativeAirdropProofV3.fetchNullable(plan.proof)).exists,true);
+    } else if (phase === "external-final") {
       assert.equal(await client.tick(),"submitted");
       assert.equal(await client.tick(),"complete");
-      assert.equal(broadcasts,1,"only proof closure after the lost claim");
+      assert.equal(broadcasts,1,"only finalized receipt permits rent recovery");
+      const saved=JSON.parse(await readFile(join(clientDirectory,"airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
+      assert.ok(BigInt(saved.minimumContextSlot)>0n);
+    } else if (phase === "external-era") {
+      await request("testFinalizedSnapshot");
+      let previous=PROGRAM;
+      for (let number=1n;number<=3n;number++) {
+        await request("testWarp",[100n+(number-1n)*10n]);
+        const epoch=await pda("native-epoch",new Uint8Array(bytes(currency)),new Uint8Array(getU64Encoder().encode(number)));
+        await submit(program.instruction.startEpoch(number,{accounts:{payer:signer.address,currency,epoch,
+          previousEpoch:previous,lastSeededEpoch:previous,
+          slotHashes:address("SysvarS1otHashes111111111111111111111111111"),systemProgram:SYSTEM}}));
+        await request("testWarp",[101n+(number-1n)*10n]);
+        await submit(program.instruction.fixSeed({accounts:{currency,epoch,
+          slotHashes:address("SysvarS1otHashes111111111111111111111111111")}}));
+        previous=epoch;
+      }
+      assert.equal((await program.account.nativeCurrency.fetch(currency)).data.seededCount,3n);
+      const before=broadcasts;
+      assert.equal(await client.tick(),"waiting-finality","a provisional second-era seed must not terminally expire a claim");
+      assert.equal(broadcasts,before);
+      await request("testFinalizeCurrent");
+      assert.equal(await client.tick(),"expired");
+      const saved=JSON.parse(await readFile(join(clientDirectory,"airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
+      assert.ok(BigInt(saved.minimumContextSlot)>0n);
+    } else if(phase === "claim-resume") {
+      // The lost ATA+claim response must reconcile to the same receipt, never mint again.
+      assert.equal(await client.tick(),"complete");
+      assert.equal(broadcasts,0,"external finalized cleanup already closed proof after the lost claim");
     } else if(phase === "closed-restart") {
       assert.equal(await client.tick(),"complete");assert.equal(broadcasts,0);
       const other=await NativeAirdropClientV3.open({...options,directory:join(directory,"fresh-journal")});

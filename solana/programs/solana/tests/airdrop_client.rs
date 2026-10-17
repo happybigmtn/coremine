@@ -15,13 +15,21 @@ use std::{
 
 #[test]
 fn durable_v3_airdrop_classic_recovers_lost_upload_and_claim() {
-    run_airdrop_client(anchor_spl::token::Token::id());
+    run_airdrop_client(anchor_spl::token::Token::id(), false);
 }
 #[test]
 fn durable_v3_airdrop_token_extensions_recovers_lost_upload_and_claim() {
-    run_airdrop_client(anchor_spl::token_2022::Token2022::id());
+    run_airdrop_client(anchor_spl::token_2022::Token2022::id(), false);
 }
-fn run_airdrop_client(token_program: anchor_lang::Address) {
+#[test]
+fn durable_v3_airdrop_classic_requires_finalized_era_before_terminal_expiry() {
+    run_airdrop_client(anchor_spl::token::Token::id(), true);
+}
+#[test]
+fn durable_v3_airdrop_extensions_requires_finalized_era_before_terminal_expiry() {
+    run_airdrop_client(anchor_spl::token_2022::Token2022::id(), true);
+}
+fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -59,17 +67,28 @@ fn run_airdrop_client(token_program: anchor_lang::Address) {
     let mut lose_next = false;
     let mut lost = 0;
     let mut committed = 0;
-    for phase in [
-        "setup",
-        "begin",
-        "upload",
-        "uncertain-upload",
-        "resume",
-        "uncertain-claim",
-        "claim-resume",
-        "closed-restart",
-        "recreated-proof",
-    ] {
+    let mut finalized_snapshot: Option<LiteSVM> = None;
+    let phases = if expiry_only {
+        vec!["setup", "external-era"]
+    } else {
+        vec![
+            "setup",
+            "begin",
+            "upload",
+            "uncertain-upload",
+            "resume",
+            "uncertain-claim",
+            "external-receipt",
+            "external-final",
+            "claim-resume",
+            "closed-restart",
+            "recreated-proof",
+        ]
+    };
+    for phase in phases {
+        if phase == "uncertain-claim" {
+            finalized_snapshot = Some(svm.clone());
+        }
         svm.expire_blockhash();
         clock.slot += 1;
         svm.set_sysvar(&clock);
@@ -92,6 +111,14 @@ fn run_airdrop_client(token_program: anchor_lang::Address) {
             let mut error = None;
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
+                "testFinalizedSnapshot" => {
+                    finalized_snapshot = Some(svm.clone());
+                    json!(true)
+                }
+                "testFinalizeCurrent" => {
+                    finalized_snapshot = None;
+                    json!(true)
+                }
                 "testDropNextSendResponse" => {
                     lose_next = true;
                     json!(true)
@@ -121,8 +148,20 @@ fn run_airdrop_client(token_program: anchor_lang::Address) {
                 "getAccountInfo" => {
                     let address =
                         anchor_lang::Address::from_str(params[0].as_str().unwrap()).unwrap();
-                    let value=svm.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
-                    json!({"context":{"slot":clock.slot},"value":value})
+                    let bank = if params[1]["commitment"] == "finalized" {
+                        finalized_snapshot.as_ref().unwrap_or(&svm)
+                    } else {
+                        &svm
+                    };
+                    let bank_clock: Clock = bank.get_sysvar();
+                    if let Some(minimum) = params[1]["minContextSlot"].as_u64() {
+                        assert!(
+                            bank_clock.slot >= minimum,
+                            "test bank must respect the durable read fence"
+                        );
+                    }
+                    let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
+                    json!({"context":{"slot":bank_clock.slot},"value":value})
                 }
                 "getSignatureStatuses" => {
                     json!({"context":{"slot":clock.slot},"value":params[0].as_array().unwrap().iter().map(|s|statuses.get(s.as_str().unwrap()).cloned().unwrap_or(Value::Null)).collect::<Vec<_>>()})
@@ -254,8 +293,16 @@ fn run_airdrop_client(token_program: anchor_lang::Address) {
             assert!(status.success(), "client phase {phase} failed");
         }
     }
-    assert_eq!(lost, 2, "one committed submission lost its response");
-    assert_eq!(committed,10,"setup + begin + four appends + atomic ATA/claim + close + recreated begin/close; no repeated upload or benefit");
+    assert_eq!(
+        lost,
+        if expiry_only { 0 } else { 2 },
+        "committed response losses are fixed"
+    );
+    assert_eq!(
+        committed,
+        if expiry_only { 7 } else { 10 },
+        "fixed actual setup/epoch or claim/closure transactions; no repeated upload or benefit"
+    );
     let receipts: Vec<_> = svm.get_account(&payer.pubkey()).into_iter().collect();
     assert_eq!(receipts.len(), 1);
     std::fs::remove_dir_all(&directory).unwrap();
