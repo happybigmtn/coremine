@@ -1,0 +1,208 @@
+{
+  "axis": "Spec/funds/crypto",
+  "source_vote": "CHANGES_REQUIRED",
+  "data_vote": "FAILED_GATE_RETAINED_NO_FINAL_ACCEPTANCE",
+  "pins": {
+    "repo": "/home/r/Projects/coremine-native-aggregate-client-20261017",
+    "base": "4d1afb9a4458610b2d330e47b8b3bd7c6b554f7d",
+    "source": "d5ac83ae3bfb1b1fd9d98e32a37d722fd0954870",
+    "source_paths": [
+      {
+        "path": "solana/client/aggregate-v1.ts",
+        "bytes": 3566,
+        "sha256": "53c74de575d614b20f2acbcfb624c4ce193defb2a3a98cc13e096204bd38a9cc"
+      },
+      {
+        "path": "solana/client/native-client.ts",
+        "bytes": 48971,
+        "sha256": "caa569ab8a768011c99c22e50885ad34cb5743a5b8a297d9ca35fc82df35aeef"
+      },
+      {
+        "path": "solana/client/pda-prework-v1.ts",
+        "bytes": 1514,
+        "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85"
+      },
+      {
+        "path": "solana/client/pda-root-tip-v1.ts",
+        "bytes": 3168,
+        "sha256": "d7fc45682df4ef3105b91b847c11601f7a25a2c79bb6f4d535916978f2107466"
+      },
+      {
+        "path": "solana/programs/solana/tests/native_client.rs",
+        "bytes": 22317,
+        "sha256": "b0a8918fd444ac346ad04e5eddd0d70f87858c0e42418a2820ea3549c8242026"
+      },
+      {
+        "path": "solana/tests/aggregate-v1.test.ts",
+        "bytes": 1825,
+        "sha256": "b106485ed730384c6885fc152c4ceb32aa3e533c54471bf3a0754cd25e9521b3"
+      },
+      {
+        "path": "solana/tests/native_client_svm.ts",
+        "bytes": 30807,
+        "sha256": "d7d6134569ebf3537cb7f5632cf5e9b6d71ce2f6474d61cdd85e4d328cf7d91b"
+      }
+    ],
+    "unchanged_reuse": [
+      {
+        "path": "solana/client/transactions.ts",
+        "sha256": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78"
+      },
+      {
+        "path": "solana/client/checkpoint.ts",
+        "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+      },
+      {
+        "path": "solana/client/miner.ts",
+        "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+      },
+      {
+        "path": "solana/client/root-v1.ts",
+        "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+      },
+      {
+        "path": "solana/idl/coremine.json",
+        "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+      },
+      {
+        "path": "solana/idl/coremine.ts",
+        "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+      },
+      {
+        "path": "perp_miner/src/miner.c",
+        "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "CRYPTO-NATIVE-AGGREGATE-001",
+      "priority": "P2",
+      "classification": "source correctness / durable binding",
+      "locations": [
+        "solana/client/aggregate-v1.ts:17",
+        "solana/client/aggregate-v1.ts:22",
+        "solana/client/native-client.ts:115",
+        "solana/client/native-client.ts:173",
+        "solana/client/native-client.ts:254",
+        "solana/client/native-client.ts:776"
+      ],
+      "criterion": "docs/specs/prrp/token-and-mining.md:266,274-276; exact checked membership and restart identity",
+      "finding": "Public options expose the same mutable Uint8Array elements later used to derive roots and membership; post-open mutation changes operational identity without changing checkpoint binding.",
+      "required_correction": "Private non-aliased operational plan or validated binding drift refusal before effects; distinguishing exposed-plan mutation control.",
+      "basis": "static source, not executed reproduction"
+    },
+    {
+      "id": "CRYPTO-NATIVE-AGGREGATE-002",
+      "priority": "P2",
+      "classification": "test oracle / retained failed gate",
+      "locations": [
+        "solana/tests/native_client_svm.ts:590",
+        "solana/programs/solana/tests/native_client.rs:151",
+        "solana/programs/solana/tests/native_client.rs:459"
+      ],
+      "criterion": "docs/specs/prrp/token-and-mining.md:266,274; genuine restart and collection accounting",
+      "finding": "Aggregate PDA flow has an additional legitimate journaled prework-receipt closure; JS105-action expectation omits it while Rust110-transaction expectation already includes it.",
+      "required_correction": "Phase-aware106-action expectation with exact one close-prework/refund assertions; retain RED and obtain corrected terminal result under separately authorized work.",
+      "basis": "actual failed raw result and both retained checkpoints; independent220-PDA transaction equations"
+    }
+  ],
+  "retained_result": {
+    "test_pass": 6,
+    "test_fail": 2,
+    "exit": 101,
+    "wrapper_seconds": 12.224,
+    "unittest_seconds": 11.54,
+    "transactions": 874,
+    "payer_and_account_equations": 874,
+    "fees_lamports": 4390000,
+    "PDA_each": {
+      "transactions": 110,
+      "journal_actions": 106,
+      "close_prework_actions": 1,
+      "receipt_creation_transaction": 4,
+      "receipt_refund_transaction": 110,
+      "refunded_lamports": 2032000,
+      "fees_lamports": 550000
+    },
+    "PDA_later_phases": "closed-restart/expired-new-worker not reached because collect phase failed at action count"
+  },
+  "raw": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.stdout",
+      "bytes": 612510,
+      "sha256": "5542c6c473c13c3a6e5a434e07817c8a97bb126f61e2aa900d6025c5bf7a7cfe"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.stderr",
+      "bytes": 19215,
+      "sha256": "25f4149161f4bf6136e1527080355ae2417d8fc7ed450abb454faf6e69b60f75"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.meta",
+      "bytes": 32,
+      "sha256": "2f760c7eac71c5e50c450e1d246d3bf134fb37ec65ae3e1f6fe242227e4d5274"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/eight.sh",
+      "bytes": 1074,
+      "sha256": "f985a463caffdc66e688ba80357eeb28abff5bcee022f7add6a163323fbfd143"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-strict.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-strict.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-strict.meta",
+      "bytes": 29,
+      "sha256": "eca05b4197bbbec28b25bb2745822c4df900c20491db7bf3fdaf55346ca7a600"
+    }
+  ],
+  "diagnosis": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/diagnosis.json",
+    "bytes": 5327,
+    "sha256": "13d8eafca20989f11fc96fc7b95de16106f19d35e6c9044d915a07766f7bc9db"
+  },
+  "failed_checkpoints": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/classic-original-failed-checkpoint.json",
+      "bytes": 4074,
+      "sha256": "71ab8dd66dc514ada284c0cd1968fbf4ecca5f02753ad4715c194c2fa157f084"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/extensions-original-failed-checkpoint.json",
+      "bytes": 4075,
+      "sha256": "b1ba47995553d45085a156485089120722e9e175ea44d4f53f7a7f982d45274d"
+    }
+  ],
+  "source_assessment": {
+    "genuine_root_not_direct": true,
+    "finalized_root_check_and_persisted_fence": true,
+    "full_path_shared_claim_actual_consent_preserved": true,
+    "atomic_ATA_collection": "existing unchanged collection code used by affected journey; raw results do not make failed PDA gate pass",
+    "scope": "one local computed item self-published with supplied sibling/commitment material"
+  },
+  "acceptance_remaining": [
+    "Correct mutable operational-plan seam and distinguish mutation regression",
+    "Correct PDA action-count oracle without removing refund/conservation assertions; actual final qualified gate and immutable packet still required",
+    "External aggregator/event discovery and fallback not implemented",
+    "No continuous multi-epoch, full reference miner, live-window, full native/shared/public acceptance"
+  ],
+  "holds": [
+    "owner terminal usage limit; no provider/model retry or substitute authorized by review",
+    "original cyber refusal",
+    "continuous/live/window/external/RPC",
+    "123",
+    "238",
+    "SERVER",
+    "211"
+  ],
+  "method": "Read-only immutable Git/source and retained local logs/hash/JSON; no target execution, build, tests, source edits, keys, funds, deployment or remote operations",
+  "report_md_sha256": "57d49d13705176519f9d66012e7eb55f1691dc8253a1bf4542c47f6bab8881a9"
+}

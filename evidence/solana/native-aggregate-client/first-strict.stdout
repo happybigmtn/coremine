@@ -1,0 +1,15 @@
+client/aggregate-v1.ts(40,42): error TS2322: Type 'Uint8Array<ArrayBufferLike>[]' is not assignable to type '(Uint8Array<ArrayBufferLike> & Uint8Array<ArrayBuffer>)[]'.
+  Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'Uint8Array<ArrayBufferLike> & Uint8Array<ArrayBuffer>'.
+    Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'Uint8Array<ArrayBuffer>'.
+      Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.
+        Type 'SharedArrayBuffer' is not assignable to type 'ArrayBuffer'.
+          Types of property '[Symbol.toStringTag]' are incompatible.
+            Type '"SharedArrayBuffer"' is not assignable to type '"ArrayBuffer"'.
+client/native-client.ts(310,49): error TS2345: Argument of type '{ membership?: Address | undefined; payer: Address; currency: Address; epoch: Address; verification: Address; commitment: Address; claim: Address; tipTerms: Address; consent: Address; }' is not assignable to parameter of type 'NativePdaRootTipAccountsV1 & NativePdaTipAccountsV1'.
+  Type '{ membership?: Address | undefined; payer: Address; currency: Address; epoch: Address; verification: Address; commitment: Address; claim: Address; tipTerms: Address; consent: Address; }' is not assignable to type 'NativePdaRootTipAccountsV1'.
+    Types of property 'membership' are incompatible.
+      Type 'Address | undefined' is not assignable to type 'Address'.
+        Type 'undefined' is not assignable to type 'Address'.
+          Type 'undefined' is not assignable to type 'NominalType<"brand", "Address">'.
+client/native-client.ts(945,12): error TS2367: This comparison appears to be unintentional because the types 'number' and 'bigint' have no overlap.
+client/native-client.ts(947,10): error TS2367: This comparison appears to be unintentional because the types 'number' and 'bigint' have no overlap.

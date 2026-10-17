@@ -1,0 +1,254 @@
+{
+  "axis": "Standards",
+  "scope": "Preserved WIP affected immutable Source plus limited retained-failure corroboration",
+  "created_utc": "2026-10-17T12:49:00.304428+00:00",
+  "repository": "/home/r/Projects/coremine-native-aggregate-client-20261017",
+  "base": "4d1afb9a4458610b2d330e47b8b3bd7c6b554f7d",
+  "head": "d5ac83ae3bfb1b1fd9d98e32a37d722fd0954870",
+  "merge_base": "4d1afb9a4458610b2d330e47b8b3bd7c6b554f7d",
+  "commits": [
+    "d5ac83ae3bfb1b1fd9d98e32a37d722fd0954870 WIP: preserve aggregate worker draft after owner usage stop",
+    "9eda29b4336372bb67aeb73ffd37c4819731f421 test: expose missing finite aggregate worker journey"
+  ],
+  "diff_sha256": "8d3c1ab806aa17c28359186a3591ddcf9305325ab276de1607b73f8938ffdf7a",
+  "source_vote": "CHANGES_REQUIRED",
+  "static_data_vote": "SOURCE_AND_FAILURE_IDENTITIES_VERIFIED_ONLY",
+  "evidence_vote": "FAILED_6PASS_2FAIL_PRESERVED_NO_FINAL_DATA_ADMISSION",
+  "findings": [
+    {
+      "id": "STD-NATIVE-AGGREGATE-001",
+      "priority": "P2",
+      "blocking": true,
+      "class": "Static Source correctness/integrity; not a heuristic or observed test outcome",
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        115,
+        173,
+        231,
+        254,
+        267,
+        776,
+        799,
+        944,
+        961
+      ],
+      "related_path": "solana/client/aggregate-v1.ts:13\u201322",
+      "contract": "NativeAggregatePlanV1 readonly fields and immutable checkpoint binding (native-client.ts249\u2013250); no separate hard coding-style breach alleged",
+      "minimal_failure_path": "Open a valid root plan; mutate a returned public options.aggregate.siblings element with fill(); aggregate() prepares a different root while state.binding stays unchanged. Leaves elements have the same alias.",
+      "correction": "Use a private deep-copied aggregate plan for hash and all work/path/cleanup; public views must not share mutable bytes.",
+      "meaningful_future_control": "Mutate both original inputs and public option-view bytes after open; bound preparation must remain unchanged or refuse before new work/sign/send. Not executed here."
+    },
+    {
+      "id": "STD-NATIVE-AGGREGATE-002",
+      "priority": "P2",
+      "blocking": true,
+      "class": "Observed test-oracle defect, independently bound to retained failed journals",
+      "path": "solana/tests/native_client_svm.ts",
+      "lines": [
+        590,
+        591
+      ],
+      "related_path": "solana/programs/solana/tests/native_client.rs:151\u2013153",
+      "actual": 106,
+      "expected": 105,
+      "correction": "Count the aggregate-PDA close-prework action where no external retire-prework phase exists; retain exact-once cleanup and refund checks.",
+      "not_claimed": "No corrected source or passing rerun inspected or authorized"
+    },
+    {
+      "id": "STD-NATIVE-AGGREGATE-003",
+      "priority": "P3",
+      "blocking": false,
+      "class": "Possible Duplicated Code heuristic",
+      "path": "solana/client/pda-root-tip-v1.ts",
+      "lines": [
+        21,
+        45
+      ],
+      "comparison": "solana/client/pda-tip-v1.ts:25\u201349",
+      "quote": "Authentic same-currency advancement prefix required",
+      "correction": "Consider a shared typed domain/controller/prefix validator during a genuine edit; no broad frozen-gate refactor requested"
+    }
+  ],
+  "source_pins": {
+    "solana/client/aggregate-v1.ts": {
+      "blob": "e9d7ccc396ea7c361945a112ec951731387ceb43",
+      "sha256": "53c74de575d614b20f2acbcfb624c4ce193defb2a3a98cc13e096204bd38a9cc",
+      "bytes": 3566
+    },
+    "solana/client/native-client.ts": {
+      "blob": "c468bf51b47349b0c3eaec84b6fe0556803f7a82",
+      "sha256": "caa569ab8a768011c99c22e50885ad34cb5743a5b8a297d9ca35fc82df35aeef",
+      "bytes": 48971
+    },
+    "solana/client/pda-prework-v1.ts": {
+      "blob": "27ecf662e616a1b097fdfd1bfc43db7837990545",
+      "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85",
+      "bytes": 1514
+    },
+    "solana/client/pda-root-tip-v1.ts": {
+      "blob": "837fd35717ab0ea679f41b5069be4b6437be2ae2",
+      "sha256": "d7fc45682df4ef3105b91b847c11601f7a25a2c79bb6f4d535916978f2107466",
+      "bytes": 3168
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "blob": "c7cb3f56dbe717b19e5f27520caa194da41277a7",
+      "sha256": "b0a8918fd444ac346ad04e5eddd0d70f87858c0e42418a2820ea3549c8242026",
+      "bytes": 22317
+    },
+    "solana/tests/aggregate-v1.test.ts": {
+      "blob": "084e5206d9bb63a6c10c22bf911efe76c29fc927",
+      "sha256": "b106485ed730384c6885fc152c4ceb32aa3e533c54471bf3a0754cd25e9521b3",
+      "bytes": 1825
+    },
+    "solana/tests/native_client_svm.ts": {
+      "blob": "e46b61613b28b5ede6fa2bbbe61aaf655cdcd4d2",
+      "sha256": "d7d6134569ebf3537cb7f5632cf5e9b6d71ce2f6474d61cdd85e4d328cf7d91b",
+      "bytes": 30807
+    }
+  },
+  "unchanged_inputs": {
+    "solana/idl/coremine.json": {
+      "blob": "8a37d9d6e4e8662b641a88823e90847e7c4121df",
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf",
+      "bytes": 89991
+    },
+    "solana/idl/coremine.ts": {
+      "blob": "7bbfb2d872c3488944cf9534639197f8fd3df17f",
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6",
+      "bytes": 90002
+    },
+    "solana/programs/solana/src/lib.rs": {
+      "blob": "24485e8c192657a9317345d6cd3b571422a9e558",
+      "sha256": "df69dc9cee06ab827cf68c9bf8ccbfca9e8619d00d77f4a51f49bb2533d6fece",
+      "bytes": 13703
+    },
+    "solana/client/transactions.ts": {
+      "blob": "d25ec3e77d1d77fabfca4e08aaacd5efb5b1150b",
+      "sha256": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+      "bytes": 8332
+    },
+    "solana/client/checkpoint.ts": {
+      "blob": "071503dd6d3ac28c5a896fdf2b9c8554bc01f8a2",
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+      "bytes": 7009
+    },
+    "solana/client/miner.ts": {
+      "blob": "7b7835111d832c7fc6be9e2f264358b8cc519088",
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09",
+      "bytes": 4084
+    },
+    "perp_miner/src/miner.c": {
+      "blob": "b32926341a85aefefaa07c421f0c46dfa40c272f",
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e",
+      "bytes": 81207
+    },
+    "solana/Cargo.lock": {
+      "blob": "b3e65327da4d67f320aafa18bc08c27599695bbd",
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3",
+      "bytes": 120676
+    },
+    "solana/package-lock.json": {
+      "blob": "6834b1d6fb88c0d959d37f3eda458feae29ea20d",
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6",
+      "bytes": 70268
+    }
+  },
+  "retained_data_refs": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/diagnosis.json": {
+      "sha256": "13d8eafca20989f11fc96fc7b95de16106f19d35e6c9044d915a07766f7bc9db",
+      "bytes": 5327
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/classic-original-failed-checkpoint.json": {
+      "sha256": "71ab8dd66dc514ada284c0cd1968fbf4ecca5f02753ad4715c194c2fa157f084",
+      "bytes": 4074
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/extensions-original-failed-checkpoint.json": {
+      "sha256": "b1ba47995553d45085a156485089120722e9e175ea44d4f53f7a7f982d45274d",
+      "bytes": 4075
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.stdout": {
+      "sha256": "5542c6c473c13c3a6e5a434e07817c8a97bb126f61e2aa900d6025c5bf7a7cfe",
+      "bytes": 612510
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.stderr": {
+      "sha256": "25f4149161f4bf6136e1527080355ae2417d8fc7ed450abb454faf6e69b60f75",
+      "bytes": 19215
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-eight.meta": {
+      "sha256": "2f760c7eac71c5e50c450e1d246d3bf134fb37ec65ae3e1f6fe242227e4d5274",
+      "bytes": 32
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/eight.sh": {
+      "sha256": "f985a463caffdc66e688ba80357eeb28abff5bcee022f7add6a163323fbfd143",
+      "bytes": 1074
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-node.stdout": {
+      "sha256": "f01aeb43e893432547317b3b804ef3aa4f90c6012f49551156bd6c975dbf1ead",
+      "bytes": 330
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-node.meta": {
+      "sha256": "c5fa0ad918c80eb1fecd6f61f895f65d8930de4216b6e26c6fa38610b3cef751",
+      "bytes": 29
+    },
+    "/home/r/.cache/prrp-tmp/coremine-native-aggregate-client-20261017/aggregate-strict.meta": {
+      "sha256": "eca05b4197bbbec28b25bb2745822c4df900c20491db7bf3fdaf55346ca7a600",
+      "bytes": 29
+    }
+  },
+  "actual_failed_result": {
+    "selected": 8,
+    "pass": 6,
+    "fail": 2,
+    "exit": 101,
+    "test_seconds": 11.54,
+    "shell_seconds": 12.224,
+    "each_PDA_completed_actions": 106,
+    "each_PDA_real_transactions": 110,
+    "each_PDA_close_prework": 1,
+    "receipt_rent_refund_lamports": 2032000,
+    "fixed_or_passed": false
+  },
+  "incomplete_scope": [
+    "External aggregator discovery and fallback absent",
+    "Aggregate API/checkpoint documentation absent; old notes still describe missing aggregate-worker orchestration",
+    "No final immutable DATA packet or current whole-suite acceptance"
+  ],
+  "guidance_pins": {
+    "/home/r/Projects/papertrade-sim/AGENTS.md": "9d289815c635ef604d1b4eb4259f32a883f0fe6f7dfaee24ef257c716b97a4a0",
+    "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md": "e0a0ec8c401d389e51eca0668c20cd31c0acf1d0dfc1e075790286fd405e1013",
+    "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md": "e1334652afb2fb3ba382a65dad1973adea17105c56f5b2e0d3aaccca50e7e1be",
+    "/home/r/.codex/skills/code-review/SKILL.md": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50",
+    "/home/r/.agents/skills/solana/SKILL.md": "ff81772031627744f08028e65f0d17c35a54b893f34aed42265238b2325fc90c",
+    "/home/r/.agents/skills/solana/RUST.md": "c5f4ec2c027548ab553cf76ab3a29d87a2f56870a3c50857adefba87b6827d28",
+    "/home/r/.agents/skills/solana/TYPESCRIPT.md": "0c03c013888ea54f63e828cb4030c8a565c3af42d2b93f670ecd114cc58281c5",
+    "/home/r/.agents/skills/solana/ANCHOR.md": "5a2e45f7ad422183c55f3091473827a9b1cf58cd49da3456c0663eee98afbd76",
+    "/home/r/.agents/skills/solana/ANCHOR-V2.md": "3b0bcaa394020be48386cf625265cb20ad604c04d00a4fb9547febadabc3ef4f"
+  },
+  "reused_review": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-root-leaves/standards/final-addendum.json",
+    "sha256": "37dfea3d146e42cdbca794177e89f4c4882176dc19a6c649db27acfead58281b"
+  },
+  "smells_considered": [
+    "Mysterious Name",
+    "Duplicated Code",
+    "Feature Envy",
+    "Data Clumps",
+    "Primitive Obsession",
+    "Repeated Switches",
+    "Shotgun Surgery",
+    "Divergent Change",
+    "Speculative Generality",
+    "Message Chains",
+    "Middle Man",
+    "Refused Bequest"
+  ],
+  "rules": "Repository overrides heuristics; tooling-enforced style omitted. Correctness findings distinguished from hard documented style violations.",
+  "limits": [
+    "No target execution/import/build/test/network/RPC/keys/signing/funds/deployment",
+    "Original terminal owner usage failure preserved; no retry/model/provider/replacement implied",
+    "Original cyber refusal and continuous/external/livewindow/123/238/SERVER/211 holds unchanged",
+    "No full-native/shared/live/public acceptance or future-source self-clearance",
+    "Root remains sole Main/remote integrator"
+  ],
+  "review_md_sha256": "30985129ff828cba57475481ede0d54a174b3e7fc4a3d8c131226bd84622f07e"
+}

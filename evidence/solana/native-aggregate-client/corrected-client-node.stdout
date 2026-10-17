@@ -1,0 +1,41 @@
+✔ published aggregate reproduces original ordered reference and retains duplicate positions (13.262049ms)
+✔ aggregate plan rejects missing, repeated or misplaced local leaves and copies caller bytes (0.700282ms)
+✔ airdrop checkpoints refuse mining formats, changed bindings and malformed pending/fences (1.633193ms)
+✔ typed airdrop and original mining files preserve independent formats and the shared local lease (19.738765ms)
+✔ native airdrop leaf binds all deployment units and full32-byte identities (9.096996ms)
+✔ airdrop integers never silently round or convert deployment decimals (0.366773ms)
+✔ depth32 source checkpoint resumes exact ordered context and rejects altered cursors (33.906397ms)
+✔ recipient ATA metadata stays readonly for PDA and executable beneficiaries (16.682006ms)
+✔ checkpoint survives reload with private modes and rejects another binding (14.85376ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.9412ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.370661ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (17.01071ms)
+✔ independent journeys do not contend on one process-global lock (9.780209ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (14.160773ms)
+✔ C child retains the actual journey lease after parent SIGKILL (5054.381531ms)
+{"pda_client_signed_packet":{"bytes":644,"openRoute":true,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+✔ PDA handoff actual generated wire forms bounded sponsor-only signed packets (52.085183ms)
+✔ ordered trees preserve published reference roots and position-described size ordering (10.301936ms)
+✔ full24level position domain remains; oversized positions and paths refuse (1.438921ms)
+✔ tip domains and explicit native-zero payee cannot alias open routing (5.443247ms)
+✔ actual generated admission and detached consent serialize signed bounded packets (24.635007ms)
+✔ collection builders keep atomic ATA preparation before adjacent epoch prefix (7.999659ms)
+✔ simulation refusal preserves its original error and returned program logs (23.968323ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (3.348674ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (6.605436ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.114775ms)
+✔ finalized read fences never regress on older receipts or expiry banks (4.408354ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (3.067922ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.281998ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (3.661064ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5225.394062

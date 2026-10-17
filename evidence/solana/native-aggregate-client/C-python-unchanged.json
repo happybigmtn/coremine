@@ -1,0 +1,368 @@
+{
+  "full_source": "ffb80db1372f869627291232f03661573ed2e5ef",
+  "passed": 491,
+  "explicit_skips": 2,
+  "total_methods": 493,
+  "paths": [
+    {
+      "path": "coremine/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coremine/build.py",
+      "bytes": 2058,
+      "sha256": "ca72744ba21686a65fecaf48a3f17ab7f380bf8fbab67b65d454e7ebc5cca9ab"
+    },
+    {
+      "path": "coremine/configuration.py",
+      "bytes": 6372,
+      "sha256": "e2ec2a02db6b0d39478b9fed6f37f11e3bc4002c003d54f74d1be8582184efaa"
+    },
+    {
+      "path": "coremine/configurations/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "coremine/configurations/prrp.py",
+      "bytes": 252,
+      "sha256": "0e8a63df2f9d17e5982d1fd58da5a3e7339047cbd5ba70c37ac3561e0fde9e01"
+    },
+    {
+      "path": "coremine/local_demo.py",
+      "bytes": 9132,
+      "sha256": "3d4702dba9224d1bec542ba02c3e23c5d77c11619ced04da5f0b27a5f622c4ef"
+    },
+    {
+      "path": "coremine/solana_reference.py",
+      "bytes": 4760,
+      "sha256": "b4f5c97a1dbf6f50b514d43df3ebbf094d0f15429ab71d13311988c0284632c2"
+    },
+    {
+      "path": "coremine/vectors.py",
+      "bytes": 1985,
+      "sha256": "32c026f2bf65f85d7f2743b60e9c7d1fe0a8d0543e4a3823ba96a276c1ce05e0"
+    },
+    {
+      "path": "perp_miner/Makefile",
+      "bytes": 515,
+      "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+    },
+    {
+      "path": "perp_miner/artifact_checks.py",
+      "bytes": 14493,
+      "sha256": "e13ffeeb073c69f40ede0cf12bef8c00512c0beaa5fb5cd03c2c3d80bbc97ae0"
+    },
+    {
+      "path": "perp_miner/artifact_index.py",
+      "bytes": 11808,
+      "sha256": "8e9f244651355ee1f5e3b0ea7f24f1edc3ef4041113784eae35372ba9430911b"
+    },
+    {
+      "path": "perp_miner/build_artifacts.py",
+      "bytes": 31370,
+      "sha256": "533157c140928d6888a596a23da7a1c413833d459a5c6c152a93f582432e9849"
+    },
+    {
+      "path": "perp_miner/keep_mining.py",
+      "bytes": 50564,
+      "sha256": "b05123cee37d2f7696b45ef42060949ec29b7650ca0f7d43ad7abbdbf5b2ddea"
+    },
+    {
+      "path": "perp_miner/mine_epoch.py",
+      "bytes": 37595,
+      "sha256": "8eb474e85dd3ae0d02e2a648406038e51467002582e5941e273fb99feac1e017"
+    },
+    {
+      "path": "perp_miner/mine_through_aggregator.py",
+      "bytes": 22339,
+      "sha256": "30da210820165ea8b32a23d3a8b8cf97dde549d18a2f043c746cb2b04cb95cff"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "perp_reference/__init__.py",
+      "bytes": 252,
+      "sha256": "d8a0fdde139eaa8df8614f7e55b389ce17f3b91d14f208002f9183f15ece2dc5"
+    },
+    {
+      "path": "perp_reference/__main__.py",
+      "bytes": 4330,
+      "sha256": "0b100f4fd72c2d33ab50c24265d2daa14e28f79935a18d563813d43188f6aac9"
+    },
+    {
+      "path": "perp_reference/airdrop.py",
+      "bytes": 4921,
+      "sha256": "99283d363a95a5e2eeee1069b6e8416e01830a340b89681fb44e34d47d8f9b18"
+    },
+    {
+      "path": "perp_reference/chain_vectors.py",
+      "bytes": 1840,
+      "sha256": "903f615ac8031235711fbcae9850be9569ead027c388024b75997c4b26e0388f"
+    },
+    {
+      "path": "perp_reference/emission_vectors.py",
+      "bytes": 17349,
+      "sha256": "2a0a0b454997a877913f19976e51fb4470d2ce4a0ed250b3e14c2491c3c38c68"
+    },
+    {
+      "path": "perp_reference/fixed_values.py",
+      "bytes": 2092,
+      "sha256": "84ce67f2c0feeaae9320dbfb8f2150a9967f187d012116d7df0e08001b5f4652"
+    },
+    {
+      "path": "perp_reference/mining.py",
+      "bytes": 19809,
+      "sha256": "32a013dc729d15fd418829d71c1b0aaf724d4f82cc46368c3fd899d12105c58a"
+    },
+    {
+      "path": "perp_reference/mining_tip.py",
+      "bytes": 1484,
+      "sha256": "d0091032c0a4e85d63365109d0db6844e5f9ba1d5e55261036b3c3d3d0303320"
+    },
+    {
+      "path": "perp_reference/schedule.py",
+      "bytes": 5040,
+      "sha256": "c1827a44aba19dcc6d11c7252b6ecc583040f41e3ce6a9e9e0ece451d399ab3f"
+    },
+    {
+      "path": "perp_reference/shortcut.py",
+      "bytes": 1322,
+      "sha256": "d8e55394ca08441f9f98ad702d4bb26f389cf4076c4f9b4c6e40be93440db218"
+    },
+    {
+      "path": "perp_reference/tip_consent_vectors.py",
+      "bytes": 3610,
+      "sha256": "8b5b8574729001fce3630c54888e4010a86ec9880dd2639e7267b90a43517960"
+    },
+    {
+      "path": "perp_reference/tip_vectors.py",
+      "bytes": 15595,
+      "sha256": "d40e3e18579975f61921852e944a02920cbd6daafaa46f81fb69b11a9f89a276"
+    },
+    {
+      "path": "perp_reference/vectors.py",
+      "bytes": 20876,
+      "sha256": "96fe1956f0c55205fbf5571b1e67b305f57551eb9936cb7631ecb92334b2259f"
+    },
+    {
+      "path": "perp_services/__init__.py",
+      "bytes": 95,
+      "sha256": "369916aa8260d86661be0801db699a084bd49b3827130a96590cd9798fc6b7a7"
+    },
+    {
+      "path": "perp_services/aggregator.py",
+      "bytes": 42762,
+      "sha256": "87d583617e24db8c6a05f747ef268bf9b0b770e9e5236a2fd5bc1f33df9e35e0"
+    },
+    {
+      "path": "perp_services/chain_settings.py",
+      "bytes": 7212,
+      "sha256": "021600b4d78beb0898f88c05a8b652f69a8dcd0199d8f1223dbadc6224a5e671"
+    },
+    {
+      "path": "perp_services/chain_view.py",
+      "bytes": 12455,
+      "sha256": "0c3e8bbf1368eafbfac9b6fa14f87ddb48f7668027e20c44384742f9ea3ffca8"
+    },
+    {
+      "path": "perp_services/endpoint_comparison.py",
+      "bytes": 11082,
+      "sha256": "7b813babd9c9ce5fe8dd4121ccb0f738204915855ec20bd67fbdbc9e1a83c12d"
+    },
+    {
+      "path": "perp_services/private_keys.py",
+      "bytes": 1156,
+      "sha256": "6ae5203ee676bcadcbdb4e3b228b2029c569bd2f6ef2c8d943a27440de41a14e"
+    },
+    {
+      "path": "perp_services/request_deadline.py",
+      "bytes": 1630,
+      "sha256": "cb91ab562bc5ca250f014e3455ec50ef8e32a023abeae4ab9acc386e7d01f0a3"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 467,
+      "sha256": "35612c87914c6ba9913c072152dd5afca249acc02a7a2b9d5fe06096947a0c78"
+    },
+    {
+      "path": "scripts/perp_aggregator_local_chain.py",
+      "bytes": 15549,
+      "sha256": "db2f464142a2e68a9b5f7ba2d337577b1c28c746005d15915b013417a0dd682b"
+    },
+    {
+      "path": "scripts/perp_airdrop_test_lists.py",
+      "bytes": 4643,
+      "sha256": "7463d5f5c65add975de6d56b05f35d85aa5dbcb914febb0bdc7b03c6c1c58361"
+    },
+    {
+      "path": "scripts/perp_consent_test_proofs.py",
+      "bytes": 11435,
+      "sha256": "2140161e9266f29c0c69959e514bd368bcfe0fd2e0610fe8937b2fa34180d835"
+    },
+    {
+      "path": "scripts/perp_many_items_gas_test_proofs.py",
+      "bytes": 5168,
+      "sha256": "2e44b18c713941d6578f7a7b21015b9da5f63469db7744289bb585ee5bb5b0d7"
+    },
+    {
+      "path": "scripts/perp_mine_entry_test_proofs.py",
+      "bytes": 7741,
+      "sha256": "539bd18ea270777565c1994d7c5ca5392b707227ae1129493ceddff6535c9cde"
+    },
+    {
+      "path": "scripts/perp_miner_keeps_mining.py",
+      "bytes": 22448,
+      "sha256": "0f958905d6a6e605732909beac17e55c223a5ea451ca2820317eec3158a9ed1a"
+    },
+    {
+      "path": "scripts/perp_miner_local_chain.py",
+      "bytes": 19561,
+      "sha256": "b01293c0e0f03ef44893ce48286c0c6618beea6f50bc3e1e74faced99e764da7"
+    },
+    {
+      "path": "scripts/perp_miner_pace.py",
+      "bytes": 1881,
+      "sha256": "e4218bf818a5e3ceefc20947ac3d03e532e4ba0e96a1fdbb29075b77f51bfe6f"
+    },
+    {
+      "path": "scripts/perp_replace_blocks.py",
+      "bytes": 5338,
+      "sha256": "f2721f6e102f958c402e07675340eb397b1e80558140dc739ea1916e5e83e803"
+    },
+    {
+      "path": "tests/fixtures/perp/observe_emulated_benchmark.py",
+      "bytes": 1627,
+      "sha256": "8cfc36669307fd5336341f57f8252d7e69e328a9564229232a939d23dd55e1a6"
+    },
+    {
+      "path": "tests/mining_arithmetic_oracle.py",
+      "bytes": 1407,
+      "sha256": "b4590f447b094f040bace750cebda498f3a99bf571544e5f1fd2089e9dd3a7c2"
+    },
+    {
+      "path": "tests/test_coremine_configuration_hex.py",
+      "bytes": 1995,
+      "sha256": "b1449300d471bfd8cf9384155767005100ecb72646a61dbb431e0afabe9ee24e"
+    },
+    {
+      "path": "tests/test_coremine_configuration_units.py",
+      "bytes": 4169,
+      "sha256": "47cc61be215bc2fa93c2adfa7c511fb07ae5aea3046836efd6e735b3cef4ea47"
+    },
+    {
+      "path": "tests/test_coremine_configured_vectors.py",
+      "bytes": 3949,
+      "sha256": "89c6292cefc7de1091c78cf24cd9d37e99e7dac287047d66641637e2cac177a9"
+    },
+    {
+      "path": "tests/test_coremine_native.py",
+      "bytes": 1463,
+      "sha256": "e9d764c94529c0c18bc18162493f2341d65d47ecaa48c236ec06523c720f4d58"
+    },
+    {
+      "path": "tests/test_coremine_solana_miner.py",
+      "bytes": 10116,
+      "sha256": "aa1b8527609f68bebd90e1cd1e4839a16c929f418f0fa6a165d30c128365412e"
+    },
+    {
+      "path": "tests/test_perp_aggregator.py",
+      "bytes": 35550,
+      "sha256": "9deb0e4554ce86180731ea174ec4dc8818804d1feaba5a64bb9ab30ceec4620b"
+    },
+    {
+      "path": "tests/test_perp_chain_settings.py",
+      "bytes": 8141,
+      "sha256": "fd45e41d925ca8021f7aeaa6709da712acd2e3d52ea38349c4499d6d7b426e6b"
+    },
+    {
+      "path": "tests/test_perp_chain_settings_elysium.py",
+      "bytes": 5736,
+      "sha256": "8f70762deb581f5b58d0080277aa8f7683f6401d40b7adc2e7680f48887d356b"
+    },
+    {
+      "path": "tests/test_perp_chain_view.py",
+      "bytes": 10444,
+      "sha256": "4982561b032819e6ce4ebc67033eb3d246ede8cb114deb5cb420764612f6ade7"
+    },
+    {
+      "path": "tests/test_perp_emission_reference.py",
+      "bytes": 40599,
+      "sha256": "108d12de26e8cfe8315307cf0bc54d5d1a0bfda2192004dcd370cc418d56f7b8"
+    },
+    {
+      "path": "tests/test_perp_endpoint_comparison.py",
+      "bytes": 22818,
+      "sha256": "7306f85c267fb80388825f6c9d7c54a236707f708c6d63bed37eba3e1c4987f7"
+    },
+    {
+      "path": "tests/test_perp_miner.py",
+      "bytes": 22399,
+      "sha256": "086681e74ed8a53d453e11ec3ea2f6f1fb6495d1654cf5610d24c1a5856e251b"
+    },
+    {
+      "path": "tests/test_perp_miner_arithmetic.py",
+      "bytes": 4715,
+      "sha256": "88d882493eaf82e1705d691640c2d6fd4e6742c1da33d37f8b2c05e8e552fa97"
+    },
+    {
+      "path": "tests/test_perp_miner_artifact_checks.py",
+      "bytes": 6330,
+      "sha256": "465f72d212da7e0ad4c3180c1c3a0872ff216c913bf55aa1b52c8a667a1047de"
+    },
+    {
+      "path": "tests/test_perp_miner_artifacts.py",
+      "bytes": 26457,
+      "sha256": "845c95ac7e85f716b9dff12a14695237a625767e2f6bcc35575cc5ccf5a12e2d"
+    },
+    {
+      "path": "tests/test_perp_miner_file_access.py",
+      "bytes": 7147,
+      "sha256": "aec01d1601aba04e163c17c7752ea0e7d1320bdd44f2e027f1e229997ecb8d89"
+    },
+    {
+      "path": "tests/test_perp_miner_keeps_mining.py",
+      "bytes": 28639,
+      "sha256": "dbaca222284eb0db7bf186f1d9f55e841d84b2da8e22a906c5013eaef45b4ddc"
+    },
+    {
+      "path": "tests/test_perp_miner_local_chain.py",
+      "bytes": 24307,
+      "sha256": "577bf0085e0d706ebc9602f208efd955dd5f8f2b6a6c08f8ff75f052a92c5def"
+    },
+    {
+      "path": "tests/test_perp_miner_tip_terms.py",
+      "bytes": 41161,
+      "sha256": "f435a5b947767a222a90d9bb91133f243bbedd69660e67fa17e46105baead526"
+    },
+    {
+      "path": "tests/test_perp_mining_consent_fixtures.py",
+      "bytes": 4099,
+      "sha256": "63893f510f5b8ce020ba1973c4dca6d516dc3475cc94cdfbd24965c85eb39a5e"
+    },
+    {
+      "path": "tests/test_perp_mining_reference.py",
+      "bytes": 41590,
+      "sha256": "1a65f4d8aaffa00daccf1865987c8b3326744fcc6737f30797ddef2484bb0e80"
+    },
+    {
+      "path": "tests/test_perp_mining_tip_consent.py",
+      "bytes": 3996,
+      "sha256": "fe44c2fbd705a5b979fe54f7600df641f2e8fef7bf3bd9658389b9550a709f32"
+    },
+    {
+      "path": "tests/test_perp_tip_reference.py",
+      "bytes": 37995,
+      "sha256": "55c8a413e5610ca0fa69785907f4952e27ab0eb66456884339d2fe2768026702"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 483378,
+      "sha256": "39862dd13ebbb1cded1d42b2ef8762902dd8055e9ba2bbcd996702d5938dcfdf"
+    }
+  ]
+}

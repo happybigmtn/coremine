@@ -1,0 +1,140 @@
+{
+  "observed_utc": "2026-10-17T12:45:21.777111+00:00",
+  "source": "d5ac83a",
+  "original_failure": "aggregate-eight6PASS/2FAIL12.224s exit101; native_client_svm.ts591106!=105",
+  "raw_sha256": "5542c6c473c13c3a6e5a434e07817c8a97bb126f61e2aa900d6025c5bf7a7cfe",
+  "findings": [
+    {
+      "token": "classic",
+      "payer": "8xmeZ6FX68tAL5rLiiFmpAifNGoVjdaDX8orq1FBU6QW",
+      "checkpoint": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/classic-original-failed-checkpoint.json",
+      "checkpoint_sha256": "71ab8dd66dc514ada284c0cd1968fbf4ecca5f02753ad4715c194c2fa157f084",
+      "actual_transactions": 110,
+      "journal_actions": 106,
+      "action_counts": {
+        "commit": 1,
+        "begin": 1,
+        "upload": 5,
+        "advance": 89,
+        "root-path-begin": 1,
+        "root-path": 1,
+        "admit": 1,
+        "collect": 1,
+        "close-root-path": 1,
+        "close-progress": 1,
+        "close-tip": 1,
+        "close-claim": 1,
+        "close-root": 1,
+        "close-prework": 1
+      },
+      "receipt_address": "BKTMHru8NAQjPuyjo3CMjQvukKqLydW6oVTEKgnT9kz9",
+      "receipt_creation": [
+        {
+          "index": 4,
+          "delta": {
+            "address": "BKTMHru8NAQjPuyjo3CMjQvukKqLydW6oVTEKgnT9kz9",
+            "after": 2032000,
+            "before": 0
+          }
+        }
+      ],
+      "receipt_refund_transaction": {
+        "account_lamport_deltas": [
+          {
+            "address": "BKTMHru8NAQjPuyjo3CMjQvukKqLydW6oVTEKgnT9kz9",
+            "after": 0,
+            "before": 2032000
+          }
+        ],
+        "aggregate_mode": "leaves",
+        "compute_units": 7195,
+        "detached": false,
+        "fee_lamports": 5000,
+        "index": 110,
+        "instruction_count": 4,
+        "loaded_account_bytes": 704295,
+        "other_lamports_delta": -2032000,
+        "packet_bytes": 409,
+        "paid_client": true,
+        "payer": "8xmeZ6FX68tAL5rLiiFmpAifNGoVjdaDX8orq1FBU6QW",
+        "payer_after": 9985718760,
+        "payer_before": 9983691760,
+        "pda_worker": true,
+        "stage": "other",
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "writable_accounts": [
+          "8xmeZ6FX68tAL5rLiiFmpAifNGoVjdaDX8orq1FBU6QW",
+          "BKTMHru8NAQjPuyjo3CMjQvukKqLydW6oVTEKgnT9kz9"
+        ]
+      },
+      "formula": "94 proof steps (5uploads+89advances) +8 common/aggregate lifecycle +rootpathbegin1+rootpathwrite1+tipclose1+preworkclose1 =106; actual4external setup +106journal=110"
+    },
+    {
+      "token": "extensions",
+      "payer": "3KoHBAk8S5DGr15iCKx7u79iT6jSdrzcLGrg8vA6i8mo",
+      "checkpoint": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-count-diagnosis-20261017/extensions-original-failed-checkpoint.json",
+      "checkpoint_sha256": "b1ba47995553d45085a156485089120722e9e175ea44d4f53f7a7f982d45274d",
+      "actual_transactions": 110,
+      "journal_actions": 106,
+      "action_counts": {
+        "commit": 1,
+        "begin": 1,
+        "upload": 5,
+        "advance": 89,
+        "root-path-begin": 1,
+        "root-path": 1,
+        "admit": 1,
+        "collect": 1,
+        "close-root-path": 1,
+        "close-progress": 1,
+        "close-tip": 1,
+        "close-claim": 1,
+        "close-root": 1,
+        "close-prework": 1
+      },
+      "receipt_address": "wt2T8nWMePLjLX2tXFAHXGVmec5HDnpn3ws4Lm1BPwE",
+      "receipt_creation": [
+        {
+          "index": 4,
+          "delta": {
+            "address": "wt2T8nWMePLjLX2tXFAHXGVmec5HDnpn3ws4Lm1BPwE",
+            "after": 2032000,
+            "before": 0
+          }
+        }
+      ],
+      "receipt_refund_transaction": {
+        "account_lamport_deltas": [
+          {
+            "address": "wt2T8nWMePLjLX2tXFAHXGVmec5HDnpn3ws4Lm1BPwE",
+            "after": 0,
+            "before": 2032000
+          }
+        ],
+        "aggregate_mode": "leaves",
+        "compute_units": 7195,
+        "detached": false,
+        "fee_lamports": 5000,
+        "index": 110,
+        "instruction_count": 4,
+        "loaded_account_bytes": 704295,
+        "other_lamports_delta": -2032000,
+        "packet_bytes": 409,
+        "paid_client": true,
+        "payer": "3KoHBAk8S5DGr15iCKx7u79iT6jSdrzcLGrg8vA6i8mo",
+        "payer_after": 9984179520,
+        "payer_before": 9982152520,
+        "pda_worker": true,
+        "stage": "other",
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "writable_accounts": [
+          "3KoHBAk8S5DGr15iCKx7u79iT6jSdrzcLGrg8vA6i8mo",
+          "wt2T8nWMePLjLX2tXFAHXGVmec5HDnpn3ws4Lm1BPwE"
+        ]
+      },
+      "formula": "94 proof steps (5uploads+89advances) +8 common/aggregate lifecycle +rootpathbegin1+rootpathwrite1+tipclose1+preworkclose1 =106; actual4external setup +106journal=110"
+    }
+  ],
+  "cause": "Aggregate PDA phase list omits external retire-prework used by old direct PDA fixture. Worker therefore legitimately closes the still-live immutable prework receipt and journals close-prework once. JS action-count formula adds rootpath lifecycle but omitted that close; Rust expected110already matches actuals.",
+  "limit": "Read-only diagnosis of original failed run; no corrected-suite/native acceptance or Source clearance."
+}

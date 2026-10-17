@@ -1,0 +1,144 @@
+[
+  {
+    "raw": {
+      "path": "solana/target/sbpfv2-solana-solana/release/solana.so",
+      "bytes": 749976,
+      "sha256": "225b55767ce7108137e58851fdfe292854f7c16f7b278020a98a1469f914a943"
+    },
+    "fixture": {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+    },
+    "allocated_sections_exact": true,
+    "allocated_sections": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 288,
+        "size": 634760,
+        "sha256": "3c45d0713fd8c6318982f96ec891888cb47e7db8242e38354d9ed7c4d7303ecd"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 50,
+        "address": 635048,
+        "size": 10456,
+        "sha256": "b49beedc8070e7880939ac6fc20bc30b77110a0a1a04c7cfc3c64215f46fc801"
+      },
+      ".data.rel.ro": {
+        "type": 1,
+        "flags": 3,
+        "address": 645504,
+        "size": 3736,
+        "sha256": "c42be12751dd88f7cb3b8d19fed528dda0065453096d65d56056e2a5f9849cfb"
+      },
+      ".dynamic": {
+        "type": 6,
+        "flags": 3,
+        "address": 649240,
+        "size": 176,
+        "sha256": "2afa3da372111e1c98bb3e750cf41a726c0fa7808dc931016213c9d9272ba8fb"
+      },
+      ".dynsym": {
+        "type": 11,
+        "flags": 2,
+        "address": 649416,
+        "size": 384,
+        "sha256": "ae5cb9a93e9ba6b4fb2c058412befe27fa1494b1baf3d00f5ff51e2cc767898f"
+      },
+      ".dynstr": {
+        "type": 3,
+        "flags": 2,
+        "address": 649800,
+        "size": 216,
+        "sha256": "67d3189c7e59ca36b933ad5af5d1f979398d9866ae5c15977f1aff65fe514722"
+      },
+      ".rel.dyn": {
+        "type": 9,
+        "flags": 2,
+        "address": 650016,
+        "size": 31376,
+        "sha256": "997e522bb30b88fcfdbabe508800aa2d362c2d0cf69e8d1c9369c282521953e9"
+      }
+    }
+  },
+  {
+    "raw": {
+      "path": "solana/target/proxy-consent/sbpfv2-solana-solana/release/coremine_advance_proxy.so",
+      "bytes": 843320,
+      "sha256": "f95a9b45e5ecb59bdf5433c6763c19a8902a0e3b2037cdc54ec86b05ed14266b"
+    },
+    "fixture": {
+      "path": "solana/target/deploy/coremine_advance_proxy.so",
+      "bytes": 767552,
+      "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e"
+    },
+    "allocated_sections_exact": true,
+    "allocated_sections": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 288,
+        "size": 722456,
+        "sha256": "a6fa16a3bb900a15ac918cb82745335dda2c04446938d3a17843d74f1a4e0dba"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 50,
+        "address": 722744,
+        "size": 10472,
+        "sha256": "272b4f32d72696afb7efd2579ee3a3cd810dbfd98d75a75734292e153eaadd6e"
+      },
+      ".data.rel.ro": {
+        "type": 1,
+        "flags": 3,
+        "address": 733216,
+        "size": 2928,
+        "sha256": "e55be3ec79ec6e068ffe427931cbabdf202bd9b63c8c303fd9280d6924e1e002"
+      },
+      ".dynamic": {
+        "type": 6,
+        "flags": 3,
+        "address": 736144,
+        "size": 176,
+        "sha256": "5dd4e04363ef3ed67cc43f88c5e0f3cbfa664b0bc5d65c96e9aaebc05b491493"
+      },
+      ".dynsym": {
+        "type": 11,
+        "flags": 2,
+        "address": 736320,
+        "size": 408,
+        "sha256": "7041ec0a77c23747f3ca7c567d7362a33bb08944cbf7951f56506127f9480125"
+      },
+      ".dynstr": {
+        "type": 3,
+        "flags": 2,
+        "address": 736728,
+        "size": 234,
+        "sha256": "8f4995ba2b7e86ba3bca6ba34bca850d1b4f63b442f6c5f5eba05f9d4da5077f"
+      },
+      ".rel.dyn": {
+        "type": 9,
+        "flags": 2,
+        "address": 736968,
+        "size": 29936,
+        "sha256": "8f29589483c3c1c0f742fab4d23f0c2efd765c640343a02fb251d99562c49511"
+      }
+    }
+  },
+  {
+    "unchanged_fixture": {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    }
+  },
+  {
+    "unchanged_fixture": {
+      "path": "solana/target/deploy/coremine_faulty_mine.so",
+      "bytes": 81648,
+      "sha256": "cd7fc04a38cc1a79cbd410d493766264be0d28b525691e8ee8ab1b16c809f46b"
+    }
+  }
+]
