@@ -109,7 +109,8 @@ export class CheckpointStore {
     }
     // flock operates on inherited descriptor 3 without a command. Its lock
     // belongs to the shared open-file description, which this parent retains.
-    // Closing the descriptor or SIGKILL releases it without a PID-file reaper.
+    // Release occurs after all inherited descriptor copies close, including any
+    // surviving C computation; no stale PID-file reaper is needed.
     try {
       await new Promise<void>((resolve, reject) => {
         const child = spawn("flock", ["--exclusive", "--nonblock", "3"], {

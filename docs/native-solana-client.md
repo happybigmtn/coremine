@@ -49,7 +49,9 @@ verification.
 
 The initial client requires a POSIX host with `flock`, Node>=22.12 and the native
 miner's GMP/compiler prerequisites. `flock` locks an inherited descriptor whose
-open-file description remains held by the parent; SIGKILL closes the descriptor.
+open-file description is shared by the parent and an active C computation. Parent
+SIGKILL closes only its own copy; a surviving C child retains the lease until its
+completion, so restart cannot race that child's saved-value writes.
 It does not rely on unsafe stale-PID-file deletion or a shared process-global lock.
 Original failed checks and corrected controls are retained with the client evidence.
 
