@@ -150,6 +150,16 @@ fn airdrop_wrong_root_full_deployment_domains_and_zero_entitlement() {
         time(&mut f.svm,100,11);let good=claim(&f,f.founder.pubkey(),0,0,vec![]);accepted(&mut f,good);
         let duplicate=claim(&f,f.founder.pubkey(),0,0,vec![]);refused(&mut f,duplicate);
         assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,0);
+        // A zero entitlement distinguishes duplicate protection from cap exhaustion:
+        // without its permanent receipt, replay would still fit the zero reserve.
+        let recipient=f.founder.pubkey();
+        let close=anchor_spl::token_2022::spl_token_2022::instruction::close_account(
+            &token,&destination(&f,recipient),&recipient,&recipient,&[]).unwrap();
+        let tx=transaction(&mut f.svm,&f.founder,close);f.svm.send_transaction(tx).unwrap();
+        assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
+        let duplicate=claim(&f,recipient,0,0,vec![]);refused(&mut f,duplicate);
+        assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
+        assert_eq!(state::<gate::NativeAirdropClaimV3>(&f.svm,receipt(&f,recipient)).claimed,1);
     }
 }
 #[test]
