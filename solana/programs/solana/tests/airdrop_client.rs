@@ -36,7 +36,9 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
         .unwrap();
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
+    let sponsor = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
+    svm.airdrop(&sponsor.pubkey(), 10_000_000_000).unwrap();
     svm.add_program(
         coremine_token_gate::ID,
         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
@@ -89,7 +91,11 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
         if phase == "uncertain-claim" {
             finalized_snapshot = Some(svm.clone());
         }
-        svm.expire_blockhash();
+        // Keep the deliberately withheld historical cleanup wire live across
+        // the next phase, as real recent blockhashes remain valid for many slots.
+        if phase != "external-final" {
+            svm.expire_blockhash();
+        }
         clock.slot += 1;
         svm.set_sysvar(&clock);
         let mut child = Command::new("node")
@@ -111,6 +117,7 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
             let mut error = None;
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
+                "testSponsorWallet" => json!({"bytes":sponsor.to_bytes().to_vec()}),
                 "testFinalizedSnapshot" => {
                     finalized_snapshot = Some(svm.clone());
                     json!(true)
@@ -148,11 +155,12 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
                 "getAccountInfo" => {
                     let address =
                         anchor_lang::Address::from_str(params[0].as_str().unwrap()).unwrap();
-                    let bank = if params[1]["commitment"] == "finalized" {
-                        finalized_snapshot.as_ref().unwrap_or(&svm)
-                    } else {
-                        &svm
-                    };
+                    let bank =
+                        if params[1]["commitment"].as_str().unwrap_or("finalized") == "finalized" {
+                            finalized_snapshot.as_ref().unwrap_or(&svm)
+                        } else {
+                            &svm
+                        };
                     let bank_clock: Clock = bank.get_sysvar();
                     if let Some(minimum) = params[1]["minContextSlot"].as_u64() {
                         assert!(

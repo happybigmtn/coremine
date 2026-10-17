@@ -35,6 +35,11 @@ function cursor(data: IdlAccounts<CoremineTokenGate>["nativeAirdropProofV3"]): A
   return { ...data, genesis: Uint8Array.from(data.genesis), root: Uint8Array.from(data.root),
     node: Uint8Array.from(data.node), transcript: Uint8Array.from(data.transcript) };
 }
+export function airdropCheckpointBindingV3(plan: PreparedAirdropProofV3,
+  tokenProgram: Address, payer: Address): string {
+  return createHash("sha256").update(JSON.stringify({ kind: "airdrop-v3", plan,
+    tokenProgram, payer }, (_, v: unknown) => typeof v === "bigint" ? v.toString() : v)).digest("hex");
+}
 export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "expired" | "waiting-start" | "waiting-finality";
 export interface AirdropClientOptionsV3 {
   rpc: NativeRpc;
@@ -74,9 +79,7 @@ export class NativeAirdropClientV3 {
       p.recipient, p.amount, p.position, p.path);
     if (plan.proof !== p.proof || !equal(plan.transcript, p.transcript))
       throw new Error("Prepared proof identity mismatch");
-    const binding = createHash("sha256").update(JSON.stringify({ kind: "airdrop-v3", plan,
-      tokenProgram: options.tokenProgram, payer: options.signer.address },
-      (_, v: unknown) => typeof v === "bigint" ? v.toString() : v)).digest("hex");
+    const binding = airdropCheckpointBindingV3(plan, options.tokenProgram, options.signer.address);
     const store = new CheckpointFile<AirdropCheckpointV3>(options.directory, {
       filename: "airdrop-v3.json", decode: decodeAirdropCheckpointV3,
       initial: (binding) => ({ kind: "airdrop-v3", version: 1, binding, completedActions: [] }),
@@ -153,7 +156,25 @@ export class NativeAirdropClientV3 {
     try { return await this.tickLocked(); } finally { this.active = false; }
   }
   private async tickLocked(): Promise<AirdropClientStateV3> {
-    if (this.checkpoint.pending && await this.transactions().reconcile() === "pending") return "pending";
+    if (this.checkpoint.pending?.action === "close-proof") {
+      // An old confirmed-only client may have persisted an unsafe cleanup wire.
+      // Observe its status/expiry without rebroadcasting; saved phases are not
+      // evidence that the underlying receipt finalized.
+      if (await this.transactions().reconcile(false) === "pending") {
+        await this.configuration();
+        const claim = await deriveNativeAirdropClaimV3(this.plan.airdrop, this.plan.recipient, GATE);
+        const finalized = await this.gate.account.nativeAirdropClaimV3.fetchNullableAndContext(
+          claim, this.readOptions("finalized"));
+        if (!finalized.account.exists) return "waiting-finality";
+        const receipt = finalized.account;
+        if (receipt.programAddress !== GATE || receipt.data.airdrop !== this.plan.airdrop
+          || receipt.data.recipient !== this.plan.recipient || receipt.data.amount !== this.plan.amount
+          || receipt.data.claimed !== 1) throw new Error("Persistent airdrop receipt binding differs");
+        await this.retainFinalizedFence(finalized.context.slot);
+        await this.configuration();
+        if (await this.transactions().reconcile() === "pending") return "pending";
+      }
+    } else if (this.checkpoint.pending && await this.transactions().reconcile() === "pending") return "pending";
     const config = await this.configuration();
     const claim = await deriveNativeAirdropClaimV3(this.plan.airdrop, this.plan.recipient, GATE);
     const finalizedReceipt = await this.gate.account.nativeAirdropClaimV3.fetchNullableAndContext(

@@ -29,19 +29,20 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import { PROGRAM, TOKEN_GATE } from "../client/native-client.js";
-import { NativeAirdropClientV3 } from "../client/airdrop-client.js";
+import { NativeAirdropClientV3, airdropCheckpointBindingV3, decodeAirdropCheckpointV3, type AirdropCheckpointV3 } from "../client/airdrop-client.js";
 import { prepareNativeAirdropProofV3, deriveNativeAirdropV3, airdropLeafV3, airdropRootV3,
-  deriveNativeAirdropClaimV3, buildBeginAirdropProofV3, buildFinalizeAirdropProofInstructionsV3 } from "../client/airdrop-v3.js";
+  deriveNativeAirdropClaimV3, buildBeginAirdropProofV3, buildCloseAirdropProofV3, buildFinalizeAirdropProofInstructionsV3 } from "../client/airdrop-v3.js";
 import gateIdl from "../idl/token-gate.json" with { type: "json" };
 import type { CoremineTokenGate } from "../idl/token-gate.js";
 import { DurableTransactions } from "../client/transactions.js";
-import { CheckpointStore } from "../client/checkpoint.js";
+import { CheckpointFile, CheckpointStore } from "../client/checkpoint.js";
 
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
 let broadcasts = 0;
 let staleRefusals = 0;
 let receiptFinalizedSlot: bigint | undefined;
+let withholdCleanup = false;
 let nextId = 1;
 const input = createInterface({ input: process.stdin });
 input.on("line", (line) => {
@@ -80,6 +81,7 @@ const transport: RpcTransport = async <TResponse>({
   const p = payload as { method: string; params: Array<unknown>; id: string };
   if (p.method === "sendTransaction") {
     broadcasts += 1;
+    if (withholdCleanup) throw new Error("controlled historical cleanup send timeout before bank admission");
     if (phase === "external-final") {
       const saved=JSON.parse(await readFile(join(directory,"external-journal","airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
       assert.ok(receiptFinalizedSlot !== undefined);
@@ -109,7 +111,7 @@ const transport: RpcTransport = async <TResponse>({
   if (phase === "external-final" && p.method === "getAccountInfo" && p.params[0] === claim) {
     const config=p.params[1] as {commitment?:string};
     const account=result as {context:{slot:number};value:unknown};
-    if(config.commitment === "finalized" && account.value !== null) receiptFinalizedSlot=BigInt(account.context.slot);
+    if((config.commitment ?? "finalized") === "finalized" && account.value !== null) receiptFinalizedSlot=BigInt(account.context.slot);
   }
   if (phase === "resume" && p.method === "getSignatureStatuses") {
     const statuses = result as { value: Array<{ slot: number; confirmationStatus: string } | null> };
@@ -195,7 +197,24 @@ if(phase === "setup") {
       const saved=JSON.parse(await readFile(join(directory,"airdrop-v3.json"),"utf8")) as {pending?:unknown};
       assert.ok(saved.pending,"the previous process left a journaled transaction");
       await request("testDropNextSendResponse");
-      await client.tick();
+      if (phase === "uncertain-upload") await client.tick();
+      else {
+        // Another actual signer sponsors the permissionless atomic issuance.
+        // The proof authority/fresh client has no pending claim signature.
+        const wallet=await request("testSponsorWallet") as {bytes:Array<number>};
+        const sponsor=await createKeyPairSignerFromBytes(Uint8Array.from(wallet.bytes));
+        const data=(await gate.account.nativeAirdropProofV3.fetch(plan.proof)).data;
+        const proofCursor={...data,genesis:Uint8Array.from(data.genesis),root:Uint8Array.from(data.root),
+          node:Uint8Array.from(data.node),transcript:Uint8Array.from(data.transcript)};
+        const instructions=buildFinalizeAirdropProofInstructionsV3(program,sponsor,plan,proofCursor,
+          {payer:sponsor.address,currency,supply,airdrop,proof:plan.proof,claim,mint,recipient,destination,
+            tokenGateProgram:TOKEN_GATE,tokenProgram,associatedTokenProgram:ASSOCIATED,systemProgram:SYSTEM});
+        const store=new CheckpointStore(join(directory,"sponsor"));
+        const release=await store.lock();
+        try { const state=await store.load("synthetic-permissionless-claim");
+          await new DurableTransactions(rpc,sponsor,store,state,0n).submitInstructions("sponsor-claim",instructions);
+        } finally {await release();}
+      }
       assert.fail("committed-response loss must kill the Node process");
     } else if(phase === "resume") {
       await assert.rejects(client.tick(),/Minimum context slot/);
@@ -208,8 +227,27 @@ if(phase === "setup") {
       assert.equal(await client.tick(), "waiting-finality");
       assert.equal(broadcasts,0,"confirmed receipt must not close proof or acknowledge completion");
       assert.equal((await gate.account.nativeAirdropProofV3.fetchNullable(plan.proof)).exists,true);
+      await client.close();
+      const store=new CheckpointFile<AirdropCheckpointV3>(clientDirectory,{
+        filename:"airdrop-v3.json",decode:decodeAirdropCheckpointV3,
+        initial:(binding)=>({kind:"airdrop-v3",version:1,binding,completedActions:[]})});
+      const release=await store.lock();
+      try {
+        const state=await store.load(airdropCheckpointBindingV3(plan,tokenProgram,signer.address));
+        state.completedActions=["close-proof"];state.collected=true;
+        withholdCleanup=true;
+        try { await new DurableTransactions(rpc,signer,store,state,0n).submit("close-proof",buildCloseAirdropProofV3(gate,plan)); }
+        finally { withholdCleanup=false; }
+        assert.ok(state.pending,"actual simulated/signed old cleanup is durable but its bank outcome is unknown");
+      } finally {await release();}
+      const before=broadcasts;
+      const restarted=await NativeAirdropClientV3.open(options);
+      try { assert.equal(await restarted.tick(),"waiting-finality"); }
+      finally {await restarted.close();}
+      assert.equal(broadcasts,before,"old saved cleanup/complete marker must not rebroadcast without finalized receipt");
+      assert.equal((await gate.account.nativeAirdropProofV3.fetchNullable(plan.proof)).exists,true);
     } else if (phase === "external-final") {
-      assert.equal(await client.tick(),"submitted");
+      assert.equal(await client.tick(),"pending");
       assert.equal(await client.tick(),"complete");
       assert.equal(broadcasts,1,"only finalized receipt permits rent recovery");
       const saved=JSON.parse(await readFile(join(clientDirectory,"airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
