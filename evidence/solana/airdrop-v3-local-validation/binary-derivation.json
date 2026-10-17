@@ -1,0 +1,130 @@
+[
+  {
+    "raw": {
+      "path": "solana/target/raw-inputs/coremine_token_gate.so",
+      "bytes": 146352,
+      "sha256": "77bfc82b219167c215633aeedd3905defa307bc816e4aca8d59fc2524f02f2c0"
+    },
+    "stripped": {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    },
+    "all_allocated_sections_identical": true,
+    "allocated_sections": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 288,
+        "bytes": 117336,
+        "sha256": "b973e96ed3bbe3714c71fb2553d10bfcef9d2bdcb6a8880e02e20bfd3656142a"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 50,
+        "address": 117624,
+        "bytes": 1813,
+        "sha256": "683c4ec5ce961ea25ff54704eab713155f7d8ee93034bae7002d3ddda59f2bb2"
+      },
+      ".data.rel.ro": {
+        "type": 1,
+        "flags": 3,
+        "address": 119440,
+        "bytes": 600,
+        "sha256": "dde82ba43f9b211f77df015410c4ee63593136b8260804dfd67e3bd483aad36d"
+      },
+      ".dynamic": {
+        "type": 6,
+        "flags": 3,
+        "address": 120040,
+        "bytes": 176,
+        "sha256": "4a3f9715ccf196505b34b7011cf9a89841815d45c380afa3af3ea5e75b1cabc7"
+      },
+      ".dynsym": {
+        "type": 11,
+        "flags": 2,
+        "address": 120216,
+        "bytes": 336,
+        "sha256": "34dd1cbb8cd79dccc3455f07272d30ba6585b7384de5fece0f714a08982166b1"
+      },
+      ".dynstr": {
+        "type": 3,
+        "flags": 2,
+        "address": 120552,
+        "bytes": 190,
+        "sha256": "faf94adb9aa4202c920770b646b17bba6220371c867b64ffcf1a78b6b3317300"
+      },
+      ".rel.dyn": {
+        "type": 9,
+        "flags": 2,
+        "address": 120744,
+        "bytes": 5872,
+        "sha256": "a74e4ccd56a592b252b575af91df2eea95dfd05b2293e12c19b511e622846a90"
+      }
+    }
+  },
+  {
+    "raw": {
+      "path": "solana/target/raw-inputs/solana.so",
+      "bytes": 512208,
+      "sha256": "3e427729704665f3760b5470911c05c604d7f592a63062a23f30ebbb5dffa89c"
+    },
+    "stripped": {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 454768,
+      "sha256": "2af4b96354c066f232109b0905aa97307baf837f5f8df82ae8c58a4b0adde6d7"
+    },
+    "all_allocated_sections_identical": true,
+    "allocated_sections": {
+      ".text": {
+        "type": 1,
+        "flags": 6,
+        "address": 288,
+        "bytes": 421352,
+        "sha256": "c44b65282ee2217a1d2f8b7f7673ebd8c111cc2160b5a5e75f20f4b22edcb850"
+      },
+      ".rodata": {
+        "type": 1,
+        "flags": 50,
+        "address": 421640,
+        "bytes": 9128,
+        "sha256": "74f53c398403cfb8f7b384d3d5d47ba0846a4df0232ac367d2b002af6898e4b4"
+      },
+      ".data.rel.ro": {
+        "type": 1,
+        "flags": 3,
+        "address": 430768,
+        "bytes": 3328,
+        "sha256": "73170f5b918628ed4feeb37835d39b14371c7e46394edcd49db877d80cc2aec9"
+      },
+      ".dynamic": {
+        "type": 6,
+        "flags": 3,
+        "address": 434096,
+        "bytes": 176,
+        "sha256": "1d98e533af1307db73c9fac9e309b72657336aaea4bdf5f39be2a563d1474f1f"
+      },
+      ".dynsym": {
+        "type": 11,
+        "flags": 2,
+        "address": 434272,
+        "bytes": 384,
+        "sha256": "cbcfcacaa25da031873592a08921007887d1d7b1c9c95a3c94b6dd770dff1c27"
+      },
+      ".dynstr": {
+        "type": 3,
+        "flags": 2,
+        "address": 434656,
+        "bytes": 216,
+        "sha256": "67d3189c7e59ca36b933ad5af5d1f979398d9866ae5c15977f1aff65fe514722"
+      },
+      ".rel.dyn": {
+        "type": 9,
+        "flags": 2,
+        "address": 434872,
+        "bytes": 19248,
+        "sha256": "2db1264d4082e0616ab513886131b2dd08b1c38878d66310baa7574bd92f8943"
+      }
+    }
+  }
+]

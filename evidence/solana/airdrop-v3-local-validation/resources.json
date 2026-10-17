@@ -1,0 +1,236 @@
+{
+  "signed_transactions": 412,
+  "success": 278,
+  "expected_refusals": 134,
+  "peak_packet_bytes": 940,
+  "peak_consumed_cu": 62293,
+  "max_loaded_account_bytes": 1305970,
+  "max_transaction_static_accounts": 15,
+  "tests": [
+    "airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows",
+    "airdrop_initialization_overflow_units_and_root_reset_are_atomic_refusals",
+    "airdrop_permissionless_recipient_duplicate_ceiling_burn_and_conservation",
+    "airdrop_valid_self_paid_entitlement_allows_payer_recipient_alias",
+    "airdrop_wrong_root_full_deployment_domains_and_zero_entitlement",
+    "exact_state_pda_program_self_and_sponsored_recipients_both_claim_paths",
+    "staged_checked_counter_overflow_reports_ceiling_not_alias_failure",
+    "staged_complete_proof_rechecks_open_time_and_final_seeded_era",
+    "staged_depth32_interruption_order_binding_recovery_and_closed_buffer_replay",
+    "state_recipient_wrong_destination_is_refused_without_leaving_new_ata"
+  ],
+  "by_last_instruction": {
+    "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL:01": {
+      "transactions": 2,
+      "success": 2,
+      "peak_packet_bytes": 376,
+      "peak_consumed_cu": 16503,
+      "peak_created_account_rent_lamports": 1513840,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        165,
+        170
+      ],
+      "maximum_success_packet_bytes": 376,
+      "maximum_success_consumed_cu": 16503
+    },
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA:09": {
+      "transactions": 2,
+      "success": 2,
+      "peak_packet_bytes": 245,
+      "peak_consumed_cu": 270,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 1488440,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 245,
+      "maximum_success_consumed_cu": 270
+    },
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA:0f02000000000000": {
+      "transactions": 1,
+      "success": 1,
+      "peak_packet_bytes": 286,
+      "peak_consumed_cu": 276,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 286,
+      "maximum_success_consumed_cu": 276
+    },
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA:0f05000000000000": {
+      "transactions": 1,
+      "success": 1,
+      "peak_packet_bytes": 286,
+      "peak_consumed_cu": 276,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 286,
+      "maximum_success_consumed_cu": 276
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb:09": {
+      "transactions": 2,
+      "success": 2,
+      "peak_packet_bytes": 245,
+      "peak_consumed_cu": 1595,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 1513840,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 245,
+      "maximum_success_consumed_cu": 1595
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb:0f02000000000000": {
+      "transactions": 1,
+      "success": 1,
+      "peak_packet_bytes": 286,
+      "peak_consumed_cu": 1590,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 286,
+      "maximum_success_consumed_cu": 1590
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb:0f05000000000000": {
+      "transactions": 1,
+      "success": 1,
+      "peak_packet_bytes": 286,
+      "peak_consumed_cu": 1590,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 286,
+      "maximum_success_consumed_cu": 1590
+    },
+    "coremine:claim_native_airdrop": {
+      "transactions": 116,
+      "success": 34,
+      "peak_packet_bytes": 673,
+      "peak_consumed_cu": 62293,
+      "peak_created_account_rent_lamports": 2611120,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        88,
+        165,
+        170
+      ],
+      "maximum_success_packet_bytes": 673,
+      "maximum_success_consumed_cu": 62293
+    },
+    "coremine:claim_native_airdrop_staged": {
+      "transactions": 40,
+      "success": 24,
+      "peak_packet_bytes": 622,
+      "peak_consumed_cu": 57490,
+      "peak_created_account_rent_lamports": 2611120,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        88,
+        165,
+        170
+      ],
+      "maximum_success_packet_bytes": 622,
+      "maximum_success_consumed_cu": 57490
+    },
+    "coremine:create_currency_v3": {
+      "transactions": 88,
+      "success": 78,
+      "peak_packet_bytes": 940,
+      "peak_consumed_cu": 43051,
+      "peak_created_account_rent_lamports": 7772400,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        82,
+        136,
+        192,
+        608
+      ],
+      "maximum_success_packet_bytes": 940,
+      "maximum_success_consumed_cu": 43051
+    },
+    "coremine:fix_seed": {
+      "transactions": 12,
+      "success": 12,
+      "peak_packet_bytes": 316,
+      "peak_consumed_cu": 4445,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 316,
+      "maximum_success_consumed_cu": 4445
+    },
+    "coremine:start_epoch": {
+      "transactions": 12,
+      "success": 12,
+      "peak_packet_bytes": 392,
+      "peak_consumed_cu": 7565,
+      "peak_created_account_rent_lamports": 2032000,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        272
+      ],
+      "maximum_success_packet_bytes": 392,
+      "maximum_success_consumed_cu": 7565
+    },
+    "token-gate:append_airdrop_proof_v3": {
+      "transactions": 68,
+      "success": 58,
+      "peak_packet_bytes": 578,
+      "peak_consumed_cu": 3525,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 546,
+      "maximum_success_consumed_cu": 3525
+    },
+    "token-gate:begin_airdrop_proof_v3": {
+      "transactions": 52,
+      "success": 38,
+      "peak_packet_bytes": 398,
+      "peak_consumed_cu": 5114,
+      "peak_created_account_rent_lamports": 2275840,
+      "peak_closed_account_rent_lamports": 0,
+      "created_account_data_sizes": [
+        320
+      ],
+      "maximum_success_packet_bytes": 398,
+      "maximum_success_consumed_cu": 5114
+    },
+    "token-gate:close_airdrop_proof_v3": {
+      "transactions": 14,
+      "success": 12,
+      "peak_packet_bytes": 251,
+      "peak_consumed_cu": 881,
+      "peak_created_account_rent_lamports": 0,
+      "peak_closed_account_rent_lamports": 2275840,
+      "created_account_data_sizes": [],
+      "maximum_success_packet_bytes": 251,
+      "maximum_success_consumed_cu": 881
+    }
+  },
+  "limits": "Owned local signed SVM testbank only; no cluster throughput/latency/livewindow estimate. Counts include positive and intentionally refused trials, not a single successful journey.",
+  "persistent_receipt": {
+    "data_bytes": 88,
+    "rent_lamports": [
+      1097280
+    ],
+    "close_or_reset": "none; permanent duplicate prevention retained"
+  },
+  "separate_native_mining_kit": {
+    "committed_transactions": 208,
+    "two_payer_journeys": [
+      {
+        "transactions": 104,
+        "total_compute_units": 85788025,
+        "peak_compute_units": 1183535,
+        "max_packet_bytes": 836,
+        "fees_lamports": 520000
+      },
+      {
+        "transactions": 104,
+        "total_compute_units": 85840973,
+        "peak_compute_units": 1183656,
+        "max_packet_bytes": 836,
+        "fees_lamports": 520000
+      }
+    ],
+    "scope": "Existing seven-phase owned IPC/SVM recovery, no network RPC/live window qualification. These RSA-mining costs differ from Merkle-airdrop costs."
+  }
+}
