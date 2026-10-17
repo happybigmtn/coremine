@@ -1,0 +1,17 @@
+
+running 2 tests
+{"airdrop_client_transaction":{"account_count":9,"closed_rent_lamports":0,"compute_units":42652,"created_rent_lamports":7772400,"fee_lamports":5000,"index":1,"instruction_count":1,"loaded_account_bytes":1242552,"packet_bytes":902,"payer_after":9992222600,"payer_before":10000000000,"phase":"setup","token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","writable_accounts":["E9KkgjNbaWo9Bg4izu2UPG8yrvXVd9ySF5G85452DpCF","4wrtS69T6mP5BNdqRWdh5Y2cSiQChuhhmDT8YnycVp6p","7GapXv9QCmmQGyasfqD4BEnJQvy4GTeVQsujBQx3DLDi","B2Xvjea9uHPsf8afR3rYVvA5K8MaLs9cGzFs9zcsTA7e","EjFyRGB4kpdh4sbThXPAQzv5gCWNmSzhxgLLXMWHwnaj"]}}
+{"airdrop_client_transaction":{"account_count":9,"closed_rent_lamports":0,"compute_units":40200,"created_rent_lamports":7772400,"fee_lamports":5000,"index":1,"instruction_count":1,"loaded_account_bytes":726928,"packet_bytes":902,"payer_after":9992222600,"payer_before":10000000000,"phase":"setup","token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA","writable_accounts":["BvCTSo3PoYgJgcRrdQV1sy3sG9cMqT2LBfT4tSSrxN7P","2mfMrh4LBTUKjvknAGS3L6cKsfSrP5TMdQPsiye1xQnD","CeDD5SnTy7eaA36sXuVYUGLQF76oN9XjYUcDuxZUntRi","EuXFHqPYBqMDUVAYx9m2EiuySVEyoD33hUYxaRcv5U3E","FSaaYkFYuMEsRQtEezsBscTDccPM8AmUXxbC5TSnCLoS"]}}
+{"airdrop_client_transaction":{"account_count":6,"closed_rent_lamports":0,"compute_units":3840,"created_rent_lamports":2275840,"fee_lamports":5000,"index":2,"instruction_count":3,"loaded_account_bytes":127964,"packet_bytes":412,"payer_after":9989941760,"payer_before":9992222600,"phase":"begin","token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","writable_accounts":["E9KkgjNbaWo9Bg4izu2UPG8yrvXVd9ySF5G85452DpCF","CL2R4WYAmwuuKoQCrpxeX5z9icapsMLnrQDVTfmNtqRe"]}}
+{"airdrop_client_transaction":{"account_count":6,"closed_rent_lamports":0,"compute_units":4196,"created_rent_lamports":2275840,"fee_lamports":5000,"index":2,"instruction_count":3,"loaded_account_bytes":127964,"packet_bytes":412,"payer_after":9989941760,"payer_before":9992222600,"phase":"begin","token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA","writable_accounts":["BvCTSo3PoYgJgcRrdQV1sy3sG9cMqT2LBfT4tSSrxN7P","Fywytb1GwjiyNRpU6cSLAuDQRwSg1AhmNS1E68zYwywU"]}}
+test durable_v3_airdrop_token_extensions_recovers_lost_upload_and_claim ... FAILED
+test durable_v3_airdrop_classic_recovers_lost_upload_and_claim ... FAILED
+
+failures:
+
+failures:
+    durable_v3_airdrop_classic_recovers_lost_upload_and_claim
+    durable_v3_airdrop_token_extensions_recovers_lost_upload_and_claim
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+

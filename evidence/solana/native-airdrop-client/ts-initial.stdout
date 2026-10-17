@@ -1,0 +1,15 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+client/airdrop-client.ts(138,49): error TS2345: Argument of type '{ airdrop: Address; amount: bigint; authority: Address; bump: number; currency: Address; depth: number; genesis: number[]; initialized: number; mint: Address; ... 6 more ...; transcript: number[]; }' is not assignable to parameter of type 'AirdropProofCursorV3'.
+  Types of property 'genesis' are incompatible.
+    Type 'number[]' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': BYTES_PER_ELEMENT, buffer, byteLength, byteOffset, and 3 more.
+client/airdrop-client.ts(146,16): error TS2339: Property 'data' does not exist on type 'Readonly<{ epoch: bigint; epochStartTimestamp: UnixTimestamp; leaderScheduleEpoch: bigint; slot: bigint; unixTimestamp: UnixTimestamp; }>'.
+client/airdrop-client.ts(152,45): error TS2345: Argument of type '{ airdrop: Address; amount: bigint; authority: Address; bump: number; currency: Address; depth: number; genesis: number[]; initialized: number; mint: Address; ... 6 more ...; transcript: number[]; }' is not assignable to parameter of type 'AirdropProofCursorV3'.
+  Types of property 'genesis' are incompatible.
+    Type 'number[]' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': BYTES_PER_ELEMENT, buffer, byteLength, byteOffset, and 3 more.
+client/airdrop-client.ts(155,57): error TS2345: Argument of type '{ airdrop: Address; amount: bigint; authority: Address; bump: number; currency: Address; depth: number; genesis: number[]; initialized: number; mint: Address; ... 6 more ...; transcript: number[]; }' is not assignable to parameter of type 'AirdropProofCursorV3'.
+  Types of property 'genesis' are incompatible.
+    Type 'number[]' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': BYTES_PER_ELEMENT, buffer, byteLength, byteOffset, and 3 more.
+client/airdrop-client.ts(160,20): error TS2345: Argument of type '{ airdrop: Address; amount: bigint; authority: Address; bump: number; currency: Address; depth: number; genesis: number[]; initialized: number; mint: Address; ... 6 more ...; transcript: number[]; }' is not assignable to parameter of type 'AirdropProofCursorV3'.
+  Types of property 'genesis' are incompatible.
+    Type 'number[]' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': BYTES_PER_ELEMENT, buffer, byteLength, byteOffset, and 3 more.
+tests/airdrop_client_svm.ts(129,20): error TS2554: Expected 3 arguments, but got 2.

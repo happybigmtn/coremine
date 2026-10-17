@@ -1,0 +1,18 @@
+✔ airdrop checkpoints refuse mining formats, changed bindings and malformed pending/fences (1.646912ms)
+✔ typed airdrop and original mining files preserve independent formats and the shared local lease (16.701324ms)
+✔ simulation refusal preserves its original error and returned program logs (20.168669ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (3.124582ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (7.180894ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.546114ms)
+✔ finalized read fences never regress on older receipts or expiry banks (5.159797ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (4.466209ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.264898ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (3.069785ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.870749

@@ -1,0 +1,50 @@
+{
+  "inputs": [
+    {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 498576,
+      "sha256": "8c051c9856630de89caa06498273888ea7807ea974863acf3a1c67787e4a7a18"
+    },
+    {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    },
+    {
+      "path": "solana/target/deploy/coremine_faulty_mine.so",
+      "bytes": 81648,
+      "sha256": "cd7fc04a38cc1a79cbd410d493766264be0d28b525691e8ee8ab1b16c809f46b"
+    },
+    {
+      "path": "solana/target/deploy/coremine_advance_proxy.so",
+      "bytes": 385880,
+      "sha256": "6193b71bb02b2ec35037cd934d9209d4c3f3e2577535e27730b313d6d9294918"
+    },
+    {
+      "path": "perp_miner/build/perp-miner",
+      "bytes": 71568,
+      "sha256": "d1c74afe41ae1bc0e261ae4d4b1a1f51a51040fbfe9cde65883bb3e1a42e52cf"
+    },
+    {
+      "path": "solana/target/legacy-ba87/coremine.json",
+      "bytes": 37692,
+      "sha256": "78e25e3f2e89e3ce8ae9e3f260c3362d065e1be0ebd17b6567f8a140ac5b2ce9"
+    },
+    {
+      "path": "solana/target/legacy-ba87/solana.so",
+      "bytes": 372760,
+      "sha256": "bb8ccaf30f5888c0266d072e38cdd27df3a4bbb96934b17043e92021c14fb082"
+    },
+    {
+      "path": "solana/target/legacy-ba87/coremine_token_gate.so",
+      "bytes": 61296,
+      "sha256": "f74280ff93ffaa37515734c615580349aa4315a0323f91e64e82cfe8be0f2d17"
+    }
+  ],
+  "program_source_base": "f1b26e85776d3d819bc78b45bfaa60ef78b3b896",
+  "main_elf_note": "Exact already-reviewed tip Mine ELF8c051c98 and Gate3d71426f copied unchanged. No program/IDL build or program-source modification in this client slice; standard strip provenance resides in native-tip-route/binaries.json.",
+  "initial_a19_program_input": {
+    "path": "/home/r/Projects/coremine-native-airdrop-local-validation-20261017/solana/target/deploy/solana.so",
+    "sha256": "2af4b96354c066f232109b0905aa97307baf837f5f8df82ae8c58a4b0adde6d7"
+  }
+}

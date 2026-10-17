@@ -17,8 +17,9 @@ full native and shared-supply requirements remain open.
 The [native reward tip/routing slice](docs/native-tip-routing.md) supports actual
 recipient co-signatures or verified Ed25519 consent, clipped reward splitting and
 both Token programs in owned local tests. Legacy zero-tip claims retain their
-wire/layout behavior. PDA recipient self-authorization, durable paid-tip/airdrop
-workers and full native/shared/public acceptance remain separate requirements.
+wire/layout behavior. PDA recipient self-authorization, durable paid-tip workers
+and full native/shared/public acceptance remain separate requirements. Finite v3
+airdrop recovery is a distinct bounded client slice described below.
 
 Coremine extracts the core-time mining contracts, native miner, reference model
 and test vectors from PRRP. Mining rewards require a verifiable delay computation;
@@ -95,3 +96,5 @@ checkpointed GMP/Kit client, actual process-crash recovery test and remaining
 native/shared acceptance matrix. Live-window qualification remains outstanding.
 
 Standalone advancement explicitly carries its executable program account for self-CPI, including the case where both latest and previous seeded epochs are present.
+
+Finite v3 airdrop recovery is implemented in [the durable airdrop client](docs/native-airdrop-client.md), with a separate journal format and atomic ATA+claim submission. Local evidence and both affected independent reviews are required before publication; no live or full-native acceptance follows.

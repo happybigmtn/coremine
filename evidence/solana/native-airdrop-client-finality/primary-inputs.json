@@ -1,0 +1,32 @@
+{
+  "inputs": [
+    {
+      "path": "solana/node_modules/@solana/rpc-transformers/dist/index.node.mjs",
+      "bytes": 13567,
+      "sha256": "67fa3d64b9d837aff1f1203d968b512d4e04a63994eb76c647ab36ca4e1b10a6"
+    },
+    {
+      "path": "solana/node_modules/@solana/rpc/dist/index.node.mjs",
+      "bytes": 6244,
+      "sha256": "4811d5fab20630a87bc006df08f902053ea793ca0722c5e22a83ad8406a37341"
+    },
+    {
+      "path": "solana/node_modules/@anchor-lang/core/dist/esm/program/namespace/account.js",
+      "bytes": 9445,
+      "sha256": "70026a1f6cf88197152aef8dcd448eea9069635533a0413f5eb36f622c2af34c"
+    }
+  ],
+  "interpretation": "Explicit finalized is stripped to RPC default; omitted commitment must select finalized bank. AccountClient forwards minContextSlot/config to getAccountInfo.",
+  "owned_elf_inputs": [
+    {
+      "path": "solana/target/deploy/solana.so",
+      "bytes": 498576,
+      "sha256": "8c051c9856630de89caa06498273888ea7807ea974863acf3a1c67787e4a7a18"
+    },
+    {
+      "path": "solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    }
+  ]
+}
