@@ -27,7 +27,7 @@ for measured packet/cost rationale. Initial local both-token tests complete eigh
 full proofs (zero gift, key self, actual detached Ed25519 and actual controller PDA),
 including depth24, padded published leaves, duplicate events and real collection.
 The helpers in `solana/client/root-v1.ts` expose tree, PDA/binding and ordered-write
-builders; durable aggregate-worker orchestration is a separate missing client
-integration. Independent affected reviews and final negative/regression evidence
-remain pending at this authoring phase. No full native, shared-supply, live-window
+builders. The program slice's final bounded Source/DATA reviews are recorded in
+its evidence packet. The additive [finite aggregate worker](native-aggregate-client.md)
+now composes these handlers, with its own affected review required. No full native, shared-supply, live-window
 or public acceptance follows from these bounded local controls.

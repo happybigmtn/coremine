@@ -2,9 +2,15 @@
 
 ## Unreleased
 
+- Add a finite native root/ordered-leaves worker with a separate plan-bound journal,
+  private aggregate bytes, staged membership recovery and atomic collection.
+  The corrected local16-client/29-TypeScript gate passes; affected review remains
+  required before private publication. Original failed controls are retained.
+
 - Add separate native root/published-leaf records and full-depth staged ordered
   membership for zero/key/Ed25519/PDA claims sharing the existing claim registry.
-  Transport/leaf-cap decision and affected Source/DATA qualification are pending.
+  The staged legacy transport/compiled16-leaf decision and bounded affected
+  Source/DATA reviews are recorded in the root/leaf packet.
 
 
 - Add immutable runtime PDA pre-work authorization, expiry-only fixed refunds and

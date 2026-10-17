@@ -2,8 +2,10 @@
 
 The additive [native root/published-leaf slice](docs/native-root-membership.md)
 preserves full24-level ordered membership through staged program verification.
-Its initial both-token full-proof controls pass locally; independent affected
-reviews and final negative/regression qualification remain pending at this phase.
+Its root/leaf program slice has bounded local results and affected reviews.
+The additive [finite aggregate client](docs/native-aggregate-client.md) composes
+real C work, staged membership and restart-safe collection; its corrected local
+client gate passes16 cases, with affected review pending for this new slice.
 
 The [native airdrop v3 design](docs/native-airdrop-source-proposal.md) has actual
 cached Anchor v2 generation/compilation and owned-local SVM results. Both Token
