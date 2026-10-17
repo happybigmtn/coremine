@@ -4,8 +4,8 @@ The [native airdrop v3 design](docs/native-airdrop-source-proposal.md) has actua
 cached Anchor v2 generation/compilation and owned-local SVM results. Both Token
 programs pass staged depth-32 proofs, exact PDA/program recipients, atomic ATA
 claims, duplicate prevention and conservation controls. The original affected
-Source/generation reviews are scoped CLEAR; independent review of the latest
-local-runtime packet remains pending. See the [offline build](evidence/solana/airdrop-v3-offline-build/outcome.md)
+Source/generation reviews are scoped CLEAR; at the `f66ed93` runtime seal, independent review of that
+local-runtime packet had not yet completed. See the [offline build](evidence/solana/airdrop-v3-offline-build/outcome.md)
 and [local validation](evidence/solana/airdrop-v3-local-validation/outcome.md).
 
 The [mint initialization v2](docs/native-mint-pda-source-proposal.md) and independent

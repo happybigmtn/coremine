@@ -14,7 +14,9 @@ with two original diagnostic ignores and strict TypeScript PASS. Its
 [local runtime packet](../evidence/solana/airdrop-v3-local-validation/outcome.md)
 records both-token depth-32/PDA/program/System/self/sponsored controls, actual
 signed packets/compute/rent and retained missing-Python fixture failures.
-Independent affected review of this latest local-runtime packet remains pending.
+At the `f66ed93` runtime seal, independent affected review of that local-runtime
+packet had not yet completed. This sentence records that authoring boundary; later
+publication requires the original reviewers' actual sealed dispositions.
 These local results do not establish live windows, public deployment, shared supply
 or full native acceptance. Original external/continuous worker/window refusal and
 123/238/SERVER/211 holds remain; Root owns Main and all remotes.
@@ -76,8 +78,8 @@ Merkle proof, mint/recipient and reserve. It does not use a trusted offchain sig
 Like the EVM Token claim's readonly `currentEra()` query, it does not advance or
 mutate Mine epoch state. The original independent Spec source review cleared this token-issuance mapping
 without changing epoch progression; staged finalization uses the same readonly
-decision. The original affected Source axes subsequently cleared; review of the latest
-local-runtime results remains a separate requirement.
+decision. The original affected Source axes subsequently cleared; review of the then-latest
+local-runtime results remained a separate requirement at the `f66ed93` seal.
 
 ## Conservation and permanent storage
 
