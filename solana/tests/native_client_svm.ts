@@ -297,21 +297,31 @@ if(paid && !detached && phase==="setup-commit") {
   const transactionOnly={address:signer.address,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
     signs+=1;return signer.signTransactions(...args);
   }};
-  const before=broadcasts;
-  const badDirectory=join(directory,"transaction-only-self");
-  let refusal:unknown;
-  try {
-    const invalid=await NativeMiningClient.open({...clientOptions,signer:transactionOnly,directory:badDirectory});
-    await invalid.tick();
-  }catch(error){refusal=error;}
-  const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
-    if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
-    throw error instanceof Error?error:new Error(String(error));
-  });
-  console.error(JSON.stringify({invalid_self_before_work:{workerStarted,transactionSignatures:signs,
-    broadcasts:broadcasts-before,refused:refusal instanceof Error?refusal.message:null}}));
-  assert.ok(refusal instanceof Error && /authorization|consent/.test(refusal.message),"self requires actual exact-terms authorization BEFORE computation");
-  assert.equal(workerStarted,false);assert.equal(signs,0);assert.equal(broadcasts,before);
+  const other=(await request("testRecipientWallet")) as {bytes:Array<number>};
+  const wrongKey=await createKeyPairSignerFromBytes(new Uint8Array(other.bytes));
+  const digest=nativeTipAuthorizationHashV1(tipDomain,2n,payee);
+  const signatures=[await signBytes(wrongKey.keyPair.privateKey,digest),await signBytes(signer.keyPair.privateKey,
+    nativeTipAuthorizationHashV1(tipDomain,1n,payee))];
+  const invalidSigners=[transactionOnly,...signatures.map(signature=>({...transactionOnly,
+    signMessages:async()=>[{[signer.address]:signature}]})),
+    {...transactionOnly,signMessages:async()=>[{}]}];
+  for(const [index,invalidSigner] of invalidSigners.entries()) {
+    const before=broadcasts;
+    const badDirectory=join(directory,`invalid-self-${index}`);
+    let refusal:unknown;
+    try {
+      const invalid=await NativeMiningClient.open({...clientOptions,signer:invalidSigner,directory:badDirectory});
+      await invalid.tick();
+    }catch(error){refusal=error;}
+    const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
+      if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
+      throw error instanceof Error?error:new Error(String(error));
+    });
+    console.error(JSON.stringify({invalid_self_before_work:{case:index,workerStarted,transactionSignatures:signs,
+      broadcasts:broadcasts-before,refused:refusal instanceof Error?refusal.message:null}}));
+    assert.ok(refusal instanceof Error && /authorization|consent/.test(refusal.message),"self requires actual exact-terms authorization BEFORE computation");
+    assert.equal(workerStarted,false);assert.equal(signs,0);assert.equal(broadcasts,before);
+  }
 }
 const client = await NativeMiningClient.open({
   rpc,

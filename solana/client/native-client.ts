@@ -6,6 +6,8 @@ import {
   assertIsSignatureBytes,
   getPublicKeyFromAddress,
   verifySignature,
+  createSignableMessage,
+  isMessagePartialSigner,
   getAddressEncoder,
   getBase58Decoder,
   getBase58Encoder,
@@ -98,16 +100,18 @@ export class NativeMiningClient {
   private genesis?: string;
   private lease?: JourneyLease;
   private readonly paidTip?: NativePaidTipPlanV1;
+  private precomputeConsent?: Uint8Array;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
       ...(options.paidTip.detachedConsent?{detachedConsent:Uint8Array.from(options.paidTip.detachedConsent)}:{})}):undefined;
     this.store = options.paidTip ? new CheckpointFile(options.directory, {
       filename:"paid-tip-v1.json",
-      initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",completedActions:[]}),
+      initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",recipientConsent:hex(this.precomputeConsent??new Uint8Array()),completedActions:[]}),
       decode:(text,binding)=>{
         const parsed:unknown=JSON.parse(text);
-        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1")
+        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1"
+          || !("recipientConsent" in parsed) || parsed.recipientConsent!==hex(this.precomputeConsent??new Uint8Array()))
           throw new Error("Paid-tip checkpoint kind differs; no legacy relabeling");
         return decodeCheckpoint(text,binding);
       },
@@ -151,14 +155,24 @@ export class NativeMiningClient {
     if(client.paidTip) {
       const plan=client.paidTip;
       if(plan.amount>config.epochBudget)throw new Error("Tip exceeds immutable deployment maximum");
-      if(plan.detachedConsent) {
-        const signature=plan.detachedConsent;
-        assertIsSignatureBytes(signature);
-        const digest=nativeTipAuthorizationHashV1({genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
-          currency:options.currency,epoch:options.epoch,number:epoch.number,recipient:options.recipient},plan.amount,plan.payee);
-        if(!await verifySignature(await getPublicKeyFromAddress(options.recipient),signature,digest))
-          throw new Error("Invalid detached recipient consent for exact native domain and terms");
+      const digest=nativeTipAuthorizationHashV1({genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
+        currency:options.currency,epoch:options.epoch,number:epoch.number,recipient:options.recipient},plan.amount,plan.payee);
+      let signature:Uint8Array|undefined=plan.detachedConsent;
+      if(!signature) {
+        if(options.signer.address!==options.recipient || !isMessagePartialSigner(options.signer))
+          throw new Error("Positive native work requires recipient exact-terms message authorization before computation");
+        try {
+          const signed=await options.signer.signMessages([createSignableMessage(digest)]);
+          signature=signed[0]?.[options.recipient];
+        }catch(error){
+          throw error instanceof Error?error:new Error(`Recipient consent signing failed: ${String(error)}`);
+        }
       }
+      if(!signature)throw new Error("Recipient consent signature is missing");
+      assertIsSignatureBytes(signature);
+      if(!await verifySignature(await getPublicKeyFromAddress(options.recipient),signature,digest))
+        throw new Error("Invalid recipient consent for exact native domain and terms");
+      client.precomputeConsent=Uint8Array.from(signature);
     }
     const immutable = Object.fromEntries(
       Object.entries(config).filter(
@@ -185,6 +199,7 @@ export class NativeMiningClient {
             configuration: immutable,
             epochSeed: epoch.seed,
             epochNumber: epoch.number,
+            ...(client.precomputeConsent?{precomputeAuthorization:hex(client.precomputeConsent)}:{}),
             ...(options.paidTip?{paidTip:{kind:"native-paid-tip-v1",amount:options.paidTip.amount,
               payee:options.paidTip.payee,detachedConsent:options.paidTip.detachedConsent?hex(options.paidTip.detachedConsent):null}}:{}),
           },
@@ -773,7 +788,7 @@ export class NativeMiningClient {
         recipient:this.options.recipient},plan.amount,plan.payee,config.epochBudget,{
           payer:this.options.signer.address,currency:this.options.currency,epoch:this.options.epoch,
           verification,commitment,claim,tipTerms,recipientAuthority:null,systemProgram:SYSTEM,instructions:INSTRUCTIONS,
-        },placeholder,plan.detachedConsent);
+        },placeholder,this.precomputeConsent);
       return this.submit("admit",bundle[bundle.length-1],bundle.slice(0,-2));
     }
     return this.submit(
