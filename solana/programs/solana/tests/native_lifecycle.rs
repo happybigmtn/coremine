@@ -728,10 +728,11 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
         .get_account(&destination(mint.pubkey(), founder.pubkey()))
         .is_none());
     time(&mut svm, e.proof_deadline as i64, 13);
+    // The token-account rent payer and transaction fee sponsor may differ.
     send(
         &mut svm,
-        &founder,
-        None,
+        &second,
+        Some(&founder),
         collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
     );
     send(
@@ -782,21 +783,40 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
             payer,
             None,
             ix(
-                solana::instruction::CloseNativeProof {},
-                solana::accounts::CloseNativeProofAccountConstraints {
-                    verification: p.address,
+                solana::instruction::CloseNativeClaim {},
+                solana::accounts::CloseNativeClaimAccountConstraints {
+                    claim,
                     refund: payer.pubkey(),
                 },
             ),
+        );
+        // Even with a genuine completed progress account still present, the
+        // closed registry cannot be recreated after its proof window expired.
+        refuses(
+            &mut svm,
+            payer,
+            admit(payer, currency, epoch, p, commit),
+            6008,
+        );
+        assert!(svm.get_account(&claim).is_none());
+        assert_eq!(
+            state::<solana::NativeVerification>(&svm, p.address)
+                .core
+                .verified,
+            1
+        );
+        assert_eq!(
+            state::<solana::NativeCurrency>(&svm, currency).mined_total,
+            4
         );
         send(
             &mut svm,
             payer,
             None,
             ix(
-                solana::instruction::CloseNativeClaim {},
-                solana::accounts::CloseNativeClaimAccountConstraints {
-                    claim,
+                solana::instruction::CloseNativeProof {},
+                solana::accounts::CloseNativeProofAccountConstraints {
+                    verification: p.address,
                     refund: payer.pubkey(),
                 },
             ),
@@ -818,7 +838,7 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
         assert!(svm.get_account(&commit).is_none());
         assert_eq!(
             svm.get_account(&payer.pubkey()).unwrap().lamports,
-            before + rent - 15_000
+            before + rent - 20_000
         );
         refuses(&mut svm, payer, begin(payer, currency, epoch, p), 6008);
         assert!(svm.get_account(&p.address).is_none());

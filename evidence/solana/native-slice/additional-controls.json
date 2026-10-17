@@ -1,0 +1,18 @@
+{
+  "base": "ce1895bdd063f6f6d99647ef739ea3aec57564ec",
+  "implementation_unchanged": "6d18f1a66e403f2138a8fccfd112f9880683b317",
+  "test_sha256": "c8b155a52da926f8760a0bb80d6f61437a0f7903fc9c85c1300637e7336694e3",
+  "elf_sha256": "3ea84f204ecbe73bbfae13d2391e5aa11474bcc41790c1a4076e808a0192c029",
+  "controls": {
+    "separate_fee_sponsor_and_rent_payer": "PASS on unchanged implementation; Anchor derives ATA payer mutability, so suspected readonly issue was refuted. Original cache filename contained prospective red label; this was a passing control, not a failed gate.",
+    "closed_claim_recreated_with_valid_completed_progress": "PASS: claim closed first after expiry, then admission tries init_if_needed with genuine completed progress still alive; WrongWindow6008, new claim allocation rolled back, issued supply unchanged4. Progress/commit subsequently close; exact refunds minus four transaction fees checked.",
+    "command": "cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_commit -- --nocapture",
+    "terminal": "exit0;1PASS0FAIL4filtered;4.89s"
+  },
+  "artifact_sha256": {
+    "sponsored-collection-control.stdout": "5b929f681ce820a32f91a13119293f8a8da60da5924382f22dd318d720950cdc",
+    "sponsored-collection-control.stderr": "474c5511f1b9e771300f326bbaee906ce57c9c4dc5441f42242b2867b48ac7be",
+    "closed-claim-recreation-control.stdout": "efded1f947387dcfba1c2a277b0c3b3ff5e674f3f4a9008c0980bd8e621cfddf",
+    "closed-claim-recreation-control.stderr": "8c3d37d482b2ea644c257b5b90c6fa4427f0e88efc52b803582166a85eff84db"
+  }
+}

@@ -136,3 +136,10 @@ competing validator scheduler.
 
 The source/evidence mapping and original seed-initialization RED are retained in
 [evidence/solana/native-slice](../evidence/solana/native-slice/manifest.json).
+
+Additional focused controls check a fee sponsor distinct from the token-account rent
+payer, and attempt to recreate a closed claim while genuine completed progress
+still exists. Both pass against the unchanged program ELF. Expired admission
+returns `WrongWindow` and rolls back the recreated claim account; minted supply
+remains unchanged. Their exact test hash and receipts are recorded in
+[additional-controls.json](../evidence/solana/native-slice/additional-controls.json).
