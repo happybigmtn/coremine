@@ -2971,8 +2971,6 @@ fn native_pda_recipient_requires_genuine_positive_tip_self_authorization() {
         );
         let mut forwarded = legacy.clone();
         forwarded.program_id = controller;
-        forwarded.data[..8]
-            .copy_from_slice(&solana_keccak_hasher::hash(b"global:forward_tip").to_bytes()[..8]);
         for account in &mut forwarded.accounts {
             if account.pubkey == recipient {
                 account.is_signer = false;
