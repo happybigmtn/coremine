@@ -1,0 +1,39 @@
+✔ airdrop checkpoints refuse mining formats, changed bindings and malformed pending/fences (1.612849ms)
+✔ typed airdrop and original mining files preserve independent formats and the shared local lease (17.186049ms)
+✔ native airdrop leaf binds all deployment units and full32-byte identities (6.794663ms)
+✔ airdrop integers never silently round or convert deployment decimals (0.431211ms)
+✔ depth32 source checkpoint resumes exact ordered context and rejects altered cursors (36.444939ms)
+✔ recipient ATA metadata stays readonly for PDA and executable beneficiaries (23.010994ms)
+✔ checkpoint survives reload with private modes and rejects another binding (9.619761ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.995227ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.312851ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (16.072998ms)
+✔ independent journeys do not contend on one process-global lock (12.957151ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (12.79701ms)
+✔ C child retains the actual journey lease after parent SIGKILL (4869.108478ms)
+{"pda_client_signed_packet":{"bytes":644,"openRoute":true,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+✔ PDA handoff actual generated wire forms bounded sponsor-only signed packets (39.384796ms)
+✔ ordered trees preserve published reference roots and position-described size ordering (9.710851ms)
+✔ full24level position domain remains; oversized positions and paths refuse (1.098886ms)
+✔ tip domains and explicit native-zero payee cannot alias open routing (6.25752ms)
+✔ actual generated admission and detached consent serialize signed bounded packets (22.721142ms)
+✔ collection builders keep atomic ATA preparation before adjacent epoch prefix (4.481648ms)
+✔ simulation refusal preserves its original error and returned program logs (22.886787ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (2.994982ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (8.255121ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.44421ms)
+✔ finalized read fences never regress on older receipts or expiry banks (4.597388ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (2.73998ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.260174ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (3.198782ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4963.911984

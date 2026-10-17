@@ -1,0 +1,44 @@
+{
+  "instructions": {
+    "unchanged": 31,
+    "added": [
+      "admit_native_pda_root_tip",
+      "admit_native_root_proof",
+      "admit_native_root_tip",
+      "authorize_native_pda_root_tip",
+      "begin_native_root_path",
+      "close_native_root",
+      "close_native_root_path",
+      "record_native_leaves",
+      "record_native_root",
+      "write_native_root_path"
+    ]
+  },
+  "accounts": {
+    "unchanged": 12,
+    "added": [
+      "NativeRoot",
+      "NativeRootPath"
+    ]
+  },
+  "types": {
+    "unchanged": 16,
+    "added": [
+      "NativeLeavesRecorded",
+      "NativeRoot",
+      "NativeRootPath",
+      "NativeRootRecorded"
+    ]
+  },
+  "errors": {
+    "unchanged": 22,
+    "added": []
+  },
+  "events": {
+    "unchanged": 3,
+    "added": [
+      "NativeLeavesRecorded",
+      "NativeRootRecorded"
+    ]
+  }
+}

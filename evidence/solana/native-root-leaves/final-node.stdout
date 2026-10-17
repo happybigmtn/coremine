@@ -1,0 +1,87 @@
+✔ airdrop checkpoints refuse mining formats, changed bindings and malformed pending/fences (1.655167ms)
+✔ typed airdrop and original mining files preserve independent formats and the shared local lease (19.833546ms)
+✔ native airdrop leaf binds all deployment units and full32-byte identities (6.774946ms)
+✔ airdrop integers never silently round or convert deployment decimals (0.472297ms)
+✔ depth32 source checkpoint resumes exact ordered context and rejects altered cursors (34.821343ms)
+✔ recipient ATA metadata stays readonly for PDA and executable beneficiaries (15.323127ms)
+✔ checkpoint survives reload with private modes and rejects another binding (14.868672ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.994645ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.380555ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (14.979142ms)
+✔ independent journeys do not contend on one process-global lock (8.659252ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (17.336841ms)
+node:internal/child_process:286
+      const err = new ErrnoException(exitCode, syscall);
+                  ^
+
+Error: spawn /home/r/Projects/coremine-native-root-leaves-20261017/perp_miner/build/perp-miner ENOENT
+    at ChildProcess._handle.onexit (node:internal/child_process:286:19)
+    at onErrorNT (node:internal/child_process:524:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawn /home/r/Projects/coremine-native-root-leaves-20261017/perp_miner/build/perp-miner',
+  path: '/home/r/Projects/coremine-native-root-leaves-20261017/perp_miner/build/perp-miner',
+  spawnargs: [
+    'native-run',
+    '--dir',
+    '/tmp/coremine-c-child-lock-AtXUPi/values',
+    '--genesis',
+    '0x0707070707070707070707070707070707070707070707070707070707070707',
+    '--program',
+    '0xdcb510e5bc2aaa5abf123264ebe6c49d956e52759a216c90e7a2ef2cfc0fee13',
+    '--currency',
+    '0x0000000000000000000000000000000000000000000000000000000000000001',
+    '--recipient',
+    '0x0000000000000000000000000000000000000000000000000000000000000002',
+    '--modulus',
+    '0xbfa5def06d65121e8c2ee2a951eb428060f0c82ccd14a382833b90b08d7d9f5bcc4d84af81f1e70e97acec0dba247531831c0edbe18f9d1003d56c8a5467f7c6ba667f0308bbc459c9a174078d4646ee4006af689a2078d7c48c664e30023d93c239befef271c0f0fbf0a41e471e402c4cc0dbeb0b535a389f37cead16ec00f02f9af45622c21a2b2cca8d044b4d6ccf9f3415b16335a2f000ec5b232b9eb1a70f82896ca7b729a0337793196c4f75888e91acce5ef07444fe64e353b8e7cf087e648c4c22459c07e7269f3aa18d27c06029f9e31fb7428fb49a9269c4796534da116bb02348a4dd971051d928d3ef67e58580fda7ec25eb4e35540f41419b19',
+    '--squarings',
+    '4194304',
+    '--rounds',
+    '64',
+    '--epoch',
+    '1',
+    '--seed',
+    '0x0909090909090909090909090909090909090909090909090909090909090909'
+  ]
+}
+
+Node.js v26.8.2
+✖ C child retains the actual journey lease after parent SIGKILL (333.413689ms)
+{"pda_client_signed_packet":{"bytes":644,"openRoute":true,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+✔ PDA handoff actual generated wire forms bounded sponsor-only signed packets (44.826903ms)
+✔ ordered trees preserve published reference roots and position-described size ordering (12.629061ms)
+✔ full24level position domain remains; oversized positions and paths refuse (3.069164ms)
+✔ tip domains and explicit native-zero payee cannot alias open routing (7.336456ms)
+✔ actual generated admission and detached consent serialize signed bounded packets (24.217238ms)
+✔ collection builders keep atomic ATA preparation before adjacent epoch prefix (8.66661ms)
+✔ simulation refusal preserves its original error and returned program logs (21.918725ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (4.695141ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (8.457427ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.015431ms)
+✔ finalized read fences never regress on older receipts or expiry banks (4.266141ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (2.607229ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.266484ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (4.537177ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 549.289713
+
+✖ failing tests:
+
+test at tests/miner-lock.test.ts:1:256
+✖ C child retains the actual journey lease after parent SIGKILL (333.413689ms)
+  Error: Parent exited before computation began
+      at ChildProcess.<anonymous> (/home/r/Projects/coremine-native-root-leaves-20261017/solana/tests/miner-lock.test.ts:33:16)
+      at ChildProcess.wrapper (node:events:639:12)
+      at ChildProcess.emit (node:events:514:20)
+      at ChildProcess._handle.onexit (node:internal/child_process:294:12)

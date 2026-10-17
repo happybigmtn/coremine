@@ -1,0 +1,24 @@
+
+running 1 test
+{"native_transaction":{"compute_units":21280,"fee_lamports":5000,"loaded_account_bytes":910478,"packet_bytes":874,"stage":"create_currency_v2","writable_accounts":["5U6jwffHjooGS1Kn4wnNm2HU3vxcD1mtCY6SiuTbMfcU","69SAED4T9Mfi4fzBvPg3PBJbWRq4YFpWcctwxtEPJ1m2","6BVFoNXjZ8RFLeHxtuzGKA62y6Xm5dHJNkUVMEKGRhiy","HZvYNFQ9L2o1wLkNTyN8itSVZ5zjq9eqa1EKX15E79y1"]}}
+{"native_transaction":{"compute_units":7237,"fee_lamports":5000,"loaded_account_bytes":703708,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["5U6jwffHjooGS1Kn4wnNm2HU3vxcD1mtCY6SiuTbMfcU","6BVFoNXjZ8RFLeHxtuzGKA62y6Xm5dHJNkUVMEKGRhiy","BNnhXzMwWDDPKyQUjbiJBdyjtnNcLb9UqSu1JoFDaqpy"]}}
+{"native_transaction":{"compute_units":4448,"fee_lamports":5000,"loaded_account_bytes":703959,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["5U6jwffHjooGS1Kn4wnNm2HU3vxcD1mtCY6SiuTbMfcU","6BVFoNXjZ8RFLeHxtuzGKA62y6Xm5dHJNkUVMEKGRhiy","BNnhXzMwWDDPKyQUjbiJBdyjtnNcLb9UqSu1JoFDaqpy"]}}
+{"root_transaction":{"CU":10645,"fee":5000,"leaf_count":null,"packet_bytes":498,"payer_after":4990338160,"payer_before":4991806200,"rent_delta":1463040,"stage":"record_native_root"}}
+{"root_refused":{"CU":20316,"case":"root record early close","error":"InstructionError(2, Custom(6012))","fee":5000,"state_and_rent_rollback":true}}
+{"root_refused":{"CU":17826,"case":"root record redirected refund","error":"InstructionError(2, Custom(2012))","fee":5000,"state_and_rent_rollback":true}}
+{"root_transaction":{"CU":20328,"fee":5000,"leaf_count":null,"packet_bytes":464,"payer_after":4989764200,"payer_before":4990338160,"rent_delta":568960,"stage":"admit_native_root"}}
+{"root_refused":{"CU":10046,"case":"root record late recreation","error":"InstructionError(2, Custom(6008))","fee":5000,"state_and_rent_rollback":true}}
+{"root_record_lifetime":{"data_bytes":160,"late_recreation_refused":true,"original_refunded_rent":1463040,"proof_deadline":124,"refund_payer":"5U6jwffHjooGS1Kn4wnNm2HU3vxcD1mtCY6SiuTbMfcU","token":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"native_transaction":{"compute_units":26794,"fee_lamports":5000,"loaded_account_bytes":1426102,"packet_bytes":874,"stage":"create_currency_v2","writable_accounts":["A24iSv6PvmuXAfRMemqryL4dR7CE4qTQaEutcEReVsmz","PHishCZ4SzzaJEReTjRtTamgs2Ng7aEXV25F4KDXoMz","5vvprBrz5P5orv6xVRQQKzLPVUcX6qD4EhGPi255qb3W","68RKeJyWA1FTXdEVaBh7UkoEAh6yav2FbHK9n3M4Qnq5"]}}
+{"native_transaction":{"compute_units":6569,"fee_lamports":5000,"loaded_account_bytes":703708,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["A24iSv6PvmuXAfRMemqryL4dR7CE4qTQaEutcEReVsmz","2pTf3FoDH1cUfUH1is7E7agoeer6pqvxsaoyPUrMxNmP","68RKeJyWA1FTXdEVaBh7UkoEAh6yav2FbHK9n3M4Qnq5"]}}
+{"native_transaction":{"compute_units":4448,"fee_lamports":5000,"loaded_account_bytes":703959,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["A24iSv6PvmuXAfRMemqryL4dR7CE4qTQaEutcEReVsmz","2pTf3FoDH1cUfUH1is7E7agoeer6pqvxsaoyPUrMxNmP","68RKeJyWA1FTXdEVaBh7UkoEAh6yav2FbHK9n3M4Qnq5"]}}
+{"root_transaction":{"CU":9962,"fee":5000,"leaf_count":null,"packet_bytes":498,"payer_after":4990338160,"payer_before":4991806200,"rent_delta":1463040,"stage":"record_native_root"}}
+{"root_refused":{"CU":20316,"case":"root record early close","error":"InstructionError(2, Custom(6012))","fee":5000,"state_and_rent_rollback":true}}
+{"root_refused":{"CU":17826,"case":"root record redirected refund","error":"InstructionError(2, Custom(2012))","fee":5000,"state_and_rent_rollback":true}}
+{"root_transaction":{"CU":20328,"fee":5000,"leaf_count":null,"packet_bytes":464,"payer_after":4989764200,"payer_before":4990338160,"rent_delta":568960,"stage":"admit_native_root"}}
+{"root_refused":{"CU":9363,"case":"root record late recreation","error":"InstructionError(2, Custom(6008))","fee":5000,"state_and_rent_rollback":true}}
+{"root_record_lifetime":{"data_bytes":160,"late_recreation_refused":true,"original_refunded_rent":1463040,"proof_deadline":124,"refund_payer":"A24iSv6PvmuXAfRMemqryL4dR7CE4qTQaEutcEReVsmz","token":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+test native_root_record_lifetime_refunds_original_payer_without_recreation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.49s
+

@@ -1,0 +1,179 @@
+{
+  "stages": [
+    {
+      "name": "build-mine",
+      "elapsed_seconds": 73.953,
+      "exit": 101
+    },
+    {
+      "name": "corrected-build-mine",
+      "elapsed_seconds": 7.465,
+      "exit": 0
+    },
+    {
+      "name": "corrected-generate-idl",
+      "elapsed_seconds": 3.307,
+      "exit": 0
+    },
+    {
+      "name": "corrected-strict",
+      "elapsed_seconds": 0.336,
+      "exit": 0
+    },
+    {
+      "name": "corrected-strip-mine",
+      "elapsed_seconds": 0.005,
+      "exit": 0
+    },
+    {
+      "name": "final-airdrop-client",
+      "elapsed_seconds": 5.05,
+      "exit": 0
+    },
+    {
+      "name": "final-binary-pins",
+      "elapsed_seconds": 0.005,
+      "exit": 0
+    },
+    {
+      "name": "final-build-mine",
+      "elapsed_seconds": 7.309,
+      "exit": 0
+    },
+    {
+      "name": "final-build-unchanged-miner",
+      "elapsed_seconds": 0.663,
+      "exit": 0
+    },
+    {
+      "name": "final-generate-idl",
+      "elapsed_seconds": 1.413,
+      "exit": 0
+    },
+    {
+      "name": "final-loader",
+      "elapsed_seconds": 1.225,
+      "exit": 0
+    },
+    {
+      "name": "final-native-client",
+      "elapsed_seconds": 11.818,
+      "exit": 0
+    },
+    {
+      "name": "final-native-lifecycle",
+      "elapsed_seconds": 49.15,
+      "exit": 0
+    },
+    {
+      "name": "final-node",
+      "elapsed_seconds": 0.577,
+      "exit": 1
+    },
+    {
+      "name": "final-root-balances",
+      "elapsed_seconds": 16.173,
+      "exit": 101
+    },
+    {
+      "name": "final-root",
+      "elapsed_seconds": 33.544,
+      "exit": 0
+    },
+    {
+      "name": "final-strict",
+      "elapsed_seconds": 0.335,
+      "exit": 0
+    },
+    {
+      "name": "final-strip-mine",
+      "elapsed_seconds": 0.007,
+      "exit": 0
+    },
+    {
+      "name": "final-token-gate",
+      "elapsed_seconds": 1.615,
+      "exit": 0
+    },
+    {
+      "name": "final-verifier",
+      "elapsed_seconds": 3.414,
+      "exit": 0
+    },
+    {
+      "name": "first-strict",
+      "elapsed_seconds": 0.295,
+      "exit": 1
+    },
+    {
+      "name": "qualified-node",
+      "elapsed_seconds": 4.991,
+      "exit": 0
+    },
+    {
+      "name": "root-controller-build",
+      "elapsed_seconds": 10.506,
+      "exit": 0
+    },
+    {
+      "name": "root-controller-strip",
+      "elapsed_seconds": 0.004,
+      "exit": 0
+    },
+    {
+      "name": "root-handler-events-and-routes",
+      "elapsed_seconds": 22.365,
+      "exit": 0
+    },
+    {
+      "name": "root-handler-first-actual",
+      "elapsed_seconds": 3.677,
+      "exit": 101
+    },
+    {
+      "name": "root-handler-funded",
+      "elapsed_seconds": 6.224,
+      "exit": 101
+    },
+    {
+      "name": "root-handler-negatives",
+      "elapsed_seconds": 23.112,
+      "exit": 0
+    },
+    {
+      "name": "root-handler-routes",
+      "elapsed_seconds": 22.055,
+      "exit": 0
+    },
+    {
+      "name": "root-missing-handler-red",
+      "elapsed_seconds": 2.509,
+      "exit": 101
+    },
+    {
+      "name": "root-missing-red",
+      "elapsed_seconds": 2.83,
+      "exit": 101
+    },
+    {
+      "name": "root-node-events",
+      "elapsed_seconds": 0.215,
+      "exit": 0
+    },
+    {
+      "name": "root-node",
+      "elapsed_seconds": 0.269,
+      "exit": 0
+    },
+    {
+      "name": "root-record-lifetime",
+      "elapsed_seconds": 1.515,
+      "exit": 0
+    }
+  ],
+  "retained_stage_seconds": 317.931,
+  "conservative_repeated_strict_debit_seconds": 60,
+  "charged_active_seconds": 377.931,
+  "bound": 900,
+  "reason": "Several successful corrected-strict captures reused one filename; no original failure overwritten. Add60seconds conservatively rather than claiming exact cumulative runtime."
+}

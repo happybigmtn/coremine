@@ -1,0 +1,16 @@
+
+running 1 test
+{"native_transaction":{"compute_units":19950,"fee_lamports":5000,"loaded_account_bytes":780422,"packet_bytes":874,"stage":"create_currency_v2","writable_accounts":["FJZkbPZdCYnJS6kNxKSHV3Kb1V6QgS1uXnJmXD2wURv","2bz1JyLo2TwpB21RzCaXeyYxZFNnSX6iidKgLcYWCXj4","Dak8prdyX6Ebz3YiU9MYk1txZ11i1DqbKsMtoiYGLmhZ","FbomdeLhQ4bn8a3Xgse9SMmoE8nm2S85Jn6BiEDsFJq4"]}}
+{"native_transaction":{"compute_units":6566,"fee_lamports":5000,"loaded_account_bytes":573652,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["FJZkbPZdCYnJS6kNxKSHV3Kb1V6QgS1uXnJmXD2wURv","BGo2J1wLueMv4eT45rsta9godRpnVrUxJQov1zeUCc47","FbomdeLhQ4bn8a3Xgse9SMmoE8nm2S85Jn6BiEDsFJq4"]}}
+{"native_transaction":{"compute_units":4451,"fee_lamports":5000,"loaded_account_bytes":573903,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["FJZkbPZdCYnJS6kNxKSHV3Kb1V6QgS1uXnJmXD2wURv","BGo2J1wLueMv4eT45rsta9godRpnVrUxJQov1zeUCc47","FbomdeLhQ4bn8a3Xgse9SMmoE8nm2S85Jn6BiEDsFJq4"]}}
+{"root_missing_handler":{"count":0,"error":"InstructionError(2, InvalidInstructionData)","root_exists":false}}
+{"proposed_depth24_one_shot":{"instruction_bytes":829,"program_execution_claim":false,"signed_packet_bytes":1403,"wire_limit":1232}}
+test native_root_missing_path_and_actual_signed_transport_baseline ... FAILED
+
+failures:
+
+failures:
+    native_root_missing_path_and_actual_signed_transport_baseline
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.20s
+

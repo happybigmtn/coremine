@@ -1,0 +1,8 @@
+client/root-v1.ts(22,114): error TS2322: Type 'Uint8Array<ArrayBufferLike>[]' is not assignable to type '(Uint8Array<ArrayBufferLike> & Uint8Array<ArrayBuffer>)[]'.
+  Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'Uint8Array<ArrayBufferLike> & Uint8Array<ArrayBuffer>'.
+    Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'Uint8Array<ArrayBuffer>'.
+      Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.
+        Type 'SharedArrayBuffer' is not assignable to type 'ArrayBuffer'.
+          Types of property '[Symbol.toStringTag]' are incompatible.
+            Type '"SharedArrayBuffer"' is not assignable to type '"ArrayBuffer"'.
+client/root-v1.ts(33,5): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
