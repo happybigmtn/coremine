@@ -110,10 +110,12 @@ export class NativeMiningClient {
       initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",recipientConsent:hex(this.precomputeConsent??new Uint8Array()),completedActions:[]}),
       decode:(text,binding)=>{
         const parsed:unknown=JSON.parse(text);
-        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1"
-          || !("recipientConsent" in parsed) || parsed.recipientConsent!==hex(this.precomputeConsent??new Uint8Array()))
+        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1")
           throw new Error("Paid-tip checkpoint kind differs; no legacy relabeling");
-        return decodeCheckpoint(text,binding);
+        const decoded=decodeCheckpoint(text,binding);
+        if(!("recipientConsent" in parsed) || parsed.recipientConsent!==hex(this.precomputeConsent??new Uint8Array()))
+          throw new Error("Paid-tip checkpoint authorization binding differs; no legacy relabeling");
+        return decoded;
       },
     }) : new CheckpointStore(options.directory);
   }
@@ -162,17 +164,19 @@ export class NativeMiningClient {
         if(options.signer.address!==options.recipient || !isMessagePartialSigner(options.signer))
           throw new Error("Positive native work requires recipient exact-terms message authorization before computation");
         try {
-          const signed=await options.signer.signMessages([createSignableMessage(digest)]);
+          const signed=await options.signer.signMessages([createSignableMessage(Uint8Array.from(digest))]);
           signature=signed[0]?.[options.recipient];
         }catch(error){
           throw error instanceof Error?error:new Error(`Recipient consent signing failed: ${String(error)}`);
         }
       }
       if(!signature)throw new Error("Recipient consent signature is missing");
-      assertIsSignatureBytes(signature);
-      if(!await verifySignature(await getPublicKeyFromAddress(options.recipient),signature,digest))
+      // Wallet-owned buffers never become verification inputs or stored state.
+      const verifiedSignature=Uint8Array.from(signature);
+      assertIsSignatureBytes(verifiedSignature);
+      if(!await verifySignature(await getPublicKeyFromAddress(options.recipient),verifiedSignature,digest))
         throw new Error("Invalid recipient consent for exact native domain and terms");
-      client.precomputeConsent=Uint8Array.from(signature);
+      client.precomputeConsent=verifiedSignature;
     }
     const immutable = Object.fromEntries(
       Object.entries(config).filter(
@@ -309,7 +313,8 @@ export class NativeMiningClient {
       const advanceError = idl.errors.find(
         (entry) => entry.name === "EpochAdvanceRequired",
       );
-      // The two compute-budget instructions precede the check at index 2.
+      // Two compute-budget instructions and optional consent/ATA preparation
+      // precede the check; only that exact index can permit a retry.
       // Only that exact unsigned-check refusal permits rebuilding a new probe.
       if (
         !(error instanceof SimulationRefused) ||
