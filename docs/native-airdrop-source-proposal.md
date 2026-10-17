@@ -1,11 +1,27 @@
-# Native airdrop v3 — source-only proposal
+# Native airdrop v3 — design and local validation
 
-Baseline: `5dcc806e2ec4f149d0238b71d124dd77ccf1ae7d`. This isolated branch
-contains local source authorship only. No formatter, compiler, IDL generator,
-tests, program/SVM execution, signing, network/RPC, real keys/funds or deployment
-has run for this proposal. Prior owned-local v2 results do not validate it.
-Original external/continuous worker/window refusal and held123/238/SERVER/211
-remain in force. Root owns Main and all remotes.
+## Current bounded status
+
+The original source proposal began at `5dcc806e2ec4f149d0238b71d124dd77ccf1ae7d`.
+Actual cached Anchor 2.0.0-rc.2/SBPF-v2 generation and compilation now pass at
+`e920424` / evidence `a0c41e2`, with both original affected Source/generation/DATA
+axes scoped CLEAR. The [offline compiler packet](../evidence/solana/airdrop-v3-offline-build/outcome.md)
+retains initial failures and actual generated interfaces.
+
+Owned-local validation at test Source `1dee114` / evidence `f66ed93` passes loader 1,
+airdrop handlers 10, client 4, native Kit 2, lifecycle 17, Gate 4 and verifier 5,
+with two original diagnostic ignores and strict TypeScript PASS. Its
+[local runtime packet](../evidence/solana/airdrop-v3-local-validation/outcome.md)
+records both-token depth-32/PDA/program/System/self/sponsored controls, actual
+signed packets/compute/rent and retained missing-Python fixture failures.
+Independent affected review of this latest local-runtime packet remains pending.
+These local results do not establish live windows, public deployment, shared supply
+or full native acceptance. Original external/continuous worker/window refusal and
+123/238/SERVER/211 holds remain; Root owns Main and all remotes.
+
+The following design and correction sections retain the original authoring history.
+Their source-only/no-execution statements describe those historical phases;
+current compilation and runtime status is the bounded result above.
 
 ## Required semantics and native representation
 
@@ -42,7 +58,8 @@ versioned PDA seeds. No current account is enlarged or reinterpreted.
 `create_currency_v3` composes the actual existing create-v2 handler by fixed typed
 self-CPI, then initializes the separate Gate root/configuration by authenticated
 currency-PDA CPI. The full transaction must roll back if either stage fails. This
-requires actual v2 CPI/borrow/depth validation; no compile success is claimed.
+required actual v2 CPI/borrow/depth validation in the original source phase;
+the later bounded compiler/handler results are linked above.
 The mint still uses the admitted `native-mint-v2` derivation and Token-program owner,
 with the original Gate supply PDA as authority.
 
@@ -59,7 +76,8 @@ Merkle proof, mint/recipient and reserve. It does not use a trusted offchain sig
 Like the EVM Token claim's readonly `currentEra()` query, it does not advance or
 mutate Mine epoch state. The original independent Spec source review cleared this token-issuance mapping
 without changing epoch progression; staged finalization uses the same readonly
-decision. The affected changes still need their original independent review axes.
+decision. The original affected Source axes subsequently cleared; review of the latest
+local-runtime results remains a separate requirement.
 
 ## Conservation and permanent storage
 
@@ -159,7 +177,7 @@ the next chunk. It does not run a worker or weaken finalized journaling/read fen
 New source tests exercise both-token depth32 completion with packet assertions,
 interrupted/idempotent resume, missing/reordered/altered chunks, bad bindings,
 current time/era, checked overflow/caps, authority refusal, buffer close/recreation
-and duplicate receipts. All are UNRUN source. The original source reports/failures
+and duplicate receipts. These were UNRUN source in that authoring phase. The original source reports/failures
 remain retained; required same-role affected reviews and actual future generation,
 compilation and handler execution still determine acceptance.
 
@@ -169,7 +187,7 @@ and the original loader/verifier tests, with canonical slots and retained failur
 these commands are deferred rather than newly authorized by this document.
 Full native/airdrop/live-window/shared-supply/public acceptance remains open.
 
-## Arbitrary native recipient correction (SOURCE ONLY)
+## Arbitrary native recipient correction (historical source-only phase)
 
 Original affected Spec review `SPEC-NATIVE-AIRDROP-002` identified that a writable
 beneficiary alias conflicts with typed mutable state and executable write demotion.
@@ -218,8 +236,9 @@ permanent duplicate refusal, and wrong-destination atomic rollback. Existing cap
 overflow, era, depth32, close/recreate and mining/airdrop assertions remain. The
 client source inspects the actual standard ATA builder's readonly-owner metadata.
 Rust fixtures build the same public ATA CreateIdempotent layout from the pinned
-interface source, then send the atomic pair in the owned test bank. No authored
-new test or prior v3 test has run; original v2 results do not validate this change.
+interface source, then send the atomic pair in the owned test bank. At that authoring boundary, no new test or prior v3 test had run. Subsequent
+v3 results are linked in Current bounded status; original v2 evidence alone does
+not validate v3.
 
 Pinned local sources inspected: Anchor2rc2 derive/readonly handle rules,
 anchor-spl2rc2 TokenAccount owner accessor and ATA CPI helper, the cached Kit Token

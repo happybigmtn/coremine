@@ -1,16 +1,18 @@
 # Coremine
 
-This branch adds an uncompiled [native airdrop v3 source proposal](docs/native-airdrop-source-proposal.md).
-Its source includes role-free arbitrary-recipient claims, atomic ATA/claim bundles
-and depth-preserving staged proofs.
-New instructions, tests and client builders have not run. Generated interfaces
-and all earlier v2 results remain at their sealed baseline; they do not validate v3.
+The [native airdrop v3 design](docs/native-airdrop-source-proposal.md) has actual
+cached Anchor v2 generation/compilation and owned-local SVM results. Both Token
+programs pass staged depth-32 proofs, exact PDA/program recipients, atomic ATA
+claims, duplicate prevention and conservation controls. The original affected
+Source/generation reviews are scoped CLEAR; independent review of the latest
+local-runtime packet remains pending. See the [offline build](evidence/solana/airdrop-v3-offline-build/outcome.md)
+and [local validation](evidence/solana/airdrop-v3-local-validation/outcome.md).
 
-This branch contains a [mint initialization v2 proposal](docs/native-mint-pda-source-proposal.md).
-Pinned offline compilation and actual IDL generation pass. Owned local SVM checks
-cover both Token programs, strict loader policy, full proofs and legacy stored-mint
-continuation. Independent affected reviews and full native/release qualification
-remain open; these checks establish neither live timing nor public deployability.
+The [mint initialization v2](docs/native-mint-pda-source-proposal.md) and independent
+[token supply gate](docs/native-token-gate.md) have scoped independent reviews and
+owned-local lifecycle/client results, including legacy stored-mint continuation.
+These bounded results establish neither live timing nor public deployability;
+full native and shared-supply requirements remain open.
 
 Coremine extracts the core-time mining contracts, native miner, reference model
 and test vectors from PRRP. Mining rewards require a verifiable delay computation;
@@ -70,7 +72,8 @@ and verifies the exact supply and recipient balance increases after the mint CPI
 The independent [token supply gate](docs/native-token-gate.md) now
 owns new native mint authority and snapshots the emission parameters separately
 from the mine. Its genuine local lifecycle/client integration passes affected
-controls; independent review remains pending.
+controls with scoped independent Source/DATA reviews. Full native/release
+qualification remains separate.
 Native seed fixing is idempotent, including seeded older epochs. Unseeded epochs
 can be replaced early when the canonical retained block history has expired their
 starting hash; elapsed slots alone do not establish that condition.
