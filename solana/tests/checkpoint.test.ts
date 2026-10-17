@@ -60,6 +60,38 @@ test("checkpoint refuses a symlink without reading or altering its target", asyn
   }
 });
 
+test("durable read fence accepts canonical u64 slots and rejects lossy values", () => {
+  for (const slot of ["0", "18446744073709551615"]) {
+    assert.equal(
+      decodeCheckpoint(
+        JSON.stringify({
+          version: 1,
+          binding: "fence",
+          completedActions: [],
+          minimumContextSlot: slot,
+        }),
+        "fence",
+      ).minimumContextSlot,
+      slot,
+    );
+  }
+  for (const slot of [1, 1.5, true, "01", "-1", "18446744073709551616"]) {
+    assert.throws(
+      () =>
+        decodeCheckpoint(
+          JSON.stringify({
+            version: 1,
+            binding: "fence",
+            completedActions: [],
+            minimumContextSlot: slot,
+          }),
+          "fence",
+        ),
+      /read fence/,
+    );
+  }
+});
+
 test("kernel lock excludes another worker and permits a subsequent acquisition", async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-client-lock-"));
   try {

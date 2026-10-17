@@ -31,6 +31,8 @@ import type { Solana } from "../idl/coremine.js";
 import { NativeMiningClient, PROGRAM } from "../client/native-client.js";
 
 const pending = new Map<string, (value: unknown) => void>();
+let staleReadFence: bigint | undefined;
+let broadcasts = 0;
 let nextId = 1;
 const input = createInterface({ input: process.stdin });
 input.on("line", (line) => {
@@ -67,6 +69,24 @@ const transport: RpcTransport = async <TResponse>({
   payload,
 }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
   const p = payload as { method: string; params: Array<unknown>; id: string };
+  if (p.method === "sendTransaction") broadcasts += 1;
+  if (p.method === "getAccountInfo" && staleReadFence !== undefined) {
+    const config = p.params[1] as { minContextSlot?: bigint };
+    assert.ok(
+      BigInt(config.minContextSlot ?? 0) >= staleReadFence,
+      "restarted worker must fence lagging pool account reads",
+    );
+    staleReadFence = undefined;
+    return {
+      jsonrpc: "2.0",
+      id: p.id,
+      error: {
+        code: -32016,
+        message:
+          "Minimum context slot has not been reached: controlled lagging pool member",
+      },
+    } as TResponse;
+  }
   const result = await request(p.method, p.params);
   return { jsonrpc: "2.0", id: p.id, result } as TResponse;
 };
@@ -220,6 +240,21 @@ if (phase === "upload") {
   await request("testWarp", [epoch.commitDeadline]);
 }
 if (phase === "uncertain-submit") await request("testDropNextSendResponse");
+if (phase === "verify-resume") {
+  const saved = JSON.parse(
+    await readFile(join(journeyDirectory, "journey.json"), "utf8"),
+  ) as { minimumContextSlot?: string };
+  assert.ok(BigInt(saved.minimumContextSlot ?? "0") > 0n);
+  staleReadFence = BigInt(saved.minimumContextSlot!);
+  const before = broadcasts;
+  await assert.rejects(client.tick(), /Minimum context slot/);
+  assert.equal(staleReadFence, undefined);
+  assert.equal(
+    broadcasts,
+    before,
+    "lagging state cannot trigger another signed append",
+  );
+}
 if (phase === "collect") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.proofDeadline]);

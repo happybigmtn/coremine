@@ -138,21 +138,29 @@ export class NativeMiningClient {
   }
   private async currency(): Promise<Currency> {
     return (
-      await this.program.account.nativeCurrency.fetch(this.options.currency, {
-        commitment: "confirmed",
-      })
+      await this.program.account.nativeCurrency.fetch(
+        this.options.currency,
+        this.readOptions(),
+      )
     ).data;
   }
   private async epoch(): Promise<Epoch> {
     return (
-      await this.program.account.nativeEpoch.fetch(this.options.epoch, {
-        commitment: "confirmed",
-      })
+      await this.program.account.nativeEpoch.fetch(
+        this.options.epoch,
+        this.readOptions(),
+      )
     ).data;
   }
   private state(): JourneyCheckpoint {
     if (!this.checkpoint) throw new Error("Client not initialized");
     return this.checkpoint;
+  }
+  private readOptions(commitment: "confirmed" | "finalized" = "confirmed") {
+    return {
+      commitment,
+      minContextSlot: BigInt(this.checkpoint?.minimumContextSlot ?? "0"),
+    };
   }
   private async pda(
     label: string,
@@ -200,10 +208,12 @@ export class NativeMiningClient {
     // transport must not be disguised as two independent providers by callers.
     const slots = await Promise.all(
       this.options.boundaryRpcs.map((r) =>
-        r.rpc.getSlot({ commitment: "finalized" }).send(),
+        r.rpc.getSlot(this.readOptions("finalized")).send(),
       ),
     );
-    const slot = slots[0] < slots[1] ? slots[0] : slots[1];
+    const observedSlot = slots[0] < slots[1] ? slots[0] : slots[1];
+    const fence = BigInt(this.state().minimumContextSlot ?? "0");
+    const slot = observedSlot > fence ? observedSlot : fence;
     for (const provider of this.options.boundaryRpcs) {
       const rpc = provider.rpc;
       if ((await rpc.getGenesisHash().send()) !== this.genesis)
@@ -267,9 +277,10 @@ export class NativeMiningClient {
         this.options.maximumPriorityMicroLamports,
       );
       const epoch = await this.epoch();
-      const clock = await fetchSysvarClock(this.options.rpc, {
-        commitment: "confirmed",
-      });
+      const clock = await fetchSysvarClock(
+        this.options.rpc,
+        this.readOptions(),
+      );
       const action = state.pending.action;
       const proofAction =
         action === "begin" ||
@@ -287,9 +298,7 @@ export class NativeMiningClient {
     }
     const config = await this.currency(),
       epoch = await this.epoch();
-    const clock = await fetchSysvarClock(this.options.rpc, {
-      commitment: "confirmed",
-    });
+    const clock = await fetchSysvarClock(this.options.rpc, this.readOptions());
     const claim = await this.pda(
       "native-claim",
       addrBytes(this.options.epoch),
@@ -297,15 +306,23 @@ export class NativeMiningClient {
     );
     const existingClaim = await this.program.account.nativeClaim.fetchNullable(
       claim,
-      { commitment: "confirmed" },
+      this.readOptions(),
     );
     if (existingClaim.exists && existingClaim.data.collected === 1n) {
-      const finalClaim = await this.program.account.nativeClaim.fetchNullable(
-        claim,
-        { commitment: "finalized" },
-      );
+      const finalClaimRead =
+        await this.program.account.nativeClaim.fetchNullableAndContext(
+          claim,
+          this.readOptions("finalized"),
+        );
+      const finalClaim = finalClaimRead.account;
       if (!finalClaim.exists || finalClaim.data.collected !== 1n)
         return "pending";
+      const previous = BigInt(state.minimumContextSlot ?? "0");
+      state.minimumContextSlot = (
+        finalClaimRead.context.slot > previous
+          ? finalClaimRead.context.slot
+          : previous
+      ).toString();
       state.collected = true;
       await this.store.save(state);
     }
@@ -323,7 +340,7 @@ export class NativeMiningClient {
       const progress =
         await this.program.account.nativeVerification.fetchNullable(
           verification,
-          { commitment: "confirmed" },
+          this.readOptions(),
         );
       if (progress.exists)
         return this.submit(
@@ -346,7 +363,7 @@ export class NativeMiningClient {
       );
       const registered =
         await this.program.account.nativeCommitment.fetchNullable(commitment, {
-          commitment: "confirmed",
+          ...this.readOptions(),
         });
       if (registered.exists)
         return this.submit(
@@ -362,7 +379,7 @@ export class NativeMiningClient {
       const mintAccount = await this.options.rpc
         .getAccountInfo(config.mint, {
           encoding: "base64",
-          commitment: "confirmed",
+          ...this.readOptions(),
         })
         .send();
       if (!mintAccount.value)
@@ -419,7 +436,7 @@ export class NativeMiningClient {
     );
     const existingCommit =
       await this.program.account.nativeCommitment.fetchNullable(commitment, {
-        commitment: "confirmed",
+        ...this.readOptions(),
       });
     if (!existingCommit.exists) {
       if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
@@ -506,7 +523,7 @@ export class NativeMiningClient {
     );
     const current = await this.program.account.nativeVerification.fetchNullable(
       verification,
-      { commitment: "confirmed" },
+      this.readOptions(),
     );
     if (!current.exists)
       return this.submit(

@@ -95,6 +95,9 @@ fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
                     json!(solana_keccak_hasher::Hash::new_from_array([7; 32]).to_string())
                 }
                 "getSlot" | "getBlockHeight" => json!(clock.slot),
+                "getEpochInfo" => {
+                    json!({"absoluteSlot":clock.slot,"blockHeight":clock.slot,"epoch":0,"slotIndex":clock.slot,"slotsInEpoch":432000,"transactionCount":committed})
+                }
                 "getLatestBlockhash" => {
                     json!({"context":{"slot":clock.slot},"value":{"blockhash":svm.latest_blockhash().to_string(),"lastValidBlockHeight":10000}})
                 }

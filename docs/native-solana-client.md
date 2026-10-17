@@ -81,6 +81,11 @@ fork rollback; only finalized success completes an action. A replacement is not
 signed until the old lifetime has expired at finalized block height. The caller
 then rereads state before choosing the next checked sequence or action. Finalized
 failures are retained in the checkpoint.
+Both finalized-success receipts and finalized expiry observations persist a
+monotonic slot fence with the journal update. Account and Clock reads request
+`minContextSlot` at that durable fence, including after restart, so a lagging RPC
+pool member must catch up or refuse before a replacement upload can be prepared.
+Expiry height and slot come from one finalized `getEpochInfo` bank observation.
 
 Every instruction is simulated with unsigned wire bytes and signature verification
 disabled, so the simulation endpoint receives no broadcastable authorization.

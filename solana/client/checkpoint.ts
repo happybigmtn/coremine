@@ -25,6 +25,7 @@ export interface JourneyCheckpoint {
   failure?: string;
   completedActions: Array<string>;
   collected?: boolean;
+  minimumContextSlot?: string;
 }
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -70,6 +71,13 @@ export function decodeCheckpoint(
   }
   if (parsed.collected !== undefined && typeof parsed.collected !== "boolean")
     throw new Error("Invalid collected marker");
+  if (
+    parsed.minimumContextSlot !== undefined &&
+    (typeof parsed.minimumContextSlot !== "string" ||
+      !/^(0|[1-9][0-9]*)$/.test(parsed.minimumContextSlot) ||
+      BigInt(parsed.minimumContextSlot) > (1n << 64n) - 1n)
+  )
+    throw new Error("Invalid finalized read fence");
   return parsed as unknown as JourneyCheckpoint;
 }
 

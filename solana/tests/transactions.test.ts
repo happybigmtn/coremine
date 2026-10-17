@@ -112,6 +112,7 @@ async function recoveryFixture() {
   const control = {
     status: null as unknown,
     height: 99,
+    slot: 200,
     simulationError: null as unknown,
     probes: new Array<{ wire: string; sigVerify: boolean }>(),
     sent: new Array<string>(),
@@ -159,6 +160,16 @@ async function recoveryFixture() {
         break;
       case "getBlockHeight":
         result = control.height;
+        break;
+      case "getEpochInfo":
+        result = {
+          absoluteSlot: control.slot,
+          blockHeight: control.height,
+          epoch: 0,
+          slotIndex: control.slot,
+          slotsInEpoch: 1000,
+          transactionCount: 1,
+        };
         break;
       case "sendTransaction": {
         // A broadcast must already have its exact wire fsynced in the journal.
@@ -258,6 +269,11 @@ test("confirmed upload rollback retains the same journaled wire until finalized"
     assert.equal(await fixture.transactions.reconcile(), "finalized");
     assert.equal(fixture.state.pending, undefined);
     assert.deepEqual(fixture.state.completedActions, ["upload-0"]);
+    assert.equal(fixture.state.minimumContextSlot, "2");
+    assert.equal(
+      (await fixture.store.load(fixture.state.binding)).minimumContextSlot,
+      "2",
+    );
     assert.deepEqual(
       (await fixture.store.load(fixture.state.binding)).completedActions,
       ["upload-0"],
@@ -287,8 +303,36 @@ test("provisional failure is not terminal and live signatures expire only beyond
     fixture.control.height = 101;
     assert.equal(await fixture.transactions.reconcile(false), "expired");
     assert.equal(fixture.state.pending, undefined);
+    assert.equal(fixture.state.minimumContextSlot, "200");
+    assert.equal(
+      (await fixture.store.load(fixture.state.binding)).minimumContextSlot,
+      "200",
+    );
     assert.deepEqual(fixture.state.completedActions, []);
     assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("finalized read fences never regress on older receipts or expiry banks", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    fixture.state.minimumContextSlot = "300";
+    await fixture.transactions.submit("upload", upload);
+    fixture.control.status = {
+      slot: 250,
+      confirmations: null,
+      err: null,
+      confirmationStatus: "finalized",
+    };
+    assert.equal(await fixture.transactions.reconcile(), "finalized");
+    assert.equal(fixture.state.minimumContextSlot, "300");
+    fixture.control.status = null;
+    await fixture.transactions.submit("upload-next", upload);
+    fixture.control.height = 101;
+    assert.equal(await fixture.transactions.reconcile(false), "expired");
+    assert.equal(fixture.state.minimumContextSlot, "300");
   } finally {
     await fixture.dispose();
   }

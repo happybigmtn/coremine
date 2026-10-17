@@ -34,6 +34,12 @@ export class DurableTransactions {
     if (maximumPriorityMicroLamports < 0n)
       throw new Error("Priority fee cap must be nonnegative");
   }
+  private retainReadFence(slot: bigint): void {
+    const previous = BigInt(this.state.minimumContextSlot ?? "0");
+    this.state.minimumContextSlot = (
+      slot > previous ? slot : previous
+    ).toString();
+  }
   async reconcile(mayResend = true): Promise<SubmissionResult> {
     const pending = this.state.pending;
     if (!pending) return "finalized";
@@ -53,17 +59,24 @@ export class DurableTransactions {
       );
     }
     if (observed?.confirmationStatus === "finalized") {
+      this.retainReadFence(observed.slot);
       this.state.completedActions.push(pending.action);
       delete this.state.pending;
       await this.store.save(this.state);
       return "finalized";
     }
-    const finalizedHeight = await this.rpc
-      .getBlockHeight({ commitment: "finalized" })
+    // One finalized bank supplies both the expiry height and its read fence;
+    // separate RPC-pool observations need not refer to the same bank.
+    const finalizedBank = await this.rpc
+      .getEpochInfo({
+        commitment: "finalized",
+        minContextSlot: BigInt(this.state.minimumContextSlot ?? "0"),
+      })
       .send();
-    if (finalizedHeight > BigInt(pending.lastValidBlockHeight)) {
+    if (finalizedBank.blockHeight > BigInt(pending.lastValidBlockHeight)) {
       // No replacement before the old signature is outside its finalized
       // lifetime. The caller must reread authoritative account state next.
+      this.retainReadFence(finalizedBank.absoluteSlot);
       delete this.state.pending;
       await this.store.save(this.state);
       return "expired";
@@ -94,7 +107,12 @@ export class DurableTransactions {
   ): Promise<SubmissionResult> {
     if (this.state.pending) return this.reconcile();
     const blockhash = (
-      await this.rpc.getLatestBlockhash({ commitment: "confirmed" }).send()
+      await this.rpc
+        .getLatestBlockhash({
+          commitment: "confirmed",
+          minContextSlot: BigInt(this.state.minimumContextSlot ?? "0"),
+        })
+        .send()
     ).value;
     const writable = [
       this.signer.address,
@@ -139,6 +157,7 @@ export class DurableTransactions {
       .simulateTransaction(getBase64EncodedWireTransaction(probe), {
         encoding: "base64",
         commitment: "confirmed",
+        minContextSlot: BigInt(this.state.minimumContextSlot ?? "0"),
         sigVerify: false,
       })
       .send();
