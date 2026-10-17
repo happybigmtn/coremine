@@ -767,7 +767,14 @@ fn native_token_lifecycle(token_program: Address) {
     svm.expire_blockhash();
     let wrong_transaction = transaction(&svm, &founder, None, wrong_collection);
     let failure = svm.send_transaction(wrong_transaction).unwrap_err();
-    assert!(format!("{:?}", failure.err).contains("IllegalOwner"));
+    assert!(
+        format!("{:?}", failure.err).contains("IncorrectProgramId"),
+        "{failure:?}"
+    );
+    println!(
+        "{}",
+        json!({"wrong_token_program_refused":{"mint_program":token_program.to_string(),"supplied_program":wrong_program.to_string(),"error":format!("{:?}",failure.err),"compute_units":failure.meta.compute_units_consumed}})
+    );
     assert_eq!(
         state::<solana::NativeClaim>(&svm, claim_address(epoch, a.recipient)).collected,
         0

@@ -9,7 +9,16 @@
   "instructions": [
     {
       "name": "admit_native_proof",
-      "discriminator": [164, 20, 128, 240, 99, 33, 68, 144],
+      "discriminator": [
+        164,
+        20,
+        128,
+        240,
+        99,
+        33,
+        68,
+        144
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -42,7 +51,16 @@
     },
     {
       "name": "advance_native_proof",
-      "discriminator": [45, 199, 167, 116, 142, 116, 227, 244],
+      "discriminator": [
+        45,
+        199,
+        167,
+        116,
+        142,
+        116,
+        227,
+        244
+      ],
       "accounts": [
         {
           "name": "currency"
@@ -64,7 +82,16 @@
     },
     {
       "name": "begin_native_proof",
-      "discriminator": [161, 140, 205, 236, 41, 235, 213, 202],
+      "discriminator": [
+        161,
+        140,
+        205,
+        236,
+        41,
+        235,
+        213,
+        202
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -85,7 +112,18 @@
               {
                 "kind": "const",
                 "value": [
-                  110, 97, 116, 105, 118, 101, 45, 112, 114, 111, 111, 102
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  114,
+                  111,
+                  111,
+                  102
                 ]
               },
               {
@@ -116,7 +154,10 @@
         {
           "name": "transcript",
           "type": {
-            "array": ["u8", 32]
+            "array": [
+              "u8",
+              32
+            ]
           }
         },
         {
@@ -131,7 +172,16 @@
     },
     {
       "name": "close_native_claim",
-      "discriminator": [45, 185, 131, 54, 148, 99, 182, 34],
+      "discriminator": [
+        45,
+        185,
+        131,
+        54,
+        148,
+        99,
+        182,
+        34
+      ],
       "accounts": [
         {
           "name": "claim",
@@ -150,7 +200,16 @@
     },
     {
       "name": "close_native_commitment",
-      "discriminator": [254, 222, 82, 146, 128, 190, 101, 28],
+      "discriminator": [
+        254,
+        222,
+        82,
+        146,
+        128,
+        190,
+        101,
+        28
+      ],
       "accounts": [
         {
           "name": "commitment",
@@ -169,7 +228,16 @@
     },
     {
       "name": "close_native_epoch",
-      "discriminator": [54, 173, 231, 31, 111, 137, 54, 143],
+      "discriminator": [
+        54,
+        173,
+        231,
+        31,
+        111,
+        137,
+        54,
+        143
+      ],
       "accounts": [
         {
           "name": "currency"
@@ -191,7 +259,16 @@
     },
     {
       "name": "close_native_proof",
-      "discriminator": [186, 228, 221, 240, 99, 18, 181, 65],
+      "discriminator": [
+        186,
+        228,
+        221,
+        240,
+        99,
+        18,
+        181,
+        65
+      ],
       "accounts": [
         {
           "name": "verification",
@@ -208,7 +285,16 @@
     },
     {
       "name": "collect_native_claim",
-      "discriminator": [219, 144, 208, 143, 98, 110, 34, 9],
+      "discriminator": [
+        219,
+        144,
+        208,
+        143,
+        98,
+        110,
+        34,
+        9
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -230,7 +316,9 @@
         {
           "name": "mint",
           "writable": true,
-          "relations": ["currency"]
+          "relations": [
+            "currency"
+          ]
         },
         {
           "name": "recipient",
@@ -238,7 +326,9 @@
             "CHECK: full32-byte immutable claim recipient determines the token owner."
           ],
           "writable": true,
-          "relations": ["claim"]
+          "relations": [
+            "claim"
+          ]
         },
         {
           "name": "destination",
@@ -260,7 +350,16 @@
     },
     {
       "name": "create_currency",
-      "discriminator": [148, 249, 90, 34, 172, 92, 48, 196],
+      "discriminator": [
+        148,
+        249,
+        90,
+        34,
+        172,
+        92,
+        48,
+        196
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -297,7 +396,16 @@
     },
     {
       "name": "fix_seed",
-      "discriminator": [164, 58, 15, 44, 251, 238, 136, 207],
+      "discriminator": [
+        164,
+        58,
+        15,
+        44,
+        251,
+        238,
+        136,
+        207
+      ],
       "accounts": [
         {
           "name": "currency",
@@ -319,7 +427,16 @@
     },
     {
       "name": "initialize_verification",
-      "discriminator": [128, 22, 164, 95, 180, 128, 48, 21],
+      "discriminator": [
+        128,
+        22,
+        164,
+        95,
+        180,
+        128,
+        48,
+        21
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -334,7 +451,18 @@
               {
                 "kind": "const",
                 "value": [
-                  118, 101, 114, 105, 102, 105, 99, 97, 116, 105, 111, 110
+                  118,
+                  101,
+                  114,
+                  105,
+                  102,
+                  105,
+                  99,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
                 ]
               },
               {
@@ -357,19 +485,33 @@
         {
           "name": "transcript",
           "type": {
-            "array": ["u8", 32]
+            "array": [
+              "u8",
+              32
+            ]
           }
         }
       ]
     },
     {
       "name": "measure_modexp",
-      "discriminator": [18, 53, 2, 227, 147, 227, 49, 107],
+      "discriminator": [
+        18,
+        53,
+        2,
+        227,
+        147,
+        227,
+        49,
+        107
+      ],
       "accounts": [
         {
           "name": "authority",
           "signer": true,
-          "relations": ["verification"]
+          "relations": [
+            "verification"
+          ]
         },
         {
           "name": "verification",
@@ -380,7 +522,16 @@
     },
     {
       "name": "record_commitment",
-      "discriminator": [73, 240, 201, 91, 242, 96, 145, 38],
+      "discriminator": [
+        73,
+        240,
+        201,
+        91,
+        242,
+        96,
+        145,
+        38
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -402,7 +553,19 @@
               {
                 "kind": "const",
                 "value": [
-                  110, 97, 116, 105, 118, 101, 45, 99, 111, 109, 109, 105, 116
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  116
                 ]
               },
               {
@@ -425,19 +588,33 @@
         {
           "name": "value",
           "type": {
-            "array": ["u8", 32]
+            "array": [
+              "u8",
+              32
+            ]
           }
         }
       ]
     },
     {
       "name": "software_multiply",
-      "discriminator": [34, 31, 53, 192, 129, 198, 192, 146],
+      "discriminator": [
+        34,
+        31,
+        53,
+        192,
+        129,
+        198,
+        192,
+        146
+      ],
       "accounts": [
         {
           "name": "authority",
           "signer": true,
-          "relations": ["verification"]
+          "relations": [
+            "verification"
+          ]
         },
         {
           "name": "verification",
@@ -453,12 +630,23 @@
     },
     {
       "name": "software_prime",
-      "discriminator": [113, 141, 110, 214, 78, 56, 110, 180],
+      "discriminator": [
+        113,
+        141,
+        110,
+        214,
+        78,
+        56,
+        110,
+        180
+      ],
       "accounts": [
         {
           "name": "authority",
           "signer": true,
-          "relations": ["verification"]
+          "relations": [
+            "verification"
+          ]
         },
         {
           "name": "verification",
@@ -474,7 +662,16 @@
     },
     {
       "name": "start_epoch",
-      "discriminator": [204, 248, 232, 82, 251, 45, 164, 113],
+      "discriminator": [
+        204,
+        248,
+        232,
+        82,
+        251,
+        45,
+        164,
+        113
+      ],
       "accounts": [
         {
           "name": "payer",
@@ -493,7 +690,18 @@
               {
                 "kind": "const",
                 "value": [
-                  110, 97, 116, 105, 118, 101, 45, 101, 112, 111, 99, 104
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  101,
+                  112,
+                  111,
+                  99,
+                  104
                 ]
               },
               {
@@ -529,12 +737,23 @@
     },
     {
       "name": "verify_software_chunk",
-      "discriminator": [25, 195, 53, 197, 93, 217, 192, 207],
+      "discriminator": [
+        25,
+        195,
+        53,
+        197,
+        93,
+        217,
+        192,
+        207
+      ],
       "accounts": [
         {
           "name": "authority",
           "signer": true,
-          "relations": ["verification"]
+          "relations": [
+            "verification"
+          ]
         },
         {
           "name": "verification",
@@ -545,7 +764,16 @@
     },
     {
       "name": "write_native_proof",
-      "discriminator": [109, 249, 113, 65, 128, 26, 224, 117],
+      "discriminator": [
+        109,
+        249,
+        113,
+        65,
+        128,
+        26,
+        224,
+        117
+      ],
       "accounts": [
         {
           "name": "authority",
@@ -568,12 +796,23 @@
     },
     {
       "name": "write_verification",
-      "discriminator": [216, 155, 20, 82, 122, 71, 46, 233],
+      "discriminator": [
+        216,
+        155,
+        20,
+        82,
+        122,
+        71,
+        46,
+        233
+      ],
       "accounts": [
         {
           "name": "authority",
           "signer": true,
-          "relations": ["verification"]
+          "relations": [
+            "verification"
+          ]
         },
         {
           "name": "verification",
@@ -593,27 +832,81 @@
   "accounts": [
     {
       "name": "NativeClaim",
-      "discriminator": [159, 187, 221, 14, 133, 21, 106, 141]
+      "discriminator": [
+        159,
+        187,
+        221,
+        14,
+        133,
+        21,
+        106,
+        141
+      ]
     },
     {
       "name": "NativeCommitment",
-      "discriminator": [106, 95, 182, 97, 198, 191, 5, 150]
+      "discriminator": [
+        106,
+        95,
+        182,
+        97,
+        198,
+        191,
+        5,
+        150
+      ]
     },
     {
       "name": "NativeCurrency",
-      "discriminator": [241, 28, 71, 137, 34, 232, 241, 183]
+      "discriminator": [
+        241,
+        28,
+        71,
+        137,
+        34,
+        232,
+        241,
+        183
+      ]
     },
     {
       "name": "NativeEpoch",
-      "discriminator": [152, 218, 111, 225, 190, 138, 146, 121]
+      "discriminator": [
+        152,
+        218,
+        111,
+        225,
+        190,
+        138,
+        146,
+        121
+      ]
     },
     {
       "name": "NativeVerification",
-      "discriminator": [187, 233, 214, 72, 176, 107, 68, 244]
+      "discriminator": [
+        187,
+        233,
+        214,
+        72,
+        176,
+        107,
+        68,
+        244
+      ]
     },
     {
       "name": "Verification",
-      "discriminator": [230, 33, 140, 88, 132, 240, 116, 178]
+      "discriminator": [
+        230,
+        33,
+        140,
+        88,
+        132,
+        240,
+        116,
+        178
+      ]
     }
   ],
   "errors": [
@@ -695,31 +988,46 @@
           {
             "name": "identity",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "genesis",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "name",
             "type": {
-              "array": ["u8", 64]
+              "array": [
+                "u8",
+                64
+              ]
             }
           },
           {
             "name": "symbol",
             "type": {
-              "array": ["u8", 16]
+              "array": [
+                "u8",
+                16
+              ]
             }
           },
           {
             "name": "modulus",
             "type": {
-              "array": ["u8", 256]
+              "array": [
+                "u8",
+                256
+              ]
             }
           },
           {
@@ -801,7 +1109,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 7]
+              "array": [
+                "u8",
+                7
+              ]
             }
           }
         ]
@@ -823,7 +1134,10 @@
           {
             "name": "value",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -845,7 +1159,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 7]
+              "array": [
+                "u8",
+                7
+              ]
             }
           }
         ]
@@ -867,13 +1184,19 @@
           {
             "name": "identity",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "genesis",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -883,19 +1206,28 @@
           {
             "name": "name",
             "type": {
-              "array": ["u8", 64]
+              "array": [
+                "u8",
+                64
+              ]
             }
           },
           {
             "name": "symbol",
             "type": {
-              "array": ["u8", 16]
+              "array": [
+                "u8",
+                16
+              ]
             }
           },
           {
             "name": "modulus",
             "type": {
-              "array": ["u8", 256]
+              "array": [
+                "u8",
+                256
+              ]
             }
           },
           {
@@ -957,7 +1289,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 6]
+              "array": [
+                "u8",
+                6
+              ]
             }
           }
         ]
@@ -1015,25 +1350,37 @@
           {
             "name": "seed",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "digest",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "previous_seed",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
             "name": "previous_digest",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -1043,7 +1390,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 7]
+              "array": [
+                "u8",
+                7
+              ]
             }
           }
         ]
@@ -1081,7 +1431,10 @@
           {
             "name": "seed",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -1111,7 +1464,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 5]
+              "array": [
+                "u8",
+                5
+              ]
             }
           }
         ]
@@ -1141,19 +1497,28 @@
           {
             "name": "data",
             "type": {
-              "array": ["u8", 1168]
+              "array": [
+                "u8",
+                1168
+              ]
             }
           },
           {
             "name": "software_result",
             "type": {
-              "array": ["u8", 256]
+              "array": [
+                "u8",
+                256
+              ]
             }
           },
           {
             "name": "transcript",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           },
           {
@@ -1163,7 +1528,10 @@
           {
             "name": "padding",
             "type": {
-              "array": ["u8", 7]
+              "array": [
+                "u8",
+                7
+              ]
             }
           },
           {
@@ -1181,19 +1549,28 @@
           {
             "name": "accumulator",
             "type": {
-              "array": ["u8", 256]
+              "array": [
+                "u8",
+                256
+              ]
             }
           },
           {
             "name": "first_power",
             "type": {
-              "array": ["u8", 256]
+              "array": [
+                "u8",
+                256
+              ]
             }
           },
           {
             "name": "residual",
             "type": {
-              "array": ["u8", 32]
+              "array": [
+                "u8",
+                32
+              ]
             }
           }
         ]
