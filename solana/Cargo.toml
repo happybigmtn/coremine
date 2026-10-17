@@ -2,6 +2,8 @@
 members = [
     "programs/*"
 ]
+# Adversarial alternate programs keep standalone build graphs and are not release members.
+exclude = ["test-programs/advance-proxy", "test-programs/faulty-mine"]
 resolver = "2"
 
 [workspace.package]

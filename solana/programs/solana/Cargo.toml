@@ -19,6 +19,8 @@ idl-build = []
 profile = ["anchor-v2-testing/profile"]
 
 [dependencies]
+# The token gate owns mint authority and independently caps cumulative issuance.
+coremine-token-gate = { path = "../token-gate", features = ["cpi"] }
 anchor-spl = "=2.0.0-rc.2"
 crypto-bigint = { version = "=0.7.5", default-features = false }
 # Once anchor-lang is published to crates.io, swap to: anchor-lang = "2.0.0-rc.2"
@@ -30,6 +32,8 @@ solana-keccak-hasher = "=3.1.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+# A deliberately broken mine in a separate SVM bank tests token-side defenses.
+coremine-faulty-mine = { path = "../../test-programs/faulty-mine", features = ["cpi"] }
 # Preserve actual JSON-RPC transaction error shapes in the SVM transport, not Debug strings.
 solana-transaction-error = { version = "=3.4.0", features = ["serde"] }
 base64 = "=0.22.1"

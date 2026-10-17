@@ -1,0 +1,26 @@
+[package]
+name = "coremine-token-gate"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+idl-build = []
+
+[dependencies]
+# The gate must use the same admitted v2 account/CPI ABI as the native mine.
+anchor-lang = "=2.0.0-rc.2"
+anchor-spl = "=2.0.0-rc.2"
+# Schema derives must share the native instruction wire format.
+wincode = { version = "0.6", features = ["derive"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
