@@ -17,7 +17,7 @@ in `docs/specs/prrp/token-and-mining.md`.
 | --- | --- |
 | Immutable constructor root/reserve | Atomic new-currency `create_currency_v3` creates the existing v2 currency/supply/mint, then a new Gate `NativeAirdropV3` PDA. Root has no setter or close instruction. |
 | Opens at earliest start; closes on the first seeded epoch of era2 | The Mine readonly forwarder checks time and `seeded_count <= era_length`; Gate independently checks earliest start. No elapsed-time substitute closes the airdrop. |
-| Anyone may relay; pay exactly the listed recipient | Payer signs and pays ATA/receipt rent. The leaf binds recipient; Gate creates/checks that recipient's selected-token-program ATA. Recipient need not sign. |
+| Anyone may relay; pay exactly the listed recipient | Payer signs and pays ATA/receipt rent. The leaf binds recipient; The atomic client transaction creates/checks the recipient ATA first; Gate validates its exact address/owner. Recipient need not sign. |
 | One claim per recipient | Permanent Gate receipt PDA binds airdrop and recipient, independent of position. No receipt-close or reset entry exists. |
 | Ordered Merkle positions and explicit readable path | Prefix00 leaf, prefix01 parent; each position bit chooses left/right. Maximum32 siblings and no position bits beyond the supplied path. Zero root never bypasses readable-path checks. |
 | Zero amount | A valid zero entitlement consumes the recipient's receipt, as the EVM method does; it does not increase minted totals. |
@@ -68,8 +68,9 @@ Claim checks `airdrop_after <= reserve`, checked
 recipient-balance increases after checked mint CPI. Before minting, token supply
 must be no greater than lifetime recorded issuance. Existing mined minting still
 bounds its independent counter; together the two counters bound total issuance,
-including after burns. Claim counter/receipt writes and ATA initialization roll
-back if proof, limits or Token CPI refuses. Both Token programs use interfaces.
+including after burns. With the ordered ATA-create/claim transaction bundle, ATA initialization and claim
+counter/receipt writes all roll back if proof, limits or Token CPI refuses. A raw
+claim requires an already-initialized ATA. Both Token programs use interfaces.
 
 Airdrop has no immutable time expiry before era2 is actually seeded. Receipt rent
 therefore remains locked forever to retain duplicate prevention. The configuration
@@ -120,11 +121,11 @@ are still unrun; source authorship alone does not close the review finding.
 ## Affected source correction after independent reviews
 
 Baseline for corrections is `638c5404`. Installed Anchor2.0.0-rc.2's derive marks
-`unsafe(dup)` writable and opts only that slot out of its mutable-alias mask. Both
-payer and recipient slots now opt in in the Mine and Gate one-shot/finalize contexts;
-they are untyped-wallet views without aliased data borrows. The Mine forwards the
-recipient with `try_to_cpi_handle_mut()` to the Gate's actual mutable CPI slot.
-A valid self-paid claim is authored for both Token programs. Over-cap tests assert
+`unsafe(dup)` writable and opts only that slot out of its mutable-alias mask. The first
+source correction opted wallet slots in consistently and forwarded a matching
+mutable handle. The later arbitrary-recipient correction below removes these
+recipient slots entirely and restores ordinary payer alias protections. A valid
+self-paid claim remains authored for both Token programs. Over-cap tests assert
 actual expected `AboveCeiling`6003 so an alias error cannot masquerade as a cap check.
 New Gate account declarations move into `state.rs` without changing the names/fields
 of either earlier airdrop type. Original v2 account definitions remain intact.
@@ -167,3 +168,62 @@ No command is executed here. Future validation includes the genuine
 and the original loader/verifier tests, with canonical slots and retained failures;
 these commands are deferred rather than newly authorized by this document.
 Full native/airdrop/live-window/shared-supply/public acceptance remains open.
+
+## Arbitrary native recipient correction (SOURCE ONLY)
+
+Original affected Spec review `SPEC-NATIVE-AIRDROP-002` identified that a writable
+beneficiary alias conflicts with typed mutable state and executable write demotion.
+The fresh continuation from `ae5fb0b` removes the beneficiary account role from both
+Mine and Gate claim contexts. The full32-byte recipient remains the exact leaf,
+proof, receipt and Token-account-owner identity. Gate validates the destination's
+canonical ATA address under the chosen Token program plus its actual token owner.
+All ordinary typed mutable-account protections remain; no broad unsafe duplicate
+exception is used. The payer returns to an ordinary mutable signer slot.
+
+The client now offers finite atomic instruction bundles:
+`buildNativeAirdropClaimInstructionsV3` and
+`buildFinalizeAirdropProofInstructionsV3`. Each prepends the actual cached standard
+`getCreateAssociatedTokenIdempotentInstruction`, then the claim/finalization. The
+ATA owner is readonly and never signs. A recipient equal to the Mine executable
+therefore stays readonly; a recipient equal to the mutable airdrop PDA appears only
+in its existing typed claim slot, not a second beneficiary slot. Its account data
+is not borrowed by the ATA program while the later claim handler is executing.
+The standard ATA instruction uses the beneficiary public key, without an on-curve
+wallet restriction. The finite raw claim builders remain available for existing
+ATAs; they no longer initialize an ATA within the Gate CPI. Callers must keep the
+ordered bundle in one transaction using their actual finalized journal/fences.
+Splitting it would change the all-or-nothing ATA-rent behavior and is not the
+proposed claim API. No transaction is signed, submitted or executed in this task.
+
+No new initialization version is needed: existing currency/supply/airdrop/proof/
+receipt layouts, all immutable identities, Merkle labels, root/counters, era rules,
+proof depth and authority/closure rules are unchanged. This is an account-schema
+correction to the unpublished v3 claim source, requiring actual future generated
+IDL. Previous unpublished v3 wires are not migrated/relabelled. Published v2 state
+and entrypoints remain untouched.
+
+Native addresses are full32-byte program/account identities, including the valid
+System program identity whose bytes are zero. The airdrop no longer applies an
+EVM-style null-address exclusion to that real native program. Membership still
+requires the same exact immutable leaf/root and all caps; it does not grant an
+unlisted address anything. Mining proof/client recipient policy is not changed.
+This explicit native adaptation is part of the required arbitrary-recipient
+review, not a claim that EVM zero-address semantics are identical.
+
+Distinguishing handler test SOURCE covers both Token programs and both one-shot/
+staged paths for the airdrop PDA, currency/supply/mint PDAs, invoked Mine, Gate,
+Token/AssociatedToken/System programs, self-paid and sponsored wallets. It asserts
+exact token owner/mint/balance and receipt identity, program readonly status,
+permanent duplicate refusal, and wrong-destination atomic rollback. Existing cap,
+overflow, era, depth32, close/recreate and mining/airdrop assertions remain. The
+client source inspects the actual standard ATA builder's readonly-owner metadata.
+Rust fixtures build the same public ATA CreateIdempotent layout from the pinned
+interface source, then send the atomic pair in the owned test bank. No authored
+new test or prior v3 test has run; original v2 results do not validate this change.
+
+Pinned local sources inspected: Anchor2rc2 derive/readonly handle rules,
+anchor-spl2rc2 TokenAccount owner accessor and ATA CPI helper, the cached Kit Token
+ATA generator, the actual ATA program's create processor, and lock-selected
+solana-message program writable demotion. Actual generation/compilation, handler
+execution, packet/compute/rent measurements and original affected source reviews
+remain required; the author supplies no independent source or executable clearance.

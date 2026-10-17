@@ -1,7 +1,8 @@
 import type { Program } from "@anchor-lang/core";
 import { keccak_256 } from "@noble/hashes/sha3.js";
-import { address, getAddressEncoder, getProgramDerivedAddress, type Address } from "@solana/kit";
+import { address, getAddressEncoder, getProgramDerivedAddress, type Address, type TransactionSigner } from "@solana/kit";
 import type { Solana } from "../idl/coremine.js";
+import { getCreateAssociatedTokenIdempotentInstruction, ASSOCIATED_TOKEN_PROGRAM_ADDRESS } from "@solana-program/token";
 import type { CoremineTokenGate } from "../idl/token-gate.js";
 
 export interface AirdropDomainV3 {
@@ -92,8 +93,9 @@ export function buildNativeAirdropClaimV3(
   airdropMinorUnitsV3(input.amount, decimals);
   airdropRootV3(new Uint8Array(32), input.position, input.path);
   if (input.recipient !== accounts.recipient) throw new Error("Recipient binding mismatch");
+  const { recipient: _recipient, associatedTokenProgram: _associatedTokenProgram, ...claimAccounts } = accounts;
   return program.instruction.claimNativeAirdrop(input.recipient, input.amount, input.position,
-    input.path.map((sibling) => Array.from(sibling)), { accounts });
+    input.path.map((sibling) => Array.from(sibling)), { accounts: claimAccounts });
 }
 
 export interface PreparedAirdropProofV3 {
@@ -187,8 +189,41 @@ export function buildFinalizeAirdropProofV3(
     || accounts.airdrop !== plan.airdrop || accounts.proof !== plan.proof
     || accounts.recipient !== plan.recipient || accounts.tokenGateProgram !== plan.domain.tokenGateProgram)
     throw new Error("Finalization deployment/recipient binding mismatch");
-  return mine.instruction.claimNativeAirdropStaged({ accounts });
+  const { recipient: _recipient, associatedTokenProgram: _associatedTokenProgram, ...claimAccounts } = accounts;
+  return mine.instruction.claimNativeAirdropStaged({ accounts: claimAccounts });
 }
 export function buildCloseAirdropProofV3(gate: Program<CoremineTokenGate>, plan: PreparedAirdropProofV3) {
   return gate.instruction.closeAirdropProofV3({ accounts: { authority: plan.authority, proof: plan.proof } });
+}
+
+export interface AirdropRecipientAtaV3 {
+  payer: Address; destination: Address; recipient: Address; mint: Address;
+  tokenProgram: Address; associatedTokenProgram: Address; systemProgram: Address;
+}
+// The recipient is readonly in the standard ATA instruction, and has no separate
+// account role in issuance. This also supports off-curve PDAs and executables.
+export function buildAirdropRecipientAtaV3(payer: TransactionSigner, accounts: AirdropRecipientAtaV3) {
+  if (payer.address !== accounts.payer || accounts.associatedTokenProgram !== ASSOCIATED_TOKEN_PROGRAM_ADDRESS
+    || accounts.systemProgram !== address("11111111111111111111111111111111"))
+    throw new Error("ATA payer/program binding mismatch");
+  return getCreateAssociatedTokenIdempotentInstruction({ payer, ata: accounts.destination,
+    owner: accounts.recipient, mint: accounts.mint, tokenProgram: accounts.tokenProgram,
+    systemProgram: accounts.systemProgram });
+}
+// Keep this ordered pair in ONE finalized-journal transaction. Splitting it would
+// change the promised rollback/rent behavior on a refused claim. No signing occurs here.
+export function buildNativeAirdropClaimInstructionsV3(
+  program: Program<Solana>, payer: TransactionSigner,
+  input: Parameters<typeof buildNativeAirdropClaimV3>[1],
+  accounts: Parameters<typeof buildNativeAirdropClaimV3>[2], decimals: number,
+) {
+  return [buildAirdropRecipientAtaV3(payer, accounts),
+    buildNativeAirdropClaimV3(program, input, accounts, decimals)] as const;
+}
+export function buildFinalizeAirdropProofInstructionsV3(
+  mine: Program<Solana>, payer: TransactionSigner, plan: PreparedAirdropProofV3,
+  cursor: AirdropProofCursorV3, accounts: Parameters<typeof buildFinalizeAirdropProofV3>[3],
+) {
+  return [buildAirdropRecipientAtaV3(payer, accounts),
+    buildFinalizeAirdropProofV3(mine, plan, cursor, accounts)] as const;
 }

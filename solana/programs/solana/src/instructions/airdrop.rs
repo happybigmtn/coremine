@@ -69,10 +69,8 @@ pub fn claim_native_airdrop(
         airdrop: context.accounts.airdrop.try_to_cpi_handle_mut()?,
         claim: context.accounts.claim.try_to_cpi_handle_mut()?,
         mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-        recipient: context.accounts.recipient.try_to_cpi_handle_mut()?,
         destination: context.accounts.destination.try_to_cpi_handle_mut()?,
         token_program: context.accounts.token_program.to_cpi_handle(),
-        associated_token_program: context.accounts.associated_token_program.to_cpi_handle(),
         system_program: context.accounts.system_program.to_cpi_handle(),
     }, &[&seeds[..]]).invoke(&gate::instruction::ClaimAirdropV3 {
         recipient_address, amount, position, path,
@@ -108,7 +106,7 @@ pub struct CreateCurrencyV3AccountConstraints {
 #[derive(Accounts)]
 #[instruction(recipient_address: Address)]
 pub struct ClaimNativeAirdropAccountConstraints {
-    #[account(unsafe(dup))]
+    #[account(mut)]
     pub payer: Signer,
     #[account(seeds=[b"native-currency",currency.founder.as_ref(),&currency.identity],bump=currency.bump)]
     pub currency: Account<NativeCurrency>,
@@ -124,15 +122,11 @@ pub struct ClaimNativeAirdropAccountConstraints {
     pub claim: UncheckedAccount,
     #[account(mut,address=currency.mint,mint::authority=supply,mint::decimals=currency.decimals,mint::token_program=token_program)]
     pub mint: InterfaceAccount<Mint>,
-    /// CHECK: exact leaf recipient; payer may relay without the recipient's signature.
-    #[account(unsafe(dup),address=recipient_address)]
-    pub recipient: UncheckedAccount,
-    /// CHECK: the Gate creates/validates the exact recipient ATA for the selected token program.
+    /// CHECK: the Gate validates the exact pre-existing recipient ATA; no beneficiary account slot is needed.
     #[account(mut)]
     pub destination: UncheckedAccount,
     pub token_gate_program: Program<gate::TokenGateProgram>,
     pub token_program: Interface<'static, TokenInterface>,
-    pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
 }
 
@@ -157,10 +151,9 @@ pub fn claim_native_airdrop_staged(
         payer:context.accounts.payer.try_to_cpi_handle_mut()?,currency:currency.to_cpi_handle(),
         supply:context.accounts.supply.to_cpi_handle(),airdrop:context.accounts.airdrop.try_to_cpi_handle_mut()?,
         proof:context.accounts.proof.to_cpi_handle(),claim:context.accounts.claim.try_to_cpi_handle_mut()?,
-        mint:context.accounts.mint.try_to_cpi_handle_mut()?,recipient:context.accounts.recipient.try_to_cpi_handle_mut()?,
+        mint:context.accounts.mint.try_to_cpi_handle_mut()?,
         destination:context.accounts.destination.try_to_cpi_handle_mut()?,
         token_program:context.accounts.token_program.to_cpi_handle(),
-        associated_token_program:context.accounts.associated_token_program.to_cpi_handle(),
         system_program:context.accounts.system_program.to_cpi_handle(),
     },&[&seeds[..]]).invoke(&gate::instruction::ClaimStagedAirdropV3{}.data())?;
     context.accounts.airdrop.revalidate_after_cpi()?;
@@ -170,7 +163,7 @@ pub fn claim_native_airdrop_staged(
 
 #[derive(Accounts)]
 pub struct ClaimNativeAirdropStagedAccountConstraints {
-    #[account(unsafe(dup))]
+    #[account(mut)]
     pub payer:Signer,
     #[account(seeds=[b"native-currency",currency.founder.as_ref(),&currency.identity],bump=currency.bump)]
     pub currency:Account<NativeCurrency>,
@@ -190,14 +183,10 @@ pub struct ClaimNativeAirdropStagedAccountConstraints {
     pub claim:UncheckedAccount,
     #[account(mut,address=currency.mint,mint::authority=supply,mint::decimals=currency.decimals,mint::token_program=token_program)]
     pub mint:InterfaceAccount<Mint>,
-    /// CHECK: exact immutable buffered recipient; alias opt-in matches the payer and Gate slots.
-    #[account(unsafe(dup),address=proof.recipient)]
-    pub recipient:UncheckedAccount,
-    /// CHECK: Gate validates/initializes the selected-token recipient ATA.
+    /// CHECK: Gate validates the exact existing ATA against the buffered recipient.
     #[account(mut)]
     pub destination:UncheckedAccount,
     pub token_gate_program:Program<gate::TokenGateProgram>,
     pub token_program:Interface<'static,TokenInterface>,
-    pub associated_token_program:Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program:Program<System>,
 }

@@ -31,7 +31,6 @@ pub fn begin_airdrop_proof_v3(
 ) -> Result<()> {
     require!(usize::from(depth)<=AIRDROP_LONGEST_PATH && position >> depth == 0,
         SupplyError::AirdropNotEntitled);
-    require!(recipient_address!=anchor_lang::programs::System::id(),SupplyError::WrongDomain);
     let config=&context.accounts.airdrop;
     require!(transcript==airdrop_proof_transcript_v3(config.address(),config,&recipient_address,amount,position,depth),
         SupplyError::WrongDomain);
@@ -113,7 +112,7 @@ pub struct AppendAirdropProofV3AccountConstraints {
 }
 #[derive(Accounts)]
 pub struct ClaimStagedAirdropV3AccountConstraints {
-    #[account(unsafe(dup))]
+    #[account(mut)]
     pub payer: Signer,
     #[account(address=supply.currency,owner=MINING_PROGRAM_ID)]
     pub currency: Signer,
@@ -131,13 +130,10 @@ pub struct ClaimStagedAirdropV3AccountConstraints {
     pub claim: Account<NativeAirdropClaimV3>,
     #[account(mut,address=supply.mint,mint::authority=supply,mint::decimals=supply.decimals,mint::token_program=token_program)]
     pub mint: InterfaceAccount<Mint>,
-    /// CHECK: exact buffered recipient; both alias slots explicitly opt in, with no data borrow.
-    #[account(unsafe(dup),address=proof.recipient)]
-    pub recipient: UncheckedAccount,
-    #[account(init_if_needed,payer=payer,associated_token::mint=mint,associated_token::authority=recipient,associated_token::token_program=token_program)]
+    #[account(mut,address=anchor_spl::associated_token::get_associated_token_address_with_program_id(
+        &proof.recipient,mint.address(),token_program.address()),token::mint=mint,token::token_program=token_program)]
     pub destination: InterfaceAccount<TokenAccount>,
     pub token_program: Interface<'static,TokenInterface>,
-    pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
 }
 #[derive(Accounts)]

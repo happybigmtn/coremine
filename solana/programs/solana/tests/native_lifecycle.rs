@@ -1274,9 +1274,9 @@ fn native_token_lifecycle_with_airdrop(token_program: Address, legacy: bool, air
         let claim=ix(solana::instruction::ClaimNativeAirdrop{recipient_address,amount:3,position:0,path:vec![]},
             solana::accounts::ClaimNativeAirdropAccountConstraints{
                 payer:second.pubkey(),currency,supply:supply_address(currency),airdrop,claim:receipt,mint,
-                recipient:recipient_address,destination:destination_for_token(mint,recipient_address,token_program),
+                destination:destination_for_token(mint,recipient_address,token_program),
                 token_gate_program:coremine_token_gate::ID,token_program,
-                associated_token_program:anchor_spl::associated_token::AssociatedToken::id(),system_program:System::id()});
+                system_program:System::id()});
         let tx=transaction(&svm,&second,None,claim);svm.send_transaction(tx).unwrap();
         assert_eq!(state::<solana::NativeCurrency>(&svm,currency).mined_total,4);
         assert_eq!(state::<coremine_token_gate::NativeSupply>(&svm,supply_address(currency)).mined_total,4);

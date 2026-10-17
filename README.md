@@ -1,7 +1,8 @@
 # Coremine
 
 This branch adds an uncompiled [native airdrop v3 source proposal](docs/native-airdrop-source-proposal.md).
-Its source includes affected alias corrections and depth-preserving staged proofs.
+Its source includes role-free arbitrary-recipient claims, atomic ATA/claim bundles
+and depth-preserving staged proofs.
 New instructions, tests and client builders have not run. Generated interfaces
 and all earlier v2 results remain at their sealed baseline; they do not validate v3.
 

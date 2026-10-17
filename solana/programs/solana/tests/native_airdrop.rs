@@ -1,5 +1,5 @@
 //! Source-only v3 acceptance cases; this file has not been compiled or executed.
-use anchor_lang::{bytemuck, prelude::Address, programs::System, Id, InstructionData, ToAccountMetas};
+use anchor_lang::{bytemuck, prelude::Address, programs::System, Discriminator, Id, InstructionData, ToAccountMetas};
 use anchor_v2_testing::{litesvm::LiteSVM, Keypair, Message, Signer, VersionedMessage, VersionedTransaction};
 use coremine_token_gate as gate;
 use serde_json::Value;
@@ -28,8 +28,43 @@ fn time(svm: &mut LiteSVM, timestamp: i64, slot: u64) {
 fn transaction(svm: &mut LiteSVM, payer: &Keypair, instruction: anchor_lang::solana_program::instruction::Instruction) -> VersionedTransaction {
     svm.expire_blockhash();
     let budget=solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(1_400_000);
+    let mut instructions=vec![budget];
+    if let Some(ata)=recipient_ata_instruction(svm,payer.pubkey(),&instruction) {instructions.push(ata);}
+    instructions.push(instruction);
     VersionedTransaction::try_new(VersionedMessage::Legacy(Message::new_with_blockhash(
-        &[budget,instruction],Some(&payer.pubkey()),&svm.latest_blockhash())),&[payer]).unwrap()
+        &instructions,Some(&payer.pubkey()),&svm.latest_blockhash())),&[payer]).unwrap()
+}
+// Public ATA CreateIdempotent wire layout from pinned interface2.0.0/instruction.rs:
+// payer+ATA writable; owner/mint/System/token readonly; data is its CreateIdempotent tag.
+fn create_recipient_ata(payer:Address,recipient:Address,mint:Address,token_program:Address)
+    ->anchor_lang::solana_program::instruction::Instruction {
+    use anchor_lang::solana_program::instruction::{AccountMeta,Instruction};
+    const CREATE_IDEMPOTENT:u8=1;
+    let ata=anchor_spl::associated_token::get_associated_token_address_with_program_id(&recipient,&mint,&token_program);
+    Instruction{program_id:anchor_spl::associated_token::AssociatedToken::id(),accounts:vec![
+        AccountMeta::new(payer,true),AccountMeta::new(ata,false),AccountMeta::new_readonly(recipient,false),
+        AccountMeta::new_readonly(mint,false),AccountMeta::new_readonly(System::id(),false),
+        AccountMeta::new_readonly(token_program,false)],data:vec![CREATE_IDEMPOTENT]}
+}
+fn recipient_ata_instruction(svm:&LiteSVM,payer:Address,instruction:&anchor_lang::solana_program::instruction::Instruction)
+    ->Option<anchor_lang::solana_program::instruction::Instruction> {
+    if instruction.program_id!=solana::id() {return None;}
+    let one=solana::instruction::ClaimNativeAirdrop::DISCRIMINATOR;
+    let staged=solana::instruction::ClaimNativeAirdropStaged::DISCRIMINATOR;
+    if !instruction.data.starts_with(one) && !instruction.data.starts_with(staged) {return None;}
+    let currency=instruction.accounts.iter().find_map(|meta|svm.get_account(&meta.pubkey)
+        .filter(|account|account.owner==solana::id() && account.data.starts_with(solana::NativeCurrency::DISCRIMINATOR))
+        .map(|_|state::<solana::NativeCurrency>(svm,meta.pubkey))).unwrap();
+    let recipient=if instruction.data.starts_with(one) {
+        // Recipient is the first full32-byte native Address argument in this typed ABI.
+        Address::new_from_array(instruction.data[one.len()..one.len()+32].try_into().unwrap())
+    } else {
+        instruction.accounts.iter().find_map(|meta|svm.get_account(&meta.pubkey)
+            .filter(|account|account.owner==gate::ID && account.data.starts_with(gate::NativeAirdropProofV3::DISCRIMINATOR))
+            .map(|_|state::<gate::NativeAirdropProofV3>(svm,meta.pubkey).recipient)).unwrap()
+    };
+    let token_program=svm.get_account(&currency.mint).unwrap().owner;
+    Some(create_recipient_ata(payer,recipient,currency.mint,token_program))
 }
 fn ix(data: impl InstructionData, accounts: impl ToAccountMetas) -> anchor_lang::solana_program::instruction::Instruction {
     anchor_lang::solana_program::instruction::Instruction::new_with_bytes(solana::id(),&data.data(),accounts.to_account_metas(None))
@@ -68,9 +103,9 @@ fn claim(f:&Fixture,recipient_address:Address,amount:u64,position:u64,path:Vec<[
     ix(solana::instruction::ClaimNativeAirdrop{recipient_address,amount,position,path},
         solana::accounts::ClaimNativeAirdropAccountConstraints{
             payer:f.relayer.pubkey(),currency:f.currency,supply:f.supply,airdrop:f.airdrop,
-            claim:receipt(f,recipient_address),mint:f.mint,recipient:recipient_address,
+            claim:receipt(f,recipient_address),mint:f.mint,
             destination:destination(f,recipient_address),token_gate_program:gate::ID,token_program:f.token_program,
-            associated_token_program:anchor_spl::associated_token::AssociatedToken::id(),system_program:System::id()})
+            system_program:System::id()})
 }
 fn refused(f:&mut Fixture,instruction:anchor_lang::solana_program::instruction::Instruction) {
     refused_with_code(f,instruction,None);
@@ -267,8 +302,8 @@ fn finalize_proof(f:&Fixture,proof:Address,recipient:Address)
     ->anchor_lang::solana_program::instruction::Instruction {
     ix(solana::instruction::ClaimNativeAirdropStaged{},solana::accounts::ClaimNativeAirdropStagedAccountConstraints{
         payer:f.relayer.pubkey(),currency:f.currency,supply:f.supply,airdrop:f.airdrop,proof,
-        claim:receipt(f,recipient),mint:f.mint,recipient,destination:destination(f,recipient),token_gate_program:gate::ID,
-        token_program:f.token_program,associated_token_program:anchor_spl::associated_token::AssociatedToken::id(),system_program:System::id()})
+        claim:receipt(f,recipient),mint:f.mint,destination:destination(f,recipient),token_gate_program:gate::ID,
+        token_program:f.token_program,system_program:System::id()})
 }
 fn close_proof(f:&mut Fixture,proof:Address) {
     let rent=f.svm.get_account(&proof).unwrap().lamports;
@@ -409,5 +444,91 @@ fn staged_complete_proof_rechecks_open_time_and_final_seeded_era() {
         assert!(f.svm.get_account(&receipt(&f,recipient)).is_none());
         assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,0);
         close_proof(&mut f,proof);
+    }
+}
+
+fn arbitrary_recipient(kind:u8,currency:Address,mint:Address,token:Address,founder:Address,relayer:Address)->Address {
+    match kind {
+        0=>solana::instructions::airdrop::airdrop_address(&currency),
+        1=>currency,
+        2=>Address::find_program_address(&[b"native-supply",currency.as_ref()],&gate::ID).0,
+        3=>mint,
+        4=>solana::id(),
+        5=>gate::ID,
+        6=>token,
+        7=>anchor_spl::associated_token::AssociatedToken::id(),
+        8=>System::id(),
+        9=>founder,
+        _=>relayer,
+    }
+}
+#[test]
+fn exact_state_pda_program_self_and_sponsored_recipients_both_claim_paths() {
+    for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
+        for staged in [false,true] {
+            for kind in 0..=10 {
+                let path=if staged {vec![[42;32]]}else{vec![]};
+                let mut f=fixture(token,7,|p,c,m,founder,relayer| {
+                    let recipient=arbitrary_recipient(kind,c,m,token,founder,relayer);
+                    gate::root_from_v3(gate::leaf_v3(&p.genesis,&c,&m,&recipient,3,p.decimals),0,&path).unwrap()
+                });
+                time(&mut f.svm,100,11);
+                let recipient=arbitrary_recipient(kind,f.currency,f.mint,token,f.founder.pubkey(),f.relayer.pubkey());
+                let claim_instruction=if staged {
+                    let config:gate::NativeAirdropV3=state(&f.svm,f.airdrop);
+                    let transcript=gate::airdrop_proof_transcript_v3(&f.airdrop,&config,&recipient,3,0,1);
+                    let proof=proof_address(&f,&transcript);
+                    let begin=begin_proof(&f,recipient,3,0,1,transcript);accepted(&mut f,begin);
+                    let upload=append_proof(&f,proof,0,path.clone());accepted(&mut f,upload);
+                    finalize_proof(&f,proof,recipient)
+                } else {claim(&f,recipient,3,0,vec![])};
+                // The beneficiary has no additional claim account slot. State identities
+                // already needed by issuance keep exactly their original typed slot.
+                if kind==0 {assert_eq!(claim_instruction.accounts.iter().filter(|meta|meta.pubkey==f.airdrop).count(),1);}
+                let ata=create_recipient_ata(f.relayer.pubkey(),recipient,f.mint,token);
+                assert_eq!(ata.accounts[2].pubkey,recipient);
+                assert!(!ata.accounts[2].is_writable);assert!(!ata.accounts[2].is_signer);
+                let tx=transaction(&mut f.svm,&f.relayer,claim_instruction);
+                assert!(wincode::serialize(&tx).unwrap().len()<=1232);
+                if (4..=8).contains(&kind) {
+                    let VersionedMessage::Legacy(message)=&tx.message else {unreachable!()};
+                    let index=message.account_keys.iter().position(|address|*address==recipient).unwrap();
+                    assert!(!message.is_maybe_writable(index,None));
+                    assert!(f.svm.get_account(&recipient).unwrap().executable);
+                }
+                f.svm.send_transaction(tx).unwrap();
+                let tokens=f.svm.get_account(&destination(&f,recipient)).unwrap();
+                assert_eq!(tokens.owner,token);assert_eq!(&tokens.data[..32],f.mint.as_ref());
+                assert_eq!(&tokens.data[32..64],recipient.as_ref());
+                assert_eq!(u64::from_le_bytes(tokens.data[64..72].try_into().unwrap()),3);
+                let marker:gate::NativeAirdropClaimV3=state(&f.svm,receipt(&f,recipient));
+                assert_eq!(marker.recipient,recipient);assert_eq!(marker.amount,3);assert_eq!(marker.claimed,1);
+                assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,3);
+                assert_eq!(state::<gate::NativeSupply>(&f.svm,f.supply).mined_total,0);
+                assert_eq!(u64::from_le_bytes(f.svm.get_account(&f.mint).unwrap().data[36..44].try_into().unwrap()),3);
+                let duplicate=claim(&f,recipient,3,0,path.clone());
+                // The same entitlement proof remains valid, but its permanent receipt forbids reissuance.
+                refused_with_code(&mut f,duplicate,Some(6007));
+            }
+        }
+    }
+}
+#[test]
+fn state_recipient_wrong_destination_is_refused_without_leaving_new_ata() {
+    for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
+        let mut f=fixture(token,7,|p,c,m,_,_|gate::leaf_v3(&p.genesis,&c,&m,
+            &solana::instructions::airdrop::airdrop_address(&c),3,p.decimals));
+        time(&mut f.svm,100,11);let recipient=f.airdrop;
+        let other=destination(&f,f.founder.pubkey());
+        let create_other=create_recipient_ata(f.relayer.pubkey(),f.founder.pubkey(),f.mint,token);
+        accepted(&mut f,create_other);
+        let before=f.svm.get_account(&other).unwrap().data;
+        let mut wrong=claim(&f,recipient,3,0,vec![]);
+        wrong.accounts.iter_mut().find(|meta|meta.pubkey==destination(&f,recipient)).unwrap().pubkey=other;
+        refused(&mut f,wrong);
+        assert_eq!(f.svm.get_account(&other).unwrap().data,before);
+        assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
+        assert!(f.svm.get_account(&receipt(&f,recipient)).is_none());
+        assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,0);
     }
 }

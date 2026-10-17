@@ -58,7 +58,6 @@ pub fn claim_airdrop_v3(
     let timestamp = u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| SupplyError::AirdropClosed)?;
     require!(timestamp >= supply.earliest_start, SupplyError::AirdropClosed);
     require!(receipt.claimed == 0, SupplyError::AirdropAlreadyClaimed);
-    require!(recipient_address != anchor_lang::programs::System::id(), SupplyError::WrongDomain);
     require!(airdrop.ceiling == supply.airdrop_ceiling && airdrop.decimals == supply.decimals, SupplyError::WrongDomain);
     let leaf = leaf_v3(&airdrop.genesis, &supply.currency, &supply.mint, &recipient_address, amount, supply.decimals);
     require!(root_from_v3(leaf, position, &path)? == airdrop.root, SupplyError::AirdropNotEntitled);
@@ -76,8 +75,8 @@ pub(crate) fn issue_claim_v3(
     let timestamp=u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| SupplyError::AirdropClosed)?;
     require!(timestamp>=supply.earliest_start, SupplyError::AirdropClosed);
     require!(receipt.claimed==0, SupplyError::AirdropAlreadyClaimed);
-    require!(recipient_address!=anchor_lang::programs::System::id(), SupplyError::WrongDomain);
     require!(airdrop.ceiling==supply.airdrop_ceiling && airdrop.decimals==supply.decimals, SupplyError::WrongDomain);
+    require!(*destination.owner()==recipient_address, SupplyError::WrongDomain);
     let after = airdrop.airdropped_total.checked_add(amount).ok_or(SupplyError::AboveCeiling)?;
     require!(after <= airdrop.ceiling, SupplyError::AboveCeiling);
     let total_after = supply.mined_total.checked_add(after).ok_or(SupplyError::AboveCeiling)?;
@@ -128,7 +127,7 @@ pub struct InitializeAirdropV3AccountConstraints {
 #[derive(Accounts)]
 #[instruction(recipient_address: Address)]
 pub struct ClaimAirdropV3AccountConstraints {
-    #[account(unsafe(dup))]
+    #[account(mut)]
     pub payer: Signer,
     // Only the fixed Mine's canonical currency signer can attest its seeded era.
     #[account(address=supply.currency,owner=MINING_PROGRAM_ID)]
@@ -144,12 +143,11 @@ pub struct ClaimAirdropV3AccountConstraints {
     pub claim: Account<NativeAirdropClaimV3>,
     #[account(mut,address=supply.mint,mint::authority=supply,mint::decimals=supply.decimals,mint::token_program=token_program)]
     pub mint: InterfaceAccount<Mint>,
-    /// CHECK: exact leaf recipient; permissionless payer cannot redirect the token owner.
-    #[account(unsafe(dup),address=recipient_address)]
-    pub recipient: UncheckedAccount,
-    #[account(init_if_needed,payer=payer,associated_token::mint=mint,associated_token::authority=recipient,associated_token::token_program=token_program)]
+    // ATA initialization is a preceding standard instruction in the same transaction.
+    // The beneficiary is an address, not a duplicate account slot in this handler.
+    #[account(mut,address=anchor_spl::associated_token::get_associated_token_address_with_program_id(
+        &recipient_address,mint.address(),token_program.address()),token::mint=mint,token::token_program=token_program)]
     pub destination: InterfaceAccount<TokenAccount>,
     pub token_program: Interface<'static, TokenInterface>,
-    pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
 }
