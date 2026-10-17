@@ -1,10 +1,10 @@
 # Coremine
 
-This branch contains an offline-compiled [mint initialization v2 proposal](docs/native-mint-pda-source-proposal.md).
-Both program libraries compile with the pinned SBF toolchain; actual Anchor v2 IDL
-generation and strict TypeScript compilation pass. Runtime initialization, legacy
-compatibility, loader admission and independent affected reviews remain open.
-Historical runtime results below do not validate this changed proposal.
+This branch contains a [mint initialization v2 proposal](docs/native-mint-pda-source-proposal.md).
+Pinned offline compilation and actual IDL generation pass. Owned local SVM checks
+cover both Token programs, strict loader policy, full proofs and legacy stored-mint
+continuation. Independent affected reviews and full native/release qualification
+remain open; these checks establish neither live timing nor public deployability.
 
 Coremine extracts the core-time mining contracts, native miner, reference model
 and test vectors from PRRP. Mining rewards require a verifiable delay computation;
