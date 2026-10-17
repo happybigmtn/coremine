@@ -3548,3 +3548,37 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
         }
     }
 }
+
+#[test]
+fn native_pda_prework_old_hook_cannot_authorize_without_verified_work() {
+    let mut svm = LiteSVM::new();
+    let sponsor=Keypair::new();
+    svm.airdrop(&sponsor.pubkey(),5_000_000_000).unwrap();
+    let controller=Address::new_from_array([37;32]);
+    let recipient=Address::find_program_address(&[b"tip-recipient"],&controller).0;
+    svm.airdrop(&recipient,1_000_000).unwrap();
+    svm.add_program(controller,include_bytes!("../../../target/deploy/coremine_advance_proxy.so")).unwrap();
+    svm.add_program(coremine_token_gate::ID,include_bytes!("../../../target/deploy/coremine_token_gate.so")).unwrap();
+    svm.add_program(solana::id(),include_bytes!("../../../target/deploy/solana.so")).unwrap();
+    time(&mut svm,100,10);
+    let mut params=parameters([96;32]);params.epoch_budget=5;params.earliest_start=100;
+    let currency=currency_address(&sponsor,&params);let mint=mint_address(currency,&params.genesis);
+    send(&mut svm,&sponsor,None,create(&sponsor,&mint,params));
+    let epoch=start(&mut svm,&sponsor,currency,1,None,None);seed(&mut svm,&sponsor,currency,epoch);
+    // These are requested addresses only: no verification/commitment state or C
+    // computation exists in this freshly seeded epoch.
+    let p=Proof{data:vec![],hint:0,commitment:[0;32],transcript:[0;32],address:Address::new_from_array([93;32]),recipient};
+    let commitment=Address::new_from_array([94;32]);
+    let call=pda_tip_authorize(&sponsor,currency,epoch,&p,commitment,2,None,true,false);
+    let prefix=advance_epoch_instruction(&sponsor,currency,Some(epoch),2,Some(epoch));
+    let result=svm.send_transaction(pda_tip_transaction(&svm,&sponsor,vec![prefix,call]));
+    let failure=result.unwrap_err();
+    println!("{}",json!({"old_prework_hook":{"error":format!("{:?}",failure.err),"logs":failure.meta.logs,"proof_exists":svm.get_account(&p.address).is_some(),"count":state::<solana::NativeEpoch>(&svm,epoch).count}}));
+    assert!(svm.get_account(&p.address).is_none());
+    assert!(svm.get_account(&pda_tip_consent_address(claim_address(epoch,recipient))).is_none());
+    // Distinguishing desired pre-work acceptance is RED on the old hook.
+    assert!(result_is_prework_approval(&svm,epoch,recipient),"old verified-work hook cannot create pre-work approval");
+}
+fn result_is_prework_approval(svm:&LiteSVM,epoch:Address,recipient:Address)->bool {
+    svm.get_account(&pda_tip_consent_address(claim_address(epoch,recipient))).is_some()
+}
