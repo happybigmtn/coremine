@@ -3770,10 +3770,33 @@ fn native_pda_prework_receipt_authenticates_before_work_and_has_bounded_lifetime
             "{}",
             json!({"pda_prework_created":{"token":token.to_string(),"packet_bytes":packet,"compute_units":result.compute_units_consumed,"state_bytes":account.data.len(),"rent":account.lamports,"payer_debit":before-svm.get_balance(&payer.pubkey()).unwrap(),"epoch":epoch.to_string(),"recipient":recipient.to_string()}})
         );
+        // Rotate the genuine bank blockhash: exercise account reinitialization,
+        // rather than a transaction-signature cache AlreadyProcessed refusal.
+        svm.expire_blockhash();
         let replay = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
-        assert!(svm
+        let before_replay = svm.get_balance(&payer.pubkey()).unwrap();
+        let refused = svm
             .send_transaction(pda_tip_transaction(&svm, &payer, vec![prefix(), replay]))
-            .is_err());
+            .unwrap_err();
+        println!(
+            "{}",
+            json!({"pda_prework_reinitialization":{"token":token.to_string(),"error":format!("{:?}",refused.err),"logs":refused.meta.logs}})
+        );
+        assert!(!format!("{:?}", refused.err).contains("AlreadyProcessed"));
+        assert!(
+            refused
+                .meta
+                .logs
+                .iter()
+                .any(|line| line.contains("already in use")),
+            "{:?}",
+            refused.meta.logs
+        );
+        assert_eq!(svm.get_account(&receipt).unwrap(), account);
+        assert_eq!(
+            before_replay - svm.get_balance(&payer.pubkey()).unwrap(),
+            5000
+        );
         let close = ix(
             solana::instruction::CloseNativePdaWork {},
             solana::accounts::CloseNativePdaWorkAccountConstraints {
@@ -3828,6 +3851,200 @@ fn native_pda_prework_receipt_authenticates_before_work_and_has_bounded_lifetime
         println!(
             "{}",
             json!({"pda_prework_closed":{"token":token.to_string(),"refunded_rent":account.lamports,"new_epoch_rent":next_rent,"compute_units":result.compute_units_consumed,"late_recreate":format!("{:?}",result_late.err)}})
+        );
+    }
+}
+
+#[test]
+fn native_pda_prework_authority_domain_and_refund_refusals() {
+    for token in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut svm = LiteSVM::new();
+        let payer = Keypair::new();
+        let wallet = Keypair::new();
+        svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+        svm.airdrop(&wallet.pubkey(), 1_000_000).unwrap();
+        let controller = Address::new_from_array([37; 32]);
+        let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
+        svm.airdrop(&recipient, 1_000_000).unwrap();
+        svm.add_program(
+            controller,
+            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        time(&mut svm, 100, 10);
+        let mut params = parameters([98; 32]);
+        params.epoch_budget = 5;
+        params.earliest_start = 100;
+        let currency = currency_address(&payer, &params);
+        let mint = mint_address(currency, &params.genesis);
+        send(
+            &mut svm,
+            &payer,
+            None,
+            create_for_token(&payer, &mint, params, token),
+        );
+        let epoch = start(&mut svm, &payer, currency, 1, None, None);
+        let unseeded = svm.clone();
+        seed(&mut svm, &payer, currency, epoch);
+        let mut foreign = parameters([99; 32]);
+        foreign.epoch_budget = 5;
+        foreign.earliest_start = 100;
+        let other_currency = currency_address(&payer, &foreign);
+        let other_mint = mint_address(other_currency, &foreign.genesis);
+        send(
+            &mut svm,
+            &payer,
+            None,
+            create_for_token(&payer, &other_mint, foreign, token),
+        );
+        let other_epoch = start(&mut svm, &payer, other_currency, 1, None, None);
+        let receipt = pda_work_receipt(currency, epoch, recipient);
+        let prefix = || {
+            ix(
+                solana::instruction::CheckEpochAdvance {},
+                solana::accounts::CheckEpochAdvanceAccountConstraints {
+                    currency,
+                    latest_epoch: Some(epoch),
+                    slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+                },
+            )
+        };
+        for case in [
+            "unseeded",
+            "currency",
+            "epoch",
+            "recipient-receipt",
+            "on-curve",
+        ] {
+            let mut bank = if case == "unseeded" {
+                unseeded.clone()
+            } else {
+                svm.clone()
+            };
+            let mut call = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
+            match case {
+                "currency" => {
+                    call.accounts[1].pubkey = other_currency;
+                    call.accounts[4].pubkey = pda_work_receipt(other_currency, epoch, recipient);
+                }
+                "epoch" => {
+                    call.accounts[2].pubkey = other_epoch;
+                    call.accounts[4].pubkey = pda_work_receipt(currency, other_epoch, recipient);
+                }
+                "recipient-receipt" => {
+                    call.accounts[4].pubkey = pda_work_receipt(currency, epoch, wallet.pubkey())
+                }
+                "on-curve" => {
+                    call.accounts[3].pubkey = wallet.pubkey();
+                    call.accounts[3].is_signer = true;
+                    call.accounts[4].pubkey = pda_work_receipt(currency, epoch, wallet.pubkey());
+                    call.data = anchor_lang::solana_program::hash::hash(
+                        b"global:forward_native_wallet_work",
+                    )
+                    .to_bytes()[..8]
+                        .to_vec();
+                    call.data.extend(
+                        solana::instruction::AuthorizeNativePdaWork {
+                            tip: 2,
+                            payee: None,
+                        }
+                        .data()[8..]
+                            .iter(),
+                    );
+                }
+                _ => {}
+            }
+            let control = if case == "unseeded" {
+                advance_epoch_instruction(&payer, currency, Some(epoch), 2, None)
+            } else {
+                prefix()
+            };
+            let instructions = [
+                solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(
+                    1_400_000,
+                ),
+                control,
+                call.clone(),
+            ];
+            let signers: Vec<&dyn Signer> = if case == "on-curve" {
+                vec![&payer, &wallet]
+            } else {
+                vec![&payer]
+            };
+            let tx = VersionedTransaction::try_new(
+                VersionedMessage::Legacy(Message::new_with_blockhash(
+                    &instructions,
+                    Some(&payer.pubkey()),
+                    &bank.latest_blockhash(),
+                )),
+                &signers,
+            )
+            .unwrap();
+            let before = bank.get_balance(&payer.pubkey()).unwrap();
+            let result = bank.send_transaction(tx).unwrap_err();
+            let error = format!("{:?}", result.err);
+            if case == "unseeded" {
+                assert!(error.contains("Custom(6008)"), "{error}");
+            }
+            if case == "on-curve" {
+                assert!(error.contains("Custom(6019)"), "{error}");
+            }
+            assert!(bank.get_account(&receipt).is_none());
+            assert!(bank.get_account(&call.accounts[4].pubkey).is_none());
+            assert_eq!(state::<solana::NativeEpoch>(&bank, epoch).count, 0);
+            assert_eq!(
+                before - bank.get_balance(&payer.pubkey()).unwrap(),
+                if case == "on-curve" { 10000 } else { 5000 }
+            );
+            println!(
+                "{}",
+                json!({"pda_prework_authority_refused":{"case":case,"token":token.to_string(),"error":error,"fee":result.meta.fee,"CU":result.meta.compute_units_consumed}})
+            );
+        }
+        let call = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
+        svm.send_transaction(pda_tip_transaction(&svm, &payer, vec![prefix(), call]))
+            .unwrap();
+        let original = svm.get_account(&receipt).unwrap();
+        let e: solana::NativeEpoch = state(&svm, epoch);
+        time(&mut svm, (e.proof_deadline + 1) as i64, 50);
+        let close = ix(
+            solana::instruction::CloseNativePdaWork {},
+            solana::accounts::CloseNativePdaWorkAccountConstraints {
+                currency,
+                receipt,
+                refund: wallet.pubkey(),
+                instructions: solana_sdk_ids::sysvar::instructions::id(),
+            },
+        );
+        let before = svm.get_balance(&payer.pubkey()).unwrap();
+        let wallet_before = svm.get_balance(&wallet.pubkey());
+        let advance = advance_epoch_instruction(&payer, currency, Some(epoch), 2, Some(epoch));
+        let refusal = svm
+            .send_transaction(pda_tip_transaction(&svm, &payer, vec![advance, close]))
+            .unwrap_err();
+        assert_eq!(svm.get_account(&receipt).unwrap(), original);
+        assert_eq!(svm.get_balance(&wallet.pubkey()), wallet_before);
+        assert_eq!(before - svm.get_balance(&payer.pubkey()).unwrap(), 5000);
+        assert_eq!(
+            state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+            1
+        );
+        println!(
+            "{}",
+            json!({"pda_prework_authority_refused":{"case":"redirected-refund","token":token.to_string(),"error":format!("{:?}",refusal.err),"fee":refusal.meta.fee}})
         );
     }
 }

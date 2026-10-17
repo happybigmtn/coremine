@@ -365,10 +365,12 @@ if(pdaMode && phase==="setup-commit") {
   for(const [index,options] of cases.entries()) {
     const invalid=await NativeMiningClient.open({...options,signer:counted,directory:join(directory,`mismatched-prework-${index}`)});
     await assert.rejects(invalid.tick(),/pre-work consent domain\/terms differ/);
+    assert.equal(await lstat(join(invalid.options.directory,"values")).then(()=>true,()=>false),false);
   }
   await request("testFinalizedBeforeWork",[true]);
   const provisional=await NativeMiningClient.open({...clientOptions,signer:counted,directory:join(directory,"provisional-prework")});
   await assert.rejects(provisional.tick(),/Finalized PDA pre-work consent is absent/);
+  assert.equal(await lstat(join(provisional.options.directory,"values")).then(()=>true,()=>false),false);
   await request("testFinalizedBeforeWork",[false]);
   assert.equal(signs,0);assert.equal(broadcasts,afterConsent);
   console.error(JSON.stringify({pda_prework_client_refusals:{count:4,signatures:signs,broadcasts:broadcasts-afterConsent,workerStarted:false}}));
