@@ -1,0 +1,9 @@
+Source baseline: 4a41be7392969b7d8a1cdd85c1371a8a40cb2afa
+Scope: offline compilation and actual metadata generation only, max600s canonical heavy slot; no SVM/target/integration tests or wallet/keys/signing/funds/RPC/network/deployment.
+Original implementation/window refusal remains preserved; no provider rejection of this narrower request observed during preparation.
+Version preparation: anchor-cli2.0.0-rc.2; hostRust1.97.1 (8bab26f4f); Node26.8.2; @anchor-lang/core2.0.0-rc.2 and @solana/kit8.3.0.
+Initial PATH probe: cargo-build-sbf: command not found. Absolute installed /home/r/.local/share/solana/install/active_release/bin/cargo-build-sbf exists and reports4.4.0/platform-tools1.57/rustc1.95.0, matching retained toolchain.json. No installation performed.
+SBF compilation uses actual cached platform-tools1.57 cargo/rustc directly, targetsbpfv2-solana-solana and retained -Zremap-cwd-prefix= flag; no cargo-build-sbf post-build keypair generation step. Raw linked ELFs copied to target/offline-elf, never executed.
+Only debug and sbpfv2-solana-solana compiler caches plus .rustc_info.json were reflink-copied; target/deploy, keys and wallet files were neither copied nor read. This is cached compilation, not a fresh-clone or loader qualification.
+Actual Anchor IDL generation uses cargo's filtered __anchor_private_print_idl host metadata harness (--lib), not SVM/target/integration tests. Explicit cached host tool paths, unset RUSTUP_TOOLCHAIN and CARGO_NET_OFFLINE=true avoid toolchain-install branches/network. Generated IDL is not hand-edited.
+The script and invocation are retained separately. Prior source/IDL/ELFs remain frozen in earlier checkouts. No public/remote operation authorized by compilation.
