@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
   address,
+  signBytes,
   createSolanaRpcFromTransport,
   createKeyPairSignerFromBytes,
   getProgramDerivedAddress,
@@ -27,6 +28,7 @@ import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
+import { nativeTipAuthorizationHashV1 } from "../client/tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
@@ -63,7 +65,7 @@ async function request(
     response === null ||
     !("result" in response)
   ) {
-    if (phase === "uncertain-submit" && method === "sendTransaction")
+    if (phase.startsWith("uncertain-") && method === "sendTransaction")
       process.kill(process.pid, "SIGKILL");
     throw new Error("IPC test RPC error");
   }
@@ -101,8 +103,15 @@ const otherRpc = createSolanaRpcFromTransport(async (config) =>
 const phase = process.argv[2],
   directory = process.argv[3];
 const tokenProgram = address(process.argv[4]);
+const paid = process.argv[5] !== "direct";
+const detached = process.argv[5] === "detached";
+const checkpointFilename = paid ? "paid-tip-v1.json" : "journey.json";
+const payee = address("11111111111111111111111111111111");
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
+const recipientWallet=detached?(await request("testRecipientWallet")) as {bytes:Array<number>}:wallet;
+const recipientSigner=detached?await createKeyPairSignerFromBytes(new Uint8Array(recipientWallet.bytes)):signer;
+const recipient=recipientSigner.address;
 const program = new Program<Solana>(idl, { rpc });
 const bytes = (a: Address) => getAddressEncoder().encode(a);
 const pda = async (label: string, ...seeds: Array<Uint8Array>) =>
@@ -238,6 +247,10 @@ const journeyDirectory = join(
   directory,
   phase === "expired-new-worker" ? "expired-journey" : "journey",
 );
+const storedEpoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+const detachedConsent=detached?Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
+  nativeTipAuthorizationHashV1({genesis:new Uint8Array(32).fill(7),miningProgram:PROGRAM,
+    currency:addresses.currency,epoch:addresses.epoch,number:storedEpoch.number,recipient},2n,payee))):undefined;
 const client = await NativeMiningClient.open({
   rpc,
   boundaryRpcs: [
@@ -247,21 +260,31 @@ const client = await NativeMiningClient.open({
   signer,
   currency: addresses.currency,
   epoch: addresses.epoch,
-  recipient: signer.address,
+  recipient,
   directory: journeyDirectory,
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
   recoverRent: true,
+  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
 });
+if(phase==="observed-route") {
+  const wrong=await NativeMiningClient.open({...client.options,directory:join(directory,"wrong-observed-terms"),
+    recoverRent:false,paidTip:{...client.options.paidTip!,amount:1n}});
+  await assert.rejects(wrong.tick(),/Stored paid-tip route differs/);
+  const fresh=await NativeMiningClient.open({...client.options,directory:join(directory,"correct-observed-terms"),recoverRent:false});
+  assert.equal(await fresh.tick(),"collected");
+  await request("testResult",[{phase,result:"exact-observed-terms"}]);
+  input.close();process.stdin.unref();process.exit(0);
+}
 let final = "";
 if (phase === "upload") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.commitDeadline]);
 }
-if (phase === "uncertain-submit") await request("testDropNextSendResponse");
+if (phase.startsWith("uncertain-")) await request("testDropNextSendResponse");
 if (phase === "verify-resume") {
   const saved = JSON.parse(
-    await readFile(join(journeyDirectory, "journey.json"), "utf8"),
+    await readFile(join(journeyDirectory, checkpointFilename), "utf8"),
   ) as { minimumContextSlot?: string };
   assert.ok(BigInt(saved.minimumContextSlot ?? "0") > 0n);
   staleReadFence = BigInt(saved.minimumContextSlot!);
@@ -274,7 +297,7 @@ if (phase === "verify-resume") {
     "lagging state cannot trigger another signed append",
   );
 }
-if (phase === "collect") {
+if (phase === "collect" || phase === "uncertain-collect") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.proofDeadline]);
 }
@@ -285,19 +308,27 @@ for (let ticks = 0; ticks < 400; ticks++) {
     break;
   }
   const checkpoint = JSON.parse(
-    await readFile(join(directory, "journey", "journey.json"), "utf8"),
+    await readFile(join(directory, "journey", checkpointFilename), "utf8"),
   ) as { completedActions: Array<string> };
   if (phase === "setup-commit" && final === "committed") break;
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
     break;
-  if (phase === "verify-resume" && final === "waiting-finality") break;
+  if(paid && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===89)break;
+  if ((phase === "verify-resume" || phase === "admit-resume") && final === "waiting-finality") break;
   if ((phase === "collect" || phase === "closed-restart") && final === "closed")
     break;
   if (ticks === 399)
     throw new Error(`Client did not finish phase ${phase}: ${final}`);
 }
-if (phase === "setup-commit") assert.equal(final, "committed");
-if (phase === "verify-resume") assert.equal(final, "waiting-finality");
+if (phase === "setup-commit") {
+  assert.equal(final, "committed");
+  if(paid){
+    for(const paidTip of [{...client.options.paidTip!,amount:1n},{...client.options.paidTip!,payee:null}]) {
+      await assert.rejects(NativeMiningClient.open({...client.options,paidTip}),/binding differs/);
+    }
+  }
+}
+if (phase === "verify-resume" && !paid || phase === "admit-resume") assert.equal(final, "waiting-finality");
 if (phase === "collect" || phase === "closed-restart") {
   assert.equal(final, "closed");
   const currency = (
@@ -317,18 +348,24 @@ if (phase === "collect" || phase === "closed-restart") {
     await getProgramDerivedAddress({
       programAddress: address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
       seeds: [
-        bytes(signer.address),
+        bytes(recipient),
         bytes(tokenProgram),
         bytes(addresses.mint),
       ],
     })
   )[0];
   const tokens = (await fetchToken(rpc, destination)).data;
-  assert.equal(tokens.amount, 5n);
-  assert.equal(tokens.owner, signer.address);
+  assert.equal(tokens.amount, paid?3n:5n);
+  if(paid){
+    const payeeAta=(await getProgramDerivedAddress({programAddress:address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
+      seeds:[bytes(payee),bytes(tokenProgram),bytes(addresses.mint)]}))[0];
+    const paidTokens=(await fetchToken(rpc,payeeAta)).data;
+    assert.equal(paidTokens.amount,2n);assert.equal(paidTokens.owner,payee);assert.equal(paidTokens.mint,addresses.mint);
+  }
+  assert.equal(tokens.owner, recipient);
   assert.equal(tokens.mint, addresses.mint);
   const checkpoint = JSON.parse(
-    await readFile(join(directory, "journey", "journey.json"), "utf8"),
+    await readFile(join(directory, "journey", checkpointFilename), "utf8"),
   ) as { completedActions: Array<string> };
   for (const action of [
     "commit",
@@ -347,7 +384,8 @@ if (phase === "collect" || phase === "closed-restart") {
     checkpoint.completedActions.filter((a) => a.startsWith("advance:")).length,
     89,
   );
-  assert.equal(checkpoint.completedActions.length, 101);
+  assert.equal(checkpoint.completedActions.length, paid?102:101);
+  if(paid)assert.equal(checkpoint.completedActions.filter(action=>action==="close-tip").length,1);
 }
 if (phase === "expired-new-worker") {
   assert.equal((await fetchMint(rpc, addresses.mint)).data.supply, 5n);

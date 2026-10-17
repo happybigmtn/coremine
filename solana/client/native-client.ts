@@ -18,6 +18,8 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import {
   CheckpointStore,
+  CheckpointFile,
+  decodeCheckpoint,
   type JourneyCheckpoint,
   type JourneyLease,
 } from "./checkpoint.js";
@@ -27,6 +29,8 @@ import {
   type MiningStatement,
   type FinalizedBoundary,
 } from "./miner.js";
+import { getCreateAssociatedTokenIdempotentInstruction } from "@solana-program/token";
+import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1 } from "./tip-v1.js";
 import {
   DurableTransactions,
   SimulationRefused,
@@ -62,6 +66,12 @@ export type ClientState =
   | "collected"
   | "closed"
   | "expired";
+export interface NativePaidTipPlanV1 {
+  amount: bigint;
+  payee: Address | null;
+  /** Actual recipient signature over the published complete native consent. */
+  detachedConsent?: Uint8Array;
+}
 export interface NativeClientOptions {
   rpc: NativeRpc;
   boundaryRpcs: readonly [
@@ -76,16 +86,21 @@ export interface NativeClientOptions {
   minerExecutable: string;
   maximumPriorityMicroLamports: bigint;
   recoverRent?: boolean;
+  paidTip?: NativePaidTipPlanV1;
 }
 export class NativeMiningClient {
   readonly program: Program<Solana>;
-  readonly store: CheckpointStore;
+  readonly store: CheckpointFile<JourneyCheckpoint>;
   private checkpoint?: JourneyCheckpoint;
   private genesis?: string;
   private lease?: JourneyLease;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
-    this.store = new CheckpointStore(options.directory);
+    this.store = options.paidTip ? new CheckpointFile(options.directory, {
+      filename:"paid-tip-v1.json",
+      initial:binding=>({version:1,binding,completedActions:[]}),
+      decode:(text,binding)=>decodeCheckpoint(text,binding),
+    }) : new CheckpointStore(options.directory);
   }
   static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
     if (options.recipient === SYSTEM)
@@ -97,6 +112,18 @@ export class NativeMiningClient {
       throw new Error(
         "Distinct boundary provider identities and transports required",
       );
+    if(options.paidTip) {
+      const plan=options.paidTip;
+      if(typeof plan.amount!=="bigint" || plan.amount<=0n || plan.amount>(1n<<64n)-1n)
+        throw new Error("Paid tip must be positive native u64 units");
+      if(options.recipient!==options.signer.address && !plan.detachedConsent)
+        throw new Error("Paid client requires actual recipient self-signing or detached consent; PDA adapter recovery remains separate");
+      if(plan.detachedConsent && plan.detachedConsent.length!==64)
+        throw new Error("Detached recipient consent must be an actual64-byte signature");
+      if(plan.payee!==null)address(plan.payee);
+      options=Object.freeze({...options,paidTip:Object.freeze({...plan,
+        ...(plan.detachedConsent?{detachedConsent:Uint8Array.from(plan.detachedConsent)}:{})})});
+    }
     const client = new NativeMiningClient(options);
     const config = await client.currency();
     const epoch = await client.epoch();
@@ -135,6 +162,8 @@ export class NativeMiningClient {
             configuration: immutable,
             epochSeed: epoch.seed,
             epochNumber: epoch.number,
+            ...(options.paidTip?{paidTip:{kind:"native-paid-tip-v1",amount:options.paidTip.amount,
+              payee:options.paidTip.payee,detachedConsent:options.paidTip.detachedConsent?hex(options.paidTip.detachedConsent):null}}:{}),
           },
           (_, value: unknown) =>
             typeof value === "bigint" ? value.toString() : value,
@@ -193,11 +222,13 @@ export class NativeMiningClient {
       squarings: config.squarings,
       epoch: epoch.number,
       seed: new Uint8Array(epoch.seed),
+      ...(this.options.paidTip?{paidTip:{...this.options.paidTip,budget:config.epochBudget}}:{}),
     };
   }
   private async submit(
     action: string,
     instruction: Instruction,
+    beforePrefix: readonly Instruction[] = [],
   ): Promise<ClientState> {
     const tx = new DurableTransactions(
       this.options.rpc,
@@ -229,7 +260,7 @@ export class NativeMiningClient {
     });
     let result;
     try {
-      result = await tx.submit(action, instruction, check);
+      result = await tx.submitInstructions(action, [...beforePrefix,check,instruction]);
     } catch (thrownObject) {
       // In JS it is possible to throw anything. Preserve actual Errors and
       // normalize programmer/RPC mistakes before exposing this API refusal.
@@ -245,7 +276,7 @@ export class NativeMiningClient {
       if (
         !(error instanceof SimulationRefused) ||
         !advanceError ||
-        !error.instructionCustomError(2, advanceError.code)
+        !error.instructionCustomError(2+beforePrefix.length, advanceError.code)
       )
         throw error;
       const last =
@@ -269,7 +300,7 @@ export class NativeMiningClient {
           systemProgram: SYSTEM,
         },
       });
-      result = await tx.submit(action, instruction, advance);
+      result = await tx.submitInstructions(action, [...beforePrefix,advance,instruction]);
     }
     return result === "finalized" ? "submitted" : "pending";
   }
@@ -427,6 +458,13 @@ export class NativeMiningClient {
             },
           }),
         );
+      if (this.options.paidTip) {
+        const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
+        const terms=await this.program.account.nativeTip.fetchNullable(tipTerms,this.readOptions());
+        if(terms.exists)return this.submit("close-tip",this.program.instruction.closeNativeTip({accounts:{
+          currency:this.options.currency,tipTerms,refund:terms.data.rentRecipient,instructions:INSTRUCTIONS,
+        }}));
+      }
       if (existingClaim.exists)
         return this.submit(
           "close-claim",
@@ -462,7 +500,7 @@ export class NativeMiningClient {
         );
       return "closed";
     }
-    if (existingClaim.exists && existingClaim.data.admitted === 1n) {
+    if (existingClaim.exists && (existingClaim.data.admitted === 1n || existingClaim.data.admitted === 2n)) {
       if (clock.unixTimestamp < epoch.proofDeadline) return "waiting-finality";
       const mintAccount = await this.options.rpc
         .getAccountInfo(config.mint, {
@@ -483,6 +521,28 @@ export class NativeMiningClient {
           ],
         })
       )[0];
+      if (existingClaim.data.admitted===2n) {
+        const plan=this.options.paidTip;
+        if(!plan)throw new Error("Paid claim requires its exact immutable paid-tip journey");
+        const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
+        const terms=(await this.program.account.nativeTip.fetch(tipTerms,this.readOptions())).data;
+        const paidTo=plan.payee??this.options.signer.address;
+        if(terms.tip!==plan.amount || terms.recipient!==this.options.recipient || terms.paidTo!==paidTo)
+          throw new Error("Stored paid-tip route differs from immutable journey");
+        const ata=async(owner:Address)=>(await getProgramDerivedAddress({programAddress:ASSOCIATED,
+          seeds:[addrBytes(owner),addrBytes(tokenProgram),addrBytes(config.mint)]}))[0];
+        const payeeDestination=paidTo===this.options.recipient?PROGRAM:await ata(paidTo);
+        const preparation=[getCreateAssociatedTokenIdempotentInstruction({payer:this.options.signer,
+          ata:destination,owner:this.options.recipient,mint:config.mint,tokenProgram})];
+        if(paidTo!==this.options.recipient)preparation.push(getCreateAssociatedTokenIdempotentInstruction({
+          payer:this.options.signer,ata:payeeDestination,owner:paidTo,mint:config.mint,tokenProgram}));
+        return this.submit("collect",this.program.instruction.collectNativeTip({accounts:{
+          payer:this.options.signer.address,currency:this.options.currency,epoch:this.options.epoch,
+          claim,tipTerms,supply:config.supply,tokenGateProgram:TOKEN_GATE,mint:config.mint,
+          destination,payeeDestination,tokenProgram,instructions:INSTRUCTIONS,
+        }}),preparation);
+      }
+      if(this.options.paidTip)throw new Error("Existing direct claim cannot be relabeled as paid");
       return this.submit(
         "collect",
         this.program.instruction.collectNativeClaim({
@@ -666,6 +726,19 @@ export class NativeMiningClient {
           },
         }),
       );
+    if(this.options.paidTip) {
+      const plan=this.options.paidTip;
+      const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
+      const placeholder=this.program.instruction.checkEpochAdvance({accounts:{currency:this.options.currency,
+        latestEpoch:PROGRAM,slotHashes:SLOT_HASHES}});
+      const bundle=buildNativeTipAdmissionInstructionsV1(this.program,{genesis:new Uint8Array(config.genesis),
+        miningProgram:PROGRAM,currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,
+        recipient:this.options.recipient},plan.amount,plan.payee,config.epochBudget,{
+          payer:this.options.signer.address,currency:this.options.currency,epoch:this.options.epoch,
+          verification,commitment,claim,tipTerms,recipientAuthority:null,systemProgram:SYSTEM,instructions:INSTRUCTIONS,
+        },placeholder,plan.detachedConsent);
+      return this.submit("admit",bundle[bundle.length-1],bundle.slice(0,-2));
+    }
     return this.submit(
       "admit",
       this.program.instruction.admitNativeProof({

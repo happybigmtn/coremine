@@ -1,6 +1,6 @@
 //! The actual Kit client sends signed wire transactions to a persistent local
 //! SVM. This is an IPC test transport, not a claim about public RPC or latency.
-use anchor_lang::Id;
+use anchor_lang::{Discriminator, Id};
 use anchor_v2_testing::{litesvm::LiteSVM, Keypair, Signer, VersionedTransaction};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
@@ -15,13 +15,29 @@ use std::{
 
 #[test]
 fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
-    run_native_client(anchor_spl::token::Token::id());
+    run_native_client(anchor_spl::token::Token::id(), false, false);
 }
 #[test]
 fn real_kit_client_collects_token_extensions_rewards_after_restart() {
-    run_native_client(anchor_spl::token_2022::Token2022::id());
+    run_native_client(anchor_spl::token_2022::Token2022::id(), false, false);
 }
-fn run_native_client(token_program: anchor_lang::Address) {
+#[test]
+fn finite_paid_tip_classic_resumes_actual_admission_and_atomic_collection() {
+    run_native_client(anchor_spl::token::Token::id(), true, false);
+}
+#[test]
+fn finite_paid_tip_extensions_resumes_actual_admission_and_atomic_collection() {
+    run_native_client(anchor_spl::token_2022::Token2022::id(), true, false);
+}
+#[test]
+fn finite_paid_tip_classic_detached_real_signature_recovery() {
+    run_native_client(anchor_spl::token::Token::id(), true, true);
+}
+#[test]
+fn finite_paid_tip_extensions_detached_real_signature_recovery() {
+    run_native_client(anchor_spl::token_2022::Token2022::id(), true, true);
+}
+fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: bool) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -37,6 +53,7 @@ fn run_native_client(token_program: anchor_lang::Address) {
     });
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
+    let recipient = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
     svm.add_program(
         coremine_token_gate::ID,
@@ -68,19 +85,43 @@ fn run_native_client(token_program: anchor_lang::Address) {
     let mut lose_next = false;
     let mut lost = 0;
     let mut committed = 0;
-    for phase in [
-        "setup-commit",
-        "upload",
-        "uncertain-submit",
-        "verify-resume",
-        "collect",
-        "closed-restart",
-        "expired-new-worker",
-    ] {
+    let phases: &[&str] = if paid {
+        &[
+            "setup-commit",
+            "upload",
+            "uncertain-submit",
+            "verify-resume",
+            "uncertain-admit",
+            "admit-resume",
+            "uncertain-collect",
+            "observed-route",
+            "collect",
+            "closed-restart",
+            "expired-new-worker",
+        ]
+    } else {
+        &[
+            "setup-commit",
+            "upload",
+            "uncertain-submit",
+            "verify-resume",
+            "collect",
+            "closed-restart",
+            "expired-new-worker",
+        ]
+    };
+    for &phase in phases {
         let mut child = Command::new("node")
             .args(["--import", "tsx", "tests/native_client_svm.ts", phase])
             .arg(&directory)
             .arg(token_program.to_string())
+            .arg(if detached {
+                "detached"
+            } else if paid {
+                "paid"
+            } else {
+                "direct"
+            })
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -96,6 +137,7 @@ fn run_native_client(token_program: anchor_lang::Address) {
             let mut error = None;
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
+                "testRecipientWallet" => json!({"bytes":recipient.to_bytes().to_vec()}),
                 "testDropNextSendResponse" => {
                     lose_next = true;
                     json!(true)
@@ -180,13 +222,54 @@ fn run_native_client(token_program: anchor_lang::Address) {
                             .map(|(_, address)| address.to_string())
                             .collect();
                         let instruction_count = tx.message.instructions().len();
+                        let before_payer = svm.get_account(&payer.pubkey()).unwrap().lamports;
+                        let before_other: Vec<_> = writes
+                            .iter()
+                            .filter_map(|value| {
+                                let address = anchor_lang::Address::from_str(value).unwrap();
+                                (address != payer.pubkey()).then(|| {
+                                    (
+                                        address,
+                                        svm.get_account(&address).map(|a| a.lamports).unwrap_or(0),
+                                    )
+                                })
+                            })
+                            .collect();
+                        let data = tx.message.instructions().last().unwrap().data.as_slice();
+                        let stage = if data
+                            .starts_with(solana::instruction::AdmitNativeTip::DISCRIMINATOR)
+                        {
+                            "admit_native_tip"
+                        } else if data
+                            .starts_with(solana::instruction::CollectNativeTip::DISCRIMINATOR)
+                        {
+                            "collect_native_tip"
+                        } else if data
+                            .starts_with(solana::instruction::CloseNativeTip::DISCRIMINATOR)
+                        {
+                            "close_native_tip"
+                        } else {
+                            "other"
+                        };
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
+                                let after_payer =
+                                    svm.get_account(&payer.pubkey()).unwrap().lamports;
+                                let mut other_delta = 0i128;
+                                let account_deltas:Vec<_>=before_other.iter().map(|(address,before)|{
+                                    let after=svm.get_account(address).map(|a|a.lamports).unwrap_or(0);
+                                    other_delta+=i128::from(after)-i128::from(*before);
+                                    json!({"address":address.to_string(),"before":before,"after":after})
+                                }).collect();
+                                assert_eq!(i128::from(before_payer)-i128::from(after_payer),i128::from(meta.fee)+other_delta,
+                                    "actual payer debit equals fee plus net rent held by other writable accounts");
                                 statuses.insert(signature.clone(),json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
                                 println!(
                                     "{}",
-                                    json!({"kit_transaction":{"index":committed,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
+                                    json!({"kit_transaction":{"index":committed,"paid_client":paid,"detached":detached,"token_program":token_program.to_string(),
+                                        "stage":stage,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
+                                        "other_lamports_delta":other_delta,"account_lamport_deltas":account_deltas,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
                                     lose_next = false;
@@ -221,7 +304,7 @@ fn run_native_client(token_program: anchor_lang::Address) {
             input.flush().unwrap();
         }
         let status = child.wait().unwrap();
-        if phase == "uncertain-submit" {
+        if phase.starts_with("uncertain-") {
             use std::os::unix::process::ExitStatusExt;
             assert_eq!(
                 status.signal(),
@@ -232,7 +315,11 @@ fn run_native_client(token_program: anchor_lang::Address) {
             assert!(status.success(), "client phase {phase} failed");
         }
     }
-    assert_eq!(lost, 1, "one committed submission lost its response");
-    assert_eq!(committed,104,"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
+    assert_eq!(
+        lost,
+        if paid { 3 } else { 1 },
+        "each uncertain submission actually committed before response loss"
+    );
+    assert_eq!(committed,if paid {105} else {104},"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
     std::fs::remove_dir_all(&directory).unwrap();
 }

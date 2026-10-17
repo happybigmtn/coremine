@@ -12,6 +12,7 @@ export interface MiningStatement {
   squarings: bigint;
   epoch: bigint;
   seed: Uint8Array;
+  paidTip?: { amount: bigint; payee: Address | null; budget: bigint };
 }
 export interface FinalizedBoundary {
   slot: bigint;
@@ -56,6 +57,10 @@ export class NativeMiner {
       "--seed",
       hex(statement.seed),
     ];
+    if (statement.paidTip) {
+      args.push("--tip",statement.paidTip.amount.toString(),"--budget",statement.paidTip.budget.toString());
+      if(statement.paidTip.payee!==null)args.push("--native-payee",hex(bytes(statement.paidTip.payee)));
+    }
     if (boundaries) {
       if (deadline === undefined || boundaries.length < 2)
         throw new Error(
