@@ -1,0 +1,42 @@
+[2026-10-17T01:47:54.269921987Z WARN  cargo_build_sbf] Package 'solana' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-advance-repair-20261017/solana/programs/solana)
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:344:15
+    |
+344 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:370:15
+    |
+370 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:735:15
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:735:35
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:735:54
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:216:15
+    |
+216 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 6 warnings (run `cargo fix --lib -p solana` to apply 6 suggestions)
+    Finished `release` profile [optimized] target(s) in 3.43s

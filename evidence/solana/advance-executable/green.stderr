@@ -1,0 +1,69 @@
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-advance-repair-20261017/solana/programs/solana)
+error[E0433]: cannot find `program` in `crate`
+   --> programs/solana/src/instructions/advance.rs:170:49
+    |
+170 |     pub mining_program: Program<'static, crate::program::Solana>,
+    |                                                 ^^^^^^^ could not find `program` in the crate root
+    |
+help: a struct with a similar name exists
+    |
+170 -     pub mining_program: Program<'static, crate::program::Solana>,
+170 +     pub mining_program: Program<'static, crate::Program::Solana>,
+    |
+
+error[E0107]: struct takes 0 lifetime arguments but 1 lifetime argument was supplied
+   --> programs/solana/src/instructions/advance.rs:170:25
+    |
+170 |     pub mining_program: Program<'static, crate::program::Solana>,
+    |                         ^^^^^^^ ------- help: remove the lifetime argument
+    |                         |
+    |                         expected 0 lifetime arguments
+    |
+note: struct defined here, with 0 lifetime parameters
+   --> /home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/accounts/program.rs:18:12
+    |
+ 18 | pub struct Program<T: Id> {
+    |            ^^^^^^^
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:344:15
+    |
+344 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:370:15
+    |
+370 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:735:15
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:735:35
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:735:54
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:216:15
+    |
+216 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+Some errors have detailed explanations: E0107, E0433.
+For more information about an error, try `rustc --explain E0107`.
+warning: `solana` (lib) generated 6 warnings
+error: could not compile `solana` (lib) due to 6 previous errors; 6 warnings emitted

@@ -1,0 +1,51 @@
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:344:15
+    |
+344 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:370:15
+    |
+370 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:735:15
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:735:35
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:735:54
+    |
+735 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:216:15
+    |
+216 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 6 warnings (run `cargo fix --lib -p solana` to apply 6 suggestions)
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_lifecycle.rs:276:32
+    |
+276 |             .filter(|(i, _)| m.is_maybe_writable(*i, None))
+    |                                ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (test "native_lifecycle") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running tests/loader_acceptance.rs (/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/loader_acceptance-f0b6c853024501f6)
+     Running tests/native_lifecycle.rs (/home/r/Projects/coremine-native-client-20261016/solana/target/debug/deps/native_lifecycle-5995d95208735d84)

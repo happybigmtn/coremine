@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix standalone advancement self-CPI with distinct latest/last-seeded epochs using an explicit executable account.
+
 - Require authenticated atomic advancement on all existing native proof/economic/rent actions; retain unsigned simulation, exact-wire recovery and readonly no-op scheduling.
 
 - Preserve mining-only source history from PRRP and the original extraction failures.

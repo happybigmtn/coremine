@@ -1824,3 +1824,31 @@ fn native_automatic_advance_refuses_cpi_and_forged_instructions_sysvar() {
         1
     );
 }
+
+#[test]
+fn native_advance_fixes_latest_seed_when_previous_seeded_epoch_is_distinct() {
+    let (mut svm, payer, currency) = epoch_fixture([68; 32]);
+    let first = start(&mut svm, &payer, currency, 1, None, None);
+    seed(&mut svm, &payer, currency, first);
+    let fixed: solana::NativeEpoch = state(&svm, first);
+    time(&mut svm, fixed.commit_deadline as i64, 12);
+    let second = start(&mut svm, &payer, currency, 2, Some(first), Some(first));
+    time(&mut svm, fixed.commit_deadline as i64 + 1, 13);
+    svm.set_sysvar(&SlotHashes::new(&[(12, [19u8; 32].into())]));
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(second), 3, Some(first)),
+    );
+    assert_ne!(state::<solana::NativeEpoch>(&svm, second).seed, [0; 32]);
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        2
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+        2
+    );
+    assert!(svm.get_account(&epoch_address(currency, 3)).is_none());
+}
