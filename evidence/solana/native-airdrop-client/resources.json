@@ -1,0 +1,489 @@
+{
+  "client_journeys": {
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA": {
+      "transactions": 10,
+      "compute_units": 108997,
+      "peak_compute_units": 46662,
+      "max_signed_packet_bytes": 902,
+      "fees_lamports": 50000,
+      "created_rent_lamports": 14909800,
+      "closed_rent_lamports": 4551680,
+      "retained_rent_lamports": 10358120,
+      "payer_before": 10000000000,
+      "payer_after": 9989591880,
+      "payer_fee_rent_conservation": true,
+      "max_loaded_account_bytes": 833768,
+      "claim_transactions": [
+        {
+          "account_count": 14,
+          "closed_rent_lamports": 0,
+          "compute_units": 46662,
+          "created_rent_lamports": 2585720,
+          "fee_lamports": 5000,
+          "index": 7,
+          "instruction_count": 4,
+          "loaded_account_bytes": 833768,
+          "packet_bytes": 604,
+          "payer_after": 9987331040,
+          "payer_before": 9989921760,
+          "phase": "uncertain-claim",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "4tP3EoyXYpre8XP1MNdcCb6BD2wBWhJNMaBCc7CtuoPj",
+            "6tAnTWrvjjv2U23Hr2gvUyENMLQ6eKkWoHSxZYiiBAEb",
+            "9U5xX3KAV5XRsmPo67zHRizeycMuNzYwmdABMacYJQLT",
+            "EqVo8rrHBSSjk1hbCuTjN6gVWVKLJhbAdPn9Jq4rBwqz"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "account_count": 9,
+          "closed_rent_lamports": 0,
+          "compute_units": 38129,
+          "created_rent_lamports": 7772400,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 726928,
+          "packet_bytes": 902,
+          "payer_after": 9992222600,
+          "payer_before": 10000000000,
+          "phase": "setup",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "4tP3EoyXYpre8XP1MNdcCb6BD2wBWhJNMaBCc7CtuoPj",
+            "7nWFngjGfFZTYaNdkP4ZACRuoZetk2wbuexMoW1qwiDB",
+            "AezZ7BXqN5PUYYcfJSDRrU4oFdkU37UeY7uWM8WJpV1Z",
+            "EqVo8rrHBSSjk1hbCuTjN6gVWVKLJhbAdPn9Jq4rBwqz"
+          ]
+        },
+        {
+          "account_count": 6,
+          "closed_rent_lamports": 0,
+          "compute_units": 3840,
+          "created_rent_lamports": 2275840,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 127964,
+          "packet_bytes": 412,
+          "payer_after": 9989941760,
+          "payer_before": 9992222600,
+          "phase": "begin",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3699,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989936760,
+          "payer_before": 9989941760,
+          "phase": "upload",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3691,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989931760,
+          "payer_before": 9989936760,
+          "phase": "upload",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3683,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 5,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989926760,
+          "payer_before": 9989931760,
+          "phase": "uncertain-upload",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3691,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 6,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989921760,
+          "payer_before": 9989926760,
+          "phase": "resume",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 14,
+          "closed_rent_lamports": 0,
+          "compute_units": 46662,
+          "created_rent_lamports": 2585720,
+          "fee_lamports": 5000,
+          "index": 7,
+          "instruction_count": 4,
+          "loaded_account_bytes": 833768,
+          "packet_bytes": 604,
+          "payer_after": 9987331040,
+          "payer_before": 9989921760,
+          "phase": "uncertain-claim",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "4tP3EoyXYpre8XP1MNdcCb6BD2wBWhJNMaBCc7CtuoPj",
+            "6tAnTWrvjjv2U23Hr2gvUyENMLQ6eKkWoHSxZYiiBAEb",
+            "9U5xX3KAV5XRsmPo67zHRizeycMuNzYwmdABMacYJQLT",
+            "EqVo8rrHBSSjk1hbCuTjN6gVWVKLJhbAdPn9Jq4rBwqz"
+          ]
+        },
+        {
+          "account_count": 4,
+          "closed_rent_lamports": 2275840,
+          "compute_units": 1031,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 8,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128007,
+          "packet_bytes": 265,
+          "payer_after": 9989601880,
+          "payer_before": 9987331040,
+          "phase": "claim-resume",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3540,
+          "created_rent_lamports": 2275840,
+          "fee_lamports": 5000,
+          "index": 9,
+          "instruction_count": 1,
+          "loaded_account_bytes": 127878,
+          "packet_bytes": 360,
+          "payer_after": 9987321040,
+          "payer_before": 9989601880,
+          "phase": "recreated-proof",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        },
+        {
+          "account_count": 4,
+          "closed_rent_lamports": 2275840,
+          "compute_units": 1031,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 10,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128007,
+          "packet_bytes": 265,
+          "payer_after": 9989591880,
+          "payer_before": 9987321040,
+          "phase": "recreated-proof",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "6fqDTEXshU79Vbih9yHTStXP5HKfw2Bjo3rq6e9rB4Xk",
+            "Es9NWEgCA16D9ri1v3uoNZ6MbvjPttTyeJwHpMgkYoyx"
+          ]
+        }
+      ]
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb": {
+      "transactions": 10,
+      "compute_units": 114176,
+      "peak_compute_units": 50037,
+      "max_signed_packet_bytes": 902,
+      "fees_lamports": 50000,
+      "created_rent_lamports": 14935200,
+      "closed_rent_lamports": 4551680,
+      "retained_rent_lamports": 10383520,
+      "payer_before": 10000000000,
+      "payer_after": 9989566480,
+      "payer_fee_rent_conservation": true,
+      "max_loaded_account_bytes": 1349392,
+      "claim_transactions": [
+        {
+          "account_count": 14,
+          "closed_rent_lamports": 0,
+          "compute_units": 50037,
+          "created_rent_lamports": 2611120,
+          "fee_lamports": 5000,
+          "index": 7,
+          "instruction_count": 4,
+          "loaded_account_bytes": 1349392,
+          "packet_bytes": 604,
+          "payer_after": 9987305640,
+          "payer_before": 9989921760,
+          "phase": "uncertain-claim",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "4k4yABSNYah4E7s8i2TsdqwAEQWUVY4RNYrffTHMHDsE",
+            "8busgVjR4DB6vYpGMWwsPSuU4gVwuXJAfgwqWkXqwcy7",
+            "9sS29iUZKNHrjjA4oJk86LFLjAcxeCBT8FeRbyzWiDrZ",
+            "9U2Jh4FX5G2ufywhUGdbJF4HCGRbko5Th7E9ZgtxsVn3"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "account_count": 9,
+          "closed_rent_lamports": 0,
+          "compute_units": 39933,
+          "created_rent_lamports": 7772400,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 1242552,
+          "packet_bytes": 902,
+          "payer_after": 9992222600,
+          "payer_before": 10000000000,
+          "phase": "setup",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "8busgVjR4DB6vYpGMWwsPSuU4gVwuXJAfgwqWkXqwcy7",
+            "96rw6bbvBcG7frMQeNWqWdu63hDf7T7bQ6Ej7BmHWZEs",
+            "9sS29iUZKNHrjjA4oJk86LFLjAcxeCBT8FeRbyzWiDrZ",
+            "o1msmKLki97i7YbWth5tH6kqDA4tPU6cMVLofearBYD"
+          ]
+        },
+        {
+          "account_count": 6,
+          "closed_rent_lamports": 0,
+          "compute_units": 3840,
+          "created_rent_lamports": 2275840,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 127964,
+          "packet_bytes": 412,
+          "payer_after": 9989941760,
+          "payer_before": 9992222600,
+          "phase": "begin",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3699,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989936760,
+          "payer_before": 9989941760,
+          "phase": "upload",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3691,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989931760,
+          "payer_before": 9989936760,
+          "phase": "upload",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3683,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 5,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989926760,
+          "payer_before": 9989931760,
+          "phase": "uncertain-upload",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3691,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 6,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128263,
+          "packet_bytes": 560,
+          "payer_after": 9989921760,
+          "payer_before": 9989926760,
+          "phase": "resume",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 14,
+          "closed_rent_lamports": 0,
+          "compute_units": 50037,
+          "created_rent_lamports": 2611120,
+          "fee_lamports": 5000,
+          "index": 7,
+          "instruction_count": 4,
+          "loaded_account_bytes": 1349392,
+          "packet_bytes": 604,
+          "payer_after": 9987305640,
+          "payer_before": 9989921760,
+          "phase": "uncertain-claim",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "4k4yABSNYah4E7s8i2TsdqwAEQWUVY4RNYrffTHMHDsE",
+            "8busgVjR4DB6vYpGMWwsPSuU4gVwuXJAfgwqWkXqwcy7",
+            "9sS29iUZKNHrjjA4oJk86LFLjAcxeCBT8FeRbyzWiDrZ",
+            "9U2Jh4FX5G2ufywhUGdbJF4HCGRbko5Th7E9ZgtxsVn3"
+          ]
+        },
+        {
+          "account_count": 4,
+          "closed_rent_lamports": 2275840,
+          "compute_units": 1031,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 8,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128007,
+          "packet_bytes": 265,
+          "payer_after": 9989576480,
+          "payer_before": 9987305640,
+          "phase": "claim-resume",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 5,
+          "closed_rent_lamports": 0,
+          "compute_units": 3540,
+          "created_rent_lamports": 2275840,
+          "fee_lamports": 5000,
+          "index": 9,
+          "instruction_count": 1,
+          "loaded_account_bytes": 127878,
+          "packet_bytes": 360,
+          "payer_after": 9987295640,
+          "payer_before": 9989576480,
+          "phase": "recreated-proof",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        },
+        {
+          "account_count": 4,
+          "closed_rent_lamports": 2275840,
+          "compute_units": 1031,
+          "created_rent_lamports": 0,
+          "fee_lamports": 5000,
+          "index": 10,
+          "instruction_count": 3,
+          "loaded_account_bytes": 128007,
+          "packet_bytes": 265,
+          "payer_after": 9989566480,
+          "payer_before": 9987295640,
+          "phase": "recreated-proof",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "9Y95rJRbU1NZnLYMqqHhEzJ2N237BVhGTEBcoRiwB3Py",
+            "AkKHWKqo7sUYutSUgx6u7VoEDEubHec4xcaieQS6vEqv"
+          ]
+        }
+      ]
+    }
+  },
+  "actual_transaction_rows": 20,
+  "ordinary_claim_path_transactions": 7,
+  "ordinary_path_decomposition": "begin + four ordered uploads + atomic ATA/claim + proof close; setup and recreated begin/close bring each finite control to10",
+  "finality_dependency": "Five intervening finalized dependencies before ordinary ATA+claim inclusion; claim finality before proof closure. No live latency inference.",
+  "temporary_proof_bytes": 320,
+  "temporary_proof_rent_lamports": 2275840,
+  "permanent_receipt_bytes": 88,
+  "permanent_receipt_rent_lamports": 1097280,
+  "limitations": [
+    "Owned local SVM with synthetic signatures and IPC only; no public timing/throughput.",
+    "Exact old-handler regressions preserve arbitrary-recipient/cap/overflow/window assertions; new client chooses System and config-PDA recipients across the two Token programs.",
+    "Lost responses cause genuine SIGKILL after owned-bank commitment; finalized status is controlled local test state, not a network finality measurement."
+  ]
+}
