@@ -1,0 +1,1056 @@
+//! Native currency instructions execute real SPL Token CPIs in pinned SVM.
+use anchor_lang::{
+    bytemuck, prelude::Address, programs::System, Discriminator, Id, InstructionData,
+    ToAccountMetas,
+};
+use anchor_v2_testing::{
+    litesvm::LiteSVM, Keypair, Message, Signer, VersionedMessage, VersionedTransaction,
+};
+use serde_json::{json, Value};
+
+fn parameters(identity: [u8; 32]) -> solana::CurrencyParameters {
+    let vector: Value = serde_json::from_str(include_str!(
+        "../../../../docs/specs/perp-mining-vectors/vectors.json"
+    ))
+    .unwrap();
+    let mut modulus = [0u8; 256];
+    modulus.copy_from_slice(
+        &hex::decode(
+            vector["modulus"]["N"]
+                .as_str()
+                .unwrap()
+                .trim_start_matches("0x"),
+        )
+        .unwrap(),
+    );
+    let mut name = [0u8; 64];
+    name[..17].copy_from_slice(b"PRRP Solana Local");
+    let mut symbol = [0u8; 16];
+    symbol[..5].copy_from_slice(b"PRRPS");
+    solana::CurrencyParameters {
+        identity,
+        genesis: [7; 32],
+        name,
+        symbol,
+        modulus,
+        decimals: 6,
+        epoch_budget: 41_666_666_666,
+        era_length: 3500,
+        squarings: 1000,
+        work_window: 10,
+        proof_window: 14,
+        earliest_start: 0,
+        airdrop_ceiling: 15_350_877_192_982,
+    }
+}
+fn currency_address(payer: &Keypair, parameters: &solana::CurrencyParameters) -> Address {
+    Address::find_program_address(
+        &[
+            b"native-currency",
+            payer.pubkey().as_ref(),
+            &parameters.identity,
+        ],
+        &solana::id(),
+    )
+    .0
+}
+fn create(
+    payer: &Keypair,
+    mint: &Keypair,
+    parameters: solana::CurrencyParameters,
+) -> anchor_lang::solana_program::instruction::Instruction {
+    anchor_lang::solana_program::instruction::Instruction::new_with_bytes(
+        solana::id(),
+        &solana::instruction::CreateCurrency {
+            parameters: parameters.clone(),
+        }
+        .data(),
+        solana::accounts::CreateCurrencyAccountConstraints {
+            payer: payer.pubkey(),
+            currency: currency_address(payer, &parameters),
+            mint: mint.pubkey(),
+            token_program: anchor_spl::token::Token::id(),
+            system_program: System::id(),
+        }
+        .to_account_metas(None),
+    )
+}
+
+#[test]
+fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    let mint = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    let parameters = parameters([1; 32]);
+    let currency = currency_address(&payer, &parameters);
+    let instruction = create(&payer, &mint, parameters);
+    let message = Message::new_with_blockhash(
+        &[instruction],
+        Some(&payer.pubkey()),
+        &svm.latest_blockhash(),
+    );
+    let transaction =
+        VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint]).unwrap();
+    let packet = wincode::serialize(&transaction).unwrap().len();
+    assert!(packet <= 1232);
+    let measured = svm.send_transaction(transaction).unwrap();
+    let account = svm.get_account(&currency).unwrap();
+    let state: &solana::NativeCurrency = bytemuck::from_bytes(&account.data[8..]);
+    assert_eq!(state.mint, mint.pubkey());
+    assert_eq!(state.founder, payer.pubkey());
+    assert_eq!(state.mined_lifetime, 291_666_666_602_500);
+    assert_eq!(state.mined_total, 0);
+    assert_eq!(state.decimals, 6);
+    assert_eq!(state.airdrop_ceiling, 15_350_877_192_982);
+    let mint_state = svm.get_account(&mint.pubkey()).unwrap();
+    assert_eq!(mint_state.owner, anchor_spl::token::Token::id());
+    assert_eq!(&mint_state.data[4..36], currency.as_ref());
+    assert_eq!(
+        u64::from_le_bytes(mint_state.data[36..44].try_into().unwrap()),
+        0
+    );
+    assert_eq!(mint_state.data[44], 6);
+    assert_eq!(mint_state.data[45], 1);
+    assert_eq!(&mint_state.data[46..50], &[0u8; 4]);
+    println!(
+        "{}",
+        json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.pubkey().to_string(),
+        "decimals":6,"independent_supply":true,"mined_lifetime_minor":state.mined_lifetime,
+        "airdrop_reserved_minor":state.airdrop_ceiling,"packet_bytes":packet,"compute_units":measured.compute_units_consumed,
+        "currency_rent_lamports":account.lamports,"mint_rent_lamports":mint_state.lamports}})
+    );
+}
+
+#[test]
+fn unsafe_combined_native_supply_rolls_back_currency_and_mint_creation() {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    let mint = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    let mut parameters = parameters([2; 32]);
+    parameters.airdrop_ceiling = u64::MAX;
+    let currency = currency_address(&payer, &parameters);
+    let before = svm.get_account(&payer.pubkey()).unwrap().lamports;
+    let instruction = create(&payer, &mint, parameters);
+    let message = Message::new_with_blockhash(
+        &[instruction],
+        Some(&payer.pubkey()),
+        &svm.latest_blockhash(),
+    );
+    let transaction =
+        VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint]).unwrap();
+    let error = svm.send_transaction(transaction).unwrap_err();
+    assert!(
+        format!("{:?}", error.err).contains("Custom(6013)"),
+        "{error:?}"
+    );
+    assert!(svm.get_account(&currency).is_none());
+    assert!(svm.get_account(&mint.pubkey()).is_none());
+    assert_eq!(
+        before - svm.get_account(&payer.pubkey()).unwrap().lamports,
+        error.meta.fee
+    );
+}
+
+use anchor_lang::solana_program::instruction::Instruction;
+use solana_clock::Clock;
+use solana_slot_hashes::SlotHashes;
+
+fn ix(data: impl InstructionData, accounts: impl ToAccountMetas) -> Instruction {
+    Instruction::new_with_bytes(solana::id(), &data.data(), accounts.to_account_metas(None))
+}
+fn transaction(
+    svm: &LiteSVM,
+    payer: &Keypair,
+    extra: Option<&Keypair>,
+    instruction: Instruction,
+) -> VersionedTransaction {
+    let budget = solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(
+        1_400_000,
+    );
+    let message = Message::new_with_blockhash(
+        &[budget, instruction],
+        Some(&payer.pubkey()),
+        &svm.latest_blockhash(),
+    );
+    let mut signers = vec![payer];
+    if let Some(extra) = extra {
+        signers.push(extra);
+    }
+    VersionedTransaction::try_new(VersionedMessage::Legacy(message), &signers).unwrap()
+}
+fn send(
+    svm: &mut LiteSVM,
+    payer: &Keypair,
+    extra: Option<&Keypair>,
+    instruction: Instruction,
+) -> u64 {
+    // Each submitted transaction has a fresh recent blockhash. Arithmetic resume
+    // additionally checks an onchain sequence rather than relying on signatures.
+    svm.expire_blockhash();
+    let stage = [
+        (
+            solana::instruction::CreateCurrency::DISCRIMINATOR,
+            "create_currency",
+        ),
+        (
+            solana::instruction::StartEpoch::DISCRIMINATOR,
+            "start_epoch",
+        ),
+        (solana::instruction::FixSeed::DISCRIMINATOR, "fix_seed"),
+        (
+            solana::instruction::RecordCommitment::DISCRIMINATOR,
+            "record_commitment",
+        ),
+        (
+            solana::instruction::BeginNativeProof::DISCRIMINATOR,
+            "begin_native_proof",
+        ),
+        (
+            solana::instruction::WriteNativeProof::DISCRIMINATOR,
+            "write_native_proof",
+        ),
+        (
+            solana::instruction::AdvanceNativeProof::DISCRIMINATOR,
+            "advance_native_proof",
+        ),
+        (
+            solana::instruction::AdmitNativeProof::DISCRIMINATOR,
+            "admit_native_proof",
+        ),
+        (
+            solana::instruction::CollectNativeClaim::DISCRIMINATOR,
+            "collect_native_claim",
+        ),
+        (
+            solana::instruction::CloseNativeProof::DISCRIMINATOR,
+            "close_native_proof",
+        ),
+        (
+            solana::instruction::CloseNativeClaim::DISCRIMINATOR,
+            "close_native_claim",
+        ),
+        (
+            solana::instruction::CloseNativeCommitment::DISCRIMINATOR,
+            "close_native_commitment",
+        ),
+        (
+            solana::instruction::CloseNativeEpoch::DISCRIMINATOR,
+            "close_native_epoch",
+        ),
+    ]
+    .into_iter()
+    .find(|(discriminator, _)| instruction.data.starts_with(discriminator))
+    .unwrap()
+    .1;
+    let tx = transaction(svm, payer, extra, instruction);
+    let bytes = wincode::serialize(&tx).unwrap().len();
+    assert!(bytes <= 1232, "packet {bytes}");
+    let writes: Vec<String> = if let VersionedMessage::Legacy(m) = &tx.message {
+        m.account_keys
+            .iter()
+            .enumerate()
+            .filter(|(i, _)| m.is_maybe_writable(*i, None))
+            .map(|(_, a)| a.to_string())
+            .collect()
+    } else {
+        unreachable!()
+    };
+    let measured = svm.send_transaction(tx).unwrap();
+    println!(
+        "{}",
+        json!({"native_transaction":{"stage":stage,"compute_units":measured.compute_units_consumed,"packet_bytes":bytes,"loaded_account_bytes":measured.loaded_accounts_data_size,"fee_lamports":measured.fee,"writable_accounts":writes}})
+    );
+    measured.compute_units_consumed
+}
+fn refuses(svm: &mut LiteSVM, payer: &Keypair, instruction: Instruction, code: u32) {
+    svm.expire_blockhash();
+    let tx = transaction(svm, payer, None, instruction);
+    let failure = svm.send_transaction(tx).unwrap_err();
+    println!(
+        "{}",
+        json!({"native_refusal":{"expected_custom_code":code,"error":format!("{:?}",failure.err),"compute_units":failure.meta.compute_units_consumed,"fee_lamports":failure.meta.fee}})
+    );
+    assert!(
+        format!("{:?}", failure.err).contains(&format!("Custom({code})")),
+        "{failure:?}"
+    );
+}
+fn state<T: bytemuck::Pod>(svm: &LiteSVM, address: Address) -> T {
+    *bytemuck::from_bytes(&svm.get_account(&address).unwrap().data[8..])
+}
+fn time(svm: &mut LiteSVM, timestamp: i64, slot: u64) {
+    let mut clock: Clock = svm.get_sysvar();
+    clock.unix_timestamp = timestamp;
+    clock.slot = slot;
+    svm.set_sysvar(&clock);
+}
+fn epoch_address(currency: Address, number: u64) -> Address {
+    Address::find_program_address(
+        &[b"native-epoch", currency.as_ref(), &number.to_le_bytes()],
+        &solana::id(),
+    )
+    .0
+}
+fn claim_address(epoch: Address, recipient: Address) -> Address {
+    Address::find_program_address(
+        &[b"native-claim", epoch.as_ref(), recipient.as_ref()],
+        &solana::id(),
+    )
+    .0
+}
+fn start(
+    svm: &mut LiteSVM,
+    payer: &Keypair,
+    currency: Address,
+    number: u64,
+    previous: Option<Address>,
+    last: Option<Address>,
+) -> Address {
+    let epoch = epoch_address(currency, number);
+    send(
+        svm,
+        payer,
+        None,
+        ix(
+            solana::instruction::StartEpoch { number },
+            solana::accounts::StartEpochAccountConstraints {
+                payer: payer.pubkey(),
+                currency,
+                epoch,
+                previous_epoch: previous,
+                last_seeded_epoch: last,
+                system_program: System::id(),
+            },
+        ),
+    );
+    epoch
+}
+fn seed(svm: &mut LiteSVM, payer: &Keypair, currency: Address, epoch: Address) {
+    let e: solana::NativeEpoch = state(svm, epoch);
+    time(svm, e.start_time as i64 + 1, e.start_slot + 1);
+    let hashes = SlotHashes::new(&[(e.start_slot, [19u8; 32].into())]);
+    svm.set_sysvar(&hashes);
+    send(
+        svm,
+        payer,
+        None,
+        ix(
+            solana::instruction::FixSeed {},
+            solana::accounts::FixSeedAccountConstraints {
+                currency,
+                epoch,
+                slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+            },
+        ),
+    );
+}
+struct Proof {
+    data: Vec<u8>,
+    hint: u16,
+    commitment: [u8; 32],
+    transcript: [u8; 32],
+    address: Address,
+    recipient: Address,
+}
+fn proof(
+    svm: &LiteSVM,
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    recipient: Address,
+) -> Proof {
+    let c: solana::NativeCurrency = state(svm, currency);
+    let e: solana::NativeEpoch = state(svm, epoch);
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+    let statement = json!({"genesis":hex::encode(c.genesis),"program":hex::encode(solana::id()),"currency":hex::encode(currency),"modulus":hex::encode(c.modulus),"squarings":c.squarings,"epoch":e.number,"seed":hex::encode(e.seed),"recipient":hex::encode(recipient)});
+    let path = std::env::temp_dir().join(format!(
+        "coremine-native-{}-{}.json",
+        std::process::id(),
+        recipient
+    ));
+    std::fs::write(&path, statement.to_string()).unwrap();
+    let result = std::process::Command::new(root.join(".venv/bin/python"))
+        .current_dir(&root)
+        .args(["-B", "-m", "coremine.solana_reference"])
+        .arg(&path)
+        .output()
+        .unwrap();
+    std::fs::remove_file(path).unwrap();
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let generated: Value = serde_json::from_slice(&result.stdout).unwrap();
+    let data = hex::decode(
+        generated["proof_data"]
+            .as_str()
+            .unwrap()
+            .trim_start_matches("0x"),
+    )
+    .unwrap();
+    let hint = generated["hint"].as_u64().unwrap() as u16;
+    let commitment = hex::decode(
+        generated["commitment"]
+            .as_str()
+            .unwrap()
+            .trim_start_matches("0x"),
+    )
+    .unwrap()
+    .try_into()
+    .unwrap();
+    let transcript =
+        solana::instructions::native::native_transcript(&currency, &epoch, &recipient, hint, &data);
+    let address = Address::find_program_address(
+        &[
+            b"native-proof",
+            currency.as_ref(),
+            epoch.as_ref(),
+            payer.pubkey().as_ref(),
+            &transcript,
+        ],
+        &solana::id(),
+    )
+    .0;
+    Proof {
+        data,
+        hint,
+        commitment,
+        transcript,
+        address,
+        recipient,
+    }
+}
+fn commitment(
+    svm: &mut LiteSVM,
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+) -> Address {
+    let commitment = Address::find_program_address(
+        &[b"native-commit", epoch.as_ref(), &p.commitment],
+        &solana::id(),
+    )
+    .0;
+    send(
+        svm,
+        payer,
+        None,
+        ix(
+            solana::instruction::RecordCommitment {
+                value: p.commitment,
+            },
+            solana::accounts::RecordCommitmentAccountConstraints {
+                payer: payer.pubkey(),
+                currency,
+                epoch,
+                commitment,
+                system_program: System::id(),
+            },
+        ),
+    );
+    commitment
+}
+fn begin(payer: &Keypair, currency: Address, epoch: Address, p: &Proof) -> Instruction {
+    ix(
+        solana::instruction::BeginNativeProof {
+            transcript: p.transcript,
+            recipient: p.recipient,
+            hint: p.hint,
+        },
+        solana::accounts::BeginNativeProofAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            verification: p.address,
+            system_program: System::id(),
+        },
+    )
+}
+fn upload(svm: &mut LiteSVM, payer: &Keypair, currency: Address, epoch: Address, p: &Proof) {
+    send(svm, payer, None, begin(payer, currency, epoch, p));
+    for chunk in p.data.chunks(256) {
+        send(
+            svm,
+            payer,
+            None,
+            ix(
+                solana::instruction::WriteNativeProof {
+                    chunk: chunk.to_vec(),
+                },
+                solana::accounts::WriteNativeProofAccountConstraints {
+                    authority: payer.pubkey(),
+                    verification: p.address,
+                },
+            ),
+        );
+    }
+}
+fn advance(currency: Address, epoch: Address, p: &Proof, expected_sequence: u64) -> Instruction {
+    ix(
+        solana::instruction::AdvanceNativeProof { expected_sequence },
+        solana::accounts::AdvanceNativeProofAccountConstraints {
+            currency,
+            epoch,
+            verification: p.address,
+        },
+    )
+}
+fn admit(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+) -> Instruction {
+    ix(
+        solana::instruction::AdmitNativeProof {},
+        solana::accounts::AdmitNativeProofAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            verification: p.address,
+            commitment,
+            claim: claim_address(epoch, p.recipient),
+            system_program: System::id(),
+        },
+    )
+}
+fn destination(mint: Address, recipient: Address) -> Address {
+    Address::find_program_address(
+        &[
+            recipient.as_ref(),
+            anchor_spl::token::Token::id().as_ref(),
+            mint.as_ref(),
+        ],
+        &anchor_spl::associated_token::AssociatedToken::id(),
+    )
+    .0
+}
+fn collect(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    mint: Address,
+    recipient: Address,
+) -> Instruction {
+    ix(
+        solana::instruction::CollectNativeClaim {},
+        solana::accounts::CollectNativeClaimAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            claim: claim_address(epoch, recipient),
+            mint,
+            recipient,
+            destination: destination(mint, recipient),
+            token_program: anchor_spl::token::Token::id(),
+            associated_token_program: anchor_spl::associated_token::AssociatedToken::id(),
+            system_program: System::id(),
+        },
+    )
+}
+#[test]
+fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims() {
+    let mut svm = LiteSVM::new();
+    let founder = Keypair::new();
+    let second = Keypair::new();
+    let mint = Keypair::new();
+    for payer in [&founder, &second] {
+        svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    }
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    time(&mut svm, 100, 10);
+    let mut params = parameters([3; 32]);
+    params.epoch_budget = 5;
+    params.era_length = 2;
+    params.airdrop_ceiling = 0;
+    params.earliest_start = 100;
+    let currency = currency_address(&founder, &params);
+    send(
+        &mut svm,
+        &founder,
+        Some(&mint),
+        create(&founder, &mint, params),
+    );
+    let epoch = start(&mut svm, &founder, currency, 1, None, None);
+    seed(&mut svm, &founder, currency, epoch);
+    let a = proof(&svm, &founder, currency, epoch, founder.pubkey());
+    let b = proof(&svm, &second, currency, epoch, second.pubkey());
+    let ca = commitment(&mut svm, &founder, currency, epoch, &a);
+    let cb = commitment(&mut svm, &second, currency, epoch, &b);
+    refuses(
+        &mut svm,
+        &founder,
+        begin(&founder, currency, epoch, &a),
+        6008,
+    );
+    let e: solana::NativeEpoch = state(&svm, epoch);
+    time(&mut svm, e.commit_deadline as i64, 12);
+    upload(&mut svm, &founder, currency, epoch, &a);
+    upload(&mut svm, &second, currency, epoch, &b);
+    // Independent progress accounts and distinct fee payers interleave. Each
+    // arithmetic transaction reads the epoch; admission alone changes count.
+    let mut sequence = 0;
+    loop {
+        let sa: solana::NativeVerification = state(&svm, a.address);
+        if sa.core.verified == 1 {
+            break;
+        }
+        send(
+            &mut svm,
+            &founder,
+            None,
+            advance(currency, epoch, &a, sequence),
+        );
+        send(
+            &mut svm,
+            &second,
+            None,
+            advance(currency, epoch, &b, sequence),
+        );
+        sequence += 1;
+        assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
+    }
+    assert_eq!(sequence, 89);
+    assert_eq!(
+        state::<solana::NativeVerification>(&svm, b.address)
+            .core
+            .verified,
+        1
+    );
+    refuses(
+        &mut svm,
+        &founder,
+        advance(currency, epoch, &a, sequence - 1),
+        6007,
+    );
+    send(
+        &mut svm,
+        &founder,
+        None,
+        admit(&founder, currency, epoch, &a, ca),
+    );
+    send(
+        &mut svm,
+        &second,
+        None,
+        admit(&second, currency, epoch, &b, cb),
+    );
+    refuses(
+        &mut svm,
+        &founder,
+        admit(&founder, currency, epoch, &a, ca),
+        6011,
+    );
+    assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 2);
+    refuses(
+        &mut svm,
+        &founder,
+        ix(
+            solana::instruction::CloseNativeClaim {},
+            solana::accounts::CloseNativeClaimAccountConstraints {
+                claim: claim_address(epoch, a.recipient),
+                refund: founder.pubkey(),
+            },
+        ),
+        6012,
+    );
+    // The same valid proof can be completed by another fee payer, but the
+    // currency claim registry remains keyed only by epoch and recipient.
+    let replay = rebound(
+        &a,
+        &second,
+        currency,
+        epoch,
+        a.recipient,
+        a.hint,
+        a.data.clone(),
+    );
+    upload(&mut svm, &second, currency, epoch, &replay);
+    for sequence in 0..89 {
+        send(
+            &mut svm,
+            &second,
+            None,
+            advance(currency, epoch, &replay, sequence),
+        );
+    }
+    refuses(
+        &mut svm,
+        &second,
+        admit(&second, currency, epoch, &replay, ca),
+        6011,
+    );
+    assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 2);
+    send(
+        &mut svm,
+        &second,
+        None,
+        ix(
+            solana::instruction::CloseNativeProof {},
+            solana::accounts::CloseNativeProofAccountConstraints {
+                verification: replay.address,
+                refund: second.pubkey(),
+            },
+        ),
+    );
+    assert!(svm.get_account(&replay.address).is_none());
+    refuses(
+        &mut svm,
+        &founder,
+        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+        6012,
+    );
+    assert!(svm
+        .get_account(&destination(mint.pubkey(), founder.pubkey()))
+        .is_none());
+    time(&mut svm, e.proof_deadline as i64, 13);
+    send(
+        &mut svm,
+        &founder,
+        None,
+        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+    );
+    send(
+        &mut svm,
+        &second,
+        None,
+        collect(&second, currency, epoch, mint.pubkey(), second.pubkey()),
+    );
+    let mint_data = svm.get_account(&mint.pubkey()).unwrap().data;
+    let supply = u64::from_le_bytes(mint_data[36..44].try_into().unwrap());
+    assert_eq!(supply, 4);
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).mined_total,
+        4
+    );
+    for recipient in [founder.pubkey(), second.pubkey()] {
+        let data = svm
+            .get_account(&destination(mint.pubkey(), recipient))
+            .unwrap()
+            .data;
+        assert_eq!(u64::from_le_bytes(data[64..72].try_into().unwrap()), 2);
+    }
+    refuses(
+        &mut svm,
+        &founder,
+        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+        6011,
+    );
+    for (payer, p, commit) in [(&founder, &a, ca), (&second, &b, cb)] {
+        let claim = claim_address(epoch, p.recipient);
+        let rent = svm.get_account(&p.address).unwrap().lamports
+            + svm.get_account(&claim).unwrap().lamports
+            + svm.get_account(&commit).unwrap().lamports;
+        let before = svm.get_account(&payer.pubkey()).unwrap().lamports;
+        send(
+            &mut svm,
+            payer,
+            None,
+            ix(
+                solana::instruction::CloseNativeProof {},
+                solana::accounts::CloseNativeProofAccountConstraints {
+                    verification: p.address,
+                    refund: payer.pubkey(),
+                },
+            ),
+        );
+        send(
+            &mut svm,
+            payer,
+            None,
+            ix(
+                solana::instruction::CloseNativeClaim {},
+                solana::accounts::CloseNativeClaimAccountConstraints {
+                    claim,
+                    refund: payer.pubkey(),
+                },
+            ),
+        );
+        send(
+            &mut svm,
+            payer,
+            None,
+            ix(
+                solana::instruction::CloseNativeCommitment {},
+                solana::accounts::CloseNativeCommitmentAccountConstraints {
+                    commitment: commit,
+                    refund: payer.pubkey(),
+                },
+            ),
+        );
+        assert!(svm.get_account(&p.address).is_none());
+        assert!(svm.get_account(&claim).is_none());
+        assert!(svm.get_account(&commit).is_none());
+        assert_eq!(
+            svm.get_account(&payer.pubkey()).unwrap().lamports,
+            before + rent - 15_000
+        );
+        refuses(&mut svm, payer, begin(payer, currency, epoch, p), 6008);
+        assert!(svm.get_account(&p.address).is_none());
+        assert!(svm.get_account(&claim).is_none());
+    }
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).mined_total,
+        4
+    );
+    let next = start(&mut svm, &founder, currency, 2, Some(epoch), Some(epoch));
+    seed(&mut svm, &founder, currency, next);
+    let rent = svm.get_account(&epoch).unwrap().lamports;
+    let before = svm.get_account(&founder.pubkey()).unwrap().lamports;
+    send(
+        &mut svm,
+        &founder,
+        None,
+        ix(
+            solana::instruction::CloseNativeEpoch {},
+            solana::accounts::CloseNativeEpochAccountConstraints {
+                currency,
+                epoch,
+                refund: founder.pubkey(),
+            },
+        ),
+    );
+    assert!(svm.get_account(&epoch).is_none());
+    assert_eq!(
+        svm.get_account(&founder.pubkey()).unwrap().lamports,
+        before + rent - 5000
+    );
+    println!(
+        "{}",
+        json!({"native_lifecycle":{"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
+    );
+}
+
+fn rebound(
+    original: &Proof,
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    recipient: Address,
+    hint: u16,
+    data: Vec<u8>,
+) -> Proof {
+    let transcript =
+        solana::instructions::native::native_transcript(&currency, &epoch, &recipient, hint, &data);
+    let address = Address::find_program_address(
+        &[
+            b"native-proof",
+            currency.as_ref(),
+            epoch.as_ref(),
+            payer.pubkey().as_ref(),
+            &transcript,
+        ],
+        &solana::id(),
+    )
+    .0;
+    Proof {
+        data,
+        hint,
+        commitment: original.commitment,
+        transcript,
+        address,
+        recipient,
+    }
+}
+
+#[test]
+fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    let mint = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    time(&mut svm, 200, 20);
+    let mut params = parameters([4; 32]);
+    params.earliest_start = 200;
+    let currency = currency_address(&payer, &params);
+    send(&mut svm, &payer, Some(&mint), create(&payer, &mint, params));
+    let epoch = start(&mut svm, &payer, currency, 1, None, None);
+    seed(&mut svm, &payer, currency, epoch);
+    let good = proof(&svm, &payer, currency, epoch, payer.pubkey());
+    let commit = commitment(&mut svm, &payer, currency, epoch, &good);
+    let e: solana::NativeEpoch = state(&svm, epoch);
+    time(&mut svm, e.commit_deadline as i64, 22);
+    // Mutations remain structurally valid and hash-bound, so the configured
+    // domain checks, rather than the upload hash alone, must reject them.
+    for (offset, code) in [
+        (0, 6007),
+        (256, 6007),
+        (1056, 6007),
+        (1072, 6007),
+        (1104, 6007),
+        (1136, 6007),
+    ] {
+        let mut data = good.data.clone();
+        data[offset] ^= 2;
+        let bad = rebound(
+            &good,
+            &payer,
+            currency,
+            epoch,
+            good.recipient,
+            good.hint,
+            data,
+        );
+        upload(&mut svm, &payer, currency, epoch, &bad);
+        refuses(&mut svm, &payer, advance(currency, epoch, &bad, 0), code);
+        assert_eq!(
+            state::<solana::NativeVerification>(&svm, bad.address).sequence,
+            0
+        );
+        send(
+            &mut svm,
+            &payer,
+            None,
+            ix(
+                solana::instruction::CloseNativeProof {},
+                solana::accounts::CloseNativeProofAccountConstraints {
+                    verification: bad.address,
+                    refund: payer.pubkey(),
+                },
+            ),
+        );
+    }
+    let bad = rebound(
+        &good,
+        &payer,
+        currency,
+        epoch,
+        good.recipient,
+        good.hint.wrapping_add(1),
+        good.data.clone(),
+    );
+    upload(&mut svm, &payer, currency, epoch, &bad);
+    refuses(&mut svm, &payer, advance(currency, epoch, &bad, 0), 6003);
+    // A quotient-equation mutation preserves the genuine passing prime and
+    // all64 witness checks, but fails the final RSA equation in the SBF program.
+    let mut data = good.data.clone();
+    data[768] ^= 2;
+    let bad = rebound(
+        &good,
+        &payer,
+        currency,
+        epoch,
+        good.recipient,
+        good.hint,
+        data,
+    );
+    upload(&mut svm, &payer, currency, epoch, &bad);
+    for sequence in 0..88 {
+        send(
+            &mut svm,
+            &payer,
+            None,
+            advance(currency, epoch, &bad, sequence),
+        );
+    }
+    assert_eq!(
+        state::<solana::NativeVerification>(&svm, bad.address)
+            .core
+            .next_round,
+        64
+    );
+    refuses(&mut svm, &payer, advance(currency, epoch, &bad, 88), 6004);
+    refuses(
+        &mut svm,
+        &payer,
+        admit(&payer, currency, epoch, &bad, commit),
+        6004,
+    );
+    assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
+    assert!(svm
+        .get_account(&claim_address(epoch, good.recipient))
+        .is_none());
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).mined_total,
+        0
+    );
+}
+
+#[test]
+fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_atomically() {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    time(&mut svm, 300, 30);
+    for case in 0..8 {
+        let mint = Keypair::new();
+        let mut p = parameters([10 + case; 32]);
+        let code = match case {
+            0 => {
+                p.epoch_budget = 0;
+                6006
+            }
+            1 => {
+                p.era_length = 0;
+                6006
+            }
+            2 => {
+                p.squarings = 0;
+                6006
+            }
+            3 => {
+                p.work_window = 0;
+                6006
+            }
+            4 => {
+                p.decimals = 20;
+                6006
+            }
+            5 => {
+                p.modulus[255] &= 254;
+                6006
+            }
+            6 => {
+                p.earliest_start = i64::MAX as u64;
+                6015
+            }
+            _ => {
+                p.epoch_budget = u64::MAX;
+                6013
+            }
+        };
+        let currency = currency_address(&payer, &p);
+        svm.expire_blockhash();
+        let tx = transaction(&svm, &payer, Some(&mint), create(&payer, &mint, p));
+        let failure = svm.send_transaction(tx).unwrap_err();
+        println!(
+            "{}",
+            json!({"native_refusal":{"expected_custom_code":code,"error":format!("{:?}",failure.err),"compute_units":failure.meta.compute_units_consumed,"fee_lamports":failure.meta.fee}})
+        );
+        assert!(
+            format!("{:?}", failure.err).contains(&format!("Custom({code})")),
+            "case {case}: {failure:?}"
+        );
+        assert!(svm.get_account(&currency).is_none());
+        assert!(svm.get_account(&mint.pubkey()).is_none());
+    }
+}

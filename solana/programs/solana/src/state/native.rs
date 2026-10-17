@@ -1,0 +1,105 @@
+use crate::Verification;
+use anchor_lang::prelude::*;
+
+#[derive(SchemaRead, SchemaWrite, Clone, IdlType)]
+pub struct CurrencyParameters {
+    pub identity: [u8; 32],
+    pub genesis: [u8; 32],
+    pub name: [u8; 64],
+    pub symbol: [u8; 16],
+    pub modulus: [u8; 256],
+    pub decimals: u8,
+    pub epoch_budget: u64,
+    pub era_length: u64,
+    pub squarings: u64,
+    pub work_window: u64,
+    pub proof_window: u64,
+    pub earliest_start: u64,
+    pub airdrop_ceiling: u64,
+}
+
+#[account]
+pub struct NativeCurrency {
+    pub founder: Address,
+    pub identity: [u8; 32],
+    pub genesis: [u8; 32],
+    pub mint: Address,
+    pub name: [u8; 64],
+    pub symbol: [u8; 16],
+    pub modulus: [u8; 256],
+    pub epoch_budget: u64,
+    pub era_length: u64,
+    pub squarings: u64,
+    pub work_window: u64,
+    pub proof_window: u64,
+    pub earliest_start: u64,
+    pub airdrop_ceiling: u64,
+    pub mined_lifetime: u64,
+    pub mined_total: u64,
+    pub latest_epoch: u64,
+    pub seeded_count: u64,
+    pub last_seeded_epoch: u64,
+    pub bump: u8,
+    pub decimals: u8,
+    pub padding: [u8; 6],
+}
+
+#[account]
+pub struct NativeEpoch {
+    pub currency: Address,
+    pub number: u64,
+    pub start_slot: u64,
+    pub start_time: u64,
+    pub commit_deadline: u64,
+    pub proof_deadline: u64,
+    pub budget: u64,
+    pub count: u64,
+    pub collected_count: u64,
+    pub rent_recipient: Address,
+    pub seed: [u8; 32],
+    pub digest: [u8; 32],
+    pub previous_seed: [u8; 32],
+    pub previous_digest: [u8; 32],
+    pub bump: u8,
+    pub padding: [u8; 7],
+}
+
+#[account]
+pub struct NativeCommitment {
+    pub epoch: Address,
+    pub value: [u8; 32],
+    pub registered: u64,
+    pub expires: u64,
+    pub rent_recipient: Address,
+    pub bump: u8,
+    pub padding: [u8; 7],
+}
+
+#[account]
+pub struct NativeVerification {
+    pub core: Verification,
+    pub currency: Address,
+    pub epoch: Address,
+    pub recipient: Address,
+    pub seed: [u8; 32],
+    pub number: u64,
+    pub expires: u64,
+    pub sequence: u64,
+    pub rent_recipient: Address,
+    pub hint: u16,
+    pub bump: u8,
+    pub padding: [u8; 5],
+}
+
+#[account]
+pub struct NativeClaim {
+    pub currency: Address,
+    pub epoch: Address,
+    pub recipient: Address,
+    pub rent_recipient: Address,
+    pub expires: u64,
+    pub admitted: u64,
+    pub collected: u64,
+    pub bump: u8,
+    pub padding: [u8; 7],
+}

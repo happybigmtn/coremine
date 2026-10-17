@@ -53,37 +53,70 @@ pub fn step(state: &mut Verification) -> Result<()> {
     if state.phase == 0 {
         let actual = transcript(&state.data);
         require!(actual == state.transcript, MiningError::InvalidOperand);
-        let n = U2048::from_le_slice(&state.data[..256]);
-        require!(
-            state.data[255] & 128 != 0 && state.data[0] & 1 == 1,
-            MiningError::InvalidOperand
-        );
-        let half = n.shr_vartime(1);
-        for (index, value) in state.data[256..1024].chunks_exact(256).enumerate() {
-            let value = U2048::from_le_slice(value);
-            let minimum = if index < 2 { U2048::ONE } else { U2048::ZERO };
-            require!(
-                value > minimum && value <= half,
-                MiningError::InvalidOperand
-            );
-        }
-        require!(
-            u64::from_le_bytes(state.data[1064..1072].try_into().unwrap()) == 64,
-            MiningError::InvalidPrime
-        );
-        require!(
-            u64::from_le_bytes(state.data[1056..1064].try_into().unwrap()) > 0,
-            MiningError::InvalidOperand
-        );
+        validate_operands(state)?;
         validate_domain(&state.data)?;
         state.phase = 1;
         state.accumulator[0] = 1;
         // Domain reconstruction and its RSA square have their own bounded stage.
         return Ok(());
     }
+    advance_arithmetic(state)
+}
+
+/// Starts the shared arithmetic after the caller has authenticated its own
+/// immutable domain and uploaded transcript. Native admission supplies 32-byte
+/// identities; the feasibility wrapper supplies its published EVM context.
+pub(crate) fn start_bound(state: &mut Verification) -> Result<()> {
+    require!(
+        state.phase == 0 && state.verified == 0,
+        MiningError::AlreadyVerified
+    );
+    require!(
+        state.length == state.data.len() as u64,
+        MiningError::InvalidLength
+    );
+    validate_operands(state)?;
+    state.phase = 1;
+    state.accumulator = [0; 256];
+    state.accumulator[0] = 1;
+    Ok(())
+}
+
+fn validate_operands(state: &Verification) -> Result<()> {
+    let n = U2048::from_le_slice(&state.data[..256]);
+    require!(
+        state.data[255] & 128 != 0 && state.data[0] & 1 == 1,
+        MiningError::InvalidOperand
+    );
+    let half = n.shr_vartime(1);
+    for (index, value) in state.data[256..1024].chunks_exact(256).enumerate() {
+        let value = U2048::from_le_slice(value);
+        let minimum = if index < 2 { U2048::ONE } else { U2048::ZERO };
+        require!(
+            value > minimum && value <= half,
+            MiningError::InvalidOperand
+        );
+    }
+    require!(
+        u64::from_le_bytes(state.data[1064..1072].try_into().unwrap()) == 64,
+        MiningError::InvalidPrime
+    );
+    require!(
+        u64::from_le_bytes(state.data[1056..1064].try_into().unwrap()) > 0,
+        MiningError::InvalidOperand
+    );
+    Ok(())
+}
+
+pub(crate) fn advance_arithmetic(state: &mut Verification) -> Result<()> {
+    require!(state.verified == 0, MiningError::AlreadyVerified);
     match state.phase {
         1 => {
-            let end = (state.next_round + 3).min(64);
+            let end = state
+                .next_round
+                .checked_add(3)
+                .ok_or(MiningError::InvalidOperand)?
+                .min(64);
             primality_slice(&state.data[1024..1056], state.next_round, end)?;
             state.next_round = end;
             if end == 64 {
@@ -138,10 +171,21 @@ fn rsa_step(state: &mut Verification) -> Result<()> {
     };
     let base = FixedMontyForm::new(&U2048::from_le_slice(base_bytes), &params);
     let mut accumulator = FixedMontyForm::new(&U2048::from_le_slice(&state.accumulator), &params);
-    let end = (state.processed_bits + 8).min(256);
+    let end = state
+        .processed_bits
+        .checked_add(8)
+        .ok_or(MiningError::InvalidOperand)?
+        .min(256);
     for position in state.processed_bits..end {
         accumulator = accumulator.square();
-        if exponent.bit_vartime((255 - position) as u32) {
+        if exponent.bit_vartime(
+            u32::try_from(
+                255u64
+                    .checked_sub(position)
+                    .ok_or(MiningError::InvalidOperand)?,
+            )
+            .map_err(|_| MiningError::InvalidOperand)?,
+        ) {
             accumulator = accumulator.mul(&base);
         }
     }
@@ -156,7 +200,10 @@ fn rsa_step(state: &mut Verification) -> Result<()> {
             state.accumulator = [0; 256];
             state.accumulator[0] = 1;
         }
-        state.phase += 1;
+        state.phase = state
+            .phase
+            .checked_add(1)
+            .ok_or(MiningError::InvalidOperand)?;
     }
     Ok(())
 }
@@ -196,19 +243,7 @@ fn validate_domain(data: &[u8]) -> Result<()> {
         &word(work),
         &context[68..88],
     ]);
-    let mut wide = [0u8; 512];
-    for block in 0..9u64 {
-        let digest = solana_keccak_hasher::hashv(&[h.as_ref(), &word(block)]);
-        wide[224 + block as usize * 32..256 + block as usize * 32].copy_from_slice(digest.as_ref());
-    }
-    wide.reverse();
-    let n = U2048::from_le_slice(&data[..256]);
-    let reduced = U4096::from_le_slice(&wide).rem_vartime(&NonZero::new(n).unwrap());
-    let params = FixedMontyParams::new_vartime(Odd::new(n).unwrap());
-    let mut base = FixedMontyForm::new(&reduced, &params).square().retrieve();
-    if base > n.shr_vartime(1) {
-        base = n.wrapping_sub(&base);
-    }
+    let base = base_from_hash(&data[..256], h.as_ref())?;
     require!(
         base > U2048::ONE && base == U2048::from_le_slice(&data[256..512]),
         MiningError::InvalidOperand
@@ -237,4 +272,26 @@ fn validate_domain(data: &[u8]) -> Result<()> {
     candidate.reverse();
     require!(candidate == data[1024..1056], MiningError::InvalidPrime);
     Ok(())
+}
+
+#[inline(never)]
+pub(crate) fn base_from_hash(modulus: &[u8], hash: &[u8]) -> Result<U2048> {
+    require!(
+        modulus.len() == 256 && modulus[255] & 128 != 0 && modulus[0] & 1 == 1,
+        MiningError::InvalidOperand
+    );
+    let mut wide = [0u8; 512];
+    for block in 0..9u64 {
+        let digest = solana_keccak_hasher::hashv(&[hash, &word(block)]);
+        wide[224 + block as usize * 32..256 + block as usize * 32].copy_from_slice(digest.as_ref());
+    }
+    wide.reverse();
+    let n = U2048::from_le_slice(modulus);
+    let reduced = U4096::from_le_slice(&wide).rem_vartime(&NonZero::new(n).unwrap());
+    let params = FixedMontyParams::new_vartime(Odd::new(n).unwrap());
+    let mut base = FixedMontyForm::new(&reduced, &params).square().retrieve();
+    if base > n.shr_vartime(1) {
+        base = n.wrapping_sub(&base);
+    }
+    Ok(base)
 }

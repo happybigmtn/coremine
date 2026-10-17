@@ -19,6 +19,7 @@ idl-build = []
 profile = ["anchor-v2-testing/profile"]
 
 [dependencies]
+anchor-spl = "=2.0.0-rc.2"
 crypto-bigint = { version = "=0.7.5", default-features = false }
 # Once anchor-lang is published to crates.io, swap to: anchor-lang = "2.0.0-rc.2"
 anchor-lang = "=2.0.0-rc.2"
@@ -29,6 +30,8 @@ solana-keccak-hasher = "=3.1.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+solana-clock = "=4.0.0"
+solana-slot-hashes = { version = "=3.2.0", features = ["wincode"] }
 solana-sdk-ids = "=3.1.0"
 solana-loader-v3-interface = { version = "=8.1.1", features = ["wincode"] }
 num-bigint = "0.4"

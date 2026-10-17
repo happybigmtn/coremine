@@ -5,9 +5,10 @@ and test vectors from PRRP. Mining rewards require a verifiable delay computatio
 a mined claim can be collected once its epoch is final.
 
 Development is in progress. The current extraction builds independently of the
-exchange and retains its original mining semantics. Generic named deployments,
-native Solana Anchor v2 mining and shared-currency interoperability remain required
-work. Independent per-chain deployment supplies are separate currencies. A shared
+exchange and retains its original mining semantics. Generic native EVM deployments
+pass two named local configurations. A bounded native Solana Anchor v2 mining
+lifecycle is under development; full native support and shared-currency
+interoperability remain required work. Independent per-chain deployment supplies are separate currencies. A shared
 currency requires an authenticated conservation mechanism and is a later stage.
 
 ## Local build and verification
@@ -48,3 +49,6 @@ Source extraction history and its exact mapping are described in
 The [native EVM guide](docs/native-evm.md) documents generic configurations,
 unsigned builds and complete short local lifecycle commands for PRRP and Copper.
 Their supplies are independent. The examples use a public-factor test modulus.
+
+The [native Solana guide](docs/native-solana.md) describes the bounded local
+commitment, proof, delayed collection and account-rent lifecycle and its limits.

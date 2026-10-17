@@ -1,15 +1,93 @@
 use anchor_lang::prelude::*;
+pub mod instructions;
 #[cfg(feature = "modexp-probe")]
 mod modexp_probe;
 pub mod software;
+pub mod state;
+pub use instructions::native::*;
+pub use state::native::*;
 
 declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
 
-/// This instruction harness measures the existing proof equation and primality
-/// workload in SBF. It creates no token and grants no mining reward.
+/// Native currency instructions and the retained published-vector verifier diagnostics.
+/// Diagnostic arithmetic acceptance is separate from native claim admission.
 #[program]
 pub mod solana {
     use super::*;
+
+    pub fn create_currency(
+        context: &mut Context<CreateCurrencyAccountConstraints>,
+        parameters: CurrencyParameters,
+    ) -> Result<()> {
+        instructions::native::create_currency(context, parameters)
+    }
+
+    pub fn start_epoch(
+        context: &mut Context<StartEpochAccountConstraints>,
+        number: u64,
+    ) -> Result<()> {
+        instructions::native::start_epoch(context, number)
+    }
+    pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> {
+        instructions::native::fix_seed(context)
+    }
+    pub fn record_commitment(
+        context: &mut Context<RecordCommitmentAccountConstraints>,
+        value: [u8; 32],
+    ) -> Result<()> {
+        instructions::native::record_commitment(context, value)
+    }
+
+    pub fn begin_native_proof(
+        context: &mut Context<BeginNativeProofAccountConstraints>,
+        transcript: [u8; 32],
+        recipient: Address,
+        hint: u16,
+    ) -> Result<()> {
+        instructions::native::begin_native_proof(context, transcript, recipient, hint)
+    }
+    pub fn write_native_proof(
+        context: &mut Context<WriteNativeProofAccountConstraints>,
+        chunk: Vec<u8>,
+    ) -> Result<()> {
+        instructions::native::write_native_proof(context, chunk)
+    }
+    pub fn advance_native_proof(
+        context: &mut Context<AdvanceNativeProofAccountConstraints>,
+        expected_sequence: u64,
+    ) -> Result<()> {
+        instructions::native::advance_native_proof(context, expected_sequence)
+    }
+    pub fn admit_native_proof(
+        context: &mut Context<AdmitNativeProofAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::admit_native_proof(context)
+    }
+    pub fn collect_native_claim(
+        context: &mut Context<CollectNativeClaimAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::collect_native_claim(context)
+    }
+    pub fn close_native_proof(
+        context: &mut Context<CloseNativeProofAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::close_native_proof(context)
+    }
+    pub fn close_native_claim(
+        context: &mut Context<CloseNativeClaimAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::close_native_claim(context)
+    }
+    pub fn close_native_commitment(
+        context: &mut Context<CloseNativeCommitmentAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::close_native_commitment(context)
+    }
+    pub fn close_native_epoch(
+        context: &mut Context<CloseNativeEpochAccountConstraints>,
+    ) -> Result<()> {
+        instructions::native::close_native_epoch(context)
+    }
 
     pub fn initialize_verification(
         ctx: &mut Context<InitializeVerification>,
@@ -156,4 +234,14 @@ pub enum MiningError {
     InvalidPrime,
     InvalidProof,
     ModexpProbeDisabled,
+    InvalidConfiguration,
+    WrongDomain,
+    WrongWindow,
+    SeedUnavailable,
+    CommitmentMissing,
+    DuplicateClaim,
+    NotFinal,
+    SupplyExceeded,
+    IntegerOverflow,
+    ClockOutOfRange,
 }

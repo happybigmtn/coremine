@@ -11,3 +11,6 @@
 - Build exact chain-bound unsigned artifacts for two independent currencies.
 - Retain real local interrupted-resume/commit/prove/collect/continue receipts on chains31337/31338.
 - Publish per-configuration reference vectors checked against native C proofs.
+- Add an Anchor v2 native32-byte deployment/epoch/recipient mining lifecycle with real token minting.
+- Keep all 64 primality witnesses and RSA2048 verification in resumable proof progress.
+- Check duplicate admission, delayed collection, integer dust and account-rent recovery in local SVM.
