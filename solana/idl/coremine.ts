@@ -730,6 +730,13 @@ export type Solana = {
           "optional": true
         },
         {
+          "name": "slotHashes",
+          "docs": [
+            "CHECK: canonical retained block hashes establish early seed expiry."
+          ],
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
         }

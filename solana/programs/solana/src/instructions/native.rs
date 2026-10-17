@@ -1,3 +1,4 @@
+use super::epoch_hash::{starting_hash, StartingHash};
 use crate::{software, state::native::*, MiningError};
 use anchor_lang::{address, prelude::*, CpiContext};
 use anchor_spl::{
@@ -188,7 +189,20 @@ pub fn start_epoch(context: &mut Context<StartEpochAccountConstraints>, number: 
             previous.currency == currency_address && previous.number == currency.latest_epoch,
             MiningError::WrongDomain
         );
-        require!(time >= previous.commit_deadline, MiningError::WrongWindow);
+        let hash_expired = time < previous.commit_deadline
+            && previous.seed == [0; 32]
+            && matches!(
+                starting_hash(
+                    &context.accounts.slot_hashes,
+                    previous.start_slot,
+                    Clock::get()?.slot
+                )?,
+                StartingHash::Expired
+            );
+        require!(
+            time >= previous.commit_deadline || hash_expired,
+            MiningError::WrongWindow
+        );
     } else {
         require!(
             context.accounts.previous_epoch.is_none(),
@@ -255,48 +269,26 @@ pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> 
     let currency_address = *context.accounts.currency.address();
     let currency = &mut context.accounts.currency;
     let epoch = &mut context.accounts.epoch;
+    require!(epoch.currency == currency_address, MiningError::WrongDomain);
+    if epoch.seed != [0; 32] {
+        return Ok(());
+    }
     require!(
-        epoch.currency == currency_address && epoch.number == currency.latest_epoch,
+        epoch.number == currency.latest_epoch,
         MiningError::WrongDomain
     );
     require!(
-        epoch.seed == [0; 32]
-            && now()? < epoch.commit_deadline
-            && Clock::get()?.slot > epoch.start_slot,
+        now()? < epoch.commit_deadline && Clock::get()?.slot > epoch.start_slot,
         MiningError::WrongWindow
     );
-    let bytes = context.accounts.slot_hashes.account().try_borrow()?;
-    require!(bytes.len() >= 8, MiningError::SeedUnavailable);
-    let count = usize::try_from(u64::from_le_bytes(
-        bytes[..8]
-            .try_into()
-            .map_err(|_| MiningError::SeedUnavailable)?,
-    ))
-    .map_err(|_| MiningError::SeedUnavailable)?;
-    let entries_length = count
-        .checked_mul(40)
-        .and_then(|value| value.checked_add(8))
-        .ok_or(MiningError::SeedUnavailable)?;
-    require!(
-        count <= 512 && bytes.len() >= entries_length,
-        MiningError::SeedUnavailable
-    );
-    let mut start_hash = None;
-    for entry in bytes[8..entries_length].chunks_exact(40) {
-        let slot = u64::from_le_bytes(
-            entry[..8]
-                .try_into()
-                .map_err(|_| MiningError::SeedUnavailable)?,
-        );
-        if slot == epoch.start_slot {
-            let mut hash = [0u8; 32];
-            hash.copy_from_slice(&entry[8..40]);
-            start_hash = Some(hash);
-            break;
-        }
-    }
-    let hash = start_hash.ok_or(MiningError::SeedUnavailable)?;
-    require!(hash != [0; 32], MiningError::SeedUnavailable);
+    let hash = match starting_hash(
+        &context.accounts.slot_hashes,
+        epoch.start_slot,
+        Clock::get()?.slot,
+    )? {
+        StartingHash::Available(hash) => hash,
+        _ => return Err(MiningError::SeedUnavailable.into()),
+    };
     epoch.seed = tagged(
         currency,
         &currency_address,
@@ -359,6 +351,9 @@ pub struct StartEpochAccountConstraints {
     pub epoch: Account<NativeEpoch>,
     pub previous_epoch: Option<Account<NativeEpoch>>,
     pub last_seeded_epoch: Option<Account<NativeEpoch>>,
+    /// CHECK: canonical retained block hashes establish early seed expiry.
+    #[account(address=address!("SysvarS1otHashes111111111111111111111111111"))]
+    pub slot_hashes: UncheckedAccount,
     pub system_program: Program<System>,
 }
 #[derive(Accounts)]

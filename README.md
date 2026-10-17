@@ -55,6 +55,9 @@ commitment, proof, delayed collection and account-rent lifecycle and its limits.
 The native mint and collection interfaces select either the Classic Token Program
 or Token Extensions Program. Collection checks the selected mint's program owner
 and verifies the exact supply and recipient balance increases after the mint CPI.
+Native seed fixing is idempotent, including seeded older epochs. Unseeded epochs
+can be replaced early when the canonical retained block history has expired their
+starting hash; elapsed slots alone do not establish that condition.
 
 The [native Solana client guide](docs/native-solana-client.md) documents the
 checkpointed GMP/Kit client, actual process-crash recovery test and remaining

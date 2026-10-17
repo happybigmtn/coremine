@@ -195,6 +195,7 @@ if (phase === "setup-commit") {
         epoch,
         previousEpoch: PROGRAM,
         lastSeededEpoch: PROGRAM,
+        slotHashes: address("SysvarS1otHashes111111111111111111111111111"),
         systemProgram: address("11111111111111111111111111111111"),
       },
     }),

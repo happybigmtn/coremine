@@ -339,6 +339,7 @@ fn start(
                 epoch,
                 previous_epoch: previous,
                 last_seeded_epoch: last,
+                slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
                 system_program: System::id(),
             },
         ),
@@ -1180,5 +1181,139 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
         );
         assert!(svm.get_account(&currency).is_none());
         assert!(svm.get_account(&mint.pubkey()).is_none());
+    }
+}
+
+fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    let mint = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    time(&mut svm, 100, 10);
+    let mut parameters = parameters(identity);
+    parameters.work_window = 1000;
+    let currency = currency_address(&payer, &parameters);
+    send(
+        &mut svm,
+        &payer,
+        Some(&mint),
+        create(&payer, &mint, parameters),
+    );
+    (svm, payer, currency)
+}
+fn fix_seed_instruction(currency: Address, epoch: Address) -> Instruction {
+    ix(
+        solana::instruction::FixSeed {},
+        solana::accounts::FixSeedAccountConstraints {
+            currency,
+            epoch,
+            slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+        },
+    )
+}
+#[test]
+fn native_epoch_repeated_seed_is_idempotent_even_after_a_later_epoch_starts() {
+    let (mut svm, payer, currency) = epoch_fixture([51; 32]);
+    let first = start(&mut svm, &payer, currency, 1, None, None);
+    seed(&mut svm, &payer, currency, first);
+    let original: solana::NativeEpoch = state(&svm, first);
+    send(
+        &mut svm,
+        &payer,
+        None,
+        fix_seed_instruction(currency, first),
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        1
+    );
+    assert_eq!(
+        state::<solana::NativeEpoch>(&svm, first).seed,
+        original.seed
+    );
+    time(&mut svm, original.commit_deadline as i64, 20);
+    let second = start(&mut svm, &payer, currency, 2, Some(first), Some(first));
+    send(
+        &mut svm,
+        &payer,
+        None,
+        fix_seed_instruction(currency, first),
+    );
+    let current: solana::NativeCurrency = state(&svm, currency);
+    assert_eq!(current.latest_epoch, 2);
+    assert_eq!(current.seeded_count, 1);
+    assert_eq!(current.last_seeded_epoch, 1);
+    assert_eq!(
+        state::<solana::NativeEpoch>(&svm, first).seed,
+        original.seed
+    );
+    assert_eq!(state::<solana::NativeEpoch>(&svm, second).seed, [0; 32]);
+}
+#[test]
+fn native_epoch_early_void_uses_actual_retained_history_and_preserves_emission_place() {
+    let (mut svm, payer, currency) = epoch_fixture([52; 32]);
+    let first = start(&mut svm, &payer, currency, 1, None, None);
+    let original: solana::NativeEpoch = state(&svm, first);
+    time(&mut svm, 101, 600);
+    let history = (89..=600)
+        .map(|slot| (slot, [19u8; 32].into()))
+        .collect::<Vec<_>>();
+    svm.set_sysvar(&SlotHashes::new(&history));
+    let second = start(&mut svm, &payer, currency, 2, Some(first), None);
+    let current: solana::NativeCurrency = state(&svm, currency);
+    let next: solana::NativeEpoch = state(&svm, second);
+    assert!(next.start_time < original.commit_deadline);
+    assert_eq!(current.seeded_count, 0);
+    assert_eq!(current.last_seeded_epoch, 0);
+    assert_eq!(next.budget, original.budget);
+    assert_eq!(next.previous_seed, [0; 32]);
+    seed(&mut svm, &payer, currency, second);
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        1
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).last_seeded_epoch,
+        2
+    );
+}
+#[test]
+fn native_epoch_large_slot_gap_without_retention_expiry_cannot_void_early() {
+    let (mut svm, payer, currency) = epoch_fixture([53; 32]);
+    let first = start(&mut svm, &payer, currency, 1, None, None);
+    time(&mut svm, 101, 600);
+    for history in [vec![(9, [19u8; 32].into())], vec![(10, [0u8; 32].into())]] {
+        svm.set_sysvar(&SlotHashes::new(&history));
+        refuses(
+            &mut svm,
+            &payer,
+            ix(
+                solana::instruction::StartEpoch { number: 2 },
+                solana::accounts::StartEpochAccountConstraints {
+                    payer: payer.pubkey(),
+                    currency,
+                    epoch: epoch_address(currency, 2),
+                    previous_epoch: Some(first),
+                    last_seeded_epoch: None,
+                    slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+                    system_program: System::id(),
+                },
+            ),
+            6008,
+        );
+        assert!(svm.get_account(&epoch_address(currency, 2)).is_none());
+        assert_eq!(
+            state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+            1
+        );
+        assert_eq!(
+            state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+            0
+        );
     }
 }

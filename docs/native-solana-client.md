@@ -113,8 +113,8 @@ local passing tests and private publication do not grant public deployment.
 | Native EVM kit, two independent currencies | Published; native restart/lifecycle tests pass | Preserve compatibility when PRRP later pins Coremine |
 | Native32 proof/claim/token/rent path | Local full-predicate lifecycle and client pass | Independent affected client reviews, then complete residual semantics |
 | Automatic advance on state-changing actions | Missing | Port one-step advance and single-item rollback behavior; actual SVM assertions |
-| Repeated seed fix | Current explicit fix refuses repetition | Make it idempotent without changing seeded count/era; SVM regression |
-| Early void after starting-slot hash expiry | Missing before deadline | Detect genuine SlotHashes expiry; permit next epoch immediately without counting void |
+| Repeated seed fix | Idempotent source implementation; affected qualification pending | Genuine SVM repetition before/after a later epoch must preserve seed/count/era plus independent affected reviews |
+| Early void after starting-slot hash expiry | Actual retained-history source check; affected qualification pending | Genuine SlotHashes expiry must permit immediate next epoch without counting void; missing/zero hash controls and independent reviews |
 | Classic and Token Extensions compatibility | Native token-interface implementation; affected qualification pending | Both token programs must pass genuine proof/collection/rent and wrong-program rollback tests plus independent affected reviews |
 | Independent token-side emission ceiling | Current currency authority enforces ceiling in the mine program | Add separately enforced immutable token admission/counters; faulty-mine refusal and burn accounting |
 | Deployment immutability and code/version admission | No public deployment qualified | Prepare actual immutable-loader/code-hash controls; verify unsigned artifacts and admission |

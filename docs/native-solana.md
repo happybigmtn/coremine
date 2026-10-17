@@ -77,6 +77,13 @@ collection to that program. Both use token-interface account wrappers and checke
 mint CPIs; collection verifies that mint supply and recipient balance each increase
 by exactly the integer reward. A mismatched token program refuses atomically.
 
+Fixing an already seeded epoch succeeds without changing its seed or the seeded
+count, even after another epoch starts. An unseeded latest epoch can be replaced
+before its commitment deadline only if the canonical SlotHashes history's oldest
+retained produced block is newer than its starting slot. Missing/zero hashes and
+large gaps of skipped slots alone do not establish expiry. The commitment deadline
+still permits replacement independently of hash availability.
+
 The full verifier requires 89 progress transactions plus initialization and five
 payload uploads. Commitment, admission, collection, setup and account closure are
 additional transactions. Transaction receipts retain actual compute, packet,
