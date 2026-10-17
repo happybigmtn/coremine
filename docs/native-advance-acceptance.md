@@ -13,7 +13,8 @@ currency at the declared account position. The prefix itself validates the lates
 epoch against that currency. A prefix for another currency, intervening instruction,
 raw action, forged sysvar or external CPI is refused. External CPI composition is
 currently unsupported, including a CPI preceded by an otherwise valid prefix;
-independent Spec review must decide this API against the original obligations.
+affected Spec review accepts this restriction for the implemented native paths;
+original native requirements do not explicitly promise external CPI composition.
 
 Both prefixes use one planner and the same bank Clock. A read-only check succeeds
 only for a no-op or a skipped unavailable/malformed starting hash; a due mutation
@@ -35,7 +36,7 @@ optional accounts. No signed trial transaction is disclosed.
 
 | Original entry / native path | Current result / remaining acceptance |
 | --- | --- |
-| `advance` / `advance_epoch` | Reviewed standalone one-step start/seed/no-op/skip/early-void plus executable repair; composition changes await affected review |
+| `advance` / `advance_epoch` | Reviewed standalone one-step start/seed/no-op/skip/early-void plus executable repair; composition axes clear at d145f1c/eac76d9 (evidence74159f7) |
 | `recordCommitment` / `record_commitment` | Mandatory prefix; genuine successful recording and refused-action start/seed rollback controls |
 | `recordRoot`, `recordLeaves` | Native families missing; retain automatic advancement obligation |
 | `prove` / begin, write, advance, admit native proof | Every split state-changing path requires the prefix, including uploads and arithmetic progress; original proof/window/domain controls remain |
@@ -50,7 +51,9 @@ The commitment layout adds its immutable currency address. Earlier local account
 images use the previous layout and are not supported migration inputs. No public
 upgrade is claimed. Full native version/code admission remains required.
 
-The composed API is not independently accepted yet. Original missing roots, batches,
+Independent Standards and Spec reviewed the composed API for all ten existing
+paths at d145f1c/eac76d9, evidence74159f7. This is bounded acceptance only.
+Original missing roots, batches,
 tips, airdrop and multi-epoch worker requirements remain open. Local interleaving
 and resource counts do not qualify scheduler throughput, finality latency or the
 immutable 14-second example proof window. Shared currency and public operations

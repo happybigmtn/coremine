@@ -122,7 +122,7 @@ release guard can consume part of that proof window before the chain even begins
 These are counts for the measured fixture, not a universal proof-size bound.
 
 Collection opens at `proofDeadline` and has no expiry; it does not need to fit in
-the proof window. Rent closures follow their eligibility and confirmed collection
+the proof window. Rent closures follow their eligibility and finalized collection
 state. The 10-second work / 14-second proof example is **unqualified for live use**.
 Local SVM reports finalized immediately under controlled Clock inputs; its elapsed
 runtime and 104-transaction resource count do not measure network confirmation
@@ -140,7 +140,7 @@ local passing tests and private publication do not grant public deployment.
 | --- | --- | --- |
 | Native EVM kit, two independent currencies | Published; native restart/lifecycle tests pass | Preserve compatibility when PRRP later pins Coremine |
 | Native32 proof/claim/token/rent path | Local full-predicate lifecycle/client pass; client recovery axes clear at e459eae | Complete the residual native semantics below and qualify actual windows |
-| Automatic advance on state-changing actions | All ten existing native action paths require atomic adjacent advancement; local native controls pass, affected review pending | Complete real CPI/client/resource gates and independent original-spec all-entry mapping; roots/batches remain required |
+| Automatic advance on state-changing actions | All ten existing paths pass bounded local gates; affected Standards and Spec axes clear at d145f1c/eac76d9, evidence74159f7 | Preserve exact all-entry mapping; roots/leaves/batches/combined families and live windows remain required |
 | Repeated seed fix | Idempotent before/after later epochs; explicit epoch axes clear at 5db4a72/8c66c27 | Preserve seed/count/era through action composition |
 | Early void after starting-slot hash expiry | Actual retained-history boundary controls and explicit epoch axes clear at 5db4a72/8c66c27 | Preserve early replacement without counting void; missing/zero hash is not expiry |
 | Classic and Token Extensions compatibility | Created mints pass both program/Kit paths; affected axes clear at 19c83df | Preserve compatibility and conservation through subsequent native changes |
