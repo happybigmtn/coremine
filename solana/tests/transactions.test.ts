@@ -8,6 +8,7 @@ import {
   createSolanaRpcFromTransport,
   generateKeyPairSigner,
   getTransactionDecoder,
+  getCompiledTransactionMessageDecoder,
   type Instruction,
   type KeyPairSigner,
   type RpcTransport,
@@ -389,4 +390,24 @@ test("prefix retry classifies only the exact instruction/custom code including K
       false,
     );
   }
+});
+
+
+test("an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    const ata = { ...upload, data: new Uint8Array([1]) };
+    const claim = { ...upload, data: new Uint8Array([2]) };
+    assert.equal(await fixture.transactions.submitInstructions("atomic-claim", [ata, claim]), "pending");
+    const wire = fixture.state.pending!.wireBase64;
+    const transaction = getTransactionDecoder().decode(Buffer.from(wire, "base64"));
+    const message = getCompiledTransactionMessageDecoder().decode(transaction.messageBytes);
+    assert.deepEqual(Array.from(message.instructions[2].data ?? []), [1]);
+    assert.deepEqual(Array.from(message.instructions[3].data ?? []), [2]);
+    assert.equal(message.instructions.length, 4);
+    assert.equal(fixture.signCalls(), 1);
+    assert.equal(fixture.control.probes[0].sigVerify, false);
+    assert.deepEqual(fixture.control.sent, [wire]);
+    assert.equal((await fixture.store.load(fixture.state.binding)).pending?.wireBase64, wire);
+  } finally { await fixture.dispose(); }
 });

@@ -1,0 +1,174 @@
+import { createHash } from "node:crypto";
+import { Program, type IdlAccounts } from "@anchor-lang/core";
+import { address, getAddressEncoder, getBase58Encoder, getProgramDerivedAddress,
+  type Address, type TransactionSigner } from "@solana/kit";
+import { fetchMint } from "@solana-program/token";
+import { fetchSysvarClock } from "@solana/sysvars";
+import mineIdl from "../idl/coremine.json" with { type: "json" };
+import gateIdl from "../idl/token-gate.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import type { CoremineTokenGate } from "../idl/token-gate.js";
+import { CheckpointFile, decodeCheckpoint, type JourneyCheckpoint, type JourneyLease } from "./checkpoint.js";
+import { DurableTransactions, type NativeRpc } from "./transactions.js";
+import { prepareNativeAirdropProofV3, deriveNativeAirdropClaimV3,
+  validateAirdropProofCursorV3, buildBeginAirdropProofV3, buildAppendAirdropProofV3,
+  buildFinalizeAirdropProofInstructionsV3, buildCloseAirdropProofV3,
+  type PreparedAirdropProofV3, type AirdropProofCursorV3 } from "./airdrop-v3.js";
+
+const MINE = address(mineIdl.address), GATE = address(gateIdl.address);
+const SYSTEM = address("11111111111111111111111111111111");
+const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+const CLASSIC = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const EXTENSIONS = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+const bytes = (value: Address) => getAddressEncoder().encode(value);
+const equal = (a: ArrayLike<number>, b: ArrayLike<number>) =>
+  a.length === b.length && Array.from(a).every((v, i) => v === b[i]);
+
+export interface AirdropCheckpointV3 extends JourneyCheckpoint { kind: "airdrop-v3" }
+export function decodeAirdropCheckpointV3(text: string, binding: string): AirdropCheckpointV3 {
+  const parsed: unknown = JSON.parse(text);
+  if (typeof parsed !== "object" || parsed === null || !("kind" in parsed)
+    || parsed.kind !== "airdrop-v3") throw new Error("Not an airdrop-v3 checkpoint");
+  return { ...decodeCheckpoint(text, binding), kind: "airdrop-v3" };
+}
+function cursor(data: IdlAccounts<CoremineTokenGate>["nativeAirdropProofV3"]): AirdropProofCursorV3 {
+  return { ...data, genesis: Uint8Array.from(data.genesis), root: Uint8Array.from(data.root),
+    node: Uint8Array.from(data.node), transcript: Uint8Array.from(data.transcript) };
+}
+export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "expired" | "waiting-start";
+export interface AirdropClientOptionsV3 {
+  rpc: NativeRpc;
+  signer: TransactionSigner;
+  plan: PreparedAirdropProofV3;
+  tokenProgram: Address;
+  directory: string;
+  maximumPriorityMicroLamports: bigint;
+  recoverRent?: boolean;
+}
+
+/** One finite step at a time; no timer, RPC listener, worker loop or signer loading. */
+export class NativeAirdropClientV3 {
+  private readonly mine: Program<Solana>;
+  private readonly gate: Program<CoremineTokenGate>;
+  private constructor(
+    readonly options: AirdropClientOptionsV3,
+    private readonly plan: PreparedAirdropProofV3,
+    private readonly store: CheckpointFile<AirdropCheckpointV3>,
+    private readonly checkpoint: AirdropCheckpointV3,
+    private readonly release: JourneyLease,
+  ) {
+    this.mine = new Program<Solana>(mineIdl, { rpc: options.rpc });
+    this.gate = new Program<CoremineTokenGate>(gateIdl, { rpc: options.rpc });
+  }
+  static async open(options: AirdropClientOptionsV3): Promise<NativeAirdropClientV3> {
+    if (options.tokenProgram !== CLASSIC && options.tokenProgram !== EXTENSIONS)
+      throw new Error("Unsupported token program");
+    if (options.plan.domain.miningProgram !== MINE || options.plan.domain.tokenGateProgram !== GATE
+      || options.plan.authority !== options.signer.address)
+      throw new Error("Exact v3 program/proof-authority binding required");
+    // Recompute and copy every mutable input; callers cannot change the plan in flight.
+    const p = options.plan;
+    const plan = await prepareNativeAirdropProofV3(p.domain, p.root, p.airdrop, p.authority,
+      p.recipient, p.amount, p.position, p.path);
+    if (plan.proof !== p.proof || !equal(plan.transcript, p.transcript))
+      throw new Error("Prepared proof identity mismatch");
+    const binding = createHash("sha256").update(JSON.stringify({ kind: "airdrop-v3", plan,
+      tokenProgram: options.tokenProgram, payer: options.signer.address },
+      (_, v: unknown) => typeof v === "bigint" ? v.toString() : v)).digest("hex");
+    const store = new CheckpointFile<AirdropCheckpointV3>(options.directory, {
+      filename: "airdrop-v3.json", decode: decodeAirdropCheckpointV3,
+      initial: (binding) => ({ kind: "airdrop-v3", version: 1, binding, completedActions: [] }),
+    });
+    const release = await store.lock();
+    try {
+      const checkpoint = await store.load(binding);
+      const client = new NativeAirdropClientV3({ ...options, plan }, plan, store, checkpoint, release);
+      // Loading the durable fence precedes all context-dependent account reads.
+      await client.configuration();
+      return client;
+    } catch (error) { await release(); throw error; }
+  }
+  async close(): Promise<void> { await this.release(); }
+  private readOptions() {
+    return { commitment: "confirmed" as const,
+      minContextSlot: BigInt(this.checkpoint.minimumContextSlot ?? "0") };
+  }
+  private transactions() {
+    return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
+      this.checkpoint, this.options.maximumPriorityMicroLamports);
+  }
+  private async configuration() {
+    const { domain } = this.plan;
+    const [currency, config, mint] = await Promise.all([
+      this.mine.account.nativeCurrency.fetch(domain.currency, this.readOptions()),
+      this.gate.account.nativeAirdropV3.fetch(this.plan.airdrop, this.readOptions()),
+      fetchMint(this.options.rpc, domain.mint, this.readOptions()),
+    ]);
+    const c = currency.data, a = config.data;
+    const supply = (await getProgramDerivedAddress({ programAddress: GATE,
+      seeds: [new TextEncoder().encode("native-supply"), bytes(domain.currency)] }))[0];
+    const actualSupply = await this.gate.account.nativeSupply.fetch(supply, this.readOptions());
+    const s = actualSupply.data;
+    const genesis = await this.options.rpc.getGenesisHash().send();
+    if (currency.programAddress !== MINE || config.programAddress !== GATE
+      || actualSupply.programAddress !== GATE || mint.programAddress !== this.options.tokenProgram
+      || !equal(getBase58Encoder().encode(genesis), domain.genesis)
+      || !equal(c.genesis, domain.genesis) || c.mint !== domain.mint || c.supply !== supply
+      || c.decimals !== domain.decimals || a.currency !== domain.currency || a.supply !== supply
+      || a.mint !== domain.mint || a.decimals !== domain.decimals || !equal(a.genesis, domain.genesis)
+      || !equal(a.root, this.plan.root) || a.ceiling !== c.airdropCeiling
+      || s.currency !== domain.currency || s.mint !== domain.mint || s.decimals !== domain.decimals
+      || s.airdropCeiling !== a.ceiling || s.epochBudget !== c.epochBudget
+      || s.eraLength !== c.eraLength || s.workWindow !== c.workWindow
+      || s.earliestStart !== c.earliestStart || s.minedLifetime !== c.minedLifetime
+      || mint.data.decimals !== domain.decimals || mint.data.mintAuthority.__option !== "Some"
+      || mint.data.mintAuthority.value !== supply)
+      throw new Error("Actual immutable currency/Gate/mint/domain configuration differs");
+    return { currency: c, airdrop: a, supply };
+  }
+  async tick(): Promise<AirdropClientStateV3> {
+    if (this.checkpoint.pending && await this.transactions().reconcile() === "pending") return "pending";
+    const config = await this.configuration();
+    const claim = await deriveNativeAirdropClaimV3(this.plan.airdrop, this.plan.recipient, GATE);
+    const receipt = await this.gate.account.nativeAirdropClaimV3.fetchNullable(claim, this.readOptions());
+    const progress = await this.gate.account.nativeAirdropProofV3.fetchNullable(this.plan.proof, this.readOptions());
+    if (progress.exists && progress.programAddress !== GATE) throw new Error("Wrong proof owner");
+    if (receipt.exists) {
+      const r = receipt.data;
+      if (receipt.programAddress !== GATE || r.airdrop !== this.plan.airdrop
+        || r.recipient !== this.plan.recipient || r.amount !== this.plan.amount || r.claimed !== 1)
+        throw new Error("Persistent airdrop receipt binding differs");
+      // Proof closure cannot close the permanent receipt or reopen entitlement.
+      if (progress.exists && this.options.recoverRent !== false) {
+        validateAirdropProofCursorV3(this.plan, cursor(progress.data));
+        await this.transactions().submit("close-proof", buildCloseAirdropProofV3(this.gate, this.plan));
+        return "submitted";
+      }
+      return "complete";
+    }
+    const clock = await fetchSysvarClock(this.options.rpc, this.readOptions());
+    if (config.currency.seededCount > config.currency.eraLength) return "expired";
+    if (clock.unixTimestamp < config.currency.earliestStart) return "waiting-start";
+    if (!progress.exists) {
+      await this.transactions().submit("begin-proof", buildBeginAirdropProofV3(this.gate, this.plan));
+      return "submitted";
+    }
+    if (progress.programAddress !== GATE) throw new Error("Wrong proof owner");
+    validateAirdropProofCursorV3(this.plan, cursor(progress.data));
+    if (progress.data.processed < this.plan.path.length) {
+      await this.transactions().submit(`append-${progress.data.processed}`,
+        buildAppendAirdropProofV3(this.gate, this.plan, cursor(progress.data)));
+    } else {
+      const destination = (await getProgramDerivedAddress({ programAddress: ASSOCIATED,
+        seeds: [bytes(this.plan.recipient), bytes(this.options.tokenProgram), bytes(this.plan.domain.mint)] }))[0];
+      const instructions = buildFinalizeAirdropProofInstructionsV3(this.mine, this.options.signer,
+        this.plan, cursor(progress.data), { payer: this.options.signer.address, currency: this.plan.domain.currency,
+          supply: config.supply, airdrop: this.plan.airdrop, proof: this.plan.proof, claim,
+          mint: this.plan.domain.mint, recipient: this.plan.recipient, destination,
+          tokenGateProgram: GATE, tokenProgram: this.options.tokenProgram,
+          associatedTokenProgram: ASSOCIATED, systemProgram: SYSTEM });
+      await this.transactions().submitInstructions("claim-airdrop", instructions);
+    }
+    return "submitted";
+  }
+}

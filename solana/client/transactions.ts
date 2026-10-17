@@ -18,7 +18,7 @@ import {
   getSetComputeUnitLimitInstruction,
   getSetComputeUnitPriceInstruction,
 } from "@solana-program/compute-budget";
-import type { CheckpointStore, JourneyCheckpoint } from "./checkpoint.js";
+import type { CheckpointFile, JourneyCheckpoint, TransactionJournal } from "./checkpoint.js";
 
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
 export type SubmissionResult = "finalized" | "pending" | "expired";
@@ -52,12 +52,12 @@ export class SimulationRefused extends Error {
 }
 
 /** A single durable pending transaction is reconciled before a replacement is signed. */
-export class DurableTransactions {
+export class DurableTransactions<State extends TransactionJournal = JourneyCheckpoint> {
   constructor(
     readonly rpc: NativeRpc,
     readonly signer: TransactionSigner,
-    readonly store: CheckpointStore,
-    readonly state: JourneyCheckpoint,
+    readonly store: Pick<CheckpointFile<State>, "save">,
+    readonly state: State,
     readonly maximumPriorityMicroLamports: bigint,
   ) {
     if (maximumPriorityMicroLamports < 0n)
@@ -135,7 +135,11 @@ export class DurableTransactions {
     instruction: Instruction,
     prefix?: Instruction,
   ): Promise<SubmissionResult> {
+    return this.submitInstructions(action, prefix ? [prefix, instruction] : [instruction]);
+  }
+  async submitInstructions(action: string, instructions: ReadonlyArray<Instruction>): Promise<SubmissionResult> {
     if (this.state.pending) return this.reconcile();
+    if (instructions.length === 0) throw new Error("A transaction needs at least one instruction");
     const blockhash = (
       await this.rpc
         .getLatestBlockhash({
@@ -144,7 +148,6 @@ export class DurableTransactions {
         })
         .send()
     ).value;
-    const instructions = prefix ? [prefix, instruction] : [instruction];
     const writable = [
       this.signer.address,
       ...instructions

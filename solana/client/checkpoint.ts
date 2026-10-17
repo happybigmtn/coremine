@@ -14,18 +14,20 @@ export interface PendingTransaction {
   wireBase64: string;
   lastValidBlockHeight: string;
 }
-export interface JourneyCheckpoint {
+export interface TransactionJournal {
+  pending?: PendingTransaction;
+  failure?: string;
+  completedActions: Array<string>;
+  minimumContextSlot?: string;
+}
+export interface JourneyCheckpoint extends TransactionJournal {
   version: 1;
   binding: string;
   commitment?: string;
   proofData?: string;
   hint?: number;
   transcript?: string;
-  pending?: PendingTransaction;
-  failure?: string;
-  completedActions: Array<string>;
   collected?: boolean;
-  minimumContextSlot?: string;
 }
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -82,8 +84,16 @@ export function decodeCheckpoint(
 }
 
 /** Owner-only files, fsync-before-rename, and one live local process per journey. */
-export class CheckpointStore {
-  constructor(readonly directory: string) {}
+export interface CheckpointFormat<State> {
+  readonly filename: string;
+  decode(text: string, binding: string): State;
+  initial(binding: string): State;
+}
+export class CheckpointFile<State extends TransactionJournal> {
+  constructor(readonly directory: string, private readonly format: CheckpointFormat<State>) {
+    if (!/^[a-z][a-z0-9-]*\.json$/.test(format.filename))
+      throw new Error("Checkpoint filename must be a local basename");
+  }
   async initialize(): Promise<void> {
     await mkdir(this.directory, { recursive: true, mode: 0o700 });
     const stat = await lstat(this.directory);
@@ -146,9 +156,9 @@ export class CheckpointStore {
     );
   }
 
-  async load(binding: string): Promise<JourneyCheckpoint> {
+  async load(binding: string): Promise<State> {
     await this.initialize();
-    const path = join(this.directory, "journey.json");
+    const path = join(this.directory, this.format.filename);
     try {
       const stat = await lstat(path);
       if (
@@ -160,17 +170,18 @@ export class CheckpointStore {
         throw new Error("Unsafe checkpoint file");
       const fd = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
       try {
-        return decodeCheckpoint(await fd.readFile("utf8"), binding);
+        const text = await fd.readFile("utf8");
+        return this.format.decode(text, binding);
       } finally {
         await fd.close();
       }
     } catch (error) {
       if (error instanceof Error && "code" in error && error.code === "ENOENT")
-        return { version: 1, binding, completedActions: [] };
+        return this.format.initial(binding);
       throw error;
     }
   }
-  async save(state: JourneyCheckpoint): Promise<void> {
+  async save(state: State): Promise<void> {
     await this.initialize();
     const temporary = join(this.directory, `journey.${randomUUID()}.tmp`);
     const fd = await open(
@@ -187,12 +198,23 @@ export class CheckpointStore {
     } finally {
       await fd.close();
     }
-    await rename(temporary, join(this.directory, "journey.json"));
+    await rename(temporary, join(this.directory, this.format.filename));
     const directory = await open(this.directory, constants.O_RDONLY);
     try {
       await directory.sync();
     } finally {
       await directory.close();
     }
+  }
+}
+
+// The original mining checkpoint format and filename remain unchanged.
+export class CheckpointStore extends CheckpointFile<JourneyCheckpoint> {
+  constructor(directory: string) {
+    super(directory, {
+      filename: "journey.json",
+      decode: decodeCheckpoint,
+      initial: (binding) => ({ version: 1, binding, completedActions: [] }),
+    });
   }
 }
