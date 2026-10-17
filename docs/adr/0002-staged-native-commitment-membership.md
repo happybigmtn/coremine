@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-10-17
 ---
 # Preserve full-depth native commitment membership with staged transport
@@ -7,12 +7,12 @@ date: 2026-10-17
 Native mining must retain the ordered 0–24-sibling membership domain of
 [token-and-mining sections3.5–3.6](../specs/prrp/token-and-mining.md). An actual
 signed candidate consisting of paid admission plus all24siblings measured1,403B
-(829B data), above the1,232B transaction limit. That baseline is a serialization
-measurement, not a generated/accepted program ABI. Shortening the path would
+(829B data), above the1,232B legacy/v0 transaction limit. That baseline is a serialization
+measurement, not a generated/accepted program ABI. The current finite Kit client uses v0; this is a legacy-compatible transport choice, not a universal Solana size limit. Official Solana documentation describes v1 messages with a4,096B limit; their actual pinned client/runtime/feature support remains a separate qualification. Shortening the path would
 change the required domain. Lookup-table assumptions and trusted membership
 signatures are not accepted substitutes.
 
-Propose an additive `NativeRootPath`: canonical Mine-owned staged membership,
+Root accepted this transport design under the explicit native Coremine scope (canonical decision commit `4e776f4`); this is design-only acceptance, with affected Source/DATA qualification still required. Use an additive `NativeRootPath`: canonical Mine-owned staged membership,
 bound to actual fully verified native proof/recipient, currency/genesis/Mine,
 epoch/transcript, registered root, exact tagged tip/payee, uploader/refund payer,
 position, declared full path length and path hash. Ordered writes carry at most8
@@ -24,7 +24,7 @@ commitment. No trusted Boolean or signer replaces a program check.
 
 Actual generated-ABI owned-local transactions measured653B to initialize and up
 to765B for an8-sibling write (up to26,051CU). Roots retain full24-level reach.
-The proposed native `recordLeaves` limit is16: a complete power-of-two row, with
+The accepted native `recordLeaves` limit is16: a complete power-of-two row, with
 an actual maximum-sized signed prefix+record packet of1,015B and at most18,778CU
 in the initial fixture. This is an explicit compiled native limit permitted by
 section3.5, not a claim that17leaves cannot serialize. Larger aggregations remain
@@ -48,5 +48,5 @@ First local controls establish the missing-handler RED, ordered published and
 24-depth full-proof claims under both Token programs, key/real Ed25519/genuine
 PDA authority and conserved collection. Remaining affected negative/regression
 controls and independent Source/DATA reviews are still required at this proposal
-commit. This is not accepted design, full native/shared/public qualification or
+commit. This design acceptance is not full native/shared/public qualification or
 permission to resume held external/continuous/live/RPC/window activities.

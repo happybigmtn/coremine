@@ -22,7 +22,7 @@ Paid key/Ed25519 consent and PDA logical routing remain mandatory. Root membersh
 does not create a direct commitment or a second claim. Existing collection and
 supply-gate checks remain the authority for actual reward conservation.
 
-See [the proposed transport decision](adr/0002-staged-native-commitment-membership.md)
+See [the accepted transport design](adr/0002-staged-native-commitment-membership.md)
 for measured packet/cost rationale. Initial local both-token tests complete eight
 full proofs (zero gift, key self, actual detached Ed25519 and actual controller PDA),
 including depth24, padded published leaves, duplicate events and real collection.
