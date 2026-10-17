@@ -1,5 +1,6 @@
 //! The actual Kit client sends signed wire transactions to a persistent local
 //! SVM. This is an IPC test transport, not a claim about public RPC or latency.
+use anchor_lang::Id;
 use anchor_v2_testing::{litesvm::LiteSVM, Keypair, Signer, VersionedTransaction};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
@@ -14,16 +15,26 @@ use std::{
 
 #[test]
 fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
+    run_native_client(anchor_spl::token::Token::id());
+}
+#[test]
+fn real_kit_client_collects_token_extensions_rewards_after_restart() {
+    run_native_client(anchor_spl::token_2022::Token2022::id());
+}
+fn run_native_client(token_program: anchor_lang::Address) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
         .unwrap();
-    assert!(Command::new("make")
-        .args(["-s", "-C", "perp_miner"])
-        .current_dir(root.parent().unwrap())
-        .status()
-        .unwrap()
-        .success());
+    static MINER_BUILD: std::sync::Once = std::sync::Once::new();
+    MINER_BUILD.call_once(|| {
+        assert!(Command::new("make")
+            .args(["-s", "-C", "perp_miner"])
+            .current_dir(root.parent().unwrap())
+            .status()
+            .unwrap()
+            .success());
+    });
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
@@ -64,6 +75,7 @@ fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
         let mut child = Command::new("node")
             .args(["--import", "tsx", "tests/native_client_svm.ts", phase])
             .arg(&directory)
+            .arg(token_program.to_string())
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

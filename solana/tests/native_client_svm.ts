@@ -96,6 +96,7 @@ const otherRpc = createSolanaRpcFromTransport(async (config) =>
 );
 const phase = process.argv[2],
   directory = process.argv[3];
+const tokenProgram = address(process.argv[4]);
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
 const program = new Program<Solana>(idl, { rpc });
@@ -179,7 +180,7 @@ if (phase === "setup-commit") {
           payer: signer.address,
           currency,
           mint: mint.address,
-          tokenProgram: address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+          tokenProgram,
           systemProgram: address("11111111111111111111111111111111"),
         },
       },
@@ -295,7 +296,7 @@ if (phase === "collect" || phase === "closed-restart") {
       programAddress: address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
       seeds: [
         bytes(signer.address),
-        bytes(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")),
+        bytes(tokenProgram),
         bytes(addresses.mint),
       ],
     })
