@@ -1,5 +1,7 @@
 use anchor_lang::{address, prelude::*};
 pub mod instructions;
+pub mod airdrop;
+pub use airdrop::*;
 pub mod state;
 pub use instructions::*;
 pub use state::*;
@@ -35,6 +37,20 @@ pub mod coremine_token_gate {
         instructions::initialize_supply_v2(context, schedule)
     }
 
+    pub fn initialize_airdrop_v3(
+        context: &mut Context<InitializeAirdropV3AccountConstraints>,
+        genesis: [u8; 32], root: [u8; 32],
+    ) -> Result<()> {
+        airdrop::initialize_airdrop_v3(context, genesis, root)
+    }
+
+    pub fn claim_airdrop_v3(
+        context: &mut Context<ClaimAirdropV3AccountConstraints>,
+        recipient_address: Address, amount: u64, position: u64, path: Vec<[u8; 32]>,
+    ) -> Result<()> {
+        airdrop::claim_airdrop_v3(context, recipient_address, amount, position, path)
+    }
+
     pub fn mint_mined(
         context: &mut Context<MintMinedAccountConstraints>,
         amount: u64,
@@ -51,4 +67,7 @@ pub enum SupplyError {
     AboveCeiling,
     Conservation,
     WrongDomain,
+    AirdropClosed,
+    AirdropAlreadyClaimed,
+    AirdropNotEntitled,
 }

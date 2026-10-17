@@ -1,5 +1,9 @@
 # Coremine
 
+This branch adds an uncompiled [native airdrop v3 source proposal](docs/native-airdrop-source-proposal.md).
+Its new instructions, tests and client builder have not run. Generated interfaces
+and all earlier v2 results remain at their sealed baseline; they do not validate v3.
+
 This branch contains a [mint initialization v2 proposal](docs/native-mint-pda-source-proposal.md).
 Pinned offline compilation and actual IDL generation pass. Owned local SVM checks
 cover both Token programs, strict loader policy, full proofs and legacy stored-mint

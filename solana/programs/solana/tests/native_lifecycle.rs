@@ -737,6 +737,15 @@ fn legacy_gate_stored_mint_continues_full_lifecycle_after_v2_program_load() {
     }
 }
 fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: bool) {
+    native_token_lifecycle_with_airdrop(token_program, legacy, false);
+}
+#[test]
+fn native_airdrop_and_genuine_mining_preserve_separate_combined_counters() {
+    for token_program in [anchor_spl::token::Token::id(), anchor_spl::token_2022::Token2022::id()] {
+        native_token_lifecycle_with_airdrop(token_program, false, true);
+    }
+}
+fn native_token_lifecycle_with_airdrop(token_program: Address, legacy: bool, airdrop_enabled: bool) {
     let mut svm = LiteSVM::new();
     let founder = Keypair::new();
     let second = Keypair::new();
@@ -765,7 +774,7 @@ fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: b
     let mut params = parameters([3; 32]);
     params.epoch_budget = 5;
     params.era_length = 2;
-    params.airdrop_ceiling = 0;
+    params.airdrop_ceiling = if airdrop_enabled { 3 } else { 0 };
     params.earliest_start = 100;
     let currency = currency_address(&founder, &params);
     let legacy_mint = legacy.then(Keypair::new);
@@ -831,6 +840,18 @@ fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: b
             "initialization_compute_units":measured.compute_units_consumed,
             "initialization_fee_lamports":measured.fee, "packet_bytes":packet_bytes}})
         );
+    } else if airdrop_enabled {
+        let parameters = parameters([3; 32]);
+        let parameters = solana::CurrencyParameters { epoch_budget:5,era_length:2,airdrop_ceiling:3,earliest_start:100,..parameters };
+        let root = coremine_token_gate::leaf_v3(&parameters.genesis,&currency,&mint,&founder.pubkey(),3,parameters.decimals);
+        let create = ix(solana::instruction::CreateCurrencyV3{parameters,airdrop_root:root},
+            solana::accounts::CreateCurrencyV3AccountConstraints{
+                payer:founder.pubkey(),currency,mint,supply:supply_address(currency),
+                airdrop:solana::instructions::airdrop::airdrop_address(&currency),
+                token_gate_program:coremine_token_gate::ID,token_program,
+                system_program:System::id(),mining_program:solana::id()});
+        // New v3 creation is not mining progression and needs no epoch prefix.
+        let tx=transaction(&svm,&founder,None,create);svm.send_transaction(tx).unwrap();
     } else {
         send(&mut svm, &founder, None, creation);
     }
@@ -1245,6 +1266,26 @@ fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: b
         "{}",
         json!({"native_lifecycle":{"token_program":token_program.to_string(),"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
     );
+    if airdrop_enabled {
+        let airdrop=solana::instructions::airdrop::airdrop_address(&currency);
+        let recipient_address=founder.pubkey();
+        let receipt=Address::find_program_address(&[coremine_token_gate::AIRDROP_CLAIM_SEED_V3,
+            airdrop.as_ref(),recipient_address.as_ref()],&coremine_token_gate::ID).0;
+        let claim=ix(solana::instruction::ClaimNativeAirdrop{recipient_address,amount:3,position:0,path:vec![]},
+            solana::accounts::ClaimNativeAirdropAccountConstraints{
+                payer:second.pubkey(),currency,supply:supply_address(currency),airdrop,claim:receipt,mint,
+                recipient:recipient_address,destination:destination_for_token(mint,recipient_address,token_program),
+                token_gate_program:coremine_token_gate::ID,token_program,
+                associated_token_program:anchor_spl::associated_token::AssociatedToken::id(),system_program:System::id()});
+        let tx=transaction(&svm,&second,None,claim);svm.send_transaction(tx).unwrap();
+        assert_eq!(state::<solana::NativeCurrency>(&svm,currency).mined_total,4);
+        assert_eq!(state::<coremine_token_gate::NativeSupply>(&svm,supply_address(currency)).mined_total,4);
+        assert_eq!(state::<coremine_token_gate::NativeAirdropV3>(&svm,airdrop).airdropped_total,3);
+        assert_eq!(u64::from_le_bytes(svm.get_account(&mint).unwrap().data[36..44].try_into().unwrap()),7);
+        let tokens=svm.get_account(&destination_for_token(mint,recipient_address,token_program)).unwrap();
+        assert_eq!(u64::from_le_bytes(tokens.data[64..72].try_into().unwrap()),5);
+    }
+
 }
 
 fn rebound(

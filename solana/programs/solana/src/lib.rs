@@ -5,6 +5,7 @@ mod modexp_probe;
 pub mod software;
 pub mod state;
 pub use instructions::advance::*;
+pub use instructions::airdrop::*;
 pub use instructions::native::*;
 pub use state::native::*;
 
@@ -15,6 +16,20 @@ declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
 #[program]
 pub mod solana {
     use super::*;
+
+    pub fn create_currency_v3(
+        context: &mut Context<CreateCurrencyV3AccountConstraints>,
+        parameters: CurrencyParameters, airdrop_root: [u8; 32],
+    ) -> Result<()> {
+        instructions::airdrop::create_currency_v3(context, parameters, airdrop_root)
+    }
+
+    pub fn claim_native_airdrop(
+        context: &mut Context<ClaimNativeAirdropAccountConstraints>,
+        recipient_address: Address, amount: u64, position: u64, path: Vec<[u8; 32]>,
+    ) -> Result<()> {
+        instructions::airdrop::claim_native_airdrop(context, recipient_address, amount, position, path)
+    }
 
     pub fn create_currency_v2(
         context: &mut Context<CreateCurrencyV2AccountConstraints>,

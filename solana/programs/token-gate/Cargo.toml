@@ -19,6 +19,8 @@ idl-build = []
 # The gate must use the same admitted v2 account/CPI ABI as the native mine.
 anchor-lang = "=2.0.0-rc.2"
 anchor-spl = "=2.0.0-rc.2"
+# Exact domain-separated Keccak agrees with native mining and the airdrop client.
+solana-keccak-hasher = "=3.1.0"
 # Schema derives must share the native instruction wire format.
 wincode = { version = "0.6", features = ["derive"] }
 

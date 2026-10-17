@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Propose immutable native airdrop-v3 state and permissionless Merkle claims with durable recipient receipts; source only, with compilation, actual IDL generation and runtime acceptance pending.
+
 - Compile initialization-only v2 Gate-derived mint PDAs and generate actual Anchor v2 interfaces; retain owned local loader, both-token initialization, wrong-domain rollback and genuine old-state lifecycle results. Independent affected reviews and full release qualification remain open.
 
 - Add an independent native supply-gate program owning mint authority, immutable schedule snapshots and burn-resistant cumulative ceilings; verify genuine mining collection and durable-client recovery through the gate.
