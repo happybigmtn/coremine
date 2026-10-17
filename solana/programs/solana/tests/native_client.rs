@@ -85,6 +85,9 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
     let mut lose_next = false;
     let mut lost = 0;
     let mut committed = 0;
+    let mut before_collection: Option<LiteSVM> = None;
+    let mut finalized_before_collection = false;
+    let mut finalized_filter: Option<anchor_lang::Address> = None;
     let phases: &[&str] = if paid {
         &[
             "setup-commit",
@@ -138,6 +141,14 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
                 "testRecipientWallet" => json!({"bytes":recipient.to_bytes().to_vec()}),
+                "testFinalizedBeforeCollection" => {
+                    finalized_before_collection = params[0].as_bool().unwrap();
+                    finalized_filter = params[1]
+                        .as_str()
+                        .map(|value| anchor_lang::Address::from_str(value).unwrap());
+                    assert!(before_collection.is_some());
+                    json!(true)
+                }
                 "testDropNextSendResponse" => {
                     lose_next = true;
                     json!(true)
@@ -167,7 +178,17 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                 "getAccountInfo" => {
                     let address =
                         anchor_lang::Address::from_str(params[0].as_str().unwrap()).unwrap();
-                    let value=svm.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
+                    // Genuine fork of the owned pre-collection bank; no forged
+                    // program state and no outside provider/consensus claim.
+                    let bank = if finalized_before_collection
+                        && params[1]["commitment"] == "finalized"
+                        && finalized_filter.is_none_or(|filter| filter == address)
+                    {
+                        before_collection.as_ref().unwrap()
+                    } else {
+                        &svm
+                    };
+                    let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
                     json!({"context":{"slot":clock.slot},"value":value})
                 }
                 "getSignatureStatuses" => {
@@ -251,6 +272,9 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                         } else {
                             "other"
                         };
+                        if stage == "collect_native_tip" {
+                            before_collection = Some(svm.clone());
+                        }
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;

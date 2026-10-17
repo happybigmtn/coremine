@@ -28,7 +28,7 @@ import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { nativeTipAuthorizationHashV1 } from "../client/tip-v1.js";
+import { nativeTipAuthorizationHashV1, deriveNativeTipV1 } from "../client/tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
@@ -268,6 +268,22 @@ const client = await NativeMiningClient.open({
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
 });
 if(phase==="observed-route") {
+  const before=broadcasts;
+  const provisional=await NativeMiningClient.open({...client.options,directory:join(directory,"provisional-observed"),recoverRent:false});
+  await request("testFinalizedBeforeCollection",[true,null]);
+  assert.equal(await provisional.tick(),"pending");
+  assert.equal(JSON.parse(await readFile(join(directory,"provisional-observed",checkpointFilename),"utf8")).collected,undefined);
+  await request("testFinalizedBeforeCollection",[false,null]);
+  assert.equal(await provisional.tick(),"collected");
+  const claim=await pda("native-claim",new Uint8Array(bytes(addresses.epoch)),new Uint8Array(bytes(recipient)));
+  const terms=await deriveNativeTipV1(claim,PROGRAM);
+  const unsettled=await NativeMiningClient.open({...client.options,directory:join(directory,"unsettled-observed"),recoverRent:false});
+  await request("testFinalizedBeforeCollection",[true,terms]);
+  await assert.rejects(unsettled.tick(),/Stored paid-tip route differs/);
+  assert.equal(JSON.parse(await readFile(join(directory,"unsettled-observed",checkpointFilename),"utf8")).collected,undefined);
+  await request("testFinalizedBeforeCollection",[false,null]);
+  assert.equal(await unsettled.tick(),"collected");
+  assert.equal(broadcasts,before,"terminal observations must not sign/submit or clean up from provisional evidence");
   const wrong=await NativeMiningClient.open({...client.options,directory:join(directory,"wrong-observed-terms"),
     recoverRent:false,paidTip:{...client.options.paidTip!,amount:1n}});
   await assert.rejects(wrong.tick(),/Stored paid-tip route differs/);
