@@ -1,0 +1,58 @@
+{
+  "source_commit": "19c83df3d50a9919f46fed4f5e6b1034c26caf52",
+  "base_commit": "66c27e30062dde9ee592e31deddb27d48b4c47d7",
+  "source_sha256": {
+    "CHANGELOG.md": "360f5b8880c71c8f7303e5dd78a3d3f87b78ed0bf003a4ea1aceb2e669371611",
+    "README.md": "f8dcda9d92ac2d9beae6ac7adf99c129aac976779bf62747b72825f49cda2b47",
+    "docs/native-solana-client.md": "4c9e1c228d0b39d10b03e1f33aee70d52cf1f6f1e7a7c2dbd8a2c2943cec49a9",
+    "docs/native-solana.md": "c09c965a2a02facdc1fcaa7a6418f00e1bd3ba92889a4e33c73b8d57bc197d2b",
+    "solana/idl/coremine.json": "29524e09f1897e4b95248e2385273046fed68820ca1c55508f2fb59de2c49a56",
+    "solana/idl/coremine.ts": "725075c35a78aae3aaa23adab74a6d32a6aa8045c0326d2f49821db7e574ead1",
+    "solana/programs/solana/src/instructions/native.rs": "0da452baf0d70526459b936b06f95cafdb494a4b8173b925aaca40e444ee3dab",
+    "solana/programs/solana/src/lib.rs": "b64cfc9d868502501d1b8f723f8e5313ed04feb029acd6152299bb1da46b56bf",
+    "solana/programs/solana/tests/native_client.rs": "6ecbc0161c78a612f125b98b19e24d24a0a44bcb9c49f4f1134b2183b271c758",
+    "solana/programs/solana/tests/native_lifecycle.rs": "7b2c8bda736b0867bebf63b5d76cbf2fa6ff5e591fb48728ccaa22179182f3ee",
+    "solana/tests/native_client_svm.ts": "7d5a5b53a9ab1687034e965251dc66987f896a812c61344f71bf5871f005e51c"
+  },
+  "program_elf": {
+    "sha256": "912d6bb9688acad9c18af5d24a9c1b9e5981b47dea0f77d713be47c49d9e4fb7",
+    "bytes": 336344,
+    "source_identity": "Built before e3ecd74; exact final native.rs/lib.rs and Cargo.lock bytes unchanged through19c83df. Subsequent changes affected tests, generated IDL layout and docs only."
+  },
+  "commands": {
+    "build": "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+    "idl": "canonical test-slot -- anchor idl build -p solana --out idl/coremine.json --out-ts idl/coremine.ts -- --lib (cwd solana; comment path normalized)",
+    "program_gates": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle --test verifier_cost --test loader_acceptance -- --nocapture",
+    "two_kit_journeys": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture",
+    "types": "npm --prefix solana run check"
+  },
+  "outcomes": {
+    "classic_only_red": "exit101; original cleared333096B ELF refuses Token Extensions creation IncorrectProgramId; new real lifecycle test, not a fabricated token account",
+    "wrong_error_expectation": "exit101 at e3ecd74; loader1PASS, native4PASS2FAIL because new wrong-program test expected IllegalOwner; verifier target not reached",
+    "wrong_error_diagnostic": "exit101; actual Token Extensions wrong-program collection refuses IncorrectProgramId in ATA CPI before the later mint owner constraint",
+    "build": "exit0;336344B SBPFv2 ELF",
+    "idl": "exit0; actual Anchor2rc2 generation, preserves native program ID and old errors, appends6016",
+    "program_gates": "exit0; loader1PASS; native6PASS including two genuine two-recipient proof/collect/rent lifecycles; original verifier5PASS2original diagnosticIGNORED",
+    "two_kit_journeys": "exit0;2PASS6.54s;104 committed transactions per independent Classic/Token Extensions setup+journey,208 total; lost-response SIGKILL and stale-pool refusal recovery; each mint supply/recipient balance5",
+    "types": "exit0"
+  },
+  "scope": "Token-program interfaces and exact checked post-CPI supply/recipient delta only. Original native supply/window/proof rules preserved. Independent native currencies, not shared supply. Actual programs create all mining and token accounts; genuine64-round RSA proof. Sequential local SVM execution is not network throughput or14-second live-window qualification. Independent token-side ceiling/deployment admission, automatic progression, tips/routes/airdrop and conserved shared-currency mode remain required.",
+  "artifacts_sha256": {
+    "classic-only-red.stdout": "d3d9a99ae68305ecbe60b0ad650961f44a712b2bced80d4adfaae948d3581ec2",
+    "classic-only-red.stderr": "531009a9aa40ec57bba449106b076d57ffc1cc6d35006821f1b8133f5e01cfd5",
+    "wrong-error-expectation.stdout": "0fcf3f36bc74d38537b84cf3a73b6fc432aa82eddf72a1b0ee2b443e0302a0cc",
+    "wrong-error-expectation.stderr": "e04c50e0caa2da2a9c1ab1f3999c66b8a0ac47308537dd02cf4ef5c00f63dfc8",
+    "wrong-error-diagnostic.stdout": "f3234665ce79c33ae85d6a2b6a765aca51fca966d2925a31193fbe87ce514df7",
+    "wrong-error-diagnostic.stderr": "40949a71b0bdfbdb4571bcfe939195735fa030ef5ccf6c92e134f3fc4f249b2c",
+    "program-gates.stdout": "6e254d1c5b1346bb1c01793975a81f594911d7fc2c591f964cfce323aa14c5bd",
+    "program-gates.stderr": "e7d69a4caba9ac641ce82dca3c98ce5c35c8152f585fec2b2b20a4928cb5390a",
+    "two-kit-journeys.stdout": "e07d6ffd7a7f97e64e658f1a45e6e4d6496dacb5dc7b5fc3e75cf4d5a7fbaec5",
+    "two-kit-journeys.stderr": "cfaa8da4a9c47adecffb1a2315df33534d49b553dc9768d22d5f2e9386ff87e2",
+    "build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "build.stderr": "587bc7d7cf9e7523484f5a83026deb034153a2f58c2e9a2533e615cb779786d7",
+    "idl.stdout": "bdeb781a1ce56db0353a7d588df02842e72c7ec935802e8b1a9d9aa194821e18",
+    "idl.stderr": "5446be59b6cedd51c1a59bb21da37f5fbc0b1149614b483a5ad7438e79418fbf",
+    "types.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "types.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

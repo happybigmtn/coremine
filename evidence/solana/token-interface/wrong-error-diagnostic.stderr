@@ -1,0 +1,56 @@
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:352:15
+    |
+352 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:375:15
+    |
+375 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:740:15
+    |
+740 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:740:35
+    |
+740 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:740:54
+    |
+740 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:212:15
+    |
+212 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 6 warnings (run `cargo fix --lib -p solana` to apply 6 suggestions)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-progression-20261017/solana/programs/solana)
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_lifecycle.rs:272:32
+    |
+272 |             .filter(|(i, _)| m.is_maybe_writable(*i, None))
+    |                                ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `solana` (test "native_lifecycle") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
+     Running tests/native_lifecycle.rs (solana/target/debug/deps/native_lifecycle-5995d95208735d84)
+
+thread 'native_token_extensions_collects_real_rewards_and_recovers_rent' (1867708) panicked at programs/solana/tests/native_lifecycle.rs:770:5:
+FailedTransactionMetadata { err: InstructionError(1, IncorrectProgramId), meta: TransactionMetadata { signature: 4yPHPAKYGhwN5Gnkg4i71DC94MZkBTnsQArWQMdbJdGZeJYnPBWtbjAuENQ1thZDPEnNgqKKNJC4WyPCZRRBANqk, logs: ["Program ComputeBudget111111111111111111111111111111 invoke [1]", "Program ComputeBudget111111111111111111111111111111 success", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]", "Program log: Instruction: collect_native_claim", "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]", "Program log: Create", "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]", "Program log: Error: IncorrectProgramId", "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 193 of 1377240 compute units", "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: incorrect program id for instruction", "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 16036 of 1393083 compute units", "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL failed: incorrect program id for instruction", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 22803 of 1399850 compute units", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: incorrect program id for instruction"], inner_instructions: [[], [InnerInstruction { instruction: CompiledInstruction { program_id_index: 9, accounts: [0, 3, 0, 4, 6, 8], data: [0] }, stack_height: 2 }, InnerInstruction { instruction: CompiledInstruction { program_id_index: 8, accounts: [4], data: [21, 7, 0] }, stack_height: 3 }]], compute_units_consumed: 22953, return_data: TransactionReturnData { program_id: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data: [] }, fee: 5000, loaded_accounts_data_size: 543759 } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--test native_lifecycle`
