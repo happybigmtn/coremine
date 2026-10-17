@@ -17,8 +17,11 @@ full native and shared-supply requirements remain open.
 The [native reward tip/routing slice](docs/native-tip-routing.md) supports actual
 recipient co-signatures or verified Ed25519 consent, clipped reward splitting and
 both Token programs in owned local tests. Legacy zero-tip claims retain their
-wire/layout behavior. PDA recipient self-authorization, durable paid-tip workers
-and full native/shared/public acceptance remain separate requirements. Finite v3
+wire/layout behavior. Published scoped results include real PDA post-proof
+authorization and finite paid key-worker recovery. The additive [PDA pre-work
+receipt and finite recovery](docs/native-pda-prework.md) is implemented locally;
+its affected Source/DATA reviews remain pending at this authoring phase. Full
+native/shared/public acceptance remains open. Finite v3
 airdrop recovery is a distinct bounded client slice described below.
 
 Coremine extracts the core-time mining contracts, native miner, reference model

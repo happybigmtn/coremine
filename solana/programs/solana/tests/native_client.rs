@@ -37,7 +37,23 @@ fn finite_paid_tip_classic_detached_real_signature_recovery() {
 fn finite_paid_tip_extensions_detached_real_signature_recovery() {
     run_native_client(anchor_spl::token_2022::Token2022::id(), true, true);
 }
+#[test]
+fn finite_pda_worker_classic_prework_and_paid_recovery() {
+    run_native_client_mode(anchor_spl::token::Token::id(), true, false, true);
+}
+#[test]
+fn finite_pda_worker_extensions_prework_and_paid_recovery() {
+    run_native_client_mode(anchor_spl::token_2022::Token2022::id(), true, false, true);
+}
 fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: bool) {
+    run_native_client_mode(token_program, paid, detached, false);
+}
+fn run_native_client_mode(
+    token_program: anchor_lang::Address,
+    paid: bool,
+    detached: bool,
+    pda: bool,
+) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -65,6 +81,13 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
         include_bytes!("../../../target/deploy/solana.so"),
     )
     .unwrap();
+    if pda {
+        svm.add_program(
+            anchor_lang::Address::new_from_array([37; 32]),
+            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+        )
+        .unwrap();
+    }
     let mut clock: Clock = svm.get_sysvar();
     clock.slot = 100;
     clock.unix_timestamp = std::time::SystemTime::now()
@@ -86,9 +109,26 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
     let mut lost = 0;
     let mut committed = 0;
     let mut before_collection: Option<LiteSVM> = None;
+    let mut before_prework: Option<LiteSVM> = None;
+    let mut finalized_before_prework = false;
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
-    let phases: &[&str] = if paid {
+    let phases: &[&str] = if pda {
+        &[
+            "setup-commit",
+            "upload",
+            "uncertain-submit",
+            "verify-resume",
+            "uncertain-admit",
+            "admit-resume",
+            "retire-prework",
+            "uncertain-collect",
+            "observed-route",
+            "collect",
+            "closed-restart",
+            "expired-new-worker",
+        ]
+    } else if paid {
         &[
             "setup-commit",
             "upload",
@@ -118,7 +158,9 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
             .args(["--import", "tsx", "tests/native_client_svm.ts", phase])
             .arg(&directory)
             .arg(token_program.to_string())
-            .arg(if detached {
+            .arg(if pda {
+                "pda"
+            } else if detached {
                 "detached"
             } else if paid {
                 "paid"
@@ -141,6 +183,11 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
                 "testRecipientWallet" => json!({"bytes":recipient.to_bytes().to_vec()}),
+                "testFinalizedBeforeWork" => {
+                    finalized_before_prework = params[0].as_bool().unwrap();
+                    assert!(before_prework.is_some());
+                    json!(true)
+                }
                 "testFinalizedBeforeCollection" => {
                     finalized_before_collection = params[0].as_bool().unwrap();
                     finalized_filter = params[1]
@@ -180,7 +227,12 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                         anchor_lang::Address::from_str(params[0].as_str().unwrap()).unwrap();
                     // Genuine fork of the owned pre-collection bank; no forged
                     // program state and no outside provider/consensus claim.
-                    let bank = if finalized_before_collection
+                    let bank = if finalized_before_prework
+                        && (params[1].get("commitment").is_none()
+                            || params[1]["commitment"] == "finalized")
+                    {
+                        before_prework.as_ref().unwrap()
+                    } else if finalized_before_collection
                         && (params[1].get("commitment").is_none()
                             || params[1]["commitment"] == "finalized")
                         && finalized_filter.is_none_or(|filter| filter == address)
@@ -261,6 +313,8 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                         let data = tx.message.instructions().last().unwrap().data.as_slice();
                         let stage = if data
                             .starts_with(solana::instruction::AdmitNativeTip::DISCRIMINATOR)
+                            || data
+                                .starts_with(solana::instruction::AdmitNativePdaTip::DISCRIMINATOR)
                         {
                             "admit_native_tip"
                         } else if data
@@ -274,6 +328,11 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                         } else {
                             "other"
                         };
+                        if data
+                            .starts_with(solana::instruction::AuthorizeNativePdaWork::DISCRIMINATOR)
+                        {
+                            before_prework = Some(svm.clone());
+                        }
                         if stage == "collect_native_tip" {
                             before_collection = Some(svm.clone());
                         }
@@ -294,7 +353,7 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                                 println!(
                                     "{}",
                                     json!({"kit_transaction":{"index":committed,"paid_client":paid,"detached":detached,"token_program":token_program.to_string(),
-                                        "stage":stage,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
+                                        "stage":stage,"pda_worker":pda,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
                                         "other_lamports_delta":other_delta,"account_lamport_deltas":account_deltas,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
@@ -346,6 +405,6 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
         if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
-    assert_eq!(committed,if paid {105} else {104},"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
+    assert_eq!(committed,if pda {107} else if paid {105} else {104},"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
     std::fs::remove_dir_all(&directory).unwrap();
 }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add immutable runtime PDA pre-work authorization, expiry-only fixed refunds and
+  a distinct finalized/fenced finite PDA-worker checkpoint. Retain key signatures,
+  the full proof and post-proof handoff, shared claims and conserved collection.
+  Bounded local results require independent affected Source/DATA review.
+
+
 - Add recipient-authorized native reward tip admission, immutable term sidecars,
   exact payee routing and clipped two-payment collection. Genuine Ed25519
   precompile and transaction co-sign controls, real both-token lifecycle tests,

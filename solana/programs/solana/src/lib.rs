@@ -8,6 +8,7 @@ pub use instructions::advance::*;
 pub use instructions::airdrop::*;
 pub use instructions::native::*;
 pub use instructions::pda_tip::*;
+pub use instructions::pda_prework::*;
 pub use instructions::tip::*;
 pub use state::native::*;
 
@@ -118,6 +119,18 @@ pub mod solana {
         payee: Option<Address>,
     ) -> Result<()> {
         instructions::pda_tip::authorize_native_pda_tip(context, tip, payee)
+    }
+    pub fn authorize_native_pda_work(
+        context: &mut Context<AuthorizeNativePdaWorkAccountConstraints>,
+        tip: u64,
+        payee: Option<Address>,
+    ) -> Result<()> {
+        instructions::pda_prework::authorize_native_pda_work(context, tip, payee)
+    }
+    pub fn close_native_pda_work(
+        context: &mut Context<CloseNativePdaWorkAccountConstraints>,
+    ) -> Result<()> {
+        instructions::pda_prework::close_native_pda_work(context)
     }
     pub fn admit_native_pda_tip(
         context: &mut Context<AdmitNativePdaTipAccountConstraints>,

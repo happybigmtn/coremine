@@ -136,3 +136,21 @@ pub struct NativePdaTipConsent {
     pub bump: u8,
     pub padding: [u8; 5],
 }
+
+/// Immutable runtime recipient authorization. This never grants admission/mint.
+#[account]
+pub struct NativePdaWorkConsent {
+    pub currency: Address,
+    pub epoch: Address,
+    pub recipient: Address,
+    pub controller: Address,
+    pub rent_recipient: Address,
+    pub authorization: [u8; 32],
+    pub seed: [u8; 32],
+    pub number: u64,
+    pub proof_deadline: u64,
+    pub created_slot: u64,
+    pub created_time: u64,
+    pub bump: u8,
+    pub padding: [u8; 7],
+}

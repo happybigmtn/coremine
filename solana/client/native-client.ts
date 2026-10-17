@@ -6,6 +6,7 @@ import {
   assertIsSignatureBytes,
   getPublicKeyFromAddress,
   verifySignature,
+  isOffCurveAddress,
   createSignableMessage,
   isMessagePartialSigner,
   getAddressEncoder,
@@ -36,6 +37,8 @@ import {
 } from "./miner.js";
 import { getCreateAssociatedTokenIdempotentInstruction } from "@solana-program/token";
 import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
+import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-tip-v1.js";
+import { deriveNativePdaWorkConsentV1, type NativePdaWorkerAuthorizationV1 } from "./pda-prework-v1.js";
 import {
   DurableTransactions,
   SimulationRefused,
@@ -76,6 +79,8 @@ export interface NativePaidTipPlanV1 {
   payee: Address | null;
   /** Actual recipient signature over the published complete native consent. */
   detachedConsent?: Uint8Array;
+  /** Explicit program authorization; separate checkpoint wire, never fake key bytes. */
+  pdaAuthorization?: NativePdaWorkerAuthorizationV1;
 }
 export interface NativeClientOptions {
   rpc: NativeRpc;
@@ -101,18 +106,22 @@ export class NativeMiningClient {
   private lease?: JourneyLease;
   private readonly paidTip?: NativePaidTipPlanV1;
   private precomputeConsent?: Uint8Array;
+  private preworkReceipt?:Address;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
+      ...(options.paidTip.pdaAuthorization?{pdaAuthorization:Object.freeze({...options.paidTip.pdaAuthorization})}:{}),
       ...(options.paidTip.detachedConsent?{detachedConsent:Uint8Array.from(options.paidTip.detachedConsent)}:{})}):undefined;
     this.store = options.paidTip ? new CheckpointFile(options.directory, {
-      filename:"paid-tip-v1.json",
-      initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",recipientConsent:hex(this.precomputeConsent??new Uint8Array()),completedActions:[]}),
+      filename:options.paidTip.pdaAuthorization?"pda-paid-tip-v1.json":"paid-tip-v1.json",
+      initial:binding=>({version:1,binding,kind:options.paidTip?.pdaAuthorization?"native-pda-paid-tip-v1":"native-paid-tip-v1",recipientConsent:hex(this.precomputeConsent??new Uint8Array()),...(this.preworkReceipt?{pdaReceipt:this.preworkReceipt}:{}),completedActions:[]}),
       decode:(text,binding)=>{
         const parsed:unknown=JSON.parse(text);
-        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1")
+        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!==(options.paidTip?.pdaAuthorization?"native-pda-paid-tip-v1":"native-paid-tip-v1"))
           throw new Error("Paid-tip checkpoint kind differs; no legacy relabeling");
         const decoded=decodeCheckpoint(text,binding);
+        if(options.paidTip?.pdaAuthorization && (!("pdaReceipt" in parsed) || parsed.pdaReceipt!==this.preworkReceipt))
+          throw new Error("PDA receipt checkpoint binding differs; no relabeling");
         if(!("recipientConsent" in parsed) || parsed.recipientConsent!==hex(this.precomputeConsent??new Uint8Array()))
           throw new Error("Paid-tip checkpoint authorization binding differs; no legacy relabeling");
         return decoded;
@@ -133,12 +142,15 @@ export class NativeMiningClient {
       const plan=options.paidTip;
       if(typeof plan.amount!=="bigint" || plan.amount<=0n || plan.amount>(1n<<64n)-1n)
         throw new Error("Paid tip must be positive native u64 units");
-      if(options.recipient!==options.signer.address && !plan.detachedConsent)
+      if(plan.pdaAuthorization && (!isOffCurveAddress(options.recipient) || plan.detachedConsent))
+        throw new Error("PDA worker requires off-curve runtime authorization, not a key signature");
+      if(options.recipient!==options.signer.address && !plan.detachedConsent && !plan.pdaAuthorization)
         throw new Error("Paid client requires actual recipient self-signing or detached consent; PDA adapter recovery remains separate");
       if(plan.detachedConsent && plan.detachedConsent.length!==64)
         throw new Error("Detached recipient consent must be an actual64-byte signature");
       if(plan.payee!==null)address(plan.payee);
       options=Object.freeze({...options,paidTip:Object.freeze({...plan,
+        ...(plan.pdaAuthorization?{pdaAuthorization:Object.freeze({...plan.pdaAuthorization})}:{}),
         ...(plan.detachedConsent?{detachedConsent:Uint8Array.from(plan.detachedConsent)}:{})})});
     }
     const client = new NativeMiningClient(options);
@@ -154,7 +166,7 @@ export class NativeMiningClient {
       throw new Error(
         "Actual RPC genesis differs from immutable currency domain",
       );
-    if(client.paidTip) {
+    if(client.paidTip && !client.paidTip.pdaAuthorization) {
       const plan=client.paidTip;
       if(plan.amount>config.epochBudget)throw new Error("Tip exceeds immutable deployment maximum");
       const digest=nativeTipAuthorizationHashV1({genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
@@ -190,6 +202,7 @@ export class NativeMiningClient {
       ),
     );
     client.genesis = genesis;
+    if(client.paidTip?.pdaAuthorization)client.preworkReceipt=await deriveNativePdaWorkConsentV1(PROGRAM,options.currency,options.epoch,options.recipient);
     const binding = createHash("sha256")
       .update(
         JSON.stringify(
@@ -200,11 +213,12 @@ export class NativeMiningClient {
             recipient: options.recipient,
             payer: options.signer.address,
             genesis,
+            ...(client.preworkReceipt?{pdaReceipt:client.preworkReceipt}:{}),
             configuration: immutable,
             epochSeed: epoch.seed,
             epochNumber: epoch.number,
             ...(client.precomputeConsent?{precomputeAuthorization:hex(client.precomputeConsent)}:{}),
-            ...(options.paidTip?{paidTip:{kind:"native-paid-tip-v1",amount:options.paidTip.amount,
+            ...(options.paidTip?{paidTip:{kind:options.paidTip.pdaAuthorization?"native-pda-paid-tip-v1":"native-paid-tip-v1",controller:options.paidTip.pdaAuthorization?.controller,amount:options.paidTip.amount,
               payee:options.paidTip.payee,detachedConsent:options.paidTip.detachedConsent?hex(options.paidTip.detachedConsent):null}}:{}),
           },
           (_, value: unknown) =>
@@ -216,6 +230,59 @@ export class NativeMiningClient {
     // invalidate a restart after another miner admitted or collected a claim.
     client.checkpoint = await client.store.load(binding);
     return client;
+  }
+  private async requirePdaWorkConsent(config:Currency,epoch:Epoch):Promise<void> {
+    const plan=this.paidTip;
+    if(!plan?.pdaAuthorization)throw new Error("Missing PDA authorization mode");
+    const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
+    const previous=BigInt(this.state().minimumContextSlot??"0");
+    const read=await this.program.account.nativePdaWorkConsent.fetchNullableAndContext(receipt,{commitment:"finalized",minContextSlot:previous});
+    if(!read.account.exists)throw new Error("Finalized PDA pre-work consent is absent");
+    let fence=read.context.slot>previous?read.context.slot:previous;
+    const epochRead=await this.program.account.nativeEpoch.fetchAndContext(this.options.epoch,{commitment:"finalized",minContextSlot:fence});
+    if(epochRead.context.slot>fence)fence=epochRead.context.slot;
+    const configRead=await this.program.account.nativeCurrency.fetchAndContext(this.options.currency,{commitment:"finalized",minContextSlot:fence});
+    if(configRead.context.slot>fence)fence=configRead.context.slot;
+    const stored=read.account.data,finalEpoch=epochRead.account.data,finalConfig=configRead.account.data;
+    const digest=nativeTipAuthorizationHashV1({genesis:new Uint8Array(finalConfig.genesis),miningProgram:PROGRAM,
+      currency:this.options.currency,epoch:this.options.epoch,number:finalEpoch.number,recipient:this.options.recipient},plan.amount,plan.payee);
+    if(stored.currency!==this.options.currency || stored.epoch!==this.options.epoch || stored.recipient!==this.options.recipient
+      || stored.controller!==plan.pdaAuthorization.controller || stored.rentRecipient!==this.options.signer.address
+      || stored.number!==finalEpoch.number || stored.proofDeadline!==finalEpoch.proofDeadline
+      || hex(new Uint8Array(stored.seed))!==hex(new Uint8Array(finalEpoch.seed))
+      || hex(new Uint8Array(stored.authorization))!==hex(digest)
+      || stored.createdTime>=finalEpoch.commitDeadline || stored.createdSlot>read.context.slot
+      || plan.amount>finalConfig.epochBudget || finalEpoch.currency!==this.options.currency
+      || hex(new Uint8Array(finalEpoch.seed))!==hex(new Uint8Array(epoch.seed))
+      || hex(new Uint8Array(finalConfig.genesis))!==hex(new Uint8Array(config.genesis)))
+      throw new Error("Finalized PDA pre-work consent domain/terms differ");
+    this.state().minimumContextSlot=fence.toString();
+    await this.store.save(this.state());
+  }
+  private async submitPdaAdmission(config:Currency,accounts:import("./pda-tip-v1.js").NativePdaTipAccountsV1):Promise<ClientState> {
+    const plan=this.paidTip;
+    if(!plan?.pdaAuthorization)throw new Error("Missing actual PDA controller");
+    const latest=config.latestEpoch===0n?PROGRAM:await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.latestEpoch)));
+    const check=this.program.instruction.checkEpochAdvance({accounts:{currency:this.options.currency,latestEpoch:latest,slotHashes:SLOT_HASHES}});
+    const controller=plan.pdaAuthorization.admissionInstruction(accounts,plan.amount,plan.payee);
+    if(controller.programAddress!==plan.pdaAuthorization.controller)throw new Error("PDA controller differs from immutable plan");
+    const epoch=await this.epoch();
+    const bundle=buildNativePdaTipHandoffV1(this.program,{genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
+      currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient},
+      plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest);
+    const tx=new DurableTransactions(this.options.rpc,this.options.signer,this.store,this.state(),this.options.maximumPriorityMicroLamports);
+    try { return await tx.submitInstructions("admit",bundle)==="finalized"?"submitted":"pending"; }
+    catch(error) {
+      if(!(error instanceof SimulationRefused) || !error.instructionCustomError(2,6017))throw error instanceof Error?error:new Error(String(error));
+      // Standalone advancement is independently valid. Finalize it before
+      // rebuilding the controller's exact future-admission account bindings.
+      const last=config.lastSeededEpoch===0n || config.lastSeededEpoch===config.latestEpoch?PROGRAM:
+        await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.lastSeededEpoch)));
+      const next=await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.latestEpoch+1n)));
+      const advance=this.program.instruction.advanceEpoch({accounts:{payer:this.options.signer.address,currency:this.options.currency,
+        latestEpoch:latest,nextEpoch:next,lastSeededEpoch:last,slotHashes:SLOT_HASHES,miningProgram:PROGRAM,systemProgram:SYSTEM}});
+      return await tx.submitInstructions("pda-admit-advance",[advance])==="finalized"?"submitted":"pending";
+    }
   }
   private async currency(): Promise<Currency> {
     return (
@@ -475,7 +542,7 @@ export class NativeMiningClient {
           const plan=this.paidTip;
           if(terms.data.currency!==this.options.currency || terms.data.epoch!==this.options.epoch
             || terms.data.claim!==claim || terms.data.recipient!==this.options.recipient
-            || terms.data.tip!==plan.amount || terms.data.paidTo!==(plan.payee??this.options.signer.address)
+            || terms.data.tip!==plan.amount || terms.data.paidTo!==(plan.payee??(plan.pdaAuthorization?this.options.recipient:this.options.signer.address))
             || terms.data.settled!==1n)throw new Error("Stored paid-tip route differs from immutable journey");
         } else if(!state.collected) {
           throw new Error("Stored paid-tip route differs: no finalized terms for a fresh journey");
@@ -554,6 +621,16 @@ export class NativeMiningClient {
             },
           }),
         );
+      if(this.paidTip?.pdaAuthorization) {
+        const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
+        const existing=await this.program.account.nativePdaWorkConsent.fetchNullable(receipt,this.readOptions());
+        if(existing.exists) {
+          if(clock.unixTimestamp<=existing.data.proofDeadline)return "waiting-finality";
+          return this.submit("close-prework",this.program.instruction.closeNativePdaWork({accounts:{
+            currency:this.options.currency,receipt,refund:existing.data.rentRecipient,instructions:INSTRUCTIONS,
+          }}));
+        }
+      }
       return "closed";
     }
     if (existingClaim.exists && (existingClaim.data.admitted === 1n || existingClaim.data.admitted === 2n)) {
@@ -582,7 +659,7 @@ export class NativeMiningClient {
         if(!plan)throw new Error("Paid claim requires its exact immutable paid-tip journey");
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=(await this.program.account.nativeTip.fetch(tipTerms,this.readOptions())).data;
-        const paidTo=plan.payee??this.options.signer.address;
+        const paidTo=plan.payee??(plan.pdaAuthorization?this.options.recipient:this.options.signer.address);
         if(terms.currency!==this.options.currency || terms.epoch!==this.options.epoch || terms.claim!==claim
           || terms.tip!==plan.amount || terms.recipient!==this.options.recipient || terms.paidTo!==paidTo)
           throw new Error("Stored paid-tip route differs from immutable journey");
@@ -624,6 +701,7 @@ export class NativeMiningClient {
     if (clock.unixTimestamp >= epoch.proofDeadline) return "expired";
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");
+    if(this.paidTip?.pdaAuthorization) await this.requirePdaWorkConsent(config,epoch);
     if (!this.lease)
       throw new Error("Native computation requires its active journey lease");
     const miner = new NativeMiner(
@@ -783,6 +861,12 @@ export class NativeMiningClient {
           },
         }),
       );
+    if(this.paidTip?.pdaAuthorization) {
+      const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
+      const consent=await deriveNativePdaTipConsentV1(claim,PROGRAM);
+      return this.submitPdaAdmission(config,{payer:this.options.signer.address,currency:this.options.currency,
+        epoch:this.options.epoch,verification,commitment,claim,tipTerms,consent});
+    }
     if(this.paidTip) {
       const plan=this.paidTip;
       const tipTerms=await deriveNativeTipV1(claim,PROGRAM);

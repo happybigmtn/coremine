@@ -30,6 +30,8 @@ import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { nativeTipAuthorizationHashV1, deriveNativeTipV1 } from "../client/tip-v1.js";
+import { deriveNativePdaWorkConsentV1, buildNativePdaWorkConsentCpiV1 } from "../client/pda-prework-v1.js";
+import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../client/pda-tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
@@ -106,13 +108,15 @@ const phase = process.argv[2],
 const tokenProgram = address(process.argv[4]);
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
-const checkpointFilename = paid ? "paid-tip-v1.json" : "journey.json";
-const payee = address("11111111111111111111111111111111");
+const pdaMode=process.argv[5]==="pda";
+const controller=address("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
+const checkpointFilename = pdaMode?"pda-paid-tip-v1.json":paid ? "paid-tip-v1.json" : "journey.json";
+const payee:Address|null=pdaMode && tokenProgram===address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")?null:address("11111111111111111111111111111111");
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
 const recipientWallet=detached?(await request("testRecipientWallet")) as {bytes:Array<number>}:wallet;
 const recipientSigner=detached?await createKeyPairSignerFromBytes(new Uint8Array(recipientWallet.bytes)):signer;
-const recipient=recipientSigner.address;
+const recipient=pdaMode?(await getProgramDerivedAddress({programAddress:controller,seeds:[new TextEncoder().encode("tip-recipient")]}))[0]:recipientSigner.address;
 const program = new Program<Solana>(idl, { rpc });
 const bytes = (a: Address) => getAddressEncoder().encode(a);
 const pda = async (label: string, ...seeds: Array<Uint8Array>) =>
@@ -254,15 +258,21 @@ const tipDomain={genesis:new Uint8Array(32).fill(7),miningProgram:PROGRAM,
 const signConsent=async(amount:bigint,route:Address|null)=>Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
   nativeTipAuthorizationHashV1(tipDomain,amount,route)));
 const detachedConsent=detached?await signConsent(2n,payee):undefined;
+const controllerCall=(cpi:Instruction,flags:readonly number[]):Instruction=>({
+  ...cpi,programAddress:controller,data:Uint8Array.from([...cpi.data??[],...flags]),
+  accounts:[...(cpi.accounts??[]).map(account=>account.address===recipient?{...account,role:0}:account),{address:PROGRAM,role:0}],
+});
+const pdaAuthorization=pdaMode?{controller,admissionInstruction:(accounts:NativePdaTipAccountsV1,tip:bigint,route:Address|null)=>
+  controllerCall(buildNativePdaTipConsentCpiV1(program,recipient,tip,route,accounts),[1,0])}:undefined;
 const clientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
   minerExecutable:resolve("../perp_miner/build/perp-miner"),maximumPriorityMicroLamports:0n,recoverRent:true,
-  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
+  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 };
 if(detached && phase==="setup-commit") {
   const digest=nativeTipAuthorizationHashV1(tipDomain,2n,payee);
-  const wrongDomains=[{...tipDomain,genesis:new Uint8Array(32)}, {...tipDomain,miningProgram:payee},
+  const wrongDomains=[{...tipDomain,genesis:new Uint8Array(32)}, {...tipDomain,miningProgram:address("11111111111111111111111111111111")},
     {...tipDomain,currency:addresses.epoch},{...tipDomain,epoch:addresses.currency},
     {...tipDomain,number:storedEpoch.number+1n},{...tipDomain,recipient:signer.address}];
   const invalidConsents=[new Uint8Array(64),new Uint8Array(63),
@@ -293,7 +303,7 @@ if(detached && phase==="setup-commit") {
     assert.equal(workerStarted,false);assert.equal(broadcasts,before);assert.equal(signs,0);
   }
 }
-if(paid && !detached && phase==="setup-commit") {
+if(paid && !detached && !pdaMode && phase==="setup-commit") {
   let signs=0;
   const transactionOnly={address:signer.address,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
     signs+=1;return signer.signTransactions(...args);
@@ -329,6 +339,40 @@ if(paid && !detached && phase==="setup-commit") {
     assert.equal(workerStarted,false);assert.equal(signs,0);assert.equal(broadcasts,before);
   }
 }
+if(pdaMode && phase==="setup-commit") {
+  const before=broadcasts;let signs=0;
+  const counted={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{signs++;return signer.signTransactions(...args);}};
+  const missingDirectory=join(directory,"missing-prework");
+  const missing=await NativeMiningClient.open({...clientOptions,signer:counted,directory:missingDirectory});
+  await assert.rejects(missing.tick(),/Finalized PDA pre-work consent is absent/);
+  assert.equal(signs,0);assert.equal(broadcasts,before);
+  assert.equal(await lstat(join(missingDirectory,"values")).then(()=>true,()=>false),false);
+  console.error(JSON.stringify({pda_missing_prework:{signatures:signs,broadcasts:broadcasts-before,workerStarted:false}}));
+  const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,addresses.currency,addresses.epoch,recipient);
+  const cpi=buildNativePdaWorkConsentCpiV1(program,2n,payee,{payer:signer.address,currency:addresses.currency,
+    epoch:addresses.epoch,recipient,receipt,systemProgram:address("11111111111111111111111111111111"),
+    instructions:address("Sysvar1nstructions1111111111111111111111111")});
+  const prefix=program.instruction.checkEpochAdvance({accounts:{currency:addresses.currency,latestEpoch:addresses.epoch,
+    slotHashes:address("SysvarS1otHashes111111111111111111111111111")}});
+  const blockhash=(await rpc.getLatestBlockhash().send()).value;
+  const transaction=await signTransactionMessageWithSigners(appendTransactionMessageInstructions([prefix,controllerCall(cpi,[1])],
+    setTransactionMessageLifetimeUsingBlockhash(blockhash,setTransactionMessageFeePayerSigner(signer,createTransactionMessage({version:0})))));
+  await rpc.sendTransaction(getBase64EncodedWireTransaction(transaction),{encoding:"base64"}).send();
+  const afterConsent=broadcasts;
+  const cases=[{...clientOptions,paidTip:{...clientOptions.paidTip!,amount:1n}},
+    {...clientOptions,paidTip:{...clientOptions.paidTip!,payee:payee===null?address("11111111111111111111111111111111"):null}},
+    {...clientOptions,paidTip:{...clientOptions.paidTip!,pdaAuthorization:{...pdaAuthorization!,controller:PROGRAM}}}];
+  for(const [index,options] of cases.entries()) {
+    const invalid=await NativeMiningClient.open({...options,signer:counted,directory:join(directory,`mismatched-prework-${index}`)});
+    await assert.rejects(invalid.tick(),/pre-work consent domain\/terms differ/);
+  }
+  await request("testFinalizedBeforeWork",[true]);
+  const provisional=await NativeMiningClient.open({...clientOptions,signer:counted,directory:join(directory,"provisional-prework")});
+  await assert.rejects(provisional.tick(),/Finalized PDA pre-work consent is absent/);
+  await request("testFinalizedBeforeWork",[false]);
+  assert.equal(signs,0);assert.equal(broadcasts,afterConsent);
+  console.error(JSON.stringify({pda_prework_client_refusals:{count:4,signatures:signs,broadcasts:broadcasts-afterConsent,workerStarted:false}}));
+}
 const client = await NativeMiningClient.open({
   rpc,
   boundaryRpcs: [
@@ -343,8 +387,28 @@ const client = await NativeMiningClient.open({
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
   recoverRent: true,
-  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
+  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
+if(phase==="retire-prework") {
+  const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+  await request("testWarp",[epoch.proofDeadline+1n]);
+  const config=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
+  const numbered=(number:bigint)=>pda("native-epoch",new Uint8Array(bytes(addresses.currency)),new Uint8Array(getU64Encoder().encode(number)));
+  const advance=program.instruction.advanceEpoch({accounts:{payer:signer.address,currency:addresses.currency,
+    latestEpoch:config.latestEpoch===0n?PROGRAM:await numbered(config.latestEpoch),nextEpoch:await numbered(config.latestEpoch+1n),
+    lastSeededEpoch:config.lastSeededEpoch===0n || config.lastSeededEpoch===config.latestEpoch?PROGRAM:await numbered(config.lastSeededEpoch),
+    slotHashes:address("SysvarS1otHashes111111111111111111111111111"),miningProgram:PROGRAM,systemProgram:address("11111111111111111111111111111111")}});
+  const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,addresses.currency,addresses.epoch,recipient);
+  const close=program.instruction.closeNativePdaWork({accounts:{currency:addresses.currency,receipt,refund:signer.address,
+    instructions:address("Sysvar1nstructions1111111111111111111111111")}});
+  const blockhash=(await rpc.getLatestBlockhash().send()).value;
+  const transaction=await signTransactionMessageWithSigners(appendTransactionMessageInstructions([advance,close],
+    setTransactionMessageLifetimeUsingBlockhash(blockhash,setTransactionMessageFeePayerSigner(signer,createTransactionMessage({version:0})))));
+  await rpc.sendTransaction(getBase64EncodedWireTransaction(transaction),{encoding:"base64"}).send();
+  assert.equal((await program.account.nativePdaWorkConsent.fetchNullable(receipt)).exists,false);
+  await request("testResult",[{phase,result:"expired-approval-retired-before-collection"}]);
+  input.close();process.stdin.unref();process.exit(0);
+}
 async function observedMarker(name:string):Promise<unknown> {
   try{return JSON.parse(await readFile(join(directory,name,checkpointFilename),"utf8")).collected;}
   catch(error){
@@ -400,7 +464,7 @@ if (phase === "verify-resume") {
 }
 if (phase === "collect" || phase === "uncertain-collect") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
-  await request("testWarp", [epoch.proofDeadline]);
+  await request("testWarp", [epoch.proofDeadline+(pdaMode?1n:0n)]);
 }
 for (let ticks = 0; ticks < 400; ticks++) {
   final = await client.tick();
@@ -426,7 +490,7 @@ if (phase === "setup-commit") {
   if(paid){
     for(const paidTip of [
       {...client.options.paidTip!,amount:1n,...(detached?{detachedConsent:await signConsent(1n,payee)}:{})},
-      {...client.options.paidTip!,payee:null,...(detached?{detachedConsent:await signConsent(2n,null)}:{})}]) {
+      {...client.options.paidTip!,payee:payee===null?address("11111111111111111111111111111111"):null,...(detached?{detachedConsent:await signConsent(2n,null)}:{})}]) {
       await assert.rejects(NativeMiningClient.open({...client.options,paidTip}),/binding differs/);
     }
   }
@@ -458,8 +522,8 @@ if (phase === "collect" || phase === "closed-restart") {
     })
   )[0];
   const tokens = (await fetchToken(rpc, destination)).data;
-  assert.equal(tokens.amount, paid?3n:5n);
-  if(paid){
+  assert.equal(tokens.amount, paid && payee!==null?3n:5n);
+  if(paid && payee!==null){
     const payeeAta=(await getProgramDerivedAddress({programAddress:address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
       seeds:[bytes(payee),bytes(tokenProgram),bytes(addresses.mint)]}))[0];
     const paidTokens=(await fetchToken(rpc,payeeAta)).data;

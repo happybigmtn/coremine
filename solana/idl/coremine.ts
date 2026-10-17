@@ -529,6 +529,113 @@ export type Solana = {
       ]
     },
     {
+      "name": "authorizeNativePdaWork",
+      "discriminator": [
+        224,
+        68,
+        147,
+        17,
+        155,
+        225,
+        245,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "recipient",
+          "docs": [
+            "Genuine off-curve signer authority is supplied by the runtime, not data."
+          ],
+          "signer": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  119,
+                  111,
+                  114,
+                  107,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "account",
+                "path": "recipient"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime Instructions sysvar only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "beginNativeProof",
       "discriminator": [
         161,
@@ -926,6 +1033,44 @@ export type Solana = {
           "name": "instructions",
           "docs": [
             "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeNativePdaWork",
+      "discriminator": [
+        123,
+        89,
+        80,
+        214,
+        9,
+        93,
+        157,
+        24
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "receipt",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: immutable refund destination, never caller-selected."
+          ],
+          "writable": true,
+          "address": "receipt.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime Instructions sysvar only."
           ],
           "address": "Sysvar1nstructions1111111111111111111111111"
         }
@@ -1886,6 +2031,19 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativePdaWorkConsent",
+      "discriminator": [
+        131,
+        59,
+        180,
+        29,
+        109,
+        141,
+        170,
+        193
+      ]
+    },
+    {
       "name": "nativeSupply",
       "discriminator": [
         50,
@@ -2740,6 +2898,88 @@ export type Solana = {
               "array": [
                 "u8",
                 5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativePdaWorkConsent",
+      "docs": [
+        "Immutable runtime recipient authorization. This never grants admission/mint."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "controller",
+            "type": "pubkey"
+          },
+          {
+            "name": "rentRecipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "authorization",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "number",
+            "type": "u64"
+          },
+          {
+            "name": "proofDeadline",
+            "type": "u64"
+          },
+          {
+            "name": "createdSlot",
+            "type": "u64"
+          },
+          {
+            "name": "createdTime",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
               ]
             }
           }

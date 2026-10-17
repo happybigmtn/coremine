@@ -48,6 +48,21 @@ pub mod coremine_advance_proxy {
             }, &[&seeds[..]],
         ).invoke(&coremine_program::instruction::AdmitNativeTip { tip, payee }.data())
     }
+    pub fn authorize_native_pda_work(
+        context:&mut Context<ForwardPdaWorkAccountConstraints>,tip:u64,payee:Option<Address>,sign_recipient:bool,
+    )->Result<()> {
+        let bump=[context.bumps.recipient];
+        let seeds=[b"tip-recipient".as_ref(),bump.as_ref()];
+        let a=&mut context.accounts;
+        let accounts=coremine_program::instructions::pda_prework::__cpi_accounts_authorizenativepdaworkaccountconstraints::AuthorizeNativePdaWorkAccountConstraints {
+            payer:a.payer.try_to_cpi_handle_mut()?,currency:a.currency.to_cpi_handle(),epoch:a.epoch.to_cpi_handle(),
+            recipient:a.recipient.to_cpi_handle(),receipt:a.receipt.try_to_cpi_handle_mut()?,
+            system_program:a.system_program.to_cpi_handle(),instructions:a.instructions.to_cpi_handle(),
+        };
+        let data=coremine_program::instruction::AuthorizeNativePdaWork{tip,payee}.data();
+        if sign_recipient { CpiContext::new_with_signer(&coremine_program::ID,accounts,&[&seeds[..]]).invoke(&data) }
+        else { CpiContext::new(&coremine_program::ID,accounts).invoke(&data) }
+    }
     pub fn authorize_native_pda_tip(
         context: &mut Context<ForwardPdaConsentAccountConstraints>,
         tip: u64,
@@ -170,4 +185,19 @@ pub struct ForwardPdaConsentAccountConstraints {
 
     #[account(executable)]
     pub mining_program: Program<coremine_program::NativeMiningProgram>,
+}
+
+#[derive(Accounts)]
+pub struct ForwardPdaWorkAccountConstraints {
+    #[account(mut)] pub payer:Signer,
+    pub currency:Account<coremine_program::NativeCurrency>,
+    pub epoch:Account<coremine_program::NativeEpoch>,
+    /// CHECK: only this controller's exact PDA can be signed.
+    #[account(seeds=[b"tip-recipient"],bump)] pub recipient:UncheckedAccount,
+    /// CHECK: Mine initializes and validates its canonical immutable receipt.
+    #[account(mut)] pub receipt:UncheckedAccount,
+    pub system_program:Program<System>,
+    /// CHECK: Mine checks the canonical runtime sysvar.
+    pub instructions:UncheckedAccount,
+    #[account(executable)] pub mining_program:Program<coremine_program::NativeMiningProgram>,
 }

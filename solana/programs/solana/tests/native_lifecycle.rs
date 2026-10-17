@@ -3552,33 +3552,282 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
 #[test]
 fn native_pda_prework_old_hook_cannot_authorize_without_verified_work() {
     let mut svm = LiteSVM::new();
-    let sponsor=Keypair::new();
-    svm.airdrop(&sponsor.pubkey(),5_000_000_000).unwrap();
-    let controller=Address::new_from_array([37;32]);
-    let recipient=Address::find_program_address(&[b"tip-recipient"],&controller).0;
-    svm.airdrop(&recipient,1_000_000).unwrap();
-    svm.add_program(controller,include_bytes!("../../../target/deploy/coremine_advance_proxy.so")).unwrap();
-    svm.add_program(coremine_token_gate::ID,include_bytes!("../../../target/deploy/coremine_token_gate.so")).unwrap();
-    svm.add_program(solana::id(),include_bytes!("../../../target/deploy/solana.so")).unwrap();
-    time(&mut svm,100,10);
-    let mut params=parameters([96;32]);params.epoch_budget=5;params.earliest_start=100;
-    let currency=currency_address(&sponsor,&params);let mint=mint_address(currency,&params.genesis);
-    send(&mut svm,&sponsor,None,create(&sponsor,&mint,params));
-    let epoch=start(&mut svm,&sponsor,currency,1,None,None);seed(&mut svm,&sponsor,currency,epoch);
+    let sponsor = Keypair::new();
+    svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
+    let controller = Address::new_from_array([37; 32]);
+    let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
+    svm.airdrop(&recipient, 1_000_000).unwrap();
+    svm.add_program(
+        controller,
+        include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+    )
+    .unwrap();
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
+    svm.add_program(
+        solana::id(),
+        include_bytes!("../../../target/deploy/solana.so"),
+    )
+    .unwrap();
+    time(&mut svm, 100, 10);
+    let mut params = parameters([96; 32]);
+    params.epoch_budget = 5;
+    params.earliest_start = 100;
+    let currency = currency_address(&sponsor, &params);
+    let mint = mint_address(currency, &params.genesis);
+    send(&mut svm, &sponsor, None, create(&sponsor, &mint, params));
+    let epoch = start(&mut svm, &sponsor, currency, 1, None, None);
+    seed(&mut svm, &sponsor, currency, epoch);
     // These are requested addresses only: no verification/commitment state or C
     // computation exists in this freshly seeded epoch.
-    let p=Proof{data:vec![],hint:0,commitment:[0;32],transcript:[0;32],address:Address::new_from_array([93;32]),recipient};
-    let commitment=Address::new_from_array([94;32]);
-    let call=pda_tip_authorize(&sponsor,currency,epoch,&p,commitment,2,None,true,false);
-    let prefix=advance_epoch_instruction(&sponsor,currency,Some(epoch),2,Some(epoch));
-    let result=svm.send_transaction(pda_tip_transaction(&svm,&sponsor,vec![prefix,call]));
-    let failure=result.unwrap_err();
-    println!("{}",json!({"old_prework_hook":{"error":format!("{:?}",failure.err),"logs":failure.meta.logs,"proof_exists":svm.get_account(&p.address).is_some(),"count":state::<solana::NativeEpoch>(&svm,epoch).count}}));
+    let p = Proof {
+        data: vec![],
+        hint: 0,
+        commitment: [0; 32],
+        transcript: [0; 32],
+        address: Address::new_from_array([93; 32]),
+        recipient,
+    };
+    let commitment = Address::new_from_array([94; 32]);
+    let call = pda_tip_authorize(
+        &sponsor, currency, epoch, &p, commitment, 2, None, true, false,
+    );
+    let prefix = advance_epoch_instruction(&sponsor, currency, Some(epoch), 2, Some(epoch));
+    let result = svm.send_transaction(pda_tip_transaction(&svm, &sponsor, vec![prefix, call]));
+    let failure = result.unwrap_err();
+    println!(
+        "{}",
+        json!({"old_prework_hook":{"error":format!("{:?}",failure.err),"logs":failure.meta.logs,"proof_exists":svm.get_account(&p.address).is_some(),"count":state::<solana::NativeEpoch>(&svm,epoch).count}})
+    );
     assert!(svm.get_account(&p.address).is_none());
-    assert!(svm.get_account(&pda_tip_consent_address(claim_address(epoch,recipient))).is_none());
+    assert!(svm
+        .get_account(&pda_tip_consent_address(claim_address(epoch, recipient)))
+        .is_none());
     // Distinguishing desired pre-work acceptance is RED on the old hook.
-    assert!(result_is_prework_approval(&svm,epoch,recipient),"old verified-work hook cannot create pre-work approval");
+    assert!(
+        !result_is_prework_approval(&svm, epoch, recipient),
+        "old hook stays post-proof only"
+    );
 }
-fn result_is_prework_approval(svm:&LiteSVM,epoch:Address,recipient:Address)->bool {
-    svm.get_account(&pda_tip_consent_address(claim_address(epoch,recipient))).is_some()
+fn result_is_prework_approval(svm: &LiteSVM, epoch: Address, recipient: Address) -> bool {
+    svm.get_account(&pda_tip_consent_address(claim_address(epoch, recipient)))
+        .is_some()
+}
+
+fn pda_work_receipt(currency: Address, epoch: Address, recipient: Address) -> Address {
+    Address::find_program_address(
+        &[
+            solana::PDA_WORK_CONSENT_SEED,
+            currency.as_ref(),
+            epoch.as_ref(),
+            recipient.as_ref(),
+        ],
+        &solana::id(),
+    )
+    .0
+}
+fn pda_work_call(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    recipient: Address,
+    tip: u64,
+    payee: Option<Address>,
+    sign: bool,
+) -> Instruction {
+    let mut call = ix(
+        solana::instruction::AuthorizeNativePdaWork { tip, payee },
+        solana::accounts::AuthorizeNativePdaWorkAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            recipient,
+            receipt: pda_work_receipt(currency, epoch, recipient),
+            system_program: System::id(),
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+        },
+    );
+    call.program_id = Address::new_from_array([37; 32]);
+    call.data.push(u8::from(sign));
+    for account in &mut call.accounts {
+        if account.pubkey == recipient {
+            account.is_signer = false;
+        }
+    }
+    call.accounts.push(
+        anchor_lang::solana_program::instruction::AccountMeta::new_readonly(solana::id(), false),
+    );
+    call
+}
+#[test]
+fn native_pda_prework_receipt_authenticates_before_work_and_has_bounded_lifetime() {
+    for token in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut svm = LiteSVM::new();
+        let payer = Keypair::new();
+        svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+        let controller = Address::new_from_array([37; 32]);
+        let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
+        svm.airdrop(&recipient, 1_000_000).unwrap();
+        svm.add_program(
+            controller,
+            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        time(&mut svm, 100, 10);
+        let mut params = parameters([97; 32]);
+        params.epoch_budget = 5;
+        params.earliest_start = 100;
+        let currency = currency_address(&payer, &params);
+        let mint = mint_address(currency, &params.genesis);
+        send(
+            &mut svm,
+            &payer,
+            None,
+            create_for_token(&payer, &mint, params, token),
+        );
+        let epoch = start(&mut svm, &payer, currency, 1, None, None);
+        let receipt = pda_work_receipt(currency, epoch, recipient);
+        let prefix = || {
+            ix(
+                solana::instruction::CheckEpochAdvance {},
+                solana::accounts::CheckEpochAdvanceAccountConstraints {
+                    currency,
+                    latest_epoch: Some(epoch),
+                    slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+                },
+            )
+        };
+        seed(&mut svm, &payer, currency, epoch);
+        let seeded = svm.clone();
+        let e: solana::NativeEpoch = state(&svm, epoch);
+        for (name, tip, sign, clock) in [
+            ("unsigned", 2, false, 101),
+            ("zero", 0, true, 101),
+            ("over-budget", 6, true, 101),
+            ("deadline", 2, true, e.commit_deadline as i64),
+        ] {
+            let mut bank = seeded.clone();
+            time(&mut bank, clock, 20);
+            let before = bank.get_balance(&payer.pubkey()).unwrap();
+            let call = pda_work_call(&payer, currency, epoch, recipient, tip, None, sign);
+            // Explicit Check cannot silently advance the tested work-window boundary.
+            let control_prefix = if name == "deadline" {
+                advance_epoch_instruction(&payer, currency, Some(epoch), 2, Some(epoch))
+            } else {
+                prefix()
+            };
+            let transaction = pda_tip_transaction(&bank, &payer, vec![control_prefix, call]);
+            let packet = wincode::serialize(&transaction).unwrap().len();
+            let refusal = bank.send_transaction(transaction).unwrap_err();
+            assert!(bank.get_account(&receipt).is_none());
+            assert_eq!(before - bank.get_balance(&payer.pubkey()).unwrap(), 5000);
+            assert_eq!(state::<solana::NativeEpoch>(&bank, epoch).count, 0);
+            assert_eq!(
+                state::<solana::NativeCurrency>(&bank, currency).latest_epoch,
+                1
+            );
+            println!(
+                "{}",
+                json!({"pda_prework_refused":{"case":name,"token":token.to_string(),"error":format!("{:?}",refusal.err),"packet_bytes":packet,"compute_units":refusal.meta.compute_units_consumed,"fee":5000}})
+            );
+        }
+        let call = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
+        let transaction = pda_tip_transaction(&svm, &payer, vec![prefix(), call]);
+        let packet = wincode::serialize(&transaction).unwrap().len();
+        let before = svm.get_balance(&payer.pubkey()).unwrap();
+        let result = svm.send_transaction(transaction).unwrap();
+        let data: solana::NativePdaWorkConsent = state(&svm, receipt);
+        let account = svm.get_account(&receipt).unwrap();
+        assert_eq!(
+            before - svm.get_balance(&payer.pubkey()).unwrap(),
+            5000 + account.lamports
+        );
+        assert_eq!(data.currency, currency);
+        assert_eq!(data.epoch, epoch);
+        assert_eq!(data.recipient, recipient);
+        assert_eq!(data.controller, controller);
+        assert_eq!(data.rent_recipient, payer.pubkey());
+        assert_eq!(data.seed, e.seed);
+        assert_eq!(data.proof_deadline, e.proof_deadline);
+        assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
+        println!(
+            "{}",
+            json!({"pda_prework_created":{"token":token.to_string(),"packet_bytes":packet,"compute_units":result.compute_units_consumed,"state_bytes":account.data.len(),"rent":account.lamports,"payer_debit":before-svm.get_balance(&payer.pubkey()).unwrap(),"epoch":epoch.to_string(),"recipient":recipient.to_string()}})
+        );
+        let replay = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
+        assert!(svm
+            .send_transaction(pda_tip_transaction(&svm, &payer, vec![prefix(), replay]))
+            .is_err());
+        let close = ix(
+            solana::instruction::CloseNativePdaWork {},
+            solana::accounts::CloseNativePdaWorkAccountConstraints {
+                currency,
+                receipt,
+                refund: payer.pubkey(),
+                instructions: solana_sdk_ids::sysvar::instructions::id(),
+            },
+        );
+        for boundary in [e.proof_deadline - 1, e.proof_deadline] {
+            let mut bank = svm.clone();
+            time(&mut bank, boundary as i64, 40);
+            let advance = advance_epoch_instruction(&payer, currency, Some(epoch), 2, Some(epoch));
+            assert!(bank
+                .send_transaction(pda_tip_transaction(
+                    &bank,
+                    &payer,
+                    vec![advance, close.clone()]
+                ))
+                .is_err());
+            assert_eq!(bank.get_account(&receipt).unwrap(), account);
+        }
+        time(&mut svm, (e.proof_deadline + 1) as i64, 41);
+        let advance = advance_epoch_instruction(&payer, currency, Some(epoch), 2, Some(epoch));
+        let before = svm.get_balance(&payer.pubkey()).unwrap();
+        let result = svm
+            .send_transaction(pda_tip_transaction(&svm, &payer, vec![advance, close]))
+            .unwrap();
+        assert!(svm.get_account(&receipt).is_none());
+        let next_rent = svm
+            .get_account(&epoch_address(currency, 2))
+            .unwrap()
+            .lamports;
+        assert_eq!(
+            svm.get_balance(&payer.pubkey()).unwrap() as i128 - before as i128,
+            account.lamports as i128 - next_rent as i128 - 5000
+        );
+        let latest = epoch_address(currency, 2);
+        let prefix = ix(
+            solana::instruction::CheckEpochAdvance {},
+            solana::accounts::CheckEpochAdvanceAccountConstraints {
+                currency,
+                latest_epoch: Some(latest),
+                slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+            },
+        );
+        let call = pda_work_call(&payer, currency, epoch, recipient, 2, None, true);
+        let result_late = svm
+            .send_transaction(pda_tip_transaction(&svm, &payer, vec![prefix, call]))
+            .unwrap_err();
+        assert!(svm.get_account(&receipt).is_none());
+        println!(
+            "{}",
+            json!({"pda_prework_closed":{"token":token.to_string(),"refunded_rent":account.lamports,"new_epoch_rent":next_rent,"compute_units":result.compute_units_consumed,"late_recreate":format!("{:?}",result_late.err)}})
+        );
+    }
 }
