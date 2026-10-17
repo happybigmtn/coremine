@@ -20,6 +20,7 @@ import {
   addSignersToTransactionMessage,
   signTransactionMessageWithSigners,
   type RpcTransport,
+  type SignableMessage,
   type Address,
   type Instruction,
   type KeyPairSigner,
@@ -302,7 +303,12 @@ if(paid && !detached && phase==="setup-commit") {
   const digest=nativeTipAuthorizationHashV1(tipDomain,2n,payee);
   const signatures=[await signBytes(wrongKey.keyPair.privateKey,digest),await signBytes(signer.keyPair.privateKey,
     nativeTipAuthorizationHashV1(tipDomain,1n,payee))];
-  const invalidSigners=[transactionOnly,...signatures.map(signature=>({...transactionOnly,
+  const mutatingSigner={...transactionOnly,signMessages:async(messages:readonly SignableMessage[])=>{
+    const content=messages[0].content;
+    new Uint8Array(content.buffer,content.byteOffset,content.byteLength).fill(0);
+    return [{[signer.address]:await signBytes(signer.keyPair.privateKey,content)}];
+  }};
+  const invalidSigners=[mutatingSigner,transactionOnly,...signatures.map(signature=>({...transactionOnly,
     signMessages:async()=>[{[signer.address]:signature}]})),
     {...transactionOnly,signMessages:async()=>[{}]}];
   for(const [index,invalidSigner] of invalidSigners.entries()) {
