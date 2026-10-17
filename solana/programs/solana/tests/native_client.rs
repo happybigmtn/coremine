@@ -181,7 +181,8 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                     // Genuine fork of the owned pre-collection bank; no forged
                     // program state and no outside provider/consensus claim.
                     let bank = if finalized_before_collection
-                        && params[1]["commitment"] == "finalized"
+                        && (params[1].get("commitment").is_none()
+                            || params[1]["commitment"] == "finalized")
                         && finalized_filter.is_none_or(|filter| filter == address)
                     {
                         before_collection.as_ref().unwrap()
@@ -189,7 +190,8 @@ fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: 
                         &svm
                     };
                     let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
-                    json!({"context":{"slot":clock.slot},"value":value})
+                    let bank_clock: Clock = bank.get_sysvar();
+                    json!({"context":{"slot":bank_clock.slot},"value":value})
                 }
                 "getSignatureStatuses" => {
                     json!({"context":{"slot":clock.slot},"value":params[0].as_array().unwrap().iter().map(|s|statuses.get(s.as_str().unwrap()).cloned().unwrap_or(Value::Null)).collect::<Vec<_>>()})
