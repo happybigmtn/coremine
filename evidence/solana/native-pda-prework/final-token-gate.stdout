@@ -1,0 +1,34 @@
+
+running 4 tests
+{"independent_token_initialize":{"bytes":136,"compute_units":19755,"rent_lamports":1341120,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_initialize":{"bytes":136,"compute_units":16042,"rent_lamports":1341120,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":28846}}
+{"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":false,"mint_created":false,"supply_created":false}}
+test external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda ... ok
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":28917}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7689}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":28917}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":7689}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":28927}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9249}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9191}}
+{"token_gate_reset_refused":"InstructionError(0, Custom(0))"}
+{"independent_token_gate":{"burned":3,"ever_mined":48,"outstanding":45,"proof_acceptance_in_this_faulty_bank":false,"reserved_airdrop":7,"token_program":"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}}
+{"independent_token_initialize":{"bytes":136,"compute_units":16775,"rent_lamports":1341120,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":12197}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":12197}}
+test independent_token_exact_u64_lifetime_limit_does_not_wrap_or_reopen_after_burn ... ok
+{"independent_token_initialize":{"bytes":136,"compute_units":17810,"rent_lamports":1341120,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31678}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31749}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6002))","expected_code":6002,"units":31749}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":31759}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9257}}
+{"independent_token_refusal":{"error":"InstructionError(0, Custom(6003))","expected_code":6003,"units":9199}}
+{"token_gate_reset_refused":"InstructionError(0, Custom(0))"}
+{"independent_token_gate":{"burned":3,"ever_mined":48,"outstanding":45,"proof_acceptance_in_this_faulty_bank":false,"reserved_airdrop":7,"token_program":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"}}
+test separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reopen_allowance ... ok
+test independent_token_schedule_rejects_unsupported_units_and_overflow_without_partial_accounts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+

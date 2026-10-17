@@ -1,0 +1,15 @@
+
+running 1 test
+{"native_transaction":{"compute_units":22670,"fee_lamports":5000,"loaded_account_bytes":763718,"packet_bytes":874,"stage":"create_currency_v2","writable_accounts":["5yK2mKFRvG1qY6RNzVgVwUozhDh9XsJ87kWgSvzWMyua","296XA8eGE7AjubjYaVEiBMWicfiydG3Xq6fHSBT9okT2","Azu1PSpmGcbspF3TkthtqcfJh8to4nLzkwCK9jcHFtKa","FfgmoShVX9EbHZJDZQ4kvUCU69e4v9Er17aq3zBxKn6N"]}}
+{"native_transaction":{"compute_units":6232,"fee_lamports":5000,"loaded_account_bytes":556948,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["5yK2mKFRvG1qY6RNzVgVwUozhDh9XsJ87kWgSvzWMyua","8zTMJ2YzzcRn3LR4zXk6cVhXHCoZ94q7fwRXAB29SCe9","FfgmoShVX9EbHZJDZQ4kvUCU69e4v9Er17aq3zBxKn6N"]}}
+{"native_transaction":{"compute_units":4451,"fee_lamports":5000,"loaded_account_bytes":557199,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["5yK2mKFRvG1qY6RNzVgVwUozhDh9XsJ87kWgSvzWMyua","8zTMJ2YzzcRn3LR4zXk6cVhXHCoZ94q7fwRXAB29SCe9","FfgmoShVX9EbHZJDZQ4kvUCU69e4v9Er17aq3zBxKn6N"]}}
+{"old_prework_hook":{"count":0,"error":"InstructionError(2, UninitializedAccount)","logs":["Program ComputeBudget111111111111111111111111111111 invoke [1]","Program ComputeBudget111111111111111111111111111111 success","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]","Program log: Instruction: advance_epoch","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3471 of 1399850 compute units","Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success","Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA invoke [1]","Program log: Instruction: authorize_native_pda_tip","Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA consumed 577 of 1396379 compute units","Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA failed: instruction requires an initialized account"],"proof_exists":false}}
+test native_pda_prework_old_hook_cannot_authorize_without_verified_work ... FAILED
+
+failures:
+
+failures:
+    native_pda_prework_old_hook_cannot_authorize_without_verified_work
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.25s
+

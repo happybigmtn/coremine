@@ -1,0 +1,128 @@
+warning: unused variable: `founder`
+   --> programs/token-gate/src/instructions.rs:165:15
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `identity`
+   --> programs/token-gate/src/instructions.rs:165:33
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+   --> programs/token-gate/src/instructions.rs:165:52
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: unused variable: `recipient_address`
+   --> programs/token-gate/src/airdrop.rs:128:15
+    |
+128 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `recipient_address`
+  --> programs/token-gate/src/staged_airdrop.rs:94:15
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `amount`
+  --> programs/token-gate/src/staged_airdrop.rs:94:41
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_amount`
+
+warning: unused variable: `position`
+  --> programs/token-gate/src/staged_airdrop.rs:94:52
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_position`
+
+warning: unused variable: `depth`
+  --> programs/token-gate/src/staged_airdrop.rs:94:65
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_depth`
+
+warning: unused variable: `transcript`
+  --> programs/token-gate/src/staged_airdrop.rs:94:74
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                          ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `founder`
+  --> programs/token-gate/src/lib.rs:34:9
+   |
+34 |         founder: Address,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+
+warning: unused variable: `identity`
+  --> programs/token-gate/src/lib.rs:35:9
+   |
+35 |         identity: [u8; 32],
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+  --> programs/token-gate/src/lib.rs:36:9
+   |
+36 |         genesis: [u8; 32],
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: `coremine-token-gate` (lib) generated 12 warnings (run `cargo fix --lib -p coremine-token-gate` to apply 12 suggestions)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-pda-authorization-adr-20261017/solana/programs/solana)
+warning: unused variable: `parameters`
+   --> programs/solana/src/instructions/native.rs:184:15
+    |
+184 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:415:15
+    |
+415 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:441:15
+    |
+441 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:862:15
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:862:35
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:862:54
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `recipient_address`
+   --> programs/solana/src/instructions/airdrop.rs:107:15
+    |
+107 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:298:15
+    |
+298 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 8 warnings (run `cargo fix --lib -p solana` to apply 8 suggestions)
+    Finished `release` profile [optimized] target(s) in 5.70s

@@ -1,0 +1,5 @@
+tests/native_client_svm.ts(282,36): error TS2345: Argument of type '{ genesis: Uint8Array<ArrayBuffer>; currency: Address; epoch: Address; number: bigint; recipient: Address<string>; miningProgram: Address | null; }' is not assignable to parameter of type 'NativeTipDomainV1'.
+  Types of property 'miningProgram' are incompatible.
+    Type 'Address | null' is not assignable to type 'Address'.
+      Type 'null' is not assignable to type 'Address'.
+        Type 'null' is not assignable to type 'NominalType<"brand", "Address">'.
