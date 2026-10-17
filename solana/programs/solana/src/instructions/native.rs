@@ -8,7 +8,7 @@ use anchor_spl::{
 use coremine_token_gate as gate;
 use crypto_bigint::U2048;
 use gate::instructions::{
-    __cpi_accounts_initializesupplyaccountconstraints::InitializeSupplyAccountConstraints as InitializeSupplyCpi,
+    __cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi,
     __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
 };
 
@@ -100,8 +100,8 @@ fn lifetime(parameters: &CurrencyParameters) -> Result<u64> {
     u64::try_from(mined).map_err(|_| MiningError::SupplyExceeded.into())
 }
 
-pub fn create_currency(
-    context: &mut Context<CreateCurrencyAccountConstraints>,
+pub fn create_currency_v2(
+    context: &mut Context<CreateCurrencyV2AccountConstraints>,
     parameters: CurrencyParameters,
 ) -> Result<()> {
     let mined_lifetime = lifetime(&parameters)?;
@@ -146,9 +146,10 @@ pub fn create_currency(
         &[&authority_seeds[..]],
     )
     .invoke(
-        &gate::instruction::InitializeSupply {
+        &gate::instruction::InitializeSupplyV2 {
             founder,
             identity,
+            genesis: parameters.genesis,
             schedule: gate::SupplySchedule {
                 epoch_budget: parameters.epoch_budget,
                 work_window: parameters.work_window,
@@ -181,14 +182,15 @@ pub fn create_currency(
 
 #[derive(Accounts)]
 #[instruction(parameters: CurrencyParameters)]
-pub struct CreateCurrencyAccountConstraints {
+pub struct CreateCurrencyV2AccountConstraints {
     #[account(mut)]
     pub payer: Signer,
     #[account(init, payer=payer, seeds=[b"native-currency",payer.address().as_ref(),&parameters.identity],bump)]
     pub currency: Account<NativeCurrency>,
-    // The independent gate creates the mint and owns its sole mint authority.
+    // The Gate enforces its versioned currency/genesis mint PDA during CPI.
+    /// CHECK: initialized/validated by the fixed Gate, then loaded as Mint above.
     #[account(mut)]
-    pub mint: Signer,
+    pub mint: UncheckedAccount,
     /// CHECK: the gate CPI initializes and validates its fixed currency-bound PDA;
     /// the handler then loads and checks the actual typed state.
     #[account(mut)]

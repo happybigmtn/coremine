@@ -16,11 +16,11 @@ declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
 pub mod solana {
     use super::*;
 
-    pub fn create_currency(
-        context: &mut Context<CreateCurrencyAccountConstraints>,
+    pub fn create_currency_v2(
+        context: &mut Context<CreateCurrencyV2AccountConstraints>,
         parameters: CurrencyParameters,
     ) -> Result<()> {
-        instructions::native::create_currency(context, parameters)
+        instructions::native::create_currency_v2(context, parameters)
     }
 
     pub fn start_epoch(

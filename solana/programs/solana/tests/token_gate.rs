@@ -10,6 +10,15 @@ use coremine_faulty_mine as faulty;
 use coremine_token_gate as gate;
 use serde_json::json;
 
+const GENESIS: [u8; 32] = [7; 32];
+fn mint_address(currency: Address) -> Address {
+    Address::find_program_address(
+        &[gate::MINT_SEED_V2, currency.as_ref(), &GENESIS],
+        &gate::id(),
+    )
+    .0
+}
+
 fn build_transaction(
     svm: &mut LiteSVM,
     payer: &Keypair,
@@ -108,7 +117,6 @@ fn attempt_setup(
 ) {
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
-    let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     svm.add_program(
         faulty::id(),
@@ -129,20 +137,25 @@ fn attempt_setup(
     .0;
     let supply =
         Address::find_program_address(&[b"native-supply", currency.as_ref()], &gate::id()).0;
+    let mint = mint_address(currency);
     let initialize = instruction(
         faulty::id(),
-        faulty::instruction::InitializeCurrency { identity, schedule },
+        faulty::instruction::InitializeCurrency {
+            identity,
+            genesis: GENESIS,
+            schedule,
+        },
         faulty::accounts::InitializeCurrencyAccountConstraints {
             payer: payer.pubkey(),
             currency,
             supply,
-            mint: mint.pubkey(),
+            mint,
             token_program,
             system_program: System::id(),
             gate_program: gate::id(),
         },
     );
-    let transaction = build_transaction(&mut svm, &payer, Some(&mint), initialize);
+    let transaction = build_transaction(&mut svm, &payer, None, initialize);
     let result = svm.send_transaction(transaction);
     if let Ok(measured) = &result {
         println!(
@@ -150,7 +163,7 @@ fn attempt_setup(
             json!({"independent_token_initialize":{"compute_units":measured.compute_units_consumed,"bytes":svm.get_account(&supply).unwrap().data.len(),"rent_lamports":svm.get_account(&supply).unwrap().lamports,"token_program":token_program.to_string()}})
         );
     }
-    (svm, payer, currency, supply, mint.pubkey(), result)
+    (svm, payer, currency, supply, mint, result)
 }
 fn setup(
     token_program: Address,
@@ -301,24 +314,25 @@ fn separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reo
         // A faulty mine cannot replace the immutable snapshot or reset its counter.
         let supply_before = svm.get_account(&supply).unwrap().data;
         let currency_before = svm.get_account(&currency).unwrap().data;
-        let replacement = Keypair::new();
+        let mint_before = svm.get_account(&token).unwrap().data;
         let initialize_again = instruction(
             faulty::id(),
             faulty::instruction::InitializeCurrency {
                 identity: [71; 32],
+                genesis: GENESIS,
                 schedule: schedule(),
             },
             faulty::accounts::InitializeCurrencyAccountConstraints {
                 payer: payer.pubkey(),
                 currency,
                 supply,
-                mint: replacement.pubkey(),
+                mint: token,
                 token_program,
                 system_program: System::id(),
                 gate_program: gate::id(),
             },
         );
-        let transaction = build_transaction(&mut svm, &payer, Some(&replacement), initialize_again);
+        let transaction = build_transaction(&mut svm, &payer, None, initialize_again);
         let failure = svm.send_transaction(transaction).unwrap_err();
         println!(
             "{}",
@@ -326,7 +340,7 @@ fn separate_token_gate_refuses_faulty_mine_above_clock_bound_and_burns_never_reo
         );
         assert_eq!(svm.get_account(&supply).unwrap().data, supply_before);
         assert_eq!(svm.get_account(&currency).unwrap().data, currency_before);
-        assert!(svm.get_account(&replacement.pubkey()).is_none());
+        assert_eq!(svm.get_account(&token).unwrap().data, mint_before);
         println!(
             "{}",
             json!({"independent_token_gate":{"token_program":token_program.to_string(),"ever_mined":48,"burned":3,"outstanding":outstanding,"reserved_airdrop":7,"proof_acceptance_in_this_faulty_bank":false}})
@@ -433,7 +447,6 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
     let currency = Keypair::new();
-    let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     svm.add_program(
         gate::id(),
@@ -460,18 +473,20 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     let supply =
         Address::find_program_address(&[b"native-supply", currency.pubkey().as_ref()], &gate::id())
             .0;
+    let mint = mint_address(currency.pubkey());
     let initialize = instruction(
         gate::id(),
-        gate::instruction::InitializeSupply {
+        gate::instruction::InitializeSupplyV2 {
             founder: payer.pubkey(),
             identity: [71u8; 32],
+            genesis: GENESIS,
             schedule: schedule(),
         },
-        gate::accounts::InitializeSupplyAccountConstraints {
+        gate::accounts::InitializeSupplyV2AccountConstraints {
             payer: payer.pubkey(),
             currency: currency.pubkey(),
             supply,
-            mint: mint.pubkey(),
+            mint,
             token_program: anchor_spl::token::Token::id(),
             system_program: System::id(),
         },
@@ -484,13 +499,13 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     );
     let signed = VersionedTransaction::try_new(
         VersionedMessage::Legacy(message),
-        &[&payer, &currency, &mint],
+        &[&payer, &currency],
     )
     .unwrap();
     let result = svm.send_transaction(signed);
     println!(
         "{}",
-        json!({"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":result.is_ok(),"supply_created":svm.get_account(&supply).is_some(),"mint_created":svm.get_account(&mint.pubkey()).is_some()}})
+        json!({"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":result.is_ok(),"supply_created":svm.get_account(&supply).is_some(),"mint_created":svm.get_account(&mint).is_some()}})
     );
     let failure = result.expect_err(
         "Externally signable Mine-owned account must not be admitted as canonical Mine currency",
@@ -500,5 +515,5 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
         "InstructionError(0, InvalidSeeds)"
     );
     assert!(svm.get_account(&supply).is_none());
-    assert!(svm.get_account(&mint.pubkey()).is_none());
+    assert!(svm.get_account(&mint).is_none());
 }

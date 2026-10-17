@@ -1,4 +1,4 @@
-use crate::{NativeSupply, SupplyError, SupplySchedule, MINING_PROGRAM_ID};
+use crate::{NativeSupply, SupplyError, SupplySchedule, MINING_PROGRAM_ID, MINT_SEED_V2};
 use anchor_lang::{prelude::*, CpiContext};
 use anchor_spl::{
     mint, token,
@@ -90,8 +90,8 @@ pub fn mined_ceiling(supply: &NativeSupply, timestamp: u64) -> Result<u64> {
     u64::try_from(total).map_err(|_| SupplyError::AboveCeiling.into())
 }
 
-pub fn initialize_supply(
-    context: &mut Context<InitializeSupplyAccountConstraints>,
+pub fn initialize_supply_v2(
+    context: &mut Context<InitializeSupplyV2AccountConstraints>,
     schedule: SupplySchedule,
 ) -> Result<()> {
     let mined_lifetime = lifetime(&schedule)?;
@@ -162,8 +162,8 @@ pub fn mint_mined(context: &mut Context<MintMinedAccountConstraints>, amount: u6
 }
 
 #[derive(Accounts)]
-#[instruction(founder: Address, identity: [u8;32], schedule: SupplySchedule)]
-pub struct InitializeSupplyAccountConstraints {
+#[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+pub struct InitializeSupplyV2AccountConstraints {
     #[account(mut)]
     pub payer: Signer,
 
@@ -175,7 +175,9 @@ pub struct InitializeSupplyAccountConstraints {
     #[account(init,payer=payer,seeds=[b"native-supply",currency.address().as_ref()],bump)]
     pub supply: Account<NativeSupply>,
 
-    #[account(init,payer=payer,mint::authority=supply,mint::decimals=schedule.decimals,mint::token_program=token_program)]
+    // The Gate derives/signs initialization of its mint; callers supply no mint key.
+    // The version, Gate program, currency and immutable genesis identify this mint.
+    #[account(init,payer=payer,seeds=[MINT_SEED_V2,currency.address().as_ref(),&genesis],bump,mint::authority=supply,mint::decimals=schedule.decimals,mint::token_program=token_program)]
     pub mint: InterfaceAccount<Mint>,
 
     pub token_program: Interface<'static, TokenInterface>,

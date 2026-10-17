@@ -8,7 +8,6 @@ import {
   address,
   createSolanaRpcFromTransport,
   createKeyPairSignerFromBytes,
-  generateKeyPairSigner,
   getProgramDerivedAddress,
   getAddressEncoder,
   getU64Encoder,
@@ -28,6 +27,7 @@ import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
+import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
   PROGRAM,
@@ -140,7 +140,6 @@ async function submit(
     .send();
 }
 if (phase === "setup-commit") {
-  const mint = await generateKeyPairSigner();
   const currency = await pda(
     "native-currency",
     new Uint8Array(bytes(signer.address)),
@@ -162,8 +161,13 @@ if (phase === "setup-commit") {
   const symbol = new Array<number>(16).fill(0);
   symbol.splice(0, 3, 75, 73, 84);
   const genesis = new Array<number>(32).fill(7);
+  const mint = await deriveNativeMintV2(
+    currency,
+    new Uint8Array(genesis),
+    TOKEN_GATE,
+  );
   await submit(
-    program.instruction.createCurrency(
+    program.instruction.createCurrencyV2(
       {
         identity: new Array<number>(32).fill(42),
         genesis,
@@ -183,7 +187,7 @@ if (phase === "setup-commit") {
         accounts: {
           payer: signer.address,
           currency,
-          mint: mint.address,
+          mint,
           supply: (
             await getProgramDerivedAddress({
               programAddress: TOKEN_GATE,
@@ -199,7 +203,6 @@ if (phase === "setup-commit") {
         },
       },
     ),
-    [mint],
   );
   await submit(
     program.instruction.startEpoch(1n, {
@@ -225,7 +228,7 @@ if (phase === "setup-commit") {
       },
     }),
   );
-  addresses = { currency, epoch, mint: mint.address };
+  addresses = { currency, epoch, mint };
   await writeFile(addressFile, JSON.stringify(addresses), { mode: 0o600 });
 } else
   addresses = JSON.parse(

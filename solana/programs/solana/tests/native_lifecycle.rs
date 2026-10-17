@@ -43,6 +43,13 @@ fn parameters(identity: [u8; 32]) -> solana::CurrencyParameters {
         airdrop_ceiling: 15_350_877_192_982,
     }
 }
+fn mint_address(currency: Address, genesis: &[u8; 32]) -> Address {
+    Address::find_program_address(
+        &[coremine_token_gate::MINT_SEED_V2, currency.as_ref(), genesis],
+        &coremine_token_gate::ID,
+    )
+    .0
+}
 fn supply_address(currency: Address) -> Address {
     Address::find_program_address(
         &[b"native-supply", currency.as_ref()],
@@ -63,27 +70,27 @@ fn currency_address(payer: &Keypair, parameters: &solana::CurrencyParameters) ->
 }
 fn create(
     payer: &Keypair,
-    mint: &Keypair,
+    mint: &Address,
     parameters: solana::CurrencyParameters,
 ) -> anchor_lang::solana_program::instruction::Instruction {
     create_for_token(payer, mint, parameters, anchor_spl::token::Token::id())
 }
 fn create_for_token(
     payer: &Keypair,
-    mint: &Keypair,
+    mint: &Address,
     parameters: solana::CurrencyParameters,
     token_program: Address,
 ) -> anchor_lang::solana_program::instruction::Instruction {
     anchor_lang::solana_program::instruction::Instruction::new_with_bytes(
         solana::id(),
-        &solana::instruction::CreateCurrency {
+        &solana::instruction::CreateCurrencyV2 {
             parameters: parameters.clone(),
         }
         .data(),
-        solana::accounts::CreateCurrencyAccountConstraints {
+        solana::accounts::CreateCurrencyV2AccountConstraints {
             payer: payer.pubkey(),
             currency: currency_address(payer, &parameters),
-            mint: mint.pubkey(),
+            mint: *mint,
             supply: supply_address(currency_address(payer, &parameters)),
             token_gate_program: coremine_token_gate::ID,
             token_program,
@@ -101,7 +108,6 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
     ] {
         let mut svm = LiteSVM::new();
         let payer = Keypair::new();
-        let mint = Keypair::new();
         svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
         svm.add_program(
             coremine_token_gate::ID,
@@ -115,24 +121,35 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
         .unwrap();
         let parameters = parameters([1; 32]);
         let currency = currency_address(&payer, &parameters);
+        let mint = mint_address(currency, &parameters.genesis);
         let instruction = create_for_token(&payer, &mint, parameters, token_program);
+        let mint_meta = instruction
+            .accounts
+            .iter()
+            .find(|meta| meta.pubkey == mint)
+            .unwrap();
+        assert!(
+            !mint_meta.is_signer,
+            "Gate must derive/sign the mint initialization"
+        );
         let message = Message::new_with_blockhash(
             &[instruction],
             Some(&payer.pubkey()),
             &svm.latest_blockhash(),
         );
         let transaction =
-            VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint])
+            VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer])
                 .unwrap();
         let packet = wincode::serialize(&transaction).unwrap().len();
         assert!(packet <= 1232);
         let measured = svm.send_transaction(transaction).unwrap();
         let account = svm.get_account(&currency).unwrap();
         let state: &solana::NativeCurrency = bytemuck::from_bytes(&account.data[8..]);
-        assert_eq!(state.mint, mint.pubkey());
+        assert_eq!(state.mint, mint);
         assert_eq!(state.supply, supply_address(currency));
         let gate_state: coremine_token_gate::NativeSupply = self::state(&svm, state.supply);
         assert_eq!(gate_state.currency, currency);
+        assert_eq!(gate_state.mint, mint);
         assert_eq!(gate_state.mined_lifetime, state.mined_lifetime);
         assert_eq!(gate_state.mined_total, 0);
         assert_eq!(state.founder, payer.pubkey());
@@ -140,7 +157,7 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
         assert_eq!(state.mined_total, 0);
         assert_eq!(state.decimals, 6);
         assert_eq!(state.airdrop_ceiling, 15_350_877_192_982);
-        let mint_state = svm.get_account(&mint.pubkey()).unwrap();
+        let mint_state = svm.get_account(&mint).unwrap();
         assert_eq!(mint_state.owner, token_program);
         assert_eq!(&mint_state.data[4..36], supply_address(currency).as_ref());
         assert_eq!(
@@ -152,7 +169,7 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
         assert_eq!(&mint_state.data[46..50], &[0u8; 4]);
         println!(
             "{}",
-            json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.pubkey().to_string(),
+            json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.to_string(),
         "decimals":6,"independent_supply":true,"mined_lifetime_minor":state.mined_lifetime,
         "airdrop_reserved_minor":state.airdrop_ceiling,"packet_bytes":packet,"compute_units":measured.compute_units_consumed,
         "currency_rent_lamports":account.lamports,"mint_rent_lamports":mint_state.lamports,
@@ -165,7 +182,6 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
 fn unsafe_combined_native_supply_rolls_back_currency_and_mint_creation() {
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
-    let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
     svm.add_program(
         coremine_token_gate::ID,
@@ -180,6 +196,7 @@ fn unsafe_combined_native_supply_rolls_back_currency_and_mint_creation() {
     let mut parameters = parameters([2; 32]);
     parameters.airdrop_ceiling = u64::MAX;
     let currency = currency_address(&payer, &parameters);
+    let mint = mint_address(currency, &parameters.genesis);
     let before = svm.get_account(&payer.pubkey()).unwrap().lamports;
     let instruction = create(&payer, &mint, parameters);
     let message = Message::new_with_blockhash(
@@ -188,14 +205,14 @@ fn unsafe_combined_native_supply_rolls_back_currency_and_mint_creation() {
         &svm.latest_blockhash(),
     );
     let transaction =
-        VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer, &mint]).unwrap();
+        VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer]).unwrap();
     let error = svm.send_transaction(transaction).unwrap_err();
     assert!(
         format!("{:?}", error.err).contains("Custom(6013)"),
         "{error:?}"
     );
     assert!(svm.get_account(&currency).is_none());
-    assert!(svm.get_account(&mint.pubkey()).is_none());
+    assert!(svm.get_account(&mint).is_none());
     assert_eq!(
         before - svm.get_account(&payer.pubkey()).unwrap().lamports,
         error.meta.fee
@@ -279,8 +296,8 @@ fn send(
     svm.expire_blockhash();
     let stage = [
         (
-            solana::instruction::CreateCurrency::DISCRIMINATOR,
-            "create_currency",
+            solana::instruction::CreateCurrencyV2::DISCRIMINATOR,
+            "create_currency_v2",
         ),
         (
             solana::instruction::StartEpoch::DISCRIMINATOR,
@@ -688,7 +705,6 @@ fn native_token_lifecycle(token_program: Address) {
     let mut svm = LiteSVM::new();
     let founder = Keypair::new();
     let second = Keypair::new();
-    let mint = Keypair::new();
     for payer in [&founder, &second] {
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     }
@@ -709,10 +725,11 @@ fn native_token_lifecycle(token_program: Address) {
     params.airdrop_ceiling = 0;
     params.earliest_start = 100;
     let currency = currency_address(&founder, &params);
+    let mint = mint_address(currency, &params.genesis);
     send(
         &mut svm,
         &founder,
-        Some(&mint),
+        None,
         create_for_token(&founder, &mint, params, token_program),
     );
     let epoch = start(&mut svm, &founder, currency, 1, None, None);
@@ -849,7 +866,7 @@ fn native_token_lifecycle(token_program: Address) {
             &founder,
             currency,
             epoch,
-            mint.pubkey(),
+            mint,
             founder.pubkey(),
             token_program,
         ),
@@ -857,7 +874,7 @@ fn native_token_lifecycle(token_program: Address) {
     );
     assert!(svm
         .get_account(&destination_for_token(
-            mint.pubkey(),
+            mint,
             founder.pubkey(),
             token_program
         ))
@@ -872,7 +889,7 @@ fn native_token_lifecycle(token_program: Address) {
         &founder,
         currency,
         epoch,
-        mint.pubkey(),
+        mint,
         founder.pubkey(),
         wrong_program,
     );
@@ -897,7 +914,7 @@ fn native_token_lifecycle(token_program: Address) {
     );
     assert!(svm
         .get_account(&destination_for_token(
-            mint.pubkey(),
+            mint,
             founder.pubkey(),
             wrong_program
         ))
@@ -943,7 +960,7 @@ fn native_token_lifecycle(token_program: Address) {
             &founder,
             currency,
             epoch,
-            mint.pubkey(),
+            mint,
             founder.pubkey(),
             token_program,
         ),
@@ -957,12 +974,12 @@ fn native_token_lifecycle(token_program: Address) {
             &second,
             currency,
             epoch,
-            mint.pubkey(),
+            mint,
             second.pubkey(),
             token_program,
         ),
     );
-    let mint_account = svm.get_account(&mint.pubkey()).unwrap();
+    let mint_account = svm.get_account(&mint).unwrap();
     assert_eq!(mint_account.owner, token_program);
     let mint_data = mint_account.data;
     let supply = u64::from_le_bytes(mint_data[36..44].try_into().unwrap());
@@ -978,14 +995,14 @@ fn native_token_lifecycle(token_program: Address) {
     for recipient in [founder.pubkey(), second.pubkey()] {
         let destination_account = svm
             .get_account(&destination_for_token(
-                mint.pubkey(),
+                mint,
                 recipient,
                 token_program,
             ))
             .unwrap();
         assert_eq!(destination_account.owner, token_program);
         let data = destination_account.data;
-        assert_eq!(&data[..32], mint.pubkey().as_ref());
+        assert_eq!(&data[..32], mint.as_ref());
         assert_eq!(&data[32..64], recipient.as_ref());
         assert_eq!(u64::from_le_bytes(data[64..72].try_into().unwrap()), 2);
     }
@@ -996,7 +1013,7 @@ fn native_token_lifecycle(token_program: Address) {
             &founder,
             currency,
             epoch,
-            mint.pubkey(),
+            mint,
             founder.pubkey(),
             token_program,
         ),
@@ -1168,7 +1185,6 @@ fn rebound(
 fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
-    let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     svm.add_program(
         coremine_token_gate::ID,
@@ -1184,7 +1200,8 @@ fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
     let mut params = parameters([4; 32]);
     params.earliest_start = 200;
     let currency = currency_address(&payer, &params);
-    send(&mut svm, &payer, Some(&mint), create(&payer, &mint, params));
+    let mint = mint_address(currency, &params.genesis);
+    send(&mut svm, &payer, None, create(&payer, &mint, params));
     let epoch = start(&mut svm, &payer, currency, 1, None, None);
     seed(&mut svm, &payer, currency, epoch);
     let good = proof(&svm, &payer, currency, epoch, payer.pubkey());
@@ -1306,7 +1323,6 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
     .unwrap();
     time(&mut svm, 300, 30);
     for case in 0..8 {
-        let mint = Keypair::new();
         let mut p = parameters([10 + case; 32]);
         let code = match case {
             0 => {
@@ -1343,8 +1359,9 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
             }
         };
         let currency = currency_address(&payer, &p);
+        let mint = mint_address(currency, &p.genesis);
         svm.expire_blockhash();
-        let tx = transaction(&svm, &payer, Some(&mint), create(&payer, &mint, p));
+        let tx = transaction(&svm, &payer, None, create(&payer, &mint, p));
         let failure = svm.send_transaction(tx).unwrap_err();
         println!(
             "{}",
@@ -1355,14 +1372,13 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
             "case {case}: {failure:?}"
         );
         assert!(svm.get_account(&currency).is_none());
-        assert!(svm.get_account(&mint.pubkey()).is_none());
+        assert!(svm.get_account(&mint).is_none());
     }
 }
 
 fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
-    let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     svm.add_program(
         coremine_token_gate::ID,
@@ -1378,10 +1394,11 @@ fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
     let mut parameters = parameters(identity);
     parameters.work_window = 1000;
     let currency = currency_address(&payer, &parameters);
+    let mint = mint_address(currency, &parameters.genesis);
     send(
         &mut svm,
         &payer,
-        Some(&mint),
+        None,
         create(&payer, &mint, parameters),
     );
     (svm, payer, currency)
@@ -1731,13 +1748,13 @@ fn native_automatic_advance_requires_adjacent_exact_currency_prefix_and_keeps_no
     seed(&mut svm, &payer, currency, epoch);
     let record = record_value(&payer, currency, epoch, [81; 32]);
     raw_refuses(&mut svm, &payer, vec![record.clone()], 6017);
-    let mint = Keypair::new();
     let parameters = parameters([66; 32]);
     let other = currency_address(&payer, &parameters);
+    let mint = mint_address(other, &parameters.genesis);
     send(
         &mut svm,
         &payer,
-        Some(&mint),
+        None,
         create(&payer, &mint, parameters),
     );
     raw_refuses(

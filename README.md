@@ -1,5 +1,10 @@
 # Coremine
 
+This branch contains an unvalidated [mint initialization v2 source proposal](docs/native-mint-pda-source-proposal.md).
+Its generated interfaces and binaries remain at the sealed baseline. Historical
+results below do not validate this proposal; compilation, generation, tests and
+independent affected reviews are deferred.
+
 Coremine extracts the core-time mining contracts, native miner, reference model
 and test vectors from PRRP. Mining rewards require a verifiable delay computation;
 a mined claim can be collected once its epoch is final.

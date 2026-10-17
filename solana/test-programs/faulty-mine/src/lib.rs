@@ -4,7 +4,7 @@
 use anchor_lang::{prelude::*, CpiContext, InstructionData};
 use anchor_spl::token_interface::{self, Mint, TokenAccount, TokenInterface};
 use gate::instructions::{
-    __cpi_accounts_initializesupplyaccountconstraints::InitializeSupplyAccountConstraints as InitializeSupplyCpi,
+    __cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi,
     __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
 };
 
@@ -24,6 +24,7 @@ pub mod coremine_faulty_mine {
     pub fn initialize_currency(
         context: &mut Context<InitializeCurrencyAccountConstraints>,
         identity: [u8; 32],
+        genesis: [u8; 32],
         schedule: gate::SupplySchedule,
     ) -> Result<()> {
         let accounts = &mut context.accounts;
@@ -51,9 +52,10 @@ pub mod coremine_faulty_mine {
             &[&seeds[..]],
         )
         .invoke(
-            &gate::instruction::InitializeSupply {
+            &gate::instruction::InitializeSupplyV2 {
                 founder,
                 identity,
+                genesis,
                 schedule,
             }
             .data(),
@@ -128,8 +130,9 @@ pub struct InitializeCurrencyAccountConstraints {
     /// CHECK: the actual token gate initializes and validates its PDA.
     #[account(mut)]
     pub supply: UncheckedAccount,
+    /// CHECK: the fixed Gate derives and initializes its versioned mint PDA.
     #[account(mut)]
-    pub mint: Signer,
+    pub mint: UncheckedAccount,
     pub token_program: Interface<'static, TokenInterface>,
     pub system_program: Program<System>,
     #[account(executable)]

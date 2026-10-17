@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Propose initialization-only v2 Gate-derived mint PDAs; source only, with actual IDL generation, compilation, runtime checks and independent reviews deferred.
+
 - Add an independent native supply-gate program owning mint authority, immutable schedule snapshots and burn-resistant cumulative ceilings; verify genuine mining collection and durable-client recovery through the gate.
 
 - Fix standalone advancement self-CPI with distinct latest/last-seeded epochs using an explicit executable account.
