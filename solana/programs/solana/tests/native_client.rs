@@ -157,13 +157,31 @@ fn run_native_client(token_program: anchor_lang::Address) {
                     } else if statuses.contains_key(&signature) {
                         json!(signature)
                     } else {
+                        assert!(tx
+                            .message
+                            .address_table_lookups()
+                            .is_none_or(|lookups| lookups.is_empty()));
+                        let writes: Vec<_> = tx
+                            .message
+                            .static_account_keys()
+                            .iter()
+                            .enumerate()
+                            .filter(|(index, _)| {
+                                tx.message.is_maybe_writable_with_reserved_addresses(
+                                    *index,
+                                    None::<&std::collections::HashSet<_>>,
+                                )
+                            })
+                            .map(|(_, address)| address.to_string())
+                            .collect();
+                        let instruction_count = tx.message.instructions().len();
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
                                 statuses.insert(signature.clone(),json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
                                 println!(
                                     "{}",
-                                    json!({"kit_transaction":{"index":committed,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size}})
+                                    json!({"kit_transaction":{"index":committed,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
                                     lose_next = false;

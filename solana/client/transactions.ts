@@ -22,7 +22,6 @@ import type { CheckpointStore, JourneyCheckpoint } from "./checkpoint.js";
 
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
 export type SubmissionResult = "finalized" | "pending" | "expired";
-/** A single durable pending transaction is reconciled before a replacement is signed. */
 export class SimulationRefused extends Error {
   constructor(
     action: string,
@@ -52,6 +51,7 @@ export class SimulationRefused extends Error {
   }
 }
 
+/** A single durable pending transaction is reconciled before a replacement is signed. */
 export class DurableTransactions {
   constructor(
     readonly rpc: NativeRpc,

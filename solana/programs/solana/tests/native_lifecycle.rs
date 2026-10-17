@@ -886,7 +886,15 @@ fn native_token_lifecycle(token_program: Address) {
     time(&mut svm, e.proof_deadline as i64, current.start_slot + 1);
     let hashes_id = solana_sdk_ids::sysvar::slot_hashes::id();
     let mut malformed = svm.get_account(&hashes_id).unwrap();
-    malformed.data = vec![1];
+    // The pinned SVM refuses byte-invalid sysvars before program execution.
+    // A decoded oversized foreign history instead exercises the mining parser's
+    // real malformed-history branch (its retained-history limit is 512).
+    malformed.data = wincode::serialize(&SlotHashes::new(
+        &(0..513)
+            .map(|slot| (slot, [19u8; 32].into()))
+            .collect::<Vec<_>>(),
+    ))
+    .unwrap();
     svm.set_account(hashes_id, malformed).unwrap();
     // The token-account rent payer and transaction fee sponsor may differ.
     send(
