@@ -1,0 +1,107 @@
+{
+  "axis": "Standards retained whole-Python DATA/Evidence addendum only",
+  "source": "ffb80db1372f869627291232f03661573ed2e5ef",
+  "checkout": "/home/r/Projects/coremine-c-paid-regression-20261017",
+  "vote": "CLEAR_BOUNDED_WHOLE_PYTHON_TERMINAL_RESULT",
+  "source_vote": "REUSED_UNCHANGED_NO_REREVIEW",
+  "findings": [],
+  "command": [
+    "/home/r/.local/share/papertrade-tooling/venv/bin/python",
+    "-B",
+    "/home/r/Projects/papertrade-sim/scripts/prrp_codex_fleet.py",
+    "test-slot",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014",
+    "--",
+    "timeout",
+    "1800",
+    "/home/r/Projects/coremine-c-paid-regression-20261017/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/home/r/Projects/coremine-c-paid-regression-20261017",
+  "started": "2026-10-17T07:16:04.815539+00:00",
+  "finished": "2026-10-17T07:32:27.401852+00:00",
+  "result": {
+    "reported_tests": 493,
+    "independently_counted_method_blocks": 493,
+    "passed": 491,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "test_seconds": 981.496,
+    "wrapper_seconds": 982.586,
+    "timeout_seconds": 1800,
+    "exit": 0
+  },
+  "source_identity": {
+    "tracked_files": 1377,
+    "all_recorded_hashes_match_Git_source_blobs": true,
+    "all_recorded_hashes_match_actual_files": true,
+    "actual_HEAD_matches": true,
+    "tracked_diff_empty": true,
+    "running_and_terminal_initial_metadata_agree": true
+  },
+  "named_configuration_scope": {
+    "PRRP": 31337,
+    "Copper": 31338,
+    "method": "IndependentNativeJourneys.test_named_prrp_and_copper_currencies_mine_resume_prove_collect_and_continue",
+    "cases": "Two subtest configurations, each two receipt-checked local cycles; not four separately counted top-level methods",
+    "configured_vectors": "Both regeneration/C proof parity and wrong-domain controls pass",
+    "squarings": 65536,
+    "primality_rounds": 64,
+    "modulus": "Public-factor test modulus; local demonstration only"
+  },
+  "native_C_scope": {
+    "methods_pass": 7,
+    "final_test_label": "test_native_refuses_partial_primality_and_positive_tip_without_budget"
+  },
+  "skips": [
+    {
+      "method": "test_perp_miner.VectorTests.test_long_vector_by_squaring",
+      "reason": "set PERP_MINER_LONG=1 to square 2^30 times (about twenty minutes on one core)",
+      "status": "UNRUN_OPTIONAL_LONG_WORKLOAD"
+    },
+    {
+      "method": "test_perp_miner_artifacts.RecordedManifestTests.test_the_hashes_recorded_are_the_ones_this_source_builds",
+      "reason": "the recorded manifest describes an earlier source or build script",
+      "status": "NOT_PASSED_STALE_RECORDED_INPUT"
+    }
+  ],
+  "artifact_pins": {
+    "terminal.json": {
+      "sha256": "11e30a4f52923481ac23c991fcfad3f2666a41564ab5b86b579538d0a699aa38",
+      "bytes": 178421
+    },
+    "running.json": {
+      "sha256": "e4395b0055a52e61a799b45ba2c5a9232a8c0f7643744dfe698741a005db8a17",
+      "bytes": 178015
+    },
+    "stdout": {
+      "sha256": "a2da7361e0bad73e42c15e0df5849a28dac3a630af7f7d8728740d81d805a284",
+      "bytes": 1697
+    },
+    "stderr": {
+      "sha256": "f9f342757fd377b0fed0dbb144ff02325d66bde19c72e413b79ce6061fc63257",
+      "bytes": 92854
+    }
+  },
+  "prior_review_pins": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/standards/review.md": "feb908b78d6f3d128ed25f8f468d196db0b57fd28f6517e151ecdf03f0152347",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/standards/review.json": "c9bbf4f4194130d7c448c1880ab4c1b5bde910fb26ba8900449112a35624ff2e",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/standards/review.md": "379df9d8d4d21187fac5943b6858046725cc2148813fb2738af03e8f5a8b6859",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-client/standards/review.json": "38a1c93822f919fa5d255ca43dc18cbf40eb7dcb070620c78c3bd68eec570d67"
+  },
+  "limits": [
+    "DATA-only addendum; no repeated Source review or target execution",
+    "No promotion of historical failed/partial/optional results or skipped criteria",
+    "No new Solana/paid-client9b runtime qualification from this Python suite",
+    "No full native/shared/public/PRRP acceptance or immutable live-window qualification",
+    "No new allocation/provider exception; original cyber/external/continuous/RPC/window/123/238/SERVER/211 holds unchanged"
+  ],
+  "review_markdown_sha256": "65937c6f48889e124756d47ab988619e5c957119facf0074d3af8c533b974913"
+}

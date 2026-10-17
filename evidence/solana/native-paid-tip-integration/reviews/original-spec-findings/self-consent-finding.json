@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "axis": "Spec/funds/crypto",
+  "source": "650b2fbfaf25e8d13ca0baa29e465629472f190d",
+  "source_vote": "CHANGES_REQUIRED",
+  "data_vote": "PENDING_FINAL_SEALED_PACKET",
+  "source_pin": {
+    "path": "solana/client/native-client.ts",
+    "sha256": "c78143cf09ec7b045c07c4aeafe0cf498e2e5f7dd9fe0ed393871a0b30ce9d0e"
+  },
+  "finding": {
+    "id": "CRYPTO-NATIVE-PAID-CLIENT-003",
+    "priority": "P2",
+    "origin": "Owner identified branch; independently checked against original canonical\u00a73.9",
+    "status": "OPEN",
+    "summary": "Self positive-tip mode does not actually sign and verify exact terms before computation.",
+    "spec": "docs/specs/prrp/token-and-mining.md:273",
+    "required": "Actual recipient authorization before work; unsupported transaction-only authority refuses before work."
+  },
+  "prior_findings": {
+    "001": "a165 Source repair inspected; DATA pending",
+    "002": "35d9a63 Source correction inspected; DATA pending"
+  },
+  "review_execution": "No target execution or source edits"
+}

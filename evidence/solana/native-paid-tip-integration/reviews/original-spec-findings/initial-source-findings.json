@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "axis": "Spec/funds/crypto",
+  "scope": "finite paid client affected Source interim findings",
+  "base": "0625f4fc8e6d2946e161232e44325205ed4a435c",
+  "source": "6cd5cfe7d5834ad426bd8adfbbb282632765125f",
+  "original_source": "91ec323fbda05c35dbff97a0b48ad4ba3e168c1b",
+  "source_vote": "CHANGES_REQUIRED",
+  "data_vote": "PENDING_SEALED_CORRECTED_PACKET",
+  "pins": {
+    "docs/native-paid-tip-client-v1.md": {
+      "blob": "fa1e9570b21fee7bd016220207528a9d094a871d",
+      "sha256": "227f2de996e5f945280692ca4c43dde329ec7469fcdb8ba7378052f6d3aedc80"
+    },
+    "solana/client/miner.ts": {
+      "blob": "7b7835111d832c7fc6be9e2f264358b8cc519088",
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/client/native-client.ts": {
+      "blob": "f45d6b7be978adaa609c4da8748eb72a6c44ac4f",
+      "sha256": "1d14bf21a910ae815fce4570c9f9a915ab1532787309815789ff308ab52632f8"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "blob": "e2e48c8792cc66cf817396ba74128824542adec0",
+      "sha256": "a576da0674e3b565396e471f53c3a04bef4084078590e209828459ece28a61df"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "blob": "8716d2e07949503010778317cb8a5b722e285794",
+      "sha256": "cb230e1111e5f58de9f581f7ffd6be6d3271ee314cb41a8f8aba01ce0d790390"
+    }
+  },
+  "spec": {
+    "path": "/home/r/Projects/papertrade-sim/docs/specs/prrp/token-and-mining.md",
+    "sha256": "c01d541fb5d797ef5356f1a73718ada23c5f16c910d6fb2f9e8deb53d50bcc43",
+    "sections": [
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.9"
+    ],
+    "consent_line": 273
+  },
+  "findings": [
+    {
+      "id": "CRYPTO-NATIVE-PAID-CLIENT-001",
+      "priority": "P2",
+      "status": "original91ec retained; a165 Source repair inspected, DATA pending",
+      "summary": "Externally collected paid claim could complete a fresh mismatched plan."
+    },
+    {
+      "id": "CRYPTO-NATIVE-PAID-CLIENT-002",
+      "priority": "P2",
+      "status": "OPEN",
+      "source": "solana/client/native-client.ts:120",
+      "summary": "Detached consent checked for length only before computation and paid submissions.",
+      "required": "Verify actual recipient signature over full immutable native tip domain before work or submission; distinguishing refusal controls."
+    }
+  ],
+  "execution": "None; immutable Git/text/hash inspection only",
+  "limits": [
+    "No final DATA vote",
+    "No new tip clipping-boundary result",
+    "No durable PDA adapter recovery",
+    "No full native/shared/public/live-window acceptance",
+    "Original refusal and specific holds remain"
+  ]
+}

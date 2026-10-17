@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "axis": "Spec/funds retained DATA addendum",
+  "source": "ffb80db1372f869627291232f03661573ed2e5ef",
+  "checkout": "/home/r/Projects/coremine-c-paid-regression-20261017",
+  "vote": "CLEAR_BOUNDED_WHOLE_SUITE_DATA",
+  "source_vote": "UNCHANGED; prior focused C Source CLEAR",
+  "findings": [],
+  "raw_references": {
+    "terminal.json": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/full-python/terminal.json",
+      "bytes": 178421,
+      "sha256": "11e30a4f52923481ac23c991fcfad3f2666a41564ab5b86b579538d0a699aa38"
+    },
+    "running.json": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/full-python/running.json",
+      "bytes": 178015,
+      "sha256": "e4395b0055a52e61a799b45ba2c5a9232a8c0f7643744dfe698741a005db8a17"
+    },
+    "stdout": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/full-python/stdout",
+      "bytes": 1697,
+      "sha256": "a2da7361e0bad73e42c15e0df5849a28dac3a630af7f7d8728740d81d805a284"
+    },
+    "stderr": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/full-python/stderr",
+      "bytes": 92854,
+      "sha256": "f9f342757fd377b0fed0dbb144ff02325d66bde19c72e413b79ce6061fc63257"
+    }
+  },
+  "command": [
+    "/home/r/.local/share/papertrade-tooling/venv/bin/python",
+    "-B",
+    "/home/r/Projects/papertrade-sim/scripts/prrp_codex_fleet.py",
+    "test-slot",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014",
+    "--",
+    "timeout",
+    "1800",
+    "/home/r/Projects/coremine-c-paid-regression-20261017/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "exit": 0,
+    "named_tests": 493,
+    "passed": 491,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "unittest_seconds": 981.496,
+    "wrapper_seconds": 982.586,
+    "timeout_seconds": 1800
+  },
+  "identity_validation": {
+    "tracked_paths": 1377,
+    "inventory_equals_tracked_path_set": true,
+    "running_terminal_maps_equal": true,
+    "current_source_hashes_match": true,
+    "head_equals_source": true,
+    "tracked_diff_empty": true,
+    "raw_hashes_match_terminal": true
+  },
+  "explicit_skips": [
+    {
+      "test": "test_perp_miner.VectorTests.test_long_vector_by_squaring",
+      "reason": "set PERP_MINER_LONG=1 to square 2^30 times (about twenty minutes on one core)",
+      "interpretation": "Optional long vector unexecuted"
+    },
+    {
+      "test": "test_perp_miner_artifacts.RecordedManifestTests.test_the_hashes_recorded_are_the_ones_this_source_builds",
+      "reason": "the recorded manifest describes an earlier source or build script",
+      "interpretation": "No current recorded-release artifact equality acceptance"
+    }
+  ],
+  "relevant_passes": {
+    "independent_configurations": [
+      "PRRP chain31337",
+      "COPR chain31338"
+    ],
+    "cycles_per_configuration": 2,
+    "configured_work": {
+      "squarings": 65536,
+      "primality_rounds": 64,
+      "test_modulus_factors_public": true,
+      "timestamps": "manually advanced owned local chain"
+    },
+    "native32_C_methods": 7,
+    "new_paid_C_methods": 2,
+    "assertions": "Proof/commitment parity, saved-value continuation, release guards, route tags/caps, receipt success and supply/reward conservation; original assertions preserved"
+  },
+  "prior_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/spec/review.md",
+      "sha256": "f86c54df350daaa725234e3a1cdd76f1985904789c77b16e278723dab9824cae"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-paid-tip-c/spec/review.json",
+      "sha256": "2561fe78904d73c2e0ca8480b667cafa4c707f37b6cc82dca7d99b9df1d6796c"
+    }
+  ],
+  "limits": [
+    "Only the retained full Python regression atffb; no new execution or source review",
+    "No current recorded artifact equality or opt-in2^30-vector pass",
+    "Earlier failures/timeouts/optional results preserved",
+    "No independent persistent child receipt audit, native120 replay, live/continuous/public/full-native/shared acceptance",
+    "Original refusal, exhausted allocations and specific123/238/SERVER/211 holds preserved"
+  ],
+  "review_execution": "Read-only immutable Git and retained local raw/text/hash inspection; report files only."
+}

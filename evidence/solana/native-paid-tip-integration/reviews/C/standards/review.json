@@ -1,0 +1,138 @@
+{
+  "axis": "Standards affected C Source and focused retained DATA/Evidence",
+  "git": {
+    "base": "7d39d89ae3aafd6ebb491352356b5dffc65cab85",
+    "source": "ffb80db1372f869627291232f03661573ed2e5ef",
+    "evidence": "0625f4fc8e6d2946e161232e44325205ed4a435c",
+    "red_source": "f56f804039a07ffe274d2f2d249edb861e750322",
+    "diff_sha256": "0df4a7177567a357215680157487b3cb71afbc18a53e44da59ad2e60c88dc35e",
+    "commits": [
+      "0625f4fc8e6d2946e161232e44325205ed4a435c Retain actual native paid C CLI refusal and release parity evidence",
+      "ffb80db1372f869627291232f03661573ed2e5ef Support native tagged32 paid commitments without early work disclosure",
+      "f56f804039a07ffe274d2f2d249edb861e750322 Specify finite native paid commitment and release parity controls"
+    ]
+  },
+  "votes": {
+    "source": "CLEAR_AFFECTED_STANDARDS",
+    "data": "CLEAR_BOUNDED_WITH_POST_CAPTURE_LABEL_RENAME_EXPLICIT",
+    "evidence": "FOCUSED_SEVEN_METHOD_PASS_ONLY",
+    "whole_Python": "PENDING_SEPARATELY_ALLOCATED_TERMINAL_NOT_REVIEWED",
+    "spec_funds": "SEPARATE_AXIS"
+  },
+  "findings": [],
+  "source_paths": [
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "perp_miner/README.md",
+      "bytes": 90018,
+      "sha256": "400b5604b7f2c89a24cf91d1d94308883ef04fa78fe33db835e09426520dd346"
+    },
+    {
+      "path": "tests/test_coremine_solana_miner.py",
+      "bytes": 10116,
+      "sha256": "aa1b8527609f68bebd90e1cd1e4839a16c929f418f0fa6a165d30c128365412e"
+    }
+  ],
+  "verified": {
+    "source_hashes_and_evidence_source_equal": 3,
+    "raw_file_hashes_verified": 8,
+    "red_C_equals_published_baseline": true,
+    "native_commitment": "Versioned tip tag | unchanged32-byte fingerprint | big-endian32-byte amount | one-byte presence |32-byte payee",
+    "native_amounts": "Nonnegative exact GMP integer <=2^64-1; positive tip requires explicit budget >=tip",
+    "native_zero_tip_and_EVM20_encoding_preserved": true,
+    "store_identity_arithmetic_saved_value_validation_and_release_rule_unchanged": true,
+    "pre_release_nondisclosure_preserved": true
+  },
+  "retained_results": {
+    "red_methods": 2,
+    "red_assertion_failures": 4,
+    "red_shell_exit": 1,
+    "red_method_seconds": 0.605,
+    "red_shell_seconds": 0.782,
+    "green_methods_pass": 7,
+    "green_shell_exit": 0,
+    "green_method_seconds": 1.064,
+    "green_shell_seconds": 1.242,
+    "command": "c-green.sh: .venv/bin/python -m unittest discover -s tests -p test_coremine_solana_miner.py -v",
+    "fixture": "Own short native mathematical statement, saved work and caller-supplied finalized boundary reports; no chain observations"
+  },
+  "label_disposition": {
+    "captured": "test_native_refuses_partial_primality_and_nonzero_tip",
+    "final_source": "test_native_refuses_partial_primality_and_positive_tip_without_budget",
+    "owner_confirmed_post_green_rename": true,
+    "git_proved_only_test_delta_f56_to_ffb": "One method name; exact body/assertions preserved",
+    "runtime_literal_final_test_bytes": "NOT_CLAIMED",
+    "semantic_control_reuse": "CLEAR; no assertion removed or weakened"
+  },
+  "artifact_pins": {
+    "evidence/solana/native-paid-tip-c/manifest.json": {
+      "sha256": "8f80b79744688417afd31a538bbcdcc4bc53c63d5d370996ce7064869ba7678b",
+      "bytes": 2730
+    },
+    "evidence/solana/native-paid-tip-c/c-green.sh": {
+      "sha256": "0ab81a51ba546146de42f2418e55e7707e0fb916d9e612c4f18bf73d1988fa54",
+      "bytes": 566
+    },
+    "evidence/solana/native-paid-tip-c/c-green.meta": {
+      "sha256": "bd55a9e2c417152c8ec1aa3157fff270fc5f78e8db73f3bbd48428336d07694a",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-c/c-green.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/solana/native-paid-tip-c/c-green.stderr": {
+      "sha256": "cfecc662c208406438eeaa9f8756fd504247eb6faaaa58371b5db805e979f53b",
+      "bytes": 1339
+    },
+    "evidence/solana/native-paid-tip-c/c-red.sh": {
+      "sha256": "c89b71fc0b2af25514c6e22ac5e468c5cd71ec4af1e312749f0c541a0f15e7eb",
+      "bytes": 566
+    },
+    "evidence/solana/native-paid-tip-c/c-red.meta": {
+      "sha256": "a4717d8723de3b250423d3cad67dc9f149a48884a18813e682cabc565899e7cf",
+      "bytes": 29
+    },
+    "evidence/solana/native-paid-tip-c/c-red.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/solana/native-paid-tip-c/c-red.stderr": {
+      "sha256": "c229d7edf2c0869679028115ffa19d595aa6cda893fd4b215571233ca1738be6",
+      "bytes": 5361
+    }
+  },
+  "prior_review_pins": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-miner-standards/review.md": "2c1b802aac93f39a090790c5ae95748ceba7fff64612e917561e0eb1ffe93e4a",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-miner-standards/review.json": "361ee36da586638309c7fead8da77d3cd7e55ccdcde3308c093cf1d8b22f5c9f",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-miner-standards/affected-addendum.md": "d85e6ced82e70b590cd65515c6af2fb9e6a666e215cd1cf2f96fb07d6c97388f",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef"
+  },
+  "heuristics_considered": [
+    "Mysterious Name",
+    "Duplicated Code",
+    "Feature Envy",
+    "Data Clumps",
+    "Primitive Obsession",
+    "Repeated Switches",
+    "Shotgun Surgery",
+    "Divergent Change",
+    "Speculative Generality",
+    "Message Chains",
+    "Middle Man",
+    "Refused Bequest"
+  ],
+  "limits": [
+    "Full Python suite separately allocated/running; no terminal result reviewed or fullPASS claim",
+    "Dirty TS/client/atomic ATA paid recovery excluded",
+    "Temporary test-built worker binary not separately retained/pinned; ordinary source/test-command evidence only",
+    "No authentic chain settlement/provider independence/live window/full-native/shared/public qualification",
+    "No reviewer execution/import/build/test/network/RPC/keys/signing/funds/deployment/remotes/source edits",
+    "Original cyber refusal and held continuous/live/window/external/RPC/123/238/SERVER/211 unchanged"
+  ],
+  "review_markdown_sha256": "feb908b78d6f3d128ed25f8f468d196db0b57fd28f6517e151ecdf03f0152347"
+}

@@ -1,0 +1,60 @@
+{
+  "source_verdict": "CLEAR_AFFECTED_C_SCOPE",
+  "data_verdict": "CLEAR_FOCUSED_RETAINED_CONTROLS",
+  "full_python_verdict": "PENDING_NOT_ADOPTED",
+  "findings": [],
+  "pins": {
+    "base": "7d39d89ae3aafd6ebb491352356b5dffc65cab85",
+    "source": "ffb80db1372f869627291232f03661573ed2e5ef",
+    "red_source": "f56f804039a07ffe274d2f2d249edb861e750322",
+    "evidence": "0625f4fc8e6d2946e161232e44325205ed4a435c",
+    "manifest": "evidence/solana/native-paid-tip-c/manifest.json",
+    "manifest_sha256": "8f80b79744688417afd31a538bbcdcc4bc53c63d5d370996ce7064869ba7678b"
+  },
+  "verified_pins": {
+    "source": 3,
+    "raw": 8
+  },
+  "source_locations": [
+    "perp_miner/src/miner.c:1022",
+    "perp_miner/src/miner.c:1097",
+    "perp_miner/src/miner.c:1130",
+    "perp_miner/src/miner.c:1164"
+  ],
+  "assessment": {
+    "native_commitment": "Exact published tag|fingerprint|BE32(u64tip)|presence|32-byte payee",
+    "bounds": "Strict decimal u64; positive tip requires supplied budget>=tip; exact32-byte native payee",
+    "compatibility": "Unchanged zero-tip/EVM20 commitment paths; native64MR and math/store identity preserved",
+    "release": "Only commitment before unchanged caller-report/local-clock gate; no independent chain finality claim",
+    "journey_boundary": "Mathematical saved work intentionally reusable across paid terms; future durable client must bind terms separately"
+  },
+  "retained_results": {
+    "red_tests": 2,
+    "red_failure_records": 4,
+    "green_tests_pass": 7,
+    "green_unittest_seconds": 1.064,
+    "green_command_seconds": 1.242,
+    "green_exit": 0,
+    "test_name_only_after_green": true,
+    "test_assertion_body_identity_verified": true
+  },
+  "raw_references": {
+    "c-green.meta": "bd55a9e2c417152c8ec1aa3157fff270fc5f78e8db73f3bbd48428336d07694a",
+    "c-green.sh": "0ab81a51ba546146de42f2418e55e7707e0fb916d9e612c4f18bf73d1988fa54",
+    "c-green.stderr": "cfecc662c208406438eeaa9f8756fd504247eb6faaaa58371b5db805e979f53b",
+    "c-green.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "c-red.meta": "a4717d8723de3b250423d3cad67dc9f149a48884a18813e682cabc565899e7cf",
+    "c-red.sh": "c89b71fc0b2af25514c6e22ac5e468c5cd71ec4af1e312749f0c541a0f15e7eb",
+    "c-red.stderr": "c229d7edf2c0869679028115ffa19d595aa6cda893fd4b215571233ca1738be6",
+    "c-red.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Whole Python suite genuinely running separately; no terminal result adopted",
+    "No serialized binary capture claimed for temporary test-built C executable",
+    "No dirty client/SVM/onchain paid-journey or timing acceptance",
+    "No reviewer execution or new source changes",
+    "Original refusal and continuous/live/window/external/RPC/123/238/SERVER/211 holds preserved",
+    "Full native/shared/public criteria remain open"
+  ],
+  "review_md_sha256": "f86c54df350daaa725234e3a1cdd76f1985904789c77b16e278723dab9824cae"
+}
