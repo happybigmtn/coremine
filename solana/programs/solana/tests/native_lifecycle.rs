@@ -1260,7 +1260,7 @@ fn native_epoch_early_void_uses_actual_retained_history_and_preserves_emission_p
     let first = start(&mut svm, &payer, currency, 1, None, None);
     let original: solana::NativeEpoch = state(&svm, first);
     time(&mut svm, 101, 600);
-    let history = (89..=600)
+    let history = (11..=522)
         .map(|slot| (slot, [19u8; 32].into()))
         .collect::<Vec<_>>();
     svm.set_sysvar(&SlotHashes::new(&history));
@@ -1287,7 +1287,11 @@ fn native_epoch_large_slot_gap_without_retention_expiry_cannot_void_early() {
     let (mut svm, payer, currency) = epoch_fixture([53; 32]);
     let first = start(&mut svm, &payer, currency, 1, None, None);
     time(&mut svm, 101, 600);
-    for history in [vec![(9, [19u8; 32].into())], vec![(10, [0u8; 32].into())]] {
+    for history in [
+        vec![(9, [19u8; 32].into())],
+        vec![(10, [0u8; 32].into())],
+        vec![(10, [19u8; 32].into())],
+    ] {
         svm.set_sysvar(&SlotHashes::new(&history));
         refuses(
             &mut svm,
@@ -1316,4 +1320,15 @@ fn native_epoch_large_slot_gap_without_retention_expiry_cannot_void_early() {
             0
         );
     }
+    let original: solana::NativeEpoch = state(&svm, first);
+    time(&mut svm, original.commit_deadline as i64, 700);
+    let second = start(&mut svm, &payer, currency, 2, Some(first), None);
+    assert_eq!(
+        state::<solana::NativeEpoch>(&svm, second).start_time,
+        original.commit_deadline
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        0
+    );
 }
