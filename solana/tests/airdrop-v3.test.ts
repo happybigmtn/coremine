@@ -1,4 +1,4 @@
-// Source-only acceptance cases. No compiler or test runtime has executed this proposal.
+// Client acceptance cases complement genuine owned-SVM handler controls.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { address, AccountRole, createNoopSigner, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";

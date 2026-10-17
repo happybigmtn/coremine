@@ -1,4 +1,4 @@
-//! Source-only v3 acceptance cases; this file has not been compiled or executed.
+//! V3 handler acceptance and actual signed-transaction resource measurements.
 use anchor_lang::{bytemuck, prelude::Address, programs::System, Discriminator, Id, InstructionData, ToAccountMetas};
 use anchor_v2_testing::{litesvm::LiteSVM, Keypair, Message, Signer, VersionedMessage, VersionedTransaction};
 use coremine_token_gate as gate;
@@ -66,6 +66,39 @@ fn recipient_ata_instruction(svm:&LiteSVM,payer:Address,instruction:&anchor_lang
     let token_program=svm.get_account(&currency.mint).unwrap().owner;
     Some(create_recipient_ata(payer,recipient,currency.mint,token_program))
 }
+fn send_measured(svm:&mut LiteSVM,transaction:VersionedTransaction)
+    ->anchor_v2_testing::litesvm::types::TransactionResult {
+    let VersionedMessage::Legacy(message)=&transaction.message else {panic!("fixture expects a legacy message")};
+    let addresses=message.account_keys.clone();
+    let last=message.instructions.last().unwrap();
+    let program=addresses[usize::from(last.program_id_index)].to_string();
+    let discriminator=hex::encode(&last.data[..last.data.len().min(8)]);
+    let instruction_count=message.instructions.len();
+    let before:Vec<_>=addresses.iter().map(|address|svm.get_account(address)).collect();
+    let packet_bytes=wincode::serialize(&transaction).unwrap().len();
+    let result=svm.send_transaction(transaction);
+    let after:Vec<_>=addresses.iter().map(|address|svm.get_account(address)).collect();
+    let metadata=match &result {Ok(metadata)=>metadata,Err(failure)=>&failure.meta};
+    let created_rent:u64=before.iter().zip(&after).filter_map(|(old,new)|
+        if old.is_none(){new.as_ref().map(|account|account.lamports)}else{None}).sum();
+    let closed_rent:u64=before.iter().zip(&after).filter_map(|(old,new)|
+        if new.is_none(){old.as_ref().map(|account|account.lamports)}else{None}).sum();
+    println!("{}",serde_json::json!({"airdrop_transaction":{
+        "test":std::thread::current().name(),"success":result.is_ok(),
+        "last_program":program,"last_discriminator":discriminator,"instruction_count":instruction_count,
+        "error":result.as_ref().err().map(|failure|format!("{:?}",failure.err)),
+        "packet_bytes":packet_bytes,"accounts":addresses.len(),
+        "account_data_bytes_before":before.iter().flatten().map(|account|account.data.len()).sum::<usize>(),
+        "account_data_bytes_after":after.iter().flatten().map(|account|account.data.len()).sum::<usize>(),
+        "compute_units":metadata.compute_units_consumed,"loaded_account_bytes":metadata.loaded_accounts_data_size,
+        "fee_lamports":metadata.fee,"created_rent_lamports":created_rent,"closed_rent_lamports":closed_rent,
+        "created_accounts":addresses.iter().zip(before.iter().zip(&after)).filter_map(|(address,(old,new))|
+            if old.is_none(){new.as_ref().map(|account|serde_json::json!({"address":address.to_string(),
+                "bytes":account.data.len(),"lamports":account.lamports}))}else{None}).collect::<Vec<_>>(),
+        "payer_lamports_before":before[0].as_ref().map(|account|account.lamports),
+        "payer_lamports_after":after[0].as_ref().map(|account|account.lamports)}}));
+    result
+}
 fn ix(data: impl InstructionData, accounts: impl ToAccountMetas) -> anchor_lang::solana_program::instruction::Instruction {
     anchor_lang::solana_program::instruction::Instruction::new_with_bytes(solana::id(),&data.data(),accounts.to_account_metas(None))
 }
@@ -85,7 +118,7 @@ fn fixture(token_program: Address, ceiling:u64,
     let create=ix(solana::instruction::CreateCurrencyV3{parameters,airdrop_root},solana::accounts::CreateCurrencyV3AccountConstraints{
         payer:founder.pubkey(),currency,mint,supply,airdrop,token_gate_program:gate::ID,token_program,
         system_program:System::id(),mining_program:solana::id()});
-    let tx=transaction(&mut svm,&founder,create);svm.send_transaction(tx).unwrap();
+    let tx=transaction(&mut svm,&founder,create);send_measured(&mut svm,tx).unwrap();
     let config:gate::NativeAirdropV3=state(&svm,airdrop);
     assert_eq!(config.root,airdrop_root);assert_eq!(config.ceiling,ceiling);
     assert_eq!(config.currency,currency);assert_eq!(config.mint,mint);assert_eq!(config.genesis,[7;32]);
@@ -114,7 +147,7 @@ fn refused_with_code(f:&mut Fixture,instruction:anchor_lang::solana_program::ins
     let addresses=[f.currency,f.supply,f.airdrop,f.mint,receipt(f,f.founder.pubkey()),destination(f,f.founder.pubkey())];
     let before:Vec<_>=addresses.iter().map(|address|f.svm.get_account(address)).collect();
     let tx=transaction(&mut f.svm,&f.relayer,instruction);
-    let failure=f.svm.send_transaction(tx).unwrap_err();
+    let failure=send_measured(&mut f.svm,tx).unwrap_err();
     if let Some(code)=code {assert!(format!("{:?}",failure.err).contains(&format!("Custom({code})")),"{failure:?}");}
     for (address,prior) in addresses.iter().zip(before) {
         let after=f.svm.get_account(address);
@@ -124,7 +157,7 @@ fn refused_with_code(f:&mut Fixture,instruction:anchor_lang::solana_program::ins
 fn accepted(f:&mut Fixture,instruction:anchor_lang::solana_program::instruction::Instruction) {
     let tx=transaction(&mut f.svm,&f.relayer,instruction);
     assert!(wincode::serialize(&tx).unwrap().len()<=1232);
-    f.svm.send_transaction(tx).unwrap();
+    send_measured(&mut f.svm,tx).unwrap();
 }
 #[test]
 fn airdrop_permissionless_recipient_duplicate_ceiling_burn_and_conservation() {
@@ -156,7 +189,7 @@ fn airdrop_permissionless_recipient_duplicate_ceiling_burn_and_conservation() {
         let duplicate=claim(&f,recipient,7,0,vec![right]);refused(&mut f,duplicate);
         let burn=anchor_spl::token_2022::spl_token_2022::instruction::burn_checked(
             &token,&destination(&f,recipient),&f.mint,&recipient,&[],2,6).unwrap();
-        let tx=transaction(&mut f.svm,&f.founder,burn);f.svm.send_transaction(tx).unwrap();
+        let tx=transaction(&mut f.svm,&f.founder,burn);send_measured(&mut f.svm,tx).unwrap();
         let over=claim(&f,other,1,1,vec![left]);refused_with_code(&mut f,over,Some(6003));
         assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,7);
         assert_eq!(u64::from_le_bytes(f.svm.get_account(&f.mint).unwrap().data[36..44].try_into().unwrap()),5);
@@ -164,10 +197,10 @@ fn airdrop_permissionless_recipient_duplicate_ceiling_burn_and_conservation() {
         // The permanent Gate claim receipt survives independently of the token account.
         let burn=anchor_spl::token_2022::spl_token_2022::instruction::burn_checked(
             &token,&destination(&f,recipient),&f.mint,&recipient,&[],5,6).unwrap();
-        let tx=transaction(&mut f.svm,&f.founder,burn);f.svm.send_transaction(tx).unwrap();
+        let tx=transaction(&mut f.svm,&f.founder,burn);send_measured(&mut f.svm,tx).unwrap();
         let close=anchor_spl::token_2022::spl_token_2022::instruction::close_account(
             &token,&destination(&f,recipient),&recipient,&recipient,&[]).unwrap();
-        let tx=transaction(&mut f.svm,&f.founder,close);f.svm.send_transaction(tx).unwrap();
+        let tx=transaction(&mut f.svm,&f.founder,close);send_measured(&mut f.svm,tx).unwrap();
         assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
         let duplicate=claim(&f,recipient,7,0,vec![right]);refused(&mut f,duplicate);
         assert_eq!(state::<gate::NativeAirdropClaimV3>(&f.svm,receipt(&f,recipient)).claimed,1);
@@ -195,7 +228,7 @@ fn airdrop_wrong_root_full_deployment_domains_and_zero_entitlement() {
         let recipient=f.founder.pubkey();
         let close=anchor_spl::token_2022::spl_token_2022::instruction::close_account(
             &token,&destination(&f,recipient),&recipient,&recipient,&[]).unwrap();
-        let tx=transaction(&mut f.svm,&f.founder,close);f.svm.send_transaction(tx).unwrap();
+        let tx=transaction(&mut f.svm,&f.founder,close);send_measured(&mut f.svm,tx).unwrap();
         assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
         let duplicate=claim(&f,recipient,0,0,vec![]);refused(&mut f,duplicate);
         assert!(f.svm.get_account(&destination(&f,recipient)).is_none());
@@ -227,7 +260,7 @@ fn airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows() {
                 let good=claim(&f,f.founder.pubkey(),7,0,vec![]);
                 let mut last_first_era=f.svm.clone();
                 let tx=transaction(&mut last_first_era,&f.relayer,good);
-                last_first_era.send_transaction(tx).unwrap();
+                send_measured(&mut last_first_era,tx).unwrap();
                 assert!(f.svm.get_account(&receipt(&f,f.founder.pubkey())).is_none());
             }
         }
@@ -255,14 +288,14 @@ fn airdrop_initialization_overflow_units_and_root_reset_are_atomic_refusals() {
             let create=ix(solana::instruction::CreateCurrencyV3{parameters,airdrop_root:[9;32]},
                 solana::accounts::CreateCurrencyV3AccountConstraints{payer:f.founder.pubkey(),currency,mint,supply,airdrop,
                     token_gate_program:gate::ID,token_program:token,system_program:System::id(),mining_program:solana::id()});
-            let tx=transaction(&mut f.svm,&f.founder,create);assert!(f.svm.send_transaction(tx).is_err());
+            let tx=transaction(&mut f.svm,&f.founder,create);assert!(send_measured(&mut f.svm,tx).is_err());
             for address in [currency,mint,supply,airdrop] {assert!(f.svm.get_account(&address).is_none());}
         }
         let reset=ix(solana::instruction::CreateCurrencyV3{parameters:parameters(7),airdrop_root:[9;32]},
             solana::accounts::CreateCurrencyV3AccountConstraints{payer:f.founder.pubkey(),currency:f.currency,mint:f.mint,
                 supply:f.supply,airdrop:f.airdrop,token_gate_program:gate::ID,token_program:token,
                 system_program:System::id(),mining_program:solana::id()});
-        let tx=transaction(&mut f.svm,&f.founder,reset);assert!(f.svm.send_transaction(tx).is_err());
+        let tx=transaction(&mut f.svm,&f.founder,reset);assert!(send_measured(&mut f.svm,tx).is_err());
         assert_eq!(f.svm.get_account(&f.airdrop).unwrap().data,original);
     }
 }
@@ -352,7 +385,7 @@ fn staged_depth32_interruption_order_binding_recovery_and_closed_buffer_replay()
         let unauthorized=gate_ix(gate::instruction::CloseAirdropProofV3{},
             gate::accounts::CloseAirdropProofV3AccountConstraints{authority:f.founder.pubkey(),proof});
         let tx=transaction(&mut f.svm,&f.founder,unauthorized);
-        assert!(f.svm.send_transaction(tx).is_err());
+        assert!(send_measured(&mut f.svm,tx).is_err());
         assert_eq!(f.svm.get_account(&proof).unwrap().data,checkpoint);
         close_proof(&mut f,proof);
         let interrupted_restart=begin_proof(&f,recipient,3,position,32,transcript);accepted(&mut f,interrupted_restart);
@@ -496,7 +529,7 @@ fn exact_state_pda_program_self_and_sponsored_recipients_both_claim_paths() {
                     assert!(!message.is_maybe_writable(index,None));
                     assert!(f.svm.get_account(&recipient).unwrap().executable);
                 }
-                f.svm.send_transaction(tx).unwrap();
+                send_measured(&mut f.svm,tx).unwrap();
                 let tokens=f.svm.get_account(&destination(&f,recipient)).unwrap();
                 assert_eq!(tokens.owner,token);assert_eq!(&tokens.data[..32],f.mint.as_ref());
                 assert_eq!(&tokens.data[32..64],recipient.as_ref());
