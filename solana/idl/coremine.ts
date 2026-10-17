@@ -286,6 +286,163 @@ export type Solana = {
       "args": []
     },
     {
+      "name": "claimNativeAirdrop",
+      "discriminator": [
+        48,
+        217,
+        220,
+        20,
+        24,
+        34,
+        253,
+        4
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "supply",
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "airdrop",
+          "writable": true
+        },
+        {
+          "name": "claim",
+          "docs": [
+            "CHECK: the Gate initializes/validates the permanent recipient-bound receipt PDA."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "CHECK: the Gate validates the exact pre-existing recipient ATA; no beneficiary account slot is needed."
+          ],
+          "writable": true
+        },
+        {
+          "name": "tokenGateProgram"
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "recipientAddress",
+          "type": "pubkey"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "position",
+          "type": "u64"
+        },
+        {
+          "name": "path",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "claimNativeAirdropStaged",
+      "discriminator": [
+        18,
+        210,
+        177,
+        21,
+        147,
+        10,
+        242,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "supply",
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "airdrop",
+          "writable": true
+        },
+        {
+          "name": "proof"
+        },
+        {
+          "name": "claim",
+          "docs": [
+            "CHECK: the fixed Gate validates the permanent recipient receipt during issuance."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "CHECK: Gate validates the exact existing ATA against the buffered recipient."
+          ],
+          "writable": true
+        },
+        {
+          "name": "tokenGateProgram"
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "closeNativeClaim",
       "discriminator": [
         45,
@@ -581,6 +738,86 @@ export type Solana = {
             "defined": {
               "name": "currencyParameters"
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "createCurrencyV3",
+      "discriminator": [
+        148,
+        220,
+        211,
+        122,
+        197,
+        160,
+        212,
+        228
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "docs": [
+            "CHECK: the unchanged create_currency_v2 self-CPI initializes its canonical PDA."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "CHECK: the existing v2 Gate CPI initializes its versioned mint PDA."
+          ],
+          "writable": true
+        },
+        {
+          "name": "supply",
+          "docs": [
+            "CHECK: existing v2 supply initialization validates its canonical PDA."
+          ],
+          "writable": true
+        },
+        {
+          "name": "airdrop",
+          "docs": [
+            "CHECK: fixed Gate initializes the new v3 PDA; loaded/validated after CPI."
+          ],
+          "writable": true
+        },
+        {
+          "name": "tokenGateProgram"
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "miningProgram"
+        }
+      ],
+      "args": [
+        {
+          "name": "parameters",
+          "type": {
+            "defined": {
+              "name": "currencyParameters"
+            }
+          }
+        },
+        {
+          "name": "airdropRoot",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
           }
         }
       ]
@@ -1049,6 +1286,32 @@ export type Solana = {
   ],
   "accounts": [
     {
+      "name": "nativeAirdropProofV3",
+      "discriminator": [
+        31,
+        225,
+        170,
+        249,
+        238,
+        27,
+        174,
+        96
+      ]
+    },
+    {
+      "name": "nativeAirdropV3",
+      "discriminator": [
+        4,
+        226,
+        146,
+        193,
+        13,
+        154,
+        67,
+        235
+      ]
+    },
+    {
       "name": "nativeClaim",
       "discriminator": [
         159,
@@ -1334,6 +1597,174 @@ export type Solana = {
               "1: missing/zero starting hash; 2: unreadable/malformed retained history."
             ],
             "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeAirdropProofV3",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "airdrop",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "genesis",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "node",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "transcript",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "position",
+            "type": "u64"
+          },
+          {
+            "name": "depth",
+            "type": "u8"
+          },
+          {
+            "name": "processed",
+            "type": "u8"
+          },
+          {
+            "name": "initialized",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeAirdropV3",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "supply",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "genesis",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "ceiling",
+            "type": "u64"
+          },
+          {
+            "name": "airdroppedTotal",
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
           }
         ]
       }
