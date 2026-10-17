@@ -98,8 +98,13 @@ export class NativeMiningClient {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.store = options.paidTip ? new CheckpointFile(options.directory, {
       filename:"paid-tip-v1.json",
-      initial:binding=>({version:1,binding,completedActions:[]}),
-      decode:(text,binding)=>decodeCheckpoint(text,binding),
+      initial:binding=>({version:1,binding,kind:"native-paid-tip-v1",completedActions:[]}),
+      decode:(text,binding)=>{
+        const parsed:unknown=JSON.parse(text);
+        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-paid-tip-v1")
+          throw new Error("Paid-tip checkpoint kind differs; no legacy relabeling");
+        return decodeCheckpoint(text,binding);
+      },
     }) : new CheckpointStore(options.directory);
   }
   static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
@@ -422,11 +427,24 @@ export class NativeMiningClient {
       if (!finalClaim.exists || finalClaim.data.collected !== 1n)
         return "pending";
       const previous = BigInt(state.minimumContextSlot ?? "0");
-      state.minimumContextSlot = (
-        finalClaimRead.context.slot > previous
-          ? finalClaimRead.context.slot
-          : previous
-      ).toString();
+      let fence=finalClaimRead.context.slot>previous?finalClaimRead.context.slot:previous;
+      if(this.options.paidTip) {
+        if(finalClaim.data.admitted!==2n)throw new Error("Stored paid-tip route differs: direct claim");
+        const termsRead=await this.program.account.nativeTip.fetchNullableAndContext(
+          await deriveNativeTipV1(claim,PROGRAM),{commitment:"finalized",minContextSlot:fence});
+        const terms=termsRead.account;
+        if(terms.exists) {
+          const plan=this.options.paidTip;
+          if(terms.data.currency!==this.options.currency || terms.data.epoch!==this.options.epoch
+            || terms.data.claim!==claim || terms.data.recipient!==this.options.recipient
+            || terms.data.tip!==plan.amount || terms.data.paidTo!==(plan.payee??this.options.signer.address)
+            || terms.data.settled!==1n)throw new Error("Stored paid-tip route differs from immutable journey");
+        } else if(!state.collected) {
+          throw new Error("Stored paid-tip route differs: no finalized terms for a fresh journey");
+        }
+        if(termsRead.context.slot>fence)fence=termsRead.context.slot;
+      }
+      state.minimumContextSlot=fence.toString();
       state.collected = true;
       await this.store.save(state);
     }
@@ -527,7 +545,8 @@ export class NativeMiningClient {
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=(await this.program.account.nativeTip.fetch(tipTerms,this.readOptions())).data;
         const paidTo=plan.payee??this.options.signer.address;
-        if(terms.tip!==plan.amount || terms.recipient!==this.options.recipient || terms.paidTo!==paidTo)
+        if(terms.currency!==this.options.currency || terms.epoch!==this.options.epoch || terms.claim!==claim
+          || terms.tip!==plan.amount || terms.recipient!==this.options.recipient || terms.paidTo!==paidTo)
           throw new Error("Stored paid-tip route differs from immutable journey");
         const ata=async(owner:Address)=>(await getProgramDerivedAddress({programAddress:ASSOCIATED,
           seeds:[addrBytes(owner),addrBytes(tokenProgram),addrBytes(config.mint)]}))[0];
