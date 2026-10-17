@@ -1,0 +1,59 @@
+{
+  "source_commit": "5db4a72ae1f342c48a68b87eacd660b755fd3705",
+  "implementation_commit": "43eeb6e5d91aa274ca87557347ba619f4aaa9d48",
+  "boundary_tests_commit": "bd78c16ef83e74252d2c94ee1426f98b0eed827c",
+  "base_commit": "ca126b21c5f882fe42aab534a5136294e0adfa41",
+  "source_sha256": {
+    "CHANGELOG.md": "909a6975d32fc33310dbdbd10955a3546ae5078ee07004c1d5b0dd414d45e675",
+    "README.md": "53866225dc7f82172f12f0f1d8065188dd73eac0da88e352d2edf2fe0c65d334",
+    "docs/native-solana-client.md": "5ed475160dae3dbde33af4fab3eb33e0ee13fb7f2fd97ed51c644f0219c00404",
+    "docs/native-solana.md": "5878227c54b09a274c33dbfa45b94cf07ae56bf9523e4746a5bc2ad70d22e427",
+    "solana/idl/coremine.json": "8314aef7b4dc4be1c66af41ed38eba7d13236a94825cdcc3ee8b247fa90505c7",
+    "solana/idl/coremine.ts": "bf34df5fc377a16f2537910a10a9ec3076f0ddff7b52297175552bd10aa79a64",
+    "solana/programs/solana/src/instructions/epoch_hash.rs": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8",
+    "solana/programs/solana/src/instructions/mod.rs": "ef3ab0a49def5150c4f8dc8e7bd82161d4e05e256345f35ea6755f6c5e774280",
+    "solana/programs/solana/src/instructions/native.rs": "8bf1194b10c9a5b7152ab7bf42ef527a19aee033460736a22c762e2784324e49",
+    "solana/programs/solana/tests/native_lifecycle.rs": "65cb5cf0add838fa7ebbbc52d2a541902172f501276ef1fcbd69fe8e69c52c1b",
+    "solana/tests/native_client_svm.ts": "2df05b8a3e0ba44c4be066238b295745eaae44777c5c45c8c19f01e39c9d8955"
+  },
+  "program_elf": {
+    "bytes": 334672,
+    "sha256": "23eff6175ebcf4809af8df312d4ddb38504eb9fd3ff1079cea1b1fef107358ef",
+    "identity": "Exact43eeb6e program/IDL/Kit bytes. Later bd78c16 changes only focused epoch test boundaries, then docs-only status correction."
+  },
+  "commands": {
+    "red": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_epoch_ -- --nocapture (ca126 implementation, new tests)",
+    "build": "canonical test-slot -- cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+    "idl": "canonical test-slot -- anchor idl build -p solana --out idl/coremine.json --out-ts idl/coremine.ts -- --lib (cwd solana; generated comment path normalized)",
+    "program_gates": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle --test verifier_cost --test loader_acceptance -- --nocapture",
+    "two_kit_journeys": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture",
+    "exact_boundaries": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle native_epoch_ -- --nocapture (bd78c16)",
+    "types": "npm --prefix solana run check"
+  },
+  "outcomes": {
+    "red": "exit101;1PASS2FAIL actual handler refusal for repeated seed and genuine early expiry",
+    "build": "exit0;334672B SBPFv2 ELF",
+    "idl": "exit0; only StartEpoch readonly fixed-address SlotHashes account added",
+    "program_gates": "exit0; loader1PASS0.29s, native9PASS5.32s, originalverifier5PASS2originaldiagnosticIGNORED2.01s",
+    "two_kit_journeys": "exit0;2PASS6.49s,104 committed transactions per token-program journey,208 total",
+    "types": "exit0",
+    "exact_boundaries": "exit0;3PASS: oldest retained slot equal to start forbids early replacement, one greater permits it; commit deadline equality permits replacement; missing/zero hash and large elapsed-slot gap alone refuse; seed repeat after later epoch preserves counters"
+  },
+  "scope": "Explicit native epoch operations only. Idempotent already-seeded fixing and actual retention-based early void; all budget/seed/proof/token rules retained. Foreign canonical Clock/SlotHashes sysvars are controlled local SVM inputs; mining state created by actual handlers. No automatic state-changing advance, multi-epoch worker, independent token-side ceiling/deployment admission, tips/routes/airdrop/shared-currency or public/live14-second acceptance claimed. Previous source/failed evidence preserved.",
+  "artifacts_sha256": {
+    "red.stdout": "c887cc16e5003878920c9ddea32d223f96e707bafd11fbe3fb8008a6be0cb1ee",
+    "red.stderr": "d8a66e1b87b4986f678d4033464ac078ef7669aee286ad10ce4ae516d842034d",
+    "build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "build.stderr": "38b4260c1f7f93eb8aafa877faa0cf950875a54e7a1d8185764c28ef1c9c1173",
+    "idl.stdout": "bdeb781a1ce56db0353a7d588df02842e72c7ec935802e8b1a9d9aa194821e18",
+    "idl.stderr": "093f188a07eeda0ac0e961360fc392f907789d8224cd4fe9194ee6d2916948c2",
+    "program-gates.stdout": "111126957807d009a440f56092f4dfb693adf01baf76bce44ce1b2a48c15ccb6",
+    "program-gates.stderr": "09ae0010cb75e2cdb370a7a29352733d9fed4f702d91e37e5af210475c387115",
+    "two-kit-journeys.stdout": "5498f2b62e1a8a35b1523075b6fdc755e13bc7b8d5085899d3b7bc5c96cac47d",
+    "two-kit-journeys.stderr": "4aa419a5113f05a0fcdb2690bb95c0424b292729b1e8dcbb4ad26ad7d1344245",
+    "types.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "types.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact-boundaries.stdout": "8d391adb40f63c2d5a1db30e8aed24f14532abbf3b0c047d8dd3337fb9f98cf0",
+    "exact-boundaries.stderr": "00f88a1ebd48c9262a2f00cf6b1ea362be939fab53618d73842656228385b90d"
+  }
+}

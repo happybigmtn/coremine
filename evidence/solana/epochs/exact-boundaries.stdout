@@ -1,0 +1,25 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+running 3 tests
+{"native_transaction":{"compute_units":8023,"fee_lamports":10000,"loaded_account_bytes":435637,"packet_bytes":872,"stage":"create_currency","writable_accounts":["8uwBHq1Evh99mE7xpEuuHj8cCFXSMkivauJMbLmWC9JD","AoqaXMQXHEgY4jq4NTbiUy8KFeSF7q3dQ7C3vdnNaFGT","9cT6EEfNUY4WmujkNdpMWJZ7yYWp9Sg7oMqC2QF6VVxo"]}}
+{"native_transaction":{"compute_units":8023,"fee_lamports":10000,"loaded_account_bytes":435637,"packet_bytes":872,"stage":"create_currency","writable_accounts":["Csdg1jkepm8PJmfjbw1vRm9Hdum3oGJMrZxo2n66ucup","Co81XkURQMiz4jSdXXkwE79v2JT4u7gHvMJwALA28fN7","6NamMyuD5VJQU2JQVHg9LB1j3Wntkv2iWXGezws27tof"]}}
+{"native_transaction":{"compute_units":6897,"fee_lamports":5000,"loaded_account_bytes":356308,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["8uwBHq1Evh99mE7xpEuuHj8cCFXSMkivauJMbLmWC9JD","9cT6EEfNUY4WmujkNdpMWJZ7yYWp9Sg7oMqC2QF6VVxo","A8WGNUks6NxQoxSq32jNAEay6CWr4ytwLeD2FFLzQ5hg"]}}
+{"native_transaction":{"compute_units":6897,"fee_lamports":5000,"loaded_account_bytes":356308,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["Csdg1jkepm8PJmfjbw1vRm9Hdum3oGJMrZxo2n66ucup","6NamMyuD5VJQU2JQVHg9LB1j3Wntkv2iWXGezws27tof","FMG9TxXAw8nZJJF36L91kVRnAfSUxwSNyhVsm1M855cp"]}}
+{"native_transaction":{"compute_units":10358,"fee_lamports":5000,"loaded_account_bytes":356644,"packet_bytes":392,"stage":"start_epoch","writable_accounts":["8uwBHq1Evh99mE7xpEuuHj8cCFXSMkivauJMbLmWC9JD","6yXV3STCtqVFjy61mUgpBVj5YQCbJP7R6o2rdo91YvxF","9cT6EEfNUY4WmujkNdpMWJZ7yYWp9Sg7oMqC2QF6VVxo"]}}
+{"native_refusal":{"compute_units":5481,"error":"InstructionError(1, Custom(6008))","expected_custom_code":6008,"fee_lamports":5000}}
+{"native_transaction":{"compute_units":4445,"fee_lamports":5000,"loaded_account_bytes":356559,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["8uwBHq1Evh99mE7xpEuuHj8cCFXSMkivauJMbLmWC9JD","6yXV3STCtqVFjy61mUgpBVj5YQCbJP7R6o2rdo91YvxF","9cT6EEfNUY4WmujkNdpMWJZ7yYWp9Sg7oMqC2QF6VVxo"]}}
+test native_epoch_early_void_uses_actual_retained_history_and_preserves_emission_place ... ok
+{"native_refusal":{"compute_units":5487,"error":"InstructionError(1, Custom(6008))","expected_custom_code":6008,"fee_lamports":5000}}
+{"native_transaction":{"compute_units":8023,"fee_lamports":10000,"loaded_account_bytes":435637,"packet_bytes":872,"stage":"create_currency","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2pacJaFqAWYcikNM12d4L1BTdYk22EeXbjvF1g5vTHjw","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ"]}}
+{"native_refusal":{"compute_units":5483,"error":"InstructionError(1, Custom(6008))","expected_custom_code":6008,"fee_lamports":5000}}
+{"native_transaction":{"compute_units":6229,"fee_lamports":5000,"loaded_account_bytes":356308,"packet_bytes":360,"stage":"start_epoch","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ","FHZyQ1Z1ZQYACpJamZvRT5vqzAMeKrVRBPCrp1DD6dLn"]}}
+{"native_transaction":{"compute_units":6253,"fee_lamports":5000,"loaded_account_bytes":356644,"packet_bytes":392,"stage":"start_epoch","writable_accounts":["Csdg1jkepm8PJmfjbw1vRm9Hdum3oGJMrZxo2n66ucup","6NamMyuD5VJQU2JQVHg9LB1j3Wntkv2iWXGezws27tof","6a556mo1U5ZXHcsorUaehenH53EZF79ZzbYPFaXJCNQE"]}}
+{"native_transaction":{"compute_units":4445,"fee_lamports":5000,"loaded_account_bytes":356559,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ","FHZyQ1Z1ZQYACpJamZvRT5vqzAMeKrVRBPCrp1DD6dLn"]}}
+test native_epoch_large_slot_gap_without_retention_expiry_cannot_void_early ... ok
+{"native_transaction":{"compute_units":3522,"fee_lamports":5000,"loaded_account_bytes":356559,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ","FHZyQ1Z1ZQYACpJamZvRT5vqzAMeKrVRBPCrp1DD6dLn"]}}
+{"native_transaction":{"compute_units":7632,"fee_lamports":5000,"loaded_account_bytes":356644,"packet_bytes":392,"stage":"start_epoch","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ","G4DF6XiXuX4VHuVJma5Lxe371osLJH4CCnbLGYJWc1Q7"]}}
+{"native_transaction":{"compute_units":3522,"fee_lamports":5000,"loaded_account_bytes":356559,"packet_bytes":316,"stage":"fix_seed","writable_accounts":["6boRwxzekaHLrLf9FUGtqBGGdcMHtBH5KvHypv6xBtTm","2Zu5judcDJU57758qhJuMV9C9pXj2VoxU41pSFF7ZfdJ","FHZyQ1Z1ZQYACpJamZvRT5vqzAMeKrVRBPCrp1DD6dLn"]}}
+test native_epoch_repeated_seed_is_idempotent_even_after_a_later_epoch_starts ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.21s
+
