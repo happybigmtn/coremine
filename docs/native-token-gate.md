@@ -93,9 +93,9 @@ the same canonical seeds in its own separate bank; it still cannot bypass clock,
 lifetime, burn-resistant counters or mint authority. No existing local image
 migration or public upgrade is claimed.
 
-Affected real Mine creation passes for both token programs with unchanged898-byte
-outer packets; observed initialization costs are19,005/21,442 CU. Gate state/rent
-remain136 bytes/1,341,120 lamports. The original a588 proof/client controls remain
+Affected real Mine creation passes for both token programs with unchanged 898-byte
+outer packets; observed initialization costs are 19,005/21,442 CU. Gate state/rent
+remain 136 bytes/1,341,120 lamports. The original a588 proof/client controls remain
 bound to their earlier source; the correction changes only gate initialization
 arguments/admission and the adversarial currency seed, not proof inputs, reward
 collection, recovery or existing account layouts. A separate affected evidence
