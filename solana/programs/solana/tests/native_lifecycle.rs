@@ -2667,9 +2667,9 @@ fn native_recipient_authorized_tip_and_route() {
                 // after the first returned success. A refused transaction must
                 // restore both payments and every collection/counter write.
                 let mut witnessed = false;
-                // The larger linked Mine image changes metering before the
-                // unchanged two-mint path. Retain old limits and extend the
-                // finite bracket; success still requires the actual second CPI.
+                // Retain the original finite CU trials and extend the bracket
+                // after a real Token2022 capture missed its second CPI. Actual
+                // first-success/second-invocation witnesses remain mandatory.
                 for limit in [
                     32000, 36000, 40000, 44000, 48000, 52000, 56000, 60000, 64000, 68000,
                 ] {
