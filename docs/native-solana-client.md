@@ -112,9 +112,9 @@ local passing tests and private publication do not grant public deployment.
 | --- | --- | --- |
 | Native EVM kit, two independent currencies | Published; native restart/lifecycle tests pass | Preserve compatibility when PRRP later pins Coremine |
 | Native32 proof/claim/token/rent path | Local full-predicate lifecycle/client pass; client recovery axes clear at e459eae | Complete the residual native semantics below and qualify actual windows |
-| Automatic advance on state-changing actions | Standalone one-step instruction passes local SVM; action integration missing | Bind every required native action to advancement and verify bypass/atomic rollback, client resume and actual costs |
-| Repeated seed fix | Idempotent source implementation; affected qualification pending | Genuine SVM repetition before/after a later epoch must preserve seed/count/era plus independent affected reviews |
-| Early void after starting-slot hash expiry | Actual retained-history source check; affected qualification pending | Genuine SlotHashes expiry must permit immediate next epoch without counting void; missing/zero hash controls and independent reviews |
+| Automatic advance on state-changing actions | All ten existing native action paths require atomic adjacent advancement; local native controls pass, affected review pending | Complete real CPI/client/resource gates and independent original-spec all-entry mapping; roots/batches remain required |
+| Repeated seed fix | Idempotent before/after later epochs; explicit epoch axes clear at 5db4a72/8c66c27 | Preserve seed/count/era through action composition |
+| Early void after starting-slot hash expiry | Actual retained-history boundary controls and explicit epoch axes clear at 5db4a72/8c66c27 | Preserve early replacement without counting void; missing/zero hash is not expiry |
 | Classic and Token Extensions compatibility | Created mints pass both program/Kit paths; affected axes clear at 19c83df | Preserve compatibility and conservation through subsequent native changes |
 | Independent token-side emission ceiling | Current currency authority enforces ceiling in the mine program | Add separately enforced immutable token admission/counters; faulty-mine refusal and burn accounting |
 | Deployment immutability and code/version admission | No public deployment qualified | Prepare actual immutable-loader/code-hash controls; verify unsigned artifacts and admission |
@@ -126,7 +126,7 @@ local passing tests and private publication do not grant public deployment.
 | Public workload/window/operating qualification | 14-second example unqualified | Measure authorized actual scheduling and full workload before choosing deployment parameters |
 | Shared currency across EVM/Solana | Not implemented; native supplies independent | Select a real authenticated interoperability mechanism, then conserve global supply with domain/replay/failure recovery tests |
 
-The next implementation order is client review, native progression and token-interface
-corrections, independent token admission/immutability, then the remaining native
+The next implementation order is affected action-composition review, independent
+token admission/immutability, then the remaining native
 claim families and multi-epoch worker. Shared supply follows as a separate mode
 and must not turn the native independent supplies into one implied global supply.

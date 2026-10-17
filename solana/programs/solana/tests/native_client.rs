@@ -151,7 +151,7 @@ fn run_native_client(token_program: anchor_lang::Address) {
                                 json!({"context":{"slot":clock.slot},"value":{"err":null,"logs":meta.meta.logs,"unitsConsumed":meta.meta.compute_units_consumed,"returnData":null}})
                             }
                             Err(failure) => {
-                                json!({"context":{"slot":clock.slot},"value":{"err":format!("{:?}",failure.err),"logs":failure.meta.logs,"unitsConsumed":failure.meta.compute_units_consumed}})
+                                json!({"context":{"slot":clock.slot},"value":{"err":failure.err,"logs":failure.meta.logs,"unitsConsumed":failure.meta.compute_units_consumed}})
                             }
                         }
                     } else if statuses.contains_key(&signature) {
@@ -176,7 +176,7 @@ fn run_native_client(token_program: anchor_lang::Address) {
                             }
                             Err(failure) => {
                                 error = Some(
-                                    json!({"code":-32002,"message":"SVM transaction refused","data":{"err":format!("{:?}",failure.err),"logs":failure.meta.logs}}),
+                                    json!({"code":-32002,"message":"SVM transaction refused","data":{"err":failure.err,"logs":failure.meta.logs}}),
                                 );
                                 Value::Null
                             }

@@ -24,22 +24,22 @@ pub struct NativeAdvanceSkipped {
     pub reason: u8,
 }
 
-fn plan(accounts: &AdvanceEpochAccountConstraints) -> Result<Step> {
-    let currency = &accounts.currency;
+fn plan(
+    currency: &Account<NativeCurrency>,
+    latest_epoch: Option<&Account<NativeEpoch>>,
+    slot_hashes: &UncheckedAccount,
+) -> Result<Step> {
     let clock = Clock::get()?;
     let time = u64::try_from(clock.unix_timestamp).map_err(|_| MiningError::ClockOutOfRange)?;
     if currency.latest_epoch == 0 {
-        require!(accounts.latest_epoch.is_none(), MiningError::WrongDomain);
+        require!(latest_epoch.is_none(), MiningError::WrongDomain);
         return Ok(if time >= currency.earliest_start {
             Step::StartEpoch
         } else {
             Step::Nothing
         });
     }
-    let latest = accounts
-        .latest_epoch
-        .as_ref()
-        .ok_or(MiningError::WrongDomain)?;
+    let latest = latest_epoch.ok_or(MiningError::WrongDomain)?;
     require!(
         latest.currency == *currency.address() && latest.number == currency.latest_epoch,
         MiningError::WrongDomain
@@ -51,7 +51,7 @@ fn plan(accounts: &AdvanceEpochAccountConstraints) -> Result<Step> {
         return Ok(Step::Nothing);
     }
     Ok(
-        match starting_hash(&accounts.slot_hashes, latest.start_slot, clock.slot) {
+        match starting_hash(slot_hashes, latest.start_slot, clock.slot) {
             Ok(StartingHash::Pending) => Step::Nothing,
             Ok(StartingHash::Available(_)) => Step::FixSeed,
             Ok(StartingHash::Expired) => Step::StartEpoch,
@@ -64,7 +64,11 @@ fn plan(accounts: &AdvanceEpochAccountConstraints) -> Result<Step> {
 /// One step delegates mutation to the same start/seed handlers as explicit calls.
 pub fn advance_epoch(context: &mut Context<AdvanceEpochAccountConstraints>) -> Result<()> {
     let accounts = &mut context.accounts;
-    match plan(accounts)? {
+    match plan(
+        &accounts.currency,
+        accounts.latest_epoch.as_ref(),
+        &accounts.slot_hashes,
+    )? {
         Step::Nothing => return Ok(()),
         step @ (Step::UnavailableHash | Step::MalformedHistory) => {
             let reason = if matches!(step, Step::MalformedHistory) {
@@ -164,4 +168,91 @@ pub struct AdvanceEpochAccountConstraints {
     pub slot_hashes: UncheckedAccount,
 
     pub system_program: Program<System>,
+
+    // Self-CPI needs this executable in the caller account list even when both
+    // optional epochs are present (no program-ID sentinel then remains).
+    #[account(executable)]
+    pub mining_program: Program<NativeMiningProgram>,
+}
+
+/// A readonly equivalent of a no-op step; a due mutation must use advance_epoch.
+pub fn check_epoch_advance(
+    context: &mut Context<CheckEpochAdvanceAccountConstraints>,
+) -> Result<()> {
+    let accounts = &context.accounts;
+    match plan(
+        &accounts.currency,
+        accounts.latest_epoch.as_ref(),
+        &accounts.slot_hashes,
+    )? {
+        Step::FixSeed | Step::StartEpoch => Err(MiningError::EpochAdvanceRequired.into()),
+        Step::Nothing => Ok(()),
+        step => {
+            emit!(NativeAdvanceSkipped {
+                currency: *accounts.currency.address(),
+                epoch: accounts.currency.latest_epoch,
+                reason: if matches!(step, Step::MalformedHistory) {
+                    2
+                } else {
+                    1
+                },
+            });
+            Ok(())
+        }
+    }
+}
+
+#[derive(Accounts)]
+pub struct CheckEpochAdvanceAccountConstraints {
+    #[account(seeds=[b"native-currency",currency.founder.as_ref(),&currency.identity],bump=currency.bump)]
+    pub currency: Account<NativeCurrency>,
+
+    pub latest_epoch: Option<Account<NativeEpoch>>,
+
+    /// CHECK: only canonical retained block hashes are accepted.
+    #[account(address=address!("SysvarS1otHashes111111111111111111111111111"))]
+    pub slot_hashes: UncheckedAccount,
+}
+
+/// Prefix and action execute atomically against one Clock. Require the immediately
+/// preceding authenticated instruction, not arbitrary earlier advance presence.
+pub fn require_advance(currency: &Address, instructions: &UncheckedAccount) -> Result<()> {
+    use anchor_lang::{pinocchio::sysvars::instructions::Instructions, Discriminator};
+    let history = Instructions::try_from(instructions.as_ref())?;
+    let current = history.get_instruction_relative(0)?;
+    require!(
+        current.get_program_id() == &crate::ID,
+        MiningError::EpochAdvanceRequired
+    );
+    let previous = history
+        .get_instruction_relative(-1)
+        .map_err(|_| MiningError::EpochAdvanceRequired)?;
+    require!(
+        previous.get_program_id() == &crate::ID,
+        MiningError::EpochAdvanceRequired
+    );
+    // Positions match the generated account layouts of the two prefix APIs.
+    let position =
+        if previous.get_instruction_data() == crate::instruction::AdvanceEpoch::DISCRIMINATOR {
+            1
+        } else if previous.get_instruction_data()
+            == crate::instruction::CheckEpochAdvance::DISCRIMINATOR
+        {
+            0
+        } else {
+            return Err(MiningError::EpochAdvanceRequired.into());
+        };
+    require!(
+        previous.get_instruction_account_at(position)?.key == *currency,
+        MiningError::WrongDomain
+    );
+    Ok(())
+}
+
+/// The Anchor v2 program wrapper validates this fixed self-CPI target.
+pub struct NativeMiningProgram;
+impl anchor_lang::Id for NativeMiningProgram {
+    fn id() -> Address {
+        crate::ID
+    }
 }

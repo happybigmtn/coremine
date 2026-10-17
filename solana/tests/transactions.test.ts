@@ -16,7 +16,10 @@ import {
   CheckpointStore,
   type JourneyCheckpoint,
 } from "../client/checkpoint.js";
-import { DurableTransactions } from "../client/transactions.js";
+import {
+  DurableTransactions,
+  SimulationRefused,
+} from "../client/transactions.js";
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-simulation-error-"));
@@ -355,5 +358,35 @@ test("finalized failure remains journaled and cannot authorize a replacement", a
     assert.equal(fixture.signCalls(), 1);
   } finally {
     await fixture.dispose();
+  }
+});
+
+test("prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding", () => {
+  for (const [index, code] of [
+    [2, 6017],
+    [2n, 6017n],
+  ]) {
+    assert.equal(
+      new SimulationRefused(
+        "advance",
+        { InstructionError: [index, { Custom: code }] },
+        [],
+      ).instructionCustomError(2, 6017),
+      true,
+    );
+  }
+  for (const rpcError of [
+    { InstructionError: [3, { Custom: 6017 }] },
+    { InstructionError: [2, { Custom: 6008 }] },
+    "InstructionError(2, Custom(6017))",
+    { InstructionError: ["2", { Custom: "6017" }] },
+  ]) {
+    assert.equal(
+      new SimulationRefused("advance", rpcError, []).instructionCustomError(
+        2,
+        6017,
+      ),
+      false,
+    );
   }
 });

@@ -66,6 +66,7 @@ pub struct NativeEpoch {
 
 #[account]
 pub struct NativeCommitment {
+    pub currency: Address,
     pub epoch: Address,
     pub value: [u8; 32],
     pub registered: u64,

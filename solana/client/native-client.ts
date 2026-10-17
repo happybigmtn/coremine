@@ -27,9 +27,15 @@ import {
   type MiningStatement,
   type FinalizedBoundary,
 } from "./miner.js";
-import { DurableTransactions, type NativeRpc } from "./transactions.js";
+import {
+  DurableTransactions,
+  SimulationRefused,
+  type NativeRpc,
+} from "./transactions.js";
 
 export const PROGRAM = address(idl.address);
+const INSTRUCTIONS = address("Sysvar1nstructions1111111111111111111111111");
+const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
@@ -196,9 +202,66 @@ export class NativeMiningClient {
       this.state(),
       this.options.maximumPriorityMicroLamports,
     );
-    return (await tx.submit(action, instruction)) === "finalized"
-      ? "submitted"
-      : "pending";
+    const config = await this.currency();
+    const latest =
+      config.latestEpoch === 0n
+        ? PROGRAM
+        : await this.pda(
+            "native-epoch",
+            addrBytes(this.options.currency),
+            new Uint8Array(getU64Encoder().encode(config.latestEpoch)),
+          );
+    const next = await this.pda(
+      "native-epoch",
+      addrBytes(this.options.currency),
+      new Uint8Array(getU64Encoder().encode(config.latestEpoch + 1n)),
+    );
+    const check = this.program.instruction.checkEpochAdvance({
+      accounts: {
+        currency: this.options.currency,
+        slotHashes: SLOT_HASHES,
+        latestEpoch: latest,
+      },
+    });
+    let result;
+    try {
+      result = await tx.submit(action, instruction, check);
+    } catch (failure) {
+      const advanceError = idl.errors.find(
+        (entry) => entry.name === "EpochAdvanceRequired",
+      );
+      // The two compute-budget instructions precede the check at index 2.
+      // Only that exact unsigned-check refusal permits rebuilding a new probe.
+      if (
+        !(failure instanceof SimulationRefused) ||
+        !advanceError ||
+        !failure.instructionCustomError(2, advanceError.code)
+      )
+        throw failure;
+      const last =
+        config.lastSeededEpoch === 0n ||
+        config.lastSeededEpoch === config.latestEpoch
+          ? PROGRAM
+          : await this.pda(
+              "native-epoch",
+              addrBytes(this.options.currency),
+              new Uint8Array(getU64Encoder().encode(config.lastSeededEpoch)),
+            );
+      const advance = this.program.instruction.advanceEpoch({
+        accounts: {
+          payer: this.options.signer.address,
+          currency: this.options.currency,
+          slotHashes: SLOT_HASHES,
+          latestEpoch: latest,
+          nextEpoch: next,
+          lastSeededEpoch: last,
+          miningProgram: PROGRAM,
+          systemProgram: SYSTEM,
+        },
+      });
+      result = await tx.submit(action, instruction, advance);
+    }
+    return result === "finalized" ? "submitted" : "pending";
   }
   private async finalizedBoundaries(
     epoch: Epoch,
@@ -346,14 +409,24 @@ export class NativeMiningClient {
         return this.submit(
           "close-progress",
           this.program.instruction.closeNativeProof({
-            accounts: { verification, refund: this.options.signer.address },
+            accounts: {
+              instructions: INSTRUCTIONS,
+              currency: this.options.currency,
+              verification,
+              refund: this.options.signer.address,
+            },
           }),
         );
       if (existingClaim.exists)
         return this.submit(
           "close-claim",
           this.program.instruction.closeNativeClaim({
-            accounts: { claim, refund: existingClaim.data.rentRecipient },
+            accounts: {
+              instructions: INSTRUCTIONS,
+              currency: this.options.currency,
+              claim,
+              refund: existingClaim.data.rentRecipient,
+            },
           }),
         );
       const commitment = await this.pda(
@@ -369,7 +442,12 @@ export class NativeMiningClient {
         return this.submit(
           "close-commitment",
           this.program.instruction.closeNativeCommitment({
-            accounts: { commitment, refund: registered.data.rentRecipient },
+            accounts: {
+              instructions: INSTRUCTIONS,
+              currency: this.options.currency,
+              commitment,
+              refund: registered.data.rentRecipient,
+            },
           }),
         );
       return "closed";
@@ -399,6 +477,7 @@ export class NativeMiningClient {
         "collect",
         this.program.instruction.collectNativeClaim({
           accounts: {
+            instructions: INSTRUCTIONS,
             payer: this.options.signer.address,
             currency: this.options.currency,
             epoch: this.options.epoch,
@@ -446,6 +525,7 @@ export class NativeMiningClient {
           Array.from(raw(state.commitment)),
           {
             accounts: {
+              instructions: INSTRUCTIONS,
               payer: this.options.signer.address,
               currency: this.options.currency,
               epoch: this.options.epoch,
@@ -534,6 +614,7 @@ export class NativeMiningClient {
           state.hint,
           {
             accounts: {
+              instructions: INSTRUCTIONS,
               payer: this.options.signer.address,
               currency: this.options.currency,
               epoch: this.options.epoch,
@@ -551,7 +632,12 @@ export class NativeMiningClient {
         this.program.instruction.writeNativeProof(
           data.slice(offset, offset + 256),
           {
-            accounts: { authority: this.options.signer.address, verification },
+            accounts: {
+              instructions: INSTRUCTIONS,
+              currency: this.options.currency,
+              authority: this.options.signer.address,
+              verification,
+            },
           },
         ),
       );
@@ -561,6 +647,7 @@ export class NativeMiningClient {
         `advance:${current.data.sequence}`,
         this.program.instruction.advanceNativeProof(current.data.sequence, {
           accounts: {
+            instructions: INSTRUCTIONS,
             currency: this.options.currency,
             epoch: this.options.epoch,
             verification,
@@ -571,6 +658,7 @@ export class NativeMiningClient {
       "admit",
       this.program.instruction.admitNativeProof({
         accounts: {
+          instructions: INSTRUCTIONS,
           payer: this.options.signer.address,
           currency: this.options.currency,
           epoch: this.options.epoch,

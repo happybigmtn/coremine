@@ -1,0 +1,22 @@
+[package]
+name = "coremine-advance-proxy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+# Keep the adversarial CPI fixture out of the deployable program workspace.
+[workspace]
+
+[dependencies]
+# Match the admitted program ABI; this fixture must exercise actual v2 CPI.
+anchor-lang = "=2.0.0-rc.2"
+coremine-program = { package = "solana", path = "../../programs/solana", features = ["cpi"] }
+
+[features]
+no-entrypoint = []
+no-idl = []
+cpi = ["no-entrypoint"]
+default = []

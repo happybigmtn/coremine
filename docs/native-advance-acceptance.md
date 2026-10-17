@@ -1,35 +1,57 @@
 # Native advancement acceptance
 
 Original obligations are in [token and mining §3.2](specs/prrp/token-and-mining.md).
-The standalone `advance_epoch` instruction implements one start or seed step,
-using the cleared explicit handlers through direct self-CPI. A no-op creates no
-future account. Missing/zero or unreadable retained history emits
-`NativeAdvanceSkipped` and succeeds. A last-seeded account equal to the latest
-account is omitted from its outer arguments; the existing typed handle supplies
-both readonly inner snapshot slots.
+The standalone instruction and its explicit executable-account repair are reviewed
+separately from the mandatory action composition described here. Both latest and
+last-seeded epoch accounts may be present and distinct; self-CPI never relies on
+an omitted optional account to supply the executable.
 
-This standalone result does not qualify automatic advancement on mining actions.
-The native composition must enforce the same Clock and one step before the
-action; a failed single-item action must undo a start or seed fix atomically.
-The planned mandatory transaction prefix remains unaccepted pending actual
-implementation, bypass controls and independent Spec review.
+Each existing native action requires an immediately preceding `advance_epoch` or
+`check_epoch_advance` instruction in the same atomic transaction. The canonical
+Instructions sysvar authenticates its program, exact discriminator, adjacency and
+currency at the declared account position. The prefix itself validates the latest
+epoch against that currency. A prefix for another currency, intervening instruction,
+raw action, forged sysvar or external CPI is refused. External CPI composition is
+currently unsupported, including a CPI preceded by an otherwise valid prefix;
+independent Spec review must decide this API against the original obligations.
 
-| Original entry / native path | Current coverage / required next control |
+Both prefixes use one planner and the same bank Clock. A read-only check succeeds
+only for a no-op or a skipped unavailable/malformed starting hash; a due mutation
+must run `advance_epoch`. Start and seed mutation delegate to the existing handlers
+through typed self-CPI. A refused action rolls back the prefix as well, including
+new account rent. No-op checks avoid a global writable currency account on each
+arithmetic chunk. Actual epoch mutation and final token collection retain their
+necessary shared write locks.
+
+The Kit client probes the read-only composition unsigned. Only an exact prefix
+`EpochAdvanceRequired` refusal at the correct instruction index permits a second
+unsigned probe with a mutable advance. Only the final measured transaction is
+signed; the journal stores its complete wire before broadcast. Finalized receipt
+and expiry fences, exact-wire retries and restart locking remain enforced. The
+pinned Kit decoder may return numeric errors as bigints; the exact comparison
+accepts numbers/bigints and refuses strings or other instruction errors. The
+pinned Anchor builder requires explicit program-address sentinels for omitted
+optional accounts. No signed trial transaction is disclosed.
+
+| Original entry / native path | Current result / remaining acceptance |
 | --- | --- |
-| `advance` / `advance_epoch` | One-step start/seed/no-op/skip/early-void executes in local SVM; affected review required |
-| `recordCommitment` / `record_commitment` | Automatic integration missing; start/seed rollback and successful recording must be distinguished |
+| `advance` / `advance_epoch` | Reviewed standalone one-step start/seed/no-op/skip/early-void plus executable repair; composition changes await affected review |
+| `recordCommitment` / `record_commitment` | Mandatory prefix; genuine successful recording and refused-action start/seed rollback controls |
 | `recordRoot`, `recordLeaves` | Native families missing; retain automatic advancement obligation |
-| `prove` / `begin_native_proof`, `write_native_proof`, `advance_native_proof`, `admit_native_proof` | Split paths require explicit mapping and bypass/sequence controls; no silent proof-progress exemption |
-| `proveMany`, `collectMany`, `mine` | Native batch families missing; advance persists while refused items are isolated |
-| `collect` / `collect_native_claim` | Automatic integration missing; old-epoch collection must remain possible during latest-epoch hash unavailability |
-| `close_native_proof`, `close_native_claim`, `close_native_commitment`, `close_native_epoch` | Native-only state changes require explicit advancement/closure mapping; rent recovery cannot depend on an already closed account |
-| `create_currency` | Deployment initialization corresponds to constructor work; no prior epoch exists |
-| `start_epoch`, `fix_seed` | Explicit implementation primitives used by `advance_epoch`; do not recursively advance |
-| Retained published-vector diagnostic instructions | Arithmetic-only context has no native currency or claim authority; do not count these as native admission |
+| `prove` / begin, write, advance, admit native proof | Every split state-changing path requires the prefix, including uploads and arithmetic progress; original proof/window/domain controls remain |
+| `proveMany`, `collectMany`, `mine` | Native batch families missing; future advance must persist while refused items are isolated |
+| `collect` / `collect_native_claim` | Mandatory prefix; older claims remain collectable during latest hash unavailability; integer dust and conservation unchanged |
+| Four native close paths | Mandatory prefix on proof/claim/commitment/epoch closures; immutable currency on commitment allows rent recovery after its epoch closes |
+| `create_currency` | Constructor work, no prior epoch exists |
+| `start_epoch`, `fix_seed` | Explicit primitives invoked by advancement; no recursive advancement |
+| Published-vector diagnostics | No native currency/claim authority; separate arithmetic path, not native admission |
 
-All action integration must retain canonical sysvar authentication, exact
-currency/epoch/account binding and sequencing. A raw call, a CPI or a prefix for
-another currency must not bypass required advancement. Resume checks must bind
-the full signed transaction, and costs must include new account/write locks and
-all instructions. Local sequential SVM tests cannot qualify network throughput
-or the immutable 14-second example proof window.
+The commitment layout adds its immutable currency address. Earlier local account
+images use the previous layout and are not supported migration inputs. No public
+upgrade is claimed. Full native version/code admission remains required.
+
+The composed API is not independently accepted yet. Original missing roots, batches,
+tips, airdrop and multi-epoch worker requirements remain open. Local interleaving
+and resource counts do not qualify scheduler throughput, finality latency or the
+immutable 14-second example proof window. Shared currency and public operations
+remain separate requirements and authorization boundaries.

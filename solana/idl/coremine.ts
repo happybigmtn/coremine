@@ -51,6 +51,13 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": []
@@ -106,6 +113,9 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "miningProgram"
         }
       ],
       "args": []
@@ -132,6 +142,13 @@ export type Solana = {
         {
           "name": "verification",
           "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": [
@@ -209,6 +226,13 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": [
@@ -230,6 +254,36 @@ export type Solana = {
           "type": "u16"
         }
       ]
+    },
+    {
+      "name": "checkEpochAdvance",
+      "discriminator": [
+        216,
+        64,
+        84,
+        74,
+        78,
+        2,
+        6,
+        242
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "latestEpoch",
+          "optional": true
+        },
+        {
+          "name": "slotHashes",
+          "docs": [
+            "CHECK: only canonical retained block hashes are accepted."
+          ],
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        }
+      ],
+      "args": []
     },
     {
       "name": "closeNativeClaim",
@@ -255,6 +309,19 @@ export type Solana = {
           ],
           "writable": true,
           "address": "claim.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "claim"
+          ]
         }
       ],
       "args": []
@@ -283,6 +350,19 @@ export type Solana = {
           ],
           "writable": true,
           "address": "commitment.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "commitment"
+          ]
         }
       ],
       "args": []
@@ -314,6 +394,13 @@ export type Solana = {
           ],
           "writable": true,
           "address": "epoch.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": []
@@ -340,6 +427,19 @@ export type Solana = {
           "writable": true,
           "signer": true,
           "address": "verification.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "verification"
+          ]
         }
       ],
       "args": []
@@ -405,6 +505,13 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": []
@@ -643,6 +750,13 @@ export type Solana = {
         {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": [
@@ -851,6 +965,19 @@ export type Solana = {
         {
           "name": "verification",
           "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "verification"
+          ]
         }
       ],
       "args": [
@@ -1060,6 +1187,10 @@ export type Solana = {
     {
       "code": 6016,
       "name": "tokenConservation"
+    },
+    {
+      "code": 6017,
+      "name": "epochAdvanceRequired"
     }
   ],
   "types": [
@@ -1233,6 +1364,10 @@ export type Solana = {
       "type": {
         "kind": "struct",
         "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
           {
             "name": "epoch",
             "type": "pubkey"

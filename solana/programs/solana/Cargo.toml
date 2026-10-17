@@ -30,6 +30,8 @@ solana-keccak-hasher = "=3.1.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+# Preserve actual JSON-RPC transaction error shapes in the SVM transport, not Debug strings.
+solana-transaction-error = { version = "=3.4.0", features = ["serde"] }
 base64 = "=0.22.1"
 solana-clock = "=4.0.0"
 solana-slot-hashes = { version = "=3.2.0", features = ["wincode"] }

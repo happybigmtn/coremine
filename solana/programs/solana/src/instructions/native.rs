@@ -312,6 +312,10 @@ pub fn record_commitment(
     context: &mut Context<RecordCommitmentAccountConstraints>,
     value: [u8; 32],
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     let epoch_address = *context.accounts.epoch.address();
     let epoch = &mut context.accounts.epoch;
     require!(
@@ -330,6 +334,7 @@ pub fn record_commitment(
         );
         return Ok(());
     }
+    commitment.currency = *context.accounts.currency.address();
     commitment.epoch = epoch_address;
     commitment.value = value;
     commitment.registered = 1;
@@ -377,6 +382,9 @@ pub struct RecordCommitmentAccountConstraints {
     #[account(init_if_needed,payer=payer,seeds=[b"native-commit",epoch.address().as_ref(),&value],bump)]
     pub commitment: Account<NativeCommitment>,
     pub system_program: Program<System>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }
 
 pub fn native_transcript(
@@ -488,6 +496,10 @@ pub fn begin_native_proof(
     recipient: Address,
     hint: u16,
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     require!(
         context.accounts.epoch.currency == *context.accounts.currency.address(),
         MiningError::WrongDomain
@@ -512,6 +524,10 @@ pub fn write_native_proof(
     context: &mut Context<WriteNativeProofAccountConstraints>,
     chunk: Vec<u8>,
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     let state = &mut context.accounts.verification;
     require!(now()? < state.expires, MiningError::WrongWindow);
     require!(
@@ -534,6 +550,10 @@ pub fn advance_native_proof(
     context: &mut Context<AdvanceNativeProofAccountConstraints>,
     expected_sequence: u64,
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     proof_window(&context.accounts.epoch)?;
     let currency_address = *context.accounts.currency.address();
     let epoch_address = *context.accounts.epoch.address();
@@ -564,6 +584,10 @@ pub fn advance_native_proof(
     Ok(())
 }
 pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstraints>) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     let currency_address = *context.accounts.currency.address();
     let epoch_address = *context.accounts.epoch.address();
     proof_window(&context.accounts.epoch)?;
@@ -656,6 +680,10 @@ fn mined_ceiling(currency: &NativeCurrency, time: u64) -> Result<u64> {
 pub fn collect_native_claim(
     context: &mut Context<CollectNativeClaimAccountConstraints>,
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     let currency = &mut context.accounts.currency;
     let epoch = &mut context.accounts.epoch;
     let claim = &mut context.accounts.claim;
@@ -742,6 +770,9 @@ pub struct BeginNativeProofAccountConstraints {
     #[account(init,payer=payer,seeds=[b"native-proof",currency.address().as_ref(),epoch.address().as_ref(),payer.address().as_ref(),&transcript],bump)]
     pub verification: Account<NativeVerification>,
     pub system_program: Program<System>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }
 #[derive(Accounts)]
 pub struct WriteNativeProofAccountConstraints {
@@ -749,6 +780,11 @@ pub struct WriteNativeProofAccountConstraints {
     pub authority: Signer,
     #[account(mut,seeds=[b"native-proof",verification.currency.as_ref(),verification.epoch.as_ref(),verification.core.authority.as_ref(),&verification.core.transcript],bump=verification.bump)]
     pub verification: Account<NativeVerification>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
+    #[account(address=verification.currency)]
+    pub currency: Account<NativeCurrency>,
 }
 #[derive(Accounts)]
 pub struct AdvanceNativeProofAccountConstraints {
@@ -757,6 +793,9 @@ pub struct AdvanceNativeProofAccountConstraints {
     pub epoch: Account<NativeEpoch>,
     #[account(mut,seeds=[b"native-proof",currency.address().as_ref(),epoch.address().as_ref(),verification.core.authority.as_ref(),&verification.core.transcript],bump=verification.bump)]
     pub verification: Account<NativeVerification>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }
 #[derive(Accounts)]
 pub struct AdmitNativeProofAccountConstraints {
@@ -772,6 +811,9 @@ pub struct AdmitNativeProofAccountConstraints {
     #[account(init_if_needed,payer=payer,seeds=[b"native-claim",epoch.address().as_ref(),verification.recipient.as_ref()],bump)]
     pub claim: Account<NativeClaim>,
     pub system_program: Program<System>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }
 #[derive(Accounts)]
 pub struct CollectNativeClaimAccountConstraints {
@@ -795,17 +837,26 @@ pub struct CollectNativeClaimAccountConstraints {
     pub token_program: Interface<'static, TokenInterface>,
     pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }
 
-pub fn close_native_proof(
-    _context: &mut Context<CloseNativeProofAccountConstraints>,
-) -> Result<()> {
+pub fn close_native_proof(context: &mut Context<CloseNativeProofAccountConstraints>) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     // The single refund Signer slot is the fixed original payer. This permits
     // owner cancellation/recovery without aliasing signer and refund wrappers.
     Ok(())
 }
 
 pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstraints>) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     require!(
         context.accounts.claim.admitted == 1
             && context.accounts.claim.collected == 1
@@ -817,6 +868,10 @@ pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstrain
 pub fn close_native_commitment(
     context: &mut Context<CloseNativeCommitmentAccountConstraints>,
 ) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     require!(
         context.accounts.commitment.registered == 1
             && now()? >= context.accounts.commitment.expires,
@@ -825,6 +880,10 @@ pub fn close_native_commitment(
     Ok(())
 }
 pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstraints>) -> Result<()> {
+    super::advance::require_advance(
+        context.accounts.currency.address(),
+        &context.accounts.instructions,
+    )?;
     let epoch = &context.accounts.epoch;
     let currency = &context.accounts.currency;
     require!(
@@ -843,6 +902,11 @@ pub struct CloseNativeProofAccountConstraints {
     pub verification: Account<NativeVerification>,
     #[account(mut,address=verification.rent_recipient)]
     pub refund: Signer,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
+    #[account(address=verification.currency)]
+    pub currency: Account<NativeCurrency>,
 }
 
 #[derive(Accounts)]
@@ -852,6 +916,11 @@ pub struct CloseNativeClaimAccountConstraints {
     /// CHECK: fixed original rent recipient; this account receives lamports only.
     #[account(mut,address=claim.rent_recipient)]
     pub refund: UncheckedAccount,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
+    #[account(address=claim.currency)]
+    pub currency: Account<NativeCurrency>,
 }
 #[derive(Accounts)]
 pub struct CloseNativeCommitmentAccountConstraints {
@@ -860,6 +929,11 @@ pub struct CloseNativeCommitmentAccountConstraints {
     /// CHECK: fixed original rent recipient; this account receives lamports only.
     #[account(mut,address=commitment.rent_recipient)]
     pub refund: UncheckedAccount,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
+    #[account(address=commitment.currency)]
+    pub currency: Account<NativeCurrency>,
 }
 #[derive(Accounts)]
 pub struct CloseNativeEpochAccountConstraints {
@@ -869,4 +943,7 @@ pub struct CloseNativeEpochAccountConstraints {
     /// CHECK: fixed original rent recipient; this account receives lamports only.
     #[account(mut,address=epoch.rent_recipient)]
     pub refund: UncheckedAccount,
+    /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
+    #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
+    pub instructions: UncheckedAccount,
 }

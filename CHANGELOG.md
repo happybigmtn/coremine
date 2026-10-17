@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require authenticated atomic advancement on all existing native proof/economic/rent actions; retain unsigned simulation, exact-wire recovery and readonly no-op scheduling.
+
 - Preserve mining-only source history from PRRP and the original extraction failures.
 - Build the token/mine and their original contract tests independently of exchange contracts.
 - Keep the reference command focused on mining, tip and emission vectors.

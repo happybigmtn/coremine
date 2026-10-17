@@ -24,3 +24,6 @@ solana/.anchor/
 solana/node_modules/
 
 build/
+
+# Adversarial CPI fixture build outputs are local test artifacts.
+solana/test-programs/*/target/

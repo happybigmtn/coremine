@@ -23,6 +23,35 @@ import type { CheckpointStore, JourneyCheckpoint } from "./checkpoint.js";
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
 export type SubmissionResult = "finalized" | "pending" | "expired";
 /** A single durable pending transaction is reconciled before a replacement is signed. */
+export class SimulationRefused extends Error {
+  constructor(
+    action: string,
+    readonly rpcError: unknown,
+    logs: unknown,
+  ) {
+    super(
+      `Simulation refused ${action}: ${JSON.stringify({ err: rpcError, logs }, (_, value: unknown) => (typeof value === "bigint" ? value.toString() : value))}`,
+    );
+  }
+  instructionCustomError(index: number, code: number): boolean {
+    if (
+      !this.rpcError ||
+      typeof this.rpcError !== "object" ||
+      !("InstructionError" in this.rpcError)
+    )
+      return false;
+    const failure = this.rpcError.InstructionError;
+    return (
+      Array.isArray(failure) &&
+      (failure[0] === index || failure[0] === BigInt(index)) &&
+      failure[1] !== null &&
+      typeof failure[1] === "object" &&
+      "Custom" in failure[1] &&
+      (failure[1].Custom === code || failure[1].Custom === BigInt(code))
+    );
+  }
+}
+
 export class DurableTransactions {
   constructor(
     readonly rpc: NativeRpc,
@@ -104,6 +133,7 @@ export class DurableTransactions {
   async submit(
     action: string,
     instruction: Instruction,
+    prefix?: Instruction,
   ): Promise<SubmissionResult> {
     if (this.state.pending) return this.reconcile();
     const blockhash = (
@@ -114,9 +144,11 @@ export class DurableTransactions {
         })
         .send()
     ).value;
+    const instructions = prefix ? [prefix, instruction] : [instruction];
     const writable = [
       this.signer.address,
-      ...(instruction.accounts ?? [])
+      ...instructions
+        .flatMap((entry) => entry.accounts ?? [])
         .filter(
           (account) =>
             account.role === AccountRole.WRITABLE ||
@@ -140,7 +172,7 @@ export class DurableTransactions {
         [
           getSetComputeUnitLimitInstruction({ units: limit }),
           getSetComputeUnitPriceInstruction({ microLamports: priority }),
-          instruction,
+          ...instructions,
         ],
         setTransactionMessageLifetimeUsingBlockhash(
           blockhash,
@@ -162,8 +194,10 @@ export class DurableTransactions {
       })
       .send();
     if (simulation.value.err || simulation.value.unitsConsumed === undefined)
-      throw new Error(
-        `Simulation refused ${action}: ${JSON.stringify({ err: simulation.value.err, logs: simulation.value.logs }, (_, value: unknown) => (typeof value === "bigint" ? value.toString() : value))}`,
+      throw new SimulationRefused(
+        action,
+        simulation.value.err,
+        simulation.value.logs,
       );
     const measured = Number(simulation.value.unitsConsumed);
     const limit = Math.ceil(measured * 1.1);

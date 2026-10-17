@@ -1,6 +1,7 @@
 # Native Solana currency slice
 
-This local implementation uses Anchor `2.0.0-rc.2` and the Classic Token Program.
+This local implementation uses Anchor `2.0.0-rc.2` with either the Classic Token
+Program or Token Extensions Program.
 It creates a mint whose authority is an immutable currency PDA, registers mining
 commitments, verifies the complete RSA2048 equation and all 64 primality witnesses,
 counts admitted claims, and mints each claim's share after the proof window ends.
@@ -60,6 +61,7 @@ From the repository root, with the pinned Rust/SBF toolchains installed:
 ```
 uv sync --frozen
 cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy
+cargo build-sbf --arch v2 --manifest-path solana/test-programs/advance-proxy/Cargo.toml --sbf-out-dir solana/target/deploy
 cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle -- --nocapture
 cargo +1.97.1 test --manifest-path solana/Cargo.toml --test verifier_cost --test loader_acceptance -- --nocapture
 ```
@@ -156,3 +158,7 @@ still exists. Both pass against the unchanged program ELF. Expired admission
 returns `WrongWindow` and rolls back the recreated claim account; minted supply
 remains unchanged. Their exact test hash and receipts are recorded in
 [additional-controls.json](../evidence/solana/native-slice/additional-controls.json).
+
+The adversarial CPI fixture is built only for the local bypass controls, never as
+a native currency deployment artifact. See the [advancement acceptance map](native-advance-acceptance.md)
+for mandatory transaction composition, rejected CPI paths and remaining criteria.

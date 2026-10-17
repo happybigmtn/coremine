@@ -32,6 +32,11 @@ pub mod solana {
     pub fn advance_epoch(context: &mut Context<AdvanceEpochAccountConstraints>) -> Result<()> {
         instructions::advance::advance_epoch(context)
     }
+    pub fn check_epoch_advance(
+        context: &mut Context<CheckEpochAdvanceAccountConstraints>,
+    ) -> Result<()> {
+        instructions::advance::check_epoch_advance(context)
+    }
     pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> {
         instructions::native::fix_seed(context)
     }
@@ -249,4 +254,5 @@ pub enum MiningError {
     IntegerOverflow,
     ClockOutOfRange,
     TokenConservation,
+    EpochAdvanceRequired,
 }
