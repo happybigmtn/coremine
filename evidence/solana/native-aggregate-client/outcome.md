@@ -42,7 +42,7 @@ Python suite is reused by those exact72 inputs, not rerun or claimed anew.
   All1716 payer and writable-account rent equations reconcile, total8620000
   lamports in fees. Exact per-journey CU/packet/account measurements and raw
   receipts are in resources.json and compressed original stdout. Largest signed
-  packet in this composed fixture is836 bytes; maximum observed instruction
+  packet in this composed fixture is836 bytes; maximum observed transaction
   compute is1242774 CU. These include setup/closures and are not throughput rates.
 - Token supply, mined/gate counters, recipient/payee balances and single completed
   actions remain asserted in the actual client/program path. No assertion was
