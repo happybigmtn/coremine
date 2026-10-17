@@ -112,7 +112,7 @@ local passing tests and private publication do not grant public deployment.
 | --- | --- | --- |
 | Native EVM kit, two independent currencies | Published; native restart/lifecycle tests pass | Preserve compatibility when PRRP later pins Coremine |
 | Native32 proof/claim/token/rent path | Local full-predicate lifecycle/client pass; client recovery axes clear at e459eae | Complete the residual native semantics below and qualify actual windows |
-| Automatic advance on state-changing actions | Missing | Port one-step advance and single-item rollback behavior; actual SVM assertions |
+| Automatic advance on state-changing actions | Standalone one-step instruction passes local SVM; action integration missing | Bind every required native action to advancement and verify bypass/atomic rollback, client resume and actual costs |
 | Repeated seed fix | Idempotent source implementation; affected qualification pending | Genuine SVM repetition before/after a later epoch must preserve seed/count/era plus independent affected reviews |
 | Early void after starting-slot hash expiry | Actual retained-history source check; affected qualification pending | Genuine SlotHashes expiry must permit immediate next epoch without counting void; missing/zero hash controls and independent reviews |
 | Classic and Token Extensions compatibility | Created mints pass both program/Kit paths; affected axes clear at 19c83df | Preserve compatibility and conservation through subsequent native changes |

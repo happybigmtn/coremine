@@ -20,3 +20,4 @@
 - Persist finalized read fences across restart and expiry so lagging RPC state cannot select a duplicate proof upload.
 - Use native token interfaces for both token programs with checked mint/balance conservation and wrong-program rollback controls.
 - Keep native seed fixing idempotent and allow early void only after genuine starting-hash retention expiry.
+- Add a standalone one-step native epoch advancement instruction with typed self-CPI and nonblocking hash-unavailability events.

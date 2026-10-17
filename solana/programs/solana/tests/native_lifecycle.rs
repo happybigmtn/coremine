@@ -216,6 +216,10 @@ fn send(
             solana::instruction::StartEpoch::DISCRIMINATOR,
             "start_epoch",
         ),
+        (
+            solana::instruction::AdvanceEpoch::DISCRIMINATOR,
+            "advance_epoch",
+        ),
         (solana::instruction::FixSeed::DISCRIMINATOR, "fix_seed"),
         (
             solana::instruction::RecordCommitment::DISCRIMINATOR,
@@ -1326,6 +1330,153 @@ fn native_epoch_large_slot_gap_without_retention_expiry_cannot_void_early() {
     assert_eq!(
         state::<solana::NativeEpoch>(&svm, second).start_time,
         original.commit_deadline
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        0
+    );
+}
+
+fn advance_epoch_instruction(
+    payer: &Keypair,
+    currency: Address,
+    latest: Option<Address>,
+    next_number: u64,
+    last_seeded: Option<Address>,
+) -> Instruction {
+    ix(
+        solana::instruction::AdvanceEpoch {},
+        solana::accounts::AdvanceEpochAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            latest_epoch: latest,
+            next_epoch: epoch_address(currency, next_number),
+            last_seeded_epoch: if last_seeded == latest {
+                None
+            } else {
+                last_seeded
+            },
+            slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+            system_program: System::id(),
+        },
+    )
+}
+#[test]
+fn native_advance_performs_one_step_and_reuses_seeded_epoch_snapshot() {
+    let (mut svm, payer, currency) = epoch_fixture([61; 32]);
+    let first = epoch_address(currency, 1);
+    let second = epoch_address(currency, 2);
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, None, 1, None),
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+        1
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        0
+    );
+    assert_eq!(state::<solana::NativeEpoch>(&svm, first).seed, [0; 32]);
+    let currency_before = svm.get_account(&currency).unwrap().data;
+    let first_before = svm.get_account(&first).unwrap().data;
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, None),
+    );
+    assert_eq!(svm.get_account(&currency).unwrap().data, currency_before);
+    assert_eq!(svm.get_account(&first).unwrap().data, first_before);
+    assert!(svm.get_account(&second).is_none());
+    time(&mut svm, 101, 11);
+    svm.set_sysvar(&SlotHashes::new(&[(10, [19u8; 32].into())]));
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, None),
+    );
+    let fixed: solana::NativeEpoch = state(&svm, first);
+    assert_ne!(fixed.seed, [0; 32]);
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        1
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+        1
+    );
+    assert!(svm.get_account(&second).is_none());
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, Some(first)),
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        1
+    );
+    assert!(svm.get_account(&second).is_none());
+    time(&mut svm, fixed.commit_deadline as i64, 12);
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, Some(first)),
+    );
+    let next: solana::NativeEpoch = state(&svm, second);
+    assert_eq!(next.seed, [0; 32]);
+    assert_eq!(next.previous_seed, fixed.seed);
+    assert_eq!(next.previous_digest, fixed.digest);
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+        2
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).seeded_count,
+        1
+    );
+}
+#[test]
+fn native_advance_skips_unusable_hash_and_replaces_only_genuinely_void_epoch() {
+    let (mut svm, payer, currency) = epoch_fixture([62; 32]);
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, None, 1, None),
+    );
+    let first = epoch_address(currency, 1);
+    time(&mut svm, 101, 11);
+    svm.set_sysvar(&SlotHashes::new(&[(10, [0u8; 32].into())]));
+    let before = svm.get_account(&currency).unwrap().data;
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, None),
+    );
+    assert_eq!(svm.get_account(&currency).unwrap().data, before);
+    assert!(svm.get_account(&epoch_address(currency, 2)).is_none());
+    time(&mut svm, 102, 600);
+    let history = (11..=522)
+        .map(|slot| (slot, [19u8; 32].into()))
+        .collect::<Vec<_>>();
+    svm.set_sysvar(&SlotHashes::new(&history));
+    send(
+        &mut svm,
+        &payer,
+        None,
+        advance_epoch_instruction(&payer, currency, Some(first), 2, None),
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+        2
     );
     assert_eq!(
         state::<solana::NativeCurrency>(&svm, currency).seeded_count,

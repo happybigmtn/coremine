@@ -56,6 +56,61 @@ export type Solana = {
       "args": []
     },
     {
+      "name": "advanceEpoch",
+      "discriminator": [
+        93,
+        138,
+        234,
+        218,
+        241,
+        230,
+        132,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "latestEpoch",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "nextEpoch",
+          "docs": [
+            "CHECK: the delegated start handler validates the next epoch PDA before initialization."
+          ],
+          "writable": true
+        },
+        {
+          "name": "lastSeededEpoch",
+          "docs": [
+            "Omit when it equals latest_epoch: its existing typed handle is reused."
+          ],
+          "optional": true
+        },
+        {
+          "name": "slotHashes",
+          "docs": [
+            "CHECK: only the canonical retained block hashes are accepted."
+          ],
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "advanceNativeProof",
       "discriminator": [
         45,
@@ -922,6 +977,21 @@ export type Solana = {
       ]
     }
   ],
+  "events": [
+    {
+      "name": "nativeAdvanceSkipped",
+      "discriminator": [
+        41,
+        4,
+        51,
+        203,
+        176,
+        102,
+        208,
+        208
+      ]
+    }
+  ],
   "errors": [
     {
       "code": 6000,
@@ -1074,6 +1144,29 @@ export type Solana = {
           {
             "name": "airdropCeiling",
             "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeAdvanceSkipped",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "reason",
+            "docs": [
+              "1: missing/zero starting hash; 2: unreadable/malformed retained history."
+            ],
+            "type": "u8"
           }
         ]
       }

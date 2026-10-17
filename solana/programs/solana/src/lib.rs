@@ -4,6 +4,7 @@ pub mod instructions;
 mod modexp_probe;
 pub mod software;
 pub mod state;
+pub use instructions::advance::*;
 pub use instructions::native::*;
 pub use state::native::*;
 
@@ -27,6 +28,9 @@ pub mod solana {
         number: u64,
     ) -> Result<()> {
         instructions::native::start_epoch(context, number)
+    }
+    pub fn advance_epoch(context: &mut Context<AdvanceEpochAccountConstraints>) -> Result<()> {
+        instructions::advance::advance_epoch(context)
     }
     pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> {
         instructions::native::fix_seed(context)

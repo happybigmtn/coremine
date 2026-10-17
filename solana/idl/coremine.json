@@ -50,6 +50,61 @@
       "args": []
     },
     {
+      "name": "advance_epoch",
+      "discriminator": [
+        93,
+        138,
+        234,
+        218,
+        241,
+        230,
+        132,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "latest_epoch",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "next_epoch",
+          "docs": [
+            "CHECK: the delegated start handler validates the next epoch PDA before initialization."
+          ],
+          "writable": true
+        },
+        {
+          "name": "last_seeded_epoch",
+          "docs": [
+            "Omit when it equals latest_epoch: its existing typed handle is reused."
+          ],
+          "optional": true
+        },
+        {
+          "name": "slot_hashes",
+          "docs": [
+            "CHECK: only the canonical retained block hashes are accepted."
+          ],
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "advance_native_proof",
       "discriminator": [
         45,
@@ -916,6 +971,21 @@
       ]
     }
   ],
+  "events": [
+    {
+      "name": "NativeAdvanceSkipped",
+      "discriminator": [
+        41,
+        4,
+        51,
+        203,
+        176,
+        102,
+        208,
+        208
+      ]
+    }
+  ],
   "errors": [
     {
       "code": 6000,
@@ -1068,6 +1138,29 @@
           {
             "name": "airdrop_ceiling",
             "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeAdvanceSkipped",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "reason",
+            "docs": [
+              "1: missing/zero starting hash; 2: unreadable/malformed retained history."
+            ],
+            "type": "u8"
           }
         ]
       }

@@ -58,6 +58,9 @@ and verifies the exact supply and recipient balance increases after the mint CPI
 Native seed fixing is idempotent, including seeded older epochs. Unseeded epochs
 can be replaced early when the canonical retained block history has expired their
 starting hash; elapsed slots alone do not establish that condition.
+The standalone native `advance_epoch` instruction chooses one start/seed step and
+delegates to those same handlers. Integration with the other state-changing
+instructions remains tracked in the native acceptance matrix.
 
 The [native Solana client guide](docs/native-solana-client.md) documents the
 checkpointed GMP/Kit client, actual process-crash recovery test and remaining
