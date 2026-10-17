@@ -427,3 +427,76 @@ fn independent_token_exact_u64_lifetime_limit_does_not_wrap_or_reopen_after_burn
         );
     }
 }
+
+#[test]
+fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda() {
+    let mut svm = LiteSVM::new();
+    let payer = Keypair::new();
+    let currency = Keypair::new();
+    let mint = Keypair::new();
+    svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        gate::id(),
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
+    time(&mut svm, 80);
+    // Mine itself is not installed or invoked. System program ownership alone
+    // does not make this externally signable account a Mine-controlled PDA.
+    let create = solana_system_interface::instruction::create_account(
+        &payer.pubkey(),
+        &currency.pubkey(),
+        svm.minimum_balance_for_rent_exemption(16),
+        16,
+        &solana::id(),
+    );
+    let create = build_transaction(&mut svm, &payer, Some(&currency), create);
+    svm.send_transaction(create).unwrap();
+    assert_eq!(
+        svm.get_account(&currency.pubkey()).unwrap().owner,
+        solana::id()
+    );
+    assert!(currency.pubkey().is_on_curve());
+    let supply =
+        Address::find_program_address(&[b"native-supply", currency.pubkey().as_ref()], &gate::id())
+            .0;
+    let initialize = instruction(
+        gate::id(),
+        gate::instruction::InitializeSupply {
+            schedule: schedule(),
+        },
+        gate::accounts::InitializeSupplyAccountConstraints {
+            payer: payer.pubkey(),
+            currency: currency.pubkey(),
+            supply,
+            mint: mint.pubkey(),
+            token_program: anchor_spl::token::Token::id(),
+            system_program: System::id(),
+        },
+    );
+    svm.expire_blockhash();
+    let message = Message::new_with_blockhash(
+        &[initialize],
+        Some(&payer.pubkey()),
+        &svm.latest_blockhash(),
+    );
+    let signed = VersionedTransaction::try_new(
+        VersionedMessage::Legacy(message),
+        &[&payer, &currency, &mint],
+    )
+    .unwrap();
+    let result = svm.send_transaction(signed);
+    println!(
+        "{}",
+        json!({"external_mine_owned_signer_probe":{"gate_initialized_without_mine_execution":result.is_ok(),"supply_created":svm.get_account(&supply).is_some(),"mint_created":svm.get_account(&mint.pubkey()).is_some()}})
+    );
+    let failure = result.expect_err(
+        "Externally signable Mine-owned account must not be admitted as canonical Mine currency",
+    );
+    assert!(
+        format!("{:?}", failure.err).contains("Custom(2006)"),
+        "{failure:?}"
+    );
+    assert!(svm.get_account(&supply).is_none());
+    assert!(svm.get_account(&mint.pubkey()).is_none());
+}

@@ -32,6 +32,8 @@ solana-keccak-hasher = "=3.1.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+# Genuine System-created on-curve accounts exercise the caller authentication boundary.
+solana-system-interface = { version = "=3.3.0", features = ["wincode"] }
 # A deliberately broken mine in a separate SVM bank tests token-side defenses.
 coremine-faulty-mine = { path = "../../test-programs/faulty-mine", features = ["cpi"] }
 # Preserve actual JSON-RPC transaction error shapes in the SVM transport, not Debug strings.
