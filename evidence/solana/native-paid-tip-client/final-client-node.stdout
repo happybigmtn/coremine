@@ -1,0 +1,37 @@
+✔ airdrop checkpoints refuse mining formats, changed bindings and malformed pending/fences (1.606842ms)
+✔ typed airdrop and original mining files preserve independent formats and the shared local lease (17.045253ms)
+✔ native airdrop leaf binds all deployment units and full32-byte identities (10.006272ms)
+✔ airdrop integers never silently round or convert deployment decimals (0.373935ms)
+✔ depth32 source checkpoint resumes exact ordered context and rejects altered cursors (38.160172ms)
+✔ recipient ATA metadata stays readonly for PDA and executable beneficiaries (15.119512ms)
+✔ checkpoint survives reload with private modes and rejects another binding (19.102005ms)
+✔ checkpoint refuses a symlink without reading or altering its target (4.399027ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.400298ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (13.674679ms)
+✔ independent journeys do not contend on one process-global lock (6.694738ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (11.330589ms)
+✔ C child retains the actual journey lease after parent SIGKILL (4956.310003ms)
+{"pda_client_signed_packet":{"bytes":644,"openRoute":true,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+{"pda_client_signed_packet":{"bytes":708,"openRoute":false,"signatures":1}}
+✔ PDA handoff actual generated wire forms bounded sponsor-only signed packets (42.70311ms)
+✔ tip domains and explicit native-zero payee cannot alias open routing (6.755044ms)
+✔ actual generated admission and detached consent serialize signed bounded packets (23.027999ms)
+✔ collection builders keep atomic ATA preparation before adjacent epoch prefix (4.968032ms)
+✔ simulation refusal preserves its original error and returned program logs (22.36567ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (5.856798ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (12.113646ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (5.30313ms)
+✔ finalized read fences never regress on older receipts or expiry banks (8.257613ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (5.900471ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.297249ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (7.243053ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5091.840973

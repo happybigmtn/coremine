@@ -1,0 +1,952 @@
+{
+  "actual_mining_transactions": 628,
+  "actual_mining_fees": 3160000,
+  "journeys": [
+    {
+      "payer": "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+      "paid": true,
+      "detached": true,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 105,
+      "fees": 530000,
+      "compute_units": 87014725,
+      "peak_compute_units": 1242027,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9984199520,
+      "other_lamports_delta": 15270480,
+      "stage_rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zoXRLALf6UC78UDBjss2bbehDbSMf3LSRN7opvUNNgf",
+              "after": 1503680,
+              "before": 0
+            },
+            {
+              "address": "5WvVhXF8MhWTYhmcUXhmKNnB7TW8APm6TwBNHLbHr5Bd",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr",
+              "after": 1828800,
+              "before": 0
+            }
+          ],
+          "compute_units": 21038,
+          "detached": true,
+          "fee_lamports": 10000,
+          "index": 100,
+          "instruction_count": 5,
+          "loaded_account_bytes": 560252,
+          "other_lamports_delta": 3332480,
+          "packet_bytes": 796,
+          "paid_client": true,
+          "payer": "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+          "payer_after": 9972256040,
+          "payer_before": 9975598520,
+          "stage": "admit_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+            "2zoXRLALf6UC78UDBjss2bbehDbSMf3LSRN7opvUNNgf",
+            "5WvVhXF8MhWTYhmcUXhmKNnB7TW8APm6TwBNHLbHr5Bd",
+            "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zoXRLALf6UC78UDBjss2bbehDbSMf3LSRN7opvUNNgf",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "5WvVhXF8MhWTYhmcUXhmKNnB7TW8APm6TwBNHLbHr5Bd",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "61YbCGCgMasF3NRN4mEWJv4oh1v6G4i36D3rpod5JshF",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "7pD7XwGGWhrC1zz42BQrR5paDtB9r48TcvG4vCeb1mVM",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr",
+              "after": 1828800,
+              "before": 1828800
+            },
+            {
+              "address": "AvmnR188r25rYXxutz932X1pGCaoLv1MCoszW1gnvBAR",
+              "after": 1513840,
+              "before": 0
+            },
+            {
+              "address": "AX87RZZ2FqKQx7CeDZ6EXPfGpToukEGCeCdkA9KgGk8V",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "BXMgNZRQozG9xHz5Djr5uD33Ed5izJZn4jgvWiHL9h2Z",
+              "after": 1513840,
+              "before": 0
+            },
+            {
+              "address": "ByBoXB2cK7Jf8qaCCva7AjAC39e7hwMqqv5smu6hMFpt",
+              "after": 1341120,
+              "before": 1341120
+            },
+            {
+              "address": "FTgHyZHoxcncG5cHVds4ff1XHp56koqQycnWVmgjjUqZ",
+              "after": 1066800,
+              "before": 1066800
+            }
+          ],
+          "compute_units": 90511,
+          "detached": true,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 6,
+          "loaded_account_bytes": 1407208,
+          "other_lamports_delta": 5059680,
+          "packet_bytes": 826,
+          "paid_client": true,
+          "payer": "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+          "payer_after": 9967191360,
+          "payer_before": 9972256040,
+          "stage": "collect_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+            "2zoXRLALf6UC78UDBjss2bbehDbSMf3LSRN7opvUNNgf",
+            "5WvVhXF8MhWTYhmcUXhmKNnB7TW8APm6TwBNHLbHr5Bd",
+            "61YbCGCgMasF3NRN4mEWJv4oh1v6G4i36D3rpod5JshF",
+            "7pD7XwGGWhrC1zz42BQrR5paDtB9r48TcvG4vCeb1mVM",
+            "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr",
+            "AvmnR188r25rYXxutz932X1pGCaoLv1MCoszW1gnvBAR",
+            "AX87RZZ2FqKQx7CeDZ6EXPfGpToukEGCeCdkA9KgGk8V",
+            "BXMgNZRQozG9xHz5Djr5uD33Ed5izJZn4jgvWiHL9h2Z",
+            "ByBoXB2cK7Jf8qaCCva7AjAC39e7hwMqqv5smu6hMFpt",
+            "FTgHyZHoxcncG5cHVds4ff1XHp56koqQycnWVmgjjUqZ"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr",
+              "after": 0,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 6755,
+          "detached": true,
+          "fee_lamports": 5000,
+          "index": 103,
+          "instruction_count": 4,
+          "loaded_account_bytes": 557495,
+          "other_lamports_delta": -1828800,
+          "packet_bytes": 409,
+          "paid_client": true,
+          "payer": "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+          "payer_after": 9981242800,
+          "payer_before": 9979419000,
+          "stage": "close_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "47Upb1XXsjr56DibARWcK1NVejWhq5tQgHz3PLjipBiX",
+            "8PKwVgb7bxZ92V8R48ce2ptJk2cfZVKzWGffDv3ZDQPr"
+          ]
+        }
+      ]
+    },
+    {
+      "payer": "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+      "paid": true,
+      "detached": false,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 105,
+      "fees": 530000,
+      "compute_units": 86898986,
+      "peak_compute_units": 1183877,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9984199520,
+      "other_lamports_delta": 15270480,
+      "stage_rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "51KwbAVL853rXpNx4PW3FW2fJDPDsDEjgny5uuMXpFVj",
+              "after": 1503680,
+              "before": 0
+            },
+            {
+              "address": "GfKCRJsFSZLJKQjtvR2j98cDzHHcG2SDJiEF4oacwHDd",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv",
+              "after": 1828800,
+              "before": 0
+            }
+          ],
+          "compute_units": 15470,
+          "detached": false,
+          "fee_lamports": 10000,
+          "index": 100,
+          "instruction_count": 5,
+          "loaded_account_bytes": 560252,
+          "other_lamports_delta": 3332480,
+          "packet_bytes": 796,
+          "paid_client": true,
+          "payer": "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+          "payer_after": 9972256040,
+          "payer_before": 9975598520,
+          "stage": "admit_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+            "51KwbAVL853rXpNx4PW3FW2fJDPDsDEjgny5uuMXpFVj",
+            "GfKCRJsFSZLJKQjtvR2j98cDzHHcG2SDJiEF4oacwHDd",
+            "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "51KwbAVL853rXpNx4PW3FW2fJDPDsDEjgny5uuMXpFVj",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "6P5omi1CbsEhvW3qrs5tURY57YM3HBUCMMPvGqq6E3F1",
+              "after": 1341120,
+              "before": 1341120
+            },
+            {
+              "address": "BWSPXsZxhdV32r4jEcmaSfY89koEHBt51LTrEHTsm6Wk",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "ECes34zzSx5L1ecRHpdABVP89cobmLDfDY62ur1c51am",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "EtVcWC3GzR6fxSWmx4JzLTwu4UzZMYZcEW1p37GRwrZs",
+              "after": 1513840,
+              "before": 0
+            },
+            {
+              "address": "FXeUgfzKVnSkchnLtjRvsx3TyBYfnTjDoYqQtohSZPhG",
+              "after": 1513840,
+              "before": 0
+            },
+            {
+              "address": "GfKCRJsFSZLJKQjtvR2j98cDzHHcG2SDJiEF4oacwHDd",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "HkVGrLJvriniFwyg4M6ijQuUfo59fhsAqhbwot2XqdiA",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv",
+              "after": 1828800,
+              "before": 1828800
+            },
+            {
+              "address": "XPhxrJcJUtoVR3ykKi9zJFdbrPFG7Go6edkhq7fz6Ac",
+              "after": 1066800,
+              "before": 1066800
+            }
+          ],
+          "compute_units": 96076,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 6,
+          "loaded_account_bytes": 1407208,
+          "other_lamports_delta": 5059680,
+          "packet_bytes": 794,
+          "paid_client": true,
+          "payer": "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+          "payer_after": 9967191360,
+          "payer_before": 9972256040,
+          "stage": "collect_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+            "51KwbAVL853rXpNx4PW3FW2fJDPDsDEjgny5uuMXpFVj",
+            "6P5omi1CbsEhvW3qrs5tURY57YM3HBUCMMPvGqq6E3F1",
+            "BWSPXsZxhdV32r4jEcmaSfY89koEHBt51LTrEHTsm6Wk",
+            "ECes34zzSx5L1ecRHpdABVP89cobmLDfDY62ur1c51am",
+            "EtVcWC3GzR6fxSWmx4JzLTwu4UzZMYZcEW1p37GRwrZs",
+            "FXeUgfzKVnSkchnLtjRvsx3TyBYfnTjDoYqQtohSZPhG",
+            "GfKCRJsFSZLJKQjtvR2j98cDzHHcG2SDJiEF4oacwHDd",
+            "HkVGrLJvriniFwyg4M6ijQuUfo59fhsAqhbwot2XqdiA",
+            "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv",
+            "XPhxrJcJUtoVR3ykKi9zJFdbrPFG7Go6edkhq7fz6Ac"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv",
+              "after": 0,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 6755,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 103,
+          "instruction_count": 4,
+          "loaded_account_bytes": 557495,
+          "other_lamports_delta": -1828800,
+          "packet_bytes": 409,
+          "paid_client": true,
+          "payer": "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+          "payer_after": 9981242800,
+          "payer_before": 9979419000,
+          "stage": "close_native_tip",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "4jfkeVN9XNyYJ7ZReuzMm2KiCu9LnNSH2rDyX7XC6Eqq",
+            "Hn38HCeSshW27NiZtu54YTZsahXsz2yZMhoRCtmQSiyv"
+          ]
+        }
+      ]
+    },
+    {
+      "payer": "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+      "paid": true,
+      "detached": false,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 105,
+      "fees": 530000,
+      "compute_units": 85511723,
+      "peak_compute_units": 1124636,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9984250320,
+      "other_lamports_delta": 15219680,
+      "stage_rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2ZUt87yaDK3Hpy7DKV6udZF6kenjngvRVBedM81ZRe84",
+              "after": 1503680,
+              "before": 0
+            },
+            {
+              "address": "FwCvx9JnA2m4Gtm6p73ic9Gku4JuHMLP3GE6FM5quu8A",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh",
+              "after": 1828800,
+              "before": 0
+            }
+          ],
+          "compute_units": 15098,
+          "detached": false,
+          "fee_lamports": 10000,
+          "index": 100,
+          "instruction_count": 5,
+          "loaded_account_bytes": 560252,
+          "other_lamports_delta": 3332480,
+          "packet_bytes": 796,
+          "paid_client": true,
+          "payer": "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+          "payer_after": 9972256040,
+          "payer_before": 9975598520,
+          "stage": "admit_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+            "2ZUt87yaDK3Hpy7DKV6udZF6kenjngvRVBedM81ZRe84",
+            "FwCvx9JnA2m4Gtm6p73ic9Gku4JuHMLP3GE6FM5quu8A",
+            "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2RZP2bFi8yqAxBkdBrWYGyKjXicnT4Y5uRteQkChGcya",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "2ZUt87yaDK3Hpy7DKV6udZF6kenjngvRVBedM81ZRe84",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "3xcva9EgwK64JjbpFbjDQzdBenfv3iMKjwEMVkdnufVP",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "4SFx7WnaNfTfyKnviWBMjCaZDfW3hP9PB8uq5jMshodh",
+              "after": 1488440,
+              "before": 0
+            },
+            {
+              "address": "826NT5w66oPRoaeXPc9kVfwo3gL3RxCQ9CiqXJCEuCef",
+              "after": 1066800,
+              "before": 1066800
+            },
+            {
+              "address": "CBdU3Me53inAmeSQ9f4rUibd9NVCz5KMM7Ri83C28P6R",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "FrkhWHJDDo7AZA7RP66CJZdjNRggN4zJjd6sGows5Ja",
+              "after": 1488440,
+              "before": 0
+            },
+            {
+              "address": "FwCvx9JnA2m4Gtm6p73ic9Gku4JuHMLP3GE6FM5quu8A",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "HezpM95YM2BvcfXJHmztqP9UUQtJTf4by3Km5P4K5176",
+              "after": 1341120,
+              "before": 1341120
+            },
+            {
+              "address": "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh",
+              "after": 1828800,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 103156,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 6,
+          "loaded_account_bytes": 891584,
+          "other_lamports_delta": 5008880,
+          "packet_bytes": 794,
+          "paid_client": true,
+          "payer": "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+          "payer_after": 9967242160,
+          "payer_before": 9972256040,
+          "stage": "collect_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+            "2RZP2bFi8yqAxBkdBrWYGyKjXicnT4Y5uRteQkChGcya",
+            "2ZUt87yaDK3Hpy7DKV6udZF6kenjngvRVBedM81ZRe84",
+            "3xcva9EgwK64JjbpFbjDQzdBenfv3iMKjwEMVkdnufVP",
+            "4SFx7WnaNfTfyKnviWBMjCaZDfW3hP9PB8uq5jMshodh",
+            "826NT5w66oPRoaeXPc9kVfwo3gL3RxCQ9CiqXJCEuCef",
+            "CBdU3Me53inAmeSQ9f4rUibd9NVCz5KMM7Ri83C28P6R",
+            "FrkhWHJDDo7AZA7RP66CJZdjNRggN4zJjd6sGows5Ja",
+            "FwCvx9JnA2m4Gtm6p73ic9Gku4JuHMLP3GE6FM5quu8A",
+            "HezpM95YM2BvcfXJHmztqP9UUQtJTf4by3Km5P4K5176",
+            "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh",
+              "after": 0,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 6755,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 103,
+          "instruction_count": 4,
+          "loaded_account_bytes": 557495,
+          "other_lamports_delta": -1828800,
+          "packet_bytes": 409,
+          "paid_client": true,
+          "payer": "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+          "payer_after": 9981293600,
+          "payer_before": 9979469800,
+          "stage": "close_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "7VbZTAaLiC52FXYxXSpkNtxMBxfcSnEWssugexTdJep2",
+            "HW21eR9i87JmyUMysuBaVAZvfM8wiejoDEkY8MuCd9Zh"
+          ]
+        }
+      ]
+    },
+    {
+      "payer": "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+      "paid": true,
+      "detached": true,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 105,
+      "fees": 530000,
+      "compute_units": 87040410,
+      "peak_compute_units": 1182718,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9984250320,
+      "other_lamports_delta": 15219680,
+      "stage_rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6fhzaPWoqKmbECBiTwQrvuJ2fY7ESQQkSzPzv8qPMazt",
+              "after": 1503680,
+              "before": 0
+            },
+            {
+              "address": "G6EqeGNJxvgGSyhKThzKhHhoFku7Q4bN9WGnfbGeFVYs",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2",
+              "after": 1828800,
+              "before": 0
+            }
+          ],
+          "compute_units": 18366,
+          "detached": true,
+          "fee_lamports": 10000,
+          "index": 100,
+          "instruction_count": 5,
+          "loaded_account_bytes": 560252,
+          "other_lamports_delta": 3332480,
+          "packet_bytes": 796,
+          "paid_client": true,
+          "payer": "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+          "payer_after": 9972256040,
+          "payer_before": 9975598520,
+          "stage": "admit_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+            "6fhzaPWoqKmbECBiTwQrvuJ2fY7ESQQkSzPzv8qPMazt",
+            "G6EqeGNJxvgGSyhKThzKhHhoFku7Q4bN9WGnfbGeFVYs",
+            "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "3dZ6vG9m9PgFmMMkMcP7F1Z9ap6qUSw2wkHahrJNndro",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "4JYxe1mnLQtBQxsEoXjY2sVbC1vuKDPtk7epf4pgGoN4",
+              "after": 1488440,
+              "before": 0
+            },
+            {
+              "address": "6fhzaPWoqKmbECBiTwQrvuJ2fY7ESQQkSzPzv8qPMazt",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "7WNRZ2yusrGSQmvxiVXL4DkDbhMJapc7K78u4HJAcdcu",
+              "after": 1488440,
+              "before": 0
+            },
+            {
+              "address": "8GGYstc6ZKprgsFSG5cjqJxbRXFJjMxLeKwVQu8ow5hj",
+              "after": 1066800,
+              "before": 1066800
+            },
+            {
+              "address": "9fhnfjDh9QNbJnJDq2yKao3eV4UboSxAS2q6y5b3simo",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "ABZxiBSu9JuCYyF7aUiXFz8VM61qJmmBn42SPXC33gKC",
+              "after": 1341120,
+              "before": 1341120
+            },
+            {
+              "address": "B3ofyeZsjtYKYdnX3WiMn6BQnQTEyDAYigSj4HP63tUf",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "G6EqeGNJxvgGSyhKThzKhHhoFku7Q4bN9WGnfbGeFVYs",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2",
+              "after": 1828800,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 79591,
+          "detached": true,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 6,
+          "loaded_account_bytes": 891584,
+          "other_lamports_delta": 5008880,
+          "packet_bytes": 826,
+          "paid_client": true,
+          "payer": "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+          "payer_after": 9967242160,
+          "payer_before": 9972256040,
+          "stage": "collect_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+            "3dZ6vG9m9PgFmMMkMcP7F1Z9ap6qUSw2wkHahrJNndro",
+            "4JYxe1mnLQtBQxsEoXjY2sVbC1vuKDPtk7epf4pgGoN4",
+            "6fhzaPWoqKmbECBiTwQrvuJ2fY7ESQQkSzPzv8qPMazt",
+            "7WNRZ2yusrGSQmvxiVXL4DkDbhMJapc7K78u4HJAcdcu",
+            "8GGYstc6ZKprgsFSG5cjqJxbRXFJjMxLeKwVQu8ow5hj",
+            "9fhnfjDh9QNbJnJDq2yKao3eV4UboSxAS2q6y5b3simo",
+            "ABZxiBSu9JuCYyF7aUiXFz8VM61qJmmBn42SPXC33gKC",
+            "B3ofyeZsjtYKYdnX3WiMn6BQnQTEyDAYigSj4HP63tUf",
+            "G6EqeGNJxvgGSyhKThzKhHhoFku7Q4bN9WGnfbGeFVYs",
+            "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2",
+              "after": 0,
+              "before": 1828800
+            }
+          ],
+          "compute_units": 6755,
+          "detached": true,
+          "fee_lamports": 5000,
+          "index": 103,
+          "instruction_count": 4,
+          "loaded_account_bytes": 557495,
+          "other_lamports_delta": -1828800,
+          "packet_bytes": 409,
+          "paid_client": true,
+          "payer": "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+          "payer_after": 9981293600,
+          "payer_before": 9979469800,
+          "stage": "close_native_tip",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "9QGrGwKq7SXJEHjnFt8exikzdcK24Dyhxiwrj5DBYsEs",
+            "GWbN4FMip2dLZPNLoPMNRGC9JQVgsboDczn2PzbQ7iW2"
+          ]
+        }
+      ]
+    },
+    {
+      "payer": "B5XcBDsRMZ9KrCz7oBLPnZAB5a3NEMkoxt3vUHYSC834",
+      "paid": false,
+      "detached": false,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 104,
+      "fees": 520000,
+      "compute_units": 85725366,
+      "peak_compute_units": 1125017,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9985748760,
+      "other_lamports_delta": 13731240,
+      "stage_rows": []
+    },
+    {
+      "payer": "Er3MRRfxh1dxKsHRika3UoDk1QDtDFJZ8uj1aBHCTv3P",
+      "paid": false,
+      "detached": false,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 104,
+      "fees": 520000,
+      "compute_units": 86461132,
+      "peak_compute_units": 1183457,
+      "max_packet_bytes": 836,
+      "payer_initial": 10000000000,
+      "payer_final": 9985723360,
+      "other_lamports_delta": 13756640,
+      "stage_rows": []
+    }
+  ],
+  "precompute_refusals": [
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 0,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 1,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Detached recipient consent must be an actual64-byte signature"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 2,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 0,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 1,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Detached recipient consent must be an actual64-byte signature"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 3,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 2,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 4,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 0,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 1,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Positive native work requires recipient exact-terms message authorization before computation"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 3,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 5,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 2,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 4,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 6,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 7,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 5,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 3,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 4,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Recipient consent signature is missing"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 8,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 6,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 0,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 9,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 1,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Positive native work requires recipient exact-terms message authorization before computation"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 7,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 10,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 2,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 8,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 9,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 3,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_consent_before_work",
+      "case": 10,
+      "workerStarted": false,
+      "broadcasts": 0,
+      "signatures": 0,
+      "refused": "Invalid recipient consent for exact native domain and terms"
+    },
+    {
+      "kind": "invalid_self_before_work",
+      "case": 4,
+      "workerStarted": false,
+      "transactionSignatures": 0,
+      "broadcasts": 0,
+      "refused": "Recipient consent signature is missing"
+    }
+  ],
+  "limits": [
+    "Owned synthetic-bank snapshots test finality decisions; no public-consensus/latency claim.",
+    "Paid reward5/tip2 demonstrates3+2 only; earlier exact onchain clipping tests carry independently.",
+    "Paid adapter/PDA recovery remains unimplemented; self and genuine supplied Ed25519 covered.",
+    "Every send measures payer debit=fee+netotherwritablelamports, including positive ATA/term rent and refunds."
+  ]
+}
