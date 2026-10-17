@@ -63,6 +63,102 @@ export type Solana = {
       "args": []
     },
     {
+      "name": "admitNativeTip",
+      "discriminator": [
+        27,
+        71,
+        116,
+        254,
+        137,
+        179,
+        249,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "commitment"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tipTerms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipientAuthority",
+          "signer": true,
+          "optional": true,
+          "address": "verification.recipient"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "advanceEpoch",
       "discriminator": [
         93,
@@ -602,6 +698,47 @@ export type Solana = {
       "args": []
     },
     {
+      "name": "closeNativeTip",
+      "discriminator": [
+        14,
+        21,
+        225,
+        62,
+        177,
+        19,
+        12,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "tipTerms",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: exact immutable original payer receives only its rent refund."
+          ],
+          "writable": true,
+          "address": "tip_terms.rent_recipient"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "tipTerms"
+          ]
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "collectNativeClaim",
       "discriminator": [
         219,
@@ -677,6 +814,104 @@ export type Solana = {
           "name": "instructions",
           "docs": [
             "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collectNativeTip",
+      "discriminator": [
+        133,
+        4,
+        135,
+        73,
+        101,
+        12,
+        197,
+        4
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tipTerms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "supply",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "tokenGateProgram"
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "payeeDestination",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "tokenProgram"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
           ],
           "address": "Sysvar1nstructions1111111111111111111111111"
         }
@@ -1377,6 +1612,19 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativeTip",
+      "discriminator": [
+        157,
+        90,
+        193,
+        237,
+        103,
+        79,
+        14,
+        90
+      ]
+    },
+    {
       "name": "nativeVerification",
       "discriminator": [
         187,
@@ -1415,6 +1663,32 @@ export type Solana = {
         102,
         208,
         208
+      ]
+    },
+    {
+      "name": "nativeTipCollected",
+      "discriminator": [
+        246,
+        28,
+        18,
+        35,
+        56,
+        75,
+        210,
+        12
+      ]
+    },
+    {
+      "name": "nativeTipVerified",
+      "discriminator": [
+        173,
+        45,
+        152,
+        49,
+        49,
+        141,
+        218,
+        64
       ]
     }
   ],
@@ -1490,6 +1764,18 @@ export type Solana = {
     {
       "code": 6017,
       "name": "epochAdvanceRequired"
+    },
+    {
+      "code": 6018,
+      "name": "tipAboveMaximum"
+    },
+    {
+      "code": 6019,
+      "name": "tipNotAuthorized"
+    },
+    {
+      "code": 6020,
+      "name": "invalidTipRoute"
     }
   ],
   "types": [
@@ -2172,6 +2458,135 @@ export type Solana = {
                 6
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeTip",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "claim",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "paidTo",
+            "type": "pubkey"
+          },
+          {
+            "name": "rentRecipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "settled",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeTipCollected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipientPaid",
+            "type": "u64"
+          },
+          {
+            "name": "tipPaid",
+            "type": "u64"
+          },
+          {
+            "name": "paidTo",
+            "type": "pubkey"
+          },
+          {
+            "name": "collector",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeTipVerified",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "paidTo",
+            "type": "pubkey"
+          },
+          {
+            "name": "submitter",
+            "type": "pubkey"
           }
         ]
       }

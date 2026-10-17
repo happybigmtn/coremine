@@ -1,0 +1,64 @@
+WARNING: `idl-build` feature of `anchor-spl` is not enabled. This is likely to result in cryptic compile errors.
+
+	To solve, add `anchor-spl/idl-build` to the `idl-build` feature list:
+
+	[features]
+	idl-build = ["anchor-spl/idl-build", ...]
+
+   Compiling byteorder v1.5.0
+   Compiling getrandom v0.1.16
+   Compiling openssl-src v300.6.1+3.6.3
+   Compiling crypto-mac v0.8.0
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling libsecp256k1 v0.7.2
+   Compiling openssl v0.10.81
+   Compiling hmac v0.8.1
+   Compiling hmac-drbg v0.3.0
+   Compiling foreign-types-shared v0.1.1
+   Compiling hash32 v0.3.1
+   Compiling combine v3.8.1
+   Compiling merlin v3.0.0
+   Compiling foreign-types v0.3.2
+   Compiling openssl-macros v0.1.1
+   Compiling rand_core v0.5.1
+   Compiling solana-zk-sdk v4.0.0
+   Compiling signature v1.6.4
+   Compiling ed25519 v1.5.3
+   Compiling rand_chacha v0.2.2
+   Compiling curve25519-dalek v3.2.0
+   Compiling solana-zk-sdk v7.0.1
+   Compiling solana-secp256k1-program v3.0.1
+   Compiling openssl-sys v0.9.117
+   Compiling rand v0.7.3
+   Compiling solana-ed25519-program v3.0.0
+   Compiling ed25519-dalek v1.0.1
+   Compiling spl-pod v0.7.4
+   Compiling spl-token-confidential-transfer-proof-generation v0.5.1
+   Compiling solana-sbpf v0.23.0
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling anchor-spl v2.0.0-rc.2
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/token-gate)
+   Compiling solana-transaction-context v4.3.2
+   Compiling solana-program-runtime v4.3.2
+   Compiling coremine-faulty-mine v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/test-programs/faulty-mine)
+   Compiling solana-syscalls v4.3.2
+   Compiling solana-compute-budget v4.3.2
+   Compiling solana-compute-budget-program v4.3.2
+   Compiling solana-vote-program v4.3.2
+   Compiling solana-system-program v4.3.2
+   Compiling solana-compute-budget-instruction v4.3.2
+   Compiling solana-zk-token-proof-program v4.3.2
+   Compiling solana-zk-elgamal-proof-program v4.3.2
+   Compiling solana-runtime-transaction v4.3.2
+   Compiling solana-bpf-loader-program v4.3.2
+   Compiling solana-builtins v4.3.2
+   Compiling solana-secp256r1-program v3.0.0
+   Compiling agave-precompiles v4.3.2
+   Compiling litesvm v0.18.0
+   Compiling anchor-v2-testing v0.1.0 (https://github.com/otter-sec/anchor?tag=v2.0.0-rc.2#a2066021)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/solana)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 33.47s
+     Running unittests src/lib.rs (/home/r/Projects/coremine-native-tip-route-20261017/solana/target/debug/deps/solana-021d2f2ee945a3cc)

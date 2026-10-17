@@ -1,0 +1,10 @@
+
+> coremine-solana@0.1.0 check
+> tsc --noEmit
+
+client/tip-v1.ts(22,81): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
+client/tip-v1.ts(23,5): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
+client/tip-v1.ts(23,28): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
+client/tip-v1.ts(23,68): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
+client/tip-v1.ts(24,40): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort
+client/tip-v1.ts(29,40): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort

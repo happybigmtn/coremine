@@ -105,3 +105,19 @@ pub struct NativeClaim {
     pub bump: u8,
     pub padding: [u8; 7],
 }
+
+// Additive sidecar; existing NativeClaim/verification/currency layouts are unchanged.
+#[account]
+pub struct NativeTip {
+    pub currency: Address,
+    pub epoch: Address,
+    pub claim: Address,
+    pub recipient: Address,
+    pub paid_to: Address,
+    pub rent_recipient: Address,
+    pub tip: u64,
+    pub expires: u64,
+    pub settled: u64,
+    pub bump: u8,
+    pub padding: [u8; 7],
+}

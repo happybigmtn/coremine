@@ -1,0 +1,35 @@
+✔ tip domains and explicit native-zero payee cannot alias open routing (4.858493ms)
+✖ actual generated admission and detached consent serialize signed bounded packets (7.285569ms)
+✖ collection builders keep atomic ATA preparation before adjacent epoch prefix (2.736459ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.510987
+
+✖ failing tests:
+
+test at tests/tip-v1.test.ts:1:2393
+✖ actual generated admission and detached consent serialize signed bounded packets (7.285569ms)
+  Error: Account `latestEpoch` not provided.
+      at <anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/common.ts:45:15)
+      at Array.forEach (<anonymous>)
+      at validateAccounts (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/common.ts:40:14)
+      at Object.ix (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/namespace/instruction.ts:44:23)
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-tip-route-20261017/solana/tests/tip-v1.test.ts:40:36)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/tip-v1.test.ts:1:4386
+✖ collection builders keep atomic ATA preparation before adjacent epoch prefix (2.736459ms)
+  Error: Account `latestEpoch` not provided.
+      at <anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/common.ts:45:15)
+      at Array.forEach (<anonymous>)
+      at validateAccounts (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/common.ts:40:14)
+      at Object.ix (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/src/program/namespace/instruction.ts:44:23)
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-tip-route-20261017/solana/tests/tip-v1.test.ts:63:48)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

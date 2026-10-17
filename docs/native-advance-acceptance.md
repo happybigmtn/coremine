@@ -58,3 +58,13 @@ tips, airdrop and multi-epoch worker requirements remain open. Local interleavin
 and resource counts do not qualify scheduler throughput, finality latency or the
 immutable 14-second example proof window. Shared currency and public operations
 remain separate requirements and authorization boundaries.
+
+## Additive reward tip actions
+
+`admit_native_tip`, `collect_native_tip` and `close_native_tip` require the same
+adjacent canonical same-currency epoch prefix. Actual local controls retain raw
+bypass refusal and atomic rollback. Standard ATA preparation occurs before the
+prefix; detached Ed25519 verification is immediately before the prefix. Existing
+zero-tip admission/collection and claim layouts are unchanged. See the
+[tip/routing scope](native-tip-routing.md) for the new admitted-state marker,
+sidecar lifecycle, authentication limits and required independent review.

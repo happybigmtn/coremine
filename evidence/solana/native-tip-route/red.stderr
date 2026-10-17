@@ -1,0 +1,233 @@
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/token-gate)
+warning: unused variable: `founder`
+   --> programs/token-gate/src/instructions.rs:165:15
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `identity`
+   --> programs/token-gate/src/instructions.rs:165:33
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+   --> programs/token-gate/src/instructions.rs:165:52
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: unused variable: `recipient_address`
+   --> programs/token-gate/src/airdrop.rs:128:15
+    |
+128 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `recipient_address`
+  --> programs/token-gate/src/staged_airdrop.rs:94:15
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `amount`
+  --> programs/token-gate/src/staged_airdrop.rs:94:41
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_amount`
+
+warning: unused variable: `position`
+  --> programs/token-gate/src/staged_airdrop.rs:94:52
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_position`
+
+warning: unused variable: `depth`
+  --> programs/token-gate/src/staged_airdrop.rs:94:65
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_depth`
+
+warning: unused variable: `transcript`
+  --> programs/token-gate/src/staged_airdrop.rs:94:74
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                          ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `founder`
+  --> programs/token-gate/src/lib.rs:34:9
+   |
+34 |         founder: Address,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+
+warning: unused variable: `identity`
+  --> programs/token-gate/src/lib.rs:35:9
+   |
+35 |         identity: [u8; 32],
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+  --> programs/token-gate/src/lib.rs:36:9
+   |
+36 |         genesis: [u8; 32],
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: `coremine-token-gate` (lib) generated 12 warnings (run `cargo fix --lib -p coremine-token-gate` to apply 12 suggestions)
+   Compiling coremine-faulty-mine v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/test-programs/faulty-mine)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-tip-route-20261017/solana/programs/solana)
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:13:1
+   |
+13 | #[account]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `account` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the attribute macro `account` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qurt`, `redox`, `rtems`, `solaris`, and `solid_asp3` and 14 more
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:123:10
+    |
+123 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+   --> test-programs/faulty-mine/src/lib.rs:142:10
+    |
+142 | #[derive(Accounts)]
+    |          ^^^^^^^^
+    |
+    = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+    = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+    = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+  --> test-programs/faulty-mine/src/lib.rs:21:1
+   |
+21 | #[program]
+   | ^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `identity`
+   --> test-programs/faulty-mine/src/lib.rs:124:15
+    |
+124 | #[instruction(identity: [u8;32])]
+    |               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `coremine-faulty-mine` (lib) generated 7 warnings (run `cargo fix --lib -p coremine-faulty-mine` to apply 1 suggestion)
+warning: unused variable: `parameters`
+   --> programs/solana/src/instructions/native.rs:184:15
+    |
+184 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> programs/solana/src/instructions/native.rs:415:15
+    |
+415 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> programs/solana/src/instructions/native.rs:441:15
+    |
+441 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/instructions/native.rs:829:15
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> programs/solana/src/instructions/native.rs:829:35
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> programs/solana/src/instructions/native.rs:829:54
+    |
+829 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `recipient_address`
+   --> programs/solana/src/instructions/airdrop.rs:107:15
+    |
+107 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `transcript`
+   --> programs/solana/src/lib.rs:240:15
+    |
+240 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 8 warnings (run `cargo fix --lib -p solana` to apply 8 suggestions)
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+   --> programs/solana/tests/native_lifecycle.rs:405:32
+    |
+405 |             .filter(|(i, _)| m.is_maybe_writable(*i, None))
+    |                                ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `anchor_v2_testing::Message::is_maybe_writable`: Use `is_maybe_writable_with_reserved_addresses` instead
+    --> programs/solana/tests/native_lifecycle.rs:1922:22
+     |
+1922 |             !message.is_maybe_writable(position, None),
+     |                      ^^^^^^^^^^^^^^^^^
+
+warning: `solana` (test "native_lifecycle") generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.28s
+     Running tests/native_lifecycle.rs (target/debug/deps/native_lifecycle-292d95141b7015bb)
+
+thread 'native_recipient_authorized_tip_and_route' (2059996) panicked at programs/solana/tests/native_lifecycle.rs:411:45:
+called `Result::unwrap()` on an `Err` value: FailedTransactionMetadata { err: InstructionError(2, Custom(6010)), meta: TransactionMetadata { signature: ZqjBo6f2WRYqfMAzFiahtjGcgrBXSQEP67mUz2KyFwNVXKdEEf3Y6CuRwGPhE4g7Fn1PsXxF1c2vf9AK43c92R7, logs: ["Program ComputeBudget111111111111111111111111111111 invoke [1]", "Program ComputeBudget111111111111111111111111111111 success", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]", "Program log: Instruction: advance_epoch", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3488 of 1399850 compute units", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]", "Program log: Instruction: admit_native_proof", "Program 11111111111111111111111111111111 invoke [2]", "Program 11111111111111111111111111111111 success", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 8905 of 1396362 compute units", "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: custom program error: 0x177a"], inner_instructions: [[], [], [InnerInstruction { instruction: CompiledInstruction { program_id_index: 6, accounts: [0, 1], data: [0, 0, 0, 0, 192, 241, 22, 0, 0, 0, 0, 0, 168, 0, 0, 0, 0, 0, 0, 0, 220, 181, 16, 229, 188, 42, 170, 90, 191, 18, 50, 100, 235, 230, 196, 157, 149, 110, 82, 117, 154, 33, 108, 144, 231, 162, 239, 44, 252, 15, 238, 19] }, stack_height: 2 }]], compute_units_consumed: 12543, return_data: TransactionReturnData { program_id: 11111111111111111111111111111111, data: [] }, fee: 5000, loaded_accounts_data_size: 479676 } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p solana --test native_lifecycle`
