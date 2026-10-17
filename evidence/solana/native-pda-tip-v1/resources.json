@@ -1,0 +1,607 @@
+{
+  "pda_tip_admission": [
+    {
+      "compute_units": 58567,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": true,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 58647,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 58647,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 58647,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 69065,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": true,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 69145,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 69145,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 69145,
+      "consent_bytes": 160,
+      "fee_lamports": 5000,
+      "full_verifier_steps": 89,
+      "open_route": false,
+      "packet_bytes": 815,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "pda_tip_refused": [
+    {
+      "case": "omitted-admission-caught",
+      "caught_success": false,
+      "compute_units": 36494,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 707,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "different-terms-caught",
+      "caught_success": false,
+      "compute_units": 40375,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "different-payer",
+      "caught_success": false,
+      "compute_units": 40383,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "different-claim",
+      "caught_success": false,
+      "compute_units": 40477,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "different-proof",
+      "caught_success": false,
+      "compute_units": 40441,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "different-recipient",
+      "caught_success": false,
+      "compute_units": 17254,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, InvalidSeeds)",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 719,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "missing-signature",
+      "caught_success": false,
+      "compute_units": 25306,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, MissingRequiredSignature)",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "reordered-prefix",
+      "caught_success": false,
+      "compute_units": 39710,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(3, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "missing-prefix",
+      "caught_success": false,
+      "compute_units": 18103,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(1, Custom(6017))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 700,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "above-cap",
+      "caught_success": false,
+      "compute_units": 34510,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6018))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "case": "omitted-admission-caught",
+      "caught_success": false,
+      "compute_units": 38828,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 707,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "different-terms-caught",
+      "caught_success": false,
+      "compute_units": 50209,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "different-payer",
+      "caught_success": false,
+      "compute_units": 50217,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "different-claim",
+      "caught_success": false,
+      "compute_units": 50311,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "different-proof",
+      "caught_success": false,
+      "compute_units": 50275,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "different-recipient",
+      "caught_success": false,
+      "compute_units": 18924,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, InvalidSeeds)",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 719,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "missing-signature",
+      "caught_success": false,
+      "compute_units": 26976,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, MissingRequiredSignature)",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "reordered-prefix",
+      "caught_success": false,
+      "compute_units": 42044,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(3, Custom(6021))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "missing-prefix",
+      "caught_success": false,
+      "compute_units": 18767,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(1, Custom(6017))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 700,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "case": "above-cap",
+      "caught_success": false,
+      "compute_units": 36844,
+      "economic_state_unchanged": true,
+      "error": "InstructionError(2, Custom(6018))",
+      "fee_lamports": 5000,
+      "new_consent_rent": 0,
+      "packet_bytes": 751,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "pda_tip_replay_refused": [
+    {
+      "compute_units": 35166,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 35218,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 35218,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 35218,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 43654,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 43706,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 43706,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    {
+      "compute_units": 43706,
+      "count": 1,
+      "error": "InstructionError(4, Custom(0))",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "pda_seed_atomicity": [
+    {
+      "refused_compute_units": 35157,
+      "refused_seed_rolled_back": true,
+      "standalone_compute_units": 11293,
+      "standalone_seed_committed": true,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "refused_compute_units": 40321,
+      "refused_seed_rolled_back": true,
+      "standalone_compute_units": 11293,
+      "standalone_seed_committed": true,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "pda_standalone_advance": [
+    {
+      "compute_units": 16511,
+      "epoch_rent": 2032000,
+      "fee_lamports": 5000,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "compute_units": 18181,
+      "epoch_rent": 2032000,
+      "fee_lamports": 5000,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "pda_tip_baseline": [
+    {
+      "error": "InstructionError(2, Custom(6017))",
+      "full_verifier_steps": 89,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: advance_epoch",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3494 of 1399850 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA invoke [1]",
+        "Program log: Instruction: admit_native_tip",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [2]",
+        "Program log: Instruction: admit_native_tip",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 10240 of 1387836 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: custom program error: 0x1781",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA consumed 18760 of 1396356 compute units",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA failed: custom program error: 0x1781"
+      ],
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "error": "InstructionError(2, Custom(6017))",
+      "full_verifier_steps": 89,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: advance_epoch",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 3494 of 1399850 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA invoke [1]",
+        "Program log: Instruction: admit_native_tip",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [2]",
+        "Program log: Instruction: admit_native_tip",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 8200 of 1387836 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: custom program error: 0x1781",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA consumed 16720 of 1396356 compute units",
+        "Program 3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA failed: custom program error: 0x1781"
+      ],
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "second_tip_mint_rollback": [
+    {
+      "error": "InstructionError(2, ComputationalBudgetExceeded)",
+      "first_gate_returned_success": true,
+      "limit": 48000,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: advance_epoch",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [2]",
+        "Program log: Instruction: start_epoch",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 6790 of 37395 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 17363 of 47850 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: collect_native_tip",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs invoke [2]",
+        "Program log: Instruction: mint_mined",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 161 of 6949 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs consumed 6953 of 13456 compute units",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs success",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs invoke [2]",
+        "Program log: Instruction: mint_mined",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs consumed 1214 of 1214 compute units",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs failed: Computational budget exceeded",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 30487 of 30487 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: Computational budget exceeded"
+      ],
+      "second_gate_invoked": true
+    },
+    {
+      "error": "InstructionError(2, ProgramFailedToComplete)",
+      "first_gate_returned_success": true,
+      "limit": 48000,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: advance_epoch",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [2]",
+        "Program log: Instruction: start_epoch",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 6122 of 37395 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 16695 of 47850 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES success",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES invoke [1]",
+        "Program log: Instruction: collect_native_tip",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs invoke [2]",
+        "Program log: Instruction: mint_mined",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]",
+        "Program log: Instruction: MintToChecked",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1296 of 10610 compute units",
+        "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs consumed 8089 of 17122 compute units",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs success",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs invoke [2]",
+        "Program log: Instruction: mint_mined",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs consumed 3749 of 3749 compute units",
+        "Program 3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs failed: exceeded CUs meter at BPF instruction",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES consumed 31155 of 31155 compute units",
+        "Program FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES failed: Program failed to complete"
+      ],
+      "second_gate_invoked": true
+    }
+  ],
+  "signed_client_packets": [
+    {
+      "bytes": 644,
+      "openRoute": true,
+      "signatures": 1
+    },
+    {
+      "bytes": 708,
+      "openRoute": false,
+      "signatures": 1
+    },
+    {
+      "bytes": 708,
+      "openRoute": false,
+      "signatures": 1
+    },
+    {
+      "bytes": 708,
+      "openRoute": false,
+      "signatures": 1
+    }
+  ],
+  "limits": [
+    "Real Rust SVM handoff/collection cases use pre-created ATAs; Node signed packets are separate serialization controls.",
+    "Positive admission shows consumed consent and immutable refund payer, not a positive payer-before/after rent equation.",
+    "Full proof is unchanged RSA2048 plus64 primality checks,89 software advance instructions in this native fixture.",
+    "Synthetic Clock/serial local SVM timings do not establish live-window feasibility or scheduler throughput.",
+    "No successful caught-error execution claimed: actual pinned CPI syscall aborts outer transaction.",
+    "A recipient program needs its own genuine invoke_signed adapter; arbitrary deployed programs are not automatically compatible."
+  ],
+  "focused_branch_journey_sums": [
+    {
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "route_index": 0,
+      "recorded_transactions": 103,
+      "compute_units": 87668664,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "route_index": 1,
+      "recorded_transactions": 103,
+      "compute_units": 87684477,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "route_index": 2,
+      "recorded_transactions": 103,
+      "compute_units": 87684137,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "route_index": 3,
+      "recorded_transactions": 103,
+      "compute_units": 87668744,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "route_index": 0,
+      "recorded_transactions": 103,
+      "compute_units": 87101331,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "route_index": 1,
+      "recorded_transactions": 103,
+      "compute_units": 87129058,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "route_index": 2,
+      "recorded_transactions": 103,
+      "compute_units": 87123402,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    },
+    {
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "route_index": 3,
+      "recorded_transactions": 103,
+      "compute_units": 87100727,
+      "fee_lamports": 515000,
+      "max_packet_bytes": 874,
+      "note": "Derived sum of recorded sequential focused setup/proof and one forked route, excludes negative controls/replay/closures; shared genuine verified bank is not independent parallel mining."
+    }
+  ]
+}

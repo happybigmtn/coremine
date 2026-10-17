@@ -1,0 +1,314 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling hashbrown v0.17.1
+   Compiling winnow v1.0.4
+   Compiling equivalent v1.0.3
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling cfg_aliases v0.2.2
+   Compiling borsh v1.8.1
+   Compiling once_cell v1.21.4
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling thiserror v2.0.21
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling pastey v0.2.3
+   Compiling autocfg v1.5.1
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling bs58 v0.5.1
+   Compiling indexmap v2.14.2
+   Compiling num-traits v0.2.19
+   Compiling rustversion v1.0.23
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling wincode v0.6.3
+   Compiling thiserror v1.0.69
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling memchr v2.8.3
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling anyhow v1.0.104
+   Compiling zmij v1.0.23
+   Compiling sha2 v0.10.9
+   Compiling feature-probe v0.1.1
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling bv v0.11.1
+   Compiling proc-macro-crate v3.5.0
+   Compiling serde_json v1.0.154
+   Compiling curve25519-dalek v4.1.3
+   Compiling itoa v1.0.18
+   Compiling unicode-segmentation v1.13.3
+   Compiling subtle v2.6.1
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.11
+   Compiling heck v0.3.3
+   Compiling solana-address v2.9.0
+   Compiling crypto-bigint v0.7.5
+   Compiling bincode v1.3.3
+   Compiling darling_core v0.23.0
+   Compiling bytemuck_derive v1.12.1
+   Compiling borsh-derive v1.8.1
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck v1.25.2
+   Compiling solana-sdk-macro v3.0.1
+   Compiling num_enum_derive v0.7.6
+   Compiling solana-hash v4.7.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-nullable v1.3.0
+   Compiling num-derive v0.4.2
+   Compiling thiserror-impl v1.0.69
+   Compiling num_enum v0.7.6
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling regex-automata v0.4.18
+   Compiling solana-curve25519 v3.1.14
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling spl-discriminator-syn v0.2.1
+   Compiling darling_macro v0.23.0
+   Compiling spl-discriminator-derive v0.2.0
+   Compiling darling v0.23.0
+   Compiling wincode-derive v0.5.1
+   Compiling solana-program-error v3.0.1
+   Compiling solana-zero-copy v1.3.0
+   Compiling solana-borsh v3.0.2
+   Compiling solana-instruction-error v2.5.0
+   Compiling spl-discriminator v0.5.2
+   Compiling solana-program-pack v3.1.0
+   Compiling anchor-lang-idl-spec v0.1.0
+   Compiling anchor-lang-idl v0.2.0
+   Compiling regex v1.13.1
+   Compiling solana-program-log-macro v1.1.0
+   Compiling solana-program-log v1.2.0
+   Compiling anchor-derive-accounts v2.0.0-rc.2
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-address v1.1.0
+   Compiling solana-account-view v2.1.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-instruction v3.5.1
+   Compiling solana-instruction-view v2.1.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling spl-token-group-interface v0.7.2
+   Compiling spl-type-length-value v0.9.1
+   Compiling solana-clock v4.0.0
+   Compiling solana-slot-hashes v3.2.0
+   Compiling solana-epoch-schedule v3.4.0
+   Compiling solana-clock v3.2.1
+   Compiling pinocchio v0.11.2
+   Compiling solana-zk-sdk v4.0.0
+   Compiling solana-stake-history v1.1.0
+   Compiling solana-slot-history v3.2.0
+   Compiling solana-last-restart-slot v3.2.0
+   Compiling solana-instructions-sysvar v3.0.1
+   Compiling solana-epoch-rewards v3.2.0
+   Compiling solana-rent v4.5.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling pinocchio-system v0.6.1
+   Compiling solana-system-interface v3.3.0
+   Compiling pinocchio-token v0.6.0
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling solana-sysvar v4.3.0
+   Compiling spl-token-interface v2.0.0
+   Compiling solana-ed25519-program v3.0.0
+   Compiling spl-pod v0.7.4
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling anchor-lang v2.0.0-rc.2
+   Compiling anchor-spl v2.0.0-rc.2
+   Compiling coremine-token-gate v0.1.0 (/home/r/Projects/coremine-native-pda-tip-20261017/solana/programs/token-gate)
+warning: unused variable: `founder`
+   --> src/instructions.rs:165:15
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |               ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `identity`
+   --> src/instructions.rs:165:33
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+   --> src/instructions.rs:165:52
+    |
+165 | #[instruction(founder: Address, identity: [u8;32], genesis: [u8;32], schedule: SupplySchedule)]
+    |                                                    ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: unused variable: `recipient_address`
+   --> src/airdrop.rs:128:15
+    |
+128 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `recipient_address`
+  --> src/staged_airdrop.rs:94:15
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `amount`
+  --> src/staged_airdrop.rs:94:41
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_amount`
+
+warning: unused variable: `position`
+  --> src/staged_airdrop.rs:94:52
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_position`
+
+warning: unused variable: `depth`
+  --> src/staged_airdrop.rs:94:65
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_depth`
+
+warning: unused variable: `transcript`
+  --> src/staged_airdrop.rs:94:74
+   |
+94 | #[instruction(recipient_address:Address,amount:u64,position:u64,depth:u8,transcript:[u8;32])]
+   |                                                                          ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `founder`
+  --> src/lib.rs:34:9
+   |
+34 |         founder: Address,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_founder`
+
+warning: unused variable: `identity`
+  --> src/lib.rs:35:9
+   |
+35 |         identity: [u8; 32],
+   |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_identity`
+
+warning: unused variable: `genesis`
+  --> src/lib.rs:36:9
+   |
+36 |         genesis: [u8; 32],
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_genesis`
+
+warning: `coremine-token-gate` (lib) generated 12 warnings (run `cargo fix --lib -p coremine-token-gate` to apply 12 suggestions)
+   Compiling solana v0.1.0 (/home/r/Projects/coremine-native-pda-tip-20261017/solana/programs/solana)
+warning: unused variable: `parameters`
+   --> src/instructions/native.rs:184:15
+    |
+184 | #[instruction(parameters: CurrencyParameters)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `number`
+   --> src/instructions/native.rs:415:15
+    |
+415 | #[instruction(number: u64)]
+    |               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
+
+warning: unused variable: `value`
+   --> src/instructions/native.rs:441:15
+    |
+441 | #[instruction(value: [u8;32])]
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+
+warning: unused variable: `transcript`
+   --> src/instructions/native.rs:862:15
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: unused variable: `recipient`
+   --> src/instructions/native.rs:862:35
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                   ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient`
+
+warning: unused variable: `hint`
+   --> src/instructions/native.rs:862:54
+    |
+862 | #[instruction(transcript: [u8;32],recipient: Address,hint: u16)]
+    |                                                      ^^^^ help: if this is intentional, prefix it with an underscore: `_hint`
+
+warning: unused variable: `recipient_address`
+   --> src/instructions/airdrop.rs:107:15
+    |
+107 | #[instruction(recipient_address: Address)]
+    |               ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_recipient_address`
+
+warning: unused variable: `transcript`
+   --> src/lib.rs:269:15
+    |
+269 | #[instruction(transcript: [u8;32])]
+    |               ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transcript`
+
+warning: `solana` (lib) generated 8 warnings (run `cargo fix --lib -p solana` to apply 8 suggestions)
+   Compiling coremine-advance-proxy v0.1.0 (/home/r/Projects/coremine-native-pda-tip-20261017/solana/test-programs/advance-proxy)
+warning: unexpected `cfg` condition value: `idl-build`
+ --> src/lib.rs:6:1
+  |
+6 | #[program]
+  | ^^^^^^^^^^
+  |
+  = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+  = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+  = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+  = help: the attribute macro `program` may come from an old version of the `anchor_derive_accounts` crate, try updating your dependency with `cargo update -p anchor_derive_accounts`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+  = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> src/lib.rs:53:10
+   |
+53 | #[derive(Accounts)]
+   |          ^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+   = help: the derive macro `Accounts` may come from an old version of the `anchor_derive_accounts` crate, try updating your dependency with `cargo update -p anchor_derive_accounts`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `idl-build`
+  --> src/lib.rs:70:10
+   |
+70 | #[derive(Accounts)]
+   |          ^^^^^^^^
+   |
+   = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+   = note: using a cfg inside a derive macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `Accounts` crate for guidance on how handle this unexpected cfg
+   = help: the derive macro `Accounts` may come from an old version of the `anchor_derive_accounts` crate, try updating your dependency with `cargo update -p anchor_derive_accounts`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the derive macro `Accounts` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `no-log-ix-name`
+ --> src/lib.rs:6:1
+  |
+6 | #[program]
+  | ^^^^^^^^^^
+  |
+  = note: expected values for `feature` are: `cpi`, `default`, `no-entrypoint`, and `no-idl`
+  = note: using a cfg inside a attribute macro will use the cfgs from the destination crate and not the ones from the defining crate
+  = help: try referring to `program` crate for guidance on how handle this unexpected cfg
+  = help: the attribute macro `program` may come from an old version of the `anchor_derive_accounts` crate, try updating your dependency with `cargo update -p anchor_derive_accounts`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: this warning originates in the attribute macro `program` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `coremine-advance-proxy` (lib) generated 4 warnings
+    Finished `release` profile [optimized] target(s) in 21.16s

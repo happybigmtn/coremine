@@ -1,0 +1,36 @@
+{
+  "instructions": {
+    "old_entries": 27,
+    "unchanged_exact": true,
+    "added": [
+      "admit_native_pda_tip",
+      "authorize_native_pda_tip"
+    ]
+  },
+  "accounts": {
+    "old_entries": 10,
+    "unchanged_exact": true,
+    "added": [
+      "NativePdaTipConsent"
+    ]
+  },
+  "types": {
+    "old_entries": 14,
+    "unchanged_exact": true,
+    "added": [
+      "NativePdaTipConsent"
+    ]
+  },
+  "events": {
+    "old_entries": 3,
+    "unchanged_exact": true,
+    "added": []
+  },
+  "errors": {
+    "old_entries": 21,
+    "unchanged_exact": true,
+    "added": [
+      "InvalidPdaTipConsent"
+    ]
+  }
+}

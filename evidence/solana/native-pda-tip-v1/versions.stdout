@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "rustc 1.97.1 (8bab26f4f 2026-07-14)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/r/.cache/solana/v1.57/platform-tools/rust/bin/rustc",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "rustc 1.95.0-dev (ae660768a 2026-08-17)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/r/.avm/bin/anchor-2.0.0-rc.2",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "anchor-cli 2.0.0-rc.2\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/home/r/.local/share/mise/installs/node/26.8.2/bin/node",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "v26.8.2\n",
+    "stderr": ""
+  }
+]
