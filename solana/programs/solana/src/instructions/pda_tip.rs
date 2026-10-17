@@ -45,7 +45,10 @@ fn binding(
     ])
     .to_bytes()
 }
-fn previous_advance(history: &Instructions<'_>, currency: &Address) -> Result<()> {
+fn previous_advance<T: core::ops::Deref<Target = [u8]>>(
+    history: &Instructions<T>,
+    currency: &Address,
+) -> Result<()> {
     let previous = history
         .get_instruction_relative(-1)
         .map_err(|_| MiningError::EpochAdvanceRequired)?;

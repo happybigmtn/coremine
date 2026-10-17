@@ -7,6 +7,7 @@ pub mod state;
 pub use instructions::advance::*;
 pub use instructions::airdrop::*;
 pub use instructions::native::*;
+pub use instructions::pda_tip::*;
 pub use instructions::tip::*;
 pub use state::native::*;
 

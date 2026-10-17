@@ -7,4 +7,3 @@ pub mod airdrop;
 pub mod tip;
 
 pub mod pda_tip;
-pub use pda_tip::*;

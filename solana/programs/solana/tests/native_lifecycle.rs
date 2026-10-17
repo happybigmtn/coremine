@@ -533,8 +533,10 @@ fn proof(
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let statement = json!({"genesis":hex::encode(c.genesis),"program":hex::encode(solana::id()),"currency":hex::encode(currency),"modulus":hex::encode(c.modulus),"squarings":c.squarings,"epoch":e.number,"seed":hex::encode(e.seed),"recipient":hex::encode(recipient)});
     let path = std::env::temp_dir().join(format!(
-        "coremine-native-{}-{}.json",
+        "coremine-native-{}-{}-{}-{}.json",
         std::process::id(),
+        currency,
+        epoch,
         recipient
     ));
     std::fs::write(&path, statement.to_string()).unwrap();
@@ -2902,7 +2904,7 @@ fn detached_tip_transaction(
 }
 
 #[test]
-fn native_pda_recipient_requires_genuine_positive_tip_self_authorization() {
+fn native_pda_legacy_economic_cpi_remains_refused() {
     for token in [
         anchor_spl::token::Token::id(),
         anchor_spl::token_2022::Token2022::id(),
@@ -3004,9 +3006,11 @@ fn native_pda_recipient_requires_genuine_positive_tip_self_authorization() {
             json!({"pda_tip_baseline":{"token_program":token.to_string(),"error":result.as_ref().err().map(|e|format!("{:?}",e.err)),
             "logs":result.as_ref().err().map(|e|e.meta.logs.clone()),"full_verifier_steps":step}})
         );
-        // This is the missing native criterion: the genuine PDA cannot currently
-        // self-submit its positive-tip proof through the preserved top-level guard.
-        result.unwrap();
-        assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 1);
+        // Genuine authority does not bypass the preserved economic CPI guard.
+        let failure=result.unwrap_err();
+        assert!(format!("{:?}",failure.err).contains("Custom(6017)"));
+        assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
+        assert!(svm.get_account(&claim_address(epoch,recipient)).is_none());
+        assert!(svm.get_account(&tip_terms_address(claim_address(epoch,recipient))).is_none());
     }
 }
