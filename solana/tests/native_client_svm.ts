@@ -29,6 +29,9 @@ import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
+import { buildNativePdaRootTipConsentCpiV1, type NativePdaRootTipAccountsV1 } from "../client/pda-root-tip-v1.js";
+import { deriveNativeRootV1 } from "../client/root-v1.js";
+import { prepareNativeAggregateV1, type NativeAggregatePlanV1 } from "../client/aggregate-v1.js";
 import { nativeTipAuthorizationHashV1, deriveNativeTipV1 } from "../client/tip-v1.js";
 import { deriveNativePdaWorkConsentV1, buildNativePdaWorkConsentCpiV1 } from "../client/pda-prework-v1.js";
 import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../client/pda-tip-v1.js";
@@ -112,7 +115,7 @@ const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
 const pdaMode=process.argv[5]==="pda";
 const controller=address("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
-const checkpointFilename = pdaMode?"pda-paid-tip-v1.json":paid ? "paid-tip-v1.json" : "journey.json";
+const checkpointFilename = aggregate?"aggregate-v1.json":pdaMode?"pda-paid-tip-v1.json":paid ? "paid-tip-v1.json" : "journey.json";
 const payee:Address|null=pdaMode && tokenProgram===address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")?null:address("11111111111111111111111111111111");
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
@@ -264,8 +267,11 @@ const controllerCall=(cpi:Instruction,flags:readonly number[]):Instruction=>({
   ...cpi,programAddress:controller,data:Uint8Array.from([...cpi.data??[],...flags]),
   accounts:[...(cpi.accounts??[]).map(account=>account.address===recipient?{...account,role:0}:account),{address:PROGRAM,role:0}],
 });
-const pdaAuthorization=pdaMode?{controller,admissionInstruction:(accounts:NativePdaTipAccountsV1,tip:bigint,route:Address|null)=>
+const pdaAuthorization=pdaMode?{controller,rootAdmissionInstruction:(accounts:NativePdaRootTipAccountsV1,tip:bigint,route:Address|null)=>
+  controllerCall(buildNativePdaRootTipConsentCpiV1(program,recipient,tip,route,accounts),[1,0]),admissionInstruction:(accounts:NativePdaTipAccountsV1,tip:bigint,route:Address|null)=>
   controllerCall(buildNativePdaTipConsentCpiV1(program,recipient,tip,route,accounts),[1,0])}:undefined;
+const aggregatePlan:NativeAggregatePlanV1=aggregateMode==="leaves"?{kind:"leaves",position:1n,commitments:[new Uint8Array(32).fill(9),null,new Uint8Array(32).fill(9)]}:
+  {kind:"root",position:(1n<<24n)-1n,siblings:Array.from({length:24},(_,index)=>new Uint8Array(32).fill(index+1))};
 const clientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
@@ -391,7 +397,7 @@ const client = await NativeMiningClient.open({
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
   recoverRent: true,
-  ...(aggregate?{aggregate:{kind:"root" as const,position:0n,siblings:Array.from({length:24},(_,index)=>new Uint8Array(32).fill(index+1))}}:{}),
+  ...(aggregate?{aggregate:aggregatePlan}:{}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
 if(phase==="retire-prework") {
@@ -451,7 +457,13 @@ if (phase === "upload") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.commitDeadline]);
 }
-if (phase.startsWith("uncertain-")) await request("testDropNextSendResponse");
+if (phase.startsWith("uncertain-")) {
+  if(aggregate && phase==="uncertain-collect") {
+    const destination=(await getProgramDerivedAddress({programAddress:address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),seeds:[bytes(recipient),bytes(tokenProgram),bytes(addresses.mint)]}))[0];
+    assert.equal((await rpc.getAccountInfo(destination,{encoding:"base64"}).send()).value,null,"root collection must actually create its ATA atomically");
+  }
+  await request("testDropNextSendResponse");
+}
 if (phase === "verify-resume") {
   const saved = JSON.parse(
     await readFile(join(journeyDirectory, checkpointFilename), "utf8"),
@@ -483,7 +495,13 @@ for (let ticks = 0; ticks < 400; ticks++) {
   if (phase === "setup-commit" && final === "committed") break;
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
     break;
-  if(paid && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===89)break;
+  if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===89)break;
+  if(aggregate && phase==="membership-resume") {
+    const state=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
+    const prepared=prepareNativeAggregateV1(aggregatePlan,Uint8Array.from(Buffer.from(state.commitment.replace(/^0x/,""),"hex")));
+    const finalOffset=prepared.siblings.length===0?"root-path-begin":`root-path:${Math.floor((prepared.siblings.length-1)/8)*8}`;
+    if(checkpoint.completedActions.includes(finalOffset))break;
+  }
   if ((phase === "verify-resume" || phase === "admit-resume") && final === "waiting-finality") break;
   if ((phase === "collect" || phase === "closed-restart") && final === "closed")
     break;
@@ -498,6 +516,12 @@ if (phase === "setup-commit") {
     const saved=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
     const direct=await pda("native-commit",new Uint8Array(bytes(addresses.epoch)),Uint8Array.from(Buffer.from(saved.commitment.replace(/^0x/,""),"hex")));
     assert.equal((await program.account.nativeCommitment.fetchNullable(direct)).exists,false,"aggregate worker must not masquerade as direct commitment");
+    const prepared=prepareNativeAggregateV1(aggregatePlan,Uint8Array.from(Buffer.from(saved.commitment.replace(/^0x/,""),"hex")));
+    const root=await deriveNativeRootV1(PROGRAM,addresses.epoch,prepared.value);
+    const recorded=(await program.account.nativeRoot.fetch(root)).data;
+    assert.equal(recorded.registered,1n);assert.deepEqual(Array.from(recorded.value),Array.from(prepared.value));
+    await assert.rejects(NativeMiningClient.open({...client.options,aggregate:{kind:"root",position:0n,siblings:[new Uint8Array(32)]}}),/binding differs/);
+
   }
   if(paid){
     for(const paidTip of [
@@ -507,7 +531,7 @@ if (phase === "setup-commit") {
     }
   }
 }
-if (phase === "verify-resume" && !paid || phase === "admit-resume") assert.equal(final, "waiting-finality");
+if (phase === "verify-resume" && !paid && !aggregate || phase === "admit-resume") assert.equal(final, "waiting-finality");
 if (phase === "collect" || phase === "closed-restart") {
   assert.equal(final, "closed");
   const currency = (
@@ -553,7 +577,7 @@ if (phase === "collect" || phase === "closed-restart") {
     "collect",
     "close-progress",
     "close-claim",
-    "close-commitment",
+    ...(aggregate?["close-root-path","close-root"]:["close-commitment"]),
   ])
     assert.equal(
       checkpoint.completedActions.filter((a) => a === action).length,
@@ -563,7 +587,8 @@ if (phase === "collect" || phase === "closed-restart") {
     checkpoint.completedActions.filter((a) => a.startsWith("advance:")).length,
     89,
   );
-  assert.equal(checkpoint.completedActions.length, paid?102:101);
+  const extra=aggregate?2+Math.ceil((aggregatePlan.kind==="root"?aggregatePlan.siblings.length:Math.ceil(Math.log2(aggregatePlan.commitments.length)))/8):0;
+  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra);
   if(paid)assert.equal(checkpoint.completedActions.filter(action=>action==="close-tip").length,1);
 }
 if (phase === "expired-new-worker") {

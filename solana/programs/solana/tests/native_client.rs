@@ -60,6 +60,34 @@ fn run_native_client_mode(
 fn aggregate_root_classic_full_depth_recovery() {
     run_native_client_aggregate(anchor_spl::token::Token::id(),false,false,false,Some("root"));
 }
+#[test]
+fn aggregate_root_extensions_full_depth_recovery() {
+    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),false,false,false,Some("root"));
+}
+#[test]
+fn aggregate_leaves_classic_paid_self_recovery() {
+    run_native_client_aggregate(anchor_spl::token::Token::id(),true,false,false,Some("leaves"));
+}
+#[test]
+fn aggregate_leaves_extensions_paid_self_recovery() {
+    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,false,false,Some("leaves"));
+}
+#[test]
+fn aggregate_root_classic_paid_detached_recovery() {
+    run_native_client_aggregate(anchor_spl::token::Token::id(),true,true,false,Some("root"));
+}
+#[test]
+fn aggregate_root_extensions_paid_detached_recovery() {
+    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,true,false,Some("root"));
+}
+#[test]
+fn aggregate_leaves_classic_paid_pda_recovery() {
+    run_native_client_aggregate(anchor_spl::token::Token::id(),true,false,true,Some("leaves"));
+}
+#[test]
+fn aggregate_leaves_extensions_paid_pda_recovery() {
+    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,false,true,Some("leaves"));
+}
 fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,aggregate:Option<&str>) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
@@ -120,7 +148,10 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
     let mut finalized_before_prework = false;
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
-    let phases: &[&str] = if pda {
+    let phases: &[&str] = if aggregate.is_some() {
+        &["setup-commit","upload","uncertain-submit","verify-resume","uncertain-membership","membership-resume",
+          "uncertain-admit","admit-resume","uncertain-collect","collect","closed-restart","expired-new-worker"]
+    } else if pda {
         &[
             "setup-commit",
             "upload",
@@ -325,6 +356,17 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
                                 .starts_with(solana::instruction::AdmitNativePdaTip::DISCRIMINATOR)
                         {
                             "admit_native_tip"
+                        } else if data.starts_with(solana::instruction::AdmitNativeRootTip::DISCRIMINATOR)
+                            || data.starts_with(solana::instruction::AdmitNativePdaRootTip::DISCRIMINATOR) {
+                            "admit_native_root_tip"
+                        } else if data.starts_with(solana::instruction::RecordNativeLeaves::DISCRIMINATOR) {
+                            "record_native_leaves"
+                        } else if data.starts_with(solana::instruction::RecordNativeRoot::DISCRIMINATOR) {
+                            "record_native_root"
+                        } else if data.starts_with(solana::instruction::BeginNativeRootPath::DISCRIMINATOR) {
+                            "begin_native_root_path"
+                        } else if data.starts_with(solana::instruction::WriteNativeRootPath::DISCRIMINATOR) {
+                            "write_native_root_path"
                         } else if data
                             .starts_with(solana::instruction::CollectNativeTip::DISCRIMINATOR)
                         {
@@ -361,7 +403,7 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
                                 println!(
                                     "{}",
                                     json!({"kit_transaction":{"index":committed,"paid_client":paid,"detached":detached,"token_program":token_program.to_string(),
-                                        "stage":stage,"pda_worker":pda,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
+                                        "stage":stage,"pda_worker":pda,"aggregate_mode":aggregate,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
                                         "other_lamports_delta":other_delta,"account_lamport_deltas":account_deltas,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
@@ -410,9 +452,10 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
     }
     assert_eq!(
         lost,
-        if paid { 3 } else { 1 },
+        if aggregate.is_some(){4}else if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
-    assert_eq!(committed,if pda {107} else if paid {105} else {104},"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
+    let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
+    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra,"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
     std::fs::remove_dir_all(&directory).unwrap();
 }

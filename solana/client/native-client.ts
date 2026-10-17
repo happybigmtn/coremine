@@ -1,3 +1,6 @@
+import { copyNativeAggregatePlanV1, nativeAggregateBindingV1, prepareNativeAggregateV1, type NativeAggregatePlanV1 } from "./aggregate-v1.js";
+import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, buildNativeRootPathWritesV1 } from "./root-v1.js";
+import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { Program, type IdlAccounts } from "@anchor-lang/core";
@@ -37,6 +40,7 @@ import {
 } from "./miner.js";
 import { getCreateAssociatedTokenIdempotentInstruction } from "@solana-program/token";
 import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
+import { buildNativePdaRootTipHandoffV1, type NativePdaRootTipAccountsV1 } from "./pda-root-tip-v1.js";
 import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-tip-v1.js";
 import { deriveNativePdaWorkConsentV1, type NativePdaWorkerAuthorizationV1 } from "./pda-prework-v1.js";
 import {
@@ -97,6 +101,7 @@ export interface NativeClientOptions {
   maximumPriorityMicroLamports: bigint;
   recoverRent?: boolean;
   paidTip?: NativePaidTipPlanV1;
+  aggregate?: NativeAggregatePlanV1;
 }
 export class NativeMiningClient {
   readonly program: Program<Solana>;
@@ -112,7 +117,16 @@ export class NativeMiningClient {
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
       ...(options.paidTip.pdaAuthorization?{pdaAuthorization:Object.freeze({...options.paidTip.pdaAuthorization})}:{}),
       ...(options.paidTip.detachedConsent?{detachedConsent:Uint8Array.from(options.paidTip.detachedConsent)}:{})}):undefined;
-    this.store = options.paidTip ? new CheckpointFile(options.directory, {
+    this.store = options.aggregate ? new CheckpointFile(options.directory, {
+      filename:"aggregate-v1.json",
+      initial:binding=>({version:1,binding,kind:"native-aggregate-v1",completedActions:[]}),
+      decode:(text,binding)=>{
+        const parsed:unknown=JSON.parse(text);
+        if(typeof parsed!=="object" || parsed===null || !("kind" in parsed) || parsed.kind!=="native-aggregate-v1")
+          throw new Error("Aggregate checkpoint kind differs; no legacy relabeling");
+        return decodeCheckpoint(text,binding);
+      },
+    }) : options.paidTip ? new CheckpointFile(options.directory, {
       filename:options.paidTip.pdaAuthorization?"pda-paid-tip-v1.json":"paid-tip-v1.json",
       initial:binding=>({version:1,binding,kind:options.paidTip?.pdaAuthorization?"native-pda-paid-tip-v1":"native-paid-tip-v1",recipientConsent:hex(this.precomputeConsent??new Uint8Array()),...(this.preworkReceipt?{pdaReceipt:this.preworkReceipt}:{}),completedActions:[]}),
       decode:(text,binding)=>{
@@ -152,6 +166,11 @@ export class NativeMiningClient {
       options=Object.freeze({...options,paidTip:Object.freeze({...plan,
         ...(plan.pdaAuthorization?{pdaAuthorization:Object.freeze({...plan.pdaAuthorization})}:{}),
         ...(plan.detachedConsent?{detachedConsent:Uint8Array.from(plan.detachedConsent)}:{})})});
+    }
+    if(options.aggregate) {
+      if(options.paidTip?.pdaAuthorization && !options.paidTip.pdaAuthorization.rootAdmissionInstruction)
+        throw new Error("PDA aggregate requires actual root admission controller before work");
+      options=Object.freeze({...options,aggregate:copyNativeAggregatePlanV1(options.aggregate)});
     }
     const client = new NativeMiningClient(options);
     const config = await client.currency();
@@ -212,6 +231,7 @@ export class NativeMiningClient {
             epoch: options.epoch,
             recipient: options.recipient,
             payer: options.signer.address,
+            ...(options.aggregate?{aggregate:nativeAggregateBindingV1(options.aggregate)}:{}),
             genesis,
             ...(client.preworkReceipt?{pdaReceipt:client.preworkReceipt}:{}),
             configuration: immutable,
@@ -230,6 +250,22 @@ export class NativeMiningClient {
     // invalidate a restart after another miner admitted or collected a claim.
     client.checkpoint = await client.store.load(binding);
     return client;
+  }
+  private aggregate() {
+    const plan=this.options.aggregate;
+    if(!plan || !this.state().commitment)throw new Error("Missing aggregate commitment plan");
+    return prepareNativeAggregateV1(plan,raw(this.state().commitment!));
+  }
+  private async aggregatePath(config:Currency,epoch:Epoch,verification:Address) {
+    const plan=this.options.aggregate, state=this.state();
+    if(!plan || !state.transcript)throw new Error("Missing aggregate transcript");
+    const prepared=this.aggregate();
+    const root=await deriveNativeRootV1(PROGRAM,this.options.epoch,prepared.value);
+    const domain={genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,currency:this.options.currency,
+      epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient};
+    const binding=nativeRootPathBindingV1(domain,verification,raw(state.transcript),root,prepared.value,
+      this.options.signer.address,plan.position,prepared.siblings,this.paidTip?.amount??0n,this.paidTip?.payee??null);
+    return {...prepared,...binding,root,domain,membership:await deriveNativeRootPathV1(PROGRAM,verification,this.options.signer.address,binding.binding)};
   }
   private async requirePdaWorkConsent(config:Currency,epoch:Epoch):Promise<void> {
     const plan=this.paidTip;
@@ -259,17 +295,23 @@ export class NativeMiningClient {
     this.state().minimumContextSlot=fence.toString();
     await this.store.save(this.state());
   }
-  private async submitPdaAdmission(config:Currency,accounts:import("./pda-tip-v1.js").NativePdaTipAccountsV1):Promise<ClientState> {
+  private async submitPdaRootAdmission(config:Currency,_epoch:Epoch,accounts:NativePdaRootTipAccountsV1):Promise<ClientState> {
+    return this.submitPdaAdmission(config,{...accounts,commitment:accounts.membership},accounts);
+  }
+  private async submitPdaAdmission(config:Currency,accounts:import("./pda-tip-v1.js").NativePdaTipAccountsV1,rootAccounts?:NativePdaRootTipAccountsV1):Promise<ClientState> {
     const plan=this.paidTip;
     if(!plan?.pdaAuthorization)throw new Error("Missing actual PDA controller");
     const latest=config.latestEpoch===0n?PROGRAM:await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.latestEpoch)));
     const check=this.program.instruction.checkEpochAdvance({accounts:{currency:this.options.currency,latestEpoch:latest,slotHashes:SLOT_HASHES}});
-    const controller=plan.pdaAuthorization.admissionInstruction(accounts,plan.amount,plan.payee);
+    const adapter=rootAccounts?plan.pdaAuthorization.rootAdmissionInstruction:undefined;
+    if(rootAccounts && !adapter)throw new Error("PDA aggregate requires its actual root admission controller adapter");
+    const controller=rootAccounts?adapter!(rootAccounts,plan.amount,plan.payee):plan.pdaAuthorization.admissionInstruction(accounts,plan.amount,plan.payee);
     if(controller.programAddress!==plan.pdaAuthorization.controller)throw new Error("PDA controller differs from immutable plan");
     const epoch=await this.epoch();
-    const bundle=buildNativePdaTipHandoffV1(this.program,{genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
-      currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient},
-      plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest);
+    const domain={genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
+      currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient};
+    const bundle=rootAccounts?buildNativePdaRootTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,rootAccounts,controller,check,latest)
+      :buildNativePdaTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest);
     const tx=new DurableTransactions(this.options.rpc,this.options.signer,this.store,this.state(),this.options.maximumPriorityMicroLamports);
     try { return await tx.submitInstructions("admit",bundle)==="finalized"?"submitted":"pending"; }
     catch(error) {
@@ -500,7 +542,7 @@ export class NativeMiningClient {
         action === "begin" ||
         action === "admit" ||
         action.startsWith("upload:") ||
-        action.startsWith("advance:");
+        action.startsWith("advance:") || action.startsWith("root-path");
       const mayResend =
         action === "commit"
           ? clock.unixTimestamp < epoch.commitDeadline
@@ -564,6 +606,13 @@ export class NativeMiningClient {
         addrBytes(this.options.signer.address),
         raw(state.transcript),
       );
+      if(this.options.aggregate) {
+        const path=await this.aggregatePath(config,epoch,verification);
+        const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
+        if(membership.exists)return this.submit("close-root-path",this.program.instruction.closeNativeRootPath({accounts:{
+          currency:this.options.currency,membership:path.membership,refund:membership.data.authority,instructions:INSTRUCTIONS,
+        }}));
+      }
       const progress =
         await this.program.account.nativeVerification.fetchNullable(
           verification,
@@ -600,6 +649,14 @@ export class NativeMiningClient {
             },
           }),
         );
+      if(this.options.aggregate) {
+        const prepared=this.aggregate();
+        const root=await deriveNativeRootV1(PROGRAM,this.options.epoch,prepared.value);
+        const registered=await this.program.account.nativeRoot.fetchNullable(root,this.readOptions());
+        if(registered.exists)return this.submit("close-root",this.program.instruction.closeNativeRoot({accounts:{
+          currency:this.options.currency,root,refund:registered.data.rentRecipient,instructions:INSTRUCTIONS,
+        }}));
+      } else {
       const commitment = await this.pda(
         "native-commit",
         addrBytes(this.options.epoch),
@@ -621,6 +678,7 @@ export class NativeMiningClient {
             },
           }),
         );
+      }
       if(this.paidTip?.pdaAuthorization) {
         const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
         const existing=await this.program.account.nativePdaWorkConsent.fetchNullable(receipt,this.readOptions());
@@ -715,11 +773,32 @@ export class NativeMiningClient {
       state.commitment = textField(computed.get("result"), "commitment");
       await this.store.save(state);
     }
-    const commitment = await this.pda(
-      "native-commit",
-      addrBytes(this.options.epoch),
-      raw(state.commitment),
-    );
+    const commitment = this.options.aggregate
+      ? await deriveNativeRootV1(PROGRAM,this.options.epoch,this.aggregate().value)
+      : await this.pda("native-commit",addrBytes(this.options.epoch),raw(state.commitment));
+    if(this.options.aggregate) {
+      const prepared=this.aggregate();
+      const registered=await this.program.account.nativeRoot.fetchNullable(commitment,this.readOptions());
+      if(registered.exists) {
+        if(registered.data.currency!==this.options.currency || registered.data.epoch!==this.options.epoch || registered.data.registered!==1n
+          || hex(new Uint8Array(registered.data.value))!==hex(prepared.value))throw new Error("Recorded aggregate root differs");
+        const settled=await this.program.account.nativeRoot.fetchNullableAndContext(commitment,this.readOptions("finalized"));
+        if(!settled.account.exists)return "pending";
+        if(settled.account.data.currency!==this.options.currency || settled.account.data.epoch!==this.options.epoch
+          || settled.account.data.registered!==1n || hex(new Uint8Array(settled.account.data.value))!==hex(prepared.value))
+          throw new Error("Finalized aggregate root differs");
+        const previous=BigInt(state.minimumContextSlot??"0");
+        state.minimumContextSlot=(settled.context.slot>previous?settled.context.slot:previous).toString();
+        await this.store.save(state);
+      } else {
+        if(clock.unixTimestamp>=epoch.commitDeadline)return "expired";
+        const accounts={instructions:INSTRUCTIONS,payer:this.options.signer.address,currency:this.options.currency,
+          epoch:this.options.epoch,root:commitment,systemProgram:SYSTEM};
+        return this.submit("commit",prepared.commitments
+          ?this.program.instruction.recordNativeLeaves(Array.from(prepared.value),prepared.commitments.map(value=>Array.from(value)),{accounts})
+          :this.program.instruction.recordNativeRoot(Array.from(prepared.value),{accounts}));
+      }
+    } else {
     const existingCommit =
       await this.program.account.nativeCommitment.fetchNullable(commitment, {
         ...this.readOptions(),
@@ -742,6 +821,7 @@ export class NativeMiningClient {
           },
         ),
       );
+    }
     }
     if (clock.unixTimestamp < epoch.commitDeadline) return "committed";
     if (!state.proofData) {
@@ -861,6 +941,39 @@ export class NativeMiningClient {
           },
         }),
       );
+    if(this.options.aggregate) {
+      const path=await this.aggregatePath(config,epoch,verification);
+      const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
+      if(!membership.exists)return this.submit("root-path-begin",this.program.instruction.beginNativeRootPath(
+        Array.from(path.binding),this.options.aggregate.position,BigInt(path.siblings.length),Array.from(path.pathHash),
+        this.paidTip?.amount??0n,this.paidTip?.payee??null,{accounts:{payer:this.options.signer.address,currency:this.options.currency,
+          epoch:this.options.epoch,root:path.root,verification,membership:path.membership,systemProgram:SYSTEM,instructions:INSTRUCTIONS}}));
+      const stored=membership.data;
+      if(stored.currency!==this.options.currency || stored.epoch!==this.options.epoch || stored.verification!==verification
+        || stored.recipient!==this.options.recipient || stored.authority!==this.options.signer.address || stored.root!==path.root
+        || hex(new Uint8Array(stored.binding))!==hex(path.binding) || hex(new Uint8Array(stored.pathHash))!==hex(path.pathHash)
+        || stored.position!==this.options.aggregate.position || stored.length!==BigInt(path.siblings.length)
+        || stored.cursor>stored.length || stored.tip!==(this.paidTip?.amount??0n)
+        || stored.payeePresent!==(this.paidTip?.payee?1:0) || stored.payee!==(this.paidTip?.payee??SYSTEM))
+        throw new Error("Aggregate membership domain/terms/cursor differs");
+      if(stored.ready===0) {
+        const writes=buildNativeRootPathWritesV1(this.program,{authority:this.options.signer.address,currency:this.options.currency,
+          membership:path.membership,instructions:INSTRUCTIONS},path.siblings,Number(stored.cursor));
+        if(!writes.length)throw new Error("Incomplete aggregate membership at final cursor");
+        return this.submit(`root-path:${stored.cursor}`,writes[0]);
+      }
+      const accounts={payer:this.options.signer.address,currency:this.options.currency,epoch:this.options.epoch,
+        verification,membership:path.membership,claim,systemProgram:SYSTEM,instructions:INSTRUCTIONS};
+      if(this.paidTip?.pdaAuthorization)return this.submitPdaRootAdmission(config,epoch,{...accounts,
+        tipTerms:await deriveNativeTipV1(claim,PROGRAM),consent:await deriveNativePdaTipConsentV1(claim,PROGRAM)});
+      if(this.paidTip) {
+        if(!this.precomputeConsent)throw new Error("Missing actual recipient precompute consent");
+        const consent=buildNativeTipConsentV1(this.options.recipient,nativeTipAuthorizationHashV1(path.domain,this.paidTip.amount,this.paidTip.payee),this.precomputeConsent);
+        return this.submit("admit",this.program.instruction.admitNativeRootTip(this.paidTip.amount,this.paidTip.payee,
+          {accounts:{...accounts,tipTerms:await deriveNativeTipV1(claim,PROGRAM),recipientAuthority:PROGRAM}}),[consent]);
+      }
+      return this.submit("admit",this.program.instruction.admitNativeRootProof({accounts}));
+    }
     if(this.paidTip?.pdaAuthorization) {
       const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
       const consent=await deriveNativePdaTipConsentV1(claim,PROGRAM);

@@ -1,3 +1,4 @@
+import type { NativePdaRootTipAccountsV1 } from "./pda-root-tip-v1.js";
 import type { Program } from "@anchor-lang/core";
 import { getAddressEncoder, getProgramDerivedAddress, type Address, type Instruction } from "@solana/kit";
 import type { Solana } from "../idl/coremine.js";
@@ -7,6 +8,7 @@ import type { NativePdaTipAccountsV1 } from "./pda-tip-v1.js";
  * signature can implement this interface's runtime PDA authority. */
 export interface NativePdaWorkerAuthorizationV1 {
   readonly controller: Address;
+  readonly rootAdmissionInstruction?: (accounts: NativePdaRootTipAccountsV1, tip: bigint, payee: Address|null) => Instruction;
   readonly admissionInstruction: (accounts: NativePdaTipAccountsV1, tip: bigint, payee: Address|null) => Instruction;
 }
 export async function deriveNativePdaWorkConsentV1(program:Address,currency:Address,epoch:Address,recipient:Address):Promise<Address> {
