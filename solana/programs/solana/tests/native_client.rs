@@ -367,6 +367,8 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
                             "begin_native_root_path"
                         } else if data.starts_with(solana::instruction::WriteNativeRootPath::DISCRIMINATOR) {
                             "write_native_root_path"
+                        } else if data.starts_with(solana::instruction::CloseNativePdaWork::DISCRIMINATOR) {
+                            "close_native_pda_work"
                         } else if data
                             .starts_with(solana::instruction::CollectNativeTip::DISCRIMINATOR)
                         {

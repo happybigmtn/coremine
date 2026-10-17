@@ -588,7 +588,11 @@ if (phase === "collect" || phase === "closed-restart") {
     89,
   );
   const extra=aggregate?2+Math.ceil((aggregatePlan.kind==="root"?aggregatePlan.siblings.length:Math.ceil(Math.log2(aggregatePlan.commitments.length)))/8):0;
-  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra);
+  // Direct PDA fixtures retire approval outside the worker. Aggregate fixtures
+  // leave it live, so the worker must journal its one rent-refund transaction.
+  const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
+  assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
+  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose);
   if(paid)assert.equal(checkpoint.completedActions.filter(action=>action==="close-tip").length,1);
 }
 if (phase === "expired-new-worker") {
