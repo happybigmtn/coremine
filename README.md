@@ -1,5 +1,10 @@
 # Coremine
 
+The additive [native root/published-leaf slice](docs/native-root-membership.md)
+preserves full24-level ordered membership through staged program verification.
+Its initial both-token full-proof controls pass locally; independent affected
+reviews and final negative/regression qualification remain pending at this phase.
+
 The [native airdrop v3 design](docs/native-airdrop-source-proposal.md) has actual
 cached Anchor v2 generation/compilation and owned-local SVM results. Both Token
 programs pass staged depth-32 proofs, exact PDA/program recipients, atomic ATA

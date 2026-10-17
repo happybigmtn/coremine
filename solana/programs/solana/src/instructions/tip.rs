@@ -47,7 +47,7 @@ pub fn tip_authorization_hash(
     ])
     .to_bytes()
 }
-fn precompile_authorized(
+pub(crate) fn precompile_authorized(
     instructions: &UncheckedAccount,
     recipient: &Address,
     digest: &[u8; 32],
@@ -127,7 +127,7 @@ pub fn admit_native_tip(
             currency: &context.accounts.currency,
             epoch: &mut context.accounts.epoch,
             verification: &context.accounts.verification,
-            commitment: &context.accounts.commitment,
+            commitment: TipCommitmentEvidence::Direct(&context.accounts.commitment),
             claim: &mut context.accounts.claim,
             terms: &mut context.accounts.tip_terms,
             payer: &context.accounts.payer,
@@ -142,11 +142,15 @@ pub fn admit_native_tip(
 
 // Both recipient-key and authenticated PDA paths share exactly one claim/count
 // and immutable route implementation. This context has no account initialization.
+pub(crate) enum TipCommitmentEvidence<'a> {
+    Direct(&'a Account<NativeCommitment>),
+    Root(&'a Account<NativeRootPath>),
+}
 pub(crate) struct TipAdmission<'a> {
     pub currency: &'a Account<NativeCurrency>,
     pub epoch: &'a mut Account<NativeEpoch>,
     pub verification: &'a Account<NativeVerification>,
-    pub commitment: &'a Account<NativeCommitment>,
+    pub commitment: TipCommitmentEvidence<'a>,
     pub claim: &'a mut Account<NativeClaim>,
     pub terms: &'a mut Account<NativeTip>,
     pub payer: &'a Signer,
@@ -168,12 +172,25 @@ pub(crate) fn complete_tip_admission(
         MiningError::TipAboveMaximum
     );
     let fingerprint = verified_work(config, epoch, proof, config.address(), epoch.address())?;
-    require!(
-        accounts.commitment.epoch == *epoch.address()
-            && accounts.commitment.registered == 1
-            && accounts.commitment.value == tip_commitment(&fingerprint, tip, payee),
-        MiningError::CommitmentMissing
-    );
+    let value = tip_commitment(&fingerprint, tip, payee);
+    match accounts.commitment {
+        TipCommitmentEvidence::Direct(commitment) => {
+            require!(
+                commitment.epoch == *epoch.address()
+                    && commitment.registered == 1
+                    && commitment.value == value,
+                MiningError::CommitmentMissing
+            );
+        }
+        TipCommitmentEvidence::Root(membership) => super::roots::checked_root_membership(
+            membership,
+            proof,
+            proof.address(),
+            config.address(),
+            epoch.address(),
+            &value,
+        )?,
+    }
     let currency = *config.address();
     let recipient = proof.recipient;
     let paid_to = payee.unwrap_or(logical_submitter);

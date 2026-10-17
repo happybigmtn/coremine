@@ -9,6 +9,8 @@ pub use instructions::airdrop::*;
 pub use instructions::native::*;
 pub use instructions::pda_tip::*;
 pub use instructions::pda_prework::*;
+pub use instructions::roots::*;
+pub use instructions::pda_root_tip::*;
 pub use instructions::tip::*;
 pub use state::native::*;
 
@@ -20,6 +22,16 @@ declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
 pub mod solana {
     use super::*;
 
+    pub fn record_native_root(context:&mut Context<RecordNativeRootAccountConstraints>,value:[u8;32])->Result<()> {instructions::roots::record_native_root(context,value)}
+    pub fn record_native_leaves(context:&mut Context<RecordNativeRootAccountConstraints>,value:[u8;32],commitments:Vec<[u8;32]>)->Result<()> {instructions::roots::record_native_leaves(context,value,commitments)}
+    pub fn begin_native_root_path(context:&mut Context<BeginNativeRootPathAccountConstraints>,binding:[u8;32],position:u64,length:u64,path_hash:[u8;32],tip:u64,payee:Option<Address>)->Result<()> {instructions::roots::begin_native_root_path(context,binding,position,length,path_hash,tip,payee)}
+    pub fn write_native_root_path(context:&mut Context<WriteNativeRootPathAccountConstraints>,expected_cursor:u64,siblings:Vec<[u8;32]>)->Result<()> {instructions::roots::write_native_root_path(context,expected_cursor,siblings)}
+    pub fn close_native_root_path(context:&mut Context<CloseNativeRootPathAccountConstraints>)->Result<()> {instructions::roots::close_native_root_path(context)}
+    pub fn close_native_root(context:&mut Context<CloseNativeRootAccountConstraints>)->Result<()> {instructions::roots::close_native_root(context)}
+    pub fn admit_native_root_proof(context:&mut Context<AdmitNativeRootProofAccountConstraints>)->Result<()> {instructions::roots::admit_native_root_proof(context)}
+    pub fn admit_native_root_tip(context:&mut Context<AdmitNativeRootTipAccountConstraints>,tip:u64,payee:Option<Address>)->Result<()> {instructions::roots::admit_native_root_tip(context,tip,payee)}
+    pub fn authorize_native_pda_root_tip(context:&mut Context<AuthorizeNativePdaRootTipAccountConstraints>,tip:u64,payee:Option<Address>)->Result<()> {instructions::pda_root_tip::authorize_native_pda_root_tip(context,tip,payee)}
+    pub fn admit_native_pda_root_tip(context:&mut Context<AdmitNativePdaRootTipAccountConstraints>,tip:u64,payee:Option<Address>)->Result<()> {instructions::pda_root_tip::admit_native_pda_root_tip(context,tip,payee)}
     pub fn create_currency_v3(
         context: &mut Context<CreateCurrencyV3AccountConstraints>,
         parameters: CurrencyParameters,

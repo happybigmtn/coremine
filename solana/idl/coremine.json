@@ -8,6 +8,138 @@
   },
   "instructions": [
     {
+      "name": "admit_native_pda_root_tip",
+      "discriminator": [
+        51,
+        69,
+        90,
+        134,
+        51,
+        180,
+        191,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tip_terms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "admit_native_pda_tip",
       "discriminator": [
         85,
@@ -187,6 +319,151 @@
         }
       ],
       "args": []
+    },
+    {
+      "name": "admit_native_root_proof",
+      "discriminator": [
+        206,
+        221,
+        91,
+        43,
+        251,
+        246,
+        163,
+        115
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "admit_native_root_tip",
+      "discriminator": [
+        139,
+        162,
+        103,
+        84,
+        229,
+        173,
+        80,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tip_terms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient_authority",
+          "signer": true,
+          "optional": true,
+          "address": "verification.recipient"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
     },
     {
       "name": "admit_native_tip",
@@ -377,6 +654,148 @@
         {
           "name": "expected_sequence",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "authorize_native_pda_root_tip",
+      "discriminator": [
+        52,
+        134,
+        135,
+        55,
+        241,
+        223,
+        79,
+        157
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "docs": [
+            "CHECK: only its exact canonical future claim address is used, not its data."
+          ]
+        },
+        {
+          "name": "tip_terms",
+          "docs": [
+            "CHECK: only its exact canonical future terms address is used, not its data."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
         }
       ]
     },
@@ -723,6 +1142,131 @@
         {
           "name": "hint",
           "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "begin_native_root_path",
+      "discriminator": [
+        43,
+        84,
+        149,
+        125,
+        221,
+        143,
+        156,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "root"
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116,
+                  45,
+                  112,
+                  97,
+                  116,
+                  104,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "verification"
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "binding"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "binding",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "type": "u64"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "path_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
         }
       ]
     },
@@ -1106,6 +1650,82 @@
           "relations": [
             "verification"
           ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_native_root",
+      "discriminator": [
+        212,
+        247,
+        221,
+        30,
+        191,
+        99,
+        217,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "root",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: immutable original rent payer only."
+          ],
+          "writable": true,
+          "address": "root.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_native_root_path",
+      "discriminator": [
+        100,
+        186,
+        115,
+        253,
+        146,
+        133,
+        237,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "membership",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: immutable original rent payer only."
+          ],
+          "writable": true,
+          "address": "membership.authority"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": []
@@ -1680,6 +2300,179 @@
       ]
     },
     {
+      "name": "record_native_leaves",
+      "discriminator": [
+        195,
+        40,
+        97,
+        191,
+        255,
+        88,
+        206,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "root",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "arg",
+                "path": "value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "commitments",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "record_native_root",
+      "discriminator": [
+        50,
+        75,
+        192,
+        103,
+        236,
+        180,
+        148,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "root",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "arg",
+                "path": "value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "software_multiply",
       "discriminator": [
         34,
@@ -1898,6 +2691,59 @@
       ]
     },
     {
+      "name": "write_native_root_path",
+      "discriminator": [
+        187,
+        138,
+        63,
+        182,
+        194,
+        229,
+        66,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "membership"
+          ]
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "membership",
+          "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_cursor",
+          "type": "u64"
+        },
+        {
+          "name": "siblings",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "write_verification",
       "discriminator": [
         216,
@@ -2038,6 +2884,32 @@
       ]
     },
     {
+      "name": "NativeRoot",
+      "discriminator": [
+        22,
+        221,
+        63,
+        207,
+        218,
+        204,
+        110,
+        198
+      ]
+    },
+    {
+      "name": "NativeRootPath",
+      "discriminator": [
+        253,
+        107,
+        114,
+        132,
+        59,
+        59,
+        72,
+        102
+      ]
+    },
+    {
       "name": "NativeSupply",
       "discriminator": [
         50,
@@ -2102,6 +2974,32 @@
         102,
         208,
         208
+      ]
+    },
+    {
+      "name": "NativeLeavesRecorded",
+      "discriminator": [
+        203,
+        238,
+        33,
+        192,
+        214,
+        241,
+        12,
+        71
+      ]
+    },
+    {
+      "name": "NativeRootRecorded",
+      "discriminator": [
+        55,
+        182,
+        208,
+        111,
+        59,
+        201,
+        82,
+        189
       ]
     },
     {
@@ -2841,6 +3739,42 @@
       }
     },
     {
+      "name": "NativeLeavesRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "commitments",
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "NativePdaTipConsent",
       "serialization": "bytemuck",
       "repr": {
@@ -2974,6 +3908,231 @@
               "array": [
                 "u8",
                 7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeRoot",
+      "docs": [
+        "Root records occupy a distinct namespace/kind from direct commitments."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "value",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "registered",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeRootPath",
+      "docs": [
+        "Ordered, full-depth membership transport bound to actual verified work."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "verification",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": "pubkey"
+          },
+          {
+            "name": "root_value",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "commitment",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "binding",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "path_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "siblings",
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                },
+                24
+              ]
+            }
+          },
+          {
+            "name": "position",
+            "type": "u64"
+          },
+          {
+            "name": "length",
+            "type": "u64"
+          },
+          {
+            "name": "cursor",
+            "type": "u64"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "payee",
+            "type": "pubkey"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "ready",
+            "type": "u8"
+          },
+          {
+            "name": "payee_present",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeRootRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "digest",
+            "type": {
+              "array": [
+                "u8",
+                32
               ]
             }
           }

@@ -14,6 +14,138 @@ export type Solana = {
   },
   "instructions": [
     {
+      "name": "admitNativePdaRootTip",
+      "discriminator": [
+        51,
+        69,
+        90,
+        134,
+        51,
+        180,
+        191,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tipTerms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "admitNativePdaTip",
       "discriminator": [
         85,
@@ -193,6 +325,151 @@ export type Solana = {
         }
       ],
       "args": []
+    },
+    {
+      "name": "admitNativeRootProof",
+      "discriminator": [
+        206,
+        221,
+        91,
+        43,
+        251,
+        246,
+        163,
+        115
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "admitNativeRootTip",
+      "discriminator": [
+        139,
+        162,
+        103,
+        84,
+        229,
+        173,
+        80,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tipTerms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipientAuthority",
+          "signer": true,
+          "optional": true,
+          "address": "verification.recipient"
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
     },
     {
       "name": "admitNativeTip",
@@ -383,6 +660,148 @@ export type Solana = {
         {
           "name": "expectedSequence",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "authorizeNativePdaRootTip",
+      "discriminator": [
+        52,
+        134,
+        135,
+        55,
+        241,
+        223,
+        79,
+        157
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership"
+        },
+        {
+          "name": "claim",
+          "docs": [
+            "CHECK: only its exact canonical future claim address is used, not its data."
+          ]
+        },
+        {
+          "name": "tipTerms",
+          "docs": [
+            "CHECK: only its exact canonical future terms address is used, not its data."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
         }
       ]
     },
@@ -729,6 +1148,131 @@ export type Solana = {
         {
           "name": "hint",
           "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "beginNativeRootPath",
+      "discriminator": [
+        43,
+        84,
+        149,
+        125,
+        221,
+        143,
+        156,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "root"
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "membership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116,
+                  45,
+                  112,
+                  97,
+                  116,
+                  104,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "verification"
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "arg",
+                "path": "binding"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "binding",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "type": "u64"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "pathHash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
         }
       ]
     },
@@ -1112,6 +1656,82 @@ export type Solana = {
           "relations": [
             "verification"
           ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeNativeRoot",
+      "discriminator": [
+        212,
+        247,
+        221,
+        30,
+        191,
+        99,
+        217,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "root",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: immutable original rent payer only."
+          ],
+          "writable": true,
+          "address": "root.rent_recipient"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "closeNativeRootPath",
+      "discriminator": [
+        100,
+        186,
+        115,
+        253,
+        146,
+        133,
+        237,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "membership",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: immutable original rent payer only."
+          ],
+          "writable": true,
+          "address": "membership.authority"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
         }
       ],
       "args": []
@@ -1686,6 +2306,179 @@ export type Solana = {
       ]
     },
     {
+      "name": "recordNativeLeaves",
+      "discriminator": [
+        195,
+        40,
+        97,
+        191,
+        255,
+        88,
+        206,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "root",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "arg",
+                "path": "value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "commitments",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "recordNativeRoot",
+      "discriminator": [
+        50,
+        75,
+        192,
+        103,
+        236,
+        180,
+        148,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "root",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  114,
+                  111,
+                  111,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "epoch"
+              },
+              {
+                "kind": "arg",
+                "path": "value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "value",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "softwareMultiply",
       "discriminator": [
         34,
@@ -1904,6 +2697,59 @@ export type Solana = {
       ]
     },
     {
+      "name": "writeNativeRootPath",
+      "discriminator": [
+        187,
+        138,
+        63,
+        182,
+        194,
+        229,
+        66,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "membership"
+          ]
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "membership",
+          "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions only."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expectedCursor",
+          "type": "u64"
+        },
+        {
+          "name": "siblings",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "writeVerification",
       "discriminator": [
         216,
@@ -2044,6 +2890,32 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativeRoot",
+      "discriminator": [
+        22,
+        221,
+        63,
+        207,
+        218,
+        204,
+        110,
+        198
+      ]
+    },
+    {
+      "name": "nativeRootPath",
+      "discriminator": [
+        253,
+        107,
+        114,
+        132,
+        59,
+        59,
+        72,
+        102
+      ]
+    },
+    {
       "name": "nativeSupply",
       "discriminator": [
         50,
@@ -2108,6 +2980,32 @@ export type Solana = {
         102,
         208,
         208
+      ]
+    },
+    {
+      "name": "nativeLeavesRecorded",
+      "discriminator": [
+        203,
+        238,
+        33,
+        192,
+        214,
+        241,
+        12,
+        71
+      ]
+    },
+    {
+      "name": "nativeRootRecorded",
+      "discriminator": [
+        55,
+        182,
+        208,
+        111,
+        59,
+        201,
+        82,
+        189
       ]
     },
     {
@@ -2847,6 +3745,42 @@ export type Solana = {
       }
     },
     {
+      "name": "nativeLeavesRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "commitments",
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  32
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "nativePdaTipConsent",
       "serialization": "bytemuck",
       "repr": {
@@ -2980,6 +3914,231 @@ export type Solana = {
               "array": [
                 "u8",
                 7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeRoot",
+      "docs": [
+        "Root records occupy a distinct namespace/kind from direct commitments."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "value",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "registered",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "rentRecipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeRootPath",
+      "docs": [
+        "Ordered, full-depth membership transport bound to actual verified work."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "verification",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": "pubkey"
+          },
+          {
+            "name": "rootValue",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "commitment",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "binding",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pathHash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "siblings",
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                },
+                24
+              ]
+            }
+          },
+          {
+            "name": "position",
+            "type": "u64"
+          },
+          {
+            "name": "length",
+            "type": "u64"
+          },
+          {
+            "name": "cursor",
+            "type": "u64"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "payee",
+            "type": "pubkey"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "ready",
+            "type": "u8"
+          },
+          {
+            "name": "payeePresent",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeRootRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "digest",
+            "type": {
+              "array": [
+                "u8",
+                32
               ]
             }
           }

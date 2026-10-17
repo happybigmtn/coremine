@@ -1,7 +1,10 @@
 use super::{
     advance::require_advance,
     native::{now, verified_work},
-    tip::{complete_tip_admission, tip_authorization_hash, TipAdmission, TIP_SEED},
+    tip::{
+        complete_tip_admission, tip_authorization_hash, TipAdmission, TipCommitmentEvidence,
+        TIP_SEED,
+    },
 };
 use crate::{state::native::*, MiningError};
 use anchor_lang::{
@@ -11,7 +14,7 @@ use anchor_lang::{
 
 pub const PDA_TIP_CONSENT_SEED: &[u8] = b"native-pda-tip-consent-v1";
 
-fn binding(
+pub(crate) fn binding(
     currency: &Account<NativeCurrency>,
     epoch: &Account<NativeEpoch>,
     verification: &Account<NativeVerification>,
@@ -230,7 +233,7 @@ pub fn admit_native_pda_tip(
             currency: &accounts.currency,
             epoch: &mut accounts.epoch,
             verification: &accounts.verification,
-            commitment: &accounts.commitment,
+            commitment: TipCommitmentEvidence::Direct(&accounts.commitment),
             claim: &mut accounts.claim,
             terms: &mut accounts.tip_terms,
             payer: &accounts.payer,

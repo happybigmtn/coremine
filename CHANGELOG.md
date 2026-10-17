@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add separate native root/published-leaf records and full-depth staged ordered
+  membership for zero/key/Ed25519/PDA claims sharing the existing claim registry.
+  Transport/leaf-cap decision and affected Source/DATA qualification are pending.
+
+
 - Add immutable runtime PDA pre-work authorization, expiry-only fixed refunds and
   a distinct finalized/fenced finite PDA-worker checkpoint. Retain key signatures,
   the full proof and post-proof handoff, shared claims and conserved collection.
