@@ -244,4 +244,5 @@ pub enum MiningError {
     SupplyExceeded,
     IntegerOverflow,
     ClockOutOfRange,
+    TokenConservation,
 }

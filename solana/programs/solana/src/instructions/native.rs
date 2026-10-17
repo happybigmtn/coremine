@@ -1,8 +1,8 @@
 use crate::{software, state::native::*, MiningError};
-use anchor_lang::{address, prelude::*};
+use anchor_lang::{address, prelude::*, CpiContext};
 use anchor_spl::{
-    mint::{self, Mint},
-    token::{Token, TokenAccount, TokenCpiExt},
+    mint,
+    token_interface::{self, Mint, TokenAccount, TokenInterface},
 };
 use crypto_bigint::U2048;
 
@@ -127,9 +127,9 @@ pub struct CreateCurrencyAccountConstraints {
     pub payer: Signer,
     #[account(init, payer=payer, seeds=[b"native-currency",payer.address().as_ref(),&parameters.identity],bump)]
     pub currency: Account<NativeCurrency>,
-    #[account(init,payer=payer,mint::decimals=parameters.decimals,mint::authority=currency)]
-    pub mint: Account<Mint>,
-    pub token_program: Program<Token>,
+    #[account(init,payer=payer,mint::decimals=parameters.decimals,mint::authority=currency,mint::token_program=token_program)]
+    pub mint: InterfaceAccount<Mint>,
+    pub token_program: Interface<'static, TokenInterface>,
     pub system_program: Program<System>,
 }
 
@@ -680,6 +680,8 @@ pub fn collect_native_claim(
         .budget
         .checked_div(epoch.count)
         .ok_or(MiningError::InvalidConfiguration)?;
+    let supply_before = context.accounts.mint.supply();
+    let recipient_before = context.accounts.destination.amount();
     let after = currency
         .mined_total
         .checked_add(reward)
@@ -705,15 +707,32 @@ pub fn collect_native_claim(
             identity.as_ref(),
             bump.as_ref(),
         ];
-        context.accounts.token_program.mint_to_checked(
-            &mut context.accounts.mint,
-            &mut context.accounts.destination,
-            currency,
-            &[&authority_seeds[..]],
+        token_interface::mint_to_checked(
+            CpiContext::new_with_signer(
+                context.accounts.token_program.address(),
+                token_interface::MintToChecked {
+                    mint: context.accounts.mint.try_to_cpi_handle_mut()?,
+                    to: context.accounts.destination.try_to_cpi_handle_mut()?,
+                    authority: currency.to_cpi_handle(),
+                },
+                &[&authority_seeds[..]],
+            ),
             reward,
             decimals,
         )?;
     }
+    context.accounts.mint.revalidate_after_cpi()?;
+    context.accounts.destination.revalidate_after_cpi()?;
+    require!(
+        context.accounts.mint.supply().checked_sub(supply_before) == Some(reward)
+            && context
+                .accounts
+                .destination
+                .amount()
+                .checked_sub(recipient_before)
+                == Some(reward),
+        MiningError::TokenConservation
+    );
     Ok(())
 }
 
@@ -771,14 +790,14 @@ pub struct CollectNativeClaimAccountConstraints {
     pub epoch: Account<NativeEpoch>,
     #[account(mut,seeds=[b"native-claim",epoch.address().as_ref(),claim.recipient.as_ref()],bump=claim.bump)]
     pub claim: Account<NativeClaim>,
-    #[account(mut,address=currency.mint,mint::authority=currency,mint::decimals=currency.decimals)]
-    pub mint: Account<Mint>,
+    #[account(mut,address=currency.mint,mint::authority=currency,mint::decimals=currency.decimals,mint::token_program=token_program)]
+    pub mint: InterfaceAccount<Mint>,
     /// CHECK: full32-byte immutable claim recipient determines the token owner.
     #[account(unsafe(dup),address=claim.recipient)]
     pub recipient: UncheckedAccount,
     #[account(init_if_needed,payer=payer,associated_token::mint=mint,associated_token::authority=recipient,associated_token::token_program=token_program)]
-    pub destination: Account<TokenAccount>,
-    pub token_program: Program<Token>,
+    pub destination: InterfaceAccount<TokenAccount>,
+    pub token_program: Interface<'static, TokenInterface>,
     pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
 }

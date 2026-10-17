@@ -59,6 +59,14 @@ fn create(
     mint: &Keypair,
     parameters: solana::CurrencyParameters,
 ) -> anchor_lang::solana_program::instruction::Instruction {
+    create_for_token(payer, mint, parameters, anchor_spl::token::Token::id())
+}
+fn create_for_token(
+    payer: &Keypair,
+    mint: &Keypair,
+    parameters: solana::CurrencyParameters,
+    token_program: Address,
+) -> anchor_lang::solana_program::instruction::Instruction {
     anchor_lang::solana_program::instruction::Instruction::new_with_bytes(
         solana::id(),
         &solana::instruction::CreateCurrency {
@@ -69,7 +77,7 @@ fn create(
             payer: payer.pubkey(),
             currency: currency_address(payer, &parameters),
             mint: mint.pubkey(),
-            token_program: anchor_spl::token::Token::id(),
+            token_program,
             system_program: System::id(),
         }
         .to_account_metas(None),
@@ -534,23 +542,20 @@ fn admit(
         },
     )
 }
-fn destination(mint: Address, recipient: Address) -> Address {
+fn destination_for_token(mint: Address, recipient: Address, token_program: Address) -> Address {
     Address::find_program_address(
-        &[
-            recipient.as_ref(),
-            anchor_spl::token::Token::id().as_ref(),
-            mint.as_ref(),
-        ],
+        &[recipient.as_ref(), token_program.as_ref(), mint.as_ref()],
         &anchor_spl::associated_token::AssociatedToken::id(),
     )
     .0
 }
-fn collect(
+fn collect_for_token(
     payer: &Keypair,
     currency: Address,
     epoch: Address,
     mint: Address,
     recipient: Address,
+    token_program: Address,
 ) -> Instruction {
     ix(
         solana::instruction::CollectNativeClaim {},
@@ -561,8 +566,8 @@ fn collect(
             claim: claim_address(epoch, recipient),
             mint,
             recipient,
-            destination: destination(mint, recipient),
-            token_program: anchor_spl::token::Token::id(),
+            destination: destination_for_token(mint, recipient, token_program),
+            token_program,
             associated_token_program: anchor_spl::associated_token::AssociatedToken::id(),
             system_program: System::id(),
         },
@@ -570,6 +575,13 @@ fn collect(
 }
 #[test]
 fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims() {
+    native_token_lifecycle(anchor_spl::token::Token::id());
+}
+#[test]
+fn native_token_extensions_collects_real_rewards_and_recovers_rent() {
+    native_token_lifecycle(anchor_spl::token_2022::Token2022::id());
+}
+fn native_token_lifecycle(token_program: Address) {
     let mut svm = LiteSVM::new();
     let founder = Keypair::new();
     let second = Keypair::new();
@@ -593,7 +605,7 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
         &mut svm,
         &founder,
         Some(&mint),
-        create(&founder, &mint, params),
+        create_for_token(&founder, &mint, params, token_program),
     );
     let epoch = start(&mut svm, &founder, currency, 1, None, None);
     seed(&mut svm, &founder, currency, epoch);
@@ -721,27 +733,86 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
     refuses(
         &mut svm,
         &founder,
-        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+        collect_for_token(
+            &founder,
+            currency,
+            epoch,
+            mint.pubkey(),
+            founder.pubkey(),
+            token_program,
+        ),
         6012,
     );
     assert!(svm
-        .get_account(&destination(mint.pubkey(), founder.pubkey()))
+        .get_account(&destination_for_token(
+            mint.pubkey(),
+            founder.pubkey(),
+            token_program
+        ))
         .is_none());
     time(&mut svm, e.proof_deadline as i64, 13);
+    let wrong_program = if token_program == anchor_spl::token::Token::id() {
+        anchor_spl::token_2022::Token2022::id()
+    } else {
+        anchor_spl::token::Token::id()
+    };
+    let wrong_collection = collect_for_token(
+        &founder,
+        currency,
+        epoch,
+        mint.pubkey(),
+        founder.pubkey(),
+        wrong_program,
+    );
+    svm.expire_blockhash();
+    let wrong_transaction = transaction(&svm, &founder, None, wrong_collection);
+    let failure = svm.send_transaction(wrong_transaction).unwrap_err();
+    assert!(format!("{:?}", failure.err).contains("IllegalOwner"));
+    assert_eq!(
+        state::<solana::NativeClaim>(&svm, claim_address(epoch, a.recipient)).collected,
+        0
+    );
+    assert_eq!(
+        state::<solana::NativeCurrency>(&svm, currency).mined_total,
+        0
+    );
+    assert!(svm
+        .get_account(&destination_for_token(
+            mint.pubkey(),
+            founder.pubkey(),
+            wrong_program
+        ))
+        .is_none());
     // The token-account rent payer and transaction fee sponsor may differ.
     send(
         &mut svm,
         &second,
         Some(&founder),
-        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+        collect_for_token(
+            &founder,
+            currency,
+            epoch,
+            mint.pubkey(),
+            founder.pubkey(),
+            token_program,
+        ),
     );
     send(
         &mut svm,
         &second,
         None,
-        collect(&second, currency, epoch, mint.pubkey(), second.pubkey()),
+        collect_for_token(
+            &second,
+            currency,
+            epoch,
+            mint.pubkey(),
+            second.pubkey(),
+            token_program,
+        ),
     );
-    let mint_data = svm.get_account(&mint.pubkey()).unwrap().data;
+    let mint_account = svm.get_account(&mint.pubkey()).unwrap();
+    assert_eq!(mint_account.owner, token_program);
+    let mint_data = mint_account.data;
     let supply = u64::from_le_bytes(mint_data[36..44].try_into().unwrap());
     assert_eq!(supply, 4);
     assert_eq!(
@@ -749,16 +820,30 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
         4
     );
     for recipient in [founder.pubkey(), second.pubkey()] {
-        let data = svm
-            .get_account(&destination(mint.pubkey(), recipient))
-            .unwrap()
-            .data;
+        let destination_account = svm
+            .get_account(&destination_for_token(
+                mint.pubkey(),
+                recipient,
+                token_program,
+            ))
+            .unwrap();
+        assert_eq!(destination_account.owner, token_program);
+        let data = destination_account.data;
+        assert_eq!(&data[..32], mint.pubkey().as_ref());
+        assert_eq!(&data[32..64], recipient.as_ref());
         assert_eq!(u64::from_le_bytes(data[64..72].try_into().unwrap()), 2);
     }
     refuses(
         &mut svm,
         &founder,
-        collect(&founder, currency, epoch, mint.pubkey(), founder.pubkey()),
+        collect_for_token(
+            &founder,
+            currency,
+            epoch,
+            mint.pubkey(),
+            founder.pubkey(),
+            token_program,
+        ),
         6011,
     );
     for (payer, p, commit) in [(&founder, &a, ca), (&second, &b, cb)] {
@@ -872,7 +957,7 @@ fn native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_
     );
     println!(
         "{}",
-        json!({"native_lifecycle":{"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
+        json!({"native_lifecycle":{"token_program":token_program.to_string(),"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
     );
 }
 

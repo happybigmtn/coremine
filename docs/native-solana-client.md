@@ -115,7 +115,7 @@ local passing tests and private publication do not grant public deployment.
 | Automatic advance on state-changing actions | Missing | Port one-step advance and single-item rollback behavior; actual SVM assertions |
 | Repeated seed fix | Current explicit fix refuses repetition | Make it idempotent without changing seeded count/era; SVM regression |
 | Early void after starting-slot hash expiry | Missing before deadline | Detect genuine SlotHashes expiry; permit next epoch immediately without counting void |
-| Classic and Token Extensions compatibility | Classic-only native wrappers | Use v2 token interfaces in a separate affected source commit; both token programs pass |
+| Classic and Token Extensions compatibility | Native token-interface implementation; affected qualification pending | Both token programs must pass genuine proof/collection/rent and wrong-program rollback tests plus independent affected reviews |
 | Independent token-side emission ceiling | Current currency authority enforces ceiling in the mine program | Add separately enforced immutable token admission/counters; faulty-mine refusal and burn accounting |
 | Deployment immutability and code/version admission | No public deployment qualified | Prepare actual immutable-loader/code-hash controls; verify unsigned artifacts and admission |
 | Native tips and authorization | Direct zero-tip only | Full32-byte recipient-bound tip authorization, capped payout and conservation |

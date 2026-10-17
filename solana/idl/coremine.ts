@@ -2,122 +2,95 @@
  * Program IDL in camelCase format in order to be used in JS/TS.
  *
  * Note that this is only a type helper and is not the actual IDL. The original
- * IDL can be found at `solana/idl/coremine.json`.
+ * IDL can be found at `coremine.json`.
  */
 export type Solana = {
-  "address": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
-  "metadata": {
-    "name": "solana",
-    "version": "0.1.0",
-    "spec": "0.1.0",
-    "description": "Created with Anchor"
-  },
-  "instructions": [
+  address: "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES";
+  metadata: {
+    name: "solana";
+    version: "0.1.0";
+    spec: "0.1.0";
+    description: "Created with Anchor";
+  };
+  instructions: [
     {
-      "name": "admitNativeProof",
-      "discriminator": [
-        164,
-        20,
-        128,
-        240,
-        99,
-        33,
-        68,
-        144
-      ],
-      "accounts": [
+      name: "admitNativeProof";
+      discriminator: [164, 20, 128, 240, 99, 33, 68, 144];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency"
+          name: "currency";
         },
         {
-          "name": "epoch",
-          "writable": true
+          name: "epoch";
+          writable: true;
         },
         {
-          "name": "verification"
+          name: "verification";
         },
         {
-          "name": "commitment"
+          name: "commitment";
         },
         {
-          "name": "claim",
-          "writable": true
+          name: "claim";
+          writable: true;
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": []
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "advanceNativeProof",
-      "discriminator": [
-        45,
-        199,
-        167,
-        116,
-        142,
-        116,
-        227,
-        244
-      ],
-      "accounts": [
+      name: "advanceNativeProof";
+      discriminator: [45, 199, 167, 116, 142, 116, 227, 244];
+      accounts: [
         {
-          "name": "currency"
+          name: "currency";
         },
         {
-          "name": "epoch"
+          name: "epoch";
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": [
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [
         {
-          "name": "expectedSequence",
-          "type": "u64"
-        }
-      ]
+          name: "expectedSequence";
+          type: "u64";
+        },
+      ];
     },
     {
-      "name": "beginNativeProof",
-      "discriminator": [
-        161,
-        140,
-        205,
-        236,
-        41,
-        235,
-        213,
-        202
-      ],
-      "accounts": [
+      name: "beginNativeProof";
+      discriminator: [161, 140, 205, 236, 41, 235, 213, 202];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency"
+          name: "currency";
         },
         {
-          "name": "epoch"
+          name: "epoch";
         },
         {
-          "name": "verification",
-          "writable": true,
-          "pda": {
-            "seeds": [
+          name: "verification";
+          writable: true;
+          pda: {
+            seeds: [
               {
-                "kind": "const",
-                "value": [
+                kind: "const";
+                value: [
                   110,
                   97,
                   116,
@@ -129,336 +102,255 @@ export type Solana = {
                   114,
                   111,
                   111,
-                  102
-                ]
+                  102,
+                ];
               },
               {
-                "kind": "account",
-                "path": "currency"
+                kind: "account";
+                path: "currency";
               },
               {
-                "kind": "account",
-                "path": "epoch"
+                kind: "account";
+                path: "epoch";
               },
               {
-                "kind": "account",
-                "path": "payer"
+                kind: "account";
+                path: "payer";
               },
               {
-                "kind": "arg",
-                "path": "transcript"
-              }
-            ]
-          }
+                kind: "arg";
+                path: "transcript";
+              },
+            ];
+          };
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [
         {
-          "name": "transcript",
-          "type": {
-            "array": [
-              "u8",
-              32
-            ]
-          }
+          name: "transcript";
+          type: {
+            array: ["u8", 32];
+          };
         },
         {
-          "name": "recipient",
-          "type": "pubkey"
+          name: "recipient";
+          type: "pubkey";
         },
         {
-          "name": "hint",
-          "type": "u16"
-        }
-      ]
+          name: "hint";
+          type: "u16";
+        },
+      ];
     },
     {
-      "name": "closeNativeClaim",
-      "discriminator": [
-        45,
-        185,
-        131,
-        54,
-        148,
-        99,
-        182,
-        34
-      ],
-      "accounts": [
+      name: "closeNativeClaim";
+      discriminator: [45, 185, 131, 54, 148, 99, 182, 34];
+      accounts: [
         {
-          "name": "claim",
-          "writable": true
+          name: "claim";
+          writable: true;
         },
         {
-          "name": "refund",
-          "docs": [
-            "CHECK: fixed original rent recipient; this account receives lamports only."
-          ],
-          "writable": true,
-          "address": "claim.rent_recipient"
-        }
-      ],
-      "args": []
+          name: "refund";
+          docs: [
+            "CHECK: fixed original rent recipient; this account receives lamports only.",
+          ];
+          writable: true;
+          address: "claim.rent_recipient";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "closeNativeCommitment",
-      "discriminator": [
-        254,
-        222,
-        82,
-        146,
-        128,
-        190,
-        101,
-        28
-      ],
-      "accounts": [
+      name: "closeNativeCommitment";
+      discriminator: [254, 222, 82, 146, 128, 190, 101, 28];
+      accounts: [
         {
-          "name": "commitment",
-          "writable": true
+          name: "commitment";
+          writable: true;
         },
         {
-          "name": "refund",
-          "docs": [
-            "CHECK: fixed original rent recipient; this account receives lamports only."
-          ],
-          "writable": true,
-          "address": "commitment.rent_recipient"
-        }
-      ],
-      "args": []
+          name: "refund";
+          docs: [
+            "CHECK: fixed original rent recipient; this account receives lamports only.",
+          ];
+          writable: true;
+          address: "commitment.rent_recipient";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "closeNativeEpoch",
-      "discriminator": [
-        54,
-        173,
-        231,
-        31,
-        111,
-        137,
-        54,
-        143
-      ],
-      "accounts": [
+      name: "closeNativeEpoch";
+      discriminator: [54, 173, 231, 31, 111, 137, 54, 143];
+      accounts: [
         {
-          "name": "currency"
+          name: "currency";
         },
         {
-          "name": "epoch",
-          "writable": true
+          name: "epoch";
+          writable: true;
         },
         {
-          "name": "refund",
-          "docs": [
-            "CHECK: fixed original rent recipient; this account receives lamports only."
-          ],
-          "writable": true,
-          "address": "epoch.rent_recipient"
-        }
-      ],
-      "args": []
+          name: "refund";
+          docs: [
+            "CHECK: fixed original rent recipient; this account receives lamports only.",
+          ];
+          writable: true;
+          address: "epoch.rent_recipient";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "closeNativeProof",
-      "discriminator": [
-        186,
-        228,
-        221,
-        240,
-        99,
-        18,
-        181,
-        65
-      ],
-      "accounts": [
+      name: "closeNativeProof";
+      discriminator: [186, 228, 221, 240, 99, 18, 181, 65];
+      accounts: [
         {
-          "name": "verification",
-          "writable": true
+          name: "verification";
+          writable: true;
         },
         {
-          "name": "refund",
-          "writable": true,
-          "signer": true,
-          "address": "verification.rent_recipient"
-        }
-      ],
-      "args": []
+          name: "refund";
+          writable: true;
+          signer: true;
+          address: "verification.rent_recipient";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "collectNativeClaim",
-      "discriminator": [
-        219,
-        144,
-        208,
-        143,
-        98,
-        110,
-        34,
-        9
-      ],
-      "accounts": [
+      name: "collectNativeClaim";
+      discriminator: [219, 144, 208, 143, 98, 110, 34, 9];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency",
-          "writable": true
+          name: "currency";
+          writable: true;
         },
         {
-          "name": "epoch",
-          "writable": true
+          name: "epoch";
+          writable: true;
         },
         {
-          "name": "claim",
-          "writable": true
+          name: "claim";
+          writable: true;
         },
         {
-          "name": "mint",
-          "writable": true,
-          "relations": [
-            "currency"
-          ]
+          name: "mint";
+          writable: true;
+          relations: ["currency"];
         },
         {
-          "name": "recipient",
-          "docs": [
-            "CHECK: full32-byte immutable claim recipient determines the token owner."
-          ],
-          "writable": true,
-          "relations": [
-            "claim"
-          ]
+          name: "recipient";
+          docs: [
+            "CHECK: full32-byte immutable claim recipient determines the token owner.",
+          ];
+          writable: true;
+          relations: ["claim"];
         },
         {
-          "name": "destination",
-          "writable": true
+          name: "destination";
+          writable: true;
         },
         {
-          "name": "tokenProgram",
-          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+          name: "tokenProgram";
         },
         {
-          "name": "associatedTokenProgram",
-          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+          name: "associatedTokenProgram";
+          address: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": []
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "createCurrency",
-      "discriminator": [
-        148,
-        249,
-        90,
-        34,
-        172,
-        92,
-        48,
-        196
-      ],
-      "accounts": [
+      name: "createCurrency";
+      discriminator: [148, 249, 90, 34, 172, 92, 48, 196];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency",
-          "writable": true
+          name: "currency";
+          writable: true;
         },
         {
-          "name": "mint",
-          "writable": true,
-          "signer": true
+          name: "mint";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "tokenProgram",
-          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+          name: "tokenProgram";
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [
         {
-          "name": "parameters",
-          "type": {
-            "defined": {
-              "name": "currencyParameters"
-            }
-          }
-        }
-      ]
+          name: "parameters";
+          type: {
+            defined: {
+              name: "currencyParameters";
+            };
+          };
+        },
+      ];
     },
     {
-      "name": "fixSeed",
-      "discriminator": [
-        164,
-        58,
-        15,
-        44,
-        251,
-        238,
-        136,
-        207
-      ],
-      "accounts": [
+      name: "fixSeed";
+      discriminator: [164, 58, 15, 44, 251, 238, 136, 207];
+      accounts: [
         {
-          "name": "currency",
-          "writable": true
+          name: "currency";
+          writable: true;
         },
         {
-          "name": "epoch",
-          "writable": true
+          name: "epoch";
+          writable: true;
         },
         {
-          "name": "slotHashes",
-          "docs": [
-            "CHECK: canonical SlotHashes sysvar identity is enforced; bytes are bounded and parsed above."
-          ],
-          "address": "SysvarS1otHashes111111111111111111111111111"
-        }
-      ],
-      "args": []
+          name: "slotHashes";
+          docs: [
+            "CHECK: canonical SlotHashes sysvar identity is enforced; bytes are bounded and parsed above.",
+          ];
+          address: "SysvarS1otHashes111111111111111111111111111";
+        },
+      ];
+      args: [];
     },
     {
-      "name": "initializeVerification",
-      "discriminator": [
-        128,
-        22,
-        164,
-        95,
-        180,
-        128,
-        48,
-        21
-      ],
-      "accounts": [
+      name: "initializeVerification";
+      discriminator: [128, 22, 164, 95, 180, 128, 48, 21];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "verification",
-          "writable": true,
-          "pda": {
-            "seeds": [
+          name: "verification";
+          writable: true;
+          pda: {
+            seeds: [
               {
-                "kind": "const",
-                "value": [
+                kind: "const";
+                value: [
                   118,
                   101,
                   114,
@@ -470,97 +362,74 @@ export type Solana = {
                   116,
                   105,
                   111,
-                  110
-                ]
+                  110,
+                ];
               },
               {
-                "kind": "account",
-                "path": "payer"
+                kind: "account";
+                path: "payer";
               },
               {
-                "kind": "arg",
-                "path": "transcript"
-              }
-            ]
-          }
+                kind: "arg";
+                path: "transcript";
+              },
+            ];
+          };
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [
         {
-          "name": "transcript",
-          "type": {
-            "array": [
-              "u8",
-              32
-            ]
-          }
-        }
-      ]
+          name: "transcript";
+          type: {
+            array: ["u8", 32];
+          };
+        },
+      ];
     },
     {
-      "name": "measureModexp",
-      "discriminator": [
-        18,
-        53,
-        2,
-        227,
-        147,
-        227,
-        49,
-        107
-      ],
-      "accounts": [
+      name: "measureModexp";
+      discriminator: [18, 53, 2, 227, 147, 227, 49, 107];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "relations": [
-            "verification"
-          ]
+          name: "authority";
+          signer: true;
+          relations: ["verification"];
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": []
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [];
     },
     {
-      "name": "recordCommitment",
-      "discriminator": [
-        73,
-        240,
-        201,
-        91,
-        242,
-        96,
-        145,
-        38
-      ],
-      "accounts": [
+      name: "recordCommitment";
+      discriminator: [73, 240, 201, 91, 242, 96, 145, 38];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency"
+          name: "currency";
         },
         {
-          "name": "epoch",
-          "writable": true
+          name: "epoch";
+          writable: true;
         },
         {
-          "name": "commitment",
-          "writable": true,
-          "pda": {
-            "seeds": [
+          name: "commitment";
+          writable: true;
+          pda: {
+            seeds: [
               {
-                "kind": "const",
-                "value": [
+                kind: "const";
+                value: [
                   110,
                   97,
                   116,
@@ -573,131 +442,97 @@ export type Solana = {
                   109,
                   109,
                   105,
-                  116
-                ]
+                  116,
+                ];
               },
               {
-                "kind": "account",
-                "path": "epoch"
+                kind: "account";
+                path: "epoch";
               },
               {
-                "kind": "arg",
-                "path": "value"
-              }
-            ]
-          }
+                kind: "arg";
+                path: "value";
+              },
+            ];
+          };
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [
         {
-          "name": "value",
-          "type": {
-            "array": [
-              "u8",
-              32
-            ]
-          }
-        }
-      ]
+          name: "value";
+          type: {
+            array: ["u8", 32];
+          };
+        },
+      ];
     },
     {
-      "name": "softwareMultiply",
-      "discriminator": [
-        34,
-        31,
-        53,
-        192,
-        129,
-        198,
-        192,
-        146
-      ],
-      "accounts": [
+      name: "softwareMultiply";
+      discriminator: [34, 31, 53, 192, 129, 198, 192, 146];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "relations": [
-            "verification"
-          ]
+          name: "authority";
+          signer: true;
+          relations: ["verification"];
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": [
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [
         {
-          "name": "repetitions",
-          "type": "u32"
-        }
-      ]
+          name: "repetitions";
+          type: "u32";
+        },
+      ];
     },
     {
-      "name": "softwarePrime",
-      "discriminator": [
-        113,
-        141,
-        110,
-        214,
-        78,
-        56,
-        110,
-        180
-      ],
-      "accounts": [
+      name: "softwarePrime";
+      discriminator: [113, 141, 110, 214, 78, 56, 110, 180];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "relations": [
-            "verification"
-          ]
+          name: "authority";
+          signer: true;
+          relations: ["verification"];
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": [
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [
         {
-          "name": "rounds",
-          "type": "u64"
-        }
-      ]
+          name: "rounds";
+          type: "u64";
+        },
+      ];
     },
     {
-      "name": "startEpoch",
-      "discriminator": [
-        204,
-        248,
-        232,
-        82,
-        251,
-        45,
-        164,
-        113
-      ],
-      "accounts": [
+      name: "startEpoch";
+      discriminator: [204, 248, 232, 82, 251, 45, 164, 113];
+      accounts: [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
+          name: "payer";
+          writable: true;
+          signer: true;
         },
         {
-          "name": "currency",
-          "writable": true
+          name: "currency";
+          writable: true;
         },
         {
-          "name": "epoch",
-          "writable": true,
-          "pda": {
-            "seeds": [
+          name: "epoch";
+          writable: true;
+          pda: {
+            seeds: [
               {
-                "kind": "const",
-                "value": [
+                kind: "const";
+                value: [
                   110,
                   97,
                   116,
@@ -709,876 +544,711 @@ export type Solana = {
                   112,
                   111,
                   99,
-                  104
-                ]
+                  104,
+                ];
               },
               {
-                "kind": "account",
-                "path": "currency"
+                kind: "account";
+                path: "currency";
               },
               {
-                "kind": "arg",
-                "path": "number"
-              }
-            ]
-          }
+                kind: "arg";
+                path: "number";
+              },
+            ];
+          };
         },
         {
-          "name": "previousEpoch",
-          "optional": true
+          name: "previousEpoch";
+          optional: true;
         },
         {
-          "name": "lastSeededEpoch",
-          "optional": true
+          name: "lastSeededEpoch";
+          optional: true;
         },
         {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
-        }
-      ],
-      "args": [
+          name: "systemProgram";
+          address: "11111111111111111111111111111111";
+        },
+      ];
+      args: [
         {
-          "name": "number",
-          "type": "u64"
-        }
-      ]
+          name: "number";
+          type: "u64";
+        },
+      ];
     },
     {
-      "name": "verifySoftwareChunk",
-      "discriminator": [
-        25,
-        195,
-        53,
-        197,
-        93,
-        217,
-        192,
-        207
-      ],
-      "accounts": [
+      name: "verifySoftwareChunk";
+      discriminator: [25, 195, 53, 197, 93, 217, 192, 207];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "relations": [
-            "verification"
-          ]
+          name: "authority";
+          signer: true;
+          relations: ["verification"];
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": []
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [];
     },
     {
-      "name": "writeNativeProof",
-      "discriminator": [
-        109,
-        249,
-        113,
-        65,
-        128,
-        26,
-        224,
-        117
-      ],
-      "accounts": [
+      name: "writeNativeProof";
+      discriminator: [109, 249, 113, 65, 128, 26, 224, 117];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "address": "verification.core.authority"
+          name: "authority";
+          signer: true;
+          address: "verification.core.authority";
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": [
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [
         {
-          "name": "chunk",
-          "type": {
-            "vec": "u8"
-          }
-        }
-      ]
+          name: "chunk";
+          type: {
+            vec: "u8";
+          };
+        },
+      ];
     },
     {
-      "name": "writeVerification",
-      "discriminator": [
-        216,
-        155,
-        20,
-        82,
-        122,
-        71,
-        46,
-        233
-      ],
-      "accounts": [
+      name: "writeVerification";
+      discriminator: [216, 155, 20, 82, 122, 71, 46, 233];
+      accounts: [
         {
-          "name": "authority",
-          "signer": true,
-          "relations": [
-            "verification"
-          ]
+          name: "authority";
+          signer: true;
+          relations: ["verification"];
         },
         {
-          "name": "verification",
-          "writable": true
-        }
-      ],
-      "args": [
+          name: "verification";
+          writable: true;
+        },
+      ];
+      args: [
         {
-          "name": "chunk",
-          "type": {
-            "vec": "u8"
-          }
-        }
-      ]
-    }
-  ],
-  "accounts": [
+          name: "chunk";
+          type: {
+            vec: "u8";
+          };
+        },
+      ];
+    },
+  ];
+  accounts: [
     {
-      "name": "nativeClaim",
-      "discriminator": [
-        159,
-        187,
-        221,
-        14,
-        133,
-        21,
-        106,
-        141
-      ]
+      name: "nativeClaim";
+      discriminator: [159, 187, 221, 14, 133, 21, 106, 141];
     },
     {
-      "name": "nativeCommitment",
-      "discriminator": [
-        106,
-        95,
-        182,
-        97,
-        198,
-        191,
-        5,
-        150
-      ]
+      name: "nativeCommitment";
+      discriminator: [106, 95, 182, 97, 198, 191, 5, 150];
     },
     {
-      "name": "nativeCurrency",
-      "discriminator": [
-        241,
-        28,
-        71,
-        137,
-        34,
-        232,
-        241,
-        183
-      ]
+      name: "nativeCurrency";
+      discriminator: [241, 28, 71, 137, 34, 232, 241, 183];
     },
     {
-      "name": "nativeEpoch",
-      "discriminator": [
-        152,
-        218,
-        111,
-        225,
-        190,
-        138,
-        146,
-        121
-      ]
+      name: "nativeEpoch";
+      discriminator: [152, 218, 111, 225, 190, 138, 146, 121];
     },
     {
-      "name": "nativeVerification",
-      "discriminator": [
-        187,
-        233,
-        214,
-        72,
-        176,
-        107,
-        68,
-        244
-      ]
+      name: "nativeVerification";
+      discriminator: [187, 233, 214, 72, 176, 107, 68, 244];
     },
     {
-      "name": "verification",
-      "discriminator": [
-        230,
-        33,
-        140,
-        88,
-        132,
-        240,
-        116,
-        178
-      ]
-    }
-  ],
-  "errors": [
+      name: "verification";
+      discriminator: [230, 33, 140, 88, 132, 240, 116, 178];
+    },
+  ];
+  errors: [
     {
-      "code": 6000,
-      "name": "invalidLength"
+      code: 6000;
+      name: "invalidLength";
     },
     {
-      "code": 6001,
-      "name": "alreadyVerified"
+      code: 6001;
+      name: "alreadyVerified";
     },
     {
-      "code": 6002,
-      "name": "invalidOperand"
+      code: 6002;
+      name: "invalidOperand";
     },
     {
-      "code": 6003,
-      "name": "invalidPrime"
+      code: 6003;
+      name: "invalidPrime";
     },
     {
-      "code": 6004,
-      "name": "invalidProof"
+      code: 6004;
+      name: "invalidProof";
     },
     {
-      "code": 6005,
-      "name": "modexpProbeDisabled"
+      code: 6005;
+      name: "modexpProbeDisabled";
     },
     {
-      "code": 6006,
-      "name": "invalidConfiguration"
+      code: 6006;
+      name: "invalidConfiguration";
     },
     {
-      "code": 6007,
-      "name": "wrongDomain"
+      code: 6007;
+      name: "wrongDomain";
     },
     {
-      "code": 6008,
-      "name": "wrongWindow"
+      code: 6008;
+      name: "wrongWindow";
     },
     {
-      "code": 6009,
-      "name": "seedUnavailable"
+      code: 6009;
+      name: "seedUnavailable";
     },
     {
-      "code": 6010,
-      "name": "commitmentMissing"
+      code: 6010;
+      name: "commitmentMissing";
     },
     {
-      "code": 6011,
-      "name": "duplicateClaim"
+      code: 6011;
+      name: "duplicateClaim";
     },
     {
-      "code": 6012,
-      "name": "notFinal"
+      code: 6012;
+      name: "notFinal";
     },
     {
-      "code": 6013,
-      "name": "supplyExceeded"
+      code: 6013;
+      name: "supplyExceeded";
     },
     {
-      "code": 6014,
-      "name": "integerOverflow"
+      code: 6014;
+      name: "integerOverflow";
     },
     {
-      "code": 6015,
-      "name": "clockOutOfRange"
-    }
-  ],
-  "types": [
-    {
-      "name": "currencyParameters",
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "identity",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          },
-          {
-            "name": "genesis",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          },
-          {
-            "name": "name",
-            "type": {
-              "array": [
-                "u8",
-                64
-              ]
-            }
-          },
-          {
-            "name": "symbol",
-            "type": {
-              "array": [
-                "u8",
-                16
-              ]
-            }
-          },
-          {
-            "name": "modulus",
-            "type": {
-              "array": [
-                "u8",
-                256
-              ]
-            }
-          },
-          {
-            "name": "decimals",
-            "type": "u8"
-          },
-          {
-            "name": "epochBudget",
-            "type": "u64"
-          },
-          {
-            "name": "eraLength",
-            "type": "u64"
-          },
-          {
-            "name": "squarings",
-            "type": "u64"
-          },
-          {
-            "name": "workWindow",
-            "type": "u64"
-          },
-          {
-            "name": "proofWindow",
-            "type": "u64"
-          },
-          {
-            "name": "earliestStart",
-            "type": "u64"
-          },
-          {
-            "name": "airdropCeiling",
-            "type": "u64"
-          }
-        ]
-      }
+      code: 6015;
+      name: "clockOutOfRange";
     },
     {
-      "name": "nativeClaim",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      code: 6016;
+      name: "tokenConservation";
+    },
+  ];
+  types: [
+    {
+      name: "currencyParameters";
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "currency",
-            "type": "pubkey"
+            name: "identity";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "epoch",
-            "type": "pubkey"
+            name: "genesis";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "recipient",
-            "type": "pubkey"
+            name: "name";
+            type: {
+              array: ["u8", 64];
+            };
           },
           {
-            "name": "rentRecipient",
-            "type": "pubkey"
+            name: "symbol";
+            type: {
+              array: ["u8", 16];
+            };
           },
           {
-            "name": "expires",
-            "type": "u64"
+            name: "modulus";
+            type: {
+              array: ["u8", 256];
+            };
           },
           {
-            "name": "admitted",
-            "type": "u64"
+            name: "decimals";
+            type: "u8";
           },
           {
-            "name": "collected",
-            "type": "u64"
+            name: "epochBudget";
+            type: "u64";
           },
           {
-            "name": "bump",
-            "type": "u8"
+            name: "eraLength";
+            type: "u64";
           },
           {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                7
-              ]
-            }
-          }
-        ]
-      }
+            name: "squarings";
+            type: "u64";
+          },
+          {
+            name: "workWindow";
+            type: "u64";
+          },
+          {
+            name: "proofWindow";
+            type: "u64";
+          },
+          {
+            name: "earliestStart";
+            type: "u64";
+          },
+          {
+            name: "airdropCeiling";
+            type: "u64";
+          },
+        ];
+      };
     },
     {
-      "name": "nativeCommitment",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      name: "nativeClaim";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "epoch",
-            "type": "pubkey"
+            name: "currency";
+            type: "pubkey";
           },
           {
-            "name": "value",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "epoch";
+            type: "pubkey";
           },
           {
-            "name": "registered",
-            "type": "u64"
+            name: "recipient";
+            type: "pubkey";
           },
           {
-            "name": "expires",
-            "type": "u64"
+            name: "rentRecipient";
+            type: "pubkey";
           },
           {
-            "name": "rentRecipient",
-            "type": "pubkey"
+            name: "expires";
+            type: "u64";
           },
           {
-            "name": "bump",
-            "type": "u8"
+            name: "admitted";
+            type: "u64";
           },
           {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                7
-              ]
-            }
-          }
-        ]
-      }
+            name: "collected";
+            type: "u64";
+          },
+          {
+            name: "bump";
+            type: "u8";
+          },
+          {
+            name: "padding";
+            type: {
+              array: ["u8", 7];
+            };
+          },
+        ];
+      };
     },
     {
-      "name": "nativeCurrency",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      name: "nativeCommitment";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "founder",
-            "type": "pubkey"
+            name: "epoch";
+            type: "pubkey";
           },
           {
-            "name": "identity",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "value";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "genesis",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "registered";
+            type: "u64";
           },
           {
-            "name": "mint",
-            "type": "pubkey"
+            name: "expires";
+            type: "u64";
           },
           {
-            "name": "name",
-            "type": {
-              "array": [
-                "u8",
-                64
-              ]
-            }
+            name: "rentRecipient";
+            type: "pubkey";
           },
           {
-            "name": "symbol",
-            "type": {
-              "array": [
-                "u8",
-                16
-              ]
-            }
+            name: "bump";
+            type: "u8";
           },
           {
-            "name": "modulus",
-            "type": {
-              "array": [
-                "u8",
-                256
-              ]
-            }
+            name: "padding";
+            type: {
+              array: ["u8", 7];
+            };
           },
-          {
-            "name": "epochBudget",
-            "type": "u64"
-          },
-          {
-            "name": "eraLength",
-            "type": "u64"
-          },
-          {
-            "name": "squarings",
-            "type": "u64"
-          },
-          {
-            "name": "workWindow",
-            "type": "u64"
-          },
-          {
-            "name": "proofWindow",
-            "type": "u64"
-          },
-          {
-            "name": "earliestStart",
-            "type": "u64"
-          },
-          {
-            "name": "airdropCeiling",
-            "type": "u64"
-          },
-          {
-            "name": "minedLifetime",
-            "type": "u64"
-          },
-          {
-            "name": "minedTotal",
-            "type": "u64"
-          },
-          {
-            "name": "latestEpoch",
-            "type": "u64"
-          },
-          {
-            "name": "seededCount",
-            "type": "u64"
-          },
-          {
-            "name": "lastSeededEpoch",
-            "type": "u64"
-          },
-          {
-            "name": "bump",
-            "type": "u8"
-          },
-          {
-            "name": "decimals",
-            "type": "u8"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                6
-              ]
-            }
-          }
-        ]
-      }
+        ];
+      };
     },
     {
-      "name": "nativeEpoch",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      name: "nativeCurrency";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "currency",
-            "type": "pubkey"
+            name: "founder";
+            type: "pubkey";
           },
           {
-            "name": "number",
-            "type": "u64"
+            name: "identity";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "startSlot",
-            "type": "u64"
+            name: "genesis";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "startTime",
-            "type": "u64"
+            name: "mint";
+            type: "pubkey";
           },
           {
-            "name": "commitDeadline",
-            "type": "u64"
+            name: "name";
+            type: {
+              array: ["u8", 64];
+            };
           },
           {
-            "name": "proofDeadline",
-            "type": "u64"
+            name: "symbol";
+            type: {
+              array: ["u8", 16];
+            };
           },
           {
-            "name": "budget",
-            "type": "u64"
+            name: "modulus";
+            type: {
+              array: ["u8", 256];
+            };
           },
           {
-            "name": "count",
-            "type": "u64"
+            name: "epochBudget";
+            type: "u64";
           },
           {
-            "name": "collectedCount",
-            "type": "u64"
+            name: "eraLength";
+            type: "u64";
           },
           {
-            "name": "rentRecipient",
-            "type": "pubkey"
+            name: "squarings";
+            type: "u64";
           },
           {
-            "name": "seed",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "workWindow";
+            type: "u64";
           },
           {
-            "name": "digest",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "proofWindow";
+            type: "u64";
           },
           {
-            "name": "previousSeed",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "earliestStart";
+            type: "u64";
           },
           {
-            "name": "previousDigest",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "airdropCeiling";
+            type: "u64";
           },
           {
-            "name": "bump",
-            "type": "u8"
+            name: "minedLifetime";
+            type: "u64";
           },
           {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                7
-              ]
-            }
-          }
-        ]
-      }
+            name: "minedTotal";
+            type: "u64";
+          },
+          {
+            name: "latestEpoch";
+            type: "u64";
+          },
+          {
+            name: "seededCount";
+            type: "u64";
+          },
+          {
+            name: "lastSeededEpoch";
+            type: "u64";
+          },
+          {
+            name: "bump";
+            type: "u8";
+          },
+          {
+            name: "decimals";
+            type: "u8";
+          },
+          {
+            name: "padding";
+            type: {
+              array: ["u8", 6];
+            };
+          },
+        ];
+      };
     },
     {
-      "name": "nativeVerification",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      name: "nativeEpoch";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "core",
-            "type": {
-              "defined": {
-                "name": "verification"
-              }
-            }
+            name: "currency";
+            type: "pubkey";
           },
           {
-            "name": "currency",
-            "type": "pubkey"
+            name: "number";
+            type: "u64";
           },
           {
-            "name": "epoch",
-            "type": "pubkey"
+            name: "startSlot";
+            type: "u64";
           },
           {
-            "name": "recipient",
-            "type": "pubkey"
+            name: "startTime";
+            type: "u64";
           },
           {
-            "name": "seed",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "commitDeadline";
+            type: "u64";
           },
           {
-            "name": "number",
-            "type": "u64"
+            name: "proofDeadline";
+            type: "u64";
           },
           {
-            "name": "expires",
-            "type": "u64"
+            name: "budget";
+            type: "u64";
           },
           {
-            "name": "sequence",
-            "type": "u64"
+            name: "count";
+            type: "u64";
           },
           {
-            "name": "rentRecipient",
-            "type": "pubkey"
+            name: "collectedCount";
+            type: "u64";
           },
           {
-            "name": "hint",
-            "type": "u16"
+            name: "rentRecipient";
+            type: "pubkey";
           },
           {
-            "name": "bump",
-            "type": "u8"
+            name: "seed";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                5
-              ]
-            }
-          }
-        ]
-      }
+            name: "digest";
+            type: {
+              array: ["u8", 32];
+            };
+          },
+          {
+            name: "previousSeed";
+            type: {
+              array: ["u8", 32];
+            };
+          },
+          {
+            name: "previousDigest";
+            type: {
+              array: ["u8", 32];
+            };
+          },
+          {
+            name: "bump";
+            type: "u8";
+          },
+          {
+            name: "padding";
+            type: {
+              array: ["u8", 7];
+            };
+          },
+        ];
+      };
     },
     {
-      "name": "verification",
-      "serialization": "bytemuck",
-      "repr": {
-        "kind": "c"
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
+      name: "nativeVerification";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
           {
-            "name": "authority",
-            "type": "pubkey"
+            name: "core";
+            type: {
+              defined: {
+                name: "verification";
+              };
+            };
           },
           {
-            "name": "length",
-            "type": "u64"
+            name: "currency";
+            type: "pubkey";
           },
           {
-            "name": "verified",
-            "type": "u64"
+            name: "epoch";
+            type: "pubkey";
           },
           {
-            "name": "data",
-            "type": {
-              "array": [
-                "u8",
-                1168
-              ]
-            }
+            name: "recipient";
+            type: "pubkey";
           },
           {
-            "name": "softwareResult",
-            "type": {
-              "array": [
-                "u8",
-                256
-              ]
-            }
+            name: "seed";
+            type: {
+              array: ["u8", 32];
+            };
           },
           {
-            "name": "transcript",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
+            name: "number";
+            type: "u64";
           },
           {
-            "name": "bump",
-            "type": "u8"
+            name: "expires";
+            type: "u64";
           },
           {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u8",
-                7
-              ]
-            }
+            name: "sequence";
+            type: "u64";
           },
           {
-            "name": "phase",
-            "type": "u64"
+            name: "rentRecipient";
+            type: "pubkey";
           },
           {
-            "name": "nextRound",
-            "type": "u64"
+            name: "hint";
+            type: "u16";
           },
           {
-            "name": "processedBits",
-            "type": "u64"
+            name: "bump";
+            type: "u8";
           },
           {
-            "name": "accumulator",
-            "type": {
-              "array": [
-                "u8",
-                256
-              ]
-            }
+            name: "padding";
+            type: {
+              array: ["u8", 5];
+            };
+          },
+        ];
+      };
+    },
+    {
+      name: "verification";
+      serialization: "bytemuck";
+      repr: {
+        kind: "c";
+      };
+      type: {
+        kind: "struct";
+        fields: [
+          {
+            name: "authority";
+            type: "pubkey";
           },
           {
-            "name": "firstPower",
-            "type": {
-              "array": [
-                "u8",
-                256
-              ]
-            }
+            name: "length";
+            type: "u64";
           },
           {
-            "name": "residual",
-            "type": {
-              "array": [
-                "u8",
-                32
-              ]
-            }
-          }
-        ]
-      }
-    }
-  ]
+            name: "verified";
+            type: "u64";
+          },
+          {
+            name: "data";
+            type: {
+              array: ["u8", 1168];
+            };
+          },
+          {
+            name: "softwareResult";
+            type: {
+              array: ["u8", 256];
+            };
+          },
+          {
+            name: "transcript";
+            type: {
+              array: ["u8", 32];
+            };
+          },
+          {
+            name: "bump";
+            type: "u8";
+          },
+          {
+            name: "padding";
+            type: {
+              array: ["u8", 7];
+            };
+          },
+          {
+            name: "phase";
+            type: "u64";
+          },
+          {
+            name: "nextRound";
+            type: "u64";
+          },
+          {
+            name: "processedBits";
+            type: "u64";
+          },
+          {
+            name: "accumulator";
+            type: {
+              array: ["u8", 256];
+            };
+          },
+          {
+            name: "firstPower";
+            type: {
+              array: ["u8", 256];
+            };
+          },
+          {
+            name: "residual";
+            type: {
+              array: ["u8", 32];
+            };
+          },
+        ];
+      };
+    },
+  ];
 };

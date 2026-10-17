@@ -71,6 +71,12 @@ using the actual configured domain and seed; no signer substitutes for proof
 verification. The tests include structural/domain mutations and a genuine bad
 quotient that passes all 64 primality witnesses before equation refusal.
 
+The currency creation instruction selects the Classic Token Program or Token
+Extensions Program. Its immutable mint address and actual mint owner bind later
+collection to that program. Both use token-interface account wrappers and checked
+mint CPIs; collection verifies that mint supply and recipient balance each increase
+by exactly the integer reward. A mismatched token program refuses atomically.
+
 The full verifier requires 89 progress transactions plus initialization and five
 payload uploads. Commitment, admission, collection, setup and account closure are
 additional transactions. Transaction receipts retain actual compute, packet,
