@@ -1,0 +1,14 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 1 test
+{"native_transaction":{"compute_units":8339,"fee_lamports":10000,"loaded_account_bytes":434557,"packet_bytes":872,"writable_accounts":["GgUsgyHpit6fWo6XkiH1uASoiZjdaLVBnat98Zs47exD","47FWKeCP2K7A4ToYTiSKHUAa83yjnWeHwR8d3rXRuchQ","9KcEEWhuCtoGzHzAjcR9PhpGgCovqjcz9mzg2SwKXCP4"]}}
+{"native_transaction":{"compute_units":4317,"fee_lamports":5000,"loaded_account_bytes":334676,"packet_bytes":327,"writable_accounts":["GgUsgyHpit6fWo6XkiH1uASoiZjdaLVBnat98Zs47exD","9KcEEWhuCtoGzHzAjcR9PhpGgCovqjcz9mzg2SwKXCP4","DpEmGAk5TXZ6P7dBbBhzQ6CNUWNFU8R3z9w7TgASHwZP"]}}
+test native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims ... FAILED
+
+failures:
+
+failures:
+    native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.18s
+

@@ -1,0 +1,17 @@
+heavy test slot 1, cores [12, 13, 14, 15, 16, 17, 18, 19]
+
+running 3 tests
+{"native_currency_initialized":{"airdrop_reserved_minor":15350877192982,"compute_units":7847,"currency":"GuikF2MYb4cvBjsk1iDKzWHS1QHjzfeLvgj1w1YwrhMU","currency_rent_lamports":3576320,"decimals":6,"independent_supply":true,"mined_lifetime_minor":291666666602500,"mint":"BjNhHWXTzBEvEEjJEjCnkZyAoNFQYd1qbEizBaeVPRfY","mint_rent_lamports":1066800,"packet_bytes":832}}
+test native_currency_creates_real_spl_mint_with_independent_u64_supply_units ... ok
+test unsafe_combined_native_supply_rolls_back_currency_and_mint_creation ... ok
+{"native_transaction":{"compute_units":8339,"fee_lamports":10000,"loaded_account_bytes":434061,"packet_bytes":872,"writable_accounts":["5NFF4RvSnaaUTPqxcmvzzee8xBWty2YzCHzXUgSP6AxH","8dXpvCk3X2d6grPzfo29tEE3789Gpnmcz6HQBfryxyuW","64BuCkYdBFBfwY6Xkrwe2BEzqKfLUVdntG1UxqJSJ4Ee"]}}
+{"native_transaction":{"compute_units":4317,"fee_lamports":5000,"loaded_account_bytes":334180,"packet_bytes":327,"writable_accounts":["5NFF4RvSnaaUTPqxcmvzzee8xBWty2YzCHzXUgSP6AxH","3iWAiK8L9E9p6aSXNFGn9gFD4gMLT6JtU85xEtUbJ3f1","64BuCkYdBFBfwY6Xkrwe2BEzqKfLUVdntG1UxqJSJ4Ee"]}}
+test native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims ... FAILED
+
+failures:
+
+failures:
+    native_commit_prove_admit_collect_two_claims_recovers_rent_without_reopening_claims
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

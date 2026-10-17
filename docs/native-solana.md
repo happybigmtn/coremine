@@ -84,3 +84,55 @@ A native worker/client, complete native tip/route/airdrop support, public deploy
 qualification and shared-currency interoperability remain required. Existing
 [supplied-context feasibility evidence](solana-verifier-feasibility.md) describes
 its exact earlier source and must not be attributed to the changed native ELF.
+
+## Bounded native result
+
+The affected local gate passes 11 tests: 5 native lifecycle/negative tests, 5 earlier
+verifier regression tests and 1 actual upgradeable-loader admission test. The two
+existing optional diagnostics remain ignored for their recorded reasons. Native
+proofs use actual configured domains; the earlier supplied-context tests remain
+regressions rather than native claim admission evidence.
+
+| Measured item | Local result |
+| --- | ---: |
+| Full proof progress |89 transactions; 85.17–85.74 million compute units |
+| Proof initialization + uploads + progress |95 transactions |
+| Commitment through collection, including proof |98 transactions |
+| That journey plus three state closures |101 transactions |
+| Largest observed native progress transaction |1,177,665 compute units;324 bytes |
+| Largest payload upload |512 serialized bytes |
+| Collection |29,389–41,389 compute units;483 serialized bytes |
+| Currency + mint initialization |872 serialized bytes with explicit compute budget |
+| Progress account |2,280 bytes;12,232,640 refundable lamports |
+| Claim account |168 bytes;1,503,680 refundable lamports |
+| Commitment account |128 bytes;1,300,480 refundable lamports |
+| Refundable proof/claim/commit capital per journey |15,036,800 lamports |
+
+These transaction counts exclude shared currency/mint/epoch setup, negative test
+submissions and deliberately duplicated valid-proof work. At the observed local
+single-signature fee,98 transactions cost 490,000 lamports;101 cost 505,000.
+Shared setup, rent funding, failed submissions and priority fees are additional.
+All quoted compute peaks are observed samples, not a bound for every possible
+transcript. Receipts retain per-stage sizes, compute and writable-account sets.
+
+The tests admit two recipients against frozen B=5 and count=2, collect 2 minor
+units each through actual mint CPIs, and leave 1 minor unit unminted. A second payer
+completes the same valid mathematical proof but cannot increment the original
+recipient's claim count again. Closing progress/claims/commitments refunds their
+measured lamports less transaction fees. Reinitialization after the proof deadline
+is refused; a later seeded epoch permits recovery of the old epoch's rent.
+
+The progress PDA itself receives about 85 million compute units of writes. Under
+the observed target's 24-million writable-account budget, this spans at least four
+account block budgets before other costs. Unused requested-compute reservations
+are reconciled, so multiplying 95 by the requested 1.4-million limit does not give
+an additional lower bound. Local SVM elapsed time gives no network latency or TPS.
+The synthetic 10/14-second windows are boundary-test inputs, not live settings
+qualified to fit 95 dependent submissions. A native worker must pipeline sequence
+numbers, reconcile confirmations/retries and qualify explicit immutable windows.
+Admission/collection add shared epoch/currency/mint writes absent from the original
+arithmetic harness; the native receipts expose those writes, but do not measure a
+competing validator scheduler.
+
+The source/evidence mapping and original seed-initialization RED are retained in
+[evidence/solana/native-slice](../evidence/solana/native-slice/manifest.json).

@@ -1,0 +1,51 @@
+{
+  "recorded_utc": "2026-10-17T00:04:22.006222+00:00",
+  "implementation_commit": "6d18f1a66e403f2138a8fccfd112f9880683b317",
+  "rent_instrumentation_commit": "9484e6d0b38356ce67591a7570530cd508274d14",
+  "base_commit": "95cf6df",
+  "source_sha256": {
+    "CHANGELOG.md": "17d6f2c3e5e1513776953665bb5013ef9d4186c975de6381040261b34a2af723",
+    "README.md": "e48db84d4bd130dabd77a8be6ad6a6764faafbe20ed0d7c36ff602f914fd472e",
+    "coremine/solana_reference.py": "b4f5c97a1dbf6f50b514d43df3ebbf094d0f15429ab71d13311988c0284632c2",
+    "docs/native-solana.md": "66a506b6f7941ee23d5c789b97e636fe7ab790cda831d9eb978079f6ae9cdea7",
+    "solana/Cargo.lock": "68127a97b6f409b1b68d74eaac96ddd746177c4879b9304599e29aeb2130b49c",
+    "solana/programs/solana/Cargo.toml": "cc97d4844fc1117cc897574af79ab03ba55c9763c42ef02965c342d43771d0e9",
+    "solana/programs/solana/src/instructions/mod.rs": "cf38556459d8b8ede4f96d49148e2b8746eb9dda54394e45a3b12396f22a141e",
+    "solana/programs/solana/src/instructions/native.rs": "39ab6ac44252b96048ef75d6f194fffb4a13c7180c6f46fad7f0616e91176052",
+    "solana/programs/solana/src/lib.rs": "9a261aff1f7a83c7a2542957c69373b66670d87b8e29ef34f049f42bdba3bf18",
+    "solana/programs/solana/src/software.rs": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49",
+    "solana/programs/solana/src/state/mod.rs": "cf38556459d8b8ede4f96d49148e2b8746eb9dda54394e45a3b12396f22a141e",
+    "solana/programs/solana/src/state/native.rs": "a911ca68e6e6f7754cf52b8a762903b2d1e59f1512fd08dbf0f68e12585e0567",
+    "solana/programs/solana/tests/native_lifecycle.rs": "a1df0de7193d97fe5d7c014bb04a2cb3d0da6eec57d436a44fab3b0417f23472"
+  },
+  "elf_sha256": "3ea84f204ecbe73bbfae13d2391e5aa11474bcc41790c1a4076e808a0192c029",
+  "elf_bytes": 333096,
+  "commands": {
+    "build": "cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy",
+    "all_affected": "cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle --test verifier_cost --test loader_acceptance -- --nocapture",
+    "rent_instrumentation": "cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle -- --nocapture"
+  },
+  "outcomes": {
+    "loader": "1PASS0FAIL0ignored0.29s",
+    "native": "5PASS0FAIL0ignored4.89s",
+    "existing_verifier_regression": "5PASS0FAIL2retained diagnostic ignores2.02s",
+    "rent_instrumentation_native": "5PASS0FAIL4.85s"
+  },
+  "toolchain": "AnchorRust/anchor-spl exact2.0.0-rc.2, Anchor-v2-testing a20660219882af5f199d56ea3f9326f387f89d8b, LiteSVM0.18.0, Agave4.3.2, hostRust1.97.1, cargo-build-sbf4.4.0/platform-tools1.57/Rust1.95.0, --archv2; fullCargo.lock pinned",
+  "retained_red": "Original genuine seed initialization panic arose in address constraint before handler: malformedSlotHashes base58 literal. Corrected canonicalsysvar literal; diagnosticRED and finalGREEN retained.",
+  "authority": "No public deployment/signing/funds. Local synthetic signers and locally controlledClock/SlotHashes only. Not independent source clearance.",
+  "outstanding": "Independent Standards/funds review; native miner/client, complete native tip/route/airdrop coverage, public qualification and shared-supply interoperability remain required.",
+  "artifact_sha256": {
+    "bounded-seal.stdout": "da25c9923d5148a6a3fa2db5cdb0946b10a1a05755d3d1fa3d25b40b361deb0b",
+    "bounded-seal.stderr": "0f20d45db849e5ab467e143470c5bd7c1f83a375aea1baf34a0bbace08dea129",
+    "rent-seal.stdout": "f1648e8b6bd9f77c3a2dc8e2b7aacbb8d124f740e3eba59f646ef8a63964f230",
+    "rent-seal.stderr": "474c5511f1b9e771300f326bbaee906ce57c9c4dc5441f42242b2867b48ac7be",
+    "seed-original-red.stdout": "135ce7309d0099d6cc7afbe3f1f1f1c3099a751808937e664e5f37402fc07dda",
+    "seed-original-red.stderr": "db20146c863e669f06d9d50ba556f3802510f49197ebe0b349250b15636cc574",
+    "seed-diagnostic-red.stdout": "6f6284e4185788bab66175f190d19caf710f52c540b1aa8385e62e3f36c0a699",
+    "seed-diagnostic-red.stderr": "e67486c132a15165eec55e3c39b399fa06ecb8ad1c90e00b39eb02bbd0f6649e",
+    "build.stdout": "27ceb5070a4f0b5273caffe48c9a11e680328b414d076ca5b93fa7aa7f58e13c",
+    "build.stderr": "0b0820e5ac6b447f357fef6144cc360ef142114378c5d79224a7c49994ead556",
+    "resource-summary.json": "82b7de1e5235163afbafa2196140543c1a788b3d236207d32d7aab8ea8c11264"
+  }
+}

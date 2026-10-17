@@ -1,0 +1,442 @@
+{
+  "scope": "Local instruction execution and sequential conflict-set interleaving; no network scheduler/TPS/latency claim",
+  "native_tests": 5,
+  "full_verified_proofs": [
+    {
+      "progress_account": "FmdHt8Jw3fcuopjVSDJzL1RibzG6q8gfJsdBQMDLexXD",
+      "transactions": 89,
+      "verification_compute": 85738568,
+      "max_compute": 1177319,
+      "packet_max": 324,
+      "loaded_account_bytes_max": 336775,
+      "base_fees_lamports": 445000
+    },
+    {
+      "progress_account": "EcKFhT5nMPyQivE3euGKU2deRt1zyttuC5gmEKYxRPan",
+      "transactions": 89,
+      "verification_compute": 85170383,
+      "max_compute": 1177526,
+      "packet_max": 324,
+      "loaded_account_bytes_max": 336775,
+      "base_fees_lamports": 445000
+    },
+    {
+      "progress_account": "5srsAHLRtt4YNRfaLBPvAEKBT47eXv2yCh258vasxgUJ",
+      "transactions": 89,
+      "verification_compute": 85738568,
+      "max_compute": 1177319,
+      "packet_max": 324,
+      "loaded_account_bytes_max": 336775,
+      "base_fees_lamports": 445000
+    }
+  ],
+  "per_stage": {
+    "admit_native_proof": {
+      "successful_test_transactions": 2,
+      "compute_min": 6074,
+      "compute_max": 6416,
+      "compute_sum": 12490,
+      "packet_bytes_max": 416,
+      "loaded_account_bytes_max": 337052,
+      "base_fees_lamports_sum": 10000
+    },
+    "advance_native_proof": {
+      "successful_test_transactions": 355,
+      "compute_min": 94394,
+      "compute_max": 1177665,
+      "compute_sum": 342723265,
+      "packet_bytes_max": 324,
+      "loaded_account_bytes_max": 336775,
+      "base_fees_lamports_sum": 1775000
+    },
+    "begin_native_proof": {
+      "successful_test_transactions": 11,
+      "compute_min": 3172,
+      "compute_max": 3916,
+      "compute_sum": 37868,
+      "packet_bytes_max": 416,
+      "loaded_account_bytes_max": 334516,
+      "base_fees_lamports_sum": 55000
+    },
+    "close_native_claim": {
+      "successful_test_transactions": 2,
+      "compute_min": 998,
+      "compute_max": 998,
+      "compute_sum": 1996,
+      "packet_bytes_max": 251,
+      "loaded_account_bytes_max": 333687,
+      "base_fees_lamports_sum": 10000
+    },
+    "close_native_commitment": {
+      "successful_test_transactions": 2,
+      "compute_min": 993,
+      "compute_max": 993,
+      "compute_sum": 1986,
+      "packet_bytes_max": 251,
+      "loaded_account_bytes_max": 333647,
+      "base_fees_lamports_sum": 10000
+    },
+    "close_native_epoch": {
+      "successful_test_transactions": 1,
+      "compute_min": 1083,
+      "compute_max": 1083,
+      "compute_sum": 1083,
+      "packet_bytes_max": 284,
+      "loaded_account_bytes_max": 334431,
+      "base_fees_lamports_sum": 5000
+    },
+    "close_native_proof": {
+      "successful_test_transactions": 9,
+      "compute_min": 907,
+      "compute_max": 907,
+      "compute_sum": 8163,
+      "packet_bytes_max": 251,
+      "loaded_account_bytes_max": 335799,
+      "base_fees_lamports_sum": 45000
+    },
+    "collect_native_claim": {
+      "successful_test_transactions": 2,
+      "compute_min": 29389,
+      "compute_max": 41389,
+      "compute_sum": 70778,
+      "packet_bytes_max": 483,
+      "loaded_account_bytes_max": 540511,
+      "base_fees_lamports_sum": 10000
+    },
+    "create_currency": {
+      "successful_test_transactions": 2,
+      "compute_min": 8339,
+      "compute_max": 9023,
+      "compute_sum": 17362,
+      "packet_bytes_max": 872,
+      "loaded_account_bytes_max": 434061,
+      "base_fees_lamports_sum": 20000
+    },
+    "fix_seed": {
+      "successful_test_transactions": 3,
+      "compute_min": 4298,
+      "compute_max": 4298,
+      "compute_sum": 12894,
+      "packet_bytes_max": 316,
+      "loaded_account_bytes_max": 354983,
+      "base_fees_lamports_sum": 15000
+    },
+    "record_commitment": {
+      "successful_test_transactions": 3,
+      "compute_min": 3225,
+      "compute_max": 4251,
+      "compute_sum": 11043,
+      "packet_bytes_max": 382,
+      "loaded_account_bytes_max": 334516,
+      "base_fees_lamports_sum": 15000
+    },
+    "start_epoch": {
+      "successful_test_transactions": 3,
+      "compute_min": 3724,
+      "compute_max": 4317,
+      "compute_sum": 12024,
+      "packet_bytes_max": 359,
+      "loaded_account_bytes_max": 334516,
+      "base_fees_lamports_sum": 15000
+    },
+    "write_native_proof": {
+      "successful_test_transactions": 55,
+      "compute_min": 1139,
+      "compute_max": 1139,
+      "compute_sum": 62645,
+      "packet_bytes_max": 512,
+      "loaded_account_bytes_max": 335799,
+      "base_fees_lamports_sum": 275000
+    }
+  },
+  "closed_accounts": [
+    {
+      "address": "FmdHt8Jw3fcuopjVSDJzL1RibzG6q8gfJsdBQMDLexXD",
+      "bytes": 2280,
+      "kind": "progress",
+      "refunded_lamports": 12232640
+    },
+    {
+      "address": "6fXPiuNcbSRMkw11vanfmG5VgVgVNcT4qMJbXTuPfAnQ",
+      "bytes": 168,
+      "kind": "claim",
+      "refunded_lamports": 1503680
+    },
+    {
+      "address": "5ikww3AweRStgiu5w9mifX8LStE5NELzottRN1r3BvGr",
+      "bytes": 128,
+      "kind": "commitment",
+      "refunded_lamports": 1300480
+    },
+    {
+      "address": "EcKFhT5nMPyQivE3euGKU2deRt1zyttuC5gmEKYxRPan",
+      "bytes": 2280,
+      "kind": "progress",
+      "refunded_lamports": 12232640
+    },
+    {
+      "address": "5gxucCS4V6A5k7vzNVMSF8n8biX5iAWjesLoACEiHCJT",
+      "bytes": 168,
+      "kind": "claim",
+      "refunded_lamports": 1503680
+    },
+    {
+      "address": "C7ivofKXhGUqoSPi1WR3waXX7dgxcd1HJJpBLkhyzt5A",
+      "bytes": 128,
+      "kind": "commitment",
+      "refunded_lamports": 1300480
+    }
+  ],
+  "progress_accounts": [
+    {
+      "address": "8uoJsvthH2EwCY4byhFxehGwXbFW8AnhFCU49bAUiuFi",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "5Uz8AqgdHnWU3L7rgVmdvGzejxbmgGEDBJPcEEYS5R2V",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "3QWWUdyKhZB2X822ut5ga3VvBavHJQNRdrSuaqbLMzFM",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "Dz4b3w6fPveFuuvf9QojmGThk2HCLUZCfJFkSWnFE7Y7",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "DaYgDN9XcGv68N1cy6TBSPXFBmbkWzqg5L1JPJDnWKsR",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "FmdHt8Jw3fcuopjVSDJzL1RibzG6q8gfJsdBQMDLexXD",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "EcKFhT5nMPyQivE3euGKU2deRt1zyttuC5gmEKYxRPan",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "746QPD85em6SZrTsBC1xko6wZkeSH2uGbwpBiTNBeZcM",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "FML9YqGY2JMiW7LZw82wR6uvN9KbQYJYmozzeusdyvgp",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "2rfQ6k5pLt8mdepwCFccTutxyL4T9edHGgCv7D932gjr",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    },
+    {
+      "address": "5srsAHLRtt4YNRfaLBPvAEKBT47eXv2yCh258vasxgUJ",
+      "bytes": 2280,
+      "rent_lamports": 12232640
+    }
+  ],
+  "actual_native_lifecycle": [
+    {
+      "claims": 2,
+      "epoch_budget_minor": 5,
+      "epoch_rent_recovered": 2032000,
+      "independent_progress_interleaving": true,
+      "minted_minor": 4,
+      "network_throughput_measured": false,
+      "unminted_dust_minor": 1,
+      "verification_transactions_each": 89
+    }
+  ],
+  "native_refusals": [
+    {
+      "compute_units": 5230,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 5574,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 5576,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 5236,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 5626,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 5248,
+      "error": "InstructionError(1, Custom(6006))",
+      "expected_custom_code": 6006,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 6799,
+      "error": "InstructionError(1, Custom(6015))",
+      "expected_custom_code": 6015,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 8251,
+      "error": "InstructionError(1, Custom(6013))",
+      "expected_custom_code": 6013,
+      "fee_lamports": 10000
+    },
+    {
+      "compute_units": 9173,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 429276,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 9180,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 7062,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 3106,
+      "error": "InstructionError(1, Custom(6008))",
+      "expected_custom_code": 6008,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 7080,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 7095,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 432800,
+      "error": "InstructionError(1, Custom(6003))",
+      "expected_custom_code": 6003,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 354348,
+      "error": "InstructionError(1, Custom(6004))",
+      "expected_custom_code": 6004,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 4755,
+      "error": "InstructionError(1, Custom(6004))",
+      "expected_custom_code": 6004,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 1610,
+      "error": "InstructionError(1, Custom(6007))",
+      "expected_custom_code": 6007,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 5186,
+      "error": "InstructionError(1, Custom(6011))",
+      "expected_custom_code": 6011,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 867,
+      "error": "InstructionError(1, Custom(6012))",
+      "expected_custom_code": 6012,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 5186,
+      "error": "InstructionError(1, Custom(6011))",
+      "expected_custom_code": 6011,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 23681,
+      "error": "InstructionError(1, Custom(6012))",
+      "expected_custom_code": 6012,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 4212,
+      "error": "InstructionError(1, Custom(6011))",
+      "expected_custom_code": 6011,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 3108,
+      "error": "InstructionError(1, Custom(6008))",
+      "expected_custom_code": 6008,
+      "fee_lamports": 5000
+    },
+    {
+      "compute_units": 3108,
+      "error": "InstructionError(1, Custom(6008))",
+      "expected_custom_code": 6008,
+      "fee_lamports": 5000
+    }
+  ],
+  "whole_journey_accounting": {
+    "per_proof": {
+      "begin": 1,
+      "uploads": 5,
+      "verification": 89,
+      "record_commitment": 1,
+      "admit": 1,
+      "collect": 1,
+      "total_through_collect": 98,
+      "close_progress_claim_commitment": 3,
+      "total_with_three_closures": 101
+    },
+    "shared_setup": "Currency+mint creation, epoch start and seed fix are additional. Advancing/reclaiming an old epoch is additional. Negative test transactions and deliberately duplicated valid proof work are excluded from the nominal journey count.",
+    "proof_only": "Begin+5uploads+89verification =95 transactions, distinct from89 progress steps.",
+    "fees": "At observed synthetic SVM5000-lamport single-signature fee,98 submissions cost490000 lamports;101 cost505000. Shared setup, initial mint second signature, failed submissions and priority fees are additional. No market or RPC pricing claim."
+  },
+  "practical_scheduling": {
+    "progress_writes": "Only its progress PDA plus fee payer; currency and epoch are readonly in progress.",
+    "admission_writes": "Fee payer, epoch, epoch/recipient claim registry.",
+    "collection_writes": "Fee payer/recipient alias where applicable, currency counter/mint authority, epoch, claim, mint, destination token account.",
+    "claim_replay": "Same mathematical proof under another payer can verify, but the epoch/recipient registry refuses a second admission.",
+    "lower_bound": "A single progress PDA consumes about85m actual executionCU: at least four24m writable-account block budgets before load/signature/write overhead under the observed v4.3 target cost model. This is not achievable latency. Requested-CU reservations are reconciled; do not infer a higher block bound from95*1.4m.",
+    "window": "Tests use asymmetric10/14-second windows and controlledClock;95 dependent proof submissions inside a14-second live window are unqualified. A real worker must pipeline checked sequences, handle confirmation/retries, and qualify a deliberately selected immutable proof window.",
+    "unmeasured": "Actual validator block scheduler, network submission/confirmation, competing claims, public RPC throughput and production modulus/workload remain outside localSVM evidence."
+  }
+}
