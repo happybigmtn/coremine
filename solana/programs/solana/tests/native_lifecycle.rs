@@ -45,7 +45,11 @@ fn parameters(identity: [u8; 32]) -> solana::CurrencyParameters {
 }
 fn mint_address(currency: Address, genesis: &[u8; 32]) -> Address {
     Address::find_program_address(
-        &[coremine_token_gate::MINT_SEED_V2, currency.as_ref(), genesis],
+        &[
+            coremine_token_gate::MINT_SEED_V2,
+            currency.as_ref(),
+            genesis,
+        ],
         &coremine_token_gate::ID,
     )
     .0
@@ -122,6 +126,26 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
         let parameters = parameters([1; 32]);
         let currency = currency_address(&payer, &parameters);
         let mint = mint_address(currency, &parameters.genesis);
+        let mut other_genesis = parameters.genesis;
+        other_genesis[31] ^= 1;
+        let wrong_mint = mint_address(currency, &other_genesis);
+        let wrong_creation =
+            create_for_token(&payer, &wrong_mint, parameters.clone(), token_program);
+        let wrong_transaction = transaction(&svm, &payer, None, wrong_creation);
+        let failure = svm.send_transaction(wrong_transaction).unwrap_err();
+        assert!(
+            format!("{:?}", failure.err).contains("InvalidSeeds"),
+            "{failure:?}"
+        );
+        for address in [currency, supply_address(currency), wrong_mint, mint] {
+            assert!(svm.get_account(&address).is_none());
+        }
+        println!(
+            "{}",
+            json!({"v2_wrong_genesis_mint_refused":{
+            "token_program":token_program.to_string(), "error":format!("{:?}",failure.err),
+            "compute_units":failure.meta.compute_units_consumed, "no_partial_state":true}})
+        );
         let instruction = create_for_token(&payer, &mint, parameters, token_program);
         let mint_meta = instruction
             .accounts
@@ -138,8 +162,7 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
             &svm.latest_blockhash(),
         );
         let transaction =
-            VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer])
-                .unwrap();
+            VersionedTransaction::try_new(VersionedMessage::Legacy(message), &[&payer]).unwrap();
         let packet = wincode::serialize(&transaction).unwrap().len();
         assert!(packet <= 1232);
         let measured = svm.send_transaction(transaction).unwrap();
@@ -702,6 +725,18 @@ fn native_token_extensions_collects_real_rewards_and_recovers_rent() {
     native_token_lifecycle(anchor_spl::token_2022::Token2022::id());
 }
 fn native_token_lifecycle(token_program: Address) {
+    native_token_lifecycle_with_legacy_creation(token_program, false);
+}
+#[test]
+fn legacy_gate_stored_mint_continues_full_lifecycle_after_v2_program_load() {
+    for token_program in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        native_token_lifecycle_with_legacy_creation(token_program, true);
+    }
+}
+fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: bool) {
     let mut svm = LiteSVM::new();
     let founder = Keypair::new();
     let second = Keypair::new();
@@ -710,12 +745,20 @@ fn native_token_lifecycle(token_program: Address) {
     }
     svm.add_program(
         coremine_token_gate::ID,
-        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        if legacy {
+            include_bytes!("../../../target/legacy-ba87/coremine_token_gate.so").as_slice()
+        } else {
+            include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice()
+        },
     )
     .unwrap();
     svm.add_program(
         solana::id(),
-        include_bytes!("../../../target/deploy/solana.so"),
+        if legacy {
+            include_bytes!("../../../target/legacy-ba87/solana.so").as_slice()
+        } else {
+            include_bytes!("../../../target/deploy/solana.so").as_slice()
+        },
     )
     .unwrap();
     time(&mut svm, 100, 10);
@@ -725,13 +768,72 @@ fn native_token_lifecycle(token_program: Address) {
     params.airdrop_ceiling = 0;
     params.earliest_start = 100;
     let currency = currency_address(&founder, &params);
-    let mint = mint_address(currency, &params.genesis);
-    send(
-        &mut svm,
-        &founder,
-        None,
-        create_for_token(&founder, &mint, params, token_program),
-    );
+    let legacy_mint = legacy.then(Keypair::new);
+    let mint = legacy_mint
+        .as_ref()
+        .map(Signer::pubkey)
+        .unwrap_or_else(|| mint_address(currency, &params.genesis));
+    let genesis = params.genesis;
+    let mut creation = create_for_token(&founder, &mint, params, token_program);
+    if let Some(legacy_mint) = legacy_mint.as_ref() {
+        // Use the retained actual generated v1 ABI, not a fabricated state image.
+        let old_idl: Value =
+            serde_json::from_str(include_str!("../../../target/legacy-ba87/coremine.json"))
+                .unwrap();
+        let entry = old_idl["instructions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["name"] == "create_currency")
+            .unwrap();
+        let discriminator: Vec<u8> = entry["discriminator"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|byte| u8::try_from(byte.as_u64().unwrap()).unwrap())
+            .collect();
+        creation.data[..discriminator.len()].copy_from_slice(&discriminator);
+        creation
+            .accounts
+            .iter_mut()
+            .find(|meta| meta.pubkey == mint)
+            .unwrap()
+            .is_signer = true;
+        let old_creation = transaction(&svm, &founder, Some(legacy_mint), creation);
+        let packet_bytes = wincode::serialize(&old_creation).unwrap().len();
+        let measured = svm.send_transaction(old_creation).unwrap();
+        assert_ne!(mint, mint_address(currency, &genesis));
+        let snapshots: Vec<_> = [currency, supply_address(currency), mint]
+            .into_iter()
+            .map(|address| (address, svm.get_account(&address).unwrap()))
+            .collect();
+        svm.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        svm.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        for (address, before) in snapshots {
+            let after = svm.get_account(&address).unwrap();
+            assert_eq!(after.data, before.data);
+            assert_eq!(after.owner, before.owner);
+            assert_eq!(after.lamports, before.lamports);
+        }
+        println!(
+            "{}",
+            json!({"legacy_v1_created_then_v2_loaded":{
+            "token_program":token_program.to_string(), "currency":currency.to_string(),
+            "stored_mint":mint.to_string(), "state_bytes_unchanged":true,
+            "initialization_compute_units":measured.compute_units_consumed,
+            "initialization_fee_lamports":measured.fee, "packet_bytes":packet_bytes}})
+        );
+    } else {
+        send(&mut svm, &founder, None, creation);
+    }
     let epoch = start(&mut svm, &founder, currency, 1, None, None);
     seed(&mut svm, &founder, currency, epoch);
     let a = proof(&svm, &founder, currency, epoch, founder.pubkey());
@@ -994,11 +1096,7 @@ fn native_token_lifecycle(token_program: Address) {
     );
     for recipient in [founder.pubkey(), second.pubkey()] {
         let destination_account = svm
-            .get_account(&destination_for_token(
-                mint,
-                recipient,
-                token_program,
-            ))
+            .get_account(&destination_for_token(mint, recipient, token_program))
             .unwrap();
         assert_eq!(destination_account.owner, token_program);
         let data = destination_account.data;
@@ -1395,12 +1493,7 @@ fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
     parameters.work_window = 1000;
     let currency = currency_address(&payer, &parameters);
     let mint = mint_address(currency, &parameters.genesis);
-    send(
-        &mut svm,
-        &payer,
-        None,
-        create(&payer, &mint, parameters),
-    );
+    send(&mut svm, &payer, None, create(&payer, &mint, parameters));
     (svm, payer, currency)
 }
 fn fix_seed_instruction(currency: Address, epoch: Address) -> Instruction {
@@ -1751,12 +1844,7 @@ fn native_automatic_advance_requires_adjacent_exact_currency_prefix_and_keeps_no
     let parameters = parameters([66; 32]);
     let other = currency_address(&payer, &parameters);
     let mint = mint_address(other, &parameters.genesis);
-    send(
-        &mut svm,
-        &payer,
-        None,
-        create(&payer, &mint, parameters),
-    );
+    send(&mut svm, &payer, None, create(&payer, &mint, parameters));
     raw_refuses(
         &mut svm,
         &payer,
