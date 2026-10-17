@@ -1,6 +1,7 @@
 import {
   AccountRole,
   appendTransactionMessageInstructions,
+  compileTransaction,
   createTransactionMessage,
   createSolanaRpc,
   getBase64EncodedWireTransaction,
@@ -20,7 +21,7 @@ import {
 import type { CheckpointStore, JourneyCheckpoint } from "./checkpoint.js";
 
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
-export type SubmissionResult = "confirmed" | "pending" | "expired";
+export type SubmissionResult = "finalized" | "pending" | "expired";
 /** A single durable pending transaction is reconciled before a replacement is signed. */
 export class DurableTransactions {
   constructor(
@@ -35,14 +36,14 @@ export class DurableTransactions {
   }
   async reconcile(mayResend = true): Promise<SubmissionResult> {
     const pending = this.state.pending;
-    if (!pending) return "confirmed";
+    if (!pending) return "finalized";
     const statuses = await this.rpc
       .getSignatureStatuses([signature(pending.signature)], {
         searchTransactionHistory: true,
       })
       .send();
     const observed = statuses.value[0];
-    if (observed?.err) {
+    if (observed?.confirmationStatus === "finalized" && observed.err) {
       this.state.failure = JSON.stringify(observed.err, (_, v: unknown) =>
         typeof v === "bigint" ? v.toString() : v,
       );
@@ -51,14 +52,11 @@ export class DurableTransactions {
         `Transaction ${pending.action} failed: ${this.state.failure}`,
       );
     }
-    if (
-      observed?.confirmationStatus === "confirmed" ||
-      observed?.confirmationStatus === "finalized"
-    ) {
+    if (observed?.confirmationStatus === "finalized") {
       this.state.completedActions.push(pending.action);
       delete this.state.pending;
       await this.store.save(this.state);
-      return "confirmed";
+      return "finalized";
     }
     const finalizedHeight = await this.rpc
       .getBlockHeight({ commitment: "finalized" })
@@ -134,12 +132,14 @@ export class DurableTransactions {
           ),
         ),
       );
-    const probe = await signTransactionMessageWithSigners(message(1_400_000));
+    // RPC simulation receives no broadcastable signatures. Only the final
+    // measured-limit transaction is signed, then journaled before submission.
+    const probe = compileTransaction(message(1_400_000));
     const simulation = await this.rpc
       .simulateTransaction(getBase64EncodedWireTransaction(probe), {
         encoding: "base64",
         commitment: "confirmed",
-        sigVerify: true,
+        sigVerify: false,
       })
       .send();
     if (simulation.value.err || simulation.value.unitsConsumed === undefined)

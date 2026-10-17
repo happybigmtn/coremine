@@ -188,7 +188,7 @@ export class NativeMiningClient {
       this.state(),
       this.options.maximumPriorityMicroLamports,
     );
-    return (await tx.submit(action, instruction)) === "confirmed"
+    return (await tx.submit(action, instruction)) === "finalized"
       ? "submitted"
       : "pending";
   }

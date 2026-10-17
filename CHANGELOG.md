@@ -16,3 +16,4 @@
 - Check duplicate admission, delayed collection, integer dust and account-rent recovery in local SVM.
 - Extend the checkpointed GMP miner with explicit native Solana transcript commands, retaining release checks.
 - Add an IDL-driven Kit native client with durable signed-transaction reconciliation and actual SVM crash/restart coverage.
+- Keep simulation unsigned and append-upload recovery pending until finalized, preserving one journaled signature across rollback.

@@ -120,7 +120,18 @@ fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
                     let tx: VersionedTransaction = wincode::deserialize(&bytes).unwrap();
                     let signature = tx.signatures[0].to_string();
                     if method == "simulateTransaction" {
-                        match svm.simulate_transaction(tx) {
+                        assert_eq!(params[1]["sigVerify"], false);
+                        assert!(tx
+                            .signatures
+                            .iter()
+                            .all(|signature| signature.as_ref() == [0u8; 64]));
+                        assert!(tx.verify_and_hash_message().is_err());
+                        assert!(svm.get_sigverify());
+                        assert!(svm.clone().send_transaction(tx.clone()).is_err());
+                        // Disable signature checks only in the isolated simulation
+                        // bank. Broadcasts below retain real signature verification.
+                        let simulation = svm.clone().with_sigverify(false);
+                        match simulation.simulate_transaction(tx) {
                             Ok(meta) => {
                                 json!({"context":{"slot":clock.slot},"value":{"err":null,"logs":meta.meta.logs,"unitsConsumed":meta.meta.compute_units_consumed,"returnData":null}})
                             }

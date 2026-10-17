@@ -7,9 +7,15 @@ import {
   address,
   createSolanaRpcFromTransport,
   generateKeyPairSigner,
+  getTransactionDecoder,
+  type Instruction,
+  type KeyPairSigner,
   type RpcTransport,
 } from "@solana/kit";
-import { CheckpointStore } from "../client/checkpoint.js";
+import {
+  CheckpointStore,
+  type JourneyCheckpoint,
+} from "../client/checkpoint.js";
 import { DurableTransactions } from "../client/transactions.js";
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
@@ -77,5 +83,233 @@ test("simulation refusal preserves its original error and returned program logs"
     );
   } finally {
     await rm(directory, { recursive: true, force: true });
+  }
+});
+
+const upload: Instruction = {
+  programAddress: address("11111111111111111111111111111111"),
+  accounts: [],
+  data: new Uint8Array(),
+};
+
+async function recoveryFixture() {
+  const directory = await mkdtemp(join(tmpdir(), "coremine-recovery-"));
+  const original = await generateKeyPairSigner();
+  let signCalls = 0;
+  const signer: KeyPairSigner = {
+    ...original,
+    signTransactions: async (...args) => {
+      signCalls += 1;
+      return original.signTransactions(...args);
+    },
+  };
+  const state: JourneyCheckpoint = {
+    version: 1,
+    binding: "recovery",
+    completedActions: [],
+  };
+  const store = new CheckpointStore(directory);
+  const control = {
+    status: null as unknown,
+    height: 99,
+    simulationError: null as unknown,
+    probes: new Array<{ wire: string; sigVerify: boolean }>(),
+    sent: new Array<string>(),
+  };
+  const transport: RpcTransport = async <TResponse>({
+    payload,
+  }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
+    const request = payload as {
+      method: string;
+      id: string;
+      params: Array<unknown>;
+    };
+    let result: unknown;
+    switch (request.method) {
+      case "getLatestBlockhash":
+        result = {
+          context: { slot: 1 },
+          value: {
+            blockhash: "11111111111111111111111111111112",
+            lastValidBlockHeight: 100,
+          },
+        };
+        break;
+      case "getRecentPrioritizationFees":
+        result = [];
+        break;
+      case "simulateTransaction": {
+        const config = request.params[1] as { sigVerify: boolean };
+        control.probes.push({
+          wire: String(request.params[0]),
+          sigVerify: config.sigVerify,
+        });
+        result = {
+          context: { slot: 1 },
+          value: {
+            err: control.simulationError,
+            unitsConsumed: 1000,
+            logs: ["simulation context"],
+          },
+        };
+        break;
+      }
+      case "getSignatureStatuses":
+        result = { context: { slot: 1 }, value: [control.status] };
+        break;
+      case "getBlockHeight":
+        result = control.height;
+        break;
+      case "sendTransaction": {
+        // A broadcast must already have its exact wire fsynced in the journal.
+        const saved = await store.load(state.binding);
+        assert.equal(request.params[0], saved.pending?.wireBase64);
+        control.sent.push(String(request.params[0]));
+        result = saved.pending?.signature;
+        break;
+      }
+      default:
+        throw new Error(`unexpected RPC ${request.method}`);
+    }
+    return { jsonrpc: "2.0", id: request.id, result } as TResponse;
+  };
+  const transactions = new DurableTransactions(
+    createSolanaRpcFromTransport(transport),
+    signer,
+    store,
+    state,
+    0n,
+  );
+  return {
+    control,
+    state,
+    store,
+    transactions,
+    signCalls: () => signCalls,
+    dispose: () => rm(directory, { recursive: true, force: true }),
+  };
+}
+
+test("simulation receives unsigned bytes and a refusal never invokes the signer", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    fixture.control.simulationError = {
+      InstructionError: [2, { Custom: 6008 }],
+    };
+    await assert.rejects(fixture.transactions.submit("upload", upload), /6008/);
+    assert.equal(
+      fixture.signCalls(),
+      0,
+      "simulation must not expose a broadcastable signature",
+    );
+    assert.equal(fixture.control.probes.length, 1);
+    assert.equal(fixture.control.probes[0].sigVerify, false);
+    const probe = getTransactionDecoder().decode(
+      Buffer.from(fixture.control.probes[0].wire, "base64"),
+    );
+    assert.ok(
+      Object.values(probe.signatures).every(
+        (bytes) => bytes === null || bytes.every((byte) => byte === 0),
+      ),
+    );
+    assert.equal(fixture.state.pending, undefined);
+    assert.equal(fixture.control.sent.length, 0);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("confirmed upload rollback retains the same journaled wire until finalized", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    assert.equal(
+      await fixture.transactions.submit("upload-0", upload),
+      "pending",
+    );
+    const pending = { ...fixture.state.pending! };
+    fixture.control.status = {
+      slot: 1,
+      confirmations: 1,
+      err: null,
+      confirmationStatus: "confirmed",
+    };
+    assert.equal(await fixture.transactions.reconcile(false), "pending");
+    assert.deepEqual(fixture.state.pending, pending);
+    assert.deepEqual(fixture.state.completedActions, []);
+    // The confirmed fork disappears while the original blockhash remains live.
+    fixture.control.status = null;
+    fixture.control.height = 100;
+    assert.equal(
+      await fixture.transactions.submit("upload-replacement", upload),
+      "pending",
+    );
+    assert.deepEqual(fixture.state.pending, pending);
+    assert.equal(fixture.signCalls(), 1);
+    assert.equal(fixture.control.sent.length, 2);
+    assert.ok(
+      fixture.control.sent.every((wire) => wire === pending.wireBase64),
+    );
+    fixture.control.status = {
+      slot: 2,
+      confirmations: null,
+      err: null,
+      confirmationStatus: "finalized",
+    };
+    assert.equal(await fixture.transactions.reconcile(), "finalized");
+    assert.equal(fixture.state.pending, undefined);
+    assert.deepEqual(fixture.state.completedActions, ["upload-0"]);
+    assert.deepEqual(
+      (await fixture.store.load(fixture.state.binding)).completedActions,
+      ["upload-0"],
+    );
+    assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("provisional failure is not terminal and live signatures expire only beyond finalized lifetime", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    await fixture.transactions.submit("upload", upload);
+    fixture.control.status = {
+      slot: 1,
+      confirmations: 1,
+      err: { InstructionError: [2, { Custom: 6008 }] },
+      confirmationStatus: "confirmed",
+    };
+    assert.equal(await fixture.transactions.reconcile(false), "pending");
+    assert.equal(fixture.state.failure, undefined);
+    fixture.control.status = null;
+    fixture.control.height = 100;
+    assert.equal(await fixture.transactions.reconcile(false), "pending");
+    assert.ok(fixture.state.pending);
+    fixture.control.height = 101;
+    assert.equal(await fixture.transactions.reconcile(false), "expired");
+    assert.equal(fixture.state.pending, undefined);
+    assert.deepEqual(fixture.state.completedActions, []);
+    assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("finalized failure remains journaled and cannot authorize a replacement", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    await fixture.transactions.submit("upload", upload);
+    fixture.control.status = {
+      slot: 1,
+      confirmations: null,
+      err: { InstructionError: [2, { Custom: 6008 }] },
+      confirmationStatus: "finalized",
+    };
+    await assert.rejects(fixture.transactions.reconcile(), /6008/);
+    assert.ok(fixture.state.pending);
+    assert.match(fixture.state.failure!, /6008/);
+    assert.deepEqual(fixture.state.completedActions, []);
+    assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
   }
 });

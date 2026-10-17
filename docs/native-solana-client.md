@@ -76,11 +76,16 @@ completion marker permits rent cleanup.
 
 The journal is fsynced before a prepared signed transaction is sent. A lost response
 keeps its exact signature and bytes. Restart queries that signature and may resend
-the same wire; a replacement is not signed until the old lifetime has expired at
-finalized block height. The caller then rereads state before choosing the next
-checked sequence or action. Confirmed failures are retained in the checkpoint.
+the same wire. The journal remains pending through provisional confirmation and
+fork rollback; only finalized success completes an action. A replacement is not
+signed until the old lifetime has expired at finalized block height. The caller
+then rereads state before choosing the next checked sequence or action. Finalized
+failures are retained in the checkpoint.
 
-Every instruction is simulated, given 10% measured compute headroom, and refused if
+Every instruction is simulated with unsigned wire bytes and signature verification
+disabled, so the simulation endpoint receives no broadcastable authorization.
+The final measured transaction is signed only after simulation succeeds. Every
+instruction is given 10% measured compute headroom and refused if
 that exceeds the transaction's 1.4-million limit. Priority fees use the recent 75th
 percentile for the actual writable accounts, capped by the configured maximum.
 No fee estimate guarantees inclusion. Checkpoints and saved values use owner-only
