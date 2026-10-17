@@ -1,0 +1,20 @@
+✔ checkpoint survives reload with private modes and rejects another binding (8.968837ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.286253ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.317107ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (7.922692ms)
+✔ independent journeys do not contend on one process-global lock (3.911507ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (8.309811ms)
+✔ simulation refusal preserves its original error and returned program logs (18.914813ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (2.876039ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (7.613829ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.45606ms)
+✔ finalized read fences never regress on older receipts or expiry banks (4.847024ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (4.072687ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.939123

@@ -1,0 +1,44 @@
+{
+  "source_commit": "e459eae36d8a222038ad1d23ea44d374ad8e490c",
+  "base_commit": "85e982fce31a5e0613504e6ac2b2092bbae8aa18",
+  "finding": "CRYPTO-NATIVE-CLIENT-003",
+  "source_sha256": {
+    "CHANGELOG.md": "92d6413fb127f42ffea473d7675a82302dd558c5c94fda7994848a1eeaef4e5d",
+    "docs/native-solana-client.md": "4cc7d6bc39d7ef33b1923788d3ff6d04b20fbcc15a92104e654420ed5787c491",
+    "solana/client/checkpoint.ts": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d",
+    "solana/client/native-client.ts": "e0cee9d4b81576dd805d2f473b4c5da3d6d7db5c93ed9b0fd591022a3a36c776",
+    "solana/client/transactions.ts": "e0c55a55609ae98cf9b1b56bd0104f53e5bcca3984018d08f11bebf626724a6c",
+    "solana/programs/solana/tests/native_client.rs": "7c336a2fa4e97bbe8fc30b1308164d104dbbcd7d0f04cad78f37048adcfbc9ee",
+    "solana/tests/checkpoint.test.ts": "5acc79e673a4c41dad1e06e482ce96be4fd59c92abe4b4284d2d4a9cbe96b357",
+    "solana/tests/native_client_svm.ts": "7b9454d6b481addb8d471a72ef553166eb882f803ca2ec2b7412323736eb8c2b",
+    "solana/tests/transactions.test.ts": "61efb0df9f7de3464883add649a3648a2d22100c8ef2fc5d9a620f70dfaaf811"
+  },
+  "commands": {
+    "red": "node --import tsx --test tests/transactions.test.ts (1eb implementation, new fence assertions before formatting)",
+    "focused": "node --import tsx --test tests/transactions.test.ts tests/checkpoint.test.ts",
+    "suite": "canonical test-slot -- npm --prefix solana test",
+    "typecheck": "npm --prefix solana run check",
+    "svm": "canonical test-slot -- cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture"
+  },
+  "outcomes": {
+    "red": "exit1;4PASS2FAIL: no durable fence after finalized success/expiry",
+    "focused": "exit0;12PASS before final bounded read additions; final whole-suite covers exact source",
+    "suite": "exit0;13PASS4.880s",
+    "typecheck": "exit0",
+    "svm": "exit0;1PASS5.81s104 actual committed transactions; restarted worker refuses controlled lagging pool member before any broadcast, then resumes with fresh reads"
+  },
+  "security": "Persist maximum finalized signature slot before journal retirement; expiry obtains height and slot from one finalized getEpochInfo bank. Fences are canonical u64 checkpoint strings. Account/cursor/Clock/blockhash/simulation reads carry minContextSlot; boundary slots respect fence; finalized collected claim observations also retain context. Controlled tests cover receipt/expiry persistence and monotonicity; actual Kit/Anchor fresh-process IPC journey asserts refusal on lagging read and no broadcast, then completes. RPC contract must honor minContextSlot; malicious fabricated RPC account data is not authenticated by this client.",
+  "unchanged": "Program/C/SBF and full proof predicate unchanged; previous manifests and original failures retained; no public operations or14-second/network qualification.",
+  "artifacts_sha256": {
+    "red.stdout": "34104ee077d30a89f7511c7481af6718ce213820463a4b4f4c5c4b8532bda6f1",
+    "red.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused.stdout": "ee3ed119900948f9c043af29fbd04543aca3371d974961e9eeb3f4f21a48c76f",
+    "focused.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "typecheck.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "thirteen-tests.stdout": "4711202bc1fcd21073d54ff0f914447bbee098214d716f3d0a75b8025cbfb716",
+    "thirteen-tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "svm.stdout": "df41033adba9e2141b537c4b46d62bef2c4cc686ae1c66ce4f51df0d77f6136f",
+    "svm.stderr": "c8c68dd23be0d2d9fc3d3e862d34bae887aaa0baa2b237bebd030c5d422389c2"
+  }
+}

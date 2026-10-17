@@ -1,0 +1,50 @@
+✔ simulation refusal preserves its original error and returned program logs (18.438378ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (2.607455ms)
+✖ confirmed upload rollback retains the same journaled wire until finalized (9.25431ms)
+✖ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (4.097978ms)
+✔ finalized read fences never regress on older receipts or expiry banks (5.078415ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (3.913899ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.658903
+
+✖ failing tests:
+
+test at tests/transactions.test.ts:1:4696
+✖ confirmed upload rollback retains the same journaled wire until finalized (9.25431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== '2'
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:265:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/transactions.test.ts:1:6112
+✖ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (4.097978ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== '200'
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/transactions.test.ts:296:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '200',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

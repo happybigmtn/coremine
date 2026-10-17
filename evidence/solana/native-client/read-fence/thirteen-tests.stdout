@@ -1,0 +1,26 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+> coremine-solana@0.1.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ checkpoint survives reload with private modes and rejects another binding (10.929465ms)
+✔ checkpoint refuses a symlink without reading or altering its target (3.377616ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.482423ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (9.045135ms)
+✔ independent journeys do not contend on one process-global lock (4.316415ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (7.585249ms)
+✔ C child retains the actual journey lease after parent SIGKILL (4796.483768ms)
+✔ simulation refusal preserves its original error and returned program logs (17.722572ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (2.951912ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (7.613755ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (3.495767ms)
+✔ finalized read fences never regress on older receipts or expiry banks (5.019966ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (3.416033ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4879.692374
