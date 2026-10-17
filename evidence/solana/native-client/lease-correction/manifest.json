@@ -1,0 +1,46 @@
+{
+  "source_commit": "fbe29e10bd44243ed83b8780cafa2e48ded27508",
+  "original_source": "94e5ede7233755b08606a76ef16ab913d1de23bb",
+  "reused_whole_journey_evidence": "5158f7770aede59b76a20e725645f95ddbd4dc44",
+  "finding_ids": [
+    "STD-NATIVE-CLIENT-001",
+    "STD-NATIVE-CLIENT-002"
+  ],
+  "source_sha256": {
+    "solana/client/checkpoint.ts": "f19e4ee464e7f28df14d760d4e3e78c203f43c0c5fd3cfd8485284d4f4c2e54b",
+    "solana/client/miner.ts": "7a05b83adafc8e31e6a10603b38d578bbde16dc7713e24ab707fed682f7887aa",
+    "solana/client/native-client.ts": "6037e88b71030e868c30a2a5651eb05c15a2994e4d178646811f2d9dc2745cae",
+    "solana/client/transactions.ts": "79766fcf45ce25943870da575c8b2686fb38b4a0647583a7a3d14167a73f45b3",
+    "solana/tests/miner-lock.test.ts": "a195f5be5f7658089d66cc94be3bfcd62cb9f6b1a0f09d16602a187af69cb305",
+    "solana/tests/miner_parent.ts": "f840b47b20d2368b8ebd8739b3c0a29f0687eca7176a48942e18481309699bf4",
+    "solana/tests/transactions.test.ts": "c0e100535ef4212970227b32a8e11738ea3776486339e772731c15e2eed45d9e"
+  },
+  "original_control_export_sha256": {
+    "checkpoint.ts": "c31388a51d8e7296d194e5c41046e4288e30c1a5cc33315da6fd39c6f11369e8",
+    "miner.ts": "a8103c75fd8c263b97e0f62ac10b5de883726a6556ba0bc5223b349021c651ad"
+  },
+  "red_command": "COREMINE_TEST_CLIENT_ROOT=<ignored solana/target/client94-original exact94 exports> node --import tsx --test tests/miner-lock.test.ts",
+  "green_command": "node --import tsx --test tests/miner-lock.test.ts",
+  "suite_command": "canonical test-slot -- npm --prefix solana test",
+  "typecheck_command": "npm --prefix solana run check",
+  "outcomes": {
+    "original94": "exit1: restart entered while actual C child survived and wrote the same checkpoint directory",
+    "fixed_fbe": "exit0;1PASS4.876s, restarted worker excluded until original C completed/released FD",
+    "node_suite": "exit0;7PASS0FAIL4.928s",
+    "typecheck": "exit0"
+  },
+  "actual_control": "RealGMP native-run T2**22 with public-factor modulus; wait for actual values file creation and actual C child PID, SIGKILL parent, try separate journey lease, wait for child completion, acquire new lease. Test cleanup terminates remaining synthetic child PIDs. No old PRRP campaign/replay/allocation.",
+  "implementation": "Callable JourneyLease retains descriptor; NativeMiningClient passes active lease to NativeMiner; C spawn inherits descriptor3 sharing the same open-file description. Parent descriptor closure no longer unlocks while C remains.",
+  "p3": "Simulation diagnostic includes original err and returned logs; focused test checks both a6008 custom error and distinctive context.",
+  "reuse": "Program/C/SBFunchanged; retain original104-transaction whole-journey success exactly at94/5158, not a replay or blanket acceptance of the formerly untested parentdeath branch. No public/network/production14-second qualification.",
+  "artifacts_sha256": {
+    "red.stdout": "2e60f82a5b75b095af111dd8a4f77834d1f32f4177e34a9974c420d54f6633b8",
+    "red.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "green.stdout": "a25f56c3394ce5bb261b12c8797a8e3091ba2205585cfd137e22a0440fba1a36",
+    "green.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seven-tests.stdout": "9a17782e853306b8d2eecd635f21f4f509ef867249f1fca504d5ca6f52e32899",
+    "seven-tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typecheck.stdout": "d9f05b3a4dc27d6a1494cbd9ab77a1208ed829b6e41550d736ef9a0ca56e8580",
+    "typecheck.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,20 @@
+heavy test slot 0, cores [4, 5, 6, 7, 8, 9, 10, 11]
+
+> coremine-solana@0.1.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ checkpoint survives reload with private modes and rejects another binding (8.731674ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.111553ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (8.06841ms)
+✔ independent journeys do not contend on one process-global lock (4.22184ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (7.416853ms)
+✔ C child retains the actual journey lease after parent SIGKILL (4804.395527ms)
+✔ simulation refusal preserves its original error and returned program logs (21.044425ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4928.497597

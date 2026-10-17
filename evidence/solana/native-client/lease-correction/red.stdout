@@ -1,0 +1,28 @@
+✖ C child retains the actual journey lease after parent SIGKILL (206.031243ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.175382
+
+✖ failing tests:
+
+test at tests/miner-lock.test.ts:1:256
+✖ C child retains the actual journey lease after parent SIGKILL (206.031243ms)
+  AssertionError [ERR_ASSERTION]: restart must not enter while orphaned C writes checkpoints
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/r/Projects/coremine-native-client-20261016/solana/tests/miner-lock.test.ts:28:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
