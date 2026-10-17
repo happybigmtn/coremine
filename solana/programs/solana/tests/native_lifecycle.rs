@@ -2912,7 +2912,7 @@ fn native_pda_recipient_requires_genuine_positive_tip_self_authorization() {
         svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
         let controller = Address::from_str_const("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-        svm.airdrop(&recipient, 1).unwrap();
+        svm.airdrop(&recipient, 1_000_000).unwrap();
         svm.add_program(
             controller,
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
