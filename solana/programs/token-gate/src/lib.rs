@@ -15,7 +15,10 @@ impl Id for TokenGateProgram {
     }
 }
 
-#[program]
+// A CPI consumer needs the wire interface, not a second exported dispatcher.
+// Anchor v2 exports one fixed __anchor_dispatch symbol for no-entrypoint builds.
+#[cfg_attr(feature = "cpi", program(interface))]
+#[cfg_attr(not(feature = "cpi"), program)]
 pub mod coremine_token_gate {
     use super::*;
 

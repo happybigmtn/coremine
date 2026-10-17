@@ -469,6 +469,16 @@
           "writable": true
         },
         {
+          "name": "supply",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "token_gate_program"
+        },
+        {
           "name": "mint",
           "writable": true,
           "relations": [
@@ -536,6 +546,17 @@
           "name": "mint",
           "writable": true,
           "signer": true
+        },
+        {
+          "name": "supply",
+          "docs": [
+            "CHECK: the gate CPI initializes and validates its fixed currency-bound PDA;",
+            "the handler then loads and checks the actual typed state."
+          ],
+          "writable": true
+        },
+        {
+          "name": "token_gate_program"
         },
         {
           "name": "token_program"
@@ -1072,6 +1093,19 @@
       ]
     },
     {
+      "name": "NativeSupply",
+      "discriminator": [
+        50,
+        163,
+        86,
+        29,
+        57,
+        50,
+        131,
+        197
+      ]
+    },
+    {
       "name": "NativeVerification",
       "discriminator": [
         187,
@@ -1439,6 +1473,10 @@
             "type": "pubkey"
           },
           {
+            "name": "supply",
+            "type": "pubkey"
+          },
+          {
             "name": "name",
             "type": {
               "array": [
@@ -1628,6 +1666,71 @@
               "array": [
                 "u8",
                 7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeSupply",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch_budget",
+            "type": "u64"
+          },
+          {
+            "name": "work_window",
+            "type": "u64"
+          },
+          {
+            "name": "era_length",
+            "type": "u64"
+          },
+          {
+            "name": "earliest_start",
+            "type": "u64"
+          },
+          {
+            "name": "airdrop_ceiling",
+            "type": "u64"
+          },
+          {
+            "name": "mined_lifetime",
+            "type": "u64"
+          },
+          {
+            "name": "mined_total",
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
               ]
             }
           }

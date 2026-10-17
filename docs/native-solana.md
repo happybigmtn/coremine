@@ -2,7 +2,7 @@
 
 This local implementation uses Anchor `2.0.0-rc.2` with either the Classic Token
 Program or Token Extensions Program.
-It creates a mint whose authority is an immutable currency PDA, registers mining
+It creates a mint whose authority is an independent supply-gate PDA, registers mining
 commitments, verifies the complete RSA2048 equation and all 64 primality witnesses,
 counts admitted claims, and mints each claim's share after the proof window ends.
 Independent deployments have independent supplies. Shared supply and bridging are
@@ -52,7 +52,7 @@ expiry. Refunds always go to the original recorded payer. An old epoch closes
 only after all claims are collected and it is neither the latest nor last seeded
 epoch. Closing progress does not remove the epoch/recipient registry. Closing a
 collected claim cannot reopen admission because its proof window has ended.
-Currency and token mint accounts remain durable.
+Currency, supply-gate state and token mint accounts remain durable.
 
 ## Local qualification
 
@@ -60,10 +60,11 @@ From the repository root, with the pinned Rust/SBF toolchains installed:
 
 ```
 uv sync --frozen
+cargo build-sbf --arch v2 --manifest-path solana/programs/token-gate/Cargo.toml --sbf-out-dir solana/target/deploy
 cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy
 cargo build-sbf --arch v2 --manifest-path solana/test-programs/advance-proxy/Cargo.toml --sbf-out-dir solana/target/deploy
-cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_lifecycle -- --nocapture
-cargo +1.97.1 test --manifest-path solana/Cargo.toml --test verifier_cost --test loader_acceptance -- --nocapture
+cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test native_lifecycle -- --nocapture
+cargo +1.97.1 test --manifest-path solana/Cargo.toml -p solana --test verifier_cost --test loader_acceptance -- --nocapture
 ```
 
 Native tests create currency/epoch/commitment/progress/claim state through actual
@@ -94,13 +95,14 @@ and conflict-set test, not a network throughput measurement. Admission shares th
 epoch write; collection shares the currency, epoch and token mint writes. A single
 fee payer also creates contention across otherwise independent progress accounts.
 
-This remains a bounded local implementation pending independent affected reviews.
-A native worker/client, complete native tip/route/airdrop support, public deployment
+This remains a bounded local implementation; the new supply-gate delta awaits
+independent affected review. The durable single-epoch client passes local recovery
+controls, while a multi-epoch worker, complete native tip/route/airdrop support, public deployment
 qualification and shared-currency interoperability remain required. Existing
 [supplied-context feasibility evidence](solana-verifier-feasibility.md) describes
 its exact earlier source and must not be attributed to the changed native ELF.
 
-## Bounded native result
+## Historical initial bounded native result
 
 The affected local gate passes 11 tests: 5 native lifecycle/negative tests, 5 earlier
 verifier regression tests and 1 actual upgradeable-loader admission test. The two
@@ -162,3 +164,7 @@ remains unchanged. Their exact test hash and receipts are recorded in
 The adversarial CPI fixture is built only for the local bypass controls, never as
 a native currency deployment artifact. See the [advancement acceptance map](native-advance-acceptance.md)
 for mandatory transaction composition, rejected CPI paths and remaining criteria.
+
+The [independent token gate](native-token-gate.md) changes the new
+currency layout and mint authority. Historical figures above remain bound to
+their original source; affected gate/resource results are recorded separately.

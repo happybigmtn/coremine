@@ -15,7 +15,7 @@ modexp-probe = ["dep:solana-big-mod-exp"]
 cpi = ["no-entrypoint"]
 no-entrypoint = []
 no-log-ix-name = []
-idl-build = []
+idl-build = ["coremine-token-gate/idl-build"]
 profile = ["anchor-v2-testing/profile"]
 
 [dependencies]

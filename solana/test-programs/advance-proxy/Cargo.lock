@@ -298,6 +298,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "coremine-token-gate"
+version = "0.1.0"
+dependencies = [
+ "anchor-lang",
+ "anchor-spl",
+ "wincode",
+]
+
+[[package]]
 name = "cpubits"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1054,6 +1063,7 @@ dependencies = [
  "anchor-lang",
  "anchor-spl",
  "bytemuck",
+ "coremine-token-gate",
  "crypto-bigint",
  "solana-keccak-hasher",
  "solana-program-log",

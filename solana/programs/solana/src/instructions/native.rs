@@ -1,11 +1,16 @@
 use super::epoch_hash::{starting_hash, StartingHash};
 use crate::{software, state::native::*, MiningError};
-use anchor_lang::{address, prelude::*, CpiContext};
+use anchor_lang::{address, prelude::*, AnchorAccount, CpiContext, InstructionData};
 use anchor_spl::{
     mint,
-    token_interface::{self, Mint, TokenAccount, TokenInterface},
+    token_interface::{Mint, TokenAccount, TokenInterface},
 };
+use coremine_token_gate as gate;
 use crypto_bigint::U2048;
+use gate::instructions::{
+    __cpi_accounts_initializesupplyaccountconstraints::InitializeSupplyAccountConstraints as InitializeSupplyCpi,
+    __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
+};
 
 const LAST_ERA: u64 = 76;
 const NATIVE_MAX: u64 = i64::MAX as u64;
@@ -108,6 +113,7 @@ pub fn create_currency(
     currency.symbol = parameters.symbol;
     currency.modulus = parameters.modulus;
     currency.mint = *context.accounts.mint.address();
+    currency.supply = *context.accounts.supply.address();
     currency.epoch_budget = parameters.epoch_budget;
     currency.era_length = parameters.era_length;
     currency.squarings = parameters.squarings;
@@ -118,6 +124,56 @@ pub fn create_currency(
     currency.mined_lifetime = mined_lifetime;
     currency.bump = context.bumps.currency;
     currency.decimals = parameters.decimals;
+    let founder = currency.founder;
+    let identity = currency.identity;
+    let bump = [currency.bump];
+    let authority_seeds = [
+        b"native-currency".as_ref(),
+        founder.as_ref(),
+        identity.as_ref(),
+        bump.as_ref(),
+    ];
+    CpiContext::new_with_signer(
+        &gate::ID,
+        InitializeSupplyCpi {
+            payer: context.accounts.payer.try_to_cpi_handle_mut()?,
+            currency: currency.to_cpi_handle(),
+            supply: context.accounts.supply.try_to_cpi_handle_mut()?,
+            mint: context.accounts.mint.try_to_cpi_handle_mut()?,
+            token_program: context.accounts.token_program.to_cpi_handle(),
+            system_program: context.accounts.system_program.to_cpi_handle(),
+        },
+        &[&authority_seeds[..]],
+    )
+    .invoke(
+        &gate::instruction::InitializeSupply {
+            schedule: gate::SupplySchedule {
+                epoch_budget: parameters.epoch_budget,
+                work_window: parameters.work_window,
+                era_length: parameters.era_length,
+                earliest_start: parameters.earliest_start,
+                airdrop_ceiling: parameters.airdrop_ceiling,
+                decimals: parameters.decimals,
+            },
+        }
+        .data(),
+    )?;
+    let supply = Account::<gate::NativeSupply>::load(*context.accounts.supply.account())?;
+    let mint = InterfaceAccount::<Mint>::load(*context.accounts.mint.account())?;
+    require!(
+        supply.currency == *currency.address()
+            && supply.mint == currency.mint
+            && supply.epoch_budget == currency.epoch_budget
+            && supply.work_window == currency.work_window
+            && supply.era_length == currency.era_length
+            && supply.earliest_start == currency.earliest_start
+            && supply.airdrop_ceiling == currency.airdrop_ceiling
+            && supply.mined_lifetime == mined_lifetime
+            && supply.decimals == currency.decimals
+            && supply.mined_total == 0
+            && mint.supply() == 0,
+        MiningError::TokenConservation
+    );
     Ok(())
 }
 
@@ -128,8 +184,14 @@ pub struct CreateCurrencyAccountConstraints {
     pub payer: Signer,
     #[account(init, payer=payer, seeds=[b"native-currency",payer.address().as_ref(),&parameters.identity],bump)]
     pub currency: Account<NativeCurrency>,
-    #[account(init,payer=payer,mint::decimals=parameters.decimals,mint::authority=currency,mint::token_program=token_program)]
-    pub mint: InterfaceAccount<Mint>,
+    // The independent gate creates the mint and owns its sole mint authority.
+    #[account(mut)]
+    pub mint: Signer,
+    /// CHECK: the gate CPI initializes and validates its fixed currency-bound PDA;
+    /// the handler then loads and checks the actual typed state.
+    #[account(mut)]
+    pub supply: UncheckedAccount,
+    pub token_gate_program: Program<gate::TokenGateProgram>,
     pub token_program: Interface<'static, TokenInterface>,
     pub system_program: Program<System>,
 }
@@ -723,31 +785,31 @@ pub fn collect_native_claim(
         let founder = currency.founder;
         let identity = currency.identity;
         let bump = [currency.bump];
-        let decimals = currency.decimals;
         let authority_seeds = [
             b"native-currency".as_ref(),
             founder.as_ref(),
             identity.as_ref(),
             bump.as_ref(),
         ];
-        token_interface::mint_to_checked(
-            CpiContext::new_with_signer(
-                context.accounts.token_program.address(),
-                token_interface::MintToChecked {
-                    mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-                    to: context.accounts.destination.try_to_cpi_handle_mut()?,
-                    authority: currency.to_cpi_handle(),
-                },
-                &[&authority_seeds[..]],
-            ),
-            reward,
-            decimals,
-        )?;
+        CpiContext::new_with_signer(
+            &gate::ID,
+            MintMinedCpi {
+                currency: currency.to_cpi_handle(),
+                supply: context.accounts.supply.try_to_cpi_handle_mut()?,
+                mint: context.accounts.mint.try_to_cpi_handle_mut()?,
+                destination: context.accounts.destination.try_to_cpi_handle_mut()?,
+                token_program: context.accounts.token_program.to_cpi_handle(),
+            },
+            &[&authority_seeds[..]],
+        )
+        .invoke(&gate::instruction::MintMined { amount: reward }.data())?;
+        context.accounts.supply.revalidate_after_cpi()?;
     }
     context.accounts.mint.revalidate_after_cpi()?;
     context.accounts.destination.revalidate_after_cpi()?;
     require!(
-        context.accounts.mint.supply().checked_sub(supply_before) == Some(reward)
+        context.accounts.supply.mined_total == currency.mined_total
+            && context.accounts.mint.supply().checked_sub(supply_before) == Some(reward)
             && context
                 .accounts
                 .destination
@@ -827,7 +889,10 @@ pub struct CollectNativeClaimAccountConstraints {
     pub epoch: Account<NativeEpoch>,
     #[account(mut,seeds=[b"native-claim",epoch.address().as_ref(),claim.recipient.as_ref()],bump=claim.bump)]
     pub claim: Account<NativeClaim>,
-    #[account(mut,address=currency.mint,mint::authority=currency,mint::decimals=currency.decimals,mint::token_program=token_program)]
+    #[account(mut,address=currency.supply)]
+    pub supply: Account<gate::NativeSupply>,
+    pub token_gate_program: Program<gate::TokenGateProgram>,
+    #[account(mut,address=currency.mint,mint::authority=supply,mint::decimals=currency.decimals,mint::token_program=token_program)]
     pub mint: InterfaceAccount<Mint>,
     /// CHECK: full32-byte immutable claim recipient determines the token owner.
     #[account(unsafe(dup),address=claim.recipient)]

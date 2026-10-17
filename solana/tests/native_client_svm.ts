@@ -28,7 +28,11 @@ import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { NativeMiningClient, PROGRAM } from "../client/native-client.js";
+import {
+  NativeMiningClient,
+  PROGRAM,
+  TOKEN_GATE,
+} from "../client/native-client.js";
 
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
@@ -180,6 +184,16 @@ if (phase === "setup-commit") {
           payer: signer.address,
           currency,
           mint: mint.address,
+          supply: (
+            await getProgramDerivedAddress({
+              programAddress: TOKEN_GATE,
+              seeds: [
+                new TextEncoder().encode("native-supply"),
+                new Uint8Array(bytes(currency)),
+              ],
+            })
+          )[0],
+          tokenGateProgram: TOKEN_GATE,
           tokenProgram,
           systemProgram: address("11111111111111111111111111111111"),
         },
@@ -292,6 +306,10 @@ if (phase === "collect" || phase === "closed-restart") {
   assert.equal(epoch.collectedCount, 1n);
   const mint = (await fetchMint(rpc, addresses.mint)).data;
   assert.equal(mint.supply, 5n);
+  const gate = (await program.account.nativeSupply.fetch(currency.supply)).data;
+  assert.equal(gate.currency, addresses.currency);
+  assert.equal(gate.mint, addresses.mint);
+  assert.equal(gate.minedTotal, currency.minedTotal);
   const destination = (
     await getProgramDerivedAddress({
       programAddress: address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),

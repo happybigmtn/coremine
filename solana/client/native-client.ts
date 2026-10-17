@@ -34,6 +34,10 @@ import {
 } from "./transactions.js";
 
 export const PROGRAM = address(idl.address);
+// Independent token-side authority; must match the admitted gate executable.
+export const TOKEN_GATE = address(
+  "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs",
+);
 const INSTRUCTIONS = address("Sysvar1nstructions1111111111111111111111111");
 const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
@@ -489,6 +493,8 @@ export class NativeMiningClient {
             epoch: this.options.epoch,
             claim,
             mint: config.mint,
+            supply: config.supply,
+            tokenGateProgram: TOKEN_GATE,
             recipient: this.options.recipient,
             destination,
             tokenProgram,

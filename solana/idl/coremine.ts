@@ -475,6 +475,16 @@ export type Solana = {
           "writable": true
         },
         {
+          "name": "supply",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "tokenGateProgram"
+        },
+        {
           "name": "mint",
           "writable": true,
           "relations": [
@@ -542,6 +552,17 @@ export type Solana = {
           "name": "mint",
           "writable": true,
           "signer": true
+        },
+        {
+          "name": "supply",
+          "docs": [
+            "CHECK: the gate CPI initializes and validates its fixed currency-bound PDA;",
+            "the handler then loads and checks the actual typed state."
+          ],
+          "writable": true
+        },
+        {
+          "name": "tokenGateProgram"
         },
         {
           "name": "tokenProgram"
@@ -1078,6 +1099,19 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativeSupply",
+      "discriminator": [
+        50,
+        163,
+        86,
+        29,
+        57,
+        50,
+        131,
+        197
+      ]
+    },
+    {
       "name": "nativeVerification",
       "discriminator": [
         187,
@@ -1445,6 +1479,10 @@ export type Solana = {
             "type": "pubkey"
           },
           {
+            "name": "supply",
+            "type": "pubkey"
+          },
+          {
             "name": "name",
             "type": {
               "array": [
@@ -1634,6 +1672,71 @@ export type Solana = {
               "array": [
                 "u8",
                 7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeSupply",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "epochBudget",
+            "type": "u64"
+          },
+          {
+            "name": "workWindow",
+            "type": "u64"
+          },
+          {
+            "name": "eraLength",
+            "type": "u64"
+          },
+          {
+            "name": "earliestStart",
+            "type": "u64"
+          },
+          {
+            "name": "airdropCeiling",
+            "type": "u64"
+          },
+          {
+            "name": "minedLifetime",
+            "type": "u64"
+          },
+          {
+            "name": "minedTotal",
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                6
               ]
             }
           }

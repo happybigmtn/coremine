@@ -39,6 +39,11 @@ fn run_native_client(token_program: anchor_lang::Address) {
     let payer = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
     svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
+    svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
     )

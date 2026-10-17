@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an independent native supply-gate program owning mint authority, immutable schedule snapshots and burn-resistant cumulative ceilings; verify genuine mining collection and durable-client recovery through the gate.
+
 - Fix standalone advancement self-CPI with distinct latest/last-seeded epochs using an explicit executable account.
 
 - Require authenticated atomic advancement on all existing native proof/economic/rent actions; retain unsigned simulation, exact-wire recovery and readonly no-op scheduling.

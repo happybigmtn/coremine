@@ -55,6 +55,10 @@ commitment, proof, delayed collection and account-rent lifecycle and its limits.
 The native mint and collection interfaces select either the Classic Token Program
 or Token Extensions Program. Collection checks the selected mint's program owner
 and verifies the exact supply and recipient balance increases after the mint CPI.
+The independent [token supply gate](docs/native-token-gate.md) now
+owns new native mint authority and snapshots the emission parameters separately
+from the mine. Its genuine local lifecycle/client integration passes affected
+controls; independent review remains pending.
 Native seed fixing is idempotent, including seeded older epochs. Unseeded epochs
 can be replaced early when the canonical retained block history has expired their
 starting hash; elapsed slots alone do not establish that condition.
@@ -62,8 +66,8 @@ The standalone native `advance_epoch` instruction chooses one start/seed step an
 delegates to those same handlers. Every existing native proof, economic and rent
 closure action now requires an adjacent authenticated step in the same atomic
 transaction; read-only no-op checks avoid unnecessary global write locks. The
-[acceptance map](docs/native-advance-acceptance.md) records the pending independent
-Spec decision and required native families.
+[acceptance map](docs/native-advance-acceptance.md) records the accepted bounded transaction API
+and required native families.
 
 The [native Solana client guide](docs/native-solana-client.md) documents the
 checkpointed GMP/Kit client, actual process-crash recovery test and remaining

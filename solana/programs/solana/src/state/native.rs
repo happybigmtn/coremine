@@ -24,6 +24,7 @@ pub struct NativeCurrency {
     pub identity: [u8; 32],
     pub genesis: [u8; 32],
     pub mint: Address,
+    pub supply: Address,
     pub name: [u8; 64],
     pub symbol: [u8; 16],
     pub modulus: [u8; 256],

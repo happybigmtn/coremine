@@ -43,6 +43,13 @@ fn parameters(identity: [u8; 32]) -> solana::CurrencyParameters {
         airdrop_ceiling: 15_350_877_192_982,
     }
 }
+fn supply_address(currency: Address) -> Address {
+    Address::find_program_address(
+        &[b"native-supply", currency.as_ref()],
+        &coremine_token_gate::ID,
+    )
+    .0
+}
 fn currency_address(payer: &Keypair, parameters: &solana::CurrencyParameters) -> Address {
     Address::find_program_address(
         &[
@@ -77,6 +84,8 @@ fn create_for_token(
             payer: payer.pubkey(),
             currency: currency_address(payer, &parameters),
             mint: mint.pubkey(),
+            supply: supply_address(currency_address(payer, &parameters)),
+            token_gate_program: coremine_token_gate::ID,
             token_program,
             system_program: System::id(),
         }
@@ -90,6 +99,11 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
     let payer = Keypair::new();
     let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
     svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
@@ -111,6 +125,11 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
     let account = svm.get_account(&currency).unwrap();
     let state: &solana::NativeCurrency = bytemuck::from_bytes(&account.data[8..]);
     assert_eq!(state.mint, mint.pubkey());
+    assert_eq!(state.supply, supply_address(currency));
+    let gate_state: coremine_token_gate::NativeSupply = self::state(&svm, state.supply);
+    assert_eq!(gate_state.currency, currency);
+    assert_eq!(gate_state.mined_lifetime, state.mined_lifetime);
+    assert_eq!(gate_state.mined_total, 0);
     assert_eq!(state.founder, payer.pubkey());
     assert_eq!(state.mined_lifetime, 291_666_666_602_500);
     assert_eq!(state.mined_total, 0);
@@ -118,7 +137,7 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
     assert_eq!(state.airdrop_ceiling, 15_350_877_192_982);
     let mint_state = svm.get_account(&mint.pubkey()).unwrap();
     assert_eq!(mint_state.owner, anchor_spl::token::Token::id());
-    assert_eq!(&mint_state.data[4..36], currency.as_ref());
+    assert_eq!(&mint_state.data[4..36], supply_address(currency).as_ref());
     assert_eq!(
         u64::from_le_bytes(mint_state.data[36..44].try_into().unwrap()),
         0
@@ -131,7 +150,8 @@ fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
         json!({"native_currency_initialized":{"currency":currency.to_string(),"mint":mint.pubkey().to_string(),
         "decimals":6,"independent_supply":true,"mined_lifetime_minor":state.mined_lifetime,
         "airdrop_reserved_minor":state.airdrop_ceiling,"packet_bytes":packet,"compute_units":measured.compute_units_consumed,
-        "currency_rent_lamports":account.lamports,"mint_rent_lamports":mint_state.lamports}})
+        "currency_rent_lamports":account.lamports,"mint_rent_lamports":mint_state.lamports,
+        "supply_gate":state.supply.to_string(),"gate_bytes":svm.get_account(&state.supply).unwrap().data.len(),"gate_rent_lamports":svm.get_account(&state.supply).unwrap().lamports}})
     );
 }
 
@@ -141,6 +161,11 @@ fn unsafe_combined_native_supply_rolls_back_currency_and_mint_creation() {
     let payer = Keypair::new();
     let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 2_000_000_000).unwrap();
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
     svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
@@ -634,6 +659,8 @@ fn collect_for_token(
             currency,
             epoch,
             claim: claim_address(epoch, recipient),
+            supply: supply_address(currency),
+            token_gate_program: coremine_token_gate::ID,
             mint,
             recipient,
             destination: destination_for_token(mint, recipient, token_program),
@@ -659,6 +686,11 @@ fn native_token_lifecycle(token_program: Address) {
     for payer in [&founder, &second] {
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     }
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
     svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
@@ -930,6 +962,10 @@ fn native_token_lifecycle(token_program: Address) {
     let supply = u64::from_le_bytes(mint_data[36..44].try_into().unwrap());
     assert_eq!(supply, 4);
     assert_eq!(
+        state::<coremine_token_gate::NativeSupply>(&svm, supply_address(currency)).mined_total,
+        4
+    );
+    assert_eq!(
         state::<solana::NativeCurrency>(&svm, currency).mined_total,
         4
     );
@@ -1080,6 +1116,10 @@ fn native_token_lifecycle(token_program: Address) {
         svm.get_account(&founder.pubkey()).unwrap().lamports,
         before + rent - 5000
     );
+    assert_eq!(
+        state::<coremine_token_gate::NativeSupply>(&svm, supply_address(currency)).mined_total,
+        4
+    );
     println!(
         "{}",
         json!({"native_lifecycle":{"token_program":token_program.to_string(),"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
@@ -1124,6 +1164,11 @@ fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
     let payer = Keypair::new();
     let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
     svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
@@ -1244,6 +1289,11 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
     let payer = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
+    svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
     )
@@ -1308,6 +1358,11 @@ fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
     let payer = Keypair::new();
     let mint = Keypair::new();
     svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(
+        coremine_token_gate::ID,
+        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+    )
+    .unwrap();
     svm.add_program(
         solana::id(),
         include_bytes!("../../../target/deploy/solana.so"),
