@@ -1,4 +1,4 @@
-//! Native currency instructions execute real SPL Token CPIs in pinned SVM.
+// Native currency instructions execute real SPL Token CPIs in pinned SVM.
 use anchor_lang::{
     bytemuck, prelude::Address, programs::System, Discriminator, Id, InstructionData,
     ToAccountMetas,
