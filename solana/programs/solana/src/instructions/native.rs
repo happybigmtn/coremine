@@ -15,7 +15,7 @@ use gate::instructions::{
 const LAST_ERA: u64 = 76;
 const NATIVE_MAX: u64 = i64::MAX as u64;
 
-fn now() -> Result<u64> {
+pub(crate) fn now() -> Result<u64> {
     u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| MiningError::ClockOutOfRange.into())
 }
 fn deadline(start: u64, work: u64, proof: u64) -> Result<(u64, u64)> {
@@ -28,7 +28,7 @@ fn deadline(start: u64, work: u64, proof: u64) -> Result<(u64, u64)> {
     require!(end <= NATIVE_MAX, MiningError::ClockOutOfRange);
     Ok((commit, end))
 }
-fn word(number: u64) -> [u8; 32] {
+pub(crate) fn word(number: u64) -> [u8; 32] {
     let mut result = [0u8; 32];
     result[24..].copy_from_slice(&number.to_be_bytes());
     result
@@ -223,7 +223,7 @@ fn initial_digest(currency: &NativeCurrency, address: &Address, number: u64) -> 
         &[&word(number)],
     )
 }
-fn proof_window(epoch: &NativeEpoch) -> Result<()> {
+pub(crate) fn proof_window(epoch: &NativeEpoch) -> Result<()> {
     let time = now()?;
     require!(
         epoch.seed != [0; 32] && time >= epoch.commit_deadline && time < epoch.proof_deadline,
@@ -649,6 +649,56 @@ pub fn advance_native_proof(
         .ok_or(MiningError::IntegerOverflow)?;
     Ok(())
 }
+pub(crate) fn verified_work(
+    currency: &NativeCurrency,
+    epoch: &NativeEpoch,
+    state: &NativeVerification,
+    currency_address: &Address,
+    epoch_address: &Address,
+) -> Result<[u8; 32]> {
+    proof_window(epoch)?;
+    require!(
+        state.currency == *currency_address
+            && state.epoch == *epoch_address
+            && state.seed == epoch.seed
+            && state.number == epoch.number
+            && state.core.verified == 1
+            && state.core.phase == 6,
+        MiningError::InvalidProof
+    );
+    let mut result = state.core.data[512..768].to_vec();
+    result.reverse();
+    Ok(tagged(
+        currency,
+        currency_address,
+        b"Coremine-solana-work-v1",
+        &[&word(state.number), state.recipient.as_ref(), &result],
+    ))
+}
+pub(crate) fn register_claim(
+    currency_address: Address,
+    epoch: &mut Account<NativeEpoch>,
+    state: &NativeVerification,
+    claim: &mut Account<NativeClaim>,
+    payer: Address,
+    bump: u8,
+    admitted: u64,
+) -> Result<()> {
+    require!(claim.admitted == 0, MiningError::DuplicateClaim);
+    epoch.count = epoch
+        .count
+        .checked_add(1)
+        .ok_or(MiningError::IntegerOverflow)?;
+    claim.currency = currency_address;
+    claim.epoch = *epoch.address();
+    claim.recipient = state.recipient;
+    claim.rent_recipient = payer;
+    claim.expires = epoch.proof_deadline;
+    claim.admitted = admitted;
+    claim.bump = bump;
+    Ok(())
+}
+
 pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstraints>) -> Result<()> {
     super::advance::require_advance(
         context.accounts.currency.address(),
@@ -656,25 +706,14 @@ pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstrain
     )?;
     let currency_address = *context.accounts.currency.address();
     let epoch_address = *context.accounts.epoch.address();
-    proof_window(&context.accounts.epoch)?;
     let state = &context.accounts.verification;
-    require!(
-        state.currency == currency_address
-            && state.epoch == epoch_address
-            && state.seed == context.accounts.epoch.seed
-            && state.number == context.accounts.epoch.number
-            && state.core.verified == 1
-            && state.core.phase == 6,
-        MiningError::InvalidProof
-    );
-    let mut result = state.core.data[512..768].to_vec();
-    result.reverse();
-    let fingerprint = tagged(
+    let fingerprint = verified_work(
         &context.accounts.currency,
+        &context.accounts.epoch,
+        state,
         &currency_address,
-        b"Coremine-solana-work-v1",
-        &[&word(state.number), state.recipient.as_ref(), &result],
-    );
+        &epoch_address,
+    )?;
     let value = solana_keccak_hasher::hashv(&[&fingerprint, &word(0), &[0u8; 32]]).to_bytes();
     require!(
         context.accounts.commitment.epoch == epoch_address
@@ -682,24 +721,18 @@ pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstrain
             && context.accounts.commitment.value == value,
         MiningError::CommitmentMissing
     );
-    let claim = &mut context.accounts.claim;
-    require!(claim.admitted == 0, MiningError::DuplicateClaim);
-    context.accounts.epoch.count = context
-        .accounts
-        .epoch
-        .count
-        .checked_add(1)
-        .ok_or(MiningError::IntegerOverflow)?;
-    claim.currency = currency_address;
-    claim.epoch = epoch_address;
-    claim.recipient = state.recipient;
-    claim.rent_recipient = *context.accounts.payer.address();
-    claim.expires = context.accounts.epoch.proof_deadline;
-    claim.admitted = 1;
-    claim.bump = context.bumps.claim;
-    Ok(())
+    register_claim(
+        currency_address,
+        &mut context.accounts.epoch,
+        state,
+        &mut context.accounts.claim,
+        *context.accounts.payer.address(),
+        context.bumps.claim,
+        1,
+    )
 }
-fn mined_ceiling(currency: &NativeCurrency, time: u64) -> Result<u64> {
+
+pub(crate) fn mined_ceiling(currency: &NativeCurrency, time: u64) -> Result<u64> {
     if time < currency.earliest_start {
         return Ok(0);
     }
@@ -927,7 +960,7 @@ pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstrain
         &context.accounts.instructions,
     )?;
     require!(
-        context.accounts.claim.admitted == 1
+        (context.accounts.claim.admitted == 1 || context.accounts.claim.admitted == 2)
             && context.accounts.claim.collected == 1
             && now()? >= context.accounts.claim.expires,
         MiningError::NotFinal

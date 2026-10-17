@@ -14,6 +14,12 @@ owned-local lifecycle/client results, including legacy stored-mint continuation.
 These bounded results establish neither live timing nor public deployability;
 full native and shared-supply requirements remain open.
 
+The [native reward tip/routing slice](docs/native-tip-routing.md) supports actual
+recipient co-signatures or verified Ed25519 consent, clipped reward splitting and
+both Token programs in owned local tests. Legacy zero-tip claims retain their
+wire/layout behavior. PDA recipient self-authorization, durable paid-tip/airdrop
+workers and full native/shared/public acceptance remain separate requirements.
+
 Coremine extracts the core-time mining contracts, native miner, reference model
 and test vectors from PRRP. Mining rewards require a verifiable delay computation;
 a mined claim can be collected once its epoch is final.

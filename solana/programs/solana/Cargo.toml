@@ -29,9 +29,13 @@ bytemuck = { version = "1", features = ["min_const_generics"] }
 wincode = { version = "0.6", features = ["derive"] }
 solana-big-mod-exp = { version = "=4.0.0", optional = true }
 solana-keccak-hasher = "=3.1.0"
+# Canonical consent offsets must match the actual native precompile ABI.
+solana-ed25519-program = "=3.0.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+# Enable the real cached precompiles; a parser-only test cannot qualify consent.
+litesvm = { version = "=0.18.0", features = ["precompiles"] }
 # Genuine System-created on-curve accounts exercise the caller authentication boundary.
 solana-system-interface = { version = "=3.3.0", features = ["wincode"] }
 # A deliberately broken mine in a separate SVM bank tests token-side defenses.

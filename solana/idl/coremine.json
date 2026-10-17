@@ -57,6 +57,102 @@
       "args": []
     },
     {
+      "name": "admit_native_tip",
+      "discriminator": [
+        27,
+        71,
+        116,
+        254,
+        137,
+        179,
+        249,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "commitment"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tip_terms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient_authority",
+          "signer": true,
+          "optional": true,
+          "address": "verification.recipient"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "advance_epoch",
       "discriminator": [
         93,
@@ -596,6 +692,47 @@
       "args": []
     },
     {
+      "name": "close_native_tip",
+      "discriminator": [
+        14,
+        21,
+        225,
+        62,
+        177,
+        19,
+        12,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "tip_terms",
+          "writable": true
+        },
+        {
+          "name": "refund",
+          "docs": [
+            "CHECK: exact immutable original payer receives only its rent refund."
+          ],
+          "writable": true,
+          "address": "tip_terms.rent_recipient"
+        },
+        {
+          "name": "currency",
+          "relations": [
+            "tip_terms"
+          ]
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "collect_native_claim",
       "discriminator": [
         219,
@@ -671,6 +808,104 @@
           "name": "instructions",
           "docs": [
             "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collect_native_tip",
+      "discriminator": [
+        133,
+        4,
+        135,
+        73,
+        101,
+        12,
+        197,
+        4
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "currency",
+          "writable": true
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tip_terms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "supply",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "token_gate_program"
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "currency"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "payee_destination",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime sysvar authenticates the adjacent epoch prefix."
           ],
           "address": "Sysvar1nstructions1111111111111111111111111"
         }
@@ -1371,6 +1606,19 @@
       ]
     },
     {
+      "name": "NativeTip",
+      "discriminator": [
+        157,
+        90,
+        193,
+        237,
+        103,
+        79,
+        14,
+        90
+      ]
+    },
+    {
       "name": "NativeVerification",
       "discriminator": [
         187,
@@ -1409,6 +1657,32 @@
         102,
         208,
         208
+      ]
+    },
+    {
+      "name": "NativeTipCollected",
+      "discriminator": [
+        246,
+        28,
+        18,
+        35,
+        56,
+        75,
+        210,
+        12
+      ]
+    },
+    {
+      "name": "NativeTipVerified",
+      "discriminator": [
+        173,
+        45,
+        152,
+        49,
+        49,
+        141,
+        218,
+        64
       ]
     }
   ],
@@ -1484,6 +1758,18 @@
     {
       "code": 6017,
       "name": "EpochAdvanceRequired"
+    },
+    {
+      "code": 6018,
+      "name": "TipAboveMaximum"
+    },
+    {
+      "code": 6019,
+      "name": "TipNotAuthorized"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidTipRoute"
     }
   ],
   "types": [
@@ -2166,6 +2452,135 @@
                 6
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeTip",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "claim",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "paid_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "settled",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeTipCollected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient_paid",
+            "type": "u64"
+          },
+          {
+            "name": "tip_paid",
+            "type": "u64"
+          },
+          {
+            "name": "paid_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "collector",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeTipVerified",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "epoch",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "tip",
+            "type": "u64"
+          },
+          {
+            "name": "paid_to",
+            "type": "pubkey"
+          },
+          {
+            "name": "submitter",
+            "type": "pubkey"
           }
         ]
       }

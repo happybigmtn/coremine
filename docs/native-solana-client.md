@@ -146,11 +146,11 @@ local passing tests and private publication do not grant public deployment.
 | Repeated seed fix | Idempotent before/after later epochs; explicit epoch axes clear at 5db4a72/8c66c27 | Preserve seed/count/era through action composition |
 | Early void after starting-slot hash expiry | Actual retained-history boundary controls and explicit epoch axes clear at 5db4a72/8c66c27 | Preserve early replacement without counting void; missing/zero hash is not expiry |
 | Classic and Token Extensions compatibility | Created mints pass both program/Kit paths; affected axes clear at 19c83df | Preserve compatibility and conservation through subsequent native changes |
-| Independent token-side emission ceiling | Separate actual mint-authority gate and genuine Mine/Kit controls pass locally; affected review pending | Review immutable snapshots/counters, faulty-mine refusal, burn accounting and exact conservation |
+| Independent token-side emission ceiling | Separate mint-authority gate and Mine/Kit controls have scoped independent reviews and local results | Review immutable snapshots/counters, faulty-mine refusal, burn accounting and exact conservation |
 | Deployment immutability and code/version admission | No public deployment qualified | Prepare actual immutable-loader/code-hash controls; verify unsigned artifacts and admission |
-| Native tips and authorization | Direct zero-tip only | Full32-byte recipient-bound tip authorization, capped payout and conservation |
+| Native tips and authorization | Additive co-sign/real Ed25519 consent, payee routing and clipped payout pass local controls; see [tip slice](native-tip-routing.md) | Independent affected review, authentic PDA self-authorization and durable paid-tip client remain required |
 | Native commitment roots/routes and batch semantics | Missing | Ordered membership/domain/position limits and isolated success/failure behavior |
-| Native airdrop | Ceiling reserved, distribution missing | Immutable root, native32 leaves, once-only epoch-bound claims and supply conservation |
+| Native airdrop | Reviewed v3 immutable-root and depth-32 both-token local handler results; permanent recipient receipts | Durable v3 airdrop client/recovery journey remains OPEN; mining Kit tests do not qualify it |
 | Automatic multi-epoch worker progression | One configured seeded epoch | Use completed advance semantics; interrupted continuation across epochs |
 | Native runtime boundary matrix | Covered selected limits/windows and invalid proofs | Complete every exact boundary, overflow, replay, closure and contention criterion |
 | Public workload/window/operating qualification | 14-second example unqualified | Measure authorized actual scheduling and full workload before choosing deployment parameters |

@@ -7,6 +7,7 @@ pub mod state;
 pub use instructions::advance::*;
 pub use instructions::airdrop::*;
 pub use instructions::native::*;
+pub use instructions::tip::*;
 pub use state::native::*;
 
 declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
@@ -19,19 +20,31 @@ pub mod solana {
 
     pub fn create_currency_v3(
         context: &mut Context<CreateCurrencyV3AccountConstraints>,
-        parameters: CurrencyParameters, airdrop_root: [u8; 32],
+        parameters: CurrencyParameters,
+        airdrop_root: [u8; 32],
     ) -> Result<()> {
         instructions::airdrop::create_currency_v3(context, parameters, airdrop_root)
     }
 
     pub fn claim_native_airdrop(
         context: &mut Context<ClaimNativeAirdropAccountConstraints>,
-        recipient_address: Address, amount: u64, position: u64, path: Vec<[u8; 32]>,
+        recipient_address: Address,
+        amount: u64,
+        position: u64,
+        path: Vec<[u8; 32]>,
     ) -> Result<()> {
-        instructions::airdrop::claim_native_airdrop(context, recipient_address, amount, position, path)
+        instructions::airdrop::claim_native_airdrop(
+            context,
+            recipient_address,
+            amount,
+            position,
+            path,
+        )
     }
 
-    pub fn claim_native_airdrop_staged(context:&mut Context<ClaimNativeAirdropStagedAccountConstraints>)->Result<()> {
+    pub fn claim_native_airdrop_staged(
+        context: &mut Context<ClaimNativeAirdropStagedAccountConstraints>,
+    ) -> Result<()> {
         instructions::airdrop::claim_native_airdrop_staged(context)
     }
 
@@ -91,6 +104,22 @@ pub mod solana {
     ) -> Result<()> {
         instructions::native::admit_native_proof(context)
     }
+    pub fn admit_native_tip(
+        context: &mut Context<AdmitNativeTipAccountConstraints>,
+        tip: u64,
+        payee: Option<Address>,
+    ) -> Result<()> {
+        instructions::tip::admit_native_tip(context, tip, payee)
+    }
+    pub fn collect_native_tip(
+        context: &mut Context<CollectNativeTipAccountConstraints>,
+    ) -> Result<()> {
+        instructions::tip::collect_native_tip(context)
+    }
+    pub fn close_native_tip(context: &mut Context<CloseNativeTipAccountConstraints>) -> Result<()> {
+        instructions::tip::close_native_tip(context)
+    }
+
     pub fn collect_native_claim(
         context: &mut Context<CollectNativeClaimAccountConstraints>,
     ) -> Result<()> {
@@ -274,4 +303,7 @@ pub enum MiningError {
     ClockOutOfRange,
     TokenConservation,
     EpochAdvanceRequired,
+    TipAboveMaximum,
+    TipNotAuthorized,
+    InvalidTipRoute,
 }

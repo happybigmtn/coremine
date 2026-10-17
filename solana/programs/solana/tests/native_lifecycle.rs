@@ -261,6 +261,9 @@ fn automatic_prefix(
         (solana::instruction::AdvanceNativeProof::DISCRIMINATOR, 0),
         (solana::instruction::AdmitNativeProof::DISCRIMINATOR, 1),
         (solana::instruction::CollectNativeClaim::DISCRIMINATOR, 1),
+        (solana::instruction::AdmitNativeTip::DISCRIMINATOR, 1),
+        (solana::instruction::CollectNativeTip::DISCRIMINATOR, 1),
+        (solana::instruction::CloseNativeTip::DISCRIMINATOR, 2),
         (solana::instruction::CloseNativeProof::DISCRIMINATOR, 3),
         (solana::instruction::CloseNativeClaim::DISCRIMINATOR, 3),
         (solana::instruction::CloseNativeCommitment::DISCRIMINATOR, 3),
@@ -352,6 +355,18 @@ fn send(
             "admit_native_proof",
         ),
         (
+            solana::instruction::AdmitNativeTip::DISCRIMINATOR,
+            "admit_native_tip",
+        ),
+        (
+            solana::instruction::CollectNativeTip::DISCRIMINATOR,
+            "collect_native_tip",
+        ),
+        (
+            solana::instruction::CloseNativeTip::DISCRIMINATOR,
+            "close_native_tip",
+        ),
+        (
             solana::instruction::CollectNativeClaim::DISCRIMINATOR,
             "collect_native_claim",
         ),
@@ -374,8 +389,8 @@ fn send(
     ]
     .into_iter()
     .find(|(discriminator, _)| instruction.data.starts_with(discriminator))
-    .unwrap()
-    .1;
+    .map(|(_, stage)| stage)
+    .unwrap_or("foreign_instruction");
     if automatic_prefix(svm, payer, &instruction).is_some() {
         let message = Message::new_with_blockhash(
             &[instruction.clone()],
@@ -741,11 +756,18 @@ fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: b
 }
 #[test]
 fn native_airdrop_and_genuine_mining_preserve_separate_combined_counters() {
-    for token_program in [anchor_spl::token::Token::id(), anchor_spl::token_2022::Token2022::id()] {
+    for token_program in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
         native_token_lifecycle_with_airdrop(token_program, false, true);
     }
 }
-fn native_token_lifecycle_with_airdrop(token_program: Address, legacy: bool, airdrop_enabled: bool) {
+fn native_token_lifecycle_with_airdrop(
+    token_program: Address,
+    legacy: bool,
+    airdrop_enabled: bool,
+) {
     let mut svm = LiteSVM::new();
     let founder = Keypair::new();
     let second = Keypair::new();
@@ -842,16 +864,41 @@ fn native_token_lifecycle_with_airdrop(token_program: Address, legacy: bool, air
         );
     } else if airdrop_enabled {
         let parameters = parameters([3; 32]);
-        let parameters = solana::CurrencyParameters { epoch_budget:5,era_length:2,airdrop_ceiling:3,earliest_start:100,..parameters };
-        let root = coremine_token_gate::leaf_v3(&parameters.genesis,&currency,&mint,&founder.pubkey(),3,parameters.decimals);
-        let create = ix(solana::instruction::CreateCurrencyV3{parameters,airdrop_root:root},
-            solana::accounts::CreateCurrencyV3AccountConstraints{
-                payer:founder.pubkey(),currency,mint,supply:supply_address(currency),
-                airdrop:solana::instructions::airdrop::airdrop_address(&currency),
-                token_gate_program:coremine_token_gate::ID,token_program,
-                system_program:System::id(),mining_program:solana::id()});
+        let parameters = solana::CurrencyParameters {
+            epoch_budget: 5,
+            era_length: 2,
+            airdrop_ceiling: 3,
+            earliest_start: 100,
+            ..parameters
+        };
+        let root = coremine_token_gate::leaf_v3(
+            &parameters.genesis,
+            &currency,
+            &mint,
+            &founder.pubkey(),
+            3,
+            parameters.decimals,
+        );
+        let create = ix(
+            solana::instruction::CreateCurrencyV3 {
+                parameters,
+                airdrop_root: root,
+            },
+            solana::accounts::CreateCurrencyV3AccountConstraints {
+                payer: founder.pubkey(),
+                currency,
+                mint,
+                supply: supply_address(currency),
+                airdrop: solana::instructions::airdrop::airdrop_address(&currency),
+                token_gate_program: coremine_token_gate::ID,
+                token_program,
+                system_program: System::id(),
+                mining_program: solana::id(),
+            },
+        );
         // New v3 creation is not mining progression and needs no epoch prefix.
-        let tx=transaction(&svm,&founder,None,create);svm.send_transaction(tx).unwrap();
+        let tx = transaction(&svm, &founder, None, create);
+        svm.send_transaction(tx).unwrap();
     } else {
         send(&mut svm, &founder, None, creation);
     }
@@ -1267,25 +1314,71 @@ fn native_token_lifecycle_with_airdrop(token_program: Address, legacy: bool, air
         json!({"native_lifecycle":{"token_program":token_program.to_string(),"claims":2,"minted_minor":4,"epoch_budget_minor":5,"unminted_dust_minor":1,"verification_transactions_each":sequence,"independent_progress_interleaving":true,"network_throughput_measured":false,"epoch_rent_recovered":rent}})
     );
     if airdrop_enabled {
-        let airdrop=solana::instructions::airdrop::airdrop_address(&currency);
-        let recipient_address=founder.pubkey();
-        let receipt=Address::find_program_address(&[coremine_token_gate::AIRDROP_CLAIM_SEED_V3,
-            airdrop.as_ref(),recipient_address.as_ref()],&coremine_token_gate::ID).0;
-        let claim=ix(solana::instruction::ClaimNativeAirdrop{recipient_address,amount:3,position:0,path:vec![]},
-            solana::accounts::ClaimNativeAirdropAccountConstraints{
-                payer:second.pubkey(),currency,supply:supply_address(currency),airdrop,claim:receipt,mint,
-                destination:destination_for_token(mint,recipient_address,token_program),
-                token_gate_program:coremine_token_gate::ID,token_program,
-                system_program:System::id()});
-        let tx=transaction(&svm,&second,None,claim);svm.send_transaction(tx).unwrap();
-        assert_eq!(state::<solana::NativeCurrency>(&svm,currency).mined_total,4);
-        assert_eq!(state::<coremine_token_gate::NativeSupply>(&svm,supply_address(currency)).mined_total,4);
-        assert_eq!(state::<coremine_token_gate::NativeAirdropV3>(&svm,airdrop).airdropped_total,3);
-        assert_eq!(u64::from_le_bytes(svm.get_account(&mint).unwrap().data[36..44].try_into().unwrap()),7);
-        let tokens=svm.get_account(&destination_for_token(mint,recipient_address,token_program)).unwrap();
-        assert_eq!(u64::from_le_bytes(tokens.data[64..72].try_into().unwrap()),5);
+        let airdrop = solana::instructions::airdrop::airdrop_address(&currency);
+        let recipient_address = founder.pubkey();
+        let receipt = Address::find_program_address(
+            &[
+                coremine_token_gate::AIRDROP_CLAIM_SEED_V3,
+                airdrop.as_ref(),
+                recipient_address.as_ref(),
+            ],
+            &coremine_token_gate::ID,
+        )
+        .0;
+        let claim = ix(
+            solana::instruction::ClaimNativeAirdrop {
+                recipient_address,
+                amount: 3,
+                position: 0,
+                path: vec![],
+            },
+            solana::accounts::ClaimNativeAirdropAccountConstraints {
+                payer: second.pubkey(),
+                currency,
+                supply: supply_address(currency),
+                airdrop,
+                claim: receipt,
+                mint,
+                destination: destination_for_token(mint, recipient_address, token_program),
+                token_gate_program: coremine_token_gate::ID,
+                token_program,
+                system_program: System::id(),
+            },
+        );
+        let tx = transaction(&svm, &second, None, claim);
+        svm.send_transaction(tx).unwrap();
+        assert_eq!(
+            state::<solana::NativeCurrency>(&svm, currency).mined_total,
+            4
+        );
+        assert_eq!(
+            state::<coremine_token_gate::NativeSupply>(&svm, supply_address(currency)).mined_total,
+            4
+        );
+        assert_eq!(
+            state::<coremine_token_gate::NativeAirdropV3>(&svm, airdrop).airdropped_total,
+            3
+        );
+        assert_eq!(
+            u64::from_le_bytes(
+                svm.get_account(&mint).unwrap().data[36..44]
+                    .try_into()
+                    .unwrap()
+            ),
+            7
+        );
+        let tokens = svm
+            .get_account(&destination_for_token(
+                mint,
+                recipient_address,
+                token_program,
+            ))
+            .unwrap();
+        assert_eq!(
+            u64::from_le_bytes(tokens.data[64..72].try_into().unwrap()),
+            5
+        );
     }
-
 }
 
 fn rebound(
@@ -2066,4 +2159,744 @@ fn native_advance_fixes_latest_seed_when_previous_seeded_epoch_is_distinct() {
         2
     );
     assert!(svm.get_account(&epoch_address(currency, 3)).is_none());
+}
+
+fn tip_commitment_for_test(
+    svm: &LiteSVM,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    tip: u64,
+    payee: Option<Address>,
+) -> [u8; 32] {
+    let config: solana::NativeCurrency = state(svm, currency);
+    let current: solana::NativeEpoch = state(svm, epoch);
+    let mut word = [0u8; 32];
+    word[24..].copy_from_slice(&current.number.to_be_bytes());
+    let mut y = p.data[512..768].to_vec();
+    y.reverse();
+    let fingerprint = solana_keccak_hasher::hashv(&[
+        b"Coremine-solana-work-v1",
+        &config.genesis,
+        solana::id().as_ref(),
+        currency.as_ref(),
+        &word,
+        p.recipient.as_ref(),
+        &y,
+    ])
+    .to_bytes();
+    word[24..].copy_from_slice(&tip.to_be_bytes());
+    solana_keccak_hasher::hashv(&[
+        b"Coremine-solana-tip-v1",
+        &fingerprint,
+        &word,
+        &[u8::from(payee.is_some())],
+        payee.unwrap_or_default().as_ref(),
+    ])
+    .to_bytes()
+}
+
+fn tip_terms_address(claim: Address) -> Address {
+    Address::find_program_address(&[solana::TIP_SEED, claim.as_ref()], &solana::id()).0
+}
+fn admit_tip(
+    payer: &Keypair,
+    authority: Option<Address>,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+    tip: u64,
+    payee: Option<Address>,
+) -> Instruction {
+    let claim = claim_address(epoch, p.recipient);
+    ix(
+        solana::instruction::AdmitNativeTip { tip, payee },
+        solana::accounts::AdmitNativeTipAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            verification: p.address,
+            commitment,
+            claim,
+            tip_terms: tip_terms_address(claim),
+            recipient_authority: authority,
+            system_program: System::id(),
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+        },
+    )
+}
+fn tip_ata(payer: &Keypair, owner: Address, mint: Address, token: Address) -> Instruction {
+    use anchor_lang::solana_program::instruction::AccountMeta;
+    Instruction {
+        program_id: anchor_spl::associated_token::AssociatedToken::id(),
+        data: vec![1],
+        accounts: vec![
+            AccountMeta::new(payer.pubkey(), true),
+            AccountMeta::new(destination_for_token(mint, owner, token), false),
+            AccountMeta::new_readonly(owner, false),
+            AccountMeta::new_readonly(mint, false),
+            AccountMeta::new_readonly(System::id(), false),
+            AccountMeta::new_readonly(token, false),
+        ],
+    }
+}
+fn collect_tip(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    mint: Address,
+    recipient: Address,
+    paid_to: Address,
+    token: Address,
+) -> Instruction {
+    let claim = claim_address(epoch, recipient);
+    ix(
+        solana::instruction::CollectNativeTip {},
+        solana::accounts::CollectNativeTipAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            claim,
+            tip_terms: tip_terms_address(claim),
+            supply: supply_address(currency),
+            token_gate_program: coremine_token_gate::ID,
+            mint,
+            destination: destination_for_token(mint, recipient, token),
+            payee_destination: (paid_to != recipient)
+                .then(|| destination_for_token(mint, paid_to, token)),
+            token_program: token,
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+        },
+    )
+}
+fn token_amount(svm: &LiteSVM, address: Address) -> u64 {
+    u64::from_le_bytes(
+        svm.get_account(&address).unwrap().data[64..72]
+            .try_into()
+            .unwrap(),
+    )
+}
+#[test]
+fn native_recipient_authorized_tip_and_route() {
+    for token in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        for mode in 0..7 {
+            let mut svm = LiteSVM::new();
+            let recipient = Keypair::new();
+            let relayer = Keypair::new();
+            let payee = Keypair::new();
+            for payer in [&recipient, &relayer, &payee] {
+                svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
+            }
+            svm.add_program(
+                coremine_token_gate::ID,
+                include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+            )
+            .unwrap();
+            svm.add_program(
+                solana::id(),
+                include_bytes!("../../../target/deploy/solana.so"),
+            )
+            .unwrap();
+            time(&mut svm, 100, 10);
+            let mut params = parameters([22; 32]);
+            params.epoch_budget = if mode == 6 { 1 } else { 5 };
+            params.era_length = 2;
+            params.airdrop_ceiling = 0;
+            params.earliest_start = 100;
+            let currency = currency_address(&recipient, &params);
+            let mint = mint_address(currency, &params.genesis);
+            send(
+                &mut svm,
+                &recipient,
+                None,
+                create_for_token(&recipient, &mint, params, token),
+            );
+            let epoch = start(&mut svm, &recipient, currency, 1, None, None);
+            seed(&mut svm, &recipient, currency, epoch);
+            let budget = if mode == 6 { 1 } else { 5 };
+            let offered = if mode == 1 {
+                5
+            } else if mode == 6 {
+                1
+            } else {
+                2
+            };
+            let route = match mode {
+                2 => None,
+                3 => Some(recipient.pubkey()),
+                4 => Some(System::id()),
+                _ => Some(payee.pubkey()),
+            };
+            let admission_payer = if mode == 0 { &recipient } else { &relayer };
+            let authority = (mode != 0 && mode != 5).then_some(recipient.pubkey());
+            let paid_to = route.unwrap_or(admission_payer.pubkey());
+            let mut p = proof(&svm, &recipient, currency, epoch, recipient.pubkey());
+            p.commitment = tip_commitment_for_test(&svm, currency, epoch, &p, offered, route);
+            let c = commitment(&mut svm, &recipient, currency, epoch, &p);
+            // One extra genuinely verified zero-tip gift makes reward2 < offered5.
+            let other = if mode == 1 || mode == 6 {
+                let q = proof(&svm, &relayer, currency, epoch, relayer.pubkey());
+                let qc = commitment(&mut svm, &relayer, currency, epoch, &q);
+                Some((q, qc))
+            } else {
+                None
+            };
+            let e: solana::NativeEpoch = state(&svm, epoch);
+            time(&mut svm, e.commit_deadline as i64, 12);
+            upload(&mut svm, &recipient, currency, epoch, &p);
+            let mut sequence = 0;
+            while state::<solana::NativeVerification>(&svm, p.address)
+                .core
+                .verified
+                == 0
+            {
+                send(
+                    &mut svm,
+                    &recipient,
+                    None,
+                    advance(currency, epoch, &p, sequence),
+                );
+                sequence += 1;
+            }
+            let claim = claim_address(epoch, p.recipient);
+            let terms = tip_terms_address(claim);
+            refuses(
+                &mut svm,
+                &recipient,
+                admit(&recipient, currency, epoch, &p, c),
+                6010,
+            );
+            for tip in [0, budget + 1, u64::MAX] {
+                refuses(
+                    &mut svm,
+                    &recipient,
+                    admit_tip(&recipient, None, currency, epoch, &p, c, tip, route),
+                    6018,
+                );
+            }
+            refuses(
+                &mut svm,
+                &relayer,
+                admit_tip(&relayer, None, currency, epoch, &p, c, offered, route),
+                6019,
+            );
+            if budget > 1 {
+                refuses(
+                    &mut svm,
+                    &recipient,
+                    admit_tip(&recipient, None, currency, epoch, &p, c, 1, route),
+                    6010,
+                );
+            }
+            refuses(
+                &mut svm,
+                &recipient,
+                admit_tip(
+                    &recipient,
+                    None,
+                    currency,
+                    epoch,
+                    &p,
+                    c,
+                    offered,
+                    Some(mint),
+                ),
+                6010,
+            );
+            assert!(svm.get_account(&claim).is_none());
+            assert!(svm.get_account(&terms).is_none());
+            assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
+            if mode == 5 {
+                let config: solana::NativeCurrency = state(&svm, currency);
+                let digest = solana::tip_authorization_hash(
+                    &config,
+                    &currency,
+                    &epoch,
+                    e.number,
+                    &p.recipient,
+                    offered,
+                    route,
+                );
+                for change in 0..7 {
+                    let mut wrong = config;
+                    if change == 0 {
+                        wrong.genesis[0] ^= 1;
+                    }
+                    let changed = solana::tip_authorization_hash(
+                        &wrong,
+                        &if change == 1 { mint } else { currency },
+                        &if change == 2 { mint } else { epoch },
+                        if change == 3 { e.number + 1 } else { e.number },
+                        &if change == 4 {
+                            payee.pubkey()
+                        } else {
+                            p.recipient
+                        },
+                        if change == 5 { offered + 1 } else { offered },
+                        if change == 6 { None } else { route },
+                    );
+                    let consent = consent_instruction(&recipient, &changed);
+                    let tx = detached_tip_transaction(
+                        &svm,
+                        &relayer,
+                        vec![consent],
+                        admit_tip(&relayer, None, currency, epoch, &p, c, offered, route),
+                    );
+                    let failure = svm.send_transaction(tx).unwrap_err();
+                    assert!(format!("{:?}", failure.err).contains("Custom(6019)"));
+                    assert!(svm.get_account(&claim).is_none());
+                    assert!(svm.get_account(&terms).is_none());
+                }
+                let canonical = consent_instruction(&recipient, &digest);
+                for mutation in 0..5 {
+                    let mut altered = canonical.clone();
+                    let mut consents = vec![];
+                    match mutation {
+                        0 => {
+                            altered.data[48] ^= 1;
+                        } // genuine native signature refusal
+                        1 => {
+                            altered.data[112] ^= 1;
+                        } // signature no longer authenticates its message
+                        2 => {
+                            let signature = altered.data[48..112].to_vec();
+                            altered.data[2..4].copy_from_slice(&144u16.to_le_bytes());
+                            altered.data.extend(signature);
+                        }
+                        3 => {
+                            for offset in [4, 8, 14] {
+                                altered.data[offset..offset + 2]
+                                    .copy_from_slice(&1u16.to_le_bytes());
+                            }
+                            consents.push(canonical.clone());
+                        }
+                        _ => {
+                            altered.data = vec![0, 0];
+                        } // native no-op is not verified consent
+                    }
+                    consents.push(altered);
+                    let tx = detached_tip_transaction(
+                        &svm,
+                        &relayer,
+                        consents,
+                        admit_tip(&relayer, None, currency, epoch, &p, c, offered, route),
+                    );
+                    let failure = svm.send_transaction(tx).unwrap_err();
+                    if mutation >= 2 {
+                        assert!(
+                            format!("{:?}", failure.err).contains("Custom(6019)"),
+                            "{failure:?}"
+                        );
+                    }
+                    assert!(svm.get_account(&claim).is_none());
+                    assert!(svm.get_account(&terms).is_none());
+                }
+                // A valid signature by another account is not recipient consent.
+                let wrong_signer = consent_instruction(&payee, &digest);
+                let tx = detached_tip_transaction(
+                    &svm,
+                    &relayer,
+                    vec![wrong_signer],
+                    admit_tip(&relayer, None, currency, epoch, &p, c, offered, route),
+                );
+                assert!(format!("{:?}", svm.send_transaction(tx).unwrap_err().err)
+                    .contains("Custom(6019)"));
+                // Verification following admission cannot authorize an earlier write.
+                let mut following=vec![solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(1_400_000)];
+                let action = admit_tip(&relayer, None, currency, epoch, &p, c, offered, route);
+                following.push(automatic_prefix(&svm, &relayer, &action).unwrap());
+                following.push(action);
+                following.push(canonical.clone());
+                let tx = VersionedTransaction::try_new(
+                    VersionedMessage::Legacy(Message::new_with_blockhash(
+                        &following,
+                        Some(&relayer.pubkey()),
+                        &svm.latest_blockhash(),
+                    )),
+                    &[&relayer],
+                )
+                .unwrap();
+                assert!(format!("{:?}", svm.send_transaction(tx).unwrap_err().err)
+                    .contains("Custom(6019)"));
+                let tx = detached_tip_transaction(
+                    &svm,
+                    &relayer,
+                    vec![canonical],
+                    admit_tip(&relayer, None, currency, epoch, &p, c, offered, route),
+                );
+                let packet = wincode::serialize(&tx).unwrap().len();
+                assert!(packet <= 1232);
+                let measured = svm.send_transaction(tx).unwrap();
+                println!(
+                    "{}",
+                    json!({"native_detached_tip":{"packet_bytes":packet,"compute_units":measured.compute_units_consumed,"fee_lamports":measured.fee}})
+                );
+            } else {
+                send(
+                    &mut svm,
+                    admission_payer,
+                    (mode != 0).then_some(&recipient),
+                    admit_tip(
+                        admission_payer,
+                        authority,
+                        currency,
+                        epoch,
+                        &p,
+                        c,
+                        offered,
+                        route,
+                    ),
+                );
+            }
+            let record: solana::NativeTip = state(&svm, terms);
+            assert_eq!(record.tip, offered);
+            assert_eq!(record.paid_to, paid_to);
+            assert_eq!(record.recipient, recipient.pubkey());
+            assert_eq!(record.claim, claim);
+            assert_eq!(record.currency, currency);
+            assert_eq!(record.epoch, epoch);
+            assert_eq!(
+                state::<solana::NativeClaim>(&svm, claim).admitted,
+                solana::TIPPED_CLAIM
+            );
+            if let Some((q, qc)) = &other {
+                upload(&mut svm, &relayer, currency, epoch, q);
+                let mut step = 0;
+                while state::<solana::NativeVerification>(&svm, q.address)
+                    .core
+                    .verified
+                    == 0
+                {
+                    send(&mut svm, &relayer, None, advance(currency, epoch, q, step));
+                    step += 1;
+                }
+                send(
+                    &mut svm,
+                    &relayer,
+                    None,
+                    admit(&relayer, currency, epoch, q, *qc),
+                );
+            }
+            for owner in [recipient.pubkey(), paid_to, payee.pubkey()] {
+                send(
+                    &mut svm,
+                    &relayer,
+                    None,
+                    tip_ata(&relayer, owner, mint, token),
+                );
+            }
+            let close = || {
+                ix(
+                    solana::instruction::CloseNativeTip {},
+                    solana::accounts::CloseNativeTipAccountConstraints {
+                        tip_terms: terms,
+                        refund: admission_payer.pubkey(),
+                        currency,
+                        instructions: solana_sdk_ids::sysvar::instructions::id(),
+                    },
+                )
+            };
+            refuses(&mut svm, &relayer, close(), 6012);
+            refuses(
+                &mut svm,
+                &relayer,
+                collect_tip(
+                    &relayer,
+                    currency,
+                    epoch,
+                    mint,
+                    recipient.pubkey(),
+                    paid_to,
+                    token,
+                ),
+                6012,
+            );
+            let count = state::<solana::NativeEpoch>(&svm, epoch).count;
+            let reward = budget / count;
+            let paid = offered.min(reward);
+            time(&mut svm, e.proof_deadline as i64, 30);
+            refuses(
+                &mut svm,
+                &relayer,
+                collect_for_token(&relayer, currency, epoch, mint, recipient.pubkey(), token),
+                6007,
+            );
+            if paid_to != recipient.pubkey() {
+                let mut wrong = collect_tip(
+                    &relayer,
+                    currency,
+                    epoch,
+                    mint,
+                    recipient.pubkey(),
+                    paid_to,
+                    token,
+                );
+                let wrong_owner = if paid_to == payee.pubkey() {
+                    recipient.pubkey()
+                } else {
+                    payee.pubkey()
+                };
+                wrong
+                    .accounts
+                    .iter_mut()
+                    .find(|meta| meta.pubkey == destination_for_token(mint, paid_to, token))
+                    .unwrap()
+                    .pubkey = destination_for_token(mint, wrong_owner, token);
+                // Typed duplicate protection can reject a same-token-account alias
+                // before the explicit route guard; either refusal must be atomic.
+                let tx = transaction(&svm, &relayer, None, wrong);
+                assert!(svm.send_transaction(tx).is_err());
+                assert_eq!(state::<solana::NativeClaim>(&svm, claim).collected, 0);
+                assert_eq!(
+                    state::<solana::NativeCurrency>(&svm, currency).mined_total,
+                    0
+                );
+                assert_eq!(
+                    token_amount(&svm, destination_for_token(mint, recipient.pubkey(), token)),
+                    0
+                );
+            }
+            if mode == 0 {
+                // Finite compute limits deliberately fail the second real mint
+                // after the first returned success. A refused transaction must
+                // restore both payments and every collection/counter write.
+                let mut witnessed = false;
+                for limit in [32000, 36000, 40000, 44000, 48000] {
+                    let mut attempt = svm.clone();
+                    attempt.expire_blockhash();
+                    let action = collect_tip(
+                        &relayer,
+                        currency,
+                        epoch,
+                        mint,
+                        recipient.pubkey(),
+                        paid_to,
+                        token,
+                    );
+                    let list=[solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(limit),
+                        automatic_prefix(&attempt,&relayer,&action).unwrap(),action];
+                    let tx = VersionedTransaction::try_new(
+                        VersionedMessage::Legacy(Message::new_with_blockhash(
+                            &list,
+                            Some(&relayer.pubkey()),
+                            &attempt.latest_blockhash(),
+                        )),
+                        &[&relayer],
+                    )
+                    .unwrap();
+                    if let Err(failure) = attempt.send_transaction(tx) {
+                        let gate_success = format!("Program {} success", coremine_token_gate::ID);
+                        let minted_once =
+                            failure.meta.logs.iter().any(|line| line == &gate_success);
+                        let invoked_twice = failure
+                            .meta
+                            .logs
+                            .iter()
+                            .filter(|line| {
+                                line.starts_with(&format!(
+                                    "Program {} invoke",
+                                    coremine_token_gate::ID
+                                ))
+                            })
+                            .count()
+                            >= 2;
+                        if minted_once && invoked_twice {
+                            assert_eq!(state::<solana::NativeClaim>(&attempt, claim).collected, 0);
+                            assert_eq!(state::<solana::NativeTip>(&attempt, terms).settled, 0);
+                            assert_eq!(
+                                state::<solana::NativeCurrency>(&attempt, currency).mined_total,
+                                0
+                            );
+                            assert_eq!(
+                                state::<coremine_token_gate::NativeSupply>(
+                                    &attempt,
+                                    supply_address(currency)
+                                )
+                                .mined_total,
+                                0
+                            );
+                            assert_eq!(
+                                token_amount(
+                                    &attempt,
+                                    destination_for_token(mint, recipient.pubkey(), token)
+                                ),
+                                0
+                            );
+                            assert_eq!(
+                                token_amount(&attempt, destination_for_token(mint, paid_to, token)),
+                                0
+                            );
+                            println!(
+                                "{}",
+                                json!({"second_tip_mint_rollback":{"limit":limit,"error":format!("{:?}",failure.err),"first_gate_returned_success":true,"second_gate_invoked":true,"logs":failure.meta.logs}})
+                            );
+                            witnessed = true;
+                            break;
+                        }
+                    }
+                }
+                assert!(
+                    witnessed,
+                    "must exercise actual second-payment failure for {token}"
+                );
+            }
+            let collector = if mode == 2 { &payee } else { &relayer };
+            send(
+                &mut svm,
+                collector,
+                None,
+                collect_tip(
+                    collector,
+                    currency,
+                    epoch,
+                    mint,
+                    recipient.pubkey(),
+                    paid_to,
+                    token,
+                ),
+            );
+            if mode == 2 {
+                assert_eq!(
+                    token_amount(&svm, destination_for_token(mint, payee.pubkey(), token)),
+                    0
+                );
+            }
+            assert_eq!(
+                token_amount(&svm, destination_for_token(mint, recipient.pubkey(), token)),
+                if paid_to == recipient.pubkey() {
+                    reward
+                } else {
+                    reward - paid
+                }
+            );
+            if paid_to != recipient.pubkey() {
+                assert_eq!(
+                    token_amount(&svm, destination_for_token(mint, paid_to, token)),
+                    paid
+                );
+            }
+            assert_eq!(
+                state::<coremine_token_gate::NativeSupply>(&svm, supply_address(currency))
+                    .mined_total,
+                reward
+            );
+            assert_eq!(
+                state::<solana::NativeCurrency>(&svm, currency).mined_total,
+                reward
+            );
+            assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).collected_count, 1);
+            assert_eq!(state::<solana::NativeTip>(&svm, terms).settled, 1);
+            refuses(
+                &mut svm,
+                &relayer,
+                collect_tip(
+                    &relayer,
+                    currency,
+                    epoch,
+                    mint,
+                    recipient.pubkey(),
+                    paid_to,
+                    token,
+                ),
+                6011,
+            );
+            let tx = transaction(
+                &svm,
+                admission_payer,
+                (mode != 0 && mode != 5).then_some(&recipient),
+                admit_tip(
+                    admission_payer,
+                    authority,
+                    currency,
+                    epoch,
+                    &p,
+                    c,
+                    offered,
+                    route,
+                ),
+            );
+            assert!(svm.send_transaction(tx).is_err());
+            assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, count);
+            let rent = svm.get_account(&terms).unwrap().lamports;
+            let before = svm.get_account(&admission_payer.pubkey()).unwrap().lamports;
+            send(&mut svm, &relayer, None, close());
+            assert!(svm.get_account(&terms).is_none());
+            assert_eq!(
+                svm.get_account(&admission_payer.pubkey()).unwrap().lamports,
+                before + rent - if mode == 0 { 0 } else { 5000 }
+            );
+            let close_claim = ix(
+                solana::instruction::CloseNativeClaim {},
+                solana::accounts::CloseNativeClaimAccountConstraints {
+                    claim,
+                    refund: admission_payer.pubkey(),
+                    currency,
+                    instructions: solana_sdk_ids::sysvar::instructions::id(),
+                },
+            );
+            send(&mut svm, &relayer, None, close_claim);
+            let tx = transaction(
+                &svm,
+                admission_payer,
+                (mode != 0 && mode != 5).then_some(&recipient),
+                admit_tip(
+                    admission_payer,
+                    authority,
+                    currency,
+                    epoch,
+                    &p,
+                    c,
+                    offered,
+                    route,
+                ),
+            );
+            assert!(svm.send_transaction(tx).is_err());
+            assert!(svm.get_account(&terms).is_none());
+            assert!(svm.get_account(&claim).is_none());
+            assert_eq!(
+                state::<solana::NativeCurrency>(&svm, currency).mined_total,
+                reward
+            );
+            println!(
+                "{}",
+                json!({"tip_route_case":{"mode":mode,"token_program":token.to_string(),"count":count,"reward":reward,"tip":offered,"paid":paid,"recipient":recipient.pubkey().to_string(),"paid_to":paid_to.to_string(),"rent_recovered":rent}})
+            );
+        }
+    }
+}
+
+fn consent_instruction(recipient: &Keypair, digest: &[u8; 32]) -> Instruction {
+    solana_ed25519_program::new_ed25519_instruction_with_signature(
+        digest,
+        recipient.sign_message(digest).as_array(),
+        recipient.pubkey().as_array(),
+    )
+}
+fn detached_tip_transaction(
+    svm: &LiteSVM,
+    payer: &Keypair,
+    consents: Vec<Instruction>,
+    instruction: Instruction,
+) -> VersionedTransaction {
+    let mut instructions = vec![
+        solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(
+            1_400_000,
+        ),
+    ];
+    instructions.extend(consents);
+    instructions.push(automatic_prefix(svm, payer, &instruction).unwrap());
+    instructions.push(instruction);
+    VersionedTransaction::try_new(
+        VersionedMessage::Legacy(Message::new_with_blockhash(
+            &instructions,
+            Some(&payer.pubkey()),
+            &svm.latest_blockhash(),
+        )),
+        &[payer],
+    )
+    .unwrap()
 }
