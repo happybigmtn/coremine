@@ -2,7 +2,7 @@
 // transports Kit JSON-RPC payloads to actual transaction execution, without a server.
 import assert from "node:assert/strict";
 import { createInterface } from "node:readline";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, lstat } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
   address,
@@ -251,6 +251,30 @@ const storedEpoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).dat
 const detachedConsent=detached?Uint8Array.from(await signBytes(recipientSigner.keyPair.privateKey,
   nativeTipAuthorizationHashV1({genesis:new Uint8Array(32).fill(7),miningProgram:PROGRAM,
     currency:addresses.currency,epoch:addresses.epoch,number:storedEpoch.number,recipient},2n,payee))):undefined;
+const clientOptions={
+  rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
+  signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
+  minerExecutable:resolve("../perp_miner/build/perp-miner"),maximumPriorityMicroLamports:0n,recoverRent:true,
+  ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
+};
+if(detached && phase==="setup-commit") {
+  const badDirectory=join(directory,"invalid-consent");
+  const before=broadcasts;
+  let refusal:unknown;
+  try {
+    const invalid=await NativeMiningClient.open({...clientOptions,directory:badDirectory,
+      paidTip:{amount:2n,payee,detachedConsent:new Uint8Array(64)}});
+    await invalid.tick();
+  }catch(error){refusal=error;}
+  const workerStarted=await lstat(join(badDirectory,"values")).then(()=>true,error=>{
+    if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return false;
+    throw error instanceof Error?error:new Error(String(error));
+  });
+  console.error(JSON.stringify({invalid_consent_before_work:{workerStarted,broadcasts:broadcasts-before,
+    refused:refusal instanceof Error?refusal.message:null}}));
+  assert.ok(refusal instanceof Error && /consent/.test(refusal.message),"invalid detached consent must refuse BEFORE work");
+  assert.equal(workerStarted,false);assert.equal(broadcasts,before);
+}
 const client = await NativeMiningClient.open({
   rpc,
   boundaryRpcs: [
@@ -267,12 +291,19 @@ const client = await NativeMiningClient.open({
   recoverRent: true,
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{})}}:{}),
 });
+async function observedMarker(name:string):Promise<unknown> {
+  try{return JSON.parse(await readFile(join(directory,name,checkpointFilename),"utf8")).collected;}
+  catch(error){
+    if(error && typeof error==="object" && "code" in error && error.code==="ENOENT")return undefined;
+    throw error instanceof Error?error:new Error(String(error));
+  }
+}
 if(phase==="observed-route") {
   const before=broadcasts;
   const provisional=await NativeMiningClient.open({...client.options,directory:join(directory,"provisional-observed"),recoverRent:false});
   await request("testFinalizedBeforeCollection",[true,null]);
   assert.equal(await provisional.tick(),"pending");
-  assert.equal(JSON.parse(await readFile(join(directory,"provisional-observed",checkpointFilename),"utf8")).collected,undefined);
+  assert.equal(await observedMarker("provisional-observed"),undefined);
   await request("testFinalizedBeforeCollection",[false,null]);
   assert.equal(await provisional.tick(),"collected");
   const claim=await pda("native-claim",new Uint8Array(bytes(addresses.epoch)),new Uint8Array(bytes(recipient)));
@@ -280,7 +311,7 @@ if(phase==="observed-route") {
   const unsettled=await NativeMiningClient.open({...client.options,directory:join(directory,"unsettled-observed"),recoverRent:false});
   await request("testFinalizedBeforeCollection",[true,terms]);
   await assert.rejects(unsettled.tick(),/Stored paid-tip route differs/);
-  assert.equal(JSON.parse(await readFile(join(directory,"unsettled-observed",checkpointFilename),"utf8")).collected,undefined);
+  assert.equal(await observedMarker("unsettled-observed"),undefined);
   await request("testFinalizedBeforeCollection",[false,null]);
   assert.equal(await unsettled.tick(),"collected");
   assert.equal(broadcasts,before,"terminal observations must not sign/submit or clean up from provisional evidence");
