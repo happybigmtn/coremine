@@ -54,6 +54,13 @@ fn run_native_client_mode(
     detached: bool,
     pda: bool,
 ) {
+    run_native_client_aggregate(token_program,paid,detached,pda,None);
+}
+#[test]
+fn aggregate_root_classic_full_depth_recovery() {
+    run_native_client_aggregate(anchor_spl::token::Token::id(),false,false,false,Some("root"));
+}
+fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,aggregate:Option<&str>) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -167,6 +174,7 @@ fn run_native_client_mode(
             } else {
                 "direct"
             })
+            .arg(aggregate.unwrap_or("direct"))
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

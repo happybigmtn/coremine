@@ -106,6 +106,8 @@ const otherRpc = createSolanaRpcFromTransport(async (config) =>
 const phase = process.argv[2],
   directory = process.argv[3];
 const tokenProgram = address(process.argv[4]);
+const aggregateMode=process.argv[6]??"direct";
+const aggregate=aggregateMode!=="direct";
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
 const pdaMode=process.argv[5]==="pda";
@@ -389,6 +391,7 @@ const client = await NativeMiningClient.open({
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
   recoverRent: true,
+  ...(aggregate?{aggregate:{kind:"root" as const,position:0n,siblings:Array.from({length:24},(_,index)=>new Uint8Array(32).fill(index+1))}}:{}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
 if(phase==="retire-prework") {
@@ -489,6 +492,13 @@ for (let ticks = 0; ticks < 400; ticks++) {
 }
 if (phase === "setup-commit") {
   assert.equal(final, "committed");
+  if(aggregate){
+    const rootPlan=(client.options as typeof client.options & {aggregate?:unknown}).aggregate;
+    assert.ok(rootPlan,"finite root worker must retain an explicit kind1 aggregate journey");
+    const saved=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
+    const direct=await pda("native-commit",new Uint8Array(bytes(addresses.epoch)),Uint8Array.from(Buffer.from(saved.commitment.replace(/^0x/,""),"hex")));
+    assert.equal((await program.account.nativeCommitment.fetchNullable(direct)).exists,false,"aggregate worker must not masquerade as direct commitment");
+  }
   if(paid){
     for(const paidTip of [
       {...client.options.paidTip!,amount:1n,...(detached?{detachedConsent:await signConsent(1n,payee)}:{})},
