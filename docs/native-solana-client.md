@@ -117,7 +117,9 @@ The measured example has 104 ordered submissions: 3 setup, 1 commitment,
 1 collection and 3 rent closures. Its longest proof dependency chain is those
 96 serial finalized submissions: every next upload/progress cursor is read behind
 the preceding durable finality fence. They must all be included within
-`commitDeadline <= now < proofDeadline`. Commitment finalization and the boundary
+`commitDeadline <= now < proofDeadline`. There are 95 intervening finalized
+write dependencies; final admission may become finalized after the deadline,
+but its inclusion must precede it. Commitment finalization and the boundary
 release guard can consume part of that proof window before the chain even begins.
 These are counts for the measured fixture, not a universal proof-size bound.
 
