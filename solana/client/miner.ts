@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import type { Address } from "@solana/kit";
 import { getAddressEncoder } from "@solana/kit";
-import { CheckpointStore } from "./checkpoint.js";
+import { CheckpointStore, type JourneyLease } from "./checkpoint.js";
 
 export interface MiningStatement {
   genesis: Uint8Array;
@@ -24,6 +24,7 @@ export class NativeMiner {
   constructor(
     readonly executable: string,
     readonly directory: string,
+    readonly lease: JourneyLease,
   ) {}
   async run(
     statement: MiningStatement,
@@ -73,17 +74,23 @@ export class NativeMiner {
         );
     }
     const child = spawn(this.executable, args, {
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["ignore", "pipe", "pipe", this.lease.descriptor],
       shell: false,
     });
     let output = "";
     let errors = "";
-    child.stdout.setEncoding("utf8");
-    child.stderr.setEncoding("utf8");
-    child.stdout.on("data", (chunk: string) => {
+    const outputStream = child.stdout,
+      errorStream = child.stderr;
+    if (!outputStream || !errorStream) {
+      child.kill();
+      throw new Error("Native miner missing output pipes");
+    }
+    outputStream.setEncoding("utf8");
+    errorStream.setEncoding("utf8");
+    outputStream.on("data", (chunk: string) => {
       output += chunk;
     });
-    child.stderr.on("data", (chunk: string) => {
+    errorStream.on("data", (chunk: string) => {
       errors += chunk;
     });
     const exit = await new Promise<number | null>((resolve, reject) => {

@@ -4,6 +4,10 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 
+export type JourneyLease = (() => Promise<void>) & {
+  readonly descriptor: number;
+};
+
 export interface PendingTransaction {
   action: string;
   signature: string;
@@ -86,7 +90,7 @@ export class CheckpointStore {
       );
     }
   }
-  async lock(): Promise<() => Promise<void>> {
+  async lock(): Promise<JourneyLease> {
     await this.initialize();
     const path = join(this.directory, "worker.lock");
     const descriptor = await open(
@@ -125,9 +129,12 @@ export class CheckpointStore {
       await descriptor.close();
       throw error;
     }
-    return async () => {
-      await descriptor.close();
-    };
+    return Object.assign(
+      async () => {
+        await descriptor.close();
+      },
+      { descriptor: descriptor.fd },
+    );
   }
 
   async load(binding: string): Promise<JourneyCheckpoint> {

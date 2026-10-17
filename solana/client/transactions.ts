@@ -144,7 +144,7 @@ export class DurableTransactions {
       .send();
     if (simulation.value.err || simulation.value.unitsConsumed === undefined)
       throw new Error(
-        `Simulation refused ${action}: ${JSON.stringify(simulation.value.err)}`,
+        `Simulation refused ${action}: ${JSON.stringify({ err: simulation.value.err, logs: simulation.value.logs }, (_, value: unknown) => (typeof value === "bigint" ? value.toString() : value))}`,
       );
     const measured = Number(simulation.value.unitsConsumed);
     const limit = Math.ceil(measured * 1.1);

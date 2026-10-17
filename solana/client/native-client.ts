@@ -16,7 +16,11 @@ import { fetchSysvarClock } from "@solana/sysvars";
 import { keccak_256 } from "@noble/hashes/sha3.js";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { CheckpointStore, type JourneyCheckpoint } from "./checkpoint.js";
+import {
+  CheckpointStore,
+  type JourneyCheckpoint,
+  type JourneyLease,
+} from "./checkpoint.js";
 import {
   NativeMiner,
   textField,
@@ -68,6 +72,7 @@ export class NativeMiningClient {
   readonly store: CheckpointStore;
   private checkpoint?: JourneyCheckpoint;
   private genesis?: string;
+  private lease?: JourneyLease;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.store = new CheckpointStore(options.directory);
@@ -238,9 +243,11 @@ export class NativeMiningClient {
   }
   async tick(): Promise<ClientState> {
     const release = await this.store.lock();
+    this.lease = release;
     try {
       return await this.tickLocked();
     } finally {
+      delete this.lease;
       await release();
     }
   }
@@ -392,9 +399,12 @@ export class NativeMiningClient {
     if (clock.unixTimestamp >= epoch.proofDeadline) return "expired";
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");
+    if (!this.lease)
+      throw new Error("Native computation requires its active journey lease");
     const miner = new NativeMiner(
       this.options.minerExecutable,
       join(this.options.directory, "values"),
+      this.lease,
     );
     if (!state.commitment) {
       if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
