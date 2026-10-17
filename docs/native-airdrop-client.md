@@ -1,0 +1,24 @@
+# Finite durable v3 airdrop client
+
+`solana/client/airdrop-client.ts` adds an explicit `NativeAirdropClientV3.open` / `tick` / `close` API. It does not load keys, start timers/listeners or run a continuous worker. The caller supplies a signer, transport, exact prepared entitlement and private checkpoint directory. The current evidence is owned-local SVM correctness; live operation, timing and public acceptance remain unqualified.
+
+Each instance holds the existing kernel-backed journey lease until `close`. Concurrent steps or closing an active step are refused. Preparation copies the proof and recomputes its root/transcript/PDA. The checkpoint binding includes the entire native genesis/program/currency/mint/root/recipient/authority/amount/position/path and selected Token program. The actual currency, Gate config/supply, mint owner/authority/decimals and cluster genesis are checked against that plan. Native identities stay full32 bytes and amounts stay exact integer deployment units.
+
+The new file is `airdrop-v3.json`, version1 with mandatory `kind=airdrop-v3`. It cannot be read as a mining journey, and the original `journey.json` decoder/layout remains unchanged. Both use one mandatory-format persistence module, owner-only directory/file checks, atomic fsync/rename and the same kernel lock. There is no state migration or reinterpretation. The proof is temporary; the recipient receipt is permanent.
+
+The finite state sequence is:
+
+1. Reconcile the exact journaled wire before choosing any new transaction. Only finalized success retires it; uncertainty retains it, and replacement waits for finalized expiry. The monotonic finalized read fence is durable across restart.
+2. Fetch actual fenced accounts and validate immutable configuration. A permanent correctly bound receipt stops issuance, including from a fresh journal or recreated proof account.
+3. Before the earliest start, return `waiting-start`. Once seeded count passes the configured first era, return `expired`. Airdrop eligibility uses the actual seeded era at claim inclusion, not mining's work/proof deadline or an invented per-epoch entitlement. Airdrop journals therefore bind the global entitlement rather than one mutable epoch number.
+4. Begin the idempotent staged proof and upload up to eight ordered siblings per transaction, checking every decoded immutable field and rolling prefix. The full32-depth case has four uploads. No proof depth or binding is reduced.
+5. Submit standard ATA CreateIdempotent and Mine staged claim in ONE journaled transaction. The recipient may be a wallet, off-curve state identity or executable, as supported by the existing v3 program. Permissionless sponsorship does not confer mint authority.
+6. After the receipt exists, optionally close the authority-owned proof and recover its rent. Receipt rent remains locked because entitlement has no time-based receipt expiry. Closing temporary storage or using a fresh journal cannot authorize another claim.
+
+`submitted` records selection of a journaled action and is not an acknowledgement or finality claim; the following tick reconciles it before any dependent action. `pending` means that a prior pending wire still needs reconciliation. `complete` requires the correctly bound permanent receipt and, by default, absence of proof storage. With `recoverRent=false`, complete may leave temporary storage open. All onchain refusals remain authoritative; client checks do not replace Gate caps, era checks or conservation.
+
+For depth32 there are six dependent issuance transactions (begin, four uploads, ATA+claim), plus one cleanup transaction. The ordinary path has five intervening finalized dependencies before claim inclusion, then finality before cleanup. Actual network finality, retries and seeded-era availability determine practicality; local elapsed time does not establish live throughput or the mining fixture's10s/14s viability.
+
+Finite tests use the existing stdin/stdout Kit-to-LiteSVM transport. Synthetic signatures never leave the owned test bank. Two forced Node SIGKILLs per Token program occur after a real upload and real atomic ATA+claim commitment but before their response is delivered. Restart reconciles those exact signatures, refuses a controlled lagging account read beneath the durable fence, finishes the full path, recovers proof rent, and refuses a second benefit after fresh-journal/recreated-proof restarts. Original mining recovery, signature/nondisclosure/finality/fence controls and native airdrop handler regressions remain required.
+
+The original cybersecurity refusal and123/238/SERVER/211, continuous/live/window/external holds remain. Paid-tip durable execution, native program/PDA tip self-authorization, batches/combined families, shared supply and full native/public delivery remain separate open requirements. This client supplies no bridge or public deployment authorization.

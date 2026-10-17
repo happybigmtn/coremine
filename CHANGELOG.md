@@ -38,3 +38,5 @@
 - Use native token interfaces for both token programs with checked mint/balance conservation and wrong-program rollback controls.
 - Keep native seed fixing idempotent and allow early void only after genuine starting-hash retention expiry.
 - Add a standalone one-step native epoch advancement instruction with typed self-CPI and nonblocking hash-unavailability events.
+
+- Add a finite durable v3 airdrop client, exact entitlement journal, checked staged-proof resume, atomic ATA+claim and permanent-receipt-aware rent recovery. Preserve original mining persistence/recovery through a mandatory-format shared checkpoint module.

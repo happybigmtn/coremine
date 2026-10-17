@@ -402,6 +402,7 @@ test("an ordered multi-instruction claim bundle is simulated unsigned and journa
     const wire = fixture.state.pending!.wireBase64;
     const transaction = getTransactionDecoder().decode(Buffer.from(wire, "base64"));
     const message = getCompiledTransactionMessageDecoder().decode(transaction.messageBytes);
+    assert.ok(message.version === 0);
     assert.deepEqual(Array.from(message.instructions[2].data ?? []), [1]);
     assert.deepEqual(Array.from(message.instructions[3].data ?? []), [2]);
     assert.equal(message.instructions.length, 4);

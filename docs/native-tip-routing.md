@@ -92,8 +92,9 @@ is authored local evidence, not an independent review vote or public qualificati
 - Durable paid-tip/multi-epoch worker integration is OPEN. The existing mining Kit
   recovery exercises zero-tip mining; finite tip packet tests do not establish a
   durable paid-tip worker or live consent delivery.
-- Durable v3 airdrop recovery is OPEN. Its Node helpers/metadata and owned handler
-  tests do not establish a complete checkpointed airdrop client journey.
+- At the tip source seal, durable v3 airdrop recovery was OPEN. Its subsequent
+  [finite durable client](native-airdrop-client.md) has a separate source/result
+  packet and requires its own affected reviews; mining Kit tests do not qualify it.
 - Roots/leaves, batch/combined families, genuine live workload/windows, deployment
   immutability, shared global supply and public acceptance remain required.
 - Original provider refusal and123/238/SERVER/211, live/continuous/external worker

@@ -157,12 +157,16 @@ if(phase === "setup") {
     epochBudget:5n,eraLength:2n,squarings:1000n,workWindow:10n,proofWindow:14n,earliestStart:100n,airdropCeiling:17n},
     Array.from(root),{accounts:{payer:signer.address,currency,mint,supply,airdrop,tokenGateProgram:TOKEN_GATE,
       tokenProgram,systemProgram:SYSTEM,miningProgram:PROGRAM}}));
+  await request("testWarp",[99]);
 } else {
   const options={rpc,signer,plan,tokenProgram,directory,maximumPriorityMicroLamports:0n};
   const client=await NativeAirdropClientV3.open(options);
   try {
     if(phase === "begin") {
-      assert.equal(await client.tick(),"waiting-start");
+      const first=client.tick();
+      await assert.rejects(client.tick(),/already active/);
+      await assert.rejects(client.close(),/active airdrop step/);
+      assert.equal(await first,"waiting-start");
       assert.equal(broadcasts,0);
       await request("testWarp",[100]);
       assert.equal(await client.tick(),"submitted");
@@ -204,6 +208,7 @@ if(phase === "setup") {
       assert.equal(broadcasts,2,"one recreated begin and one close; no mint/append");
     } else assert.fail(`unknown phase ${phase}`);
   } finally {await client.close();}
+  await assert.rejects(client.tick(),/client is closed/);
   if (phase === "closed-restart") {
     const otherRecipient = await prepareNativeAirdropProofV3(domain,
       airdropRootV3(airdropLeafV3(domain, signer.address, amount), position, path),

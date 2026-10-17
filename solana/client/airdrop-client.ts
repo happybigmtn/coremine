@@ -50,8 +50,10 @@ export interface AirdropClientOptionsV3 {
 export class NativeAirdropClientV3 {
   private readonly mine: Program<Solana>;
   private readonly gate: Program<CoremineTokenGate>;
+  private active = false;
+  private closed = false;
   private constructor(
-    readonly options: AirdropClientOptionsV3,
+    private readonly options: AirdropClientOptionsV3,
     private readonly plan: PreparedAirdropProofV3,
     private readonly store: CheckpointFile<AirdropCheckpointV3>,
     private readonly checkpoint: AirdropCheckpointV3,
@@ -88,7 +90,12 @@ export class NativeAirdropClientV3 {
       return client;
     } catch (error) { await release(); throw error; }
   }
-  async close(): Promise<void> { await this.release(); }
+  async close(): Promise<void> {
+    if (this.active) throw new Error("Cannot close during an active airdrop step");
+    if (this.closed) return;
+    this.closed = true;
+    await this.release();
+  }
   private readOptions() {
     return { commitment: "confirmed" as const,
       minContextSlot: BigInt(this.checkpoint.minimumContextSlot ?? "0") };
@@ -127,6 +134,12 @@ export class NativeAirdropClientV3 {
     return { currency: c, airdrop: a, supply };
   }
   async tick(): Promise<AirdropClientStateV3> {
+    if (this.closed) throw new Error("Airdrop client is closed");
+    if (this.active) throw new Error("Airdrop step already active");
+    this.active = true;
+    try { return await this.tickLocked(); } finally { this.active = false; }
+  }
+  private async tickLocked(): Promise<AirdropClientStateV3> {
     if (this.checkpoint.pending && await this.transactions().reconcile() === "pending") return "pending";
     const config = await this.configuration();
     const claim = await deriveNativeAirdropClaimV3(this.plan.airdrop, this.plan.recipient, GATE);
