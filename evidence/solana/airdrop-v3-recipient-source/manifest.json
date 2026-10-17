@@ -1,0 +1,260 @@
+{
+  "baseline": "ae5fb0b354bd6773d1a660e630dfd79793f21989",
+  "source_commit": "25400f639b47583cad9ef0415a2aeef4ec4e9f22",
+  "checkout": "/home/r/Projects/coremine-native-airdrop-recipient-source-20261017",
+  "scope": "SOURCE ONLY SPEC-NATIVE-AIRDROP-002 candidate correction",
+  "source_path_count": 10,
+  "source": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "ba8ad724a718f9577150b1116b7232886aaddbafe8792bd36e754475957e9e77",
+      "bytes": 3013
+    },
+    {
+      "path": "README.md",
+      "sha256": "37df373debd4a52c54e267b5d45d9e08f309139ecca2aaff3b0ff0b13a3acb2e",
+      "bytes": 5110
+    },
+    {
+      "path": "docs/native-airdrop-source-proposal.md",
+      "sha256": "358abd08e842c80397598b4d36a53fd6ff114a1fbe58bd388d25ba8366385179",
+      "bytes": 16026
+    },
+    {
+      "path": "solana/client/airdrop-v3.ts",
+      "sha256": "2c98394797cca59895c29bb69aa5719fd9ff5162dc234ac47dfc79d4a05728dd",
+      "bytes": 13877
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/airdrop.rs",
+      "sha256": "e598a8600281bc5a0074fa83af1bc73cb9679b7f0a3af21c167d73b4847df950",
+      "bytes": 10726
+    },
+    {
+      "path": "solana/programs/solana/tests/native_airdrop.rs",
+      "sha256": "813b6bb9a11da757d1996c4a2c0fa2b02b24df60a0ba2b67824a10acbcee42a3",
+      "bytes": 37955
+    },
+    {
+      "path": "solana/programs/solana/tests/native_lifecycle.rs",
+      "sha256": "c4e1938faef8cb2616ee67fb059665d9808ee5547000ee94013e0547bc105914",
+      "bytes": 71983
+    },
+    {
+      "path": "solana/programs/token-gate/src/airdrop.rs",
+      "sha256": "00635823c30706dbc386543870ae5434810aab95308d8513cbd3011288104627",
+      "bytes": 8187
+    },
+    {
+      "path": "solana/programs/token-gate/src/staged_airdrop.rs",
+      "sha256": "abd170e0484c45d7f449b7df6aa5d30ba79973aef4eed26446c4c2d418e1fa35",
+      "bytes": 8064
+    },
+    {
+      "path": "solana/tests/airdrop-v3.test.ts",
+      "sha256": "89ff937a96e5e1f450ed54068ec3a087fb4c296a4669cc0645bc429a9aef1e08",
+      "bytes": 5619
+    }
+  ],
+  "unchanged_by_exact_baseline_bytes": [
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "sha256": "c9c6009927dfde6823c80c851774deeaa226ca46a08e38a1854f420b1dcde291",
+      "bytes": 2436
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "sha256": "c6598315e636e3ce4467399464d3924c58f9116be8e93da1f575cd64d3e1ca79",
+      "bytes": 39259
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7",
+      "bytes": 9193
+    },
+    {
+      "path": "solana/programs/solana/src/software.rs",
+      "sha256": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49",
+      "bytes": 10837
+    },
+    {
+      "path": "solana/programs/token-gate/src/instructions.rs",
+      "sha256": "9826eb52fb0c735e37b630b5faeb1e0b902fea2f60bf004c211d31786c19dce2",
+      "bytes": 7803
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "sha256": "ce9efeaa75ce8893c533b0546d55dfc55d753d1b75357a7b6b2ea54bb2fd704d",
+      "bytes": 6211
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "sha256": "4dd862a5f21a183f87f942526d256956c9a41fcad766bdc14d971abfade469ef",
+      "bytes": 22844
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "sha256": "1a1f3acd8277aac25d0dc557c6dbfde511ea5822ddf9e5b28150c92981694980",
+      "bytes": 8014
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "sha256": "7a05b83adafc8e31e6a10603b38d578bbde16dc7713e24ab707fed682f7887aa",
+      "bytes": 3764
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "sha256": "c34c39d07c27c9046832e36df6d32989f8f5f9f5872f49e519bb1047165fda9b",
+      "bytes": 37792
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "sha256": "b8aa8cfae2f3cd55812decab20506086563dfca70291277e63b6af4e689e7279",
+      "bytes": 37917
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "sha256": "ea185a86de2c71297cf352b0262a86901e8736a4a712b591295b7ebc0900dcd1",
+      "bytes": 8161
+    },
+    {
+      "path": "solana/idl/token-gate.ts",
+      "sha256": "36fbd83984b29a04073d7ca0bc040dfc1e46b631cc98084d7fbd9157e60c6f5a",
+      "bytes": 8393
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "sha256": "f285ec9e90f7560af8c30882b8df33e31e977832301eba95e889fae72e9b1fd9",
+      "bytes": 113852
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "sha256": "6844c455c436ac3b065f8adb6c95ec65e72d44f0756ca31c29236902bd01d692",
+      "bytes": 79297
+    },
+    {
+      "path": "solana/programs/solana/src/lib.rs",
+      "sha256": "95958311feb6ef57eb625b882b83c110597c27afd8a003adb2808e049e426f85",
+      "bytes": 9729
+    },
+    {
+      "path": "solana/programs/token-gate/src/lib.rs",
+      "sha256": "b0fd575f57ce54b50c8dce1909fd4904654fbaf18b9ea5bc3e083b383eabf312",
+      "bytes": 3155
+    },
+    {
+      "path": "solana/programs/token-gate/src/state.rs",
+      "sha256": "5392a813ba5af2b8b77ee5aa105d1634e0bf66990eb06b7a7d39bccd9df1abcc",
+      "bytes": 1892
+    },
+    {
+      "path": "solana/Cargo.toml",
+      "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be",
+      "bytes": 439
+    },
+    {
+      "path": "solana/programs/solana/Cargo.toml",
+      "sha256": "aeb27c72040f6689b3b1f492603b1ff6355b7ca6ed241a3efe2b506252e29521",
+      "bytes": 2085
+    },
+    {
+      "path": "solana/programs/token-gate/Cargo.toml",
+      "sha256": "430cbac5f6069e909d601b611feefe4555dc742399c3f3b3f6d16ffe984006b1",
+      "bytes": 741
+    }
+  ],
+  "primary_local_source": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-derive-accounts-2.0.0-rc.2/src/lib.rs",
+      "sha256": "66bb00b8c9d340774673d4c0da6ba4e2259da1e37f45754e88fa75b410b9075e",
+      "bytes": 281768
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-derive-accounts-2.0.0-rc.2/src/parse.rs",
+      "sha256": "7f03e99cd50b9530bcc1a6d4329de436ad3efa99f90df2a5ae6b549673cf62af",
+      "bytes": 152303
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-lang-2.0.0-rc.2/src/dispatch.rs",
+      "sha256": "e918f8d759e52f2d607d0ff8b47b7125543b4fac208b8a9ede3ed433373fd5cd",
+      "bytes": 5620
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-spl-2.0.0-rc.2/src/token.rs",
+      "sha256": "4c127694b4f2b7e24a4697c9831c5323b6df55760d3846a19cf788a2fb8d7c6f",
+      "bytes": 32289
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anchor-spl-2.0.0-rc.2/src/associated_token.rs",
+      "sha256": "76cdf50c084bf0baf90769a514ab59a727e873ff486a79060afeb2d45b028a41",
+      "bytes": 3029
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-associated-token-account-interface-2.0.0/src/instruction.rs",
+      "sha256": "033191cb1316fe2370fb9f694b0a0f9f140f647ca44661f07cb661ed4aa8c56d",
+      "bytes": 6357
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-associated-token-account-8.0.0/src/processor.rs",
+      "sha256": "23d6dca2fc1225b255b030918b356829532e20bd073ff3e8168d79152973fdbb",
+      "bytes": 11948
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-token-9.0.0/src/processor.rs",
+      "sha256": "3efe7f95f4dac91954971e83776104b1a45ffbac37edb2c49184648f0f982d22",
+      "bytes": 52273
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/lib.rs",
+      "sha256": "e35654dbefc038ae2f56d196244f0c090d47c58797545b383f27b1e65ddcdcea",
+      "bytes": 11361
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/sanitized.rs",
+      "sha256": "6b01691ce0f4436628ef1ed11db6f9af6e51b197db33f0605308f1bfea38b19c",
+      "bytes": 27824
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana-program/token/src/generated/instructions/createAssociatedTokenIdempotent.ts",
+      "sha256": "ac7c602d03329a1331c99be29c5f847fda4ae4edefdf396ae68b3c6ba797e4ba",
+      "bytes": 13789
+    }
+  ],
+  "original_affected_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-airdrop-corrections/standards/review.md",
+      "sha256": "a5a916d1726793012df2105763fa9f864f5d62482de3253386c632739b02856f",
+      "bytes": 2379
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-airdrop-corrections/standards/review.json",
+      "sha256": "18317aafe1d95c23a52488b71d14c8fdc9b389089192ead380a7b5ca4cfc3bfd",
+      "bytes": 9687
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-airdrop-corrections/spec/review.md",
+      "sha256": "7127ad761874a927ef299ddb9374da89108155c8f10490187d95b18c3822f631",
+      "bytes": 2955
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-airdrop-corrections/spec/review.json",
+      "sha256": "5d2ebb35eb43e205ed766646a1c67b96b91262708cbfc4bbd143ff59fa0a759b",
+      "bytes": 6168
+    }
+  ],
+  "baseline_manifest": {
+    "path": "evidence/solana/airdrop-v3-source-corrections/manifest.json",
+    "sha256": "e72e7db09693c5a2f91ceb8a3d796c0a5e513f5edd93bcc50d5e23e174702a47",
+    "bytes": 7946
+  },
+  "outcome": {
+    "path": "evidence/solana/airdrop-v3-recipient-source/outcome.md",
+    "sha256": "33ae1f3e92117bbb8deba81ed87f0134021f92a4d2df0b11afcaa6dd000115cf",
+    "bytes": 2423
+  },
+  "tests": "UNRUN; source assertions only",
+  "generated_interfaces": "UNCHANGED and stale for unpublished v3",
+  "provider_status": "No rejection of this specific reduced Source task; original refusal and all held scopes preserved",
+  "independent_clearance": false,
+  "execution_clearance": false
+}
