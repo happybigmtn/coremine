@@ -67,12 +67,14 @@ pub mod coremine_advance_proxy {
             system_program: accounts.system_program.to_cpi_handle(), instructions: accounts.instructions.to_cpi_handle(),
         };
         let data = coremine_program::instruction::AuthorizeNativePdaTip { tip, payee }.data();
+        msg!("pda-controller-before-consent catch={}", catch_error);
         let result = if sign_recipient {
             CpiContext::new_with_signer(&coremine_program::ID, cpi_accounts, &[&seeds[..]])
                 .invoke(&data)
         } else {
             CpiContext::new(&coremine_program::ID, cpi_accounts).invoke(&data)
         };
+        msg!("pda-controller-after-consent returned={}", result.is_ok());
         if catch_error {
             let _ = result;
             Ok(())

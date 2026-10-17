@@ -3007,10 +3007,539 @@ fn native_pda_legacy_economic_cpi_remains_refused() {
             "logs":result.as_ref().err().map(|e|e.meta.logs.clone()),"full_verifier_steps":step}})
         );
         // Genuine authority does not bypass the preserved economic CPI guard.
-        let failure=result.unwrap_err();
-        assert!(format!("{:?}",failure.err).contains("Custom(6017)"));
+        let failure = result.unwrap_err();
+        assert!(format!("{:?}", failure.err).contains("Custom(6017)"));
         assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
-        assert!(svm.get_account(&claim_address(epoch,recipient)).is_none());
-        assert!(svm.get_account(&tip_terms_address(claim_address(epoch,recipient))).is_none());
+        assert!(svm.get_account(&claim_address(epoch, recipient)).is_none());
+        assert!(svm
+            .get_account(&tip_terms_address(claim_address(epoch, recipient)))
+            .is_none());
+    }
+}
+
+fn pda_tip_consent_address(claim: Address) -> Address {
+    Address::find_program_address(
+        &[solana::PDA_TIP_CONSENT_SEED, claim.as_ref()],
+        &solana::id(),
+    )
+    .0
+}
+fn pda_tip_authorize(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+    tip: u64,
+    payee: Option<Address>,
+    sign_recipient: bool,
+    catch_error: bool,
+) -> Instruction {
+    let claim = claim_address(epoch, p.recipient);
+    let mut instruction = ix(
+        solana::instruction::AuthorizeNativePdaTip { tip, payee },
+        solana::accounts::AuthorizeNativePdaTipAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            verification: p.address,
+            commitment,
+            claim,
+            tip_terms: tip_terms_address(claim),
+            consent: pda_tip_consent_address(claim),
+            recipient: p.recipient,
+            system_program: System::id(),
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+        },
+    );
+    instruction.program_id = Address::new_from_array([37; 32]);
+    // The owned controller uses the same generated tip/payee wire followed by
+    // two actual wincode bool arguments; only its CPI recipient is a signer.
+    instruction
+        .data
+        .extend([u8::from(sign_recipient), u8::from(catch_error)]);
+    for account in &mut instruction.accounts {
+        if account.pubkey == p.recipient {
+            account.is_signer = false;
+        }
+    }
+    instruction.accounts.push(
+        anchor_lang::solana_program::instruction::AccountMeta::new_readonly(solana::id(), false),
+    );
+    instruction
+}
+fn pda_tip_admit(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+    tip: u64,
+    payee: Option<Address>,
+) -> Instruction {
+    let claim = claim_address(epoch, p.recipient);
+    ix(
+        solana::instruction::AdmitNativePdaTip { tip, payee },
+        solana::accounts::AdmitNativePdaTipAccountConstraints {
+            payer: payer.pubkey(),
+            currency,
+            epoch,
+            verification: p.address,
+            commitment,
+            claim,
+            tip_terms: tip_terms_address(claim),
+            consent: pda_tip_consent_address(claim),
+            system_program: System::id(),
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+        },
+    )
+}
+fn pda_tip_bundle(
+    svm: &LiteSVM,
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+    tip: u64,
+    payee: Option<Address>,
+    sign: bool,
+    catch_error: bool,
+) -> Vec<Instruction> {
+    let config: solana::NativeCurrency = state(svm, currency);
+    let current: solana::NativeEpoch = state(svm, epoch_address(currency, config.latest_epoch));
+    let clock: Clock = svm.get_sysvar();
+    let expected_latest = if clock.unix_timestamp >= current.commit_deadline as i64 {
+        config.latest_epoch.checked_add(1).unwrap()
+    } else {
+        config.latest_epoch
+    };
+    vec![
+        automatic_prefix(
+            svm,
+            payer,
+            &admit_tip(payer, None, currency, epoch, p, commitment, tip, payee),
+        )
+        .unwrap(),
+        pda_tip_authorize(
+            payer,
+            currency,
+            epoch,
+            p,
+            commitment,
+            tip,
+            payee,
+            sign,
+            catch_error,
+        ),
+        check_instruction(currency, Some(epoch_address(currency, expected_latest))),
+        pda_tip_admit(payer, currency, epoch, p, commitment, tip, payee),
+    ]
+}
+fn pda_tip_transaction(
+    svm: &LiteSVM,
+    payer: &Keypair,
+    instructions: Vec<Instruction>,
+) -> VersionedTransaction {
+    let mut all = vec![
+        solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(
+            1_400_000,
+        ),
+    ];
+    all.extend(instructions);
+    VersionedTransaction::try_new(
+        VersionedMessage::Legacy(Message::new_with_blockhash(
+            &all,
+            Some(&payer.pubkey()),
+            &svm.latest_blockhash(),
+        )),
+        &[payer],
+    )
+    .unwrap()
+}
+
+#[test]
+fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes() {
+    for token in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut base = LiteSVM::new();
+        let sponsor = Keypair::new();
+        base.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
+        let controller = Address::new_from_array([37; 32]);
+        let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
+        base.airdrop(&recipient, 1_000_000).unwrap();
+        base.add_program(
+            controller,
+            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+        )
+        .unwrap();
+        base.add_program(
+            coremine_token_gate::ID,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        )
+        .unwrap();
+        base.add_program(
+            solana::id(),
+            include_bytes!("../../../target/deploy/solana.so"),
+        )
+        .unwrap();
+        time(&mut base, 100, 10);
+        let mut params = parameters([56; 32]);
+        params.epoch_budget = 5;
+        params.era_length = 2;
+        params.airdrop_ceiling = 0;
+        params.earliest_start = 100;
+        let currency = currency_address(&sponsor, &params);
+        let mint = mint_address(currency, &params.genesis);
+        send(
+            &mut base,
+            &sponsor,
+            None,
+            create_for_token(&sponsor, &mint, params, token),
+        );
+        let epoch = start(&mut base, &sponsor, currency, 1, None, None);
+        seed(&mut base, &sponsor, currency, epoch);
+        let mut p = proof(&base, &sponsor, currency, epoch, recipient);
+        let mut commitments = Vec::new();
+        for route in [
+            None,
+            Some(sponsor.pubkey()),
+            Some(System::id()),
+            Some(recipient),
+        ] {
+            p.commitment = tip_commitment_for_test(&base, currency, epoch, &p, 2, route);
+            commitments.push((route, commitment(&mut base, &sponsor, currency, epoch, &p)));
+        }
+        let e: solana::NativeEpoch = state(&base, epoch);
+        time(&mut base, e.commit_deadline as i64, 12);
+        upload(&mut base, &sponsor, currency, epoch, &p);
+        let mut steps = 0;
+        while state::<solana::NativeVerification>(&base, p.address)
+            .core
+            .verified
+            == 0
+        {
+            send(
+                &mut base,
+                &sponsor,
+                None,
+                advance(currency, epoch, &p, steps),
+            );
+            steps += 1;
+        }
+        let claim = claim_address(epoch, recipient);
+        let consent = pda_tip_consent_address(claim);
+        let terms = tip_terms_address(claim);
+        // The seed mutation is also transactional: a refused authorization
+        // rolls it back, while an explicitly separate standalone step commits.
+        {
+            let mut seeded = base.clone();
+            time(&mut seeded, 111, 13);
+            seeded.set_sysvar(&SlotHashes::new(&[(12, [29u8; 32].into())]));
+            let before_currency = seeded.get_account(&currency).unwrap();
+            let latest = epoch_address(currency, 2);
+            let before_latest = seeded.get_account(&latest).unwrap();
+            let mut instructions = pda_tip_bundle(
+                &seeded,
+                &sponsor,
+                currency,
+                epoch,
+                &p,
+                commitments[0].1,
+                2,
+                None,
+                true,
+                true,
+            );
+            instructions[3].data = solana::instruction::AdmitNativePdaTip {
+                tip: 1,
+                payee: None,
+            }
+            .data();
+            let failure = seeded
+                .send_transaction(pda_tip_transaction(&seeded, &sponsor, instructions))
+                .unwrap_err();
+            assert!(format!("{:?}", failure.err).contains("Custom(6021)"));
+            assert_eq!(
+                seeded.get_account(&currency).unwrap().data,
+                before_currency.data
+            );
+            assert_eq!(
+                seeded.get_account(&latest).unwrap().data,
+                before_latest.data
+            );
+            assert!(seeded.get_account(&consent).is_none());
+            seeded.expire_blockhash();
+            let prefix = pda_tip_bundle(
+                &seeded,
+                &sponsor,
+                currency,
+                epoch,
+                &p,
+                commitments[0].1,
+                2,
+                None,
+                true,
+                false,
+            )[0]
+            .clone();
+            let metadata = seeded
+                .send_transaction(pda_tip_transaction(&seeded, &sponsor, vec![prefix]))
+                .unwrap();
+            assert_ne!(state::<solana::NativeEpoch>(&seeded, latest).seed, [0; 32]);
+            assert_eq!(
+                state::<solana::NativeCurrency>(&seeded, currency).seeded_count,
+                2
+            );
+            println!(
+                "{}",
+                json!({"pda_seed_atomicity":{"token_program":token.to_string(),
+                "refused_compute_units":failure.meta.compute_units_consumed,"standalone_compute_units":metadata.compute_units_consumed,
+                "refused_seed_rolled_back":true,"standalone_seed_committed":true}})
+            );
+        }
+        // Move only the owned test Clock: the next standalone step genuinely
+        // creates epoch3, still within epoch1's original proof deadline124.
+        time(&mut base, 120, 22);
+        // Standalone Advance is independently valid and commits when alone.
+        {
+            let mut svm = base.clone();
+            let instructions = pda_tip_bundle(
+                &svm,
+                &sponsor,
+                currency,
+                epoch,
+                &p,
+                commitments[0].1,
+                2,
+                None,
+                true,
+                false,
+            );
+            let before = svm.get_account(&sponsor.pubkey()).unwrap().lamports;
+            let metadata = svm
+                .send_transaction(pda_tip_transaction(
+                    &svm,
+                    &sponsor,
+                    vec![instructions[0].clone()],
+                ))
+                .unwrap();
+            let rent = svm
+                .get_account(&epoch_address(currency, 3))
+                .unwrap()
+                .lamports;
+            assert_eq!(
+                state::<solana::NativeCurrency>(&svm, currency).latest_epoch,
+                3
+            );
+            assert_eq!(
+                before - svm.get_account(&sponsor.pubkey()).unwrap().lamports,
+                metadata.fee + rent
+            );
+            assert!(svm.get_account(&consent).is_none());
+            println!(
+                "{}",
+                json!({"pda_standalone_advance":{"token_program":token.to_string(),
+                "compute_units":metadata.compute_units_consumed,"fee_lamports":metadata.fee,"epoch_rent":rent}})
+            );
+        }
+        for case in [
+            "omitted-admission-caught",
+            "different-terms-caught",
+            "different-payer",
+            "different-claim",
+            "different-proof",
+            "different-recipient",
+            "missing-signature",
+            "reordered-prefix",
+            "missing-prefix",
+            "above-cap",
+        ] {
+            let mut svm = base.clone();
+            let before_currency = svm.get_account(&currency).unwrap();
+            let before_epoch = svm.get_account(&epoch).unwrap();
+            let before_payer = svm.get_account(&sponsor.pubkey()).unwrap().lamports;
+            let mut instructions = pda_tip_bundle(
+                &svm,
+                &sponsor,
+                currency,
+                epoch,
+                &p,
+                commitments[0].1,
+                2,
+                None,
+                true,
+                case.ends_with("caught"),
+            );
+            match case {
+                "omitted-admission-caught" => instructions.truncate(2),
+                "different-terms-caught" => {
+                    instructions[3].data = solana::instruction::AdmitNativePdaTip {
+                        tip: 1,
+                        payee: None,
+                    }
+                    .data()
+                }
+                "different-payer" => instructions[3].accounts[0].pubkey = recipient,
+                "different-claim" => instructions[3].accounts[5].pubkey = terms,
+                "different-proof" => instructions[3].accounts[3].pubkey = commitments[0].1,
+                "different-recipient" => instructions[1].accounts[8].pubkey = System::id(),
+                "missing-signature" => {
+                    let i = instructions[1].data.len() - 2;
+                    instructions[1].data[i] = 0;
+                }
+                "reordered-prefix" => instructions.swap(1, 2),
+                "missing-prefix" => {
+                    instructions.remove(0);
+                }
+                "above-cap" => {
+                    instructions = pda_tip_bundle(
+                        &svm,
+                        &sponsor,
+                        currency,
+                        epoch,
+                        &p,
+                        commitments[0].1,
+                        6,
+                        None,
+                        true,
+                        false,
+                    );
+                }
+                _ => unreachable!(),
+            }
+            // A wrong payer cannot be an outer signer without its private key.
+            // Keep it readonly here so the exact following-admission binding,
+            // rather than message signature validation, rejects the attempt.
+            if case == "different-payer" {
+                instructions[3].accounts[0].is_signer = false;
+            }
+            let tx = pda_tip_transaction(&svm, &sponsor, instructions);
+            let packet = wincode::serialize(&tx).unwrap().len();
+            let failure = svm.send_transaction(tx).unwrap_err();
+            if case.ends_with("caught") {
+                assert!(format!("{:?}", failure.err).contains("Custom(6021)"));
+                assert!(failure
+                    .meta
+                    .logs
+                    .iter()
+                    .any(|l| l.contains("pda-controller-before-consent catch=true")));
+                assert!(
+                    !failure
+                        .meta
+                        .logs
+                        .iter()
+                        .any(|l| l.contains("pda-controller-after-consent")),
+                    "pinned SVM aborts the CPI syscall before guest can catch its error"
+                );
+            }
+            assert_eq!(
+                svm.get_account(&currency).unwrap().data,
+                before_currency.data
+            );
+            assert_eq!(svm.get_account(&epoch).unwrap().data, before_epoch.data);
+            assert!(svm.get_account(&epoch_address(currency, 3)).is_none());
+            for account in [consent, claim, terms] {
+                assert!(svm.get_account(&account).is_none());
+            }
+            assert_eq!(
+                before_payer - svm.get_account(&sponsor.pubkey()).unwrap().lamports,
+                failure.meta.fee
+            );
+            println!(
+                "{}",
+                json!({"pda_tip_refused":{"case":case,"token_program":token.to_string(),
+                "error":format!("{:?}",failure.err),"packet_bytes":packet,"compute_units":failure.meta.compute_units_consumed,
+                "fee_lamports":failure.meta.fee,"new_consent_rent":0,"economic_state_unchanged":true,
+                "caught_success":false}})
+            );
+        }
+        for (route, commitment) in commitments {
+            let mut svm = base.clone();
+            let instructions = pda_tip_bundle(
+                &svm, &sponsor, currency, epoch, &p, commitment, 2, route, true, false,
+            );
+            let tx = pda_tip_transaction(&svm, &sponsor, instructions);
+            let packet = wincode::serialize(&tx).unwrap().len();
+            assert!(packet <= 1232);
+            let metadata = svm.send_transaction(tx).unwrap();
+            let stored: solana::NativeTip = state(&svm, terms);
+            assert_eq!(stored.paid_to, route.unwrap_or(recipient));
+            assert_eq!(stored.recipient, recipient);
+            assert_eq!(stored.rent_recipient, sponsor.pubkey());
+            assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 1);
+            assert_eq!(
+                state::<solana::NativeClaim>(&svm, claim).admitted,
+                solana::TIPPED_CLAIM
+            );
+            assert!(
+                svm.get_account(&consent).is_none(),
+                "transaction-local authorization rent is recovered"
+            );
+            println!(
+                "{}",
+                json!({"pda_tip_admission":{"token_program":token.to_string(),"open_route":route.is_none(),
+                "packet_bytes":packet,"compute_units":metadata.compute_units_consumed,"fee_lamports":metadata.fee,
+                "consent_bytes":std::mem::size_of::<solana::NativePdaTipConsent>()+8,"full_verifier_steps":steps}})
+            );
+            // A new transaction cannot recreate consumed consent for a second
+            // admission: the original claim/terms identity and count persist.
+            let before_count = state::<solana::NativeEpoch>(&svm, epoch).count;
+            svm.expire_blockhash();
+            let replay = pda_tip_bundle(
+                &svm, &sponsor, currency, epoch, &p, commitment, 2, route, true, false,
+            );
+            let rejected = svm
+                .send_transaction(pda_tip_transaction(&svm, &sponsor, replay))
+                .unwrap_err();
+            assert_eq!(
+                state::<solana::NativeEpoch>(&svm, epoch).count,
+                before_count
+            );
+            assert!(svm.get_account(&consent).is_none());
+            println!(
+                "{}",
+                json!({"pda_tip_replay_refused":{"token_program":token.to_string(),
+                "error":format!("{:?}",rejected.err),"count":before_count,"compute_units":rejected.meta.compute_units_consumed}})
+            );
+            let paid_to = route.unwrap_or(recipient);
+            for owner in [recipient, paid_to] {
+                send(
+                    &mut svm,
+                    &sponsor,
+                    None,
+                    tip_ata(&sponsor, owner, mint, token),
+                );
+            }
+            time(&mut svm, e.proof_deadline as i64, 20);
+            send(
+                &mut svm,
+                &sponsor,
+                None,
+                collect_tip(&sponsor, currency, epoch, mint, recipient, paid_to, token),
+            );
+            let principal = if paid_to == recipient { 5 } else { 3 };
+            assert_eq!(
+                token_amount(&svm, destination_for_token(mint, recipient, token)),
+                principal
+            );
+            if paid_to != recipient {
+                assert_eq!(
+                    token_amount(&svm, destination_for_token(mint, paid_to, token)),
+                    2
+                );
+            }
+            assert_eq!(
+                state::<coremine_token_gate::NativeSupply>(&svm, supply_address(currency))
+                    .mined_total,
+                5
+            );
+            assert_eq!(
+                state::<solana::NativeCurrency>(&svm, currency).mined_total,
+                5
+            );
+        }
     }
 }

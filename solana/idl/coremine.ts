@@ -14,6 +14,138 @@ export type Solana = {
   },
   "instructions": [
     {
+      "name": "admitNativePdaTip",
+      "discriminator": [
+        85,
+        253,
+        197,
+        119,
+        13,
+        147,
+        18,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch",
+          "writable": true
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "commitment"
+        },
+        {
+          "name": "claim",
+          "writable": true
+        },
+        {
+          "name": "tipTerms",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
+        }
+      ]
+    },
+    {
       "name": "admitNativeProof",
       "discriminator": [
         164,
@@ -251,6 +383,148 @@ export type Solana = {
         {
           "name": "expectedSequence",
           "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "authorizeNativePdaTip",
+      "discriminator": [
+        255,
+        170,
+        194,
+        226,
+        56,
+        31,
+        143,
+        207
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification"
+        },
+        {
+          "name": "commitment"
+        },
+        {
+          "name": "claim",
+          "docs": [
+            "CHECK: only its exact canonical future claim address is used, not its data."
+          ]
+        },
+        {
+          "name": "tipTerms",
+          "docs": [
+            "CHECK: only its exact canonical future terms address is used, not its data."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "consent",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  112,
+                  100,
+                  97,
+                  45,
+                  116,
+                  105,
+                  112,
+                  45,
+                  99,
+                  111,
+                  110,
+                  115,
+                  101,
+                  110,
+                  116,
+                  45,
+                  118,
+                  49
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "claim"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "signer": true,
+          "relations": [
+            "verification"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: only the genuine runtime Instructions sysvar is accepted."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tip",
+          "type": "u64"
+        },
+        {
+          "name": "payee",
+          "type": {
+            "option": "pubkey"
+          }
         }
       ]
     },
@@ -1599,6 +1873,19 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativePdaTipConsent",
+      "discriminator": [
+        228,
+        96,
+        226,
+        16,
+        85,
+        34,
+        36,
+        87
+      ]
+    },
+    {
       "name": "nativeSupply",
       "discriminator": [
         50,
@@ -1776,6 +2063,10 @@ export type Solana = {
     {
       "code": 6020,
       "name": "invalidTipRoute"
+    },
+    {
+      "code": 6021,
+      "name": "invalidPdaTipConsent"
     }
   ],
   "types": [
@@ -2391,6 +2682,64 @@ export type Solana = {
               "array": [
                 "u8",
                 7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativePdaTipConsent",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "binding",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "rentRecipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "controller",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "instructionIndex",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                5
               ]
             }
           }
