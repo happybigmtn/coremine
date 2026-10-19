@@ -1,0 +1,136 @@
+{
+  "phase": "SOURCE_ONLY_UNRUN",
+  "base": "48abe50d439f239e329b1599a4e7c5c9b1b9f9d4",
+  "source": "3dcdc1b4eb0d6bb91c1c8d99593bad920de9e245",
+  "checkout": "/home/r/Projects/coremine-native-journey-cli-source-20261019",
+  "source_paths": {
+    "solana/client/journey-control.ts": {
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b"
+    },
+    "solana/tests/journey-control.test.ts": {
+      "bytes": 7874,
+      "sha256": "79efe232b6de3f257a8e41cc70cee071588d25f5db90cc87b2cfa9dfea375515"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 26447,
+      "sha256": "82e9d93c84da1979f29141b9cf4ee6b17bcf36134934b4ac7f9d71f95173f6af"
+    }
+  },
+  "unchanged": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 71774,
+      "sha256": "374cd5413e6e07430925966c132bdad063991557d684913966f8133f099920c8"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/tests/checkpoint.test.ts": {
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    "solana/package.json": {
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "perp_miner/src/miner.c": {
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  },
+  "static_checks": {
+    "git_diff_check_exit": 0,
+    "exact_changed_paths": [
+      "docs/native-solana-client.md",
+      "solana/client/journey-control.ts",
+      "solana/tests/journey-control.test.ts"
+    ],
+    "old_postimages_exact": 14
+  },
+  "cached_interfaces_inspected": {
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@types/node/util.d.ts": {
+      "bytes": 65566,
+      "sha256": "fb12cb2de38cc8b89e38ece1014b4ae1047cd89b8dd248c64adc1c53c358ca02"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@types/node/child_process.d.ts": {
+      "bytes": 59901,
+      "sha256": "7fb21326854faaa31ef02c9d51629fb6acedacb9396e74bf22ff8409441ea9ae"
+    }
+  },
+  "prior_api_validation": {
+    "path": "evidence/agent/native-journey-control-validation/manifest.json",
+    "bytes": 10150,
+    "sha256": "a36f085efb87a67259cdd6851aa33c15c16c22e464ecb76b599879d76cd17885",
+    "scope": "eleven filesystem/API passes; not CLI validation"
+  },
+  "proposed_tests": {
+    "methods": 4,
+    "status": "UNRUN",
+    "configured_tsc": "UNRUN",
+    "future_commands_from_solana": [
+      "node node_modules/typescript/bin/tsc --noEmit",
+      "node --import tsx --test tests/journey-control.test.ts"
+    ],
+    "proposed_child_limits_seconds": [
+      60,
+      30
+    ],
+    "child_cli_timeout_milliseconds": 5000,
+    "actual_current_execution_authority": false
+  },
+  "provider_stop": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+    "bytes": 1409,
+    "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef",
+    "exact_response": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+    "resume_condition": "Actual provider clearance/availability for the refused scope; owner supervision is not source/provider clearance."
+  },
+  "handoff": {
+    "bytes": 3492,
+    "sha256": "51a786b70ab54551a62b11bdff23187df530ffb30936cb108db3d753b10b17a3"
+  },
+  "limits": [
+    "finite local command only; not cancellation or full process stop",
+    "pending signed bytes may still land; deadlines not extended",
+    "all new typecheck/tests/entrypoint execution UNRUN",
+    "no worker/transport/keyloader/chain admission/miner/security/program change",
+    "original held scopes unchanged; no independent source vote or publication"
+  ]
+}
