@@ -36,7 +36,7 @@ test("epoch caller refuses modifying and dual wallets before RPC or journal acce
   const rpc = createSolanaRpcFromTransport(async () => { calls += 1; throw new Error("unexpected RPC"); });
   const partial = createNoopSigner(PROGRAM);
   const modifying: TransactionModifyingSigner = { address: PROGRAM,
-    modifyAndSignTransactions: async (transactions) => { calls += 1; return transactions; } };
+    modifyAndSignTransactions: async () => { calls += 1; throw new Error("refused modifying signer must not run"); } };
   try {
     const options: NativeEpochStepOptionsV1 = { rpc, signer: partial, currency: PROGRAM,
       expectedGenesis: PROGRAM, directory: join(directory, "not-created"), maximumPriorityMicroLamports: 0n,

@@ -477,7 +477,7 @@ test("budgeted helper refuses modifying and dual signers before any method or jo
   const original = await generateKeyPairSigner();
   let signerCalls = 0, rpcCalls = 0, saves = 0;
   const modifying: TransactionModifyingSigner = { address: original.address,
-    modifyAndSignTransactions: async (transactions) => { signerCalls += 1; return transactions; } };
+    modifyAndSignTransactions: async () => { signerCalls += 1; throw new Error("refused modifying signer must not run"); } };
   const rpc = createSolanaRpcFromTransport(async () => { rpcCalls += 1; throw new Error("unexpected RPC"); });
   const state: JourneyCheckpoint = { version: 1, binding: "signer-interface", completedActions: [] };
   const store = { save: async () => { saves += 1; } };
