@@ -41,8 +41,10 @@ import { CheckpointFile, JourneyLockedError, type JourneyLease, type Transaction
 const U64_MAX = (1n << 64n) - 1n;
 /** Transactions of one measured direct epoch journey: start, seed, commitment,
  * 96 proof-phase submissions (begin, 5 uploads, 89 verifier steps, admission),
- * collection and one atomic rent cleanup. Each is capped by the per-transaction fee cap. */
-export const EPOCH_TRANSACTIONS = 101n;
+ * collection and the rent cleanup, counted as the three separate closes a real validator
+ * fell back to when it refused the atomic cleanup in simulation (one transaction when it
+ * does not). Each is capped by the per-transaction fee cap. */
+export const EPOCH_TRANSACTIONS = 103n;
 /** The largest compute budget one transaction may request. */
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
 /** Consecutive failed steps before the worker stops with `mining_failed`. */

@@ -114,7 +114,7 @@ document `{"status":"refused","reason":...}`, each failed preflight check:
 | `rpc_unavailable`, `rpc_genesis_disagrees`, `genesis_mismatch` | both endpoints answer for the manifest's chain |
 | `deployment_not_admitted` | finalized program, Gate, mint and currency state match the manifest's pins on both endpoints |
 | `fee_cap_exceeded` | the chain's fee for a one-signer transaction at the full compute limit and the priority cap is within `maximumFeeLamports` |
-| `insufficient_funds` | the payer holds `101 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's 101 transactions at the fee cap, the rent cap and the reserve |
+| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes), the rent cap and the reserve |
 
 The per-transaction fee, rent and reserve checks of the mining budget still apply
 to every later submission, and the fee cap and funds checks above are repeated
@@ -293,7 +293,8 @@ show: the protocol's required advance made the worker's own proof transactions s
 new epoch after each 60 s commitment deadline, so many more epochs were started than
 mined, each holding its rent; and the atomic `close-direct-v1` cleanup was refused in
 simulation in two of the three journeys, so the worker fell back to three separate
-closes, two transactions more than the 101 that the funds check budgets per epoch. An
+closes, two transactions more than the 101 that the funds check then budgeted per epoch
+(it now budgets 103). An
 earlier two-epoch run collected both epochs but failed reconciliation because the
 validator had purged the first epoch's transactions before they were read; the history
 is now read while the worker runs. None of this qualifies any window or cost for a public

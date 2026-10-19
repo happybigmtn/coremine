@@ -282,7 +282,10 @@ test("worker status keeps the budget when a collected epoch's account is closed,
     assert.equal(code, 0, JSON.stringify(output));
     assert.equal(output.chainError, undefined, JSON.stringify(output));
     assert.deepEqual(output.budget, { balanceLamports: "250000000", reserveLamports: "1000000",
-      budgetLeftLamports: "249000000", epochRequirementLamports: "111100000", newEpochFunded: true });
+      budgetLeftLamports: "249000000", newEpochFunded: true,
+      // One epoch's requirement: 103 transactions at the fee cap (the measured direct journey
+      // with the three-close cleanup a real validator fell back to), the rent cap and the reserve.
+      epochRequirementLamports: (103n * 100_000n + 100_000_000n + 1_000_000n).toString() });
     const totals = output.totals as Record<string, unknown>;
     assert.equal(totals.epochsCollected, 1);
     // No reward is made up for an epoch whose account is gone.
