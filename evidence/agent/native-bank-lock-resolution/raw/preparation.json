@@ -1,0 +1,35 @@
+{
+  "composition": "4ae6e2b91d7eb87b5074aa5390520fa7381b7697",
+  "api": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+  "bank": "87a2648c23e6b4dc3e8e8222b2f353af40f4eed0",
+  "non_evidence_images_exact": 349,
+  "source_votes": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-feature-source-20261019/standards/source-review.json": {
+      "bytes": 4971,
+      "sha256": "73c1c12ca3a56172370e8b1414b04c1a35f5d79b0e08f8a8380986a6bcc79e27"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-feature-source-20261019/spec/source-review.json": {
+      "bytes": 4993,
+      "sha256": "bf2c7df9c52c234f8091d923718fd9e44c7f5cc6b420607b06cd345df243685e"
+    }
+  },
+  "cargo": {
+    "bytes": 42839824,
+    "sha256": "828980723df339d62434390e9fb8ef8831036583343ae2316b7ab5646b5c1953"
+  },
+  "version": "cargo1.97.1 c980f4866 2026-06-30",
+  "environment": {
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_HOME": "/home/r/.cargo",
+    "RUSTUP_TOOLCHAIN": "1.97.1",
+    "TMPDIR": "/home/r/.cache/prrp-tmp/cm-su"
+  },
+  "resolver_command": [
+    "cargo",
+    "update",
+    "--offline",
+    "--workspace"
+  ],
+  "child_limit_seconds": 120,
+  "build_tests_runtime": "NOT_RUN"
+}
