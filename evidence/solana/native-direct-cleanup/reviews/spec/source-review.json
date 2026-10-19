@@ -1,0 +1,140 @@
+{
+  "review_role": "original independent funds/crypto Spec role",
+  "scope": "read-only Source assessment of opt-in direct zero-tip cleanup composition",
+  "base": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "head": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "source_verdict": "CLEAR",
+  "data_verdict": "UNRUN",
+  "findings": [],
+  "source_pins": [
+    {
+      "path": "docs/native-direct-cleanup-source-proposal.md",
+      "bytes": 4879,
+      "sha256": "bf6498eac89379a21a92443db4cbd184f3fb7f2122e34471b949f5a0891e4586",
+      "git_blob": "9af219b7f6599711db80f5d9551c793aac82f3d1"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 54929,
+      "sha256": "2b025bee719dbda0bfb0d562a0287ca46a6b8aec7bd7075e6b02851c65126d83",
+      "git_blob": "924c10524640cfa0b1ffb78109dfe26b793ff813"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af",
+      "git_blob": "cd2c0ec67c1e3a5e3ba9f819ed330f6d96f7f4c7"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 36561,
+      "sha256": "1069608e9f9fe1df4141878bccd2bdbd32d117c8046b0d92bbc7c96a1e373007",
+      "git_blob": "c7d32c93ef33a2e9d7f0552b86515d139ae88eae"
+    }
+  ],
+  "unchanged_dependency_pins": [
+    {
+      "path": "solana/client/transactions.ts",
+      "sha256": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "sha256": "e5286e5e4c1ba3793243bb53a0cdd4391deb8b0d65eb28735fcbf61ce412b544",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "docs/specs/prrp/token-and-mining.md",
+      "sha256": "c01d541fb5d797ef5356f1a73718ada23c5f16c910d6fb2f9e8deb53d50bcc43",
+      "unchanged_from_base": true
+    }
+  ],
+  "checks": {
+    "exact_four_path_git_delta": true,
+    "tracked_source_matches_head": true,
+    "untracked_excluded": [
+      ".venv"
+    ],
+    "default_route": "independent",
+    "opt_in": "atomic-direct-v1",
+    "paid_tip_and_aggregate_refused": true,
+    "financial": "No handler, mint/reward/supply/token movement or proof-work delta. Native close constraints bind original rent recipients; proof refund signer remains required.",
+    "eligibility": "state.collected follows finalized claim observation. All existing candidate accounts must match the direct journey; expiry clock and account reads use monotonic finalized minContextSlot fences.",
+    "epoch_checks": "Three separate immediately adjacent checkEpochAdvance/close pairs, checked against unchanged require_advance implementation.",
+    "journal": "One close-direct-v1 completion action. Shared signed-wire fsync/finality/expiry protocol unchanged; pending reconciliation precedes choosing cleanup. Finalized failure is retained, not fallback.",
+    "fallback": "Only SimulationRefused without state.pending or partially absent accounts uses original independent path. Generic RPC errors do not authorize replacement.",
+    "rollback_source": "Wrong-refund second close requires InstructionError index5 after first close; every nonpayer static account compared including data/owner/rent, payer balance difference equals failed.meta.fee. Genuine-bank clone test definition, UNRUN.",
+    "conservation_source": "Final supply=5, currency/gate minedTotal=5, recipient token=5 for zero-tip, epoch.count=collectedCount=1; completed actions exact once, atomic102 vs independent104 successful sends including3setup. All assertions UNRUN.",
+    "control_scope": "4 new direct_cleanup_* methods, Classic and Token Extensions; unchanged real miner/handler-created state; public-factor modulus and1000squarings, unchangedRSA2048/64roundpredicate, notproduction workload/window.",
+    "test_source_recovery": "Committed lost response then SIGKILL/restart; unsigned-refusal fallback persists actual fork failure and crashes after first independent close. No runtime outcome inferred."
+  },
+  "normative_references": [
+    {
+      "path": "docs/specs/prrp/token-and-mining.md",
+      "section": "3.7",
+      "quote": "The two amounts sum to R exactly",
+      "assessment": "Collection and reward arithmetic unchanged; cleanup moves only rent."
+    },
+    {
+      "path": "docs/specs/prrp/token-and-mining.md",
+      "section": "3.8",
+      "quote": "every item succeeds or is skipped by itself",
+      "assessment": "Atomic three-close transaction does not establish required independent batch-item isolation."
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "section": "Embedding / Window and confirmation qualification",
+      "assessment": "Existing fsynced immutable wire, finalized state, unchanged deadlines and local-fixture limitations remain."
+    }
+  ],
+  "validation_dependencies": [
+    "Separately eligible pinned TypeScript typecheck and actual four new direct_cleanup_* methods; no execution authorized by this review.",
+    "Actual complete native_client regression and transactions.test.ts on compatible admitted inputs, preserving original independent/paid/aggregate controls.",
+    "Actual packet/CU/headroom/fees/rent/token/supply/rollback/recovery evidence for both Token programs; include failed fork and recovery attempts distinctly.",
+    "Compare complete claim and epoch costs, setup/persistent allocations/peak refundable capital;10000lamport target remains UNMEASURED.",
+    "General section3.8 batch isolation, code/deployment admission, live windows, multi-epoch operation and conserved shared supply remain separate requirements."
+  ],
+  "execution_performed": false,
+  "runtime_eligibility_granted": false,
+  "publication_qualification": false,
+  "skill": "/home/r/.agents/skills/solana/SKILL.md",
+  "skill_refs": [
+    "TYPESCRIPT.md",
+    "RUST.md",
+    "ANCHOR.md",
+    "ANCHOR-V2.md"
+  ],
+  "authority": "Current expressly reduced read-only assignment only; skill test/implementation directives do not override no-execution/no-Source-edit scope.",
+  "preserved_stop_receipts": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+      "bytes": 1409,
+      "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-owner-usage-stop-20261017.json",
+      "bytes": 3493,
+      "sha256": "358948b5057d9742110604fa8a68f63dbca1f3ffbb902509ea35180a7a3cab80"
+    }
+  ],
+  "holds": [
+    "No compiler, SVM, proof generation, tests, RPC/network, signing, credentials, funds, continuous worker, live window or public/deployment operation.",
+    "Specific123/238/SERVER/211/Core/provider/native/public holds unchanged; source vote is not clearance of refused implementation."
+  ],
+  "prior_failure_disposition": "Original exact provider refusal and usage-limit receipts remain unchanged; no new provider refusal occurred during this read-only review."
+}

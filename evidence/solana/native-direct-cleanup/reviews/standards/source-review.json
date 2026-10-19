@@ -1,0 +1,198 @@
+{
+  "reviewed_at_utc": "2026-10-19T00:47:56.376198+00:00",
+  "reviewer": "/root/metadata_corrections_std",
+  "axis": "Standards",
+  "source_verdict": "CLEAR_AFFECTED_SOURCE_ONLY",
+  "data_verdict": "UNRUN",
+  "runtime_plan_verdict": "NOT_REVIEWED_NO_NEW_AUTHORITY",
+  "base": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "head": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "worktree": "/home/r/Projects/coremine-native-aggregate-client-20261017",
+  "diff_command": "git diff c1628f75c4441a84e67132c618f65b21e459c6de...192eef718ea84d9f3b5d483005a5018d63c33763",
+  "commits": [
+    {
+      "head": "192eef718ea84d9f3b5d483005a5018d63c33763",
+      "subject": "client: propose opt-in direct cleanup composition with unrun recovery controls"
+    }
+  ],
+  "source_files": {
+    "solana/client/native-client.ts": {
+      "sha256": "2b025bee719dbda0bfb0d562a0287ca46a6b8aec7bd7075e6b02851c65126d83",
+      "bytes": 54929,
+      "git_blob": "924c10524640cfa0b1ffb78109dfe26b793ff813"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "sha256": "1069608e9f9fe1df4141878bccd2bdbd32d117c8046b0d92bbc7c96a1e373007",
+      "bytes": 36561,
+      "git_blob": "c7d32c93ef33a2e9d7f0552b86515d139ae88eae"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af",
+      "bytes": 25988,
+      "git_blob": "cd2c0ec67c1e3a5e3ba9f819ed330f6d96f7f4c7"
+    },
+    "docs/native-direct-cleanup-source-proposal.md": {
+      "sha256": "bf6498eac89379a21a92443db4cbd184f3fb7f2122e34471b949f5a0891e4586",
+      "bytes": 4879,
+      "git_blob": "9af219b7f6599711db80f5d9551c793aac82f3d1"
+    }
+  },
+  "diff_sha256": "c6f930c831c7b8e9f8118421f1e43e1babfd7fbffbd08ef2e0c4769dfbd3d496",
+  "unchanged_context_dependencies": {
+    "solana/client/transactions.ts": {
+      "sha256": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+      "bytes": 8332,
+      "unchanged_from_base": true
+    },
+    "solana/client/checkpoint.ts": {
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+      "bytes": 7009,
+      "unchanged_from_base": true
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba",
+      "bytes": 39966,
+      "unchanged_from_base": true
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7",
+      "bytes": 9193,
+      "unchanged_from_base": true
+    },
+    "solana/programs/solana/src/state/native.rs": {
+      "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6",
+      "bytes": 4697,
+      "unchanged_from_base": true
+    },
+    "solana/idl/coremine.json": {
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf",
+      "bytes": 89991,
+      "unchanged_from_base": true
+    },
+    "solana/idl/coremine.ts": {
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6",
+      "bytes": 90002,
+      "unchanged_from_base": true
+    },
+    "solana/client/pda-root-tip-v1.ts": {
+      "sha256": "d7fc45682df4ef3105b91b847c11601f7a25a2c79bb6f4d535916978f2107466",
+      "bytes": 3168,
+      "unchanged_from_base": true
+    }
+  },
+  "tracked_source_clean": true,
+  "git_status_short": "?? .venv\n",
+  "untracked_venv_preserved": true,
+  "findings": [],
+  "inherited_advisories": [
+    {
+      "id": "STD-NATIVE-AGGREGATE-003",
+      "severity": "P3",
+      "kind": "heuristic_possible_duplicated_code",
+      "disposition": "UNCHANGED_OUTSIDE_DELTA",
+      "reference": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-aggregate-client/standards/affected-source-data-review.md"
+    }
+  ],
+  "source_assessment": {
+    "consent": "Explicit optional atomic-direct-v1; omitted/independent route retained. Paid-tip and aggregate use rejected before opening; private captured cleanupMode prevents mutation through public options.",
+    "domains": "Actual finalized progress/claim/commitment reads with increasing minContextSlot. Progress binds authority/original payer, recipient, currency, epoch, number, seed, transcript and expiry; direct admitted=1 collected claim and registered commitment match epoch/deadline/value. Stored refund recipients passed to unchanged handler constraints; claim/commitment refunds need not equal current signer.",
+    "clock_and_adjacency": "Finalized Clock must reach both fixed claim/commitment deadlines. The same-currency check is immediately before each original close. Existing handlers still enforce runtime adjacency/refunds/expiry.",
+    "pending_and_fallback": "tickLocked reconciles pending first. Only SimulationRefused raised before signature plus no pending selects independent cleanup. RPC errors/final failure do not clear or replace journal. Existing lock/journal/fee/CU/packet and finalized expiry rules reused.",
+    "partial_cleanup": "Any missing progress/claim/commitment returns null so old independent recovery decides remaining work; new fallback restart source traverses this path after first close.",
+    "test_sources": "Four added Rust test definitions: Classic and Token Extensions atomic lost reply and fallback. TS public client phases preserve full existing proof/workload; rollback helper checks wrong second-close refusal at instruction index5, all nonpayer account equality, payer fee-only debit in separate owned fork. Expected atomic102 vs independent104 successful sends includes same setup. These are expectations only, not observations.",
+    "tdd": "No new RED/GREEN/test/compile result exists for this candidate; unrun test definitions are useful Source coverage, not completed executable verification.",
+    "heuristics": "All twelve Fowler heuristics considered; no new actionable advisory or documented breach found. Existing public client/transaction abstraction reused without a new recorder or general batch framework."
+  },
+  "prior_receipt_pins": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-aggregate-client/standards/initial-source-review.md",
+      "bytes": 2551,
+      "sha256": "30985129ff828cba57475481ede0d54a174b3e7fc4a3d8c131226bd84622f07e"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-aggregate-client/standards/initial-source-review.json",
+      "bytes": 12002,
+      "sha256": "1d34d99a10f131f0689604875d7ed1beb6cd35c92aa2a80547d69de5655cfd6a"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-aggregate-client/standards/affected-source-data-review.md",
+      "bytes": 2491,
+      "sha256": "b564efcda22aae2abb16e5ec5b1df68049aa17734d4a97dc2ce8c8d1c5e8914f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-native-aggregate-client/standards/affected-source-data-review.json",
+      "bytes": 7974,
+      "sha256": "4afb146bf36fbf862dde3e7e2d240c1d649de11dad226bf47feebfccb32298b6"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-aggregate-owner-usage-stop-20261017.json",
+      "bytes": 3493,
+      "sha256": "358948b5057d9742110604fa8a68f63dbca1f3ffbb902509ea35180a7a3cab80"
+    }
+  ],
+  "standards_references": [
+    {
+      "path": "/home/r/.codex/skills/code-review/SKILL.md",
+      "bytes": 6589,
+      "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/SKILL.md",
+      "bytes": 54237,
+      "sha256": "ff81772031627744f08028e65f0d17c35a54b893f34aed42265238b2325fc90c"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/TYPESCRIPT.md",
+      "bytes": 5914,
+      "sha256": "0c03c013888ea54f63e828cb4030c8a565c3af42d2b93f670ecd114cc58281c5"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/RUST.md",
+      "bytes": 25209,
+      "sha256": "c5f4ec2c027548ab553cf76ab3a29d87a2f56870a3c50857adefba87b6827d28"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/ANCHOR.md",
+      "bytes": 12571,
+      "sha256": "5a2e45f7ad422183c55f3091473827a9b1cf58cd49da3456c0663eee98afbd76"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/ANCHOR-V2.md",
+      "bytes": 23662,
+      "sha256": "3b0bcaa394020be48386cf625265cb20ad604c04d00a4fb9547febadabc3ef4f"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/AGENTS.md",
+      "bytes": 4568,
+      "sha256": "9d289815c635ef604d1b4eb4259f32a883f0fe6f7dfaee24ef257c716b97a4a0"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md",
+      "bytes": 4796,
+      "sha256": "e0a0ec8c401d389e51eca0668c20cd31c0acf1d0dfc1e075790286fd405e1013"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md",
+      "bytes": 9916,
+      "sha256": "e1334652afb2fb3ba382a65dad1973adea17105c56f5b2e0d3aaccca50e7e1be"
+    }
+  ],
+  "local_agents_search": {
+    "worktree_AGENTS_exists": false,
+    "canonical_coremine_AGENTS_exists": false,
+    "note": "No local file found; no new approval requirement inferred."
+  },
+  "execution_performed": false,
+  "target_imports_or_execution": false,
+  "network_rpc_signing_tests_compilers_native_funds": false,
+  "limitations": [
+    "DATA UNRUN: no compile/typecheck/ABI/SVM/proof/Node regression execution or outcomes for this Source",
+    "No measured fee/CU/packet/rent/peak capital/latency or 10000-lamport saving",
+    "Atomic all-or-nothing cleanup is not section3.8 independent-item failure isolation",
+    "Reused failed fork reply in fallback is a controlled client-branch input, not correct-bundle admission evidence",
+    "No private/public publication or integration/runtime/deployment authority supplied",
+    "Native EVM first, true Anchor-v2 Solana/full proof, shared supply, continuous/multi-epoch and complete native delivery remain required",
+    "Preserve usage/cyber refusal records and specific123/238/SERVER/211/Core/native/compiler/public holds; reset supplies capacity only"
+  ],
+  "scope": "Four affected Source paths only, with read-only necessary unchanged dependency context and exact prior receipts. No target run, Source edit, Main/remote write or worktree/environment cleanup."
+}

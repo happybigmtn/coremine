@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-19T01:00:17.813565+00:00",
+  "exit": 1,
+  "error": "gzip.BadGzipFile: Not a gzipped file (b'el')",
+  "cause": "Read-only verifier attempted gzip on every raw member carrying original identity; stored manifest includes plaintext meta too.",
+  "stage_or_commit_or_push": false,
+  "remedy": "Inspect actual artifact filenames and decode only .gz; verify original identities for plaintext directly."
+}

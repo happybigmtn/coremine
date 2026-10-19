@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-19T01:02:14.869236+00:00",
+  "tested_source": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "evidence_seal": "9585d5aac5235f39ccdfb3076f05bfc214fc8f4c",
+  "expected_private_base": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "source_reviews": "Both original CLEAR, unchanged candidate + one-line test correction",
+  "final_data_reviews": "Both original CLEAR within finite local fixture",
+  "review_pins": {
+    "evidence/solana/native-direct-cleanup/reviews/standards/source-review.md": {
+      "bytes": 2680,
+      "sha256": "9b85b4b49ce94d4a1f01ab14c3a19d7c6740b9070296db70a816c1ea7b500f02"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/standards/source-review.json": {
+      "bytes": 10463,
+      "sha256": "7a11f013fa1c09efc24ef9b9eab4574764f00f3c993baed85886f765f6f48e56"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/standards/source-correction-review.md": {
+      "bytes": 2543,
+      "sha256": "a1526c708ce1565430789a9bb890abc5494d1a737d40dedbe2482c51ed21743f"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/standards/source-correction-review.json": {
+      "bytes": 14278,
+      "sha256": "df7e897b8e09326ac68027f9170bbe16dcaac9689636ed8e9ca3dc17b9329f5b"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/standards/final-data-review.md": {
+      "bytes": 2738,
+      "sha256": "4d755370125d5e50b3f52f02dd81d47f6f0fd5ab5e4dd90f8a060d9460813463"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/standards/final-data-review.json": {
+      "bytes": 31242,
+      "sha256": "2b0110cfe36e6f3885cc23401ad8446f05b328dc9f39f336165a9791e854af9e"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/source-review.md": {
+      "bytes": 2752,
+      "sha256": "0277369abd7adf1df88107aa3de0bb959c97e6a5e28b8151639de3f327f5f39d"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/source-review.json": {
+      "bytes": 7647,
+      "sha256": "4f57265e761441c5508232a69d401e8a1ff0df085660e5b9ed2dd141daede143"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/source-correction-review.md": {
+      "bytes": 2375,
+      "sha256": "2e6ec9296101a047b9af4308266cf67f25f707d873c1a966ce924bdc5b822520"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/source-correction-review.json": {
+      "bytes": 10001,
+      "sha256": "718212a216dc1b9a429828fabacf29130974b56505014f59905fd14c3d8a4f28"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/final-data-review.md": {
+      "bytes": 2836,
+      "sha256": "5462e1df96940fcbe7d0112e1e47057f665f3d0365a51780d0bf15d200602438"
+    },
+    "evidence/solana/native-direct-cleanup/reviews/spec/final-data-review.json": {
+      "bytes": 21695,
+      "sha256": "a203b82406d1a152c1e239c18e68f08eb52df618cc2705566337805bf08594a8"
+    }
+  },
+  "local_pass": 4,
+  "local_fail": 0,
+  "local_fee_reduction_per_successful_fixture_lamports": 10000,
+  "rent_refund_lamports": 15199360,
+  "limitations": "Local/fullpredicate/public-factor1000squarings; no live/generalbatch/shared/fullnative/PRRP-pin or wholeCU acceptance",
+  "private_publication_eligible": true
+}

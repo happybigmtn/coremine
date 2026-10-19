@@ -1,0 +1,13 @@
+**Standards DATA: CLEAR within this finite local fixture.** Tested Source `d6482af6cf33fbc2d39e2ed741f76c93864fbcfc`; evidence-only seal `9585d5aac5235f39ccdfb3076f05bfc214fc8f4c`. Existing Source votes are reused, not recreated.
+
+Strict TypeScript passed0.452s; the corrective focused gate passed4/4, no ignored cases,8.42s tests/8.852s wrapper, command0. Manifest `aed98fd2…` binds41 exact raw artifacts, their compressed/uncompressed hashes, four unchanged tested Source images and nine dependencies. Both runs'1,845-entry before/after maps match; seven admitted program/interface/lock inputs remain exact. Tool versions are recorded, not a whole-system closure guarantee.
+
+Successful source-bound assertions cover both Token programs, the RSA2048/64-primality-round/1,000-squaring fixture,89 proof advances, actual admission/collection, recipient ownership, supply5/count1/collectedCount1, finalized fencing, lost committed reply/SIGKILL reconciliation, exact-once journal actions, partial independent fallback, closed restart and expired fresh worker. Passing assertions support these outcomes; final journals/signed wires are not separately archived after test cleanup.
+
+Independently reconciled412 completed-bank sends and2,060,000 fee lamports, with all payer/rent equations matching. Per Token program, atomic102 sends/510,000 fees versus fallback104/520,000 includes the same three setup sends/15,000 fees. Cleanup is one5,000-fee transaction/19,691CU/531 bytes versus three15,000-fee transactions/28,222CU. Both refund15,199,360 lamports to fixed recipients. The measured successful-local-fixture fee reduction is10,000 lamports; arbitrary failures/live prices are not covered.
+
+Four separate forked-bank wrong-refund probes fail at instruction5/Custom2012,10,687CU/563 bytes/5,000 fees each. Their20,000 fees are separate; nonpayer rollback and payer fee-only debit are asserted. Reusing these failures at the simulation seam tests client fallback, not intrinsic invalidity of a correct bundle.
+
+Historical independent cleanup is20,291CU; current fallback has a later warp/seed-fix opportunity. Different domains/hints and timing preclude whole-workload CU equivalence or general savings. Send-boundary peak deposits remain28,930,600/28,956,000; persistent/transient bytes and intratransaction peaks are unmeasured. No full epoch/lifetime cost or live14s guarantee follows.
+
+Original0PASS/4FAIL,2,020,000 partial fees, usage/cyber evidence and specific holds remain. Budget charges20.327/600s, not new authority. Atomic isolation does not clear independent-item batch isolation, continuous workers, shared supply, full native delivery or public/hosted acceptance. No further execution or publication permission is supplied.

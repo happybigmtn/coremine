@@ -1,0 +1,222 @@
+{
+  "review_role": "original funds/crypto Spec reviewer",
+  "scope": "one-line test-source correction plus retained original failed DATA",
+  "base": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "head": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "source_verdict": "CLEAR",
+  "failed_data_verdict": "FAIL_PRESERVED",
+  "corrected_data_verdict": "UNRUN",
+  "findings": [],
+  "changed_source": {
+    "path": "solana/tests/native_client_svm.ts",
+    "line": 455,
+    "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14",
+    "git_blob": "61356de104f395d6c5922fd7814a864555ea1e23",
+    "delta": "One canonical Instructions sysvar literal only"
+  },
+  "reuse": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-cleanup-source-20261018/spec/source-review.md",
+      "bytes": 2752,
+      "sha256": "0277369abd7adf1df88107aa3de0bb959c97e6a5e28b8151639de3f327f5f39d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-cleanup-source-20261018/spec/source-review.json",
+      "bytes": 7647,
+      "sha256": "4f57265e761441c5508232a69d401e8a1ff0df085660e5b9ed2dd141daede143"
+    }
+  ],
+  "canonical_binding": {
+    "literal": "Sysvar1nstructions1111111111111111111111111",
+    "matches": [
+      "solana/client/native-client.ts:57",
+      "solana/programs/solana/src/instructions/native.rs:1008",
+      "solana/programs/solana/src/instructions/native.rs:1022",
+      "solana/programs/solana/src/instructions/native.rs:1035"
+    ],
+    "handler_or_security_changes": false
+  },
+  "original_result": {
+    "tested_source": "192eef718ea84d9f3b5d483005a5018d63c33763",
+    "strict": {
+      "exit": 0,
+      "seconds": 0.416
+    },
+    "focused": {
+      "exit": 101,
+      "passed": 0,
+      "failed": 4,
+      "ignored": 0,
+      "filtered_out": 16,
+      "test_seconds": 6.65,
+      "outer_seconds": 8.607
+    },
+    "cause": "SDK assertIsAddress/address rejected shortened test-only Instructions sysvar at native_client_svm.ts455; required32bytes, actual27. Before wrong-refund probe construction/submission.",
+    "source_and_admitted_inputs_before_after_equal": true,
+    "manifest_members_verified": 22
+  },
+  "independent_financial_checks": {
+    "transactions": 404,
+    "journeys": 4,
+    "successful_transactions_per_journey": 101,
+    "sequential_indices_and_payer_balance_continuity": true,
+    "all_payer_fee_plus_rent_equations": true,
+    "all_other_account_deltas_sum": true,
+    "fees_lamports": 2020000,
+    "fees_per_journey": 505000,
+    "net_other_account_allocations_per_classic_journey": 28930600,
+    "net_other_account_allocations_per_extensions_journey": 28956000,
+    "checkpoint_actions_per_journey": 98,
+    "collect_actions_per_journey": 1,
+    "proof_advances_per_journey": 89,
+    "cleanup_actions": 0,
+    "pending_wires": 0,
+    "rollback_records": 0
+  },
+  "unreached": [
+    "Wrong-refund signed rollback probe",
+    "New atomic cleanup bundle",
+    "Unsigned-refusal independent cleanup fallback/partial restart",
+    "Cleanup lost-reply SIGKILL recovery",
+    "Final token/supply/count assertions",
+    "Closed restart and fresh expired worker"
+  ],
+  "limits": [
+    "Original four-case gate failed; reached proof/collection evidence is not four completed cleanup journeys.",
+    "No corrected compilation/runtime or cleanup/refund/cost saving result.",
+    "Partial fee/rent accounting includes setup and outstanding allocations, not a full lifecycle cost comparison.",
+    "Native general batch independent-item isolation and live/shared-supply qualifications remain open."
+  ],
+  "next_command_dependency": {
+    "old_script": "Original validate.sh is pinned to192eef7 and remains immutable. Any separately eligible corrected command must explicitly pin d6482af.",
+    "focused_selector": "cargo test --offline --locked -p solana --test native_client direct_cleanup_ -- --nocapture",
+    "required_scope": "same four cases/admitted cached artifacts and IDL/lock/full proof/unchanged guards; distinct retained corrected raw outcomes; original finite local-phase authority remains external to this vote",
+    "reported_charged_active_seconds": 10.023,
+    "reported_remaining_active_seconds": 589.977,
+    "runtime_permission_granted": false
+  },
+  "execution_performed_by_reviewer": false,
+  "stops": "All original refusal/usage/continuous/live-RPC/window/native/public and123/238/SERVER/211 conditions unchanged; no alternative provider or replacement retry.",
+  "pins": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failure-handoff.md",
+      "bytes": 2871,
+      "sha256": "223e3ba150505d2eae48ed8829ed12a25abcba8ca1a5c8936dadb51b627d8d5e"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failure-manifest.json",
+      "bytes": 5597,
+      "sha256": "a7aac01d86f983529d883c870b6f4d49201d5ebacf26ba1426c11e8df9eb5ff6"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/admitted.sha256",
+      "bytes": 675,
+      "sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/binaries-and-interfaces-before.sha256",
+      "bytes": 675,
+      "sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.meta",
+      "bytes": 31,
+      "sha256": "617863c6cf8483b0c2ea6187263c2d73233884f85e85749fc39fa2b291557526"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.stderr",
+      "bytes": 16058,
+      "sha256": "15ce1e4485df4927ff5269a2c717dd7684033f14d56f4cbba177fdc0f57ae7fe"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.stdout",
+      "bytes": 290697,
+      "sha256": "3fa6100781cd547eaee2f5d4fdfaeab9cc9edf648d5b938a3f3dde22e3f6173b"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.meta",
+      "bytes": 29,
+      "sha256": "d05034b0bc9cbe89d2a995b7d09a7d3ce10aba07dcf6c256e6dcbc2d07c2d6e3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-2oRW275HrQ9t3jK7y3kypgcRqSwVdLjY5wMNnmipRpEB.json",
+      "bytes": 3907,
+      "sha256": "170f6b6b2f0a1119bc4c38b85f52af0919a4e192dcc09348ed3a8343b06c3fb6"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-7WxgWEwzmLvaH46pmJNoZEjZFSxUYSj676NWewKvfnib.json",
+      "bytes": 3907,
+      "sha256": "e6e9f168fc1a2a5b5f9f05ddc5e0f3c95fa7819afe3a724b01f2bf4d07a3aa56"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-7ghCB3nQEMR76jvcYGBVsp8hMg9YEBUBoSDbNyPzdgbz.json",
+      "bytes": 3907,
+      "sha256": "6d779777415a833295ce03f6e30ab9d0cfdc29f4fd1258b95c3ec90e2882b4df"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-GA4oDRN6MR19kFirjhmCp8nH84Vr6p9h7V2rkECpuJht.json",
+      "bytes": 3906,
+      "sha256": "24bc26a642fe7c9d27c83a40f2f5cfc0aeae0a9531faf04fce3e301fe8a7027f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failure-resources.json",
+      "bytes": 7991,
+      "sha256": "31162a6263ce2da68b04f26df13dd8d47abc86f318939c7ef4a19fe762003ada"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/input-admission.stdout",
+      "bytes": 241,
+      "sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/input-after.stdout",
+      "bytes": 241,
+      "sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/phase.exit",
+      "bytes": 9,
+      "sha256": "df60fadbec9389fc36cf26ce8b7ff9d610cb8f110e6a0860bd0b2294a2be032d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-after.sha256",
+      "bytes": 224018,
+      "sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-before.sha256",
+      "bytes": 224018,
+      "sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/validate.sh",
+      "bytes": 2914,
+      "sha256": "5ab0fc12e6aee0e9045e07107b34d5d2d2e0a8bb8d78dc68ccb07692f5be9499"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/versions.stdout",
+      "bytes": 153,
+      "sha256": "d2dfdf3d870087751febcfb5e6d3e4f2b82aec60d72af9d8eab363d4f004dcf4"
+    }
+  ]
+}
