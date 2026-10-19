@@ -74,3 +74,74 @@ class ConfigurationUnits(unittest.TestCase):
             self.read(self.original | {'airdrop_ceiling': (1 << 256) - 1})
         with self.assertRaisesRegex(ValueError, 'arithmetic bound'):
             self.read(self.original | {'era_length': ((1 << 256)-1)//2//int(self.original['epoch_budget'])+1})
+
+
+class SuppliedStartupData(unittest.TestCase):
+    """SOURCE ONLY controls; new startup validator has not been executed."""
+    def offered(self):
+        from coremine.configuration import validate_configuration
+        config = json.loads((ROOT / 'configurations/copper-local.json').read_text())
+        accounts = {name: '0x' + byte * 20 for name, byte in
+                    [('mine', '11'), ('token', '22'), ('payer', '33'), ('signer', '33'), ('recipient', '44')]}
+        manifest = {'version': 1, 'configuration': config, 'genesis': '0x' + 'aa' * 32,
+                    'mine_code_sha256': '0x' + 'bb' * 32, 'token_code_sha256': '0x' + 'cc' * 32,
+                    **accounts, 'maximum_transaction_fee': '10', 'maximum_lifecycle_fee': '30'}
+        hashes = fingerprints(validate_configuration(config))
+        observed = {key: manifest[key] for key in ('genesis', 'mine', 'token', 'mine_code_sha256',
+                    'token_code_sha256', 'payer', 'signer', 'recipient')}
+        observed.update(chain_id=config['chain_id'], mine_fingerprint=hashes['mine'], token_fingerprint=hashes['token'],
+            financials={'balance': '50', 'refundable_deposits': '10', 'reserve': '10',
+                        'transaction_fee': '5', 'lifecycle_fee': '30'},
+            directory={'exists': True, 'is_directory': True, 'absolute': True,
+                       'owner_matches': True, 'symlink': False, 'mode': 0o700})
+        return manifest, observed
+
+    def check(self, manifest, observed, code=None):
+        from coremine.configuration import validate_startup_data
+        before = copy.deepcopy((manifest, observed))
+        outcome = validate_startup_data(manifest, observed)
+        self.assertEqual((manifest, observed), before)
+        self.assertIs(outcome['ready_to_mine'], False)
+        self.assertEqual(outcome['runtime_admission'], 'pending')
+        self.assertEqual(outcome['refusals'], [] if code is None else [code])
+        self.assertEqual(outcome['supplied_data'], 'consistent' if code is None else 'refused')
+        self.assertNotIn('0x', json.dumps(outcome))
+        return outcome
+
+    def test_matching_supplied_facts_are_never_runtime_admission(self):
+        manifest, observed = self.offered()
+        self.check(manifest, observed)
+        self.assertEqual(len(self.check(manifest, observed)['pending_checks']), 5)
+
+    def test_each_chain_code_account_and_configuration_binding_is_required(self):
+        for key in ('chain_id', 'genesis', 'mine', 'token', 'mine_code_sha256', 'token_code_sha256',
+                    'payer', 'signer', 'recipient', 'mine_fingerprint', 'token_fingerprint'):
+            manifest, observed = self.offered()
+            observed[key] = 1 if key == 'chain_id' else 'untrusted-private-input'
+            with self.subTest(key=key):
+                self.check(manifest, observed, 'invalid_observations')
+
+    def test_missing_unknown_lossy_shared_and_secret_fields_refuse_without_echo(self):
+        for change in ('missing', 'unknown', 'float', 'bool', 'units', 'shared', 'bad_name'):
+            manifest, observed = self.offered()
+            if change == 'missing': del manifest['genesis']
+            if change == 'unknown': manifest['private_key'] = 'sensitive-secret-never-output'
+            if change == 'float': manifest['configuration']['epoch_budget'] = 1.5
+            if change == 'bool': manifest['configuration']['chain_id'] = True
+            if change == 'units': manifest['configuration']['decimals'] = 6
+            if change == 'shared': manifest['configuration']['mode'] = 'shared'
+            if change == 'bad_name': manifest['configuration']['name'] = ['not-a-token-name']
+            outcome = self.check(manifest, observed, 'invalid_manifest')
+            self.assertNotIn('sensitive', json.dumps(outcome))
+
+    def test_supplied_funds_caps_overflow_and_private_directory_metadata(self):
+        for key, value, code in [('balance', '49', 'insufficient_supplied_balance'),
+                ('transaction_fee', '11', 'fee_cap_exceeded'), ('lifecycle_fee', '31', 'fee_cap_exceeded'),
+                ('refundable_deposits', str((1 << 256)-1), 'invalid_financials'),
+                ('balance', True, 'invalid_financials'), ('reserve', '01', 'invalid_financials')]:
+            manifest, observed = self.offered(); observed['financials'][key] = value
+            with self.subTest(key=key, value=value): self.check(manifest, observed, code)
+        for key, value in [('mode', 0o755), ('symlink', True), ('owner_matches', False),
+                           ('exists', False), ('absolute', 1), ('is_directory', False)]:
+            manifest, observed = self.offered(); observed['directory'][key] = value
+            with self.subTest(key=key): self.check(manifest, observed, 'unsafe_supplied_directory')
