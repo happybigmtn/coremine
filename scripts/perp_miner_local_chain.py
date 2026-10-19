@@ -404,6 +404,19 @@ class Miner:
         self._reader.join()
         return self.process.returncode
 
+    def restart(self, graceful=False):
+        """Start the program again with the same command, key and directory, after it has ended (`graceful`) or
+        after killing it outright, with no chance to tidy up. The steps of every run are kept, in order; the index
+        of the first step of each later run is in `restarts`."""
+        if graceful:
+            self.process.wait(timeout=60)
+        self.close()
+        self.restarts = getattr(self, 'restarts', []) + [len(self.steps)]
+        self.process = subprocess.Popen(self.command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                        cwd=self.values.parent)
+        self._reader = threading.Thread(target=self._read, daemon=True)
+        self._reader.start()
+
     def named(self, name):
         return [step for step in self.steps if step.get('step') == name]
 

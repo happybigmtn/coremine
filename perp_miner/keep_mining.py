@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
 """The reference miner left running: every epoch it computes, commits, proves the epoch before and collects.
 
-    python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \\
-        --sending-key-file <file> --dir <directory for saved values> [--epochs <n>] [--highest-gas-price <wei>]
+This is the EVM mining worker: the one command that starts, resumes, reports on and stops mining on an EVM chain.
+
+    python -B perp_miner/keep_mining.py [start] --settings <chain settings file> --mine 0x<mine> \\
+        --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \\
+        [--epochs <n>] [--highest-gas-price <wei>] [--non-local-chain-id <chain number>]
+    python -B perp_miner/keep_mining.py status --dir <directory>
+    python -B perp_miner/keep_mining.py stop --dir <directory> [--wait-seconds <s>]
+
+Before it signs anything it checks that the mine and its token have code and that the sending key can pay for
+one epoch's transactions at the highest gas price it would bid (`refused` with `no_code` or
+`insufficient_funds`). Its jobs are saved in `worker.json` in the directory, which one running worker holds
+locked, so that a worker that is stopped or killed and started again with the same directory proves and
+collects every epoch it had committed. `status` and `stop` print one JSON line each.
 
 It is `mine_epoch.py` kept going: the same reads through the comparison of the user's endpoints, the same
 computing program `perp-miner` (which alone holds a result until its release rule lets it go), the same
@@ -24,21 +35,28 @@ separate sending key and no key of the recipient. What is new is decided here:
 
 A proof that misses its window earns nothing. Nothing here promises one transaction an epoch.
 
-LOCAL CHAINS ONLY, as `mine_epoch.py`: a settings file of any other chain is refused before the key file is
-read. Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
+LOCAL CHAINS BY DEFAULT, as `mine_epoch.py`: a settings file of any other chain is refused before the key file
+is read, unless `--non-local-chain-id` gives that settings file's chain number again: the explicit opt-in.
+Research code that nobody has reviewed; running it authorizes no deployment and no use of capital, and the
+opt-in authorizes neither.
 """
+import argparse
+import fcntl
 import json
 import os
 import queue
+import signal
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mine_epoch import (EPOCH_STARTED, FIX_SEED, PROOF, REFUSALS, SEED_PENDING, START_EPOCH, WORK_WINDOW,
                         PRIVATE_UMASK, ZERO_ADDRESS, ZERO_WORD, Refused, Run, as_hex, options, private_directory,
-                        say, selector)
+                        selector)
+from mine_epoch import say as print_step
 from eth_abi import decode, encode
 from eth_utils import keccak
 from perp_services.chain_view import ChainViewError, RpcError
@@ -68,8 +86,103 @@ ADVANCE_GAS = 130_000
 FIRST_COLLECTION_GAS = 120_000
 NEXT_COLLECTION_GAS = 70_000
 COMMITMENT_GAS = 40_000
+ADVANCE_LIMIT = 2 * ADVANCE_GAS + 200_000   # the limit `submit` gives a call it estimates: twice, and a margin
 GAS_HEADROOM_PERCENT = 5
 ATTEMPTS = 3                       # how often a part that the chain skipped or refused is sent again
+
+# The worker's files in its directory (`--dir`, mode 0700): what it is doing, the lock one running worker holds
+# for as long as it runs, and the request to stop.
+STATE_FILE, LOCK_FILE, STOP_FILE = 'worker.json', 'worker.lock', 'worker.stop'
+STATE_VERSION = 1
+COUNTED = ('committed', 'proved', 'collected', 'unpaid_work', 'not_committed', 'abandoned', 'skipped')
+TOTALS = {}                        # the steps of COUNTED said so far in this directory, and the reward collected
+
+
+def say(step, **fields):
+    """Print one step, and count it in the totals that `status` reports."""
+    if step in COUNTED:
+        TOTALS[step] = TOTALS.get(step, 0) + 1
+    if step == 'collected' and fields.get('reward') is not None:
+        TOTALS['reward_collected'] = str(int(TOTALS.get('reward_collected', '0')) + int(fields['reward']))
+    print_step(step, **fields)
+
+
+def read_state(directory):
+    """The worker's last saved state in `directory`; empty when no worker has saved one."""
+    try:
+        with open(os.path.join(directory, STATE_FILE)) as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as error:
+        raise Refused('invalid_field', f'the worker state in {directory} cannot be read: {error}', field='dir')
+
+
+def lock_holder(directory):
+    """The process id of the worker that holds the lock of `directory`, or None when no worker runs there."""
+    try:
+        descriptor = os.open(os.path.join(directory, LOCK_FILE), os.O_RDONLY | os.O_NOFOLLOW)
+    except OSError:
+        return None
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        fcntl.flock(descriptor, fcntl.LOCK_UN)
+        return None
+    except BlockingIOError:
+        text = os.read(descriptor, 32).decode(errors='replace').strip()
+        return int(text) if text.isdigit() else 0
+    finally:
+        os.close(descriptor)
+
+
+def command_line(pid):
+    """The arguments of process `pid`, or None when there is no such process (or no /proc to ask)."""
+    try:
+        with open(f'/proc/{pid}/cmdline', 'rb') as file:
+            return [part.decode(errors='replace') for part in file.read().split(b'\0') if part]
+    except OSError:
+        return None
+
+
+def computing_in(pid, directory):
+    """Whether process `pid` is a computing program's `run` that saves its values in `directory`."""
+    arguments = command_line(pid) or []
+    return 'run' in arguments and any(arguments[index:index + 2] == ['--dir', str(directory)]
+                                      for index in range(len(arguments)))
+
+
+def status(directory):
+    """`keep_mining.py status --dir <directory>`: one JSON line about the worker of that directory."""
+    state, holder = read_state(directory), lock_holder(directory)
+    say('status', dir=str(directory), running=holder is not None, pid=holder,
+        stop_requested=os.path.exists(os.path.join(directory, STOP_FILE)),
+        stopped=state.get('stopped', False), finished=state.get('finished', False),
+        chain_id=state.get('chain_id'), mine=state.get('mine'), recipient=state.get('recipient'),
+        latest_epoch=state.get('latest_epoch'), epochs=state.get('epochs'), taken=state.get('taken', 0),
+        jobs=[{name: job[name] for name in ('epoch', 'phase', 'commit_deadline', 'proof_deadline')}
+              for job in state.get('jobs', [])],
+        outstanding=state.get('outstanding', []), totals=state.get('totals', {}),
+        updated_at=state.get('updated_at'))
+    return 0
+
+
+def stop(directory, wait_seconds):
+    """`keep_mining.py stop --dir <directory>`: ask the worker of that directory to stop, and wait for it.
+
+    The request is a file in the directory, which the worker looks for at every look, and SIGTERM to the
+    worker that holds the directory's lock. The worker stops its computation, saves its state and ends; a
+    later start goes on from that state."""
+    if os.path.isdir(directory):
+        os.close(os.open(os.path.join(directory, STOP_FILE), os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600))
+    holder = lock_holder(directory)
+    if holder and 'keep_mining' in ' '.join(command_line(holder) or []):
+        os.kill(holder, signal.SIGTERM)
+    end = time.time() + wait_seconds
+    while lock_holder(directory) is not None and time.time() < end:
+        time.sleep(.1)
+    stopped = lock_holder(directory) is None
+    say('stop', dir=str(directory), requested=True, was_running=holder is not None, pid=holder, stopped=stopped)
+    return 0 if stopped else 1
 
 
 def replacement_schedule(first, highest, sent_at, reach_at, least_increase_percent, steps):
@@ -177,22 +290,36 @@ class Mining(Run):
         self.seconds_per_squaring = args.seconds_per_squaring
         self.margin_said = False       # whether the margin of the first full epoch has been reported
         self.told = set()
+        self.stopping = False          # set by SIGTERM
+        self.latest_number = None
+        self.state_text = None         # the state last saved, without its time
+        TOTALS.clear()
 
     # ------------------------------------------------------------------ the run
 
     def run(self):
+        private_directory(self.args.dir)
+        self.lease()
+        state = read_state(self.args.dir)
+        self.adopt(state)
+        self.mine_code_bytes = self.deployed('mine', self.mine)
         self.begin()
         (self.least, _), (self.reserve,), (limit,) = self.read([
             ('itemGas()', [], [], ['uint256', 'uint256']), ('itemReserveGas()', [], [], ['uint256']),
             ('maxCollections()', [], [], ['uint256'])])[0]
         self.collections = min(limit, self.args.collections_per_call or limit)
+        self.preflight()
         say('plan', proof_margin_seconds=self.margin, collections_per_call=self.collections,
             block_gas_limit=self.block_gas, epochs=self.args.epochs,
             highest_gas_price=self.args.highest_gas_price and str(self.args.highest_gas_price),
             seconds_per_squaring=self.seconds_per_squaring,
             least_margin_percent=self.args.least_margin_percent)
+        ended, resumed = None, False
         try:
             latest = self.latest()
+            self.latest_number = latest['number']
+            self.resume(state, latest)
+            resumed = True
             self.look_back(latest['number'])
             while True:
                 self.transactions()
@@ -202,13 +329,209 @@ class Mining(Run):
                 self.decide(latest)
                 self.tend(latest)
                 if self.finished():
+                    ended = 'finished'
                     break
+                if self.stop_requested():
+                    ended = 'stopped'
+                    break
+                self.save()
                 self.pause()
                 latest = self.latest()
+                self.latest_number = latest['number']
         finally:
             for job in self.jobs.values():
                 self.stop(job)
-        say('done')
+            if resumed:     # until every saved epoch is taken up, the earlier run's state is the only record of them
+                self.save(finished=ended == 'finished', stopped=ended == 'stopped')
+        if ended == 'stopped':
+            say('stopped', epoch=self.latest_number, taken=self.taken,
+                jobs=[dict(epoch=job.number, phase=self.phase(job)) for _, job in sorted(self.jobs.items())],
+                detail='a later start with the same directory goes on from here')
+        else:
+            say('done')
+
+    # ------------------------------------------------------------------ the directory: lock, state and stop
+
+    def lease(self):
+        """Hold the lock of the directory for as long as this process lives: one worker for one directory.
+        The computing program is started without the lock's descriptor, so a stray one never holds it."""
+        descriptor = os.open(os.path.join(self.args.dir, LOCK_FILE), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        for _ in range(40):
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                time.sleep(.05)
+        else:
+            os.close(descriptor)
+            raise Refused('already_running', f'another worker is running with the directory {self.args.dir}',
+                          field='dir', pid=lock_holder(self.args.dir))
+        os.ftruncate(descriptor, 0)
+        os.write(descriptor, str(os.getpid()).encode())
+        self.lock = descriptor
+        try:
+            os.unlink(os.path.join(self.args.dir, STOP_FILE))      # a stop asked of an earlier run
+        except FileNotFoundError:
+            pass
+
+    def adopt(self, state):
+        """Take up the state an earlier run left in the directory: refused when it is of another mine,
+        recipient or chain. A computing program that earlier run left behind is stopped."""
+        if not state:
+            return
+        mine = dict(chain_id=self.settings.chain_id, mine=self.mine, recipient=self.recipient)
+        theirs = {name: state.get(name) for name in mine}
+        if (theirs['chain_id'] != mine['chain_id'] or int(theirs['mine'] or '0', 16) != int(self.mine, 16)
+                or int(theirs['recipient'] or '0', 16) != int(self.recipient, 16)):
+            raise Refused('invalid_field', 'the directory holds the work of another chain, mine or recipient: give '
+                          'each its own directory', field='dir', **{f'directory_{name}': value
+                                                                   for name, value in theirs.items()})
+        TOTALS.update(state.get('totals', {}))
+        for pid in state.get('computing', []):
+            if computing_in(pid, self.args.dir):
+                os.kill(pid, signal.SIGKILL)
+                for _ in range(100):
+                    if command_line(pid) is None:
+                        break
+                    time.sleep(.05)
+                say('stale_computation_ended', pid=pid)
+
+    def stop_requested(self):
+        return self.stopping or os.path.exists(os.path.join(self.args.dir, STOP_FILE))
+
+    def phase(self, job):
+        if job.dead:
+            return 'lost'
+        if job.over:
+            return 'over'
+        if job.proof is not None or job.proof_tx is not None:
+            return 'proving'
+        if job.committed:
+            return 'committed'
+        return 'computed' if job.result is not None else 'computing'
+
+    def save(self, finished=False, stopped=False):
+        """Write what this worker is doing to the state file, atomically and only when it changed. Nothing in
+        it is computed from a result: a commitment, the path of the saved values and the deadlines."""
+        state = dict(
+            version=STATE_VERSION, pid=os.getpid(), chain_id=self.settings.chain_id, mine=self.mine,
+            recipient=self.recipient, epochs=self.args.epochs, taken=self.taken, latest_epoch=self.latest_number,
+            outstanding=sorted(self.outstanding), totals=dict(TOTALS), finished=finished, stopped=stopped,
+            computing=[job.process.pid for job in self.jobs.values()
+                       if job.process is not None and job.process.poll() is None],
+            jobs=[dict(epoch=job.number, phase=self.phase(job), identity=job.identity, start=job.start,
+                       commit_deadline=job.commit_deadline, proof_deadline=job.proof_deadline,
+                       commitment=job.result and job.result['commitment'], values_file=self.values_file(job),
+                       committed=job.committed, over=job.over, dead=job.dead)
+                  for _, job in sorted(self.jobs.items())])
+        text = json.dumps(state, sort_keys=True)
+        if text == self.state_text:
+            return
+        path = os.path.join(self.args.dir, STATE_FILE)
+        descriptor = os.open(path + '.new', os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(descriptor, 'w') as file:
+            json.dump(dict(state, updated_at=round(time.time(), 3)), file, sort_keys=True)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(path + '.new', path)
+        self.state_text = text
+
+    def resume(self, state, latest):
+        """Take up the epochs an earlier run of this directory left unfinished. The chain decides: a claim that
+        is verified is collected as any outstanding one, a commitment the mine holds is proved once its deadline
+        has passed, one it does not hold is sent while the work window is open, and a computation that was
+        running is started again (the computing program goes on from its saved values) while its epoch is the
+        latest one in its work window. What can no longer be finished is said and its saved values deleted."""
+        if not state or state.get('finished'):
+            return
+        self.taken = state.get('taken', 0)
+        for saved in state.get('jobs', []):
+            if saved['over'] or saved['dead']:
+                continue
+            number = saved['epoch']
+            job = Job(number, saved['identity'], saved)
+            lost = dict(epoch=number, commit_deadline=saved['commit_deadline'],
+                        proof_deadline=saved['proof_deadline'])
+            if self.identity(number) != saved['identity']:
+                self.discard(saved, 'seed_changed', lost)
+                continue
+            (claimed, _, _), = self.read([('claim(uint256,address)', ['uint256', 'address'],
+                                           [number, self.recipient], ['uint8', 'uint256', 'address'])])[0]
+            if claimed:
+                self.discard(saved, None, lost)
+                continue
+            if saved['commitment'] is None:
+                self.taken -= 1
+                if number != latest['number'] or latest['state'] != WORK_WINDOW:
+                    self.discard(saved, 'work_window_closed', lost)
+                else:
+                    say('resumed', phase='computing', **lost)
+                continue
+            job.result = dict(commitment=saved['commitment'], saved_values_file=saved['values_file'])
+            (recorded,), = self.read([('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
+                                       [number, bytes.fromhex(saved['commitment'][2:])], ['bool'])])[0]
+            if recorded:
+                job.committed = True
+            elif latest['block_timestamp'] >= saved['commit_deadline'] or number != latest['number']:
+                self.discard(saved, 'work_window_closed', lost)
+                continue
+            self.jobs[number] = job
+            say('resumed', phase=self.phase(job), commitment=saved['commitment'], **lost)
+
+    def discard(self, saved, code, lost):
+        """Delete the saved values of an epoch an earlier run left that nothing more is done for."""
+        try:
+            os.unlink(saved['values_file'])
+        except OSError:
+            pass
+        if code is not None:
+            say('not_resumed', code=code, **lost)
+
+    # ------------------------------------------------------------------ before anything is signed
+
+    def deployed(self, field, address):
+        """The size of the code at `address` as every endpoint reports it; refused when any reports none."""
+        sizes = set()
+        for rpc in self.rpcs:
+            try:
+                sizes.add(len(rpc('eth_getCode', [address, 'latest'])) // 2 - 1)
+            except (RpcError, OSError) as error:
+                raise Refused('unavailable', f'an endpoint did not say what code is at the {field}: {error}',
+                              field=field)
+        if 0 in sizes:
+            raise Refused('no_code', f'there is no contract at {address}: check the {field} address and the chain '
+                          'of the settings file', field=field, address=address)
+        return max(sizes)
+
+    def epoch_gas(self):
+        """The most gas one epoch's transactions are given: a start and a seed fix, each by `advance()`, and a
+        `mine` call that carries a proof, a commitment and as many collections as one call takes."""
+        data = selector(MINE) + encode(
+            ['(uint256,bytes32)', PROOF, '(uint256,address)[]'],
+            [(1, bytes(32)), (1, ZERO_ADDRESS, bytes(256), bytes(256), 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [],
+                              b''), [(1, ZERO_ADDRESS)] * self.collections])
+        return (2 * ADVANCE_LIMIT
+                + mine_gas_limit(len(data), self.collections, True, True, self.least, self.reserve))
+
+    def preflight(self):
+        """Refuse, before anything is signed, a token without code and a sending key that cannot pay for one
+        epoch at the highest gas price this run would bid."""
+        token_bytes = self.deployed('token', self.token)
+        try:
+            seen = int(self.rpcs[0]('eth_gasPrice', []), 16)
+            balance = int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
+        except (RpcError, OSError) as error:
+            raise Refused('unavailable', f'the endpoint did not give the gas price and the balance: {error}')
+        highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
+        gas = self.epoch_gas()
+        checked = dict(sender=self.account.address, balance=str(balance), gas=str(gas),
+                       highest_gas_price=str(highest), needed=str(gas * highest))
+        if balance < gas * highest:
+            raise Refused('insufficient_funds', 'the sending key cannot pay for the transactions of one epoch at '
+                          'the highest gas price: fund it, or lower --highest-gas-price', field='sending-key-file',
+                          **checked)
+        say('preflight', mine_code_bytes=self.mine_code_bytes, token_code_bytes=token_bytes, gas_price_seen=str(seen),
+            **checked)
 
     def finished(self):
         return (self.args.epochs is not None and self.taken >= self.args.epochs and not self.outstanding
@@ -897,9 +1220,27 @@ def main(argv=None):
     parser.add_argument('--least-margin-percent', type=float, default=10,
                         help='report an epoch whose computation leaves less than this share of the work window, '
                         'in percent (default 10; a machine of the reference speed leaves 20)')
-    args = parser.parse_args(argv)
+    parser.add_argument('--non-local-chain-id', type=int,
+                        help='send transactions on a chain that is not a local one: the chain number of the '
+                        'settings file, given again as the explicit opt-in. Without it only a local chain on this '
+                        'machine is mined on')
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv and argv[0] in ('status', 'stop'):
+        control = argparse.ArgumentParser(description=f'{argv[0]} the worker of a directory')
+        control.add_argument('--dir', required=True, help='the directory the worker was started with')
+        control.add_argument('--wait-seconds', type=float, default=60,
+                             help='stop: how long to wait for the worker to end (default 60)')
+        given = control.parse_args(argv[1:])
+        try:
+            return status(given.dir) if argv[0] == 'status' else stop(given.dir, given.wait_seconds)
+        except Refused as refusal:
+            say('refused', **refusal.fields)
+            return 2
+    args = parser.parse_args(argv[1:] if argv and argv[0] == 'start' else argv)
     try:
-        Mining(args).run()
+        mining = Mining(args)
+        signal.signal(signal.SIGTERM, lambda *_: setattr(mining, 'stopping', True))
+        mining.run()
     except Refused as refusal:
         say('refused', **refusal.fields)
         return 2

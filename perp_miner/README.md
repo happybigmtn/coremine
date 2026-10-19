@@ -259,10 +259,16 @@ the reference aggregator does not start against such a mine.
 
 ## Left running: every epoch, with the proof of one built while the next is computed
 
-    python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
-        --sending-key-file <file> --dir <directory for saved values> \
+    python -B perp_miner/keep_mining.py [start] --settings <chain settings file> --mine 0x<mine> \
+        --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \
         [--epochs <n>] [--highest-gas-price <wei>] [--collections-per-call <n>] [--seconds-per-squaring <s>] \
-        [--least-margin-percent <p>]
+        [--least-margin-percent <p>] [--non-local-chain-id <chain number>]
+    python -B perp_miner/keep_mining.py status --dir <directory>
+    python -B perp_miner/keep_mining.py stop --dir <directory> [--wait-seconds <s>]
+
+**`keep_mining.py` is the EVM mining worker**: the one entrypoint that starts, resumes, reports on and stops
+mining on an EVM chain. `mine_epoch.py` (one epoch) and `mine_through_aggregator.py` remain for what they show;
+an agent or a user who wants to mine runs this one.
 
 `keep_mining.py` is `mine_epoch.py` kept going (ticket 47). Everything said above about local chains, keys, the
 version check, the comparison of endpoints and the release rule holds for it unchanged; it is the same code. It
@@ -271,6 +277,74 @@ latest epoch as soon as that epoch has a seed, asks `perp-miner prove` for the p
 that epoch's commitment deadline has passed (beside the computation, which is not stopped for it), and sends what
 is ready. Without `--epochs` it runs until it is stopped; with it, it takes that many epochs, proves and collects
 them, and ends.
+
+### Before anything is signed
+
+After the version check and before its first transaction, the worker checks the deployment and the money:
+
+- **Code.** Every endpoint must show code at the mine and at its token. An address without code ends the run
+  with `refused`, code `no_code`, the `field` (`mine` or `token`) and the address.
+- **Funds.** The sending key must hold enough of the gas token for one epoch's transactions at the highest gas
+  price this run would bid (`--highest-gas-price`, or `--highest-gas-price-multiple` times the price the endpoint
+  reports now): a start and a seed fix by `advance()`, and a `mine` call that carries a proof, a commitment and
+  as many collections as one call takes, at the gas limits the program would give them. Less ends the run with
+  `refused`, code `insufficient_funds`, and the `balance`, `gas`, `highest_gas_price` and `needed` it compared.
+  The check is made once, at the start; a key that runs low later meets the endpoint's own refusal (`not_sent`).
+
+When both hold it prints `preflight` with what it found, and `plan`.
+
+### Stop, status and starting again
+
+The directory given with `--dir` (mode 0700, as above) is the worker's. Beside the saved values it holds:
+
+- `worker.lock`, locked by the one worker that runs with the directory, for as long as it runs. A second start
+  with the same directory is refused (`already_running`). The computing program does not inherit the lock.
+- `worker.json`, the worker's state, written at each look when it has changed (to a new file that then replaces
+  the old one): the chain, mine and recipient, how many epochs it has taken, the latest epoch, the outstanding
+  claims, its totals (`committed`, `proved`, `collected`, `unpaid_work`, `not_committed`, `abandoned`, `skipped`
+  and `reward_collected`) and every job: the epoch, its phase, seed, deadlines, commitment and the path of its
+  saved values. Nothing in it is computed from a result before it is released except the commitment, which is
+  public once recorded. A directory whose state is of another chain, mine or recipient is refused.
+- `worker.stop`, the request to stop.
+
+`stop --dir <directory>` writes the request and sends SIGTERM to the worker that holds the lock, then waits up to
+`--wait-seconds` (60) for it to end. The worker looks for the request at every look; it stops its computing
+program, saves its state, prints `stopped` and ends with status 0. `stop` prints one line, `stop`, with
+`was_running`, `pid` and `stopped`, and ends with status 1 when the worker had not ended in time. A request made
+while no worker runs is cleared by the next start.
+
+`status --dir <directory>` prints one line, `status`: whether a worker is `running` and its `pid`, whether a stop
+was requested, whether the last run `stopped` or `finished`, the latest epoch, the epochs taken, the jobs with
+their phase (`computing`, `computed`, `committed`, `proving`, `over`, `lost`) and deadlines, the outstanding
+claims and the totals. It reads only the directory; it opens no connection.
+
+**Starting again.** A start with a directory an earlier run left unfinished, stopped or killed, takes that run up.
+A computing program the earlier run left running is stopped first (`stale_computation_ended`). Then, for every job
+that was not over, the chain decides (`resumed` with the `phase`, or `not_resumed` with the reason):
+
+- a claim the mine has verified is collected like any outstanding one;
+- a commitment the mine holds is proved once its commitment deadline has passed, inside its proof window, though
+  the work window is long closed;
+- a commitment the mine does not hold is sent while the epoch is the latest and its work window is open;
+- a computation that was running is started again while its epoch is the latest in its work window, and the
+  computing program goes on from its saved values;
+- otherwise (`work_window_closed`, or `seed_changed` when the epoch's seed is not the one computed on) the saved
+  values are deleted and nothing more is done for it.
+
+`--epochs` counts the epochs of the unfinished run across its restarts; a run that ended with `done` is not taken
+up, and the next start begins afresh. A kill between a transaction and the next save is covered by the chain:
+what was sent is read back from the mine. A proof that was pending when the worker was killed may be sent again
+by the next start; the mine skips the second one (`already_verified`), at the cost of its gas.
+
+### Not a local chain
+
+Without more, the worker sends transactions only on a local chain on this machine: a settings file of any other
+chain number, or with an endpoint off this machine, is refused (`not_a_local_chain`) before the key file is read.
+`--non-local-chain-id <chain number>` is the explicit opt-in: it must give the chain number of the settings file
+again, and any other number is refused the same way. The opt-in changes nothing else; every check above holds.
+Running on a public chain needs a mine deployed with a modulus whose factors nobody knows, the deployment's own
+measured margins and gas figures, and its own authorization: this program, its tests and its opt-in authorize no
+deployment, signing or use of capital.
 
 **A proof that misses its window earns nothing.** The work of that epoch is lost whole: there is no late proof,
 no partial reward and nothing carried over. The program says so when it happens (`unpaid_work`, with the reason)
@@ -408,10 +482,19 @@ what the transaction carried):
 | `not_committed` | `epoch`, `commit_deadline`, `code`, and the bids when a transaction carried it | The commitment was not recorded in time: nothing can be proved for that epoch |
 | `unpaid_work` | `epoch`, `what`, `code`, `detail`, `proof_deadline`, and `highest_gas_price`, `last_gas_price`, `gas_price_seen`, `transactions` when a transaction carried it | The proof was not verified inside its window; the epoch earns nothing |
 | `collection_skipped` | `epoch`, `recipient`, `code` | The mine skipped a collection; it stays outstanding |
+| `preflight` | `mine_code_bytes`, `token_code_bytes`, `gas_price_seen`, `sender`, `balance`, `gas`, `highest_gas_price`, `needed` | The deployment and the funds were checked before anything was signed |
+| `stale_computation_ended` | `pid` | A computing program an earlier run of the directory left running was stopped |
+| `resumed` | `epoch`, `phase`, `commit_deadline`, `proof_deadline`, and `commitment` | A job of an earlier run is taken up |
+| `not_resumed` | `epoch`, `code`, `commit_deadline`, `proof_deadline` | A job of an earlier run that can no longer be finished; its saved values are deleted |
+| `stopped` | `epoch`, `taken`, `jobs`, `detail` | The run ended on a stop request; a later start goes on from its state |
+| `status` | see "Stop, status and starting again" | The answer of `keep_mining.py status` |
+| `stop` | `requested`, `was_running`, `pid`, `stopped` | The answer of `keep_mining.py stop` |
 
 `speed_margin`, `holding`, `timing`, `does_not_fit`, `skipped`, `abandoned`, `not_committed`, `unpaid_work`, `collection_skipped`, `dropped`,
-`gas_price_above_highest`, `not_included` and `not_enough_work_window` are this program's own names and have no
-row in the specification's table yet.
+`preflight`, `stale_computation_ended`, `resumed`, `not_resumed`, `stopped`, `status`, `stop`,
+`gas_price_above_highest`, `not_included`, `not_enough_work_window`, `no_code`, `insufficient_funds`,
+`already_running` and `seed_changed` as a reason are this program's own names and have no row in the
+specification's table yet.
 
 ### How many delay computations a faster machine completes
 
@@ -462,11 +545,15 @@ the other platforms.
     python -B -m unittest discover -s tests -p 'test_perp_miner_documentation.py'
     python -B scripts/perp_miner_keeps_mining.py                                       # the three timing runs
 
-The first runs ten scenes at once, each on a local chain of its own, with the windows of the real configuration
+The first runs eleven scenes at once, each on a local chain of its own, with the windows of the real configuration
 scaled to short epochs: a work window and a proof window of 40 seconds for 3,600, a margin of 10 for 900. The
 script paces the miner by holding back the computing program's result (`scripts/perp_miner_pace.py`), starts the
 epochs at a chosen lateness, and stands in for the fee market. What the three timing runs showed is in the
-ticket's file, `docs/tickets/perp/47-miner-proves-one-epoch-while-computing-the-next.md`.
+ticket's file, `docs/tickets/perp/47-miner-proves-one-epoch-while-computing-the-next.md`. The scene `restarted`
+stops the real worker with `stop` after its first commitment and kills it with SIGKILL after the work window of
+its second epoch has closed, starting it again each time; every committed epoch is proved once and collected. The
+same file checks the preflight refusals, `status` and `stop` on a worker left running (no computing program is
+left behind), and the opt-in for a chain that is not local, each as a user runs them, one command at a time.
 
 The third compares results at lengths that cross saved values and end between two with Python's own arithmetic,
 and what `perp-miner arithmetic` says of the processor with what the system says.

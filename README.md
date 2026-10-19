@@ -79,6 +79,9 @@ Source extraction history and its exact mapping are described in
 
 The [native EVM guide](docs/native-evm.md) documents generic configurations,
 unsigned builds and complete short local lifecycle commands for PRRP and Copper.
+The EVM mining worker is `perp_miner/keep_mining.py`: one command with preflight,
+persisted jobs, JSON `status` and `stop`, and local chains only unless the chain
+number is given as an explicit opt-in.
 Their supplies are independent. The examples use a public-factor test modulus.
 
 The [native Solana guide](docs/native-solana.md) describes the bounded local
