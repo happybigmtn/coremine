@@ -1,0 +1,20 @@
+{
+  "utc": "2026-10-19T08:53:28.813490+00:00",
+  "status": "ORIGINAL_OWNER_REPORTED_TERMINAL_PACKET_SEALING",
+  "handle": 9377,
+  "owner": "/root/coremine_owner",
+  "child": 0,
+  "integrity": 0,
+  "passed": 2,
+  "filtered": 36,
+  "wrapper_seconds": 9.741,
+  "host_compile_seconds": 6.28,
+  "harness_seconds": 3.43,
+  "setup_transactions": 2,
+  "per_transaction_fee_lamports": 5000,
+  "per_token_payer_debit_lamports": 6151800,
+  "per_token_new_account_lamports": 6146800,
+  "actual_program_handlers": "Mine/Gate/token creation; ATA artifacts observed/pinned only",
+  "runtime_scope": "No seed/mining/proof/claim/collect/cleanup/fullworker/live acceptance",
+  "next": "Sealed original DATA packet then both original independent reviews; no rerun"
+}

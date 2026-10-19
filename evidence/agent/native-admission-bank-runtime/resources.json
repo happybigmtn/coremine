@@ -1,0 +1,95 @@
+{
+  "phase": "one finite owned-bank admission gate; terminal; no remaining phase work used",
+  "bound_seconds": 180,
+  "terminate_grace_seconds": 15,
+  "actual_child_seconds": 9.741,
+  "strict_reuse": "0/.440 from1e660 evidence, exact351Source47input4155cache mapping; not rerun",
+  "runtime_inputs_and_output": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/solana.so",
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897",
+      "mtime_ns": 1792385963842040874
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545",
+      "mtime_ns": 1792385963842040874
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/coremine_advance_proxy.so",
+      "bytes": 767552,
+      "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e",
+      "mtime_ns": 1792385963842040874
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7",
+      "bytes": 168156528,
+      "sha256": "9015bfbd2bdfa562968d8a3c856badffc6a7bc7bad97a8c35e187fcb09ed3a3b",
+      "mtime_ns": 1792399933824238750
+    }
+  ],
+  "embedded_program_inputs": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/pinocchio_token_program.so",
+      "bytes": 100312,
+      "sha256": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc",
+      "mtime_ns": 1153704088000000000
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token-3.5.0.so",
+      "bytes": 134080,
+      "sha256": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c",
+      "mtime_ns": 1153704088000000000
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token_2022-11.0.0.so",
+      "bytes": 615936,
+      "sha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad",
+      "mtime_ns": 1153704088000000000
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_associated_token_account-1.1.1.so",
+      "bytes": 105032,
+      "sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d",
+      "mtime_ns": 1153704088000000000
+    }
+  ],
+  "tool_inputs": [
+    {
+      "path": "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo",
+      "bytes": 42839824,
+      "sha256": "828980723df339d62434390e9fb8ef8831036583343ae2316b7ab5646b5c1953",
+      "mtime_ns": 1792190405400950175
+    },
+    {
+      "path": "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+      "bytes": 645000,
+      "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea",
+      "mtime_ns": 1792190407568983605
+    },
+    {
+      "path": "/home/r/.local/share/mise/installs/node/26.8.2/bin/node",
+      "bytes": 150434304,
+      "sha256": "8a22a371fd85aecf5411636574309f6380fbc42694aaf0651a089a8ef9c44e52",
+      "mtime_ns": 1788964810000000000
+    }
+  ],
+  "setup_costs": {
+    "transactions": 2,
+    "fees_lamports": 10000,
+    "new_accounts_lamports_held": 12293600,
+    "payer_debit_lamports": 12303600,
+    "compute_units": 41100,
+    "packet_bytes_each": 836,
+    "classic_CU": 20853,
+    "extensions_CU": 20247
+  },
+  "original_warnings_retained": 32,
+  "host_cache_copy": "reflink from terminal cold recovery host target, independent mutable runtime target; original frozen cache unchanged",
+  "no_SBF_or_C_compile": "Only cached offline host target rebuilt; no SBF command, make or C/miner branch used",
+  "no_ATA_execution_claim": true,
+  "full_admitted_cold_lifecycle": "NOT_QUALIFIED",
+  "full_worker_native_shared_live_public_PRRP": "NOT_QUALIFIED"
+}

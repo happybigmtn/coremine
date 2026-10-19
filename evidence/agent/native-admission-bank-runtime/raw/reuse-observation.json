@@ -1,0 +1,37 @@
+{
+  "source_strict": "4153bc125003bcff431575817d8006af07a7c6b9",
+  "runtime_source": "1e66000802f1a53c44d5c0904df72ec3e6ac48de",
+  "result": "strict0/.440/integrity0 reused by exact351Source47input4155cache hashes, all verified now; no tsc rerun",
+  "artifacts": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/solana.so",
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897",
+      "mtime_ns": 1792385963842040874,
+      "origin": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/solana.so"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545",
+      "mtime_ns": 1792385963842040874,
+      "origin": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_token_gate.so"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-runtime-20261019/solana/target/deploy/coremine_advance_proxy.so",
+      "bytes": 767552,
+      "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e",
+      "mtime_ns": 1792385963842040874,
+      "origin": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_advance_proxy.so"
+    }
+  ],
+  "runtime_controls": [
+    "finite_deployment_admission_classic_inputs",
+    "finite_deployment_admission_extensions_inputs"
+  ],
+  "expected_selected": 2,
+  "expected_filtered": 36,
+  "miner_or_C": "Not copied or invoked; admission mode bypasses make; no C/SBF build command",
+  "host_cache": "cp -a --reflink=always from terminal cold recovery target exit0; old cache untouched",
+  "scope": "Mine/Gate/token setup invokes genuine creation; ATA artifact observed/pinned only; proxy compile input unused"
+}
