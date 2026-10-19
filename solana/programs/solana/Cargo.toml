@@ -39,7 +39,7 @@ solana-fee = { version = "=4.3.2", features = ["agave-unstable-api"] }
 solana-runtime-transaction = { version = "=4.3.2", features = ["agave-unstable-api"] }
 solana-message = { version = "=4.6.0", features = ["wincode"] }
 # Enable the real cached precompiles; a parser-only test cannot qualify consent.
-litesvm = { version = "=0.18.0", features = ["precompiles"] }
+litesvm = { version = "=0.18.0", features = ["precompiles", "persistence-internal"] }
 # Genuine System-created on-curve accounts exercise the caller authentication boundary.
 solana-system-interface = { version = "=3.3.0", features = ["wincode"] }
 # A deliberately broken mine in a separate SVM bank tests token-side defenses.
