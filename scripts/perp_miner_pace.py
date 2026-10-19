@@ -6,8 +6,10 @@
 The local-chain script of ticket 47 uses this to pace a miner: short epochs need a computation that takes a
 stated share of the work window, whatever the machine. The real program is run with the same arguments and
 every line it prints is passed on unchanged, but its `result` line, and what follows it, only once the
-stated number of seconds have passed since this program was started. The pace file is read at that moment,
-so the script can change the pace of a later epoch during a run:
+stated number of seconds have passed since this program was started; the `result` line then gives those
+seconds as its `compute_seconds`, the computing time a slower machine would report and the miner measures its
+speed by. The pace file is read at that moment, so the script can change the pace of a later epoch during a
+run:
 
     {"seconds": 24, "epochs": {"3": 34}}
 
@@ -26,12 +28,15 @@ def main(real, pace_file, *arguments):
     epoch = arguments[arguments.index('--epoch') + 1]
     process = subprocess.Popen([real, *arguments], stdout=subprocess.PIPE, text=True)
     for line in process.stdout:
-        if json.loads(line).get('step') == 'result':
+        step = json.loads(line)
+        if step.get('step') == 'result':
             with open(pace_file + '.log', 'a') as log:
                 log.write(json.dumps(dict(epoch=int(epoch), printed_at=time.time(), line=line)) + '\n')
             with open(pace_file) as file:
                 pace = json.load(file)
             time.sleep(max(0.0, began + pace['epochs'].get(epoch, pace['seconds']) - time.time()))
+            step['compute_seconds'] = max(step['compute_seconds'], time.time() - began)
+            line = json.dumps(step, separators=(',', ':')) + '\n'
         sys.stdout.write(line)
         sys.stdout.flush()
     return process.wait()
