@@ -51,6 +51,7 @@ def run(config_path):
             assert chain.call(token, 'AIRDROP_CEILING()', returns=['uint256'])[0] == config['airdrop_ceiling']
             assert chain.call(token, 'creator()', returns=['address'])[0].lower() == mine.lower()
             cycles = []
+            transaction_records = [{'action': 'deploy', 'cycle': None, 'epoch': None, 'receipt': deployed}]
             for cycle in range(2):
                 for _ in range(4):
                     number = chain.latest_epoch(mine)
@@ -58,7 +59,9 @@ def run(config_path):
                         epoch = chain.epoch(mine, number)
                         if int(chain.block()['timestamp'], 16) < epoch['commit_deadline']:
                             break
-                    chain.advance(mine)
+                    advanced = chain.advance(mine)
+                    transaction_records.append({'action': 'advance', 'cycle': cycle,
+                        'latest_epoch_before': number, 'receipt': advanced})
                 else:
                     raise RuntimeError('No live seeded epoch after bounded advance steps')
                 epoch = chain.epoch(mine, number)
@@ -120,10 +123,20 @@ def run(config_path):
                 cycles.append({'epoch': number, 'resume': resumed, 'reward': str(reward),
                     'commitment': result['commitment'], 'prime': prime, 'proof': proof,
                     'commit_receipt': committed, 'proof_receipt': verified, 'collect_receipt': collected})
+                transaction_records.extend([
+                    {'action': 'commit', 'cycle': cycle, 'epoch': number, 'receipt': committed},
+                    {'action': 'prove', 'cycle': cycle, 'epoch': number, 'receipt': verified},
+                    {'action': 'collect', 'cycle': cycle, 'epoch': number, 'receipt': collected},
+                ])
+            total_supply = str(chain.call(token, 'totalSupply()', returns=['uint256'])[0])
+            # Capture raw calldata/fee fields only after all existing timed work and reads.
+            # A missing transaction stays None; it is not a zero-cost transaction.
+            for record in transaction_records:
+                record['transaction'] = chain.transaction(record['receipt']['transactionHash'])
             return {'configuration': config['deployment_identity'], 'mode': config['mode'],
                 'chain_id': config['chain_id'], 'name': config['name'], 'symbol': config['symbol'],
                 'mine': mine, 'token': token, 'deployment_receipt': deployed, 'cycles': cycles,
-                'total_supply': str(chain.call(token, 'totalSupply()', returns=['uint256'])[0])}
+                'total_supply': total_supply, 'transaction_records': transaction_records}
 
 
 def main():

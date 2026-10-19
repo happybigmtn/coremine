@@ -96,3 +96,49 @@ supply shortcut is proposed. Both original affected Standards and funds reviews
 are required; later compile/runtime/DATA qualification remains open. Preserve all
 original failures and the specific123/238/SERVER/211, continuous/live-RPC/window,
 native experiment and public-operation holds. Root alone owns Main/remotes.
+
+## Additive local-demo capture proposal (unrun)
+
+The source-only successor to `f271ecaf757358441fcf40a2ffafd547880a8789`
+changes only `coremine/local_demo.py` and this note. The original proposal and
+failed focused/affected results remain historical evidence; this capture change
+does not resolve the failed ManyItems observation criterion or establish savings.
+
+Existing result fields and their receipt objects remain intact. The new
+`transaction_records` list records successful deployment (including constructor
+token setup), every returned `advance()` receipt, commitment, proof and collection
+in submission order. `cycle` is zero-based; deployment has no cycle or epoch.
+An advance records `latest_epoch_before`, the existing observation before that
+call, rather than guessing which epoch it started or seeded. Other cycle actions
+record the known proof epoch. No additional epoch reads, sends, time warps or
+proof/miner actions are inserted. After both cycles and the existing final supply
+read, the existing transaction reader fetches each raw transaction by its receipt
+hash. This exposes actual calldata and available fee fields alongside the actual
+receipt's gas/price fields, without fabricated prices or fee defaults. A missing
+raw transaction is retained as JSON null and is incomplete capture, not zero cost.
+
+The existing native-journey consumer reads named result fields, not an exact key
+set; the change is additive. Neither it nor the demo has been executed in this
+source-only phase. Future equivalent-workload validation must check chronological
+advance/setup/commit/prove/collect coverage, exact raw hashes/calldata and available
+receipt fee fields, unchanged original rewards/receipts/assertions, and both named
+configurations. The existing entry points are:
+
+```
+python -m coremine.local_demo configurations/prrp-local.json --out <capture>/prrp.json
+python -m coremine.local_demo configurations/copper-local.json --out <capture>/copper.json
+```
+
+These commands are deferred, not authorized or run by this note. Run the same
+reviewed capture delta on isolated baseline and candidate histories with the exact
+same inputs/settings/action timing when an eligible comparison is scheduled.
+The retained old journey JSON remains partial; new fields cannot reconstruct its
+discarded advance receipts. `LocalChain.send` still raises on a failed receipt
+without returning it, and the demo aborts without writing a result on failure.
+Persisting genuine failed-attempt/recovery cost records therefore remains a
+separate explicit dependency outside this two-path lease. Complete comparison
+also still needs actual deployment/runtime bytes, fixed equivalent seed/proof
+inputs and full failure/recovery coverage; this successful-action capture alone
+does not supply them. No baseline/candidate run, compiler, test, proof, RPC or
+network operation occurred in this phase. Both affected independent source
+reviews and separately eligible validation remain required.
