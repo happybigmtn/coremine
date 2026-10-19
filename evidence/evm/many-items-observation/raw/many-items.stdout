@@ -1,0 +1,26 @@
+Compiling 34 files with Solc 0.8.30
+Solc 0.8.30 finished in 9.23s
+Compiler run successful!
+
+Ran 18 tests for test/mining/PrrpMineManyItems.t.sol:PrrpMineManyItemsTest
+[PASS] testACallAtTheLargestNumberOfItemsNeverFailsOnceItCanReportThemWhateverOneItemUses() (gas: 398308495)
+[PASS] testACallWhoseEveryItemIsRefusedSentWhenAStartIsDueStillStartsTheEpoch() (gas: 43834168)
+[PASS] testACallWithMoreItemsThanTheLimitIsRefusedAsAWhole() (gas: 2496577)
+[PASS] testACallWithNoItemAdvancesAndDoesNothingElse() (gas: 262908)
+[PASS] testACollectionThatCannotBePaidIsSkippedForTheReasonASingleCollectionIsRefusedFor() (gas: 51238939)
+[PASS] testAFailingProofAtTheFirstAMiddleAndTheLastPlaceLeavesEveryOtherProofVerified() (gas: 48931648)
+[PASS] testAProofOfTheWrongSizeIsSkippedBeforeItIsStarted() (gas: 45097356)
+[PASS] testAProofStartedWithTooLittleGasRunsOutIsRecordedAndUndoesNoEarlierProof() (gas: 149243642)
+[PASS] testAnItemIsNotStartedWhenTheLeastGasIsLeftButCouldNotBeHandedOn() (gas: 46968820)
+[PASS] testAnItemThatRunsOutOfGasIsRecordedAndUndoesNoOtherItemAtAnyPlaceAndAnyGas() (gas: 183819517)
+[PASS] testAnOpenTipSentInsideProveManyIsStoredForAndPaidToTheSenderOfTheTransaction() (gas: 50446279)
+[PASS] testEachRefusedProofIsSkippedForTheReasonASingleProofIsRefusedFor() (gas: 45475903)
+[PASS] testInAFinalEpochAnItemForARecipientWithNoProofOrOnlyARefusedProofIsSkipped() (gas: 50738365)
+[PASS] testNeitherEntryPointIsFailedByAnAdvanceThatCannotReadTheStartingBlocksHash() (gas: 5997221)
+[PASS] testReportingAProofOfAnySizeCostsLessThanTheReserveKeptForIt() (gas: 12567322)
+[PASS] testTheInnerEntryPointsRefuseAnyCallerButTheMineItself() (gas: 45259722)
+[PASS] testWhenACreationFailsForOneItemThatItemIsUndoneAloneWithBothCreationsAndTheMark() (gas: 52128853)
+[PASS] testWhenTheFirstCreationOfAnItemFailsTheItemIsUndoneAndTheOthersStand() (gas: 51354387)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 820.43ms (3.09s CPU time)
+
+Ran 1 test suite in 822.91ms (820.43ms CPU time): 18 tests passed, 0 failed, 0 skipped (18 total tests)
