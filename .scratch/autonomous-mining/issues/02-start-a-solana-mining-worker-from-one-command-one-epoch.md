@@ -4,10 +4,26 @@
 
 **Blocked by:** 01 (Fix the open low-severity review findings)
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Size:** M
 
 - [x] On the simulator, the command takes a fresh state root from cold start to a collected epoch
 - [x] Each preflight failure refuses before any transaction with a distinct JSON reason
 - [x] Status is printed as one JSON document
+
+**Resolution (2026-10-19):** `solana/client/worker.ts start --config` landed with mandatory preflight (genesis, deployment admission, signer possession, balance and fee cap) and distinct JSON refusals, and mines one epoch from a fresh state root to collection. Merged to main as a6a55f0. Reruns on main: `npm run check` exits 0, `npm test` 71/71, `cargo test --test native_client native_worker_` 2/2 (classic and Token-2022), full `native_client` suite 43/43.
+
+**Follow-ups:**
+- Deployment admission (readNativeDeploymentV1) needs the primary and both boundary snapshots to report the same finalized slot. On a live cluster the slot moves between those sequential reads, so they will often disagree. The worker retries, but ticket 06 (real validator) may need admission to agree on a common minContextSlot, or to compare account bytes at one slot, instead of requiring identical context slots.
+- Each tick still re-reads every pinned program executable (about 1.6 MB of program accounts) on three endpoints. Pinning the program accounts once per run, and re-checking only mutable state per transaction, would cut RPC volume a lot on public endpoints.
+- The EPOCH_TRANSACTIONS = 101 balance bound in worker.ts is the measured direct journey (start, seed, commit, 96 proof-phase submissions, collect, atomic cleanup). Retries after stale epoch prefixes cost extra fees beyond it. A cumulative spend cap is ticket 04's budget-left work.
+- tests/native_worker_svm.ts repeats about 20 lines of trusted executable-pin derivation from native_client_svm.ts's trustedAdmissionFixture. A shared test helper would remove the duplication.
+- Tickets 03 and 04 build on this: the per-epoch directory is journeys/0001 (sequence-numbered), and no worker state file or stop flag exists yet. SIGTERM handling and the miner process lease are also not done.
+- Many docs still label sections 'SOURCE ONLY / UNRUN' (from the retired Codex process) even where tests now run. Ticket 08's doc rewrite should reconcile them.
+- Test reruns in /home/r/Projects/coremine-worktrees/am-02-2026-10-19/solana all pass. `npm run check` exits 0. `npm test` passes 71/71, including the 3 new worker.test.ts tests. `cargo test --test native_client native_worker_` passes 2/2 (classic and Token-2022) in 203s. The full native_client suite passes 43/43 in 280s.
+- Spec axis: all three acceptance criteria are met and tested. (1) native_worker_svm.ts runs the real `worker.ts start --config` as a separate process over two local HTTP RPC URLs. It goes from a fresh state root to `status:collected`/`state:closed` and checks the recipient's token balance, the mint supply and the currency's minedTotal against the epoch budget. It also checks the journal actions (one commit, begin, admit, collect, close-direct-v1, and 89 advances) and that exactly 102 transactions were committed. (2) The chain-side refusals rpc_genesis_disagrees, genesis_mismatch, deployment_not_admitted, fee_cap_exceeded and insufficient_funds each assert exit 2, the distinct reason, no added sendTransaction or simulateTransaction calls, and no state root created. The local refusals are in worker.test.ts: invalid_arguments, invalid_config, keypair_permissions, invalid_keypair, signer_not_possessed, miner_unavailable, state_root_unsafe, invalid_deployment_manifest and rpc_unavailable. (3) Both test files assert one JSON document on stdout.
+- Safety: no public-chain signing or broadcast, and no committed secrets (the test keypairs are generated at runtime). Preflight only compiles an unsigned message for getFeeForMessage. Deployment admission is mandatory in the worker, and NativeMiningClient.tickLocked re-admits on every tick, so reusing the opened client in openNativeMiningV1 does not skip admission. Each tick also takes its own journey lock, so releasing the selection lock before ticking is safe.
+- solana/client/worker.ts start(): a journal `paused` state (set externally by journey-control pause) is reported as `status:"expired"`, `reason:"epoch_paused"`, with the detail "the selected epoch ended before its claim was collected". A paused journey can be resumed, so this status is misleading. It should get its own status (for example `paused`) when status, stop and resume are built.
+- worker.ts EPOCH_TRANSACTIONS = 101n is hard-coded from the current proof layout (89 verifier steps, 5 uploads). If the verifier step count, the cleanup mode, aggregation or paid tips change, the up-front balance check undercounts. The per-transaction budget guard still applies, so this only weakens the early refusal. Consider deriving it, or adding a test that ties it to the measured journey (the Rust test asserts 102 total, which partly covers this).
+- worker.ts chainPreflight wraps every admitNativeDeploymentV1 error as `deployment_not_admitted`, including transient RPC or minContextSlot failures. An endpoint outage during admission is then reported as a pin mismatch, not `rpc_unavailable`. The check is safe in direction but its diagnosis can be wrong.
