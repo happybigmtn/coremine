@@ -1,0 +1,383 @@
+{
+  "scope": "Finite direct cleanup cost/correctness result; original failedgate preserved; no live/generalbatch acceptance",
+  "baseline": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "original_source": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "tested_source": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "source": [
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 54929,
+      "sha256": "2b025bee719dbda0bfb0d562a0287ca46a6b8aec7bd7075e6b02851c65126d83"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 36567,
+      "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+    },
+    {
+      "path": "docs/native-direct-cleanup-source-proposal.md",
+      "bytes": 4879,
+      "sha256": "bf6498eac89379a21a92443db4cbd184f3fb7f2122e34471b949f5a0891e4586"
+    }
+  ],
+  "required_unchanged_inputs": [
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 8332,
+      "sha256": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    {
+      "path": "evidence/solana/native-aggregate-client/binaries.json",
+      "bytes": 4199,
+      "sha256": "ac57227269a450d91a39189b15e53c793b06b7d383362b39ebef579632cc7460"
+    },
+    {
+      "path": "evidence/solana/native-aggregate-client/C-python-unchanged.json",
+      "bytes": 12099,
+      "sha256": "65384ce0a809d91a958fad315532ad55c0c3c959a3231038a058d02adbe1efd4"
+    }
+  ],
+  "all_tracked_source_before_after_exact": true,
+  "cached_admitted_artifacts": "corrective01/{admitted.sha256,input-admission.stdout,input-after.stdout,binaries-and-interfaces-before.sha256}.gz where present; preserved exact filenames in artifact list",
+  "source_changed_during_run": false,
+  "results": {
+    "path": "evidence/solana/native-direct-cleanup/resources.json",
+    "bytes": 9058,
+    "sha256": "a4aa590cb93264ea5a39bdc5c4bbff1e7817da37af10c5bb5fbffc57fe24c608"
+  },
+  "raw_artifacts": [
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/admitted.sha256.gz",
+      "bytes": 398,
+      "sha256": "8d19ccd6a96469fde2f953fac14a20efbd5e523dfd918b1b7265f7b7465e6e22",
+      "uncompressed_bytes": 675,
+      "uncompressed_sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/binaries-and-interfaces-before.sha256.gz",
+      "bytes": 398,
+      "sha256": "8d19ccd6a96469fde2f953fac14a20efbd5e523dfd918b1b7265f7b7465e6e22",
+      "uncompressed_bytes": 675,
+      "uncompressed_sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-four.meta",
+      "bytes": 31,
+      "sha256": "617863c6cf8483b0c2ea6187263c2d73233884f85e85749fc39fa2b291557526",
+      "uncompressed_bytes": 31,
+      "uncompressed_sha256": "617863c6cf8483b0c2ea6187263c2d73233884f85e85749fc39fa2b291557526"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-four.stderr",
+      "bytes": 16058,
+      "sha256": "15ce1e4485df4927ff5269a2c717dd7684033f14d56f4cbba177fdc0f57ae7fe",
+      "uncompressed_bytes": 16058,
+      "uncompressed_sha256": "15ce1e4485df4927ff5269a2c717dd7684033f14d56f4cbba177fdc0f57ae7fe"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-four.stdout.gz",
+      "bytes": 10123,
+      "sha256": "e6b42a17910666fdf6a5b42ac29b582af535b184a108fccb6ec057b4f0e4e649",
+      "uncompressed_bytes": 290697,
+      "uncompressed_sha256": "3fa6100781cd547eaee2f5d4fdfaeab9cc9edf648d5b938a3f3dde22e3f6173b"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-strict.meta",
+      "bytes": 29,
+      "sha256": "d05034b0bc9cbe89d2a995b7d09a7d3ce10aba07dcf6c256e6dcbc2d07c2d6e3",
+      "uncompressed_bytes": 29,
+      "uncompressed_sha256": "d05034b0bc9cbe89d2a995b7d09a7d3ce10aba07dcf6c256e6dcbc2d07c2d6e3"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-strict.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/cleanup-strict.stdout.gz",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failed-checkpoint-2oRW275HrQ9t3jK7y3kypgcRqSwVdLjY5wMNnmipRpEB.json",
+      "bytes": 3907,
+      "sha256": "170f6b6b2f0a1119bc4c38b85f52af0919a4e192dcc09348ed3a8343b06c3fb6",
+      "uncompressed_bytes": 3907,
+      "uncompressed_sha256": "170f6b6b2f0a1119bc4c38b85f52af0919a4e192dcc09348ed3a8343b06c3fb6"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failed-checkpoint-7WxgWEwzmLvaH46pmJNoZEjZFSxUYSj676NWewKvfnib.json",
+      "bytes": 3907,
+      "sha256": "e6e9f168fc1a2a5b5f9f05ddc5e0f3c95fa7819afe3a724b01f2bf4d07a3aa56",
+      "uncompressed_bytes": 3907,
+      "uncompressed_sha256": "e6e9f168fc1a2a5b5f9f05ddc5e0f3c95fa7819afe3a724b01f2bf4d07a3aa56"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failed-checkpoint-7ghCB3nQEMR76jvcYGBVsp8hMg9YEBUBoSDbNyPzdgbz.json",
+      "bytes": 3907,
+      "sha256": "6d779777415a833295ce03f6e30ab9d0cfdc29f4fd1258b95c3ec90e2882b4df",
+      "uncompressed_bytes": 3907,
+      "uncompressed_sha256": "6d779777415a833295ce03f6e30ab9d0cfdc29f4fd1258b95c3ec90e2882b4df"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failed-checkpoint-GA4oDRN6MR19kFirjhmCp8nH84Vr6p9h7V2rkECpuJht.json",
+      "bytes": 3906,
+      "sha256": "24bc26a642fe7c9d27c83a40f2f5cfc0aeae0a9531faf04fce3e301fe8a7027f",
+      "uncompressed_bytes": 3906,
+      "uncompressed_sha256": "24bc26a642fe7c9d27c83a40f2f5cfc0aeae0a9531faf04fce3e301fe8a7027f"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failure-handoff.md",
+      "bytes": 2871,
+      "sha256": "223e3ba150505d2eae48ed8829ed12a25abcba8ca1a5c8936dadb51b627d8d5e",
+      "uncompressed_bytes": 2871,
+      "uncompressed_sha256": "223e3ba150505d2eae48ed8829ed12a25abcba8ca1a5c8936dadb51b627d8d5e"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failure-manifest.json",
+      "bytes": 5597,
+      "sha256": "a7aac01d86f983529d883c870b6f4d49201d5ebacf26ba1426c11e8df9eb5ff6",
+      "uncompressed_bytes": 5597,
+      "uncompressed_sha256": "a7aac01d86f983529d883c870b6f4d49201d5ebacf26ba1426c11e8df9eb5ff6"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/failure-resources.json",
+      "bytes": 7991,
+      "sha256": "31162a6263ce2da68b04f26df13dd8d47abc86f318939c7ef4a19fe762003ada",
+      "uncompressed_bytes": 7991,
+      "uncompressed_sha256": "31162a6263ce2da68b04f26df13dd8d47abc86f318939c7ef4a19fe762003ada"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/input-admission.stdout.gz",
+      "bytes": 129,
+      "sha256": "ad67e825c63c8305352527ad41ce3bb630fadcb83f02950ddef9b26e861f87a0",
+      "uncompressed_bytes": 241,
+      "uncompressed_sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/input-after.stdout.gz",
+      "bytes": 129,
+      "sha256": "ad67e825c63c8305352527ad41ce3bb630fadcb83f02950ddef9b26e861f87a0",
+      "uncompressed_bytes": 241,
+      "uncompressed_sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/phase.exit",
+      "bytes": 9,
+      "sha256": "df60fadbec9389fc36cf26ce8b7ff9d610cb8f110e6a0860bd0b2294a2be032d",
+      "uncompressed_bytes": 9,
+      "uncompressed_sha256": "df60fadbec9389fc36cf26ce8b7ff9d610cb8f110e6a0860bd0b2294a2be032d"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/source-after.sha256.gz",
+      "bytes": 65970,
+      "sha256": "cfc470e6f52f704d8cf78f69bb729633539e1f45adbb312eb3b4b1b54a2fe9ad",
+      "uncompressed_bytes": 224018,
+      "uncompressed_sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/source-before.sha256.gz",
+      "bytes": 65970,
+      "sha256": "cfc470e6f52f704d8cf78f69bb729633539e1f45adbb312eb3b4b1b54a2fe9ad",
+      "uncompressed_bytes": 224018,
+      "uncompressed_sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/validate.sh",
+      "bytes": 2914,
+      "sha256": "5ab0fc12e6aee0e9045e07107b34d5d2d2e0a8bb8d78dc68ccb07692f5be9499",
+      "uncompressed_bytes": 2914,
+      "uncompressed_sha256": "5ab0fc12e6aee0e9045e07107b34d5d2d2e0a8bb8d78dc68ccb07692f5be9499"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/original192/versions.stdout.gz",
+      "bytes": 125,
+      "sha256": "1c1fdc5d0714fed335649d0467e12abe4ddc57908858f5086655fce069970acd",
+      "uncompressed_bytes": 153,
+      "uncompressed_sha256": "d2dfdf3d870087751febcfb5e6d3e4f2b82aec60d72af9d8eab363d4f004dcf4"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/admitted.sha256.gz",
+      "bytes": 398,
+      "sha256": "8d19ccd6a96469fde2f953fac14a20efbd5e523dfd918b1b7265f7b7465e6e22",
+      "uncompressed_bytes": 675,
+      "uncompressed_sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/binaries-and-interfaces-before.sha256.gz",
+      "bytes": 398,
+      "sha256": "8d19ccd6a96469fde2f953fac14a20efbd5e523dfd918b1b7265f7b7465e6e22",
+      "uncompressed_bytes": 675,
+      "uncompressed_sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-four.meta",
+      "bytes": 29,
+      "sha256": "ee8fac95f0f1eaebb26559c8bef6e5b0750667b05c7663e8d97f21d3dcff08a2",
+      "uncompressed_bytes": 29,
+      "uncompressed_sha256": "ee8fac95f0f1eaebb26559c8bef6e5b0750667b05c7663e8d97f21d3dcff08a2"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-four.stderr",
+      "bytes": 12004,
+      "sha256": "577f4c72be8c7436474ca807619eb6f7b77af938091443dd8d35c3886da6b2a1",
+      "uncompressed_bytes": 12004,
+      "uncompressed_sha256": "577f4c72be8c7436474ca807619eb6f7b77af938091443dd8d35c3886da6b2a1"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-four.stdout.gz",
+      "bytes": 10802,
+      "sha256": "4bc1ffc2fc7aaf1ed2a00c6d39309379ede1d108349b566a721494c6f6306d1e",
+      "uncompressed_bytes": 298080,
+      "uncompressed_sha256": "cb5af0644d657ac68a7bd56b27e0f00b09230a1b1eeff4af106164f71178c016"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-strict.meta",
+      "bytes": 29,
+      "sha256": "06f1a59f68d979927737e29cd8d039ff4ec31133e0175e3211147bc7b0785648",
+      "uncompressed_bytes": 29,
+      "uncompressed_sha256": "06f1a59f68d979927737e29cd8d039ff4ec31133e0175e3211147bc7b0785648"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-strict.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/corrective01-strict.stdout.gz",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/input-admission.stdout.gz",
+      "bytes": 129,
+      "sha256": "ad67e825c63c8305352527ad41ce3bb630fadcb83f02950ddef9b26e861f87a0",
+      "uncompressed_bytes": 241,
+      "uncompressed_sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/input-after.stdout.gz",
+      "bytes": 129,
+      "sha256": "ad67e825c63c8305352527ad41ce3bb630fadcb83f02950ddef9b26e861f87a0",
+      "uncompressed_bytes": 241,
+      "uncompressed_sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/phase.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "uncompressed_bytes": 7,
+      "uncompressed_sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/source-after.sha256.gz",
+      "bytes": 65970,
+      "sha256": "5c8a9bad271bbb75b49919f9f30112856ac83cd641d4c229307c1efc1159706f",
+      "uncompressed_bytes": 224018,
+      "uncompressed_sha256": "f0096c35800e7600b46a58318f273fe213becf353771016f4f2c439dd15404ca"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/source-before.sha256.gz",
+      "bytes": 65970,
+      "sha256": "5c8a9bad271bbb75b49919f9f30112856ac83cd641d4c229307c1efc1159706f",
+      "uncompressed_bytes": 224018,
+      "uncompressed_sha256": "f0096c35800e7600b46a58318f273fe213becf353771016f4f2c439dd15404ca"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/validate.sh",
+      "bytes": 2937,
+      "sha256": "b2cdc2251bef28347e8f077064b3758e58196bccc065b4baf886d49165d573af",
+      "uncompressed_bytes": 2937,
+      "uncompressed_sha256": "b2cdc2251bef28347e8f077064b3758e58196bccc065b4baf886d49165d573af"
+    },
+    {
+      "path": "evidence/solana/native-direct-cleanup/corrective01/versions.stdout.gz",
+      "bytes": 125,
+      "sha256": "1c1fdc5d0714fed335649d0467e12abe4ddc57908858f5086655fce069970acd",
+      "uncompressed_bytes": 153,
+      "uncompressed_sha256": "d2dfdf3d870087751febcfb5e6d3e4f2b82aec60d72af9d8eab363d4f004dcf4"
+    }
+  ],
+  "charged_active_seconds": 20.327,
+  "active_bound_seconds": 600,
+  "remaining_seconds": 579.673,
+  "reviews_required": "Original affected DATA votes; existing Source and literal-correction votes retained independently",
+  "new_program_compilation": false,
+  "new_full_suite": false,
+  "outcome": {
+    "path": "evidence/solana/native-direct-cleanup/outcome.md",
+    "bytes": 5448,
+    "sha256": "a2c943e23aed3bccef457e3702abe9f7dd92a4751a47ecb754cea71cf29c0dba"
+  }
+}

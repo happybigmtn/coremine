@@ -1,0 +1,304 @@
+{
+  "tested_source": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "baseline_source": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "local_tests": {
+    "pass": 4,
+    "fail": 0,
+    "test_seconds": 8.42,
+    "wrapper_seconds": 8.852,
+    "strict_seconds": 0.452
+  },
+  "successful_sends": 412,
+  "successful_fees_lamports": 2060000,
+  "journeys": [
+    {
+      "payer": "HZFf9FDz3q8Ndjf9ymgj7nYAD994NpUnd4kXciTZr8Hf",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "mode": "fallback",
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "total_CU": 85952464,
+      "max_CU": 1183359,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "CU": 28222,
+        "max_packet_bytes": 510,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102,
+          103,
+          104
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28930600,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13731240,
+      "peak_net_allocated_at_send_boundary_lamports": 28930600
+    },
+    {
+      "payer": "6sRMKfR8xjwjnfkMXFY8qKSUX9eenvhoeHPyaqm7vzXS",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mode": "atomic",
+      "transactions": 102,
+      "fees_lamports": 510000,
+      "total_CU": 86718239,
+      "max_CU": 1183611,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 1,
+        "fees_lamports": 5000,
+        "CU": 19691,
+        "max_packet_bytes": 531,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28956000,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13756640,
+      "peak_net_allocated_at_send_boundary_lamports": 28956000
+    },
+    {
+      "payer": "9szti5TxtbjuUCHNWtBeHrvc1L6MEGF9qMNe6Ct9TxwV",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mode": "fallback",
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "total_CU": 86539765,
+      "max_CU": 1183410,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "CU": 28222,
+        "max_packet_bytes": 510,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102,
+          103,
+          104
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28956000,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13756640,
+      "peak_net_allocated_at_send_boundary_lamports": 28956000
+    },
+    {
+      "payer": "FLX3uUQWpAyWrtEiqEqEosRsqrQScwcpEKQfVkNqEvep",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "mode": "atomic",
+      "transactions": 102,
+      "fees_lamports": 510000,
+      "total_CU": 85960333,
+      "max_CU": 1183203,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 1,
+        "fees_lamports": 5000,
+        "CU": 19691,
+        "max_packet_bytes": 531,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28930600,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13731240,
+      "peak_net_allocated_at_send_boundary_lamports": 28930600
+    }
+  ],
+  "retained_direct_baseline": [
+    {
+      "payer": "BQGmMNYC6aAGbFZSS9YACj1sfi61TYSWT29u5EgXSuEn",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mode": "retained-independent",
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "total_CU": 86180444,
+      "max_CU": 1183559,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "CU": 20291,
+        "max_packet_bytes": 409,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102,
+          103,
+          104
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28956000,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13756640,
+      "peak_net_allocated_at_send_boundary_lamports": 28956000
+    },
+    {
+      "payer": "A1f57zB6WqP8i3bjyc5USxdphqmBvvUighjwN9qt6mxK",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "mode": "retained-independent",
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "total_CU": 86739781,
+      "max_CU": 1242692,
+      "max_packet_bytes": 836,
+      "setup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "net_rent_lamports": 8178800
+      },
+      "cleanup": {
+        "sends": 3,
+        "fees_lamports": 15000,
+        "CU": 20291,
+        "max_packet_bytes": 409,
+        "refunded_lamports": 15199360,
+        "raw_indices": [
+          102,
+          103,
+          104
+        ]
+      },
+      "all_payer_equations": true,
+      "rent_created_lamports": 28930600,
+      "rent_returned_lamports": 15199360,
+      "remaining_allocated_lamports": 13731240,
+      "peak_net_allocated_at_send_boundary_lamports": 28930600
+    }
+  ],
+  "wrong_refund_owned_clone_failures": [
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    },
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    },
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    },
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    }
+  ],
+  "clone_failure_fees_lamports": 20000,
+  "initial_failed_gate": {
+    "source": "192eef718ea84d9f3b5d483005a5018d63c33763",
+    "pass": 0,
+    "fail": 4,
+    "successful_partial_sends": 404,
+    "successful_partial_fees_lamports": 2020000,
+    "cleanup_reached": false
+  },
+  "budget": {
+    "bound_seconds": 600,
+    "actual_stage_seconds": 18.327,
+    "conservative_metadata_allowance_seconds": 2.0,
+    "charged_active_seconds": 20.327,
+    "remaining_active_seconds": 579.673
+  },
+  "CU_erratum": "Initial parent progress message said29222 for current fallback cleanup; exact raw sum is28222. Original message retained; no rerun.",
+  "unchanged_C_python": {
+    "path_count": 72,
+    "sha256_exact": true,
+    "prior_methods": 493,
+    "prior_pass": 491,
+    "explicit_skips": 2,
+    "new_suite_run": false
+  },
+  "limits": [
+    "Controlled local immediate finality/clock; no live14s or fee quotation",
+    "Complete local one-claim fixture includes3setup sends; ongoing/full operational epoch and epoch-account closure unmeasured",
+    "Default independent route remains unchanged; optimization explicitly opt-in directzero only",
+    "Fallback current28222CU includes a laterwarp/dueepoch seedfix; compare cleanup fee/refund, not unqualified totalCU improvements",
+    "Recipient/domain/hints vary between banks; same1000-squaring publictestmodulus/fullRSA64MR workload, not identical proofbytes",
+    "Transaction signatures not logged individually; one payer signature per direct wire follows inspected Source and5000localbasefees, not separate wire-enumeration telemetry",
+    "Loaded bytes not persistent allocation; no measured persistent byte/within-transaction peak-capital claim",
+    "Atomic rollback is not independent batch-item isolation",
+    "Failed clone probe costs20k separate from successful banks; original failed gate costs separate; no amortization over real users",
+    "No SBF rebuild/syscall/fullPython/fullsuite/continuous/network/public operations"
+  ]
+}

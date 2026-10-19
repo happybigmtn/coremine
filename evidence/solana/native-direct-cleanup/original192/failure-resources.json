@@ -1,0 +1,259 @@
+{
+  "source": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "source_correction": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "result": "strict PASS; runtime0PASS4FAIL, fixture invalid sysvar before cleanup",
+  "stages_seconds": 9.023,
+  "charged_active_seconds": 10.023,
+  "metadata_allowance_seconds": 1.0,
+  "active_bound_seconds": 600,
+  "remaining_active_seconds": 589.977,
+  "successful_sends": 404,
+  "fees_lamports": 2020000,
+  "journeys": [
+    {
+      "payer": "7ghCB3nQEMR76jvcYGBVsp8hMg9YEBUBoSDbNyPzdgbz",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "cleanup_mode": "fallback",
+      "successful_transactions": 101,
+      "fees_lamports": 505000,
+      "last_transaction_index": 101,
+      "last_instruction_count": 4,
+      "max_cu": 1183280,
+      "max_packet_bytes": 836,
+      "all_payer_equations": true,
+      "collected_action_count": 1,
+      "proof_step_actions": 89,
+      "cleanup_actions": [],
+      "pending": null,
+      "checkpoint": "failed-checkpoint-7ghCB3nQEMR76jvcYGBVsp8hMg9YEBUBoSDbNyPzdgbz.json",
+      "last_account_deltas": [
+        {
+          "address": "5ur5Bn6XiDhd8uw1Mpy8sqeJ2VLFKcY4h7FFkqrn87XG",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "A3UUTnNG8RxftC4YWSn8bLtkXyfRhVCbTpbGYjdVfJka",
+          "after": 1503680,
+          "before": 1503680
+        },
+        {
+          "address": "APUtqUZGiAxRbGsQG7xgqEx5ibJBcZAxfCGeamAci3Q6",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "AWRG1tCzB86HLoYBy1AWEwHB7rCRbc7UT2hQWcCdNP5A",
+          "after": 2032000,
+          "before": 0
+        },
+        {
+          "address": "EefVSZu9zDEnRBw2CTYH4k8CbUe8BAcYy7yC4g2EtFzU",
+          "after": 3738880,
+          "before": 3738880
+        },
+        {
+          "address": "EZ7KFU1QRXwpBGruoi3yzthHMpdtGuvXBh3YZ2Z3qRrD",
+          "after": 1488440,
+          "before": 0
+        },
+        {
+          "address": "HA25mrhPmdDnm7PDfhRMoRrMpa11CPev3MKMSRyiqfr3",
+          "after": 1341120,
+          "before": 1341120
+        },
+        {
+          "address": "HcMCEgabtu3NzjV62i4btAA3hjCX1PZXqCoR8rQsup24",
+          "after": 1066800,
+          "before": 1066800
+        }
+      ]
+    },
+    {
+      "payer": "GA4oDRN6MR19kFirjhmCp8nH84Vr6p9h7V2rkECpuJht",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "cleanup_mode": "atomic",
+      "successful_transactions": 101,
+      "fees_lamports": 505000,
+      "last_transaction_index": 101,
+      "last_instruction_count": 4,
+      "max_cu": 1183574,
+      "max_packet_bytes": 836,
+      "all_payer_equations": true,
+      "collected_action_count": 1,
+      "proof_step_actions": 89,
+      "cleanup_actions": [],
+      "pending": null,
+      "checkpoint": "failed-checkpoint-GA4oDRN6MR19kFirjhmCp8nH84Vr6p9h7V2rkECpuJht.json",
+      "last_account_deltas": [
+        {
+          "address": "2BXe1AcaymLw6L2DUz3PfSeiB7koGh7PDoCSvZN2mfGm",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "4SpTTvNV3LmyctC4GY2DQt89wbLSoPAqw96SVZ2wfqBx",
+          "after": 3738880,
+          "before": 3738880
+        },
+        {
+          "address": "9NfnkyniuFDubUrLKGaQ69iWNS4f5w4Qf62iMkRpyff1",
+          "after": 1066800,
+          "before": 1066800
+        },
+        {
+          "address": "BEA2VRTvnYmcCShFrhja6zcEdpau7k7gcr7RdVfPFN4N",
+          "after": 1488440,
+          "before": 0
+        },
+        {
+          "address": "BowcimdfGcVH6xFjHZQRwyZMMEFgzm37xTSuCNjmcyNH",
+          "after": 2032000,
+          "before": 0
+        },
+        {
+          "address": "EXJHTviGkKjZPKdLL3w6uG1FgP2FbCfhJNG1kXFM8DtK",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "FA1zCF4i7HfSLuURVCjyUuAhSckARZDhAjyZ243311rw",
+          "after": 1341120,
+          "before": 1341120
+        },
+        {
+          "address": "J9f2GE8eAid1jmQgEEJTmDEaeu7AD5im2Ab8Es86U1eN",
+          "after": 1503680,
+          "before": 1503680
+        }
+      ]
+    },
+    {
+      "payer": "2oRW275HrQ9t3jK7y3kypgcRqSwVdLjY5wMNnmipRpEB",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "cleanup_mode": "atomic",
+      "successful_transactions": 101,
+      "fees_lamports": 505000,
+      "last_transaction_index": 101,
+      "last_instruction_count": 4,
+      "max_cu": 1183317,
+      "max_packet_bytes": 836,
+      "all_payer_equations": true,
+      "collected_action_count": 1,
+      "proof_step_actions": 89,
+      "cleanup_actions": [],
+      "pending": null,
+      "checkpoint": "failed-checkpoint-2oRW275HrQ9t3jK7y3kypgcRqSwVdLjY5wMNnmipRpEB.json",
+      "last_account_deltas": [
+        {
+          "address": "2o5GAht9KztzxykQKimikUiExxMu4YgCw1JunDRqjjAR",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "3ZEgDfAhQUTBzbQ4wdnKNMn6tTZdpSnAe17oxP3gL3eo",
+          "after": 1503680,
+          "before": 1503680
+        },
+        {
+          "address": "585KwczqAzqChuTHoNHd88haeQstxggvV9ttqNeWzsWU",
+          "after": 1513840,
+          "before": 0
+        },
+        {
+          "address": "5ZNavAoZ4fkS9WDSnBp3qZ8j7Ge5DhoQrVyWx3z4G525",
+          "after": 1341120,
+          "before": 1341120
+        },
+        {
+          "address": "6Xzoj9adt221WU9VXqw9iLPZULkTLQLzKX84XA4EFZdn",
+          "after": 1066800,
+          "before": 1066800
+        },
+        {
+          "address": "7vNTu12yB1rN2VVC3HN34W3VawPW7rj23sSKTtHkLxPS",
+          "after": 2032000,
+          "before": 0
+        },
+        {
+          "address": "CwogYbnnhR4AnvYzPtFTAhKGQagxJrJzw9wXCNqsnfwi",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "FgxfdvRuxUGP9c54jBciwayvLFzLSrkFHXKtBuNpeK3V",
+          "after": 3738880,
+          "before": 3738880
+        }
+      ]
+    },
+    {
+      "payer": "7WxgWEwzmLvaH46pmJNoZEjZFSxUYSj676NWewKvfnib",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "cleanup_mode": "fallback",
+      "successful_transactions": 101,
+      "fees_lamports": 505000,
+      "last_transaction_index": 101,
+      "last_instruction_count": 4,
+      "max_cu": 1183299,
+      "max_packet_bytes": 836,
+      "all_payer_equations": true,
+      "collected_action_count": 1,
+      "proof_step_actions": 89,
+      "cleanup_actions": [],
+      "pending": null,
+      "checkpoint": "failed-checkpoint-7WxgWEwzmLvaH46pmJNoZEjZFSxUYSj676NWewKvfnib.json",
+      "last_account_deltas": [
+        {
+          "address": "4hNDN1AxyJyJm9vT86sp3jTsLy3G9pP5gtp72CtB4XNA",
+          "after": 1503680,
+          "before": 1503680
+        },
+        {
+          "address": "57MCgFxLhVSXKGTdmgasXZEVhLRCh29WDkoAa3R2nMW2",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "7E6MkvCXN4fVs8TkcrBdBnXzd99vCkPHzabSKjEhhVrM",
+          "after": 1341120,
+          "before": 1341120
+        },
+        {
+          "address": "8f4uDB5E7PVG69LkqmfpNq6qNzVrrjJWTuDpgpMg89Cq",
+          "after": 2032000,
+          "before": 2032000
+        },
+        {
+          "address": "9ejZnLZot4rQXbpSYunxCrGcohgKisG79xwajA5XoYT6",
+          "after": 3738880,
+          "before": 3738880
+        },
+        {
+          "address": "CWgygJSbJEmfLwez4WLQeZChu4j74ZvWnY3CBYVJjza4",
+          "after": 1513840,
+          "before": 0
+        },
+        {
+          "address": "D7Zebrrvd1o8cSaKdrLtFhJujF2v1f7n7ERZMmWR6YpV",
+          "after": 1066800,
+          "before": 1066800
+        },
+        {
+          "address": "FHRoKo3KjJ52tsE32d6uYhWMpA82GyMAQ3cZaww7A2P1",
+          "after": 2032000,
+          "before": 0
+        }
+      ]
+    }
+  ],
+  "not_executed": [
+    "wrong-refund rollback probe",
+    "atomic cleanup bundle",
+    "cleanup uncertain-reply/SIGKILL",
+    "cleanup fallback/partial restart",
+    "final token/supply/count assertions",
+    "closed restart/expired worker"
+  ],
+  "saving_measured": false
+}

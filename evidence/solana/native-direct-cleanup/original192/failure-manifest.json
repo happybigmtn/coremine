@@ -1,0 +1,122 @@
+{
+  "scope": "original192 actual strict/four-case failure DATA plus one-line canonical sysvar correction, no corrected runtime",
+  "baseline": "c1628f75c4441a84e67132c618f65b21e459c6de",
+  "tested_source": "192eef718ea84d9f3b5d483005a5018d63c33763",
+  "correction_source": "d6482af6cf33fbc2d39e2ed741f76c93864fbcfc",
+  "source_and_inputs_unchanged_during_run": true,
+  "correction_sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14",
+  "active_seconds": 10.023,
+  "remaining_seconds": 589.977,
+  "artifacts": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/admitted.sha256",
+      "bytes": 675,
+      "sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/binaries-and-interfaces-before.sha256",
+      "bytes": 675,
+      "sha256": "d07319fee0453430ac19d28a8abab74d094c16235d51aab9636e3dd1df7c59ee"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.meta",
+      "bytes": 31,
+      "sha256": "617863c6cf8483b0c2ea6187263c2d73233884f85e85749fc39fa2b291557526"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.stderr",
+      "bytes": 16058,
+      "sha256": "15ce1e4485df4927ff5269a2c717dd7684033f14d56f4cbba177fdc0f57ae7fe"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-four.stdout",
+      "bytes": 290697,
+      "sha256": "3fa6100781cd547eaee2f5d4fdfaeab9cc9edf648d5b938a3f3dde22e3f6173b"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.meta",
+      "bytes": 29,
+      "sha256": "d05034b0bc9cbe89d2a995b7d09a7d3ce10aba07dcf6c256e6dcbc2d07c2d6e3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/cleanup-strict.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-2oRW275HrQ9t3jK7y3kypgcRqSwVdLjY5wMNnmipRpEB.json",
+      "bytes": 3907,
+      "sha256": "170f6b6b2f0a1119bc4c38b85f52af0919a4e192dcc09348ed3a8343b06c3fb6"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-7WxgWEwzmLvaH46pmJNoZEjZFSxUYSj676NWewKvfnib.json",
+      "bytes": 3907,
+      "sha256": "e6e9f168fc1a2a5b5f9f05ddc5e0f3c95fa7819afe3a724b01f2bf4d07a3aa56"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-7ghCB3nQEMR76jvcYGBVsp8hMg9YEBUBoSDbNyPzdgbz.json",
+      "bytes": 3907,
+      "sha256": "6d779777415a833295ce03f6e30ab9d0cfdc29f4fd1258b95c3ec90e2882b4df"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failed-checkpoint-GA4oDRN6MR19kFirjhmCp8nH84Vr6p9h7V2rkECpuJht.json",
+      "bytes": 3906,
+      "sha256": "24bc26a642fe7c9d27c83a40f2f5cfc0aeae0a9531faf04fce3e301fe8a7027f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/failure-resources.json",
+      "bytes": 7991,
+      "sha256": "31162a6263ce2da68b04f26df13dd8d47abc86f318939c7ef4a19fe762003ada"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/input-admission.stdout",
+      "bytes": 241,
+      "sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/input-after.stdout",
+      "bytes": 241,
+      "sha256": "000e507c56081a5a001a7e6c400810ab8e3cb765dd9f9dc62712dd0754a12643"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/phase.exit",
+      "bytes": 9,
+      "sha256": "df60fadbec9389fc36cf26ce8b7ff9d610cb8f110e6a0860bd0b2294a2be032d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-after.sha256",
+      "bytes": 224018,
+      "sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/source-before.sha256",
+      "bytes": 224018,
+      "sha256": "50b02423dcf9a6369a008837f93a65f16aa6127ee752712b113ed68afa30416d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/validate.sh",
+      "bytes": 2914,
+      "sha256": "5ab0fc12e6aee0e9045e07107b34d5d2d2e0a8bb8d78dc68ccb07692f5be9499"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-direct-cleanup-validation-20261018/versions.stdout",
+      "bytes": 153,
+      "sha256": "d2dfdf3d870087751febcfb5e6d3e4f2b82aec60d72af9d8eab363d4f004dcf4"
+    }
+  ]
+}
