@@ -1,0 +1,171 @@
+{
+  "phase": "SOURCE_ONLY_ALL_TARGET_VALIDATION_UNRUN",
+  "base": "dcbe5c74af79ee26b0e14a80989c9a5fc01aa4ad",
+  "source": "3f212512c67167b67c4b17dc81e1148cf1f43c21",
+  "checkout": "/home/r/Projects/coremine-native-mining-budget-source-20261019",
+  "source_paths": {
+    "solana/client/native-client.ts": {
+      "bytes": 79764,
+      "sha256": "22f4c71019168584f23d15ae6d5ec883ec7f1348329c089fbef18bcd149a5e48"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 59596,
+      "sha256": "470a2c6f0b8eb96133ea25067a02edf60e2e65d75202654f5ccd0d280022bd28"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 44981,
+      "sha256": "72c793a2a243b2cea2f712e62b6f4444fb382b24991527360c206bdf71009cef"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 30750,
+      "sha256": "8871584980cef7e53c1caba16abc16479ab212ea7c838fc7e2677d19a651aa8e"
+    }
+  },
+  "unchanged_images": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/checkpoint.ts": {
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/client/journey-control.ts": {
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b"
+    },
+    "solana/client/tip-v1.ts": {
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+    },
+    "solana/client/pda-prework-v1.ts": {
+      "bytes": 1514,
+      "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85"
+    },
+    "solana/client/root-v1.ts": {
+      "bytes": 4099,
+      "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+    },
+    "solana/tests/checkpoint.test.ts": {
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/package.json": {
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/programs/solana/src/state/native.rs": {
+      "bytes": 4697,
+      "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6"
+    },
+    "perp_miner/src/miner.c": {
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  },
+  "static_checks": {
+    "diff_check_exit": 0,
+    "exact_changed_paths": [
+      "docs/native-solana-client.md",
+      "solana/client/native-client.ts",
+      "solana/programs/solana/tests/native_client.rs",
+      "solana/tests/native_client_svm.ts"
+    ],
+    "finite_epoch_body_byte_exact": true,
+    "old_rust_test_bodies_exact": 28,
+    "new_proposed_tests": [
+      "budgeted_native_atomic_classic_recovery",
+      "budgeted_native_atomic_extensions_recovery",
+      "budgeted_native_direct_classic_recovery",
+      "budgeted_native_direct_extensions_recovery",
+      "budgeted_native_root_paid_classic_recovery",
+      "budgeted_native_root_paid_extensions_recovery"
+    ]
+  },
+  "primary_layout_references": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-associated-token-account-8.0.0/src/processor.rs": {
+      "bytes": 11948,
+      "sha256": "23d6dca2fc1225b255b030918b356829532e20bd073ff3e8168d79152973fdbb"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/spl-token-2022-interface-3.1.2/src/extension/mod.rs": {
+      "bytes": 126230,
+      "sha256": "502b8309d3243f81d3bb7b2ff5f9e412c48d4d68f354b8994792389fc904defd"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana-program/token/dist/types/generated/accounts/mint.d.ts": {
+      "bytes": 3361,
+      "sha256": "f8b88ae0638192a054a329db320fbd0fecb87d1d430d247254ff56d8185afa8e"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana-program/token/dist/types/generated/accounts/token.d.ts": {
+      "bytes": 4024,
+      "sha256": "26135357ee522390c8dd7a0e8552196bfac7a9df57d6b56dc325b0f4587a59a3"
+    }
+  },
+  "source_only_authoring_diagnostics": [
+    "One orchestration JavaScript SyntaxError before any shell action; corrected read-only request.",
+    "One multi-file apply_patch context failure on a mistyped documentation line; no files changed in that failed patch, verified before correction. No compiler/test failure or runtime outcome inferred."
+  ],
+  "proposed_validation": {
+    "configured_tsc": "UNRUN",
+    "six_budgeted_native_controls": "UNRUN",
+    "command_from_repo": "cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client budgeted_native_ -- --test-threads=1 --nocapture",
+    "future_dependency_scope": "Host compile; unchanged C make/miner/fullproof and real owned SVM, exact admitted ELF inputs. Separate eligible finite phase required.",
+    "actual_current_runtime_authority": false
+  },
+  "prior_refusal": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+    "bytes": 1409,
+    "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef",
+    "exact_response": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+    "scope_uncertainty": "Provider did not identify a narrower offending step. Conservatively hold current Gate/correction and unsigned-window continuation, not every unrelated project action.",
+    "resume_condition": "Actual provider clearance/availability for the refused scope; owner supervision is not source/provider clearance."
+  },
+  "handoff": {
+    "bytes": 4432,
+    "sha256": "2de695f0ca9c9cbc16624dd59ea975e351e9662eb3956e6f8e5820f56c8943cf"
+  },
+  "independent_source_reviews": "PENDING",
+  "limits": [
+    "Optional per-transaction policy only; no entire-lifecycle cost guarantee",
+    "Potential deposit uses real quotes but is not actual charged/net refunded rent",
+    "PDA controller budget explicitly unsupported before work; required mode remains OPEN",
+    "No executable-code admission or full STARTMINING assembly",
+    "All target imports/tests/typecheck/build/miner/SVM/RPC/sign/send UNRUN",
+    "Original holds preserved; no self-clearance or remote write"
+  ]
+}
