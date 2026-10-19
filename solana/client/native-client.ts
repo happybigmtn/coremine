@@ -429,6 +429,9 @@ export interface NativeClientOptions {
   cleanupMode?: "independent" | "atomic-direct-v1";
   paidTip?: NativePaidTipPlanV1;
   aggregate?: NativeAggregatePlanV1;
+  /** Aborting it stops a running native miner (its whole process group) and fails that step;
+   * the journey's journals resume it later. */
+  abortSignal?: AbortSignal;
 }
 export interface NativeMiningBudgetV1 {
   maximumFeeLamports: bigint;
@@ -1719,6 +1722,7 @@ export class NativeMiningClient {
       this.options.minerExecutable,
       join(this.options.directory, "values"),
       this.lease,
+      this.options.abortSignal,
     );
     if (!state.commitment) {
       if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
