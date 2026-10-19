@@ -8,6 +8,15 @@ export type JourneyLease = (() => Promise<void>) & {
   readonly descriptor: number;
 };
 
+/** Another live process (a worker, or a miner child that outlived its killed worker) holds
+ * this journey's lease. It is released when that process exits. */
+export class JourneyLockedError extends Error {
+  constructor() {
+    super("Journey already has a live worker");
+    this.name = "JourneyLockedError";
+  }
+}
+
 export interface PendingTransaction {
   action: string;
   signature: string;
@@ -139,12 +148,12 @@ export class CheckpointFile<State extends TransactionJournal> {
           shell: false,
         });
         child.once("error", reject);
+        // flock --nonblock exits 1 when the lock is held; anything else is a failure.
         child.once("close", (code) =>
           code === 0
             ? resolve()
-            : reject(
-                new Error("Journey already has a live worker or flock failed"),
-              ),
+            : reject(code === 1 ? new JourneyLockedError()
+              : new Error(`Journey lock flock failed with exit code ${String(code)}`)),
         );
       });
     } catch (error) {
