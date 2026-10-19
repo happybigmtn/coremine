@@ -46,6 +46,7 @@ import {
 
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
+let epochHistoryFault: string | undefined;
 let broadcasts = 0;
 let refusedCleanupSimulation: unknown;
 let cleanupFallbackConsumed = false;
@@ -118,7 +119,35 @@ const transport: RpcTransport = async <TResponse>({
       },
     } as TResponse;
   }
-  const result = await request(p.method, p.params);
+  if (epochBootstrapMode && p.method === "getBlock")
+    return { jsonrpc: "2.0", id: p.id, result: null } as TResponse;
+  let result = await request(p.method, p.params);
+  if (epochBootstrapMode && epochHistoryFault && p.method === "getAccountInfo"
+    && p.params[0] === "SysvarS1otHashes111111111111111111111111111") {
+    // Deliberately bad RPC observations, not fabricated onchain program state.
+    const response = structuredClone(result) as {context:{slot:number};value:null|{
+      owner:string;executable:boolean;space:number;data:[string,string]}};
+    assert.ok(response.value);
+    switch(epochHistoryFault) {
+      case "null":response.value=null;break;
+      case "owner":response.value.owner="11111111111111111111111111111111";break;
+      case "executable":response.value.executable=true;break;
+      case "space":response.value.space+=1;break;
+      case "context":response.context.slot-=1;break;
+      case "encoding":response.value.data[1]="base58";break;
+      case "count": {
+        const data=Buffer.alloc(8);data.writeBigUInt64LE(513n);response.value.data=[data.toString("base64"),"base64"];
+        response.value.space=data.length;break;
+      }
+      case "future": {
+        const data=Buffer.alloc(48,1);data.writeBigUInt64LE(1n,0);
+        data.writeBigUInt64LE(BigInt(response.context.slot)+1n,8);
+        response.value.data=[data.toString("base64"),"base64"];response.value.space=data.length;break;
+      }
+      default:assert.fail(`unknown epoch history fault ${epochHistoryFault}`);
+    }
+    result=response;
+  }
   if (epochBootstrapMode && typeof result === "object" && result !== null && "error" in result)
     return { jsonrpc: "2.0", id: p.id, error: result.error } as TResponse;
   return { jsonrpc: "2.0", id: p.id, result } as TResponse;
@@ -134,6 +163,8 @@ const tokenProgram = address(process.argv[4]);
 const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
+const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
+const epochNumber = epochReplacement && ["uncertain-epoch-seed","epoch-finalized-read","epoch-idempotent"].includes(phase) ? 2n : 1n;
 const atomicCleanup = cleanupMode !== "independent";
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
@@ -156,7 +187,7 @@ const pda = async (label: string, ...seeds: Array<Uint8Array>) =>
     })
   )[0];
 const addressFile = join(directory, "addresses.json");
-let addresses: { currency: Address; epoch: Address; mint: Address };
+let addresses: { currency: Address; epoch: Address; mint: Address; voidEpoch?: Address };
 async function submit(
   instruction: Instruction,
   extra: Array<KeyPairSigner> = [],
@@ -317,8 +348,34 @@ if (epochBootstrapMode) {
       console.error(JSON.stringify({epoch_budget_refusal:{tokenProgram,label,signatures,broadcasts:broadcasts-before}}));
     }
     result={noSignatureOrBroadcast:true};
-  } else if (phase === "uncertain-epoch-start" || phase === "uncertain-epoch-seed") {
-    if (phase === "uncertain-epoch-seed") await request("testEpochHashes",["available"]);
+  } else if (phase === "uncertain-epoch-start" || phase === "uncertain-epoch-seed"
+    || phase === "uncertain-epoch-first-seed" || phase === "uncertain-epoch-replace") {
+    if (phase === "uncertain-epoch-seed" || phase === "uncertain-epoch-first-seed")
+      await request("testEpochHashes",["available"]);
+    if (phase === "uncertain-epoch-replace") {
+      const old=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+      await writeFile(join(directory,"epoch-before-replacement.json"),JSON.stringify(old,
+        (_,value:unknown)=>typeof value==="bigint"?value.toString():value),{mode:0o600});
+      await request("testEpochHashes",[cleanupMode==="epoch-deadline"?"deadline":"expired"]);
+      for(const [label,policy,pattern] of [
+        ["fee",{maximumTransactionFeeLamports:1n},/fee exceeds caller cap/],
+        ["funds",{balanceReserveLamports:10_000_000_000n},/cannot cover exact fee/],
+        ["rent",{maximumEpochRentLamports:0n},/rent is unavailable or exceeds/],
+      ] as const) {
+        let signatures=0;const before=broadcasts;
+        const counted={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+          signatures+=1;return signer.signTransactions(...args);
+        }};
+        const badDirectory=join(directory,`replacement-refused-${label}`);
+        await assert.rejects(stepNativeEpochV1({...options,...policy,signer:counted,directory:badDirectory}),pattern);
+        assert.equal(signatures,0);assert.equal(broadcasts,before);
+        const journal=JSON.parse(await readFile(join(badDirectory,"epoch-bootstrap-v1.json"),"utf8"));
+        assert.equal(journal.pending,undefined);assert.deepEqual(journal.completedActions,[]);
+        await assert.rejects(lstat(join(badDirectory,"values")),{code:"ENOENT"});
+        assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,1n);
+        console.error(JSON.stringify({replacement_budget_refusal:{tokenProgram,label,signatures,broadcasts:broadcasts-before}}));
+      }
+    }
     await request("testDropNextSendResponse");
     await stepNativeEpochV1(options);
     assert.fail("lost committed response must kill this process after the fsynced journal");
@@ -339,21 +396,73 @@ if (epochBootstrapMode) {
     result=next;
   } else if (phase === "epoch-hash-controls") {
     const before=broadcasts;
-    for (const mode of ["missing","expired"] as const) {
-      const history=await request("testEpochHashes",[mode]) as {startSlot:number;oldestRetainedSlot:number;currentSlot:number};
+    let signatures=0;
+    const counted={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+      signatures+=1;return signer.signTransactions(...args);
+    }};
+    // The original expired-history WAIT assertion is retained in frozen3a/8b;
+    // replacement now has its own distinguishing transaction/restart phases.
+    for (const mode of ["missing","zero-equality","empty"] as const) {
+      const history=await request("testEpochHashes",[mode]) as {startSlot:number;oldestRetainedSlot:number|null;currentSlot:number};
       assert.ok(history.currentSlot>history.startSlot);
-      if(mode==="missing")assert.ok(history.oldestRetainedSlot<history.startSlot);
-      else assert.ok(history.oldestRetainedSlot>history.startSlot);
-      const next=await stepNativeEpochV1(options);
+      if(mode==="missing")assert.ok(history.oldestRetainedSlot!==null && history.oldestRetainedSlot<history.startSlot);
+      if(mode==="zero-equality")assert.equal(history.oldestRetainedSlot,history.startSlot);
+      if(mode==="empty")assert.equal(history.oldestRetainedSlot,null);
+      assert.equal(await rpc.getBlock(BigInt(history.startSlot)).send(),null,"null block lookup does not prove expiry");
+      const next=await stepNativeEpochV1({...options,signer:counted});
       assert.equal(next.state,"waiting-starting-hash");assert.equal(next.ready_to_mine,false);
-      assert.equal(broadcasts,before);
+      assert.equal(broadcasts,before);assert.equal(signatures,0);
       assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,1n);
-      console.error(JSON.stringify({epoch_history_refusal:{tokenProgram,mode,history,result:next,
-        earlyExpiredHashReplacementStillMissing:mode==="expired"}}));
+      console.error(JSON.stringify({epoch_history_refusal:{tokenProgram,mode,history,result:next}}));
     }
-    result={missingVsRetainedExpiryDistinguished:true,earlyReplacementImplemented:false};
+    await request("testEpochHashes",["missing"]);
+    for (const fault of ["null","owner","executable","space","context","encoding","count","future"]) {
+      epochHistoryFault=fault;
+      try {await assert.rejects(stepNativeEpochV1({...options,signer:counted}),/Finalized.*SlotHashes/);}
+      finally {epochHistoryFault=undefined;}
+      assert.equal(broadcasts,before);assert.equal(signatures,0);
+      assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,1n);
+      console.error(JSON.stringify({epoch_history_observation_refusal:{tokenProgram,fault,signatures,broadcasts:broadcasts-before}}));
+    }
+    result={ambiguousHistoryNeverReplaces:true};
+  } else if (phase === "epoch-first-seeded") {
+    assert.equal((await checkpoint()).pending?.action,"epoch-seed:1");
+    const before=broadcasts;
+    assert.equal((await stepNativeEpochV1(options)).state,"pending");
+    assert.equal((await stepNativeEpochV1(options)).state,"seeded-epoch");
+    assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.seededCount,1n);
+    assert.equal(broadcasts,before);
+    result={firstEpochSeededBeforeDeadline:true};
+  } else if (phase === "epoch-after-replace") {
+    assert.equal((await checkpoint()).pending?.action,"epoch-start:2");
+    const before=broadcasts;
+    assert.equal((await stepNativeEpochV1(options)).state,"pending");
+    const oldAddress=addresses.epoch;
+    const old=(await program.account.nativeEpoch.fetch(oldAddress)).data;
+    const beforeOld=await readFile(join(directory,"epoch-before-replacement.json"),"utf8");
+    assert.equal(JSON.stringify(old,(_,value:unknown)=>typeof value==="bigint"?value.toString():value),beforeOld);
+    const nextAddress=await pda("native-epoch",new Uint8Array(bytes(addresses.currency)),
+      new Uint8Array(getU64Encoder().encode(2n)));
+    const next=(await program.account.nativeEpoch.fetch(nextAddress)).data;
+    if(cleanupMode==="epoch-early-expiry") {
+      assert.ok(next.startTime<old.commitDeadline);assert.ok(new Uint8Array(old.seed).every(value=>value===0));
+    } else {
+      assert.equal(next.startTime,old.commitDeadline);assert.ok(next.startTime<old.proofDeadline);
+      assert.ok(new Uint8Array(old.seed).some(Boolean),"new start preserves seeded old proof window");
+    }
+    const currency=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
+    assert.equal(currency.latestEpoch,2n);assert.equal(currency.seededCount,cleanupMode==="epoch-deadline"?1n:0n);
+    const place=currency.seededCount+1n;
+    assert.equal(next.budget,currency.epochBudget>>((place-1n)/currency.eraLength));
+    assert.equal(old.count,0n);assert.equal(old.collectedCount,0n);assert.equal(currency.minedTotal,0n);
+    addresses={...addresses,epoch:nextAddress,voidEpoch:oldAddress};
+    await writeFile(addressFile,JSON.stringify(addresses),{mode:0o600});
+    assert.equal((await stepNativeEpochV1(options)).state,"waiting-starting-block");
+    assert.equal((await stepNativeEpochV1({...options,directory:join(directory,"replacement-competitor")})).state,"waiting-starting-block");
+    assert.equal(broadcasts,before);
+    result={replacedEpoch:oldAddress,currentEpoch:nextAddress,oldProofDeadline:old.proofDeadline};
   } else if (phase === "epoch-finalized-read") {
-    const previous=await checkpoint();assert.equal(previous.pending?.action,"epoch-seed:1");
+    const previous=await checkpoint();assert.equal(previous.pending?.action,`epoch-seed:${epochNumber}`);
     const before=broadcasts;
     assert.equal((await stepNativeEpochV1(options)).state,"pending");
     const floor=BigInt((await checkpoint()).minimumContextSlot??"0");
@@ -363,9 +472,9 @@ if (epochBootstrapMode) {
     await request("testFinalizedBeforeCollection",[false]);
     const next=await stepNativeEpochV1(options);
     assert.equal(next.state,"seeded-epoch");assert.equal(next.nextAction,"open-single-epoch");
-    assert.equal(next.epoch,addresses.epoch);assert.equal(next.epochNumber,"1");assert.equal(next.ready_to_mine,false);
+    assert.equal(next.epoch,addresses.epoch);assert.equal(next.epochNumber,epochNumber.toString());assert.equal(next.ready_to_mine,false);
     const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch,{commitment:"finalized",minContextSlot:floor})).data;
-    assert.equal(epoch.currency,addresses.currency);assert.equal(epoch.number,1n);
+    assert.equal(epoch.currency,addresses.currency);assert.equal(epoch.number,epochNumber);
     assert.ok(new Uint8Array(epoch.seed).some(Boolean));assert.equal(broadcasts,before);
     result=next;
   } else if (phase === "epoch-idempotent") {
@@ -378,11 +487,14 @@ if (epochBootstrapMode) {
     const latest=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
     assert.deepEqual(latest,first);assert.equal(broadcasts,before);
     const currency=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
-    assert.equal(currency.latestEpoch,1n);assert.equal(currency.seededCount,1n);assert.equal(currency.lastSeededEpoch,1n);
+    assert.equal(currency.latestEpoch,epochNumber);
+    assert.equal(currency.seededCount,cleanupMode==="epoch-deadline"?2n:1n);assert.equal(currency.lastSeededEpoch,epochNumber);
     assert.equal(currency.minedTotal,0n);assert.equal(latest.count,0n);assert.equal(latest.collectedCount,0n);
     assert.equal((await fetchMint(rpc,addresses.mint)).data.supply,0n);
     const journal=await checkpoint();assert.equal(journal.pending,undefined);
-    assert.deepEqual(journal.completedActions,["epoch-start:1","epoch-seed:1"]);
+    assert.deepEqual(journal.completedActions,epochReplacement
+      ? ["epoch-start:1",...(cleanupMode==="epoch-deadline"?["epoch-seed:1"]:[]),"epoch-start:2","epoch-seed:2"]
+      : ["epoch-start:1","epoch-seed:1"]);
     await assert.rejects(stepNativeEpochV1({...options,expectedGenesis:address("11111111111111111111111111111111")}),/genesis differs/);
     const otherWallet=await request("testRecipientWallet") as {bytes:Array<number>};
     const otherSigner=await createKeyPairSignerFromBytes(new Uint8Array(otherWallet.bytes));
