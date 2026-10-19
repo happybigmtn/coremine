@@ -327,7 +327,8 @@ async function smoke(argv: ReadonlyArray<string>) {
     // Reconcile against finalized chain state.
     log({ step: "reconcile" });
     const status = report.output as { epochs: Array<{ epoch: Address; epochNumber: string; outcome: string }>;
-      totals: { epochsCollected: number; transactions: number; feeLamports: string; rewardTokens: string };
+      totals: { epochsCollected: number; transactions: number; failedTransactions: number; feeLamports: string;
+        rewardTokens: string };
       budget?: { balanceLamports: string } };
     const program = new Program<Solana>(idl as Solana, { rpc });
     const finalized = { commitment: "finalized" as const };
@@ -363,7 +364,10 @@ async function smoke(argv: ReadonlyArray<string>) {
       recipientHoldsRewards: tokens.amount === rewards && tokens.owner === recipient,
       mintSupplyIsMinedTotal: supply === currency.minedTotal && supply === rewards,
       feesMatchChain: transactions.feeLamports.toString() === status.totals.feeLamports,
-      transactionsMatchChain: transactions.succeeded === status.totals.transactions && transactions.failed === 0,
+      // A transaction that landed and failed (for example just after an epoch boundary) is retried
+      // by the worker; its journals count it apart, and its fee is in feesMatchChain.
+      transactionsMatchChain: transactions.succeeded === status.totals.transactions
+        && transactions.failed === status.totals.failedTransactions,
       payerDebitIsFeesPlusRent: baseline.value - balance === transactions.feeLamports + rentHeld,
       statusBalanceMatchesChain: status.budget?.balanceLamports === balance.toString(),
     };

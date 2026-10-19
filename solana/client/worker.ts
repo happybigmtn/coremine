@@ -568,8 +568,10 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   }
 }
 
-interface JournalRead { completedActions: Array<string>; feeLamports?: string; pending?: unknown }
-/** A journal's committed actions and fees, read as is (journals are replaced by atomic rename). */
+interface JournalRead { completedActions: Array<string>; failedActions?: Array<string>; feeLamports?: string;
+  pending?: unknown }
+/** A journal's committed and landed failed actions and fees, read as is (journals are replaced by
+ * atomic rename). */
 async function readJournal(path: string): Promise<JournalRead | undefined> {
   let text: string;
   try { text = await readFile(path, "utf8"); } catch (thrown) {
@@ -578,6 +580,7 @@ async function readJournal(path: string): Promise<JournalRead | undefined> {
   }
   const journal = JSON.parse(text) as JournalRead;
   if (!Array.isArray(journal.completedActions)
+    || (journal.failedActions !== undefined && !Array.isArray(journal.failedActions))
     || (journal.feeLamports !== undefined && !/^(0|[1-9][0-9]*)$/.test(String(journal.feeLamports))))
     throw new Error(`invalid journal ${path}`);
   return journal;
@@ -588,16 +591,17 @@ async function readJourney(stateRoot: string, name: string) {
   const directory = join(stateRoot, "journeys", name);
   const selection = await readFile(join(directory, "active-epoch-v1.json"), "utf8")
     .then((text) => (JSON.parse(text) as { selected?: { epoch: string; number: string } }).selected, () => undefined);
-  let transactions = 0, feeLamports = 0n, pending = false;
+  let transactions = 0, failedTransactions = 0, feeLamports = 0n, pending = false;
   for (const journal of await Promise.all([join(directory, "bootstrap", "epoch-bootstrap-v1.json"),
     join(directory, "mining", "journey.json")].map(readJournal))) {
     if (!journal) continue;
     transactions += journal.completedActions.length;
+    failedTransactions += journal.failedActions?.length ?? 0;
     feeLamports += BigInt(journal.feeLamports ?? "0");
     pending ||= journal.pending !== undefined;
   }
   return { journey: name, ...(selection ? { epoch: selection.epoch, epochNumber: selection.number } : {}),
-    transactions, feeLamports, pending };
+    transactions, failedTransactions, feeLamports, pending };
 }
 
 /** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */
@@ -625,6 +629,8 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
     epochsCollected: state.epochs.filter((epoch) => epoch.outcome === "collected").length,
     epochsExpired: state.epochs.filter((epoch) => epoch.outcome === "expired").length,
     transactions: journeys.reduce((total, journey) => total + journey.transactions, 0),
+    // Landed transactions whose instructions failed: each paid its fee, which feeLamports includes.
+    failedTransactions: journeys.reduce((total, journey) => total + journey.failedTransactions, 0),
     feeLamports: fees.toString(),
   };
   const active = journeys.filter((journey) => state.active.includes(journey.journey))
