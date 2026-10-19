@@ -5,9 +5,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
-import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type AddressInfo } from "node:net";
 import {
@@ -132,8 +132,11 @@ if (phase === "worker-setup") {
 }
 assert.equal(phase, "worker-run");
 
-// Local HTTP JSON-RPC over the owned bank. Test controls are not reachable from it.
+// Local HTTP JSON-RPC over the owned bank. Test controls are not reachable from it. The
+// fixture can make it quote a higher fee for every message (a fee rise) or report less in
+// the payer's account than the bank holds (funds spent elsewhere).
 let sends = 0, simulations = 0;
+let quotedFee: number | undefined, payerCeiling: number | undefined;
 const server = createServer((request: IncomingMessage, response: ServerResponse) => {
   const chunks: Array<Buffer> = [];
   request.on("data", (chunk: Buffer) => chunks.push(chunk));
@@ -147,6 +150,12 @@ const server = createServer((request: IncomingMessage, response: ServerResponse)
       if (call.method === "sendTransaction") sends += 1;
       if (call.method === "simulateTransaction") simulations += 1;
       answer = await bank(call.method, call.params ?? []);
+      const value = (answer.result as { value?: unknown } | undefined)?.value;
+      if (call.method === "getFeeForMessage" && quotedFee !== undefined && typeof value === "number")
+        answer = { result: { ...answer.result as object, value: quotedFee } };
+      if (call.method === "getBalance" && payerCeiling !== undefined && call.params?.[0] === signer.address
+        && typeof value === "number")
+        answer = { result: { ...answer.result as object, value: Math.min(value, payerCeiling) } };
     }
     response.writeHead(200, { "content-type": "application/json" });
     response.end(JSON.stringify({ jsonrpc: "2.0", id: call.id, ...answer }));
@@ -172,13 +181,14 @@ async function configure(name: string, change: { config?: Record<string, unknown
   return path;
 }
 type Run = { done: Promise<{ code: number | null; signal: NodeJS.Signals | null; stdout: string }>;
-  running: () => boolean; kill: () => void };
-function run(config: string, action: "start" | "resume" = "start"): Run {
+  running: () => boolean; kill: (signal?: NodeJS.Signals) => void; stderr: () => string };
+function run(config: string, action: "start" | "resume" | "status" | "stop" = "start"): Run {
   const child = spawn(process.execPath, ["--import", "tsx", "client/worker.ts", action, "--config", config],
-    { stdio: ["ignore", "pipe", "inherit"] });
-  let stdout = "", exited = false;
+    { stdio: ["ignore", "pipe", "pipe"] });
+  let stdout = "", stderr = "", exited = false;
   child.stdout.on("data", (chunk: Buffer) => { stdout += chunk.toString("utf8"); });
-  return { running: () => !exited, kill: () => { child.kill("SIGKILL"); },
+  child.stderr.on("data", (chunk: Buffer) => { stderr += chunk.toString("utf8"); process.stderr.write(chunk); });
+  return { running: () => !exited, kill: (signal = "SIGKILL") => { child.kill(signal); }, stderr: () => stderr,
     done: new Promise((resolve) => child.on("close", (code, signal) => {
       exited = true; resolve({ code, signal, stdout });
     })) };
@@ -208,16 +218,35 @@ for (const [reason, change] of refusals) {
 }
 assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch, 0n);
 
-// Cold start through two consecutive collected epochs, with the worker SIGKILLed in the
-// middle of the first epoch's proof and resumed. The fixture only moves the cluster clock,
-// from chain state and the worker's own records, as block production and time would. Each
-// epoch has its own journey directory under the one state root; the next epoch's journey
-// runs while the previous one waits for its proof deadline to collect.
+// Cold start through two consecutive collected epochs. The fixture only moves the cluster
+// clock, from chain state and the worker's own records, as block production and time would.
+// Each epoch has its own journey directory under the one state root; the next epoch's
+// journey runs while the previous one waits for its proof deadline to collect. The run is
+// interrupted in turn, each time continuing from the same state root:
+//   kill      SIGKILL in the middle of the first epoch's proof; resume.
+//   fee-cap   the fee quote rises above the cap mid-proof: the worker refuses the journey's
+//             next transaction and exits; resume.
+//   funds     the payer's balance drops below one epoch's requirement mid-proof: the first
+//             journey finishes its proof, but no second journey opens until funds return.
+//   sigterm   SIGTERM while the second epoch's native miner runs (held by a wrapper); start.
+//   stop      the stop command while the miner is held again; start, and mine to the limit.
 const EPOCHS = 2n;
 const ledger = async () => await control("testLedger") as { committed: number; feeLamports: number; rentHeldLamports: number };
 const ledgerBefore = await ledger();
 const balanceBefore = (await rpc.getBalance(signer.address).send()).value;
-const config = await configure("mining", { config: { epochLimit: EPOCHS.toString() } });
+// The wrapper holds the miner while `hold-miner` exists, recording its own and its child's
+// process ids; both inherit the journey lease, so a stop that orphaned either would leave it held.
+const heldMiner = join(worker, "held-miner");
+await writeFile(heldMiner, `#!/bin/sh
+if [ -e "${worker}/hold-miner" ]; then
+  echo $$ > "${worker}/held-miner.pid"
+  sleep 600 &
+  echo $! > "${worker}/held-sleep.pid"
+  wait
+fi
+exec "${join(process.cwd(), "../perp_miner/build/perp-miner")}" "$@"
+`, { mode: 0o700 });
+const config = await configure("mining", { config: { epochLimit: EPOCHS.toString(), minerExecutable: heldMiner } });
 const journeys = join(worker, "mining-state", "journeys");
 const readJson = <T>(path: string) => readFile(path, "utf8").then((text) => JSON.parse(text) as T, () => undefined);
 const completedActions = async (path: string) =>
@@ -230,6 +259,25 @@ async function journeyOf(number: bigint): Promise<string | undefined> {
   }
   return undefined;
 }
+/** The held wrapper and its child have exited (a zombie awaiting its reaper counts as exited),
+ * and no process holds any journey's lease. */
+async function minerGone() {
+  for (const name of ["held-miner.pid", "held-sleep.pid"]) {
+    const pid = Number((await readFile(join(worker, name), "utf8")).trim());
+    for (let attempt = 0; ; attempt++) {
+      const stat = await readFile(`/proc/${pid}/stat`, "utf8").catch(() => undefined);
+      if (stat === undefined || stat.slice(stat.lastIndexOf(")") + 2).startsWith("Z")) break;
+      assert.ok(attempt < 40, `the stopped worker's miner process ${pid} still runs`);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    await rm(join(worker, name));
+  }
+  for (const name of await readdir(journeys))
+    for (const lock of [join(journeys, name, "worker.lock"), join(journeys, name, "mining", "worker.lock")])
+      if (await lstat(lock).then(() => true, () => false))
+        assert.equal(spawnSync("flock", ["--nonblock", lock, "true"]).status, 0, `${lock} is free after a stop`);
+}
+const held = () => lstat(join(worker, "held-miner.pid")).then(() => true, () => false);
 let now: bigint = (await fetchSysvarClock(rpc)).unixTimestamp;
 const warp = async (timestamp: bigint) => {
   assert.ok(timestamp >= now, "the cluster clock only moves forward");
@@ -238,16 +286,47 @@ const warp = async (timestamp: bigint) => {
 const moved = new Map<bigint, { startingBlock: boolean; commitDeadline: boolean; proofDeadline: boolean }>();
 for (let number = 1n; number <= EPOCHS; number++)
   moved.set(number, { startingBlock: false, commitDeadline: false, proofDeadline: false });
+type Stage = "kill" | "fee-cap" | "funds" | "funds-refusing" | "sigterm" | "stop" | "done";
+let stage: Stage = "kill";
+let interrupted = false;
+/** Proof steps of the first epoch when the current run began. */
+let resumedAt = 0;
 let mining = run(config);
-let killed = false;
 const runs: Array<Awaited<Run["done"]>> = [];
+const firstAdvances = async () => {
+  const journey = await journeyOf(1n);
+  return journey ? (await completedActions(join(journeys, journey, "mining", "journey.json")))
+    .filter((item) => item.startsWith("advance:")).length : 0;
+};
 for (;;) {
   if (!mining.running()) {
     const finished = await mining.done;
     runs.push(finished);
-    if (!killed || runs.length > 1) break;
-    // The killed worker left its first epoch mid-proof; resume completes it and continues.
-    assert.equal(finished.signal, "SIGKILL", finished.stdout);
+    if (!interrupted) break;
+    interrupted = false;
+    const ended = finished.signal === null ? document(finished.stdout) : undefined;
+    if (stage === "kill") {
+      // The killed worker left its first epoch mid-proof; resume completes it and continues.
+      assert.equal(finished.signal, "SIGKILL", finished.stdout);
+      stage = "fee-cap";
+    } else if (stage === "fee-cap") {
+      assert.equal(finished.code, 2, finished.stdout);
+      assert.equal(ended!.status, "refused"); assert.equal(ended!.reason, "fee_cap_exceeded");
+      assert.equal(ended!.journey, "0001"); assert.deepEqual(ended!.active, ["0001"]);
+      quotedFee = undefined;
+      stage = "funds";
+    } else if (stage === "sigterm" || stage === "stop") {
+      assert.equal(finished.code, 0, finished.stdout);
+      assert.equal(ended!.status, "stopped"); assert.equal(ended!.reason, "stop_requested");
+      assert.equal(ended!.active instanceof Array && ended!.active.includes("0002"), true, finished.stdout);
+      await minerGone();
+      if (stage === "stop") await rm(join(worker, "hold-miner"));
+      stage = stage === "sigterm" ? "stop" : "done";
+      // A later start continues the same state root.
+      mining = run(config, "start");
+      continue;
+    }
+    resumedAt = await firstAdvances();
     mining = run(config, "resume");
     continue;
   }
@@ -267,19 +346,54 @@ for (;;) {
     const journey = await journeyOf(number);
     const journal = journey ? await completedActions(join(journeys, journey, "mining", "journey.json")) : [];
     if (journal.includes("commit") && !step.commitDeadline) { await warp(epoch.commitDeadline); step.commitDeadline = true; }
-    if (number === 1n && !killed && journal.filter((item) => item.startsWith("advance:")).length >= 10) {
-      mining.kill(); killed = true;
-    }
     // Collection waits for the proof deadline, after the next epoch has its commitment.
     if (epoch.count >= 1n && !step.proofDeadline && (number === EPOCHS || moved.get(number + 1n)!.commitDeadline)) {
       await warp(epoch.proofDeadline); step.proofDeadline = true;
     }
   }
+  const advances = await firstAdvances();
+  if (!interrupted && stage === "kill" && advances >= 10) { mining.kill(); interrupted = true; }
+  if (!interrupted && stage === "fee-cap" && advances >= resumedAt + 3) {
+    quotedFee = 100001; interrupted = true;
+  }
+  if (stage === "funds" && advances >= resumedAt + 3) {
+    // Enough for every remaining transaction of the open journey, not for a new epoch.
+    payerCeiling = 50_000_000; stage = "funds-refusing";
+  }
+  if (stage === "funds-refusing" && mining.stderr().includes('"refusing":{"reason":"insufficient_funds"')) {
+    assert.deepEqual(await readdir(journeys), ["0001"], "no epoch starts while funds are short");
+    const report = await run(config, "status").done;
+    const status = document(report.stdout);
+    assert.equal(report.code, 0, report.stdout);
+    assert.equal(status.status, "running");
+    assert.deepEqual(status.epochs, []);
+    assert.equal((status.currentEpoch as Record<string, unknown>).journey, "0001");
+    assert.equal((status.currentEpoch as Record<string, unknown>).epochNumber, "1");
+    assert.deepEqual(status.budget, { balanceLamports: "50000000", reserveLamports: "1000000",
+      budgetLeftLamports: "49000000", epochRequirementLamports: "111100000", newEpochFunded: false });
+    // Funds return: the running worker opens the next epoch's journey, whose miner is held.
+    await writeFile(join(worker, "hold-miner"), "", { mode: 0o600 });
+    payerCeiling = undefined; stage = "sigterm";
+  }
+  if (!interrupted && (stage === "sigterm" || stage === "stop") && await held()) {
+    interrupted = true;
+    if (stage === "sigterm") mining.kill("SIGTERM");
+    else {
+      const stopped = await run(config, "stop").done;
+      assert.equal(stopped.code, 0, stopped.stdout);
+      assert.equal(document(stopped.stdout).status, "stopped");
+      assert.equal(document(stopped.stdout).reason, "stop_requested");
+      // stop returns once the worker released the state root; its process ends right after.
+      await Promise.race([mining.done, new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("the worker still runs after stop returned")), 5000))]);
+    }
+  }
   await Promise.race([mining.done, new Promise((resolve) => setTimeout(resolve, 25))]);
 }
-assert.ok(killed, "the worker was killed mid-epoch");
-assert.equal(runs.length, 2);
-const result = runs[1]!;
+assert.equal(stage, "done", `every interruption happened: ${runs.at(-1)?.stdout}`);
+// kill, fee-cap refusal, SIGTERM and stop each end a run; the funds refusal does not.
+assert.equal(runs.length, 5);
+const result = runs.at(-1)!;
 const output = document(result.stdout);
 assert.equal(result.code, 0, result.stdout);
 assert.equal(output.status, "stopped"); assert.equal(output.reason, "epoch_limit_reached");
@@ -344,6 +458,20 @@ assert.equal(fees, BigInt(committed) * 5000n);
 assert.equal(BigInt(ledgerAfter.rentHeldLamports - ledgerBefore.rentHeldLamports), rentHeld);
 const balanceAfter = (await rpc.getBalance(signer.address).send()).value;
 assert.equal(balanceBefore - balanceAfter, fees + rentHeld, "payer debit is exactly fees plus the rent still held");
+
+// status reports totals that match chain state: the ledger's committed transactions and fees,
+// the minted rewards, and the payer's balance less the reserve as the budget left.
+const report = await run(config, "status").done;
+assert.equal(report.code, 0, report.stdout);
+const status = document(report.stdout);
+assert.equal(status.status, "stopped");
+assert.equal(status.currentEpoch, null); assert.deepEqual(status.active, []);
+assert.deepEqual(status.epochs, expectedEpochs);
+assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed,
+  feeLamports: fees.toString(), rewardTokens: tokens.amount.toString() });
+assert.deepEqual(status.budget, { balanceLamports: balanceAfter.toString(), reserveLamports: "1000000",
+  budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "111100000",
+  newEpochFunded: true });
 
 // Resuming a finished state root mines nothing more and sends nothing.
 const before = { sends, simulations };

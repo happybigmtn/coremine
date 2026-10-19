@@ -21,6 +21,7 @@ import {
 } from "../client/checkpoint.js";
 import {
   DurableTransactions,
+  NativeBudgetRefusal,
   SimulationRefused,
   type NativeSubmissionBudget,
   type RetryableFailure,
@@ -501,6 +502,47 @@ test("unknown/capped exact fees and insufficient reserve refuse before signer/se
       assert.equal(fixture.state.pending, undefined);
     } finally { await fixture.dispose(); }
   }
+});
+test("a fee cap breach and missing funds refuse with stable reasons; an unavailable quote stays retryable", async () => {
+  const budget = { maximumFeeLamports: 5001n, additionalDebitLamports: 20n, reserveLamports: 30n };
+  for (const [branch, reason] of [["cap", "fee_cap_exceeded"], ["balance", "insufficient_funds"], ["unknown", undefined]] as const) {
+    const fixture = await recoveryFixture(budget);
+    try {
+      if (branch === "unknown") fixture.control.feeQuote = null;
+      if (branch === "cap") fixture.control.feeQuote = 5002;
+      if (branch === "balance") fixture.control.balance = 5050;
+      const thrown = await fixture.transactions.submit("epoch-start:1", upload).then(() => undefined, (error: unknown) => error);
+      assert.ok(thrown instanceof Error);
+      assert.equal(thrown instanceof NativeBudgetRefusal ? thrown.reason : undefined, reason, branch);
+    } finally { await fixture.dispose(); }
+  }
+});
+test("the journal adds the exact quoted fee of every landed budgeted transaction, failed or not", async () => {
+  const fixture = await recoveryFixture({ maximumFeeLamports: 5001n, additionalDebitLamports: 0n, reserveLamports: 0n },
+    undefined, () => true);
+  try {
+    assert.equal(fixture.state.feeLamports, undefined);
+    await fixture.transactions.submit("commit", upload);
+    fixture.control.status = { slot: 250, confirmations: null, err: null, confirmationStatus: "finalized" };
+    assert.equal(await fixture.transactions.reconcile(), "finalized");
+    assert.equal(fixture.state.feeLamports, "5001");
+    // A landed transaction whose program failed still paid its fee.
+    fixture.control.status = null;
+    fixture.control.slot = 300;
+    fixture.control.feeQuote = 5000;
+    await fixture.transactions.submit("advance:0", upload);
+    fixture.control.status = { slot: 310, confirmations: null, err: { InstructionError: [2, { Custom: 6017 }] },
+      confirmationStatus: "finalized" };
+    assert.equal(await fixture.transactions.reconcile(), "expired");
+    assert.equal(fixture.state.feeLamports, "10001");
+    // A signature that expired unlanded paid nothing.
+    fixture.control.status = null;
+    fixture.control.slot = 400;
+    await fixture.transactions.submit("advance:0", upload);
+    fixture.control.height = 101;
+    assert.equal(await fixture.transactions.reconcile(), "expired");
+    assert.equal((await fixture.store.load(fixture.state.binding)).feeLamports, "10001");
+  } finally { await fixture.dispose(); }
 });
 test("exact final message quote covers fee+rental reserve and is rechecked for same-wire resend", async () => {
   const fixture = await recoveryFixture({ maximumFeeLamports: 5001n, additionalDebitLamports: 20n, reserveLamports: 30n });

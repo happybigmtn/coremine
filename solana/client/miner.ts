@@ -26,12 +26,17 @@ export class NativeMiner {
     readonly executable: string,
     readonly directory: string,
     readonly lease: JourneyLease,
+    /** Aborting it ends the run: the miner's whole process group is terminated and waited
+     * for, so nothing that inherited the journey lease outlives the run. */
+    readonly signal?: AbortSignal,
   ) {}
   async run(
     statement: MiningStatement,
     boundaries?: Array<FinalizedBoundary>,
     deadline?: bigint,
   ): Promise<Map<string, Record<string, unknown>>> {
+    const aborted = () => new Error("Native miner run aborted: the worker is stopping");
+    if (this.signal?.aborted) throw aborted();
     await new CheckpointStore(this.directory).initialize();
     const bytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
     const args = [
@@ -78,10 +83,23 @@ export class NativeMiner {
           `${report.slot}:${report.hash}:${report.timestamp}:${report.finalizedSlot}`,
         );
     }
+    if (this.signal?.aborted) throw aborted();
+    // An abortable run leads its own process group, so a stop reaches every process the
+    // miner started, not only the first.
     const child = spawn(this.executable, args, {
       stdio: ["ignore", "pipe", "pipe", this.lease.descriptor],
       shell: false,
+      detached: this.signal !== undefined,
     });
+    const signalGroup = (signal: NodeJS.Signals) => {
+      try { if (child.pid !== undefined) process.kill(-child.pid, signal); } catch {}
+    };
+    let escalation: NodeJS.Timeout | undefined;
+    const stop = () => {
+      signalGroup("SIGTERM");
+      escalation = setTimeout(() => signalGroup("SIGKILL"), 5000);
+    };
+    this.signal?.addEventListener("abort", stop, { once: true });
     let output = "";
     let errors = "";
     const outputStream = child.stdout,
@@ -98,12 +116,19 @@ export class NativeMiner {
     errorStream.on("data", (chunk: string) => {
       errors += chunk;
     });
-    const [exit, signal] = await new Promise<
-      [number | null, NodeJS.Signals | null]
-    >((resolve, reject) => {
-      child.on("error", reject);
-      child.on("close", (code, signal) => resolve([code, signal]));
-    });
+    let exit: number | null, signal: NodeJS.Signals | null;
+    try {
+      [exit, signal] = await new Promise<
+        [number | null, NodeJS.Signals | null]
+      >((resolve, reject) => {
+        child.on("error", reject);
+        child.on("close", (code, signal) => resolve([code, signal]));
+      });
+    } finally {
+      this.signal?.removeEventListener("abort", stop);
+      clearTimeout(escalation);
+    }
+    if (this.signal?.aborted) throw aborted();
     if (exit !== 0) {
       // A crashed miner may leave a torn last line: report the exit cause and
       // any structured refusal it managed to write, never a JSON parse error.
