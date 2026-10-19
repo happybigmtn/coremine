@@ -2,8 +2,8 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {MineWithItsOwnConstantsSet} from "./PrrpMineChainLayer.t.sol";
 import {MineThatTakesFiftyCollections} from "./PrrpMineEntryGas.t.sol";
@@ -55,7 +55,7 @@ contract PrrpMineEntryChainLayerTest {
         require(new MineWithoutMaxCollections(modulus, _values()).maxCollections() == 0, "it deploys locally");
         vm.chainId(PUBLIC_CHAIN);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mine maximum collections"))
+            abi.encodeWithSelector(ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mine maximum collections"))
         );
         new MineWithoutMaxCollections(modulus, _values());
         require(new MineWithItsOwnConstantsSet(modulus, _values()).maxCollections() != 0, "and deploys with it set");

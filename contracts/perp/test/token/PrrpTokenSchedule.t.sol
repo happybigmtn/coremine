@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 
 /// @notice TEST ONLY. A creator that asks the token for exactly what the test tells it to.

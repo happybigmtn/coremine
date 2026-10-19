@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
+import {ChainLayer} from "chain-layer/ChainLayer.sol";
 import {CoreConfiguration} from "./CoreConfiguration.sol";
 import {CoreToken} from "./CoreToken.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
@@ -87,7 +87,7 @@ import {MessageHashUtils} from "@openzeppelin/contracts/utils/cryptography/Messa
 /// The labels in the hashes (`PERP-seed`, `PERP-digest`, `PERP-base`, `PERP-commit`, `PERP-prime`,
 /// `PERP-mr`, `PRRP-tip`) are protocol bytes that published test vectors depend on. They are not
 /// a token name and must not be changed to match one.
-contract CoreMine is PrrpChainLayer {
+contract CoreMine is ChainLayer {
     /// @notice The fingerprint of the one complete mining configuration that the release's chain
     /// layer approves for a public chain number: the hash of the modulus identifier, `T`, `W`,
     /// `P`, `B`, `H`, `R`, the hint width, the longest path, `t0` and the airdrop root, each as
@@ -265,8 +265,8 @@ contract CoreMine is PrrpChainLayer {
     /// @notice `t0`: the earliest time at which epoch 1 may start.
     uint256 public immutable earliestStart;
 
-    /// @notice The PRRP token, which this contract's constructor created and which names this
-    /// contract as the only address that can create mined PRRP.
+    /// @notice The token, which this contract's constructor created and which names this
+    /// contract as the only address that can create mined coins.
     CoreToken public immutable token;
 
     // `N`, most significant word first.

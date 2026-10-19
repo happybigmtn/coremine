@@ -2,8 +2,8 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {MineWithItsOwnConstantsSet, MineWithoutBatchMaxItems} from "./PrrpMineChainLayer.t.sol";
 import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
@@ -58,7 +58,7 @@ contract PrrpMineManyItemsChainLayerTest {
         require(new MineWithoutBatchReserveGas(modulus, _values()).itemReserveGas() == 0, "it deploys locally");
         vm.chainId(PUBLIC_CHAIN);
         vm.expectRevert(
-            abi.encodeWithSelector(PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch reserve gas"))
+            abi.encodeWithSelector(ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch reserve gas"))
         );
         new MineWithoutBatchReserveGas(modulus, _values());
         require(new MineWithItsOwnConstantsSet(modulus, _values()).itemReserveGas() != 0, "and deploys with it set");

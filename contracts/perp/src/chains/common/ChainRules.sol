@@ -8,18 +8,18 @@ enum ChainKind {
     Public
 }
 
-/// @notice What every chain's `PrrpChainLayer` answers, and the construction checks that are the
-/// same on every chain (specification annex `deployment-and-gates.md`, sections 4.1 and 4.4;
-/// annex `decentralized-operation.md`, sections 10.1 and 11).
+/// @notice What every chain's `ChainLayer` answers, and the construction checks that are the
+/// same on every chain.
 ///
-/// This file names the questions; it holds no chain's answer. Each chain's directory beside this
-/// one defines `PrrpChainLayer`, which answers them for that chain, and the build picks one
-/// directory through the import path `prrp-chain/`. A core contract inherits `PrrpChainLayer` and
-/// never this contract directly.
+/// This file names the questions; it holds no chain's answer. A configuration supplies a
+/// `ChainLayer` that answers them for one chain, and the build picks it through the import path
+/// `chain-layer/`: the generic EVM layer (`contracts/perp/chains/evm/`) for a named independent
+/// configuration, or a configuration's own layer. A core contract inherits `ChainLayer` and never
+/// this contract directly.
 ///
 /// A chain number cannot prove anyone's authorization and a private chain can use any number: the
 /// deployment check prevents mistakes, not impersonation.
-abstract contract PrrpChainRules {
+abstract contract ChainRules {
     error ChainNotListed(uint256 chainNumber);
     error ConfigurationNotApproved(uint256 chainNumber, bytes32 offered);
     /// A contract was deployed on a public chain number while a constant it uses is not set.
@@ -37,7 +37,7 @@ abstract contract PrrpChainRules {
     function _chainKind(uint256 chainNumber) internal pure virtual returns (ChainKind);
 
     /// @notice The fingerprint of the constructor values approved on a public chain number for
-    /// the contract of that name, for example `"PrrpMine"`. Zero means nothing is approved yet,
+    /// the contract of that name, for example `"CoreMine"`. Zero means nothing is approved yet,
     /// and a public chain then refuses every deployment of that contract.
     function _approvedConfiguration(bytes32 contractName) internal pure virtual returns (bytes32);
 
@@ -66,28 +66,6 @@ abstract contract PrrpChainRules {
     /// counted amount of gas asks for no more than this, since asking for more hands on less
     /// than was asked for and says nothing.
     function _callGasHandedOn(uint256 gasLeft) internal pure virtual returns (uint256);
-
-    /// @notice The exchange's constants: the gas escrow of a position, in the gas token's base
-    /// units; the least and the most gas given to one batch element; the largest number of
-    /// elements in one batch, and of collection items among them; the gas a batch keeps back
-    /// for each element it has still to report, which must also cover the end of the batch;
-    /// the largest number of positions in one liquidation and of claim records in one
-    /// collection call; the gas a close of several positions requires before it changes
-    /// anything, as a base amount and an amount for each listed position; the largest number
-    /// of positions in one close; and the most entries one page of a list view of the family
-    /// returns, which custody and ledger, the settlement contract and FUN staking each compile in.
-    function _gasEscrow() internal pure virtual returns (uint256);
-    function _batchElementMinGas() internal pure virtual returns (uint256);
-    function _batchElementMaxGas() internal pure virtual returns (uint256);
-    function _batchMaxElements() internal pure virtual returns (uint256);
-    function _batchMaxCollectionItems() internal pure virtual returns (uint256);
-    function _batchReserveGas() internal pure virtual returns (uint256);
-    function _liquidationMaxPositions() internal pure virtual returns (uint256);
-    function _collectionMaxClaimRecords() internal pure virtual returns (uint256);
-    function _closeBaseGas() internal pure virtual returns (uint256);
-    function _closePositionGas() internal pure virtual returns (uint256);
-    function _closeMaxPositions() internal pure virtual returns (uint256);
-    function _listPageEntries() internal pure virtual returns (uint256);
 
     // ------------------------------------------------------------------ construction checks
 

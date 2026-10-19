@@ -2,9 +2,9 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
 import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
@@ -277,28 +277,28 @@ contract PrrpMineChainLayerTest {
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item minimum gas")
+                ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item minimum gas")
             )
         );
         new MineWithoutItemMinGas(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item maximum gas")
+                ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining item maximum gas")
             )
         );
         new MineWithoutItemMaxGas(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch maximum items")
+                ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("mining batch maximum items")
             )
         );
         new MineWithoutBatchMaxItems(modulus, values);
 
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("recordLeaves maximum leaves")
+                ChainRules.ChainConstantNotSet.selector, PUBLIC_CHAIN, bytes32("recordLeaves maximum leaves")
             )
         );
         new MineWithoutMaxLeaves(modulus, values);
@@ -314,11 +314,11 @@ contract PrrpMineChainLayerTest {
         uint256[7] memory values = _values();
         values[0] = 999;
         vm.chainId(PUBLIC_CHAIN);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new MineWithItsOwnConstantsSet(modulus, values);
 
         vm.chainId(999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, 999));
         new MineWithItsOwnConstantsSet(modulus, _values());
     }
 }

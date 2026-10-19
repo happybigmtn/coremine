@@ -112,24 +112,26 @@ class CostJournal:
             'native_deposit_wei': None, 'native_refund_wei': None})
 
 
+EVM_CHAIN_LAYER = ROOT / 'contracts/perp/chains/evm'
+
+
 def build(config_path, output):
     generated = generate(config_path, output / 'chain')
     remappings = [
         '@openzeppelin/contracts/=' + str(ROOT / 'tutorial/contracts/lib/openzeppelin-contracts/contracts') + '/',
-        'prrp-chain/=' + str(generated) + '/',
-        'prrp-release/=' + str(ROOT / 'contracts/perp/src/chains/hyperevm/releases/testnet') + '/',
-        'prrp-chain-facts/=' + str(ROOT / 'contracts/perp/test/chains/facts/hyperevm') + '/',
-        'core-chain-rules/=' + str(ROOT / 'contracts/perp/src/chains/common') + '/',
+        'chain-layer/=' + str(EVM_CHAIN_LAYER) + '/',
+        'chain-configuration/=' + str(generated) + '/',
     ]
     subprocess.run(['forge', 'build', '--root', str(ROOT / 'contracts/perp'), '--offline',
         '--out', str(output / 'out'), '--cache-path', str(output / 'cache'), '--skip', 'test'],
         env=os.environ | {'FOUNDRY_REMAPPINGS': '\n'.join(remappings)}, check=True, capture_output=True)
     artifact = json.loads((output / 'out/CoreMine.sol/CoreMine.json').read_text())
     from eth_utils import keccak
-    layer_hash = '0x' + keccak((generated / 'PrrpChainLayer.sol').read_bytes()).hex()
-    compiled_layers = [value['keccak256'] for name, value in artifact['metadata']['sources'].items()
-                       if name.endswith('/PrrpChainLayer.sol')]
-    assert layer_hash in compiled_layers, 'Compiler must use the exact generated named chain layer'
+    compiled = {Path(name).name: value['keccak256'] for name, value in artifact['metadata']['sources'].items()
+                if Path(name).name in ('ChainLayer.sol', 'ChainConfiguration.sol')}
+    expected = {'ChainLayer.sol': '0x' + keccak((EVM_CHAIN_LAYER / 'ChainLayer.sol').read_bytes()).hex(),
+                'ChainConfiguration.sol': '0x' + keccak((generated / 'ChainConfiguration.sol').read_bytes()).hex()}
+    assert compiled == expected, 'Compiler must use the generic EVM layer and the exact generated configuration'
     return artifact['bytecode']['object']
 
 
