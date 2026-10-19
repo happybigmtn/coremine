@@ -1,0 +1,9 @@
+Source verdict: **CLEAR_AFFECTED_CORRECTION**. **SPEC-COREMINE-COLD-EPOCH-001 is closed on the successor only. DATA remains NOT_RUN.**
+
+Reviewed `5c3675c187680a2dbec908e512ed7fee9bf0b0de` → `8f485f99e1cb124cf0a21d63c32f61af6590b7c4`, sealed by `0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206`. Relative to the original evidence parent, the sole Source change is one line in `solana/tests/native_client_svm.ts:1004`: cold mode assigns `staleReadAddress = addresses.epoch` after loading the positive persisted mining fence.
+
+The initial currency lookup can no longer consume this cold-only fault. The selected-epoch read must supply the fence before the unchanged transport emits its controlled stale-context refusal. The strict fence comparison, expected error, one-shot consumption, no-broadcast and pending-preservation assertions remain unchanged. Non-cold modes keep their original injection behavior. Removing this single added line reproduces the entire original test file byte-for-byte; all other Source images, production and financial rules remain identical.
+
+The original adverse review remains preserved. Its unaffected inspection carries by exact identity, including mandatory budget, durable epoch selection, finalized seed/domain handoff, consent and pending-wire protection. Manifest SHA256: `bb934572fe58ad5b3db7595778098694f70a9d6e6a1bc2d7a948e0fcc1bf5e29`; corrected test SHA256: `0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8`.
+
+No imports, TypeScript check, build, miner or SVM control ran. Any later validation must bind this corrected input and retain actual results under a separately eligible assignment. Complete worker, pre-C executable/layout admission, budgeted PDA, later-epoch lifecycle, complete costs, shared supply and live/public qualification remain open. All original provider and operation boundaries remain intact; this receipt grants no runtime authority.

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-10-19T06:59:02.579916+00:00",
+  "owner": "/root/coremine_owner",
+  "source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "evidence": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "authority": "Standing canonical owned-local build/testing policy; distinct new finite cold handoff acceptance, not old refused Gate/correction/window replay or Source-vote authority",
+  "phases": "strict60+5, smallest3unitcontrols30+5, two finite_cold_mining_ host controls450+15; total ordinary execution bound600, canonicalF single heavy max2global",
+  "prerequisites": "Exact updatedTS/source/dependency maps; admittedELFs/cachedtools/prebuiltminer. Separate success+integrity observations before every dependent phase. Host build allowed, no C/SBF rebuild/install",
+  "failure_policy": "Preserve failure and stop, no automatic retry/capraise/repair",
+  "scope": "Two tokens, same-bank noepoch\u2192realstart/seed\u2192fullRSA2048/T1000/all64MR\u2192proof/collect/cleanup/recovery; no mockonly/preseed substitution",
+  "retained_holds": "Original Gate/correction/unsignedwindow/continuous/live/externalRPC,123/238/SERVER/211,PRRPnative120budget0,public/sign/keys/funds/deployment unchanged",
+  "no_budget_transfer": "Prior unused bounds do not replenish any experimental grant"
+}

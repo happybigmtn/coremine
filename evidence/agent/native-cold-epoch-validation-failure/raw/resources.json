@@ -1,0 +1,25 @@
+{
+  "tested_source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "tested_head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "strict": {
+    "exit": 1,
+    "integrity_exit": 0,
+    "elapsed_seconds": 0.432,
+    "diagnostic": "solana/tests/native_client_svm.ts(967,61): error TS2739: Type ReadonlyUint8Array<ArrayBuffer> is missing the following properties from type Uint8Array<ArrayBufferLike>: copyWithin, fill, reverse, set, sort"
+  },
+  "unit": "NOT_STARTED",
+  "rust_host_build": "NOT_STARTED",
+  "SVM_journeys": "NOT_STARTED",
+  "miner_C_or_rebuild": "NOT_STARTED",
+  "SBF_build": "NOT_STARTED",
+  "source_images_fixed": 351,
+  "inputs_fixed": 43,
+  "node_cache_fixed": 4155,
+  "prebuilt_miner_hash": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736",
+  "prebuilt_miner_mtime_unchanged": true,
+  "active_child_seconds": 0.432,
+  "allocation_seconds": 600,
+  "unused_not_transferred_seconds": 599.568,
+  "transaction_counts_fees_rent_CU": "UNKNOWN; no current runtime executed",
+  "next_dependency": "Owned test-source readonly-byte copy correction only after separately assigned affected source/review; no correction or rerun in this phase."
+}

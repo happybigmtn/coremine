@@ -1,0 +1,9 @@
+**CLEAR — affected Source correction; DATA NOT_RUN.** Reviewed `8f485f99e1cb124cf0a21d63c32f61af6590b7c4` against preserved `551f843d5fbc129ba164f6a84152a4b6b872f361` / Source `5c3675c…`, sealed by `0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206`.
+
+SPEC-COREMINE-COLD-EPOCH-001 closes in this successor's proposed control. After loading the positive persisted mining fence, `verify-resume` now targets the one-shot stale read at `addresses.epoch` only in cold mode. The assembly's preliminary immutable-currency lookup therefore cannot consume the injected fault. The selected-epoch read must still present the saved minimum context before the transport returns the original controlled refusal.
+
+The complete delta is exactly one insertion. The strict fence comparison, expected error, one-shot consumption assertion, no-broadcast check and pending recovery guards remain byte-exact. Non-cold modes retain the original untargeted injection. Production assembly, Rust controls, other original Source images and nineteen dependencies match their reviewed hashes; this changes neither financial admission nor stale-state acceptance.
+
+The original Standards clearance and Spec adverse report remain immutable and referenced. This corrects a static fixture incompatibility, not an observed runtime failure or GREEN. All imports, TypeScript, compiler/miner/SVM and both proposed cold journeys remain UNRUN. Any future eligible preparation must bind the new TS image; the old prospective input hash cannot stand for this successor.
+
+No new documented-standard breach or actionable heuristic finding. Full worker, pre-C executable/layout admission, budgeted PDA, later lifecycle/autonomy, complete costs/shared supply/live/public qualification and original provider holds remain open. Exact Source/evidence/reuse pins accompany this correction-only vote. No execution or publication authority follows.

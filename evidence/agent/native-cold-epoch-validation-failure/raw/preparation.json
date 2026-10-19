@@ -1,0 +1,42 @@
+{
+  "head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "source_images": 351,
+  "inputs": 43,
+  "node_cache": 4155,
+  "reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/correction-review.json": {
+      "sha256": "a31c38d12fd83183420c1846deb948696d7008e0567f7ae230a1d55494051674",
+      "verdict_fields": {
+        "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+        "data_verdict": "NOT_RUN"
+      }
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/correction-review.json": {
+      "sha256": "b7c8d94302158660f3097c63d9dce2a5554900f204f5d0861d0424bb0d4e65c6",
+      "verdict_fields": {
+        "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+        "data_verdict": "NOT_RUN"
+      }
+    }
+  },
+  "scope_pin": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-preparation-20261019/root-runtime-scope.json",
+    "sha256": "7a376fd39222bca113fb2cffa2eece73390619a177f2ba0ec4fe93f3e1395da6"
+  },
+  "source_mtime_ns": 1792393181624455464,
+  "binary_mtime_ns": 1792393227679319223,
+  "prebuilt_miner_sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736",
+  "runtime_cache": "reflink copied terminal budget target, unchanged frozen donor",
+  "limits": {
+    "total_child_envelope": 600,
+    "strict": 60,
+    "unit": 30,
+    "runtime": 450,
+    "graces": [
+      5,
+      5,
+      15
+    ]
+  }
+}

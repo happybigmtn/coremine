@@ -1,0 +1,9 @@
+# Finite cold handoff validation — stopped at strict TypeScript
+
+Exact Source8f485f99e1cb124cf0a21d63c32f61af6590b7c4 / tested evidence0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206 in fresh HOME execution clone. Original5c/551/adverse and corrected-source votes remain preserved. No Source changes during this phase.
+
+Configured pinned TypeScript command actually failed: child1/outer1 in0.432seconds, integrity0. TS2739 at solana/tests/native_client_svm.ts967:61: ReadonlyUint8Array<ArrayBuffer> lacks mutable Uint8Array methods. The new selection-controls test passes bytes(addresses.currency) directly into its existing mutable-seed pda helper. A separately assigned minimal fixture correction can copy the bytes explicitly; none was authored here. This is an actual compile failure, not an SVM/proof/financial failure.
+
+Stopped immediately after terminal; three proposed units, host Rust build and both full-proof SVM journeys were NOT_STARTED. No import/runtime/miner/C/SBF/RPC/signing/funds operation occurred beyond the authorized offline TypeScript check itself. No rerun, repair, cap increase or skipped-assertion substitution. Charged0.432/600child seconds;599.568unused supplies no new allocation.
+
+All351 Source images,43 inputs and4155 cached dependency members matched before/after. The admitted ELF and exact prebuilt miner hashes remain fixed; miner nanosecond mtime unchanged and newer than its sole source prerequisite. Frozen donor source/results unchanged. Raw exit saved before diagnosis. There is no current transaction/fee/rent/CU result or live/fullworker/savings claim. Full both-token same-bank acceptance, early code/layout admission, budgeted PDA, later autonomy, shared supply/full costs/live/public and original specific holds remain required. Root alone integrates/remotes; original affected assessment required for this failed result and any later correction.
