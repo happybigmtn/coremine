@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { address } from "@solana/kit";
@@ -71,4 +71,51 @@ test("a successful miner's records are returned by step", async () => {
   );
   assert.deepEqual(records.get("proof"), { step: "proof", value: "0x01" });
   assert.ok(records.has("done"));
+});
+
+test("an aborted miner run ends its whole process group and releases the journey lease", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "coremine-miner-abort-"));
+  const executable = join(directory, "fake-miner");
+  // A wrapper whose own child inherits the lease: stopping only the wrapper would orphan it.
+  await writeFile(executable, `#!/bin/sh\necho $$ > "${directory}/wrapper.pid"\nsleep 60 &\necho $! > "${directory}/child.pid"\nwait\n`);
+  await chmod(executable, 0o700);
+  const store = new CheckpointStore(directory);
+  const lease = await store.lock();
+  const controller = new AbortController();
+  try {
+    const running = new NativeMiner(executable, join(directory, "values"), lease, controller.signal).run(statement);
+    const pid = async (name: string) => {
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const text = await readFile(join(directory, name), "utf8").catch(() => "");
+        if (text.trim()) return Number(text.trim());
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      throw new Error(`${name} was not written`);
+    };
+    const pids = [await pid("wrapper.pid"), await pid("child.pid")];
+    controller.abort();
+    await assert.rejects(running, /aborted|stopped/i);
+    for (const item of pids) assert.throws(() => process.kill(item, 0), { code: "ESRCH" }, `process ${item} is gone`);
+    await lease();
+    const again = await store.lock();
+    await again();
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("a miner run with an already aborted signal never starts", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "coremine-miner-abort-"));
+  const executable = join(directory, "fake-miner");
+  await writeFile(executable, `#!/bin/sh\ntouch "${directory}/started"\n`);
+  await chmod(executable, 0o700);
+  const lease = await new CheckpointStore(directory).lock();
+  try {
+    await assert.rejects(new NativeMiner(executable, join(directory, "values"), lease, AbortSignal.abort()).run(statement),
+      /aborted|stopped/i);
+    await assert.rejects(readFile(join(directory, "started")), { code: "ENOENT" });
+  } finally {
+    await lease();
+    await rm(directory, { recursive: true, force: true });
+  }
 });

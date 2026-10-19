@@ -2,9 +2,12 @@
 // Before anything is signed it runs a mandatory preflight (local inputs, genesis,
 // deployment admission, signer possession, fee cap and balance against budget),
 // then mines epoch after epoch (start or seed, prove, collect, clean up), one journey
-// directory per epoch, and resumes a killed run where it stopped.
+// directory per epoch, and resumes a killed run where it stopped. `stop` (or SIGTERM)
+// ends a running worker between steps, terminating any native miner it started;
+// `status` reports the current epochs, totals and budget left. Before each new epoch the
+// worker checks the fee cap and funds again, and it starts no epoch they cannot cover.
 import { parseArgs } from "node:util";
-import { access, constants, lstat, readFile } from "node:fs/promises";
+import { access, constants, lstat, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
@@ -22,6 +25,9 @@ import {
   type KeyPairSigner,
   type TransactionMessageBytesBase64,
 } from "@solana/kit";
+import { Program } from "@anchor-lang/core";
+import idl from "../idl/coremine.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
 import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
 import {
   admitNativeDeploymentV1,
@@ -29,7 +35,7 @@ import {
   openNativeMiningV1,
   type NativeDeploymentAdmissionV1,
 } from "./native-client.js";
-import type { NativeRpc } from "./transactions.js";
+import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
 
 const U64_MAX = (1n << 64n) - 1n;
@@ -41,11 +47,13 @@ export const EPOCH_TRANSACTIONS = 101n;
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
 /** Consecutive failed steps before the worker stops with `mining_failed`. */
 const RETRIES = 10;
+/** How long `stop` waits for a running worker to finish its step and exit. */
+const STOP_TIMEOUT_MS = 120_000;
 
 export interface NativeWorkerStatusV1 {
   version: 1;
   family: "solana";
-  status: "refused" | "failed" | "stopped" | "paused";
+  status: "refused" | "failed" | "stopped" | "paused" | "running";
   reason?: string;
   detail?: string;
   [field: string]: unknown;
@@ -74,8 +82,9 @@ class Refused extends Error {
   }
 }
 
-const USAGE = "usage: worker.ts start|resume --config <file>";
-type WorkerAction = "start" | "resume";
+const USAGE = "usage: worker.ts start|resume|status|stop --config <file>";
+type WorkerAction = "start" | "resume" | "status" | "stop";
+const ACTIONS: ReadonlyArray<string> = ["start", "resume", "status", "stop"];
 function parseWorkerArguments(argv: ReadonlyArray<string>): { action: WorkerAction; config: string } {
   let parsed;
   try {
@@ -83,8 +92,8 @@ function parseWorkerArguments(argv: ReadonlyArray<string>): { action: WorkerActi
       strict: true, allowPositionals: true, tokens: true });
   } catch { throw new Refused("invalid_arguments", USAGE); }
   const flags = parsed.tokens.filter((token) => token.kind === "option");
-  const action = parsed.positionals[0];
-  if (parsed.positionals.length !== 1 || (action !== "start" && action !== "resume") || flags.length !== 1
+  const action = parsed.positionals[0] as WorkerAction;
+  if (parsed.positionals.length !== 1 || !ACTIONS.includes(action) || flags.length !== 1
     || typeof parsed.values.config !== "string" || parsed.tokens.some((token) => token.kind === "option-terminator"))
     throw new Refused("invalid_arguments", USAGE);
   return { action, config: parsed.values.config };
@@ -233,8 +242,21 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
     admitted = (await admitNativeDeploymentV1({ rpc, boundaryRpcs, currency: config.currency,
       deploymentAdmission: manifest })).minimumContextSlot;
   } catch (thrown) { throw new Refused("deployment_not_admitted", message(thrown)); }
-  // The fee of a one-signer transaction at the full compute limit and the priority cap
-  // bounds every worker transaction; it must fit the per-transaction fee cap.
+  const budget = await checkEpochBudget(rpc, config, signer.address);
+  return { rpc, boundaryRpcs, genesis: genesis[0]!, report: { genesis: genesis[0]!, admittedSlot: admitted.toString(),
+    ...budget } };
+}
+
+/** The funds one more epoch may need: every transaction of a direct journey at the fee cap,
+ * the rent cap and the reserve. */
+const epochRequirement = (config: NativeWorkerConfigV1) =>
+  EPOCH_TRANSACTIONS * config.budget.maximumFeeLamports + config.budget.maximumRentLamports
+    + config.budget.reserveLamports;
+
+/** The check before the first and every later epoch: the fee of a one-signer transaction at
+ * the full compute limit and the priority cap (which bounds every worker transaction) must fit
+ * the per-transaction fee cap, and the payer must hold one epoch's requirement. */
+async function checkEpochBudget(rpc: NativeRpc, config: NativeWorkerConfigV1, payer: Address) {
   let fee: bigint | null;
   try {
     const { value: lifetime } = await rpc.getLatestBlockhash({ commitment: "finalized" }).send();
@@ -242,7 +264,7 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
       getSetComputeUnitLimitInstruction({ units: MAXIMUM_COMPUTE_UNITS }),
       getSetComputeUnitPriceInstruction({ microLamports: config.budget.maximumPriorityMicroLamports }),
     ], setTransactionMessageLifetimeUsingBlockhash(lifetime,
-      setTransactionMessageFeePayer(signer.address, createTransactionMessage({ version: 0 })))));
+      setTransactionMessageFeePayer(payer, createTransactionMessage({ version: 0 })))));
     fee = (await rpc.getFeeForMessage(getBase64Decoder().decode(compiled.messageBytes) as TransactionMessageBytesBase64,
       { commitment: "finalized" }).send()).value;
   } catch { throw new Refused("rpc_unavailable", "the RPC endpoint did not quote a transaction fee"); }
@@ -251,15 +273,13 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
     throw new Refused("fee_cap_exceeded", "a transaction at the priority cap costs more than the per-transaction fee cap",
       { feeLamports: fee.toString(), maximumFeeLamports: config.budget.maximumFeeLamports.toString() });
   let balance: bigint;
-  try { balance = (await rpc.getBalance(signer.address, { commitment: "finalized" }).send()).value; }
+  try { balance = (await rpc.getBalance(payer, { commitment: "finalized" }).send()).value; }
   catch { throw new Refused("rpc_unavailable", "the RPC endpoint did not report the payer balance"); }
-  const required = EPOCH_TRANSACTIONS * config.budget.maximumFeeLamports + config.budget.maximumRentLamports
-    + config.budget.reserveLamports;
+  const required = epochRequirement(config);
   if (balance < required)
     throw new Refused("insufficient_funds", "the payer cannot cover one epoch's fees at the fee cap, the rent cap and the reserve",
-      { payer: signer.address, balanceLamports: balance.toString(), requiredLamports: required.toString() });
-  return { rpc, boundaryRpcs, genesis: genesis[0]!, report: { genesis: genesis[0]!, admittedSlot: admitted.toString(),
-    feeLamports: fee.toString(), balanceLamports: balance.toString(), requiredLamports: required.toString() } };
+      { payer, balanceLamports: balance.toString(), requiredLamports: required.toString() });
+  return { feeLamports: fee.toString(), balanceLamports: balance.toString(), requiredLamports: required.toString() };
 }
 
 /** One finished epoch journey of this state root. */
@@ -319,23 +339,37 @@ function decodeWorkerState(text: string, binding: string): NativeWorkerStateV1 {
   return state as unknown as NativeWorkerStateV1;
 }
 
-/** Holds the state root for this process (released when it exits, even on SIGKILL) and loads
- * its worker state, creating it on a first start. `resume` requires one left by an earlier start. */
-async function openWorkerState(config: NativeWorkerConfigV1, binding: string, action: WorkerAction) {
-  const store = new CheckpointFile<NativeWorkerStateV1>(config.stateRoot, { filename: WORKER_STATE,
-    decode: decodeWorkerState,
+/** A stop request for the worker holding this state root; `stop` writes it and the worker
+ * polls for it. A new start or resume clears one left for an earlier worker. */
+const STOP_REQUEST = "stop-request-v1.json";
+
+function workerStore(stateRoot: string) {
+  return new CheckpointFile<NativeWorkerStateV1>(stateRoot, { filename: WORKER_STATE, decode: decodeWorkerState,
     initial: (bound) => ({ version: 1, binding: bound, kind: "native-worker-v1", next: 1, active: [], epochs: [],
       completedActions: [] }) });
-  let release: JourneyLease;
-  try { release = await store.lock(); } catch (thrown) {
-    throw new Refused("state_root_locked", `another worker holds the state root: ${message(thrown)}`);
+}
+
+/** Takes the state root's lock, or returns undefined while a live worker holds it. */
+async function tryLock(store: CheckpointFile<NativeWorkerStateV1>): Promise<JourneyLease | undefined> {
+  try { return await store.lock(); } catch (thrown) {
+    if (thrown instanceof JourneyLockedError) return undefined;
+    throw new Refused("state_root_unsafe", `the state root cannot be locked: ${message(thrown)}`);
   }
+}
+
+/** Holds the state root for this process (released when it exits, even on SIGKILL) and loads
+ * its worker state, creating it on a first start. `resume` requires one left by an earlier start. */
+async function openWorkerState(config: NativeWorkerConfigV1, binding: string, action: "start" | "resume") {
+  const store = workerStore(config.stateRoot);
+  const release = await tryLock(store);
+  if (!release) throw new Refused("state_root_locked", "another worker holds the state root");
   try {
     const exists = await lstat(join(config.stateRoot, WORKER_STATE)).then(() => true, () => false);
     if (!exists && action === "resume")
       throw new Refused("no_worker_state", "the state root holds no worker state to resume; use start");
     const state = await store.load(binding);
     if (!exists) await store.save(state);
+    await rm(join(config.stateRoot, STOP_REQUEST), { force: true });
     return { store, state, release };
   } catch (thrown) {
     await release();
@@ -348,7 +382,21 @@ const WAITING = new Set(["pending", "waiting-start", "waiting-starting-block", "
 /** Per-transaction states; progress reports the others once each. */
 const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
-async function start(action: WorkerAction, configPath: string): Promise<NativeWorkerCommandResultV1> {
+async function start(action: "start" | "resume", configPath: string): Promise<NativeWorkerCommandResultV1> {
+  // SIGTERM or SIGINT, like a `stop` request, ends the run after the current step.
+  const stopping = new AbortController();
+  const onSignal = () => stopping.abort();
+  process.on("SIGTERM", onSignal);
+  process.on("SIGINT", onSignal);
+  try { return await mine(action, configPath, stopping); }
+  finally {
+    process.off("SIGTERM", onSignal);
+    process.off("SIGINT", onSignal);
+  }
+}
+
+async function mine(action: "start" | "resume", configPath: string, stopping: AbortController):
+  Promise<NativeWorkerCommandResultV1> {
   const config = await loadConfig(configPath);
   const signer = await loadSigner(config.keypairPath);
   await checkMiner(config.minerExecutable);
@@ -370,13 +418,19 @@ async function start(action: WorkerAction, configPath: string): Promise<NativeWo
   try { worker ??= await openWorkerState(config, binding, action); }
   catch (thrown) { if (thrown instanceof Refused) throw thrown; return failed(thrown); }
   const { store, state, release } = worker;
+  // A `stop` request is a file in the held state root; finding it ends the run like SIGTERM.
+  const watcher = setInterval(() => {
+    lstat(join(config.stateRoot, STOP_REQUEST)).then(() => stopping.abort(), () => undefined);
+  }, Math.min(Math.max(config.pollIntervalMs, 50), 1000));
+  watcher.unref();
   const options = (journey: string) => ({ rpc: preflight.rpc, boundaryRpcs: preflight.boundaryRpcs, signer,
     currency: config.currency, recipient: config.recipient, directory: join(config.stateRoot, "journeys", journey),
     expectedGenesis: preflight.genesis, minerExecutable: config.minerExecutable,
     maximumPriorityMicroLamports: config.budget.maximumPriorityMicroLamports,
     miningBudget: { maximumFeeLamports: config.budget.maximumFeeLamports,
       maximumRentLamports: config.budget.maximumRentLamports, reserveLamports: config.budget.reserveLamports },
-    deploymentAdmission: manifest, recoverRent: true, cleanupMode: "atomic-direct-v1" as const });
+    deploymentAdmission: manifest, recoverRent: true, cleanupMode: "atomic-direct-v1" as const,
+    abortSignal: stopping.signal });
   type Opened = Extract<Awaited<ReturnType<typeof openNativeMiningV1>>, { phase: "mining" }>;
   /** What this process knows about an open journey; its journals hold the durable part. */
   interface Journey { name: string; selected?: Opened; observed?: string; failures: number; previous: string }
@@ -396,6 +450,12 @@ async function start(action: WorkerAction, configPath: string): Promise<NativeWo
       journey.failures = 0;
       return value;
     } catch (thrown) {
+      // A stop interrupted this step (it terminated the miner); the journals resume it later.
+      if (stopping.signal.aborted) return undefined;
+      // The fee cap or the funds do not allow this journey's next transaction: nothing was
+      // signed, and the journey resumes once the budget or the balance allows it.
+      if (thrown instanceof NativeBudgetRefusal)
+        throw new Refused(thrown.reason, thrown.message, { journey: journey.name });
       // A miner child that outlived a killed worker holds its journey until it exits; wait
       // for it rather than counting it as a failed step.
       if (thrown instanceof JourneyLockedError) {
@@ -435,23 +495,48 @@ async function start(action: WorkerAction, configPath: string): Promise<NativeWo
     return observed;
   };
   const limited = (count: number) => config.epochLimit !== undefined && count >= config.epochLimit;
+  /** Why no new epoch may start now: the same fee cap and funds check as preflight. Open
+   * journeys still finish; the check repeats each round, so restored funds resume new epochs. */
+  let refusing: Refused | undefined;
+  const mayOpen = async () => {
+    try {
+      await checkEpochBudget(preflight.rpc, config, signer.address);
+      refusing = undefined;
+      return true;
+    } catch (thrown) {
+      if (!(thrown instanceof Refused) || thrown.reason === "rpc_unavailable") return false;
+      if (refusing?.reason !== thrown.reason)
+        process.stderr.write(`${JSON.stringify({ refusing: { reason: thrown.reason, detail: thrown.detail,
+          ...thrown.fields } })}\n`);
+      refusing = thrown;
+      return false;
+    }
+  };
+  const finished = () => ({ ...identity, epochs: state.epochs, active: state.active });
   try {
     // Journeys overlap: once the newest one has its proof admitted and only waits for the
     // proof deadline to collect, the next epoch's journey opens. The worker state changes
     // only when a journey opens or finishes, so a kill at any point resumes every open one.
     for (;;) {
+      if (stopping.signal.aborted)
+        return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", reason: "stop_requested",
+          ...finished() } };
       if (state.active.length === 0 && limited(state.epochs.length))
         return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", reason: "epoch_limit_reached",
-          ...identity, epochs: state.epochs } };
+          ...finished() } };
       const newest = state.active.at(-1);
       if (!limited(state.epochs.length + state.active.length)
-        && (newest === undefined || journeys.get(newest)?.observed === "waiting-finality")) {
+        && (newest === undefined || journeys.get(newest)?.observed === "waiting-finality") && await mayOpen()) {
         state.active.push(journeyName(state.next));
         state.next += 1;
         await store.save(state);
       }
+      if (state.active.length === 0 && refusing)
+        return { exitCode: 2, output: { version: 1, family: "solana", status: "refused", reason: refusing.reason,
+          detail: refusing.detail, ...refusing.fields, ...finished() } };
       let waiting = true;
       for (const name of [...state.active]) {
+        if (stopping.signal.aborted) break;
         const observed = await step(name);
         if (observed === undefined || WAITING.has(observed)) continue;
         waiting = false;
@@ -470,18 +555,136 @@ async function start(action: WorkerAction, configPath: string): Promise<NativeWo
         journeys.delete(name);
         process.stderr.write(`${JSON.stringify({ epoch_finished: record })}\n`);
       }
-      if (waiting) await sleep(config.pollIntervalMs);
+      if (waiting && !stopping.signal.aborted) await sleep(config.pollIntervalMs);
     }
   } catch (thrown) {
+    if (thrown instanceof Refused)
+      return { exitCode: 2, output: { version: 1, family: "solana", status: "refused", reason: thrown.reason,
+        detail: thrown.detail, ...thrown.fields, ...finished() } };
     return failed(thrown);
   } finally {
+    clearInterval(watcher);
     await release();
+  }
+}
+
+interface JournalRead { completedActions: Array<string>; feeLamports?: string; pending?: unknown }
+/** A journal's committed actions and fees, read as is (journals are replaced by atomic rename). */
+async function readJournal(path: string): Promise<JournalRead | undefined> {
+  let text: string;
+  try { text = await readFile(path, "utf8"); } catch (thrown) {
+    if (thrown instanceof Error && "code" in thrown && thrown.code === "ENOENT") return undefined;
+    throw thrown;
+  }
+  const journal = JSON.parse(text) as JournalRead;
+  if (!Array.isArray(journal.completedActions)
+    || (journal.feeLamports !== undefined && !/^(0|[1-9][0-9]*)$/.test(String(journal.feeLamports))))
+    throw new Error(`invalid journal ${path}`);
+  return journal;
+}
+
+/** One journey's selected epoch and what its journals committed. */
+async function readJourney(stateRoot: string, name: string) {
+  const directory = join(stateRoot, "journeys", name);
+  const selection = await readFile(join(directory, "active-epoch-v1.json"), "utf8")
+    .then((text) => (JSON.parse(text) as { selected?: { epoch: string; number: string } }).selected, () => undefined);
+  let transactions = 0, feeLamports = 0n, pending = false;
+  for (const journal of await Promise.all([join(directory, "bootstrap", "epoch-bootstrap-v1.json"),
+    join(directory, "mining", "journey.json")].map(readJournal))) {
+    if (!journal) continue;
+    transactions += journal.completedActions.length;
+    feeLamports += BigInt(journal.feeLamports ?? "0");
+    pending ||= journal.pending !== undefined;
+  }
+  return { journey: name, ...(selection ? { epoch: selection.epoch, epochNumber: selection.number } : {}),
+    transactions, feeLamports, pending };
+}
+
+/** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */
+async function status(configPath: string): Promise<NativeWorkerCommandResultV1> {
+  const config = await loadConfig(configPath);
+  const signer = await loadSigner(config.keypairPath);
+  const manifest = await loadManifest(config.deploymentManifest, config.currency);
+  const none = () => new Refused("no_worker_state", "the state root holds no worker state; use start");
+  if (!await checkStateRoot(config.stateRoot)) throw none();
+  const binding = workerBinding(config, signer.address, manifest);
+  // A running worker replaces its state file by atomic rename, so it is read as is; an idle
+  // state root is held while it is read.
+  const release = await tryLock(workerStore(config.stateRoot));
+  let state: NativeWorkerStateV1;
+  let journeys: Array<Awaited<ReturnType<typeof readJourney>>>;
+  try {
+    const text = await readFile(join(config.stateRoot, WORKER_STATE), "utf8").catch(() => undefined);
+    if (text === undefined) throw none();
+    state = decodeWorkerState(text, binding);
+    journeys = await Promise.all([...state.epochs.map((epoch) => epoch.journey), ...state.active]
+      .map((name) => readJourney(config.stateRoot, name)));
+  } finally { await release?.(); }
+  const fees = journeys.reduce((total, journey) => total + journey.feeLamports, 0n);
+  const totals: Record<string, unknown> = {
+    epochsCollected: state.epochs.filter((epoch) => epoch.outcome === "collected").length,
+    epochsExpired: state.epochs.filter((epoch) => epoch.outcome === "expired").length,
+    transactions: journeys.reduce((total, journey) => total + journey.transactions, 0),
+    feeLamports: fees.toString(),
+  };
+  const active = journeys.filter((journey) => state.active.includes(journey.journey))
+    .map(({ feeLamports, ...journey }) => ({ ...journey, feeLamports: feeLamports.toString() }));
+  // Rewards and the balance come from finalized chain state: each collected claim minted its
+  // epoch's budget divided by that epoch's claim count.
+  let chain: Record<string, unknown>;
+  try {
+    const rpc = createSolanaRpc(config.rpcUrls[0]);
+    const program = new Program<Solana>(idl as Solana, { rpc });
+    let rewards = 0n;
+    for (const epoch of state.epochs.filter((item) => item.outcome === "collected")) {
+      const data = (await program.account.nativeEpoch.fetch(epoch.epoch, { commitment: "finalized" })).data;
+      rewards += data.budget / data.count;
+    }
+    const balance = (await rpc.getBalance(signer.address, { commitment: "finalized" }).send()).value;
+    const required = epochRequirement(config);
+    totals.rewardTokens = rewards.toString();
+    chain = { budget: { balanceLamports: balance.toString(), reserveLamports: config.budget.reserveLamports.toString(),
+      budgetLeftLamports: (balance > config.budget.reserveLamports ? balance - config.budget.reserveLamports : 0n).toString(),
+      epochRequirementLamports: required.toString(), newEpochFunded: balance >= required } };
+  } catch (thrown) {
+    chain = { chainError: message(thrown) };
+  }
+  return { exitCode: 0, output: { version: 1, family: "solana", status: release ? "stopped" : "running",
+    currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot,
+    currentEpoch: active.at(-1) ?? null, active, epochs: state.epochs, totals, ...chain } };
+}
+
+/** Asks the worker holding the state root to stop and waits until it has exited. */
+async function stop(configPath: string): Promise<NativeWorkerCommandResultV1> {
+  const config = await loadConfig(configPath);
+  const stopped = (reason: string): NativeWorkerCommandResultV1 => ({ exitCode: 0, output: { version: 1,
+    family: "solana", status: "stopped", reason, stateRoot: config.stateRoot } });
+  if (!await checkStateRoot(config.stateRoot)) return stopped("not_running");
+  const store = workerStore(config.stateRoot);
+  const request = join(config.stateRoot, STOP_REQUEST);
+  const deadline = Date.now() + STOP_TIMEOUT_MS;
+  let requested = false;
+  for (;;) {
+    const release = await tryLock(store);
+    if (release) {
+      try { await rm(request, { force: true }); } finally { await release(); }
+      return stopped(requested ? "stop_requested" : "not_running");
+    }
+    // Written again on every round, in case a newer worker started and cleared it.
+    await writeFile(request, JSON.stringify({ version: 1, requestedAt: new Date().toISOString() }), { mode: 0o600 });
+    requested = true;
+    if (Date.now() > deadline)
+      return { exitCode: 1, output: { version: 1, family: "solana", status: "failed", reason: "stop_timeout",
+        detail: "the worker did not exit; its stop request stays in place", stateRoot: config.stateRoot } };
+    await sleep(100);
   }
 }
 
 export async function runNativeWorkerCommandV1(argv: ReadonlyArray<string>): Promise<NativeWorkerCommandResultV1> {
   try {
     const { action, config } = parseWorkerArguments(argv);
+    if (action === "status") return await status(config);
+    if (action === "stop") return await stop(config);
     return await start(action, config);
   } catch (thrown) {
     if (thrown instanceof Refused)

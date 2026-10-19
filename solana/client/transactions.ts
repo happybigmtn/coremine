@@ -70,6 +70,16 @@ export function assertNativeBudgetSigner(signer: TransactionSigner): asserts sig
     throw new Error("Budgeted native transactions require an immutable partial signer without a modifying interface");
 }
 
+/** A budgeted transaction the caller's policy does not allow: its exact fee is above the
+ * per-transaction fee cap, or the payer cannot cover it with the refundable rent and reserve.
+ * Nothing is signed or sent; an unavailable or stale quote is a plain, retryable error. */
+export class NativeBudgetRefusal extends Error {
+  constructor(readonly reason: "fee_cap_exceeded" | "insufficient_funds", message: string) {
+    super(message);
+    this.name = "NativeBudgetRefusal";
+  }
+}
+
 export interface NativeSubmissionBudget {
   readonly maximumFeeLamports: bigint;
   readonly additionalDebitLamports: bigint;
@@ -97,8 +107,9 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       this.budget = Object.freeze({ ...budget });
     }
   }
-  private async enforceBudget(messageBytes: ReadonlyUint8Array): Promise<void> {
-    if (!this.budget) return;
+  /** Checks a budgeted message against the policy and returns its exact fee quote. */
+  private async enforceBudget(messageBytes: ReadonlyUint8Array): Promise<bigint | undefined> {
+    if (!this.budget) return undefined;
     assertNativeBudgetSigner(this.signer);
     const config = { commitment: "confirmed" as const,
       minContextSlot: BigInt(this.state.minimumContextSlot ?? "0") };
@@ -109,14 +120,22 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     if (quote.context.slot < config.minContextSlot || quote.value === null || typeof quote.value !== "bigint" || quote.value < 0n)
       throw new Error("Exact transaction fee is unavailable");
     if (quote.value > this.budget.maximumFeeLamports)
-      throw new Error("Exact transaction fee exceeds caller cap");
+      throw new NativeBudgetRefusal("fee_cap_exceeded", "Exact transaction fee exceeds caller cap");
     const needed = quote.value + this.budget.additionalDebitLamports + this.budget.reserveLamports;
     if (needed > (1n << 64n) - 1n) throw new Error("Fee/rent/reserve requirement exceeds u64");
     const balance = await this.rpc.getBalance(this.signer.address,
       { ...config, minContextSlot: quote.context.slot > config.minContextSlot ? quote.context.slot : config.minContextSlot }).send();
     if (balance.context.slot < quote.context.slot || balance.context.slot < config.minContextSlot
-      || typeof balance.value !== "bigint" || balance.value > (1n << 64n) - 1n || balance.value < needed)
-      throw new Error("Payer cannot cover exact fee, refundable rent and reserve");
+      || typeof balance.value !== "bigint" || balance.value > (1n << 64n) - 1n)
+      throw new Error("Payer balance is unavailable for the exact fee, refundable rent and reserve");
+    if (balance.value < needed)
+      throw new NativeBudgetRefusal("insufficient_funds", "Payer cannot cover exact fee, refundable rent and reserve");
+    return quote.value;
+  }
+  /** A landed transaction paid its fee whether or not its instructions succeeded. */
+  private chargeFee(pending: PendingTransaction): void {
+    if (pending.feeLamports === undefined) return;
+    this.state.feeLamports = (BigInt(this.state.feeLamports ?? "0") + BigInt(pending.feeLamports)).toString();
   }
   private retainReadFence(slot: bigint): void {
     const previous = BigInt(this.state.minimumContextSlot ?? "0");
@@ -138,11 +157,13 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       // A failed transaction is atomic: it debited only its fee, and its
       // signature cannot land again. Reread state at its slot before replacing it.
       this.retainReadFence(observed.slot);
+      this.chargeFee(pending);
       delete this.state.pending;
       await this.store.save(this.state);
       return "expired";
     }
     if (observed?.confirmationStatus === "finalized" && observed.err) {
+      if (this.state.failure === undefined) this.chargeFee(pending);
       this.state.failure = JSON.stringify(observed.err, (_, v: unknown) =>
         typeof v === "bigint" ? v.toString() : v,
       );
@@ -154,6 +175,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     if (observed?.confirmationStatus === "finalized") {
       this.retainReadFence(observed.slot);
       this.state.completedActions.push(pending.action);
+      this.chargeFee(pending);
       delete this.state.pending;
       await this.store.save(this.state);
       return "finalized";
@@ -283,7 +305,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       assertNativeBudgetSigner(signer);
       return signer;
     }) : undefined;
-    await this.enforceBudget(approved ?? compiled.messageBytes);
+    const fee = await this.enforceBudget(approved ?? compiled.messageBytes);
     signers?.forEach(assertNativeBudgetSigner);
     // The budgeted branch signs the exact precompiled transaction, not a new
     // compilation of potentially caller-owned instruction buffers after await.
@@ -301,6 +323,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       signature: getSignatureFromTransaction(signed),
       wireBase64: wire,
       lastValidBlockHeight: blockhash.lastValidBlockHeight.toString(),
+      ...(fee === undefined ? {} : { feeLamports: fee.toString() }),
     };
     await this.store.save(this.state);
     return this.reconcile();
