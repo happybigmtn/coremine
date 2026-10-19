@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
-import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type AddressInfo } from "node:net";
 import {
@@ -29,6 +29,7 @@ import {
 } from "@solana/kit";
 import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
+import { fetchSysvarClock } from "@solana/sysvars";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
@@ -166,14 +167,17 @@ async function configure(name: string, change: { config?: Record<string, unknown
   await writeFile(path, JSON.stringify(config), { mode: 0o600 });
   return path;
 }
-function run(config: string): { done: Promise<{ code: number | null; stdout: string }>; running: () => boolean } {
-  const child = spawn(process.execPath, ["--import", "tsx", "client/worker.ts", "start", "--config", config],
+type Run = { done: Promise<{ code: number | null; signal: NodeJS.Signals | null; stdout: string }>;
+  running: () => boolean; kill: () => void };
+function run(config: string, action: "start" | "resume" = "start"): Run {
+  const child = spawn(process.execPath, ["--import", "tsx", "client/worker.ts", action, "--config", config],
     { stdio: ["ignore", "pipe", "inherit"] });
   let stdout = "", exited = false;
   child.stdout.on("data", (chunk: Buffer) => { stdout += chunk.toString("utf8"); });
-  return { running: () => !exited, done: new Promise((resolve) => child.on("close", (code) => {
-    exited = true; resolve({ code, stdout });
-  })) };
+  return { running: () => !exited, kill: () => { child.kill("SIGKILL"); },
+    done: new Promise((resolve) => child.on("close", (code, signal) => {
+      exited = true; resolve({ code, signal, stdout });
+    })) };
 }
 const document = (stdout: string) => {
   assert.equal(stdout.trim().split("\n").length, 1, `one JSON document: ${stdout}`);
@@ -200,53 +204,147 @@ for (const [reason, change] of refusals) {
 }
 assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch, 0n);
 
-// Cold start to a collected epoch. The fixture only moves the cluster clock, from chain state
-// and the worker's finalized commitment record, as block production and time would.
+// Cold start through two consecutive collected epochs, with the worker SIGKILLed in the
+// middle of the first epoch's proof and resumed. The fixture only moves the cluster clock,
+// from chain state and the worker's own records, as block production and time would. Each
+// epoch has its own journey directory under the one state root; the next epoch's journey
+// runs while the previous one waits for its proof deadline to collect.
+const EPOCHS = 2n;
+const ledger = async () => await control("testLedger") as { committed: number; feeLamports: number; rentHeldLamports: number };
+const ledgerBefore = await ledger();
 const balanceBefore = (await rpc.getBalance(signer.address).send()).value;
-const mining = run(await configure("mining"));
-const journal = join(worker, "mining-state", "journeys", "0001", "mining", "journey.json");
-const moved = { startingBlock: false, commitDeadline: false, proofDeadline: false };
-while (mining.running()) {
-  const currency = (await program.account.nativeCurrency.fetch(prepared.currency)).data;
-  if (currency.latestEpoch >= 1n) {
-    const epoch = (await program.account.nativeEpoch.fetch(await epochAddress(1n))).data;
-    const seeded = new Uint8Array(epoch.seed).some(Boolean);
-    if (!seeded && !moved.startingBlock) { await control("testEpochHashes", ["available"]); moved.startingBlock = true; }
-    const committed = seeded && await readFile(journal, "utf8").then((text) =>
-      (JSON.parse(text) as { completedActions: Array<string> }).completedActions.includes("commit"), () => false);
-    if (committed && !moved.commitDeadline) { await control("testWarp", [epoch.commitDeadline]); moved.commitDeadline = true; }
-    if (epoch.count >= 1n && !moved.proofDeadline) { await control("testWarp", [epoch.proofDeadline]); moved.proofDeadline = true; }
+const config = await configure("mining", { config: { epochLimit: EPOCHS.toString() } });
+const journeys = join(worker, "mining-state", "journeys");
+const readJson = <T>(path: string) => readFile(path, "utf8").then((text) => JSON.parse(text) as T, () => undefined);
+const completedActions = async (path: string) =>
+  (await readJson<{ completedActions: Array<string> }>(path))?.completedActions ?? [];
+/** The journey directory that selected epoch `number`, from its own selection record. */
+async function journeyOf(number: bigint): Promise<string | undefined> {
+  for (const name of await readdir(journeys).catch(() => [] as Array<string>)) {
+    const selection = await readJson<{ selected?: { number: string } }>(join(journeys, name, "active-epoch-v1.json"));
+    if (selection?.selected?.number === number.toString()) return name;
+  }
+  return undefined;
+}
+let now: bigint = (await fetchSysvarClock(rpc)).unixTimestamp;
+const warp = async (timestamp: bigint) => {
+  assert.ok(timestamp >= now, "the cluster clock only moves forward");
+  await control("testWarp", [timestamp]); now = timestamp;
+};
+const moved = new Map<bigint, { startingBlock: boolean; commitDeadline: boolean; proofDeadline: boolean }>();
+for (let number = 1n; number <= EPOCHS; number++)
+  moved.set(number, { startingBlock: false, commitDeadline: false, proofDeadline: false });
+let mining = run(config);
+let killed = false;
+const runs: Array<Awaited<Run["done"]>> = [];
+for (;;) {
+  if (!mining.running()) {
+    const finished = await mining.done;
+    runs.push(finished);
+    if (!killed || runs.length > 1) break;
+    // The killed worker left its first epoch mid-proof; resume completes it and continues.
+    assert.equal(finished.signal, "SIGKILL", finished.stdout);
+    mining = run(config, "resume");
+    continue;
+  }
+  const latest = (await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch;
+  for (let number = 1n; number <= EPOCHS && number <= latest; number++) {
+    const step = moved.get(number)!;
+    const address = await epochAddress(number);
+    const epoch = (await program.account.nativeEpoch.fetch(address)).data;
+    if (!new Uint8Array(epoch.seed).some(Boolean) && !step.startingBlock) {
+      // The bank's starting-block control reads the epoch from addresses.json.
+      await writeFile(join(directory, "addresses.json"), JSON.stringify({ currency: prepared.currency,
+        epoch: address, mint: prepared.mint }), { mode: 0o600 });
+      assert.ok(epoch.startTime + 1n >= now);
+      now = BigInt((await control("testEpochHashes", ["available"]) as { timestamp: number }).timestamp);
+      step.startingBlock = true;
+    }
+    const journey = await journeyOf(number);
+    const journal = journey ? await completedActions(join(journeys, journey, "mining", "journey.json")) : [];
+    if (journal.includes("commit") && !step.commitDeadline) { await warp(epoch.commitDeadline); step.commitDeadline = true; }
+    if (number === 1n && !killed && journal.filter((item) => item.startsWith("advance:")).length >= 10) {
+      mining.kill(); killed = true;
+    }
+    // Collection waits for the proof deadline, after the next epoch has its commitment.
+    if (epoch.count >= 1n && !step.proofDeadline && (number === EPOCHS || moved.get(number + 1n)!.commitDeadline)) {
+      await warp(epoch.proofDeadline); step.proofDeadline = true;
+    }
   }
   await Promise.race([mining.done, new Promise((resolve) => setTimeout(resolve, 25))]);
 }
-const result = await mining.done;
+assert.ok(killed, "the worker was killed mid-epoch");
+assert.equal(runs.length, 2);
+const result = runs[1]!;
 const output = document(result.stdout);
 assert.equal(result.code, 0, result.stdout);
-assert.equal(output.status, "collected"); assert.equal(output.state, "closed");
-assert.equal(output.epochNumber, "1"); assert.equal(output.epoch, await epochAddress(1n));
+assert.equal(output.status, "stopped"); assert.equal(output.reason, "epoch_limit_reached");
 assert.equal(output.currency, prepared.currency); assert.equal(output.recipient, signer.address);
-assert.deepEqual(moved, { startingBlock: true, commitDeadline: true, proofDeadline: true });
+const expectedEpochs = [];
+for (let number = 1n; number <= EPOCHS; number++) {
+  expectedEpochs.push({ journey: number.toString().padStart(4, "0"), epoch: await epochAddress(number),
+    epochNumber: number.toString(), outcome: "collected" });
+  assert.equal(moved.get(number)!.proofDeadline, true);
+}
+assert.deepEqual(output.epochs, expectedEpochs);
+assert.deepEqual((await readdir(journeys)).sort(), ["0001", "0002"], "the epoch limit opens no further journey");
 
-// The first era's whole epoch budget (example profile) is minted to the recipient.
+// Every epoch's claim is collected exactly once across the kill: each journey journal holds
+// one commitment, proof, admission, collection and cleanup, and each epoch exactly one claim.
+// Every transaction committed in the run is one journal action: nothing was sent twice.
 const reward = BigInt(exampleProfile.epochBudget);
-const epoch = (await program.account.nativeEpoch.fetch(await epochAddress(1n))).data;
-assert.equal(epoch.count, 1n); assert.equal(epoch.collectedCount, 1n);
-assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.minedTotal, reward);
-assert.equal((await fetchMint(rpc, prepared.mint)).data.supply, reward);
+let journalActions = 0;
+for (let number = 1n; number <= EPOCHS; number++) {
+  const epoch = (await program.account.nativeEpoch.fetch(await epochAddress(number))).data;
+  assert.equal(epoch.count, 1n); assert.equal(epoch.collectedCount, 1n);
+  const name = number.toString().padStart(4, "0");
+  const completed = await completedActions(join(journeys, name, "mining", "journey.json"));
+  for (const action of ["commit", "begin", "admit", "collect", "close-direct-v1"])
+    assert.equal(completed.filter((item) => item === action).length, 1, `${action} of epoch ${number}`);
+  assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 89);
+  assert.equal(new Set(completed).size, completed.length, `no action of epoch ${number} repeats`);
+  const bootstrap = await completedActions(join(journeys, name, "bootstrap", "epoch-bootstrap-v1.json"));
+  // The first epoch is started and seeded by the worker; later ones by the advance that the
+  // protocol requires of the previous journey's first transaction after its commitment deadline.
+  assert.deepEqual(bootstrap, number === 1n ? ["epoch-start:1", "epoch-seed:1"] : []);
+  journalActions += completed.length + bootstrap.length;
+}
+const ledgerAfter = await ledger();
+const committed = ledgerAfter.committed - ledgerBefore.committed;
+assert.equal(committed, journalActions, "each committed transaction is exactly one journal action");
+
+// Rewards, fees and rent reconcile exactly. The recipient holds both epochs' budgets and the
+// mint issued nothing else. The payer paid one 5000-lamport signature per committed
+// transaction (no priority fee, no duplicate or replacement after the kill), and the only rent
+// still held is in the epoch accounts the run started and the recipient's token account:
+// every commitment, proof and claim account was closed back to the payer.
+assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.minedTotal, EPOCHS * reward);
+assert.equal((await fetchMint(rpc, prepared.mint)).data.supply, EPOCHS * reward);
 const destination = (await getProgramDerivedAddress({ programAddress: ASSOCIATED, seeds: [
   getAddressEncoder().encode(signer.address), getAddressEncoder().encode(tokenProgram),
   getAddressEncoder().encode(prepared.mint)] }))[0];
 const tokens = (await fetchToken(rpc, destination)).data;
-assert.equal(tokens.amount, reward); assert.equal(tokens.owner, signer.address);
-const completed = (JSON.parse(await readFile(journal, "utf8")) as { completedActions: Array<string> }).completedActions;
-for (const action of ["commit", "begin", "admit", "collect", "close-direct-v1"])
-  assert.equal(completed.filter((item) => item === action).length, 1, action);
-assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 89);
-const bootstrap = JSON.parse(await readFile(join(worker, "mining-state", "journeys", "0001", "bootstrap",
-  "epoch-bootstrap-v1.json"), "utf8")) as { completedActions: Array<string> };
-assert.deepEqual(bootstrap.completedActions, ["epoch-start:1", "epoch-seed:1"]);
-assert.ok((await rpc.getBalance(signer.address).send()).value < balanceBefore);
+assert.equal(tokens.amount, EPOCHS * reward); assert.equal(tokens.owner, signer.address);
+let rentHeld: bigint = (await rpc.getAccountInfo(destination, { encoding: "base64" }).send()).value!.lamports;
+const started = (await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch;
+for (let number = 1n; number <= started; number++)
+  rentHeld += (await rpc.getAccountInfo(await epochAddress(number), { encoding: "base64" }).send()).value!.lamports;
+const fees = BigInt(ledgerAfter.feeLamports - ledgerBefore.feeLamports);
+assert.equal(fees, BigInt(committed) * 5000n);
+assert.equal(BigInt(ledgerAfter.rentHeldLamports - ledgerBefore.rentHeldLamports), rentHeld);
+const balanceAfter = (await rpc.getBalance(signer.address).send()).value;
+assert.equal(balanceBefore - balanceAfter, fees + rentHeld, "payer debit is exactly fees plus the rent still held");
+
+// Resuming a finished state root mines nothing more and sends nothing.
+const before = { sends, simulations };
+const again = await run(config, "resume").done;
+assert.equal(again.code, 0, again.stdout);
+assert.deepEqual(document(again.stdout).epochs, expectedEpochs);
+assert.deepEqual({ sends, simulations }, before);
+assert.equal((await rpc.getBalance(signer.address).send()).value, balanceAfter);
+console.error(JSON.stringify({ worker_epochs: { tokenProgram, epochs: Number(EPOCHS), startedEpochs: Number(started),
+  committed, feeLamports: fees.toString(), rentHeldLamports: rentHeld.toString(), killedAndResumed: true } }));
 server.close();
-await control("testResult", [{ phase, result: output }]);
+await control("testResult", [{ phase, result: { ...output, committed } }]);
 input.close();
 process.exit(0);

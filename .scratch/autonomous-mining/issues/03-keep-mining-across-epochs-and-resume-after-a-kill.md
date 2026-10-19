@@ -8,6 +8,6 @@
 
 **Size:** M
 
-- [ ] A simulator test runs at least two consecutive epochs through collection
-- [ ] Killing the worker mid-epoch and restarting completes that epoch and continues
-- [ ] Rewards, fees and rent reconcile exactly across the run
+- [x] A simulator test runs at least two consecutive epochs through collection
+- [x] Killing the worker mid-epoch and restarting completes that epoch and continues
+- [x] Rewards, fees and rent reconcile exactly across the run
