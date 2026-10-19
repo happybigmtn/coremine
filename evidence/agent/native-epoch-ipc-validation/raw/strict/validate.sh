@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+TASK_REPO=/home/r/Projects/coremine-native-epoch-ipc-units-20261019
+TASK_LOG=/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-ipc-units-20261019
+TASK_NODE=/home/r/.local/share/mise/installs/node/26.8.2/bin/node
+TASK_DEPS=/home/r/Projects/coremine-native-client-20261016/solana/node_modules
+export PATH=/home/r/.local/share/mise/installs/node/26.8.2/bin:/usr/bin:/bin
+export TMPDIR=/home/r/.cache/prrp-tmp/cm-su TSX_DISABLE_CACHE=1
+test ! -e "$TASK_LOG/strict/phase.exit"
+test "$(git -C "$TASK_REPO" rev-parse HEAD)" = 3a7642ba712d40f71a8d59dd3fd2163d505f1222
+cd "$TASK_REPO"
+git diff --exit-code HEAD > "$TASK_LOG/strict/before.diff"
+git ls-files -z | xargs -0 sha256sum > "$TASK_LOG/strict/before-source.sha256"
+sha256sum --check "$TASK_LOG/inputs.expected.sha256" > "$TASK_LOG/strict/inputs-before.check"
+sha256sum --check "$TASK_LOG/cache.expected.sha256" > "$TASK_LOG/strict/cache-before.check"
+finish() {
+ local result=$? integrity=0
+ set +e
+ cd "$TASK_REPO"
+ git diff --exit-code HEAD > "$TASK_LOG/strict/after.diff" || integrity=1
+ git ls-files -z | xargs -0 sha256sum > "$TASK_LOG/strict/after-source.sha256" || integrity=1
+ cmp "$TASK_LOG/strict/before-source.sha256" "$TASK_LOG/strict/after-source.sha256" > "$TASK_LOG/strict/source-comparison.txt" 2>&1 || integrity=1
+ sha256sum --check "$TASK_LOG/inputs.expected.sha256" > "$TASK_LOG/strict/inputs-after.check" || integrity=1
+ sha256sum --check "$TASK_LOG/cache.expected.sha256" > "$TASK_LOG/strict/cache-after.check" || integrity=1
+ printf 'child_or_stage_exit=%s\nintegrity_exit=%s\n' "$result" "$integrity" > "$TASK_LOG/strict/phase.exit"
+ trap - EXIT
+ if [ "$integrity" -ne 0 ]; then exit 70; fi
+ exit "$result"
+}
+trap finish EXIT
+printf '%q ' timeout 60 "$TASK_NODE" "$TASK_DEPS/typescript/bin/tsc" --noEmit -p "$TASK_REPO/solana/tsconfig.json" > "$TASK_LOG/strict/command.txt"
+printf '\n' >> "$TASK_LOG/strict/command.txt"
+result=0
+TIMEFORMAT='elapsed_seconds=%R'
+{ time timeout 60 "$TASK_NODE" "$TASK_DEPS/typescript/bin/tsc" --noEmit -p "$TASK_REPO/solana/tsconfig.json" > "$TASK_LOG/strict/stdout" 2> "$TASK_LOG/strict/stderr"; } 2> "$TASK_LOG/strict/meta" || result=$?
+printf 'exit=%s\n' "$result" >> "$TASK_LOG/strict/meta"
+exit "$result"
