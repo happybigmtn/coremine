@@ -95,6 +95,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   const bank = new Map<Address, MockAdmissionAccount>();
   const singleReadOverrides = new Map<Address, MockAdmissionAccount>();
   const requests: Array<string> = [];
+  let workBarrierCalls = 0;
   let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false;
   let mutatePins: (() => void) | undefined;
   const transport = (): RpcTransport => async <TResponse>({ payload }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
@@ -114,6 +115,10 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
       result = { context: { slot: stale ? 1 : disagree && responses % 3 === 2 ? slot + 1 : slot },
         value: accounts.map(account => bank.get(account) ?? null) };
     } else if (request.method === "getAccountInfo") {
+      if (request.params[0] === "SysvarC1ock11111111111111111111111111111111") {
+        workBarrierCalls += 1;
+        throw new Error("Mock boundary before native work");
+      }
       result = { context: { slot }, value: singleReadOverrides.get(request.params[0] as Address) ?? bank.get(request.params[0] as Address) ?? null };
     } else throw new Error(`Unexpected admission-only mock method ${request.method}`);
     return { jsonrpc: "2.0", id: request.id, result } as TResponse;
@@ -180,6 +185,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   return { rpc, boundaryRpcs, currency, epoch, mint, supply, pins, bank, singleReadOverrides, requests, program, gate, setAccount,
     options: { rpc, boundaryRpcs, currency, epoch, deploymentAdmission: pins },
     stale: () => { stale = true; }, disagree: () => { disagree = true; },
+    workBarrierCalls: () => workBarrierCalls,
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
   };
 }
@@ -311,3 +317,69 @@ test("admitted work consumes verified snapshot and refuses later substituted imm
     } finally { await rm(directory, { recursive: true, force: true }); }
   }
 });
+
+
+// Regression seams: public open/tick and admission over mocked account observations.
+for (const token of tokenPrograms) {
+  test(`opened epoch anchor refuses matching refreshed batch and single seed substitution: ${token}`, async () => {
+    const fixture = await admissionFixture(address(token), true);
+    const directory = await mkdtemp(join(tmpdir(), "coremine-epoch-anchor-"));
+    let signatures = 0;
+    const signer = { ...createNoopSigner(PROGRAM), signTransactions: async () => {
+      signatures += 1; throw new Error("No signature before immutable epoch refusal");
+    } };
+    try {
+      const client = await NativeMiningClient.open({ ...fixture.options, signer, recipient: TOKEN_GATE,
+        directory, minerExecutable: "/not-invoked", maximumPriorityMicroLamports: 0n });
+      // Stop the first unchanged-S1 tick before any possible native work. This
+      // retains the actual public client's bound journal, not a recreated binding.
+      await assert.rejects(client.tick(), /Mock boundary before native work/);
+      const journalFile = join(directory, "journey.json");
+      const initial: unknown = JSON.parse(await readFile(journalFile, "utf8"));
+      assert.ok(initial && typeof initial === "object" && "binding" in initial && typeof initial.binding === "string");
+      // Opaque unit pending fields; no signature/wire validity is claimed here.
+      await writeFile(journalFile, JSON.stringify({ ...initial, pending: { action: "commit",
+        signature: "retained-unit-signature", wireBase64: "AA==", lastValidBlockHeight: "100" } }), { mode: 0o600 });
+      const before = await readFile(journalFile, "utf8");
+      const original = fixture.bank.get(fixture.epoch)!;
+      const changed = fixture.program.coder.accounts.decode<IdlAccounts<Solana>["nativeEpoch"]>("nativeEpoch", Buffer.from(original.data[0], "base64"));
+      changed.seed = new Array<number>(32).fill(2);
+      const encoded = new Uint8Array(await fixture.program.coder.accounts.encode("nativeEpoch", changed));
+      fixture.setAccount(fixture.epoch, PROGRAM, false, encoded);
+      fixture.singleReadOverrides.set(fixture.epoch, fixture.bank.get(fixture.epoch)!);
+      const snapshotCount = fixture.requests.filter(method => method === "getMultipleAccounts").length;
+      const barriers = fixture.workBarrierCalls();
+      await assert.rejects(client.tick(), /Deployment admission opened immutable epoch anchor differs/);
+      assert.equal(fixture.requests.filter(method => method === "getMultipleAccounts").length, snapshotCount + 3);
+      assert.equal(await readFile(journalFile, "utf8"), before, "refused refresh cannot mutate or rebind the original journal/pending marker");
+      assert.equal(fixture.workBarrierCalls(), barriers, "changed batch must refuse before subsequent work reads");
+      assert.equal(signatures, 0); assert.ok(!fixture.requests.includes("sendTransaction"));
+      assert.ok(!fixture.requests.includes("getSignatureStatuses"));
+      await assert.rejects(lstat(join(directory, "values")), { code: "ENOENT" });
+    } finally { await rm(directory, { recursive: true, force: true }); }
+  });
+
+  test(`admission accepts holder burns while cumulative issuance and outstanding caps remain bound: ${token}`, async () => {
+    const fixture = await admissionFixture(address(token), true);
+    const currency = fixture.program.coder.accounts.decode<IdlAccounts<Solana>["nativeCurrency"]>("nativeCurrency",
+      Buffer.from(fixture.bank.get(fixture.currency)!.data[0], "base64"));
+    const supply = fixture.gate.coder.accounts.decode<IdlAccounts<CoremineTokenGate>["nativeSupply"]>("nativeSupply",
+      Buffer.from(fixture.bank.get(fixture.supply)!.data[0], "base64"));
+    currency.minedTotal = 5n; supply.minedTotal = 5n;
+    fixture.setAccount(fixture.currency, PROGRAM, false, new Uint8Array(await fixture.program.coder.accounts.encode("nativeCurrency", currency)));
+    fixture.setAccount(fixture.supply, TOKEN_GATE, false, new Uint8Array(await fixture.gate.coder.accounts.encode("nativeSupply", supply)));
+    const mint = (outstanding: bigint) => fixture.setAccount(fixture.mint, address(token), false,
+      new Uint8Array(getMintEncoder().encode({ mintAuthority: fixture.supply, supply: outstanding,
+        decimals: 6, isInitialized: true, freezeAuthority: null })));
+    mint(4n);
+    assert.deepEqual(await admitNativeDeploymentV1(fixture.options, 64n), { minimumContextSlot: 64n, ready_to_mine: false });
+    mint(0n);
+    assert.equal((await admitNativeDeploymentV1(fixture.options, 64n)).ready_to_mine, false);
+    mint(6n);
+    await assert.rejects(admitNativeDeploymentV1(fixture.options, 64n), /mint authority\/units\/supply differs/);
+    mint(4n); supply.minedTotal = 4n;
+    fixture.setAccount(fixture.supply, TOKEN_GATE, false, new Uint8Array(await fixture.gate.coder.accounts.encode("nativeSupply", supply)));
+    await assert.rejects(admitNativeDeploymentV1(fixture.options, 64n), /Gate schedule\/binding differs/);
+    assert.ok(fixture.requests.every(method => ["getGenesisHash", "getMultipleAccounts"].includes(method)));
+  });
+}
