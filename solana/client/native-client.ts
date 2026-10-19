@@ -164,7 +164,8 @@ export type ClientState =
   | "waiting-finality"
   | "collected"
   | "closed"
-  | "expired";
+  | "expired"
+  | "paused";
 export interface NativePaidTipPlanV1 {
   amount: bigint;
   payee: Address | null;
@@ -870,6 +871,7 @@ export class NativeMiningClient {
     const state = this.state();
     if (state.failure)
       throw new Error(`Retained transaction failure: ${state.failure}`);
+    if (state.paused === true) return "paused";
     if (state.pending) {
       const tx = new DurableTransactions(
         this.options.rpc,
