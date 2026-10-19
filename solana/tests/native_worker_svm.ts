@@ -32,11 +32,15 @@ import { fetchMint, fetchToken } from "@solana-program/token";
 import { fetchSysvarClock } from "@solana/sysvars";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
 import { prepareNativeDeployment } from "../client/deployment.js";
 import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
 
 const [phase, directory, tokenArgument] = process.argv.slice(2) as [string, string, string];
+// The named profile under configs/ that the run deploys; the example profile unless the driver names another.
+const profileName = process.env.COREMINE_SOLANA_PROFILE ?? "example-local-profile";
+if (!/^[a-z0-9-]+$/.test(profileName)) throw new Error(`Unexpected profile name ${profileName}`);
+const exampleProfile = JSON.parse(await readFile(new URL(`../configs/${profileName}.json`, import.meta.url), "utf8")) as
+  Record<string, unknown> & { epochBudget: string; name: string; symbol: string };
 const tokenProgram = address(tokenArgument);
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 
@@ -319,6 +323,12 @@ assert.equal(committed, journalActions, "each committed transaction is exactly o
 // still held is in the epoch accounts the run started and the recipient's token account:
 // every commitment, proof and claim account was closed back to the payer.
 assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.minedTotal, EPOCHS * reward);
+{
+  const currency = (await program.account.nativeCurrency.fetch(prepared.currency)).data;
+  const text = (bytes: ArrayLike<number>) => new TextDecoder().decode(Uint8Array.from(bytes)).replace(/\0+$/, "");
+  assert.deepEqual([text(currency.name), text(currency.symbol)], [exampleProfile.name, exampleProfile.symbol],
+    `the deployed currency is the ${profileName} profile's`);
+}
 assert.equal((await fetchMint(rpc, prepared.mint)).data.supply, EPOCHS * reward);
 const destination = (await getProgramDerivedAddress({ programAddress: ASSOCIATED, seeds: [
   getAddressEncoder().encode(signer.address), getAddressEncoder().encode(tokenProgram),

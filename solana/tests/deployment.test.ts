@@ -203,3 +203,36 @@ test("prepare:deployment command prints the unsigned artifact and refuses a bad 
   assert.match(bad.stderr, /Unsupported profile field/);
   assert.equal(bad.stdout, "");
 });
+
+test("the named PRRP and Copper profiles each prepare an independent unsigned deployment", async () => {
+  const run = (profile: string) => spawnSync(process.execPath, ["--import", "tsx", "tools/prepare-deployment.ts", profile],
+    { encoding: "utf8" });
+  const prepared: Record<string, Awaited<ReturnType<typeof prepareNativeDeployment>>> = {};
+  for (const name of ["prrp-local", "copper-local"]) {
+    const printed = run(`configs/${name}.json`);
+    assert.equal(printed.status, 0, `${name}: ${printed.stderr}`);
+    prepared[name] = JSON.parse(printed.stdout);
+    assert.equal(prepared[name].mode, "independent-native");
+    assert.equal(prepared[name].windows.liveQualification, "UNQUALIFIED");
+  }
+  const prrp = prepared["prrp-local"];
+  const copper = prepared["copper-local"];
+  // PRRP's schedule at six decimals: B = 41,666.666666 a window, H = 3,500 windows an era.
+  assert.deepEqual(prrp.units, { decimals: 6, minedLifetime: "291666666602500", airdropCeiling: "15350877192982",
+    combinedCeiling: "307017543795482" });
+  // Copper's: B = 1,234.567890 a window, H = 17 (lifetime from perp_reference.schedule.lifetime_mined).
+  assert.deepEqual(copper.units, { decimals: 6, minedLifetime: "41975308056", airdropCeiling: "2000000000",
+    combinedCeiling: "43975308056" });
+  for (const key of ["currency", "mint", "supply", "airdrop", "sha256"] as const)
+    assert.notEqual(prrp[key], copper[key], key);
+  const parameters = (dataBase64: string) => {
+    const decoded: unknown = coder.decode(Buffer.from(dataBase64, "base64"));
+    assert.ok(object(decoded) && object(decoded.data) && object(decoded.data.parameters));
+    return decoded.data.parameters;
+  };
+  const text = (bytes: unknown) => new TextDecoder().decode(Uint8Array.from(bytes as Array<number>)).replace(/\0+$/, "");
+  assert.deepEqual([text(parameters(prrp.instruction.dataBase64).name), text(parameters(prrp.instruction.dataBase64).symbol)],
+    ["PRRP", "PRRP"]);
+  assert.deepEqual([text(parameters(copper.instruction.dataBase64).name), text(parameters(copper.instruction.dataBase64).symbol)],
+    ["Copper Mining", "COPR"]);
+});

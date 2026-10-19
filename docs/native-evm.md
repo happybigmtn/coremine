@@ -5,15 +5,37 @@ symbol and airdrop ceiling are constructor parameters, alongside the original
 modulus, work length, windows, budget, era length, primality rounds, start and
 airdrop root. The core contracts have no owner or mutable configuration.
 
-The PRRP configuration adapters in `contracts/perp/configurations/prrp/` retain
-its historical constructor ABI, approval fingerprints, token name and airdrop
-ceiling. The six `PERP-*` proof labels and `PRRP-tip`, `PRRP-mine-tip` and
-`PRRP-airdrop` labels are cryptographic protocol bytes. Changing them would change
-published vectors and is outside this extraction's authority.
+## The kit and its named configurations
 
-The independent reference model's historical defaults are imported from the named
-`coremine/configurations/prrp.py` configuration. Generic vectors and deployments
-supply their own parameters explicitly. EVM amounts have 18 minor-unit decimals;
+The kit's sources name no project. A core contract inherits `ChainLayer` through
+the import path `chain-layer/`; the kit's `ChainRules`
+(`contracts/perp/src/chains/common/`) asks only what the mine and token use.
+A named independent configuration (`configurations/<name>.json`) is built over the
+generic EVM layer in `contracts/perp/chains/evm/`, which reads the configuration's
+generated `ChainConfiguration` library (chain number and approval fingerprints).
+
+PRRP is one configuration, kept apart from the kit:
+
+- `contracts/perp/configurations/prrp/`: the `PrrpMine` and `PrrpToken` adapters
+  (historical constructor ABI, approval fingerprints, token name and airdrop
+  ceiling), PRRP's HyperEVM and Elysium chain layers, its release approvals and
+  its exchange constants (`chains/common/PrrpChainRules.sol`). The Foundry
+  profiles in `contracts/perp/foundry.toml` are PRRP's builds.
+- `coremine/configurations/prrp/`: PRRP's schedule constants and the builders of
+  its published vector files (`python -B -m coremine.configurations.prrp check
+  --vectors all`).
+- `configurations/prrp-local.json`, `solana/configs/prrp-local.json`, and PRRP's
+  entry for chain 998 in `configurations/checked-chains.json`, the registry of
+  public chains a sending program accepts through a checked settings file.
+
+The six `PERP-*` proof labels and `PRRP-tip`, `PRRP-mine-tip` and `PRRP-airdrop`
+labels are cryptographic protocol bytes, as is the chain settings schema
+identifier `prrp-chain-settings/1`. Changing them would change published vectors
+and every configuration's proofs, and is outside this extraction's authority;
+`tests/test_coremine_generic_kit.py` allows them, and citations of the inherited
+specification under `docs/specs/prrp/`, and no other PRRP name in kit sources.
+
+Generic vectors and deployments supply their own parameters explicitly. EVM amounts have 18 minor-unit decimals;
 Solana amounts will require a separate explicit deployment unit and checked u64
 conversion. Independently deployed currencies have independent supplies.
 
@@ -25,8 +47,8 @@ uv run python -B -m coremine.build configurations/prrp-local.json --out build/pr
 uv run python -B -m coremine.build configurations/copper-local.json --out build/copper-local
 ```
 
-The output contains the ABI, compiler artifacts, generated chain layer, exact
-constructor approval fingerprints and `unsigned-deployment.json`. It verifies
+The output contains the ABI, compiler artifacts, the generated `ChainConfiguration`
+library with the exact constructor approval fingerprints and `unsigned-deployment.json`. It verifies
 standard EVM runtime and initialization size limits. These commands create no
 account, read no signer and broadcast no transaction.
 
@@ -35,8 +57,9 @@ and private Anvil chain numbers31337/31338. Their unsigned artifacts are local
 demonstrations. They are not approved public releases. A real release requires a
 modulus satisfying the setup assumption, reviewed configuration, chain-specific
 reference/hash behavior and gas qualification, then separate public-operation
-authorization. The build checks the compiler's source hash against the exact
-selected generated layer; a default layer cannot masquerade as a named build.
+authorization. The build checks the compiler's source hashes against the generic
+EVM layer and the exact generated configuration; another layer cannot masquerade as
+a named build.
 
 ## Run the local native lifecycle
 
@@ -75,10 +98,12 @@ Before signing anything it refuses, as one JSON line, a mine or token without
 code and a sending key that cannot pay for one epoch at its highest gas price.
 It saves its jobs in the directory, so a worker stopped or killed and started
 again proves and collects every epoch it had committed. `status` and `stop`
-answer in JSON. The worker speaks the PRRP mine's interface (version 2).
+answer in JSON. The worker speaks the mine's interface (version 2).
 
-It mines only on a local chain on this machine unless the command repeats the
-settings file's chain number with `--non-local-chain-id`, the explicit opt-in.
+It mines only on a local chain on this machine, or on a chain that a configuration
+lists in `configurations/checked-chains.json` with every fact of its shipped
+settings file, unless the command repeats the settings file's chain number with
+`--non-local-chain-id`, the explicit opt-in.
 That opt-in authorizes no deployment, signing or use of capital; a public run
 also needs a modulus with unknown factors and the chain's own measured margins.
 The full description is in [the miner's guide](../perp_miner/README.md), section
