@@ -93,6 +93,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   const loader = address(upgradeable ? "BPFLoaderUpgradeab1e11111111111111111111111" : "BPFLoader2111111111111111111111111111111111");
   const associated = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
   const bank = new Map<Address, MockAdmissionAccount>();
+  const singleReadOverrides = new Map<Address, MockAdmissionAccount>();
   const requests: Array<string> = [];
   let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false;
   let mutatePins: (() => void) | undefined;
@@ -113,7 +114,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
       result = { context: { slot: stale ? 1 : disagree && responses % 3 === 2 ? slot + 1 : slot },
         value: accounts.map(account => bank.get(account) ?? null) };
     } else if (request.method === "getAccountInfo") {
-      result = { context: { slot }, value: bank.get(request.params[0] as Address) ?? null };
+      result = { context: { slot }, value: singleReadOverrides.get(request.params[0] as Address) ?? bank.get(request.params[0] as Address) ?? null };
     } else throw new Error(`Unexpected admission-only mock method ${request.method}`);
     return { jsonrpc: "2.0", id: request.id, result } as TResponse;
   };
@@ -176,7 +177,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   })));
   const pins: NativeDeploymentAdmissionV1 = { version: 1, genesis: PROGRAM, currency, mint, tokenProgram,
     decimals: 6, immutableCurrencySha256: nativeDeploymentCurrencyHashV1(program.coder.accounts.decode<IdlAccounts<Solana>["nativeCurrency"]>("nativeCurrency", currencyData)), programs };
-  return { rpc, boundaryRpcs, currency, epoch, mint, supply, pins, bank, requests, program, gate, setAccount,
+  return { rpc, boundaryRpcs, currency, epoch, mint, supply, pins, bank, singleReadOverrides, requests, program, gate, setAccount,
     options: { rpc, boundaryRpcs, currency, epoch, deploymentAdmission: pins },
     stale: () => { stale = true; }, disagree: () => { disagree = true; },
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
@@ -242,7 +243,10 @@ test("deployment admission copies pins before asynchronous reads and binds new j
     const legacy = await NativeMiningClient.open({ ...options, deploymentAdmission: undefined });
     const checkpoint: unknown = Reflect.get(legacy, "checkpoint");
     assert.ok(checkpoint && typeof checkpoint === "object" && "binding" in checkpoint);
-    await writeFile(join(directory, "journey.json"), JSON.stringify(checkpoint), { mode: 0o600 });
+    // Opaque unit journal markers, not a claimed valid signed transaction.
+    const retained = { ...checkpoint, pending: { action: "commit", signature: "opaque-unit-signature",
+      wireBase64: "AA==", lastValidBlockHeight: "100" } };
+    await writeFile(join(directory, "journey.json"), JSON.stringify(retained), { mode: 0o600 });
     const before = await readFile(join(directory, "journey.json"), "utf8");
     await assert.rejects(NativeMiningClient.open(options), /binding differs/);
     assert.equal(await readFile(join(directory, "journey.json"), "utf8"), before);
@@ -276,5 +280,34 @@ test("invalid deployment refuses all finite entrypoints before journal, work or 
       assert.ok(!fixture.requests.includes("simulateTransaction"));
       await assert.rejects(lstat(options.directory), { code: "ENOENT" });
     } finally { await rm(root, { recursive: true, force: true }); }
+  }
+});
+
+
+test("admitted work consumes verified snapshot and refuses later substituted immutable work bytes", async () => {
+  for (const token of tokenPrograms) for (const field of ["currency", "epoch"] as const) {
+    const fixture = await admissionFixture(address(token), true);
+    const key = fixture[field], account = fixture.bank.get(key)!;
+    const altered = field === "currency"
+      ? fixture.program.coder.accounts.decode<IdlAccounts<Solana>["nativeCurrency"]>("nativeCurrency", Buffer.from(account.data[0], "base64"))
+      : fixture.program.coder.accounts.decode<IdlAccounts<Solana>["nativeEpoch"]>("nativeEpoch", Buffer.from(account.data[0], "base64"));
+    if ("modulus" in altered) altered.modulus = new Array<number>(256).fill(253);
+    else altered.seed = new Array<number>(32).fill(3);
+    const changed = new Uint8Array(await fixture.program.coder.accounts.encode(field === "currency" ? "nativeCurrency" : "nativeEpoch", altered));
+    fixture.singleReadOverrides.set(key, { ...account, data: [Buffer.from(changed).toString("base64"), "base64"] });
+    const directory = await mkdtemp(join(tmpdir(), "coremine-admitted-domain-"));
+    let signatures = 0;
+    const signer = { ...createNoopSigner(PROGRAM), signTransactions: async () => {
+      signatures += 1; throw new Error("No signature for substituted work domain");
+    } };
+    try {
+      const client = await NativeMiningClient.open({ ...fixture.options, signer, recipient: TOKEN_GATE,
+        directory, minerExecutable: "/not-invoked", maximumPriorityMicroLamports: 0n,
+        miningBudget: { maximumFeeLamports: 10000n, maximumRentLamports: 10000000n, reserveLamports: 1n } });
+      // open uses the agreeing batch; the inconsistent subsequent account read is refused.
+      await assert.rejects(client.tick(), /Deployment admission subsequent .* configuration differs/);
+      assert.equal(signatures, 0); assert.ok(!fixture.requests.includes("sendTransaction"));
+      await assert.rejects(lstat(join(directory, "values")), { code: "ENOENT" });
+    } finally { await rm(directory, { recursive: true, force: true }); }
   }
 });

@@ -551,6 +551,9 @@ Gate schedule, fixed82-byte initialized mint, selected token owner, decimals, Ga
 mint authority, absent freeze authority and bounded supply. Existing stored mint
 addresses remain exact; no legacy account is relabeled as a newer mint version.
 
+Verified decoded snapshots supply bootstrap/open/selection data; subsequent per-action
+currency/epoch reads must preserve their immutable work configuration. Passing a
+good code snapshot cannot authorize computation on different later-read work bytes.
 Pins are defensively copied and enter selection, bootstrap and mining journal
 bindings. Adding, removing or changing admission cannot adopt an old checkpoint or
 pending wire. Admitted bootstrap resends and mining ticks/transaction preparations
