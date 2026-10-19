@@ -148,7 +148,9 @@ class Run:
         self.checked_runtime = checked_runtime
         if checked_runtime is not None:
             checked_runtime.verify(settings=self.settings, mine=args.mine)
-        elif self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS:
+        elif ((self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS)
+              and getattr(args, 'non_local_chain_id', None) != self.settings.chain_id):
+            # `keep_mining.py --non-local-chain-id <the settings file's chain number>` is the one opt-in.
             raise Refused('not_a_local_chain',
                           f'chain {self.settings.chain_id} at {sorted(hosts)}: this program sends transactions '
                           'on a local chain on this machine and on no other', field='settings')

@@ -774,6 +774,34 @@ class PreflightTests(WorkerCase):
         self.assertEqual(self.sent_by_sender(), 0)
 
 
+class NonLocalChainTests(unittest.TestCase):
+    """A chain that is not a local one is mined on only when the command names its chain number. Every run here
+    stops before a connection is opened: the sending key file does not exist."""
+
+    SETTINGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'perp_services', 'chains', 'hyperevm-testnet.json')
+
+    def run_worker(self, *options):
+        missing = os.path.join(tempfile.gettempdir(), f'no-such-key-{secrets.token_hex(8)}')
+        done = subprocess.run([PYTHON, '-B', str(PROGRAM), '--settings', self.SETTINGS, '--mine', '0x' + '11' * 20,
+                               '--recipient', '0x' + '22' * 20, '--sending-key-file', missing,
+                               '--dir', os.path.join(tempfile.gettempdir(), 'unused'), *options],
+                              capture_output=True, text=True, timeout=60)
+        return done.returncode, json.loads(done.stdout.splitlines()[-1])
+
+    def test_without_the_option_a_public_test_network_is_refused(self):
+        status, refused = self.run_worker()
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'not_a_local_chain', 'settings'))
+
+    def test_naming_another_chain_number_is_no_opt_in(self):
+        status, refused = self.run_worker('--non-local-chain-id', '31337')
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'not_a_local_chain', 'settings'))
+
+    def test_naming_the_chain_number_of_the_settings_file_passes_the_local_chain_check(self):
+        status, refused = self.run_worker('--non-local-chain-id', '998')
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'invalid_field', 'sending-key-file'))
+
+
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases
 
 

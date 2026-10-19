@@ -946,6 +946,10 @@ def main(argv=None):
     parser.add_argument('--least-margin-percent', type=float, default=10,
                         help='report an epoch whose computation leaves less than this share of the work window, '
                         'in percent (default 10; a machine of the reference speed leaves 20)')
+    parser.add_argument('--non-local-chain-id', type=int,
+                        help='send transactions on a chain that is not a local one: the chain number of the '
+                        'settings file, given again as the explicit opt-in. Without it only a local chain on this '
+                        'machine is mined on')
     args = parser.parse_args(argv)
     try:
         Mining(args).run()
