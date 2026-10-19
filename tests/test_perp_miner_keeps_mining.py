@@ -807,16 +807,20 @@ class InterruptedRestartTests(StandIn):
         self.assertTrue(os.path.exists(self.kept))
 
     def test_a_malformed_saved_epoch_after_the_committed_one_keeps_every_saved_epoch_in_the_state(self):
-        # The committed epoch is taken up, then the next saved one, written without its identity, stops the run.
+        # A saved epoch written without its identity is refused before any epoch is taken up, and the state
+        # file is left exactly as the earlier run wrote it.
         older = {name: value for name, value in dict(self.committed, epoch=4).items() if name != 'identity'}
-        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+        path = os.path.join(self.dir, keep_mining.STATE_FILE)
+        with open(path, 'w') as file:
             json.dump(dict(self.earlier, jobs=[self.committed, older]), file)
+        with open(path) as file:
+            written = file.read()
         self.mining.latest = lambda: self.latest(4)
-        with self.assertRaises(KeyError):
+        with self.assertRaises(keep_mining.Refused) as refused:
             printed(self.mining.run)
-        state = keep_mining.read_state(self.dir)
-        self.assertEqual(state['jobs'], [self.committed, older])
-        self.assertEqual(state['taken'], 1)
+        self.assertEqual((refused.exception.fields['code'], refused.exception.fields['field']), ('invalid_field', 'dir'))
+        with open(path) as file:
+            self.assertEqual(file.read(), written)
         self.assertTrue(os.path.exists(self.kept))
 
 
