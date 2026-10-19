@@ -1,0 +1,56 @@
+{
+  "execution_source": "19c75557e65aefc0cfca55216f741e00c2a5a425",
+  "source": "3dcdc1b4eb0d6bb91c1c8d99593bad920de9e245",
+  "strict": {
+    "exit": 0,
+    "seconds": 0.457,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "integrity_exit": 0,
+    "session": 62472
+  },
+  "local_cli_tests": {
+    "exit": 0,
+    "seconds": 0.867,
+    "harness_milliseconds": 838.42748,
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "integrity_exit": 0,
+    "session": 66732
+  },
+  "sum_measured_child_seconds": 1.324,
+  "configured_child_limits_seconds": [
+    60,
+    30
+  ],
+  "kill_grace_each_seconds": 5,
+  "checks_each_stage_before_and_after": {
+    "source": 38,
+    "primary_inputs": 11,
+    "cache": 4155
+  },
+  "actual_child_cli_invocations_exercised_by_assertions": {
+    "successes": 3,
+    "refusals": 2,
+    "success_actions": [
+      "status",
+      "pause",
+      "resume"
+    ],
+    "refusal_exit_codes": [
+      2,
+      1
+    ],
+    "child_timeout_milliseconds": 5000
+  },
+  "stream_evidence": "Parent test output retained; individual child stdout/stderr checked by assertions but not separately dumped. Source pins retain exact argv and expected JSON/exit assertions.",
+  "no_svm_or_elf_invocation": true,
+  "no_miner_or_real_sign_send": true,
+  "no_network_or_rpc_transport": true,
+  "fee_rent_or_saving_result": "NOT_APPLICABLE: filesystem/control only",
+  "current_full_worker_acceptance": false
+}

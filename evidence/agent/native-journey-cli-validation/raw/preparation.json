@@ -1,0 +1,71 @@
+{
+  "phase": "PREPARED_NO_TARGET_YET",
+  "source": "19c75557e65aefc0cfca55216f741e00c2a5a425",
+  "production_source": "3dcdc1b4eb0d6bb91c1c8d99593bad920de9e245",
+  "repo": "/home/r/Projects/coremine-native-journey-cli-units-20261019",
+  "script": {
+    "bytes": 2867,
+    "sha256": "0fd068e1b9af1fbdc7b3a9c5e5669d201ce9f0161f4cb1228a43ea552d461958"
+  },
+  "reviews": {
+    "standards": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-cli-source-20261019/standards/source-review.json",
+      "bytes": 13181,
+      "sha256": "b98baca1e02ef7dd0803e1f64e0dba7bc167f0cfb0b681e08e1cf44bda29c4f4",
+      "verdict": "CLEAR"
+    },
+    "spec": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-cli-source-20261019/spec/source-review.json",
+      "bytes": 12148,
+      "sha256": "35dcc13f9a9558630f36d952b4cc5ca2ea08c4520fd80aa6d1a32068ee604c3c",
+      "verdict": "CLEAR_FINITE_LOCAL_JOURNEY_CLI_ONLY"
+    }
+  },
+  "checks": {
+    "source": {
+      "exit": 0,
+      "entries": 38
+    },
+    "inputs": {
+      "exit": 0,
+      "entries": 11
+    },
+    "cache": {
+      "exit": 0,
+      "entries": 4155
+    }
+  },
+  "source_paths": 38,
+  "primary_inputs": 11,
+  "tests": 4,
+  "versions_from_cached_json": {
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "@anchor-lang/core": "2.0.0-rc.2",
+    "@solana/kit": "8.3.0"
+  },
+  "maps": {
+    "source.expected.sha256": {
+      "bytes": 3611,
+      "sha256": "9a00e9dd3380e58eccd65636cb7bbd6191e47572a5d24d0c19f8b7515a930956"
+    },
+    "inputs.expected.sha256": {
+      "bytes": 1610,
+      "sha256": "26fad95e9649ab24b792321b0355c06efbe8c0ce053c7f98a647f9f91185789f"
+    },
+    "cache.expected.sha256": {
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    }
+  },
+  "tsx_pipe_envelope_bytes": 56,
+  "limits": {
+    "strict_child": 60,
+    "unit_child": 30,
+    "kill_grace_each": 5,
+    "outer_strict": 75,
+    "outer_unit": 45
+  },
+  "prerequisite": "Actual strict child0/integrity0 observed in separate tool call before only four local command tests. Stop on failure; no Source fix/retry.",
+  "scope": "Local filesystem+five finite child CLI commands only; no RPC/transport/key/sign/miner/SVM/public work."
+}

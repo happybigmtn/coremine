@@ -1,0 +1,1 @@
+timeout --kill-after=5 30 /home/r/.local/share/mise/installs/node/26.8.2/bin/node --import tsx --test tests/journey-control.test.ts 
