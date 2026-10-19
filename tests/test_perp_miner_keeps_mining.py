@@ -641,6 +641,45 @@ class MeasuredSpeedTests(StandIn):
         self.assertEqual((self.mining.taken, self.mining.jobs[2].dead), (1, False))
 
 
+class ForgottenValuesTests(StandIn):
+    """Review finding 6: the saved values of an epoch that can no longer be proved are deleted."""
+
+    def test_a_computation_abandoned_when_the_next_epoch_starts_leaves_no_saved_values(self):
+        kept = self.values('0x' + 'ef' * 32)
+        abandoned = self.job(1)
+        path = self.begun(abandoned)
+        steps = self.work(self.latest(2))
+        self.assertEqual([step['step'] for step in steps], ['abandoned', 'seed'])
+        self.assertTrue(abandoned.dead)
+        self.assertFalse(os.path.exists(path))
+        self.assertTrue(os.path.exists(kept))
+
+    def test_a_commitment_that_could_not_be_sent_in_any_attempt_leaves_no_saved_values(self):
+        job = self.job(1)
+        path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
+        self.mining.submit = lambda *arguments, **said: None
+        for attempt in range(1, keep_mining.ATTEMPTS):
+            printed(lambda: self.mining.send_commitment(job))
+            self.assertEqual((job.dead, os.path.exists(path)), (False, True), attempt)
+        _, steps = printed(lambda: self.mining.send_commitment(job))
+        self.assertEqual(steps[-1]['step'], 'not_committed')
+        self.assertTrue(job.dead)
+        self.assertFalse(os.path.exists(path))
+
+    def test_a_commitment_the_mine_did_not_record_after_every_attempt_leaves_no_saved_values(self):
+        job = self.job(1)
+        path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
+        self.mining.read_from = lambda block, calls: [(False,)]
+        job.commit_tries = keep_mining.ATTEMPTS - 1
+        printed(lambda: self.mining.after_commitment(job, 30))
+        self.assertEqual((job.dead, os.path.exists(path)), (False, True))
+        job.commit_tries = keep_mining.ATTEMPTS
+        _, steps = printed(lambda: self.mining.after_commitment(job, 31))
+        self.assertEqual((steps[-1]['step'], steps[-1]['code']), ('not_committed', 'commitment_missing'))
+        self.assertTrue(job.dead)
+        self.assertFalse(os.path.exists(path))
+
+
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases
 
 

@@ -254,6 +254,7 @@ class Mining(Run):
             if other.process is not None and other.result is None and not other.dead:
                 self.stop(other)
                 other.dead = True
+                self.forget(other)
                 say('abandoned', epoch=other.number, code='work_window_closed',
                     detail='the computation was not finished when the next epoch started')
         # What is settled about epochs long past is let go, so that a run without an end does not grow.
@@ -341,7 +342,9 @@ class Mining(Run):
             job.process.wait()
 
     def forget(self, job):
-        """The saved values of an epoch that is proved or lost are of no further use."""
+        """The saved values of an epoch that is proved or lost are of no further use. Called wherever a job
+        becomes over or dead with its computation stopped: nothing else deletes them, and a run without an end
+        would otherwise keep one file for every epoch it lost."""
         try:
             os.unlink(self.values_file(job))
         except OSError:
@@ -621,6 +624,7 @@ class Mining(Run):
             job.commit_tries += 1
             if job.commit_tries >= ATTEMPTS:
                 job.dead = True
+                self.forget(job)
                 say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
                     code='refused_in_simulation')
             return
@@ -831,6 +835,7 @@ class Mining(Run):
             say('committed', epoch=job.number, commitment=commitment, tip='0', payee=ZERO_ADDRESS)
         elif job.commit_tries >= ATTEMPTS:
             job.dead = True
+            self.forget(job)
             say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline, code='commitment_missing')
 
     def after_proof(self, job, logs, block):
