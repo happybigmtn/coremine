@@ -1,0 +1,48 @@
+{
+  "utc": "2026-10-19T07:33:09.717945+00:00",
+  "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "evidence": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704",
+  "same_owner": "/root/coremine_owner",
+  "reviews": {
+    "standards/source-static-review.md": "f0f4eed7bdc0eed9788e0f2618e5682a2398296a8aecb1a9d6f1a4129bfbfe6d",
+    "standards/source-static-review.json": "12f66e70de039922c130b5eb098586cc899466d0c0558d958192b9cc52e39444",
+    "spec/source-static-review.md": "0660d96eee4e119ff277b42a0cf72bc95b4ee2ad39f07c3b2a7683fa944b7c1f",
+    "spec/source-static-review.json": "d991a9f755dfa649e313e4ea0df9d201bc744bab8c27888a4eccd37834cdeab8"
+  },
+  "action": "One finite corrective owned-local two-token cold lifecycle validation using current corrected fixture; previous e583 2FAIL and diagnosis055 retained",
+  "policy": "Canonical prrp-acceleration.md: ordinary assigned reversible focused local tests under standing authorization. Root schedules this diagnosed Source correction, not a new PRRP native qualification experiment or an owner/public/provider exception.",
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--jobs",
+    "2",
+    "--manifest-path",
+    "solana/programs/solana/Cargo.toml",
+    "--test",
+    "native_client",
+    "finite_cold_mining_",
+    "--",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "bound_seconds": 450,
+  "kill_grace_seconds": 15,
+  "canonical_test_slot": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014",
+  "preconditions": [
+    "New independent home execution checkout/repo; frozen Source/failed originals unchanged",
+    "Current Source351/input43/cache4155 and exact all reviewed tools/ELFs/token programs",
+    "Carry static0/.428 and old3unit default/refusal only by actual consumed identity; no positive claim inferred",
+    "Reuse prebuilt miner d762 and prevent any C/SBF rebuild by exact unchanged source/hash/mtime guard",
+    "Precreate all output dirs; short TMP cm-su; avoid shared-clone alternate chains",
+    "Save child exit then integrity before parse; STOP on failure with no automatic retry or cap increase"
+  ],
+  "exclusions": [
+    "No unused487.880 allocation transfer",
+    "No C/SBF compiler, native120/2015T/148149/211 qualification",
+    "No old refused Gate/window/continuous/live/externalRPC task",
+    "No production/private keys, external signing/funds/public deployment"
+  ],
+  "new_owner_run_grant": false
+}

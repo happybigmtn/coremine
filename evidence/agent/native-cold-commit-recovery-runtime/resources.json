@@ -1,0 +1,528 @@
+{
+  "tested_head": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704",
+  "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "terminal": {
+    "outer": 0,
+    "child": 0,
+    "integrity": 0,
+    "elapsed_seconds": 35.559,
+    "host_compile_seconds": 5.87,
+    "harness_seconds": 29.64,
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 34
+  },
+  "bound_seconds": 450,
+  "kill_grace_seconds": 15,
+  "unused_budget_not_transferred": true,
+  "identities": {
+    "source": 351,
+    "inputs": 43,
+    "cache": 4155,
+    "all_before_after_match": true,
+    "miner_hash_and_nanosecond_mtime_unchanged": true,
+    "C_or_SBF_rebuild": false
+  },
+  "reused_static": {
+    "seconds": 0.428,
+    "exit": 0,
+    "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe"
+  },
+  "reused_compatibility_units": {
+    "passed": 3,
+    "seconds": 0.438,
+    "scope": "unchanged default/refusal; not positive cold handoff",
+    "no_rerun": true
+  },
+  "live_successful_transactions": 204,
+  "live_fees_lamports": 1020000,
+  "payer_and_account_equations_verified": 204,
+  "total_live_compute_units": 173068701,
+  "per_token": [
+    {
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+      "live_successful_transactions": 102,
+      "live_fees_lamports": 510000,
+      "first_payer_lamports": 10000000000,
+      "final_payer_lamports": 9985758760,
+      "net_payer_debit": 14241240,
+      "net_other_account_lamports_increase": 13731240,
+      "positive_net_other_account_increments": 28930600,
+      "negative_net_other_account_decrements": 15199360,
+      "maximum_payer_capital_debit": 29435600,
+      "total_compute_units": 86038207,
+      "maximum_compute_units": 1183370,
+      "maximum_packet_bytes": 836,
+      "maximum_loaded_account_bytes": 1038048,
+      "last_two_transactions": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "6QaYanswzucVPCEX2rtSaPeoCNVUjzrCd1PNNU79rrkD",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "AnucBqKjXZBCKdHBskrPVfzybR8UArakR4p2H87vQkbh",
+              "after": 1066800,
+              "before": 1066800
+            },
+            {
+              "address": "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "BJFZUWYLeojLEQmdzAcn2eysekuBXY8Geach7mfaeS8f",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "CGPhd6uceQ3Yz5wJFS7wu9aXkqGTxhqnpKgn4wfMa46f",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "F7BVE9g9q3y3MBKGAPBCshFJKajp1eaeY4JNXhnSUNF",
+              "after": 1488440,
+              "before": 0
+            },
+            {
+              "address": "J6HM1rZU9HmyqKUzNqrVN3L8CtJWWzku4Wb4vNdXDSjY",
+              "after": 1341120,
+              "before": 1341120
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "cold",
+          "compute_units": 59995,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 4,
+          "loaded_account_bytes": 1038048,
+          "other_lamports_delta": 3520440,
+          "packet_bytes": 711,
+          "paid_client": false,
+          "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+          "payer_after": 9970564400,
+          "payer_before": 9974089840,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+            "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+            "6QaYanswzucVPCEX2rtSaPeoCNVUjzrCd1PNNU79rrkD",
+            "AnucBqKjXZBCKdHBskrPVfzybR8UArakR4p2H87vQkbh",
+            "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+            "BJFZUWYLeojLEQmdzAcn2eysekuBXY8Geach7mfaeS8f",
+            "CGPhd6uceQ3Yz5wJFS7wu9aXkqGTxhqnpKgn4wfMa46f",
+            "F7BVE9g9q3y3MBKGAPBCshFJKajp1eaeY4JNXhnSUNF",
+            "J6HM1rZU9HmyqKUzNqrVN3L8CtJWWzku4Wb4vNdXDSjY"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "51JRnpRtQ37AVkXpRBhtzdYhK8MnpYwSq8m3Rq76UoNn",
+              "after": 0,
+              "before": 12232640
+            },
+            {
+              "address": "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+              "after": 0,
+              "before": 1503680
+            },
+            {
+              "address": "Bwm56wygGPEN5GYB8W9EuaxnFufS2nY7YDaGm4imswTU",
+              "after": 0,
+              "before": 1463040
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "cold",
+          "compute_units": 19691,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 102,
+          "instruction_count": 8,
+          "loaded_account_bytes": 706759,
+          "other_lamports_delta": -15199360,
+          "packet_bytes": 531,
+          "paid_client": false,
+          "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+          "payer_after": 9985758760,
+          "payer_before": 9970564400,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+            "51JRnpRtQ37AVkXpRBhtzdYhK8MnpYwSq8m3Rq76UoNn",
+            "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+            "Bwm56wygGPEN5GYB8W9EuaxnFufS2nY7YDaGm4imswTU"
+          ]
+        }
+      ]
+    },
+    {
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+      "live_successful_transactions": 102,
+      "live_fees_lamports": 510000,
+      "first_payer_lamports": 10000000000,
+      "final_payer_lamports": 9985733360,
+      "net_payer_debit": 14266640,
+      "net_other_account_lamports_increase": 13756640,
+      "positive_net_other_account_increments": 28956000,
+      "negative_net_other_account_decrements": 15199360,
+      "maximum_payer_capital_debit": 29461000,
+      "total_compute_units": 87030494,
+      "maximum_compute_units": 1184517,
+      "maximum_packet_bytes": 836,
+      "maximum_loaded_account_bytes": 1553672,
+      "last_two_transactions": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "7aaemtWvZe7r1w76MYHn1sSKMDZJGKK7WxevpCeuRKGp",
+              "after": 1066800,
+              "before": 1066800
+            },
+            {
+              "address": "7idYbtkj3exQkV9FYtadHUMYW4ChsFQ8XGunUtqAjdjj",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+              "after": 1503680,
+              "before": 1503680
+            },
+            {
+              "address": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "DLPEegVE3KDAcUBfkYtSAiypT4yraZY4pV1eWZatsuRC",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "EFmXbsJsLsf6q3gvHaVmB5A3hXY2m8Qsm5Egu8FLw6a7",
+              "after": 1341120,
+              "before": 1341120
+            },
+            {
+              "address": "FbY3BrNA38YLQhqhMyFqGrjiCrRokcfcGvWAixeWQk3F",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "J3e4J5cmPrCYfzJVoLuBDC2UFZNcKcpjHXVWBTXNkFyz",
+              "after": 1513840,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "cold",
+          "compute_units": 60953,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 101,
+          "instruction_count": 4,
+          "loaded_account_bytes": 1553672,
+          "other_lamports_delta": 3545840,
+          "packet_bytes": 711,
+          "paid_client": false,
+          "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+          "payer_after": 9970539000,
+          "payer_before": 9974089840,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+            "7aaemtWvZe7r1w76MYHn1sSKMDZJGKK7WxevpCeuRKGp",
+            "7idYbtkj3exQkV9FYtadHUMYW4ChsFQ8XGunUtqAjdjj",
+            "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+            "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+            "DLPEegVE3KDAcUBfkYtSAiypT4yraZY4pV1eWZatsuRC",
+            "EFmXbsJsLsf6q3gvHaVmB5A3hXY2m8Qsm5Egu8FLw6a7",
+            "FbY3BrNA38YLQhqhMyFqGrjiCrRokcfcGvWAixeWQk3F",
+            "J3e4J5cmPrCYfzJVoLuBDC2UFZNcKcpjHXVWBTXNkFyz"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+              "after": 0,
+              "before": 1503680
+            },
+            {
+              "address": "AhffRXb148eBMAMrR7GRQp8kKzrg1pKpjXCPMLAqZEkr",
+              "after": 0,
+              "before": 12232640
+            },
+            {
+              "address": "zhJyovf7Tj1CLtEGk3J8XjjYbrEkYMq8z88kz59HU4t",
+              "after": 0,
+              "before": 1463040
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "cold",
+          "compute_units": 19691,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 102,
+          "instruction_count": 8,
+          "loaded_account_bytes": 706759,
+          "other_lamports_delta": -15199360,
+          "packet_bytes": 531,
+          "paid_client": false,
+          "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+          "payer_after": 9985733360,
+          "payer_before": 9970539000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+            "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+            "AhffRXb148eBMAMrR7GRQp8kKzrg1pKpjXCPMLAqZEkr",
+            "zhJyovf7Tj1CLtEGk3J8XjjYbrEkYMq8z88kz59HU4t"
+          ]
+        }
+      ]
+    }
+  ],
+  "separate_cloned_cleanup_rollbacks": [
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    },
+    {
+      "all_nonpayer_accounts_unchanged": true,
+      "compute_units": 10687,
+      "error": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 2012
+          }
+        ]
+      },
+      "fee_lamports": 5000,
+      "packet_bytes": 563,
+      "payer_fee_only": true
+    }
+  ],
+  "separate_cloned_failure_fees_not_added_to_live_total": 10000,
+  "epoch_rent_records": [
+    {
+      "epoch": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+      "epoch_account_bytes": 272,
+      "fee_lamports": 5000,
+      "payer_after": 9991811200,
+      "payer_before": 9993848200,
+      "rent_lamports": 2032000,
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "epoch": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+      "epoch_account_bytes": 272,
+      "fee_lamports": 5000,
+      "payer_after": 9991811200,
+      "payer_before": 9993848200,
+      "rent_lamports": 2032000,
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "epoch_seed_records": [
+    {
+      "actual_seed": [
+        246,
+        58,
+        60,
+        156,
+        108,
+        27,
+        164,
+        26,
+        251,
+        51,
+        108,
+        129,
+        183,
+        72,
+        4,
+        151,
+        41,
+        7,
+        85,
+        155,
+        136,
+        136,
+        177,
+        73,
+        182,
+        46,
+        105,
+        117,
+        75,
+        228,
+        167,
+        132
+      ],
+      "epoch": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+      "fee_lamports": 5000,
+      "payer_after": 9991806200,
+      "payer_before": 9991811200,
+      "slot": 102,
+      "starting_bank_hash": [
+        174,
+        235,
+        173,
+        74,
+        121,
+        111,
+        204,
+        46,
+        21,
+        220,
+        76,
+        96,
+        97,
+        180,
+        94,
+        217,
+        179,
+        115,
+        242,
+        106,
+        223,
+        199,
+        152,
+        202,
+        125,
+        45,
+        140,
+        197,
+        129,
+        130,
+        113,
+        142
+      ],
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    {
+      "actual_seed": [
+        38,
+        247,
+        132,
+        128,
+        194,
+        37,
+        18,
+        71,
+        128,
+        208,
+        74,
+        236,
+        37,
+        169,
+        252,
+        219,
+        240,
+        254,
+        245,
+        208,
+        115,
+        4,
+        191,
+        90,
+        19,
+        171,
+        164,
+        202,
+        92,
+        48,
+        4,
+        104
+      ],
+      "epoch": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+      "fee_lamports": 5000,
+      "payer_after": 9991806200,
+      "payer_before": 9991811200,
+      "slot": 102,
+      "starting_bank_hash": [
+        174,
+        235,
+        173,
+        74,
+        121,
+        111,
+        204,
+        46,
+        21,
+        220,
+        76,
+        96,
+        97,
+        180,
+        94,
+        217,
+        179,
+        115,
+        242,
+        106,
+        223,
+        199,
+        152,
+        202,
+        125,
+        45,
+        140,
+        197,
+        129,
+        130,
+        113,
+        142
+      ],
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    }
+  ],
+  "asserted_lost_committed_replies_per_token": 4,
+  "asserted_supply_and_recipient_amount_per_token": 5,
+  "asserted_count_and_collected_count_per_token": 1,
+  "warnings_headers": 32,
+  "limits": [
+    "Controlled LiteSVM Clock/history/finality, not independent endpoint consensus/inclusion/live window",
+    "Synthetic accounts/public modulus; T1000/all64MR does not qualify EVM T65536",
+    "Account net increments/decrements are not a complete rent-versus-other-deposit taxonomy",
+    "No matched before-after savings or full autonomous worker/shared-supply/public acceptance",
+    "Success fixture removes its private journal directories after assertions; exact pending-wire assertions execute but success wire bytes/signatures are not separately printed in raw transaction records"
+  ]
+}

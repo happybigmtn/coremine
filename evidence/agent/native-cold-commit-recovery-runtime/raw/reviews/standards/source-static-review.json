@@ -1,0 +1,463 @@
+{
+  "review_role": "Original affected Standards reviewer; independent read-only Source/static/retained-failure assessment",
+  "created_utc": "2026-10-19T07:32:29.756537+00:00",
+  "base": "05518c477fa44412897c7227c95eed9583232f64",
+  "head": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "evidence_head": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704",
+  "checkout": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019",
+  "source_verdict": "CLEAR_AFFECTED_TEST_CORRECTION_ONLY",
+  "static_data_verdict": "CLEAR_ACTUAL_CONFIGURED_TYPECHECK_ONLY",
+  "original_runtime_verdict": "FAIL_RETAINED",
+  "corrected_runtime_verdict": "UNRUN",
+  "findings": [],
+  "documented_standards_breaches": [],
+  "heuristic_advisories": [],
+  "scope": {
+    "exact_diff_command": "git diff 05518c477fa44412897c7227c95eed9583232f64...5b72aae784cab2142ec378cecb5af97f0bada7fe -- solana/tests/native_client_svm.ts",
+    "numstat": "34\t1\tsolana/tests/native_client_svm.ts",
+    "changed_postimage": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/tests/native_client_svm.ts",
+      "bytes": 72812,
+      "sha256": "772432993a552562025c930e37c6a6d09862ce7967f503a4c5765bf169d0e678"
+    },
+    "before_sha256": "6f4649f43a42837804b943e633a81078eb142bc9f49dd63d0531e108eb65a963",
+    "after_sha256": "772432993a552562025c930e37c6a6d09862ce7967f503a4c5765bf169d0e678",
+    "all_other_source_images_byte_exact": true,
+    "production_helper_Rust_program_IDL_math_work_deadlines_unchanged": true,
+    "no_inherited_source_vote_recreated": true
+  },
+  "contract_assessment": [
+    {
+      "reference": "solana/client/transactions.ts:286; solana/client/transactions.ts:123",
+      "conclusion": "submitInstructions fsyncs the signed pending action/signature/wire/lifetime before reconcile. Reconcile queries status before sending and returns pending after the send without a post-send status query."
+    },
+    {
+      "reference": "solana/client/native-client.ts:1013; solana/client/native-client.ts:1182",
+      "conclusion": "Initial helper result pending remains pending. A later pending tick observing finalized success retains observed slot, appends commit exactly once, removes pending and returns submitted."
+    },
+    {
+      "reference": "solana/client/native-client.ts:1460; solana/programs/solana/tests/native_client.rs:742",
+      "conclusion": "The next account-driven tick sees actual recordCommitment account before deadline and returns committed. Existing owned bank fixture records finalized status only after the actual successful SVM send."
+    },
+    {
+      "reference": "solana/tests/native_client_svm.ts:398",
+      "conclusion": "Correction requires exact pending -> submitted -> committed across separate finite calls; it does not accept multiple alternative states or weaken production behavior."
+    },
+    {
+      "reference": "solana/tests/native_client_svm.ts:406",
+      "conclusion": "Exactly one new broadcast; pending action commit; nonempty persisted signature/wire; no completions initially; decode exact persisted wire and derive its fee-payer signature using the pinned SDK; require identical journal signature and actual finalized/no-error status."
+    },
+    {
+      "reference": "solana/tests/native_client_svm.ts:421",
+      "conclusion": "The separate status observation leaves the complete pending record unchanged. Retirement requires no pending, completedActions exactly [commit], unchanged commitment, floor >= observed finalized slot, unchanged permanent selected epoch, and no replacement/rebroadcast. Following committed observation repeats no-pending/single-completion/commitment/no-send checks."
+    },
+    {
+      "reference": "cached @solana/transactions/src/signatures.ts:36",
+      "conclusion": "getSignatureFromTransaction derives the identifying fee-payer signature from decoded ordered signature bytes; no new signing or signer authority is introduced."
+    },
+    {
+      "reference": "Git diff sole removed assertion",
+      "conclusion": "Only the incorrect first-call submitted expectation is replaced; its intended finalized-retirement assertion is explicitly retained on the correct subsequent call. Other existing assertion lines and all following domain/seed/budget/full-proof/conservation/lifecycle guards remain."
+    }
+  ],
+  "retained_static_data": {
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/manifest.json",
+      "bytes": 5306,
+      "sha256": "065db67b9b57a898a692371e1a274d4581da3d7bb0068113bd1a9404ff507160"
+    },
+    "resources": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/resources.json",
+      "bytes": 804,
+      "sha256": "11bd15cb65192e5edb323870cfe3b4e8a119fb59d93009104df7348c7c0926d8"
+    },
+    "handoff": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/handoff.md",
+      "bytes": 2535,
+      "sha256": "cccab86b46be1f9c2bf72c2758b277156b19aab2f3cdc36201575baf444071e7"
+    },
+    "command": "timeout --kill-after=5 60 /home/r/.local/share/mise/installs/node/26.8.2/bin/node /home/r/Projects/coremine-native-client-20261016/solana/node_modules/typescript/bin/tsc --noEmit -p /home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/tsconfig.json",
+    "meta": "elapsed_seconds=0.428\nexit=0\n",
+    "phase_exit": "child_or_stage_exit=0\nintegrity_exit=0\n",
+    "child_exit": 0,
+    "outer_exit": 0,
+    "integrity_exit": 0,
+    "elapsed_seconds": 0.428,
+    "limit_seconds": 60,
+    "kill_grace_seconds": 5,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "raw_descriptors_verified": [
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/inputs.expected.sha256",
+        "bytes": 6601,
+        "sha256": "9a931c25d2c412bfe21ec27de29546e4843ca46250cf92bfd1954fd64725164e"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/preparation.json",
+        "bytes": 561,
+        "sha256": "503d358021fc9fccbe18647e2377b7f569c97d67f74991e9646af1ededc9ab99"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/resources.json",
+        "bytes": 804,
+        "sha256": "11bd15cb65192e5edb323870cfe3b4e8a119fb59d93009104df7348c7c0926d8"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/source.expected.sha256",
+        "bytes": 64090,
+        "sha256": "9adbb78a4c1c5b17945a9247c67a7ca87afa998ca9805a31dee6f5978689701c"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/after.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/before.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/cache-after.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/cache-before.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/command.txt",
+        "bytes": 274,
+        "sha256": "8696dae81145a816e1e8f3bb636e514edecfd8a4853f4239d90e919ef5907cca"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/inputs-after.check",
+        "bytes": 3935,
+        "sha256": "5a61869b3fa74aec34f4e9f08c2d29f80204510eec340346875d92d19e57fed9"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/inputs-before.check",
+        "bytes": 3935,
+        "sha256": "5a61869b3fa74aec34f4e9f08c2d29f80204510eec340346875d92d19e57fed9"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/meta",
+        "bytes": 29,
+        "sha256": "3f938715e3f6b218681aec1d8a023d826eb6c64d4ded6b28888e81089cdf5d44"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/source-after.check",
+        "bytes": 42328,
+        "sha256": "3b3eee073e9682f58e99baf7a0fc1cc46265d903d8f3b72500b07f4011e7df7e"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/source-before.check",
+        "bytes": 42328,
+        "sha256": "3b3eee073e9682f58e99baf7a0fc1cc46265d903d8f3b72500b07f4011e7df7e"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/strict/stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-source/raw/validate.sh",
+        "bytes": 2833,
+        "sha256": "bb29ac6864583a7a13120c2bef7f4f2d2ddfab98ef15547a7f6b0ce3b9c33bfb"
+      }
+    ],
+    "source_images": 351,
+    "primary_inputs": 43,
+    "node_cache": 4155,
+    "independent_checks": "Verified every retained raw descriptor; rehashed current 351/43/4155 files, matched all 351 Source images to immutable 5b72 Git blobs, and checked before/after OK rows and empty Git diff captures. No target was executed by reviewer.",
+    "expected_maps": [
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/raw/source.expected.sha256",
+        "bytes": 64090,
+        "sha256": "9adbb78a4c1c5b17945a9247c67a7ca87afa998ca9805a31dee6f5978689701c"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/raw/inputs.expected.sha256",
+        "bytes": 6601,
+        "sha256": "9a931c25d2c412bfe21ec27de29546e4843ca46250cf92bfd1954fd64725164e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      }
+    ],
+    "runtime_not_executed": [
+      "units",
+      "host Cargo",
+      "C build",
+      "SBF build",
+      "miner",
+      "SVM",
+      "RPC",
+      "proof",
+      "signing",
+      "funds",
+      "public actions"
+    ]
+  },
+  "original_failed_data": {
+    "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+    "tested_head": "0a207767e2d72f8bdd054489e55ea801770741b4",
+    "evidence_head": "e58375906a3ed33b391c326b826e8a906107cbb4",
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/manifest.json",
+      "bytes": 18329,
+      "sha256": "15884a8f2edc19fba8357a3bbc97b4cae6df041cbbd7707c1954332f9a4a3e4f"
+    },
+    "resources": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/resources.json",
+      "bytes": 5454,
+      "sha256": "7f3668f32d929580f010ca1ea9381278409797ad05e82f316bf9eb28cd140d65"
+    },
+    "outcome": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/outcome.md",
+      "bytes": 2304,
+      "sha256": "fce14ee08d6a88a3a721b7612234cca6fa3c0c6f87b972576c72394d4e68611e"
+    },
+    "raw_artifacts_verified": 72,
+    "raw_runtime_stdout": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/stdout",
+      "bytes": 8764,
+      "sha256": "e1eb00385cc0b8d3e90a71a21e4f5b0cdf693cafcc6c83bf318e19adcf4770be"
+    },
+    "raw_runtime_stderr": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/stderr",
+      "bytes": 13831,
+      "sha256": "5b8316c65b4ebee8603c89ed28f7b9c9ca55e0da9b54cfd23c916a0fd6a20806"
+    },
+    "raw_runtime_meta": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/meta",
+      "bytes": 32,
+      "sha256": "23b15c1d80120f795cd3038b8d4ab33d1fb37b1e44850c3f39e8639ef266b04b"
+    },
+    "raw_runtime_exit": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/phase.exit",
+      "bytes": 41,
+      "sha256": "da90cae2750da43e63375b6d1f673e2bca91f0b5c336ae11bb2256291b4a829c"
+    },
+    "host": {
+      "exit": 101,
+      "elapsed_seconds": 11.682,
+      "test_harness_seconds": 5.3,
+      "host_compile_reported_seconds": 6.34,
+      "passed": 0,
+      "failed": 2,
+      "filtered_out": 34,
+      "failure": "Both exact actual pending vs expected submitted assertions at native_client_svm.ts:400:53"
+    },
+    "unit": {
+      "exit": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 0.438,
+      "harness_ms": 408.719329
+    },
+    "strict_historical_reuse": {
+      "exit": 0,
+      "elapsed_seconds": 0.408,
+      "new_execution": false
+    },
+    "source_images": 351,
+    "primary_inputs": 43,
+    "node_cache": 4155,
+    "source_inputs_checks": "Verified retained before/after 351/43/4155 OK rows for unit and runtime; old 351 expected Source hashes match immutable bd088 Git blobs.",
+    "partial_transactions": 8,
+    "partial_fees_lamports": 40000,
+    "payer_equations_independently_checked": 8,
+    "wire_inspection": "Both retained mining journals contain commit pending and no completed actions. Reviewer decoded each 475-byte base64 wire and independently derived its base58 signature equal to the saved signature. Selected epoch number 1, nonzero seed and all bootstrap/selection/mining floors 102; bootstrap actions start and seed complete with no pending.",
+    "wire_bank_link_limit": "Raw bank records do not separately print transaction signatures. Fourth-send matching is Source + saved wire/metadata evidence, not an independent hash-bearing bank receipt.",
+    "later_assertions_unreached": [
+      "finalized commit retirement",
+      "subsequent committed state",
+      "full proof generation/upload/64MR verification",
+      "admission",
+      "ATA collection",
+      "cleanup",
+      "restarts and later selected-epoch controls"
+    ],
+    "C_work_scope": "Initial native-run work occurred before commitment registration. Values directory existence retained; values contents not copied. Do not describe original failure as zero native execution.",
+    "budget": "Original 12.120/500 child seconds and unused 487.880 remain historical; no transfer or new run authority."
+  },
+  "diagnosis": {
+    "evidence_head": "05518c477fa44412897c7227c95eed9583232f64",
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-diagnosis/manifest.json",
+      "bytes": 974,
+      "sha256": "a13ab5fd82a66e28de297a657e80c4d45533bd99c39b6226ebf60f59252e9d03"
+    },
+    "json": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-diagnosis/diagnosis.json",
+      "bytes": 4400,
+      "sha256": "05ac4017f26878b4ecf4dcd90f33abe10fb4fb9a71a7e4b7bc5719deaab32ce7"
+    },
+    "md": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-diagnosis/diagnosis.md",
+      "bytes": 2816,
+      "sha256": "49650607a8700262398180b3f17ada9e93835ca3bf26377ea613204c8e3d4ee7"
+    },
+    "disposition": "Source/helper/SDK and retained raw support incorrect fixture observation timing at this boundary; no production repair indicated. Proposed later successful states remain unexecuted."
+  },
+  "actual_original_log_copies": [
+    {
+      "retained_manifest": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-commit-recovery-source/manifest.json",
+        "bytes": 5306,
+        "sha256": "065db67b9b57a898a692371e1a274d4581da3d7bb0068113bd1a9404ff507160"
+      },
+      "original_log_directory": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019",
+      "exact_copies_present": 19,
+      "missing_original_paths": [],
+      "all_committed_retained_artifacts_verified": 19
+    },
+    {
+      "retained_manifest": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/evidence/agent/native-cold-epoch-runtime-failure/manifest.json",
+        "bytes": 18329,
+        "sha256": "15884a8f2edc19fba8357a3bbc97b4cae6df041cbbd7707c1954332f9a4a3e4f"
+      },
+      "original_log_directory": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-runtime-20261019",
+      "exact_copies_present": 72,
+      "missing_original_paths": [],
+      "all_committed_retained_artifacts_verified": 72
+    }
+  ],
+  "unchanged_reused_images": [
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/client/native-client.ts",
+      "bytes": 90823,
+      "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e",
+      "base_git_sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e",
+      "source_git_sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d",
+      "base_git_sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d",
+      "source_git_sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96",
+      "base_git_sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96",
+      "source_git_sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/programs/solana/tests/native_client.rs",
+      "bytes": 45839,
+      "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23",
+      "base_git_sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23",
+      "source_git_sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54",
+      "base_git_sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54",
+      "source_git_sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f",
+      "base_git_sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f",
+      "source_git_sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6",
+      "base_git_sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6",
+      "source_git_sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-source-20261019/docs/native-solana-client.md",
+      "bytes": 35508,
+      "sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d",
+      "base_git_sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d",
+      "source_git_sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d"
+    }
+  ],
+  "prior_affected_review_reused": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-typefix-20261019/standards/source-static-review.md",
+      "bytes": 2004,
+      "sha256": "9c1b02c3ecb656621752af7ee8a18eed11dac2650d9cb33535d54777a1cabc10"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-typefix-20261019/standards/source-static-review.json",
+      "bytes": 25126,
+      "sha256": "de60ac9112bffb44c63a4491b8b407cf79e2dd14066daa76441dcc13e57b539e"
+    }
+  ],
+  "standards": {
+    "canonical": [
+      {
+        "path": "/home/r/Projects/papertrade-sim/AGENTS.md",
+        "bytes": 4568,
+        "sha256": "9d289815c635ef604d1b4eb4259f32a883f0fe6f7dfaee24ef257c716b97a4a0"
+      },
+      {
+        "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md",
+        "bytes": 4796,
+        "sha256": "e0a0ec8c401d389e51eca0668c20cd31c0acf1d0dfc1e075790286fd405e1013"
+      },
+      {
+        "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md",
+        "bytes": 9916,
+        "sha256": "e1334652afb2fb3ba382a65dad1973adea17105c56f5b2e0d3aaccca50e7e1be"
+      },
+      {
+        "path": "/home/r/Projects/papertrade-sim/docs/agents/domain.md",
+        "bytes": 535,
+        "sha256": "36add0d3de83bc7388ef25738cb5ec398494565ee0fc6aea127b79a3be1c9bde"
+      }
+    ],
+    "skills": [
+      {
+        "path": "/home/r/.codex/skills/code-review/SKILL.md",
+        "bytes": 6589,
+        "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50"
+      },
+      {
+        "path": "/home/r/.agents/skills/solana/SKILL.md",
+        "bytes": 54237,
+        "sha256": "ff81772031627744f08028e65f0d17c35a54b893f34aed42265238b2325fc90c"
+      }
+    ],
+    "heuristics": "All 12 supplied Fowler smells considered as judgments subordinate to repo rules. Explicit assertions at the existing public fixture seam are warranted; no extra abstraction or tooling-only finding raised."
+  },
+  "limitations": [
+    "Corrected runtime/lifecycle DATA UNRUN; static success does not resolve original two runtime failures.",
+    "No full proof/claim/cleanup/recovery, lifecycle cost, gas savings or native/full-worker acceptance.",
+    "Owner42 cold admission, budgeted PDA, later autonomy, shared supply, native EVM/Solana/full-security requirements remain open in their existing scopes.",
+    "No continuous/live/Gate/window/external RPC/public/provider-stop exception; no execution permission supplied. Root alone integrates and writes remotes."
+  ],
+  "review_actions": "Read-only immutable Git/source/cached SDK/raw JSON/log/hash and stdlib offline decoding/arithmetic; reviewer wrote only these two report files. No imports of product modules or target command executed."
+}

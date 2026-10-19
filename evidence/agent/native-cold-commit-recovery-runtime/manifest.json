@@ -1,0 +1,297 @@
+{
+  "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "tested_head": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704",
+  "source_pins": [
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 72812,
+      "sha256": "772432993a552562025c930e37c6a6d09862ce7967f503a4c5765bf169d0e678"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 45839,
+      "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 90823,
+      "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    {
+      "path": "solana/Cargo.toml",
+      "bytes": 439,
+      "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    {
+      "path": "solana/programs/solana/Cargo.toml",
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    {
+      "path": "solana/programs/token-gate/Cargo.toml",
+      "bytes": 741,
+      "sha256": "430cbac5f6069e909d601b611feefe4555dc742399c3f3b3f6d16ffe984006b1"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "perp_miner/Makefile",
+      "bytes": 515,
+      "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 35508,
+      "sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d"
+    },
+    {
+      "path": "docs/specs/perp-mining-vectors/vectors.json",
+      "bytes": 207089,
+      "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+    }
+  ],
+  "resources": {
+    "path": "evidence/agent/native-cold-commit-recovery-runtime/resources.json",
+    "bytes": 15294,
+    "sha256": "ccbd2e49b2f3b556bc1dd630a7a79d4a241447fb8c23e20d1b99e515aa95d2fb"
+  },
+  "outcome": {
+    "path": "evidence/agent/native-cold-commit-recovery-runtime/outcome.md",
+    "bytes": 4792,
+    "sha256": "f3a788aec4755e3daaeca11156b30f6ea5660912b48d352f614958bbac239972"
+  },
+  "artifact_pins": [
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/solana.so",
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_advance_proxy.so",
+      "bytes": 767552,
+      "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_associated_token_account-1.1.1.so",
+      "bytes": 105032,
+      "sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/pinocchio_token_program.so",
+      "bytes": 100312,
+      "sha256": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token-3.5.0.so",
+      "bytes": 134080,
+      "sha256": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token_2022-11.0.0.so",
+      "bytes": 615936,
+      "sha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/perp_miner/build/perp-miner",
+      "bytes": 71568,
+      "sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7",
+      "bytes": 167989704,
+      "sha256": "3fdb50d37bf20cfbf9ecc49509562a72a316b40f672f91b55b56b6acb04d4387",
+      "scope": "actual compiled host test executable; not SBF"
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/inputs.expected.sha256",
+      "bytes": 6670,
+      "sha256": "d689195f05d73a5157e94344c761a4e396ce9a066234dc6fbb92bf6d31022068"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/miner.expected.mtime",
+      "bytes": 47,
+      "sha256": "ed0e9e9a1cc3f28675c157e87c654191ca235c88a9148422c669b2a25602d40d"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/preparation.json",
+      "bytes": 700,
+      "sha256": "c26f4a1ab0f74361af6ca6f7929b884779cc375ec1e6d7755000c9eb38b4561c"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/resources.json",
+      "bytes": 15294,
+      "sha256": "ccbd2e49b2f3b556bc1dd630a7a79d4a241447fb8c23e20d1b99e515aa95d2fb"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reuse-observation.json",
+      "bytes": 504,
+      "sha256": "e507ab96ccc8498abdd9ef59ae202a4e197155535bddb4cb175a3b447de65219"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/spec/source-static-review.json",
+      "bytes": 13290,
+      "sha256": "d991a9f755dfa649e313e4ea0df9d201bc744bab8c27888a4eccd37834cdeab8"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/spec/source-static-review.md",
+      "bytes": 2545,
+      "sha256": "0660d96eee4e119ff277b42a0cf72bc95b4ee2ad39f07c3b2a7683fa944b7c1f"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/standards/source-static-review.json",
+      "bytes": 24356,
+      "sha256": "12f66e70de039922c130b5eb098586cc899466d0c0558d958192b9cc52e39444"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/standards/source-static-review.md",
+      "bytes": 2264,
+      "sha256": "f0f4eed7bdc0eed9788e0f2618e5682a2398296a8aecb1a9d6f1a4129bfbfe6d"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/root-corrective-runtime-scheduling.json",
+      "bytes": 2421,
+      "sha256": "6383e3ec000d3694b6c0a61b21a56f5757931786f8e02575529830ea4a0c5b53"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/command.txt",
+      "bytes": 254,
+      "sha256": "ff54a77d399efaef845d33f8ea7145c59a12b540ef2b5c74ae5c46037df8ef59"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/inputs-after.check",
+      "bytes": 4004,
+      "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/inputs-before.check",
+      "bytes": 4004,
+      "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/meta",
+      "bytes": 30,
+      "sha256": "0711259707234a8d072ae8a4703ba37e4eb19d24a0e19dab0ba8735d665d232d"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/source-after.check",
+      "bytes": 42679,
+      "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/source-before.check",
+      "bytes": 42679,
+      "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stderr",
+      "bytes": 12421,
+      "sha256": "829c7ecf1cc1bca03294f8982b78c52d645311669099b2a7e99bc8704a4f7c5f"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stdout",
+      "bytes": 148455,
+      "sha256": "085906ef6fc4136725f587a9f01ab3224e26fd5fa28be34ec29c64f9ef8e8fe3"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/source.expected.sha256",
+      "bytes": 64441,
+      "sha256": "d305ad77967de95d1614c9409b77405ebc00ddc6206876394316b49062958cd4"
+    },
+    {
+      "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/validate.sh",
+      "bytes": 3321,
+      "sha256": "1711f4b078ddf28d4148812925817980ff521584a8e953a55940b6ec81be7485"
+    }
+  ],
+  "retained_failures": {
+    "runtime": "e58375906a3ed33b391c326b826e8a906107cbb4",
+    "diagnosis": "05518c477fa44412897c7227c95eed9583232f64"
+  },
+  "static_reuse": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704:evidence/agent/native-cold-commit-recovery-source",
+  "integration_status": "Independent original final DATA reviews required; Root sole integrator"
+}
