@@ -30,6 +30,8 @@ def load(path):
 
 def validate_configuration(configuration):
     """Validate a supplied mapping with the same domain used by file loading."""
+    if type(configuration) is not dict:
+        raise ValueError('Configuration must be a JSON object')
     config = dict(configuration)
     if config['mode'] != 'independent-native':
         raise ValueError('This configuration creates a separate native currency, not shared global supply.')
@@ -109,7 +111,7 @@ def validate_startup_data(manifest, observations):
         if type(manifest['version']) is not int or manifest['version'] != 1:
             raise ValueError('version')
         supplied_config = record(manifest['configuration'], 'mode decimals modulus squarings work_window proof_window primality_rounds earliest_start airdrop_root local_demonstration_only modulus_factors_public name symbol chain_id epoch_budget era_length airdrop_ceiling deployment_identity')
-        if any(type(supplied_config[key]) is not str or not supplied_config[key] for key in ('name', 'symbol', 'deployment_identity')):
+        if any(type(supplied_config[key]) is not str or not supplied_config[key] for key in ('name', 'symbol', 'deployment_identity', 'modulus', 'airdrop_root')):
             raise ValueError('configuration text')
         if any(type(supplied_config[key]) is not bool for key in ('local_demonstration_only', 'modulus_factors_public')):
             raise ValueError('configuration flags')

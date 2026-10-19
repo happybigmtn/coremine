@@ -145,3 +145,31 @@ class SuppliedStartupData(unittest.TestCase):
                            ('exists', False), ('absolute', 1), ('is_directory', False)]:
             manifest, observed = self.offered(); observed['directory'][key] = value
             with self.subTest(key=key): self.check(manifest, observed, 'unsafe_supplied_directory')
+
+
+    def test_each_hex_field_json_shape_is_redacted_before_legacy_validation(self):
+        for field in ('modulus', 'airdrop_root'):
+            for invalid in (None, True, False, 0, 1.5, [], {}, [['a', 'b']], '', '0x', 'not-hex'):
+                manifest, observed = self.offered()
+                manifest['configuration'][field] = invalid
+                with self.subTest(field=field, value=invalid):
+                    self.check(manifest, observed, 'invalid_manifest')
+
+    def test_configuration_objects_preserve_canonical_values_and_file_shapes_reject(self):
+        from coremine.configuration import validate_configuration
+        manifest, _ = self.offered()
+        original = manifest['configuration']
+        canonical = validate_configuration(original)
+        self.assertEqual(validate_configuration(canonical), canonical)
+        self.assertEqual(fingerprints(original), fingerprints(canonical))
+        with tempfile.TemporaryDirectory(prefix='coremine-config-shape-') as directory:
+            path = Path(directory) / 'configuration.json'
+            path.write_text(json.dumps(original))
+            self.assertEqual(load(path), canonical)
+            for invalid in (list(original.items()), [], None, True, False, 0, 1.5, 'configuration'):
+                with self.subTest(shape=type(invalid).__name__):
+                    with self.assertRaisesRegex(ValueError, 'JSON object'):
+                        validate_configuration(invalid)
+                    path.write_text(json.dumps(invalid))
+                    with self.assertRaisesRegex(ValueError, 'JSON object'):
+                        load(path)

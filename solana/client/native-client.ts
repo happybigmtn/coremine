@@ -143,7 +143,8 @@ export function validateNativeStartupDataV1(manifest: unknown, observations: unk
   } catch {
     return { ...result, supplied_data: "refused", refusals: [code] };
   }
-  return { ...result, supplied_data: "consistent", refusals: [] as string[] };
+  const refusals: Array<string> = [];
+  return { ...result, supplied_data: "consistent", refusals };
 }
 
 export type ClientState =
