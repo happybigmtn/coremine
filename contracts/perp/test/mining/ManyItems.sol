@@ -174,17 +174,56 @@ abstract contract ManyItems is ShortProofs {
         internal
         returns (bool succeeded, Outcome[] memory outcomes)
     {
-        bytes memory call_ = abi.encodeCall(CoreMine.proveMany, (proofs));
-        miningVm.recordLogs();
-        vm.prank(SENDER);
-        if (gasGiven == 0) (succeeded,) = address(mine).call(call_);
-        else (succeeded,) = address(mine).call{gas: gasGiven}(call_);
-        MiningVm.Log[] memory logs = miningVm.getRecordedLogs();
+        MiningVm.Log[] memory logs;
+        (succeeded, logs) = _callProveMany(proofs, gasGiven);
         outcomes = new Outcome[](proofs.length);
         if (!succeeded) return (false, outcomes);
         for (uint256 i = 0; i < proofs.length; i++) {
             outcomes[i] = _outcome(logs, CLAIM_VERIFIED, PROOF_SKIPPED, proofs[i].number, proofs[i].recipient, i);
         }
+    }
+
+    /// Raw Foundry diagnostics, including events from reverted child frames. These are not a
+    /// transaction receipt. Separate the call so the OOG sweep can inspect live state before
+    /// any debug-event assertion or snapshot restoration.
+    function _callProveMany(CoreMine.Proof[] memory proofs, uint256 gasGiven)
+        internal
+        returns (bool succeeded, MiningVm.Log[] memory logs)
+    {
+        bytes memory call_ = abi.encodeCall(CoreMine.proveMany, (proofs));
+        miningVm.recordLogs();
+        vm.prank(SENDER);
+        if (gasGiven == 0) (succeeded,) = address(mine).call(call_);
+        else (succeeded,) = address(mine).call{gas: gasGiven}(call_);
+        logs = miningVm.getRecordedLogs();
+    }
+
+    /// Interpret raw debug evidence against the independently read live claim. A missing claim
+    /// must have exactly one parent skip. A single debug success may precede that skip only for
+    /// OOG/built-in failure: it is retained in the raw diagnostic, not counted as a committed
+    /// success. Exact-one COMMITTED events are checked separately by the local receipt test.
+    function _proofDebugOutcome(MiningVm.Log[] memory logs, CoreMine.Proof memory proof, uint256 index, bool verified)
+        internal view returns (Outcome memory outcome)
+    {
+        if (verified) return _outcome(logs, CLAIM_VERIFIED, PROOF_SKIPPED, proof.number, proof.recipient, index);
+        uint256 successes;
+        uint256 skips;
+        for (uint256 i; i < logs.length; ++i) {
+            if (logs[i].emitter != address(mine) || logs[i].topics.length < 3) continue;
+            if (logs[i].topics[1] != bytes32(proof.number)
+                || logs[i].topics[2] != bytes32(uint256(uint160(proof.recipient)))) continue;
+            if (logs[i].topics[0] == CLAIM_VERIFIED) ++successes;
+            if (logs[i].topics[0] == PROOF_SKIPPED) {
+                (uint256 at, bytes4 reason) = abi.decode(logs[i].data, (uint256, bytes4));
+                require(at == index, "debug skip names the item's exact index");
+                outcome.reason = reason;
+                ++skips;
+            }
+        }
+        require(skips == 1 && successes <= 1, "exactly one parent skip, at most one aborted child debug success");
+        require(successes == 0 || outcome.reason == bytes4(0) || outcome.reason == CoreMine.BuiltInOperationFailed.selector,
+            "a debug success without a claim needs an OOG/built-in failure skip");
+        outcome.skipped = true;
     }
 
     /// The same for `collectMany`.

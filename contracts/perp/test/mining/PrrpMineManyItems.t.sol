@@ -27,6 +27,7 @@ import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 /// reward and split is a row of `rewards` in `docs/specs/perp-mining-vectors/tip-vectors.json`.
 /// Nothing here says anything about the real modulus, the real workload or the setup assumption.
 contract PrrpMineManyItemsTest is ManyItems {
+    event RawProofCallDebug(uint256 requestedCallGas, MiningVm.Log[] entries);
     bytes32 constant EPOCH_STARTED = keccak256("EpochStarted(uint256,uint256,uint256,uint256,uint256)");
     bytes32 constant ADVANCE_SKIPPED = keccak256("AdvanceSkipped(uint8)");
 
@@ -426,18 +427,23 @@ contract PrrpMineManyItemsTest is ManyItems {
         uint256 leastGas = PUBLIC_CHAIN == 998 ? 157_000 : 164_000;
         for (uint256 gasGiven = 1_200_000; gasGiven >= leastGas; gasGiven -= 7_000) {
             uint256 state = miningVm.snapshotState();
-            (bool succeeded, Outcome[] memory outcomes) = _proveMany(proofs, gasGiven);
+            (bool succeeded, MiningVm.Log[] memory debugLogs) = _callProveMany(proofs, gasGiven);
             require(succeeded, string.concat("the call does not fail at gas ", vectorsVm.toString(gasGiven)));
+            // Assert the live state first. getRecordedLogs includes aborted child frames;
+            // RawProofCallDebug preserves them independently of this state/debug classification.
+            _assertUncollectedProofBatch(proofs);
+            emit RawProofCallDebug(gasGiven, debugLogs);
             uint256 verified;
             uint256 outOfGas;
             for (uint256 i = 0; i < 3; i++) {
-                if (_isDone(outcomes[i])) {
+                Outcome memory outcome = _proofDebugOutcome(debugLogs, proofs[i], i, _verified(proofs[i].recipient));
+                if (_isDone(outcome)) {
                     require(outOfGas == 0, "no proof is verified after one that ran out: too little is left");
                     require(_verified(proofs[i].recipient), "a proof reported as verified has its claim");
                     verified++;
                 } else {
                     require(!_verified(proofs[i].recipient), "a skipped proof leaves no claim");
-                    bytes4 reason = outcomes[i].reason;
+                    bytes4 reason = outcome.reason;
                     if (reason == bytes4(0) || reason == CoreMine.BuiltInOperationFailed.selector) outOfGas++;
                     else require(reason == CoreMine.ItemGasBelowMinimum.selector, "or was not started");
                 }
@@ -448,6 +454,24 @@ contract PrrpMineManyItemsTest is ManyItems {
         }
         require(ranOut[2] != 0, "at some amount the first two were verified and the last ran out of gas");
         require(ranOut[1] != 0, "and at some amount one was verified and a later one ran out");
+    }
+
+    function _assertUncollectedProofBatch(CoreMine.Proof[] memory proofs) private view {
+        require(mine.latestEpoch() == EPOCH + 1, "the batch's due advance remains started");
+        require(mine.epoch(EPOCH + 1).start == PROOFS_OPEN, "the advance keeps its actual starting time");
+        require(mine.epoch(EPOCH + 1).seed == bytes32(0), "the new epoch is not seeded in its starting block");
+        require(mine.seededCount() == 2, "proof admission creates no seeded epoch");
+        require(token.totalSupply() == 0 && token.minedTotal() == 0, "proof admission mints nothing");
+        uint256 verified;
+        for (uint256 i; i < proofs.length; ++i) {
+            (CoreMine.ClaimState claimed, uint256 tip, address paidTo) = mine.claim(EPOCH, proofs[i].recipient);
+            require(tip == 0 && paidTo == address(0), "no skipped-item tip or route survives");
+            require(token.balanceOf(proofs[i].recipient) == 0, "no proof recipient is paid before collection");
+            require(claimed == CoreMine.ClaimState.None || claimed == CoreMine.ClaimState.Verified,
+                "a proof call never collects a claim");
+            if (claimed == CoreMine.ClaimState.Verified) ++verified;
+        }
+        require(mine.epoch(EPOCH).count == verified, "live count equals live claims before debug decoding");
     }
 
     /// A call hands on at most 63 of every 64 units of the gas it has left. Over a chain layer

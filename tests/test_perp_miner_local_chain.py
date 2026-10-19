@@ -20,7 +20,7 @@ import tempfile
 import time
 import unittest
 
-from eth_abi import decode
+from eth_abi import decode, encode
 from eth_utils import keccak
 
 from perp_reference import mining as reference
@@ -42,12 +42,9 @@ COMPUTER = None
 
 
 def setUpModule():
-    """Compiles the contracts in their workspace and builds the computing program into a temporary directory."""
-    global CREATION_CODE, COMPUTER
-    build = tempfile.mkdtemp(prefix='perp-miner-local-build-')
-    unittest.addModuleCleanup(shutil.rmtree, build, ignore_errors=True)
+    """Compile contracts; the existing World fixture builds its C worker only when used."""
+    global CREATION_CODE
     CREATION_CODE = build_contracts()
-    COMPUTER = build_miner(build)
 
 
 def discloses(text, withheld):
@@ -68,6 +65,11 @@ class World:
     """One local chain with a mine on it, and whatever a scenario starts against it; `close` stops all of it."""
 
     def __init__(self, label, *, seconds_ahead=0, wait=(0, 0), squarings=SQUARINGS, work_window=WORK_WINDOW):
+        global COMPUTER
+        if COMPUTER is None:
+            build = tempfile.mkdtemp(prefix='perp-miner-local-build-')
+            unittest.addModuleCleanup(shutil.rmtree, build, ignore_errors=True)
+            COMPUTER = build_miner(build)
         self.wait, self.squarings, self._closing = wait, squarings, []
         self.dir = tempfile.mkdtemp(prefix='perp-miner-local-')
         self._closing.append(lambda: shutil.rmtree(self.dir, ignore_errors=True))
@@ -140,6 +142,166 @@ class LocalChainCase(unittest.TestCase):
         (committed,) = miner.named('committed')
         self.assertTrue(world.chain.call(world.mine, 'commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
                                          [1, bytes.fromhex(committed['commitment'][2:])], ['bool'])[0])
+
+
+class ManyItemsReceiptTests(unittest.TestCase):
+    """Committed logs from an owned node, separate from Foundry's reverted-frame debug logs.
+
+    T16/R8/public modulus and the low-minimum fixture match the isolation test, not full-work
+    gas qualification. Deployment address, seed, caller, transaction warmth and boundary are
+    this Anvil run's own. In particular, 682000 is not a cross-runtime expected boundary.
+    """
+    SKIPPED = '0x' + keccak(text='ProofSkipped(uint256,address,uint256,bytes4)').hex()
+
+    def outcomes(self, logs, mine, epoch, recipients, submitter):
+        outcomes = [[] for _ in recipients]
+        for log in logs:
+            if log['address'].lower() != mine.lower() or log['topics'][0] not in (CLAIM_VERIFIED, self.SKIPPED):
+                continue
+            self.assertGreaterEqual(len(log['topics']), 3)
+            self.assertEqual(int(log['topics'][1], 16), epoch)
+            recipient = '0x' + log['topics'][2][-40:]
+            self.assertIn(recipient.lower(), [who.lower() for who in recipients])
+            index = [who.lower() for who in recipients].index(recipient.lower())
+            if log['topics'][0] == CLAIM_VERIFIED:
+                self.assertEqual(len(log['topics']), 4)
+                tip, actual_submitter = decode(['uint256', 'address'], bytes.fromhex(log['data'][2:]))
+                self.assertEqual((tip, int(log['topics'][3], 16)), (0, 0))
+                self.assertEqual(actual_submitter.lower(), submitter.lower())
+                outcomes[index].append(('done', None))
+            else:
+                self.assertEqual(len(log['topics']), 3)
+                at, reason = decode(['uint256', 'bytes4'], bytes.fromhex(log['data'][2:]))
+                self.assertEqual(at, index)
+                outcomes[index].append(('skipped', reason))
+        self.assertEqual([len(item) for item in outcomes], [1, 1, 1], 'exactly one COMMITTED outcome per item')
+        return [item[0] for item in outcomes]
+
+    def test_inner_oog_preserves_prior_claims_and_exactly_one_committed_outcome(self):
+        artifacts = ROOT / 'contracts/perp/out/ManyItems.sol'
+        low_min = json.loads((artifacts / 'MineThatStartsAnItemWithTooLittleGas.json').read_text())['bytecode']['object']
+        frame_code = json.loads((artifacts / 'FrameGas.json').read_text())['bytecode']['object']
+        with LocalChain(hardfork='cancun') as chain:
+            # Stop interval mining; transactions still automine. No C worker or external endpoint.
+            chain.rpc('evm_setIntervalMining', [0])
+            chain.rpc('evm_setAutomine', [True])
+            fixture_budget = 41_666_666666666666666666
+            values = [16, 1000, 1000, fixture_budget, 3, 8, 0]
+            deployed = chain.send({'data': low_min + encode(['bytes', 'uint256[7]'],
+                [bytes.fromhex(MODULUS[2:]), values]).hex(), 'gas': hex(14_000_000)})
+            mine = deployed['contractAddress']
+            frame_receipt = chain.send({'data': frame_code, 'gas': hex(2_000_000)})
+            frame = frame_receipt['contractAddress']
+            token = chain.call(mine, 'token()', returns=['address'])[0]
+            advances = [chain.advance(mine), chain.advance(mine)]
+            first = chain.epoch(mine, 1)
+            self.assertNotEqual(first['seed'], bytes(32))
+            chain.rpc('evm_setNextBlockTimestamp', [first['commit_deadline']])
+            advances.extend([chain.advance(mine), chain.advance(mine)])
+            epoch = chain.epoch(mine, 2)
+            self.assertNotEqual(epoch['seed'], bytes(32))
+            self.assertEqual(chain.latest_epoch(mine), 2)
+            model = reference.Mine(LOCAL_CHAIN_ID, bytes.fromhex(mine[2:]), int(MODULUS, 16), 16, 8, fixture_budget)
+            recipients = [address_of(f'owned many-items receipt recipient {i}') for i in range(3)]
+            proofs, commits = [], []
+            records = reference.Records(model, 2)
+            for who in recipients:
+                recipient = bytes.fromhex(who[2:])
+                proof = reference.prove(model, 2, epoch['seed'], recipient)
+                commitment = reference.commitment(reference.work_fingerprint(model, 2, recipient, proof.result),
+                                                  0, bytes(20))
+                records.record_direct(commitment)
+                reference.check_proof(model, 2, epoch['seed'], records, recipient, reference.value(proof.result),
+                                      reference.value(proof.proof), proof.hint, 0, bytes(20))
+                commits.append(chain.send({'to': mine, 'data': selector('recordCommitment(uint256,bytes32)') +
+                    encode(['uint256', 'bytes32'], [2, commitment]).hex(), 'gas': hex(1_000_000)}))
+                proofs.append((2, who, reference.value(proof.result), reference.value(proof.proof), proof.hint,
+                               0, ZERO_ADDRESS, False, bytes(32), 0, [], b''))
+            proof_data = selector(f'proveMany({PROOF_TYPE}[])') + encode([PROOF_TYPE + '[]'], [proofs]).hex()
+            evidence, witnesses = [], {}
+            built_in_failed = bytes.fromhex(selector('BuiltInOperationFailed()')[2:])
+            below_minimum = bytes.fromhex(selector('ItemGasBelowMinimum()')[2:])
+            # Same finite grid, but its own cold transaction/caller/seed: no identical-gas claim.
+            for gas_given in range(1_200_000, 157_000 - 1, -7_000):
+                snapshot = chain.rpc('evm_snapshot', [])
+                try:
+                    before_claims = [chain.claim(mine, 2, who) for who in recipients]
+                    self.assertEqual(before_claims, [(0, 0, ZERO_ADDRESS)] * 3)
+                    self.assertEqual(chain.epoch(mine, 2)['count'], 0)
+                    self.assertEqual(chain.latest_epoch(mine), 2)
+                    chain.rpc('evm_setNextBlockTimestamp', [epoch['commit_deadline']])
+                    data = selector('used(address,address,uint256,bytes)') + encode(
+                        ['address', 'address', 'uint256', 'bytes'],
+                        [ZERO_ADDRESS, mine, gas_given, bytes.fromhex(proof_data[2:])]).hex()
+                    before = int(chain.rpc('eth_getBalance', [chain.accounts[0], 'latest']), 16)
+                    receipt = chain.send({'to': frame, 'data': data, 'gas': hex(gas_given + 300_000)})
+                    sent = chain.transaction(receipt['transactionHash'])
+                    self.assertEqual(sent['input'], data)
+                    self.assertEqual(sent['to'].lower(), frame.lower())
+                    block = chain.block(int(receipt['blockNumber'], 16))
+                    self.assertEqual(block['hash'], receipt['blockHash'])
+                    outcomes = self.outcomes(receipt['logs'], mine, 2, recipients, frame)
+                    claims = [chain.claim(mine, 2, who) for who in recipients]
+                    verified = sum(claim[0] == 1 for claim in claims)
+                    if gas_given == 1_200_000:
+                        self.assertEqual(verified, 3, 'all three genuine proofs pass with gas to spare')
+                    for i, ((kind, reason), claim) in enumerate(zip(outcomes, claims)):
+                        self.assertEqual(claim, (1 if kind == 'done' else 0, 0, ZERO_ADDRESS))
+                        self.assertEqual(chain.balance_of(token, recipients[i]), 0)
+                        if kind != 'done':
+                            self.assertIn(reason, (bytes(4), built_in_failed, below_minimum))
+                    self.assertEqual(chain.epoch(mine, 2)['count'], verified)
+                    self.assertEqual(chain.latest_epoch(mine), 3)
+                    advanced = chain.epoch(mine, 3)
+                    self.assertEqual((advanced['start'], advanced['seed']), (epoch['commit_deadline'], bytes(32)))
+                    started = [log for log in receipt['logs'] if log['address'].lower() == mine.lower()
+                               and log['topics'][0] == EPOCH_STARTED]
+                    self.assertEqual(len(started), 1)
+                    self.assertEqual(int(started[0]['topics'][1], 16), 3)
+                    self.assertEqual(chain.call(mine, 'seededCount()', returns=['uint256'])[0], 2)
+                    self.assertEqual(chain.call(token, 'totalSupply()', returns=['uint256'])[0], 0)
+                    self.assertEqual(chain.call(token, 'minedTotal()', returns=['uint256'])[0], 0)
+                    fee = int(receipt['gasUsed'], 16) * int(receipt['effectiveGasPrice'], 16)
+                    self.assertEqual(before - int(chain.rpc('eth_getBalance', [chain.accounts[0], 'latest']), 16), fee)
+                    record = {'requested_call_gas': gas_given, 'receipt': receipt, 'transaction': sent,
+                              'claims_before': before_claims, 'claims': claims, 'count': verified,
+                              'advanced_epoch': {key: '0x' + value.hex() if isinstance(value, bytes) else value
+                                                 for key, value in advanced.items()},
+                              'fee_wei': str(fee), 'payer_before_wei': str(before)}
+                    if verified in (1, 2) and any(item == ('skipped', bytes(4)) for item in outcomes):
+                        trace = chain.rpc('debug_traceTransaction', [receipt['transactionHash'], {'tracer': 'callTracer'}])
+                        pending, inner_oog = [trace], []
+                        while pending:
+                            call = pending.pop()
+                            pending.extend(call.get('calls', []))
+                            if (call.get('from', '').lower() == mine.lower() and call.get('to', '').lower() == mine.lower()
+                                    and call.get('input', '').startswith(selector(f'proveItem({PROOF_TYPE},address)'))
+                                    and 'out of gas' in call.get('error', '').lower()):
+                                inner_oog.append(call)
+                        self.assertTrue(inner_oog, 'the actual nested proof call, not just a skip, ran out of gas')
+                        self.assertEqual([claim[0] for claim in claims], [1] * verified + [0] * (3 - verified))
+                        record['trace'] = trace
+                        witnesses[verified] = record
+                    evidence.append(record)
+                finally:
+                    self.assertTrue(chain.rpc('evm_revert', [snapshot]))
+                if len(witnesses) == 2:
+                    break
+            self.assertEqual(set(witnesses), {1, 2}, 'real inner OOG after one AND two earlier successes')
+            original = witnesses[2]['receipt']['logs']
+            success = next(log for log in original if log['topics'][0] == CLAIM_VERIFIED)
+            skip = next(log for log in original if log['topics'][0] == self.SKIPPED)
+            for altered in (original + [success], original + [skip], [log for log in original if log is not skip]):
+                with self.assertRaises(AssertionError):
+                    self.outcomes(altered, mine, 2, recipients, frame)
+            contradiction = dict(success, topics=success['topics'][:2] + [skip['topics'][2]] + success['topics'][3:])
+            with self.assertRaises(AssertionError):
+                self.outcomes(original + [contradiction], mine, 2, recipients, frame)
+            print(json.dumps({'scope': 'owned-local-many-items-committed-receipts', 'T': 16, 'R': 8,
+                              'modulus': MODULUS, 'mine': mine, 'frame': frame, 'seed': '0x' + epoch['seed'].hex(),
+                              'chain_id': LOCAL_CHAIN_ID, 'budget': str(fixture_budget), 'era_length': 3,
+                              'setup_receipts': [deployed, frame_receipt, *advances, *commits], 'records': evidence,
+                              'witness_call_gas': {str(n): row['requested_call_gas'] for n, row in witnesses.items()}}))
 
 
 class OneEpochTests(LocalChainCase):
