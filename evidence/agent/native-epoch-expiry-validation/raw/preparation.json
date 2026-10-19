@@ -1,0 +1,65 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "source": "800d5ca47e0733441f6c2685c51083d76f3545ff",
+  "checkout": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019",
+  "reviewed_source_candidate": "a8ac1d620790d8579c88298d8a263ef56ae0cf21",
+  "four_postimages_exact": {
+    "solana/client/native-client.ts": {
+      "bytes": 71713,
+      "sha256": "458085a7ccc4b813780a52b17f9605947a8d5e5322f39ab74e4a1e7bfd3d8b51"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 43816,
+      "sha256": "3f474194d3162be5d5ec7554893c9b5259717a45f225da41bba0745c5fcd0733"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 52652,
+      "sha256": "2d42a69d6d38459d8befac3069dc8a529eddc7ba5f4bf002b106f1c053b065da"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 21375,
+      "sha256": "a69c80c67ede01e2c5a3a0c30299933a953d5c73de846aae746149a1224d8b1f"
+    }
+  },
+  "selectors": [
+    "finite_epoch_bootstrap_classic_caller_recovery",
+    "finite_epoch_bootstrap_extensions_caller_recovery",
+    "finite_epoch_replacement_early_classic",
+    "finite_epoch_replacement_early_extensions",
+    "finite_epoch_replacement_deadline_classic",
+    "finite_epoch_replacement_deadline_extensions"
+  ],
+  "selector_count": 6,
+  "other_old_tests_expected_filtered": 22,
+  "node_cache_files_verified": 4155,
+  "runtime_inputs_verified": 19,
+  "primary_cache_refs_verified": 6,
+  "relative_application_import_files": 16,
+  "source_files": 2377,
+  "versions_reused_by_exact_tool_cache_bytes": {
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "@anchor-lang/core": "2.0.0-rc.2",
+    "@solana/kit": "8.3.0"
+  },
+  "short_tmpdir": "/home/r/.cache/prrp-tmp/cm-su",
+  "tsx_socket_bound_bytes": 58,
+  "prospective_limits_seconds": {
+    "strict_child": 60,
+    "host_runtime_child": 180,
+    "runtime_kill_grace": 15
+  },
+  "readiness_condition": "Both original Source votes CLEAR exacta8ac/800, then explicit Root stage release. After actual strict0+capture/integrity, Root must separately release runtime. No current target stage is released.",
+  "old2PASS_transfer": false,
+  "no_miner_proof_paths": "six selected fixture functions set bootstrap/replacement and skip make; TS selects finite epoch branch before all NativeMiningClient/open/tick paths",
+  "prepared_scripts": {
+    "strict": {
+      "bytes": 2351,
+      "sha256": "2134f6b26e4911ad4ba83a0df5830dd05d133f65eef03cd003e767bebd477ffb"
+    },
+    "runtime": {
+      "bytes": 2855,
+      "sha256": "3268e72e585f0e9a1208ecd5369db29291c5efc94e30d441cc6b1fc8f5ab8861"
+    }
+  }
+}

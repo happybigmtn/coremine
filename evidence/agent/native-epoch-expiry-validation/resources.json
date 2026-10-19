@@ -1,0 +1,1013 @@
+{
+  "execution_source": "800d5ca47e0733441f6c2685c51083d76f3545ff",
+  "stages": {
+    "strict": {
+      "exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 0.398
+    },
+    "runtime": {
+      "exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 35.033
+    }
+  },
+  "total_timed_child_seconds": 35.431,
+  "runtime_child_limit_seconds": 180,
+  "runtime_kill_grace_seconds": 15,
+  "test_harness_seconds": 29.12,
+  "tests": 6,
+  "pass": 6,
+  "fail": 0,
+  "ignored": 0,
+  "filtered_out": 22,
+  "committed_transactions": 24,
+  "total_fee_lamports": 120000,
+  "total_rent_held_lamports": 57200800,
+  "totals_scope": "sum across six independent synthetic test banks, not a sequential single-wallet/public lifecycle",
+  "cases": [
+    {
+      "mode": "epoch-bootstrap",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 3,
+      "fee_lamports": 15000,
+      "net_rent_held_lamports": 8178800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "5VdPX49DBCn4KzYWRVEJvLaQhG12R8QcJZszW9sCe8HG",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "5vjbKNjGoHE7ikzYdw58oPGTkMi4N9Nt5nbfbRw4tgK6",
+              "after": 1066800,
+              "before": 0
+            },
+            {
+              "address": "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk",
+              "after": 3738880,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 20528,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 910392,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+            "5VdPX49DBCn4KzYWRVEJvLaQhG12R8QcJZszW9sCe8HG",
+            "5vjbKNjGoHE7ikzYdw58oPGTkMi4N9Nt5nbfbRw4tgK6",
+            "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "RcbwgToLnzNMFoCdo8iLeaGMZ3sbWLhFsP8jnqAkH4r",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 6385,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+            "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk",
+            "RcbwgToLnzNMFoCdo8iLeaGMZ3sbWLhFsP8jnqAkH4r"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "RcbwgToLnzNMFoCdo8iLeaGMZ3sbWLhFsP8jnqAkH4r",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+          "payer_after": 9991806200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+            "FLhHP3byWATUnvguQfPTbPKjcnePPsQmT7z9ZZNytbnk",
+            "RcbwgToLnzNMFoCdo8iLeaGMZ3sbWLhFsP8jnqAkH4r"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "epoch-bootstrap",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 3,
+      "fee_lamports": 15000,
+      "net_rent_held_lamports": 8178800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+              "after": 3738880,
+              "before": 0
+            },
+            {
+              "address": "CmhxNYxRAYa3ksk688PvJC96jzCkHMCGoXfKxt5BcUxr",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "CPCv7gHpgvHTBM9CEi6Ln7fKdeq8mUDLUY1gaVjiVwME",
+              "after": 1066800,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 21917,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 1426016,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+            "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+            "CmhxNYxRAYa3ksk688PvJC96jzCkHMCGoXfKxt5BcUxr",
+            "CPCv7gHpgvHTBM9CEi6Ln7fKdeq8mUDLUY1gaVjiVwME"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "uXWkER91tLzmA7MLTr9RnS4RrQVqRectBQtcCjqKhWA",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 6385,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+            "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+            "uXWkER91tLzmA7MLTr9RnS4RrQVqRectBQtcCjqKhWA"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "uXWkER91tLzmA7MLTr9RnS4RrQVqRectBQtcCjqKhWA",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-bootstrap",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+          "payer_after": 9991806200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+            "8vWrQra14VvWCKSrxkBS1UfrELqbnhVFN8kxCNgqZeMP",
+            "uXWkER91tLzmA7MLTr9RnS4RrQVqRectBQtcCjqKhWA"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "epoch-early-expiry",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 4,
+      "fee_lamports": 20000,
+      "net_rent_held_lamports": 10210800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "3nHhTrX6AZUn66yjfcZmuWz7BGQVwdPszocFmnsMB54u",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "Ab1Qkg4rBdqSsbqGEghP3cSaCUuuA5UQsUp8ESxKHSHm",
+              "after": 1066800,
+              "before": 0
+            },
+            {
+              "address": "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW",
+              "after": 3738880,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 20853,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 910392,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+            "3nHhTrX6AZUn66yjfcZmuWz7BGQVwdPszocFmnsMB54u",
+            "Ab1Qkg4rBdqSsbqGEghP3cSaCUuuA5UQsUp8ESxKHSHm",
+            "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "BECNxcYKiuBrJGBZZfGjJjDYrTTHNuXCGf487eXR551k",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW",
+              "after": 3738880,
+              "before": 3738880
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 6385,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+            "BECNxcYKiuBrJGBZZfGjJjDYrTTHNuXCGf487eXR551k",
+            "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "DDor1gsVzu6gFVpA6mJFnKhiV5uTZUSqzwafE8XRU9Cg",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW",
+              "after": 3738880,
+              "before": 3738880
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 6603,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 704044,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 406,
+          "paid_client": false,
+          "payer": "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+          "payer_after": 9989774200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+            "DDor1gsVzu6gFVpA6mJFnKhiV5uTZUSqzwafE8XRU9Cg",
+            "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "DDor1gsVzu6gFVpA6mJFnKhiV5uTZUSqzwafE8XRU9Cg",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW",
+              "after": 3738880,
+              "before": 3738880
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+          "payer_after": 9989769200,
+          "payer_before": 9989774200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+            "DDor1gsVzu6gFVpA6mJFnKhiV5uTZUSqzwafE8XRU9Cg",
+            "HGPM7nFFFMXwXoEq9b4qv1JizotyscSsqLf3zV7PQoAW"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "epoch-early-expiry",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 4,
+      "fee_lamports": 20000,
+      "net_rent_held_lamports": 10210800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+              "after": 3738880,
+              "before": 0
+            },
+            {
+              "address": "45ixFhVV1VNHZorys2WMNXKZGQtFjKkNMSim82K6NQCx",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "5UUE6aBXXN8SyCuhi18HJwqYWfRFfiSmDh4VPRyJrhNC",
+              "after": 1066800,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 23247,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 1426016,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+            "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+            "45ixFhVV1VNHZorys2WMNXKZGQtFjKkNMSim82K6NQCx",
+            "5UUE6aBXXN8SyCuhi18HJwqYWfRFfiSmDh4VPRyJrhNC"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "6BjWi9p61mPsXQXEkn6okrcNwQiPCKPa7wp8R9PxLREp",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 6385,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+            "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+            "6BjWi9p61mPsXQXEkn6okrcNwQiPCKPa7wp8R9PxLREp"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "9gEirV1yemyjDYjKX2J3fJBDmm2y6SBTN2i16cNH2XFF",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 6937,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 704044,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 406,
+          "paid_client": false,
+          "payer": "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+          "payer_after": 9989774200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+            "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+            "9gEirV1yemyjDYjKX2J3fJBDmm2y6SBTN2i16cNH2XFF"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "9gEirV1yemyjDYjKX2J3fJBDmm2y6SBTN2i16cNH2XFF",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-early-expiry",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+          "payer_after": 9989769200,
+          "payer_before": 9989774200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+            "2zM7qphz2sW49fBw5wBCt8TN2iUi8WHPQBWbbvq9DoX1",
+            "9gEirV1yemyjDYjKX2J3fJBDmm2y6SBTN2i16cNH2XFF"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "epoch-deadline",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 5,
+      "fee_lamports": 25000,
+      "net_rent_held_lamports": 10210800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "3miNLh5mxzDPy3zox8DrfwPU7LfUoakgyhEAK7nhfTd6",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "7BHCjb1mAVyUDRvqUSFZPfx3ino85KH4ZLce1vCtp9yc",
+              "after": 1066800,
+              "before": 0
+            },
+            {
+              "address": "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+              "after": 3738880,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 21488,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 910392,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+            "3miNLh5mxzDPy3zox8DrfwPU7LfUoakgyhEAK7nhfTd6",
+            "7BHCjb1mAVyUDRvqUSFZPfx3ino85KH4ZLce1vCtp9yc",
+            "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6DGmrwtafkBtUqxmfTrBLXjDttcBjzZvkb65vynr7Rdm",
+              "after": 2032000,
+              "before": 0
+            },
+            {
+              "address": "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+              "after": 3738880,
+              "before": 3738880
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 7387,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+            "6DGmrwtafkBtUqxmfTrBLXjDttcBjzZvkb65vynr7Rdm",
+            "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6DGmrwtafkBtUqxmfTrBLXjDttcBjzZvkb65vynr7Rdm",
+              "after": 2032000,
+              "before": 2032000
+            },
+            {
+              "address": "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+              "after": 3738880,
+              "before": 3738880
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+          "payer_after": 9991806200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+            "6DGmrwtafkBtUqxmfTrBLXjDttcBjzZvkb65vynr7Rdm",
+            "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "E4wCAnoPNqdNojVXCxKrECrwTrzAwYfA7Z5oZXMFMh2m",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 6118,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 704044,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 406,
+          "paid_client": false,
+          "payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+          "payer_after": 9989769200,
+          "payer_before": 9991806200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+            "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+            "E4wCAnoPNqdNojVXCxKrECrwTrzAwYfA7Z5oZXMFMh2m"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "E4wCAnoPNqdNojVXCxKrECrwTrzAwYfA7Z5oZXMFMh2m",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 5,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+          "payer_after": 9989764200,
+          "payer_before": 9989769200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable_accounts": [
+            "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+            "8iirWDehSGjzG9R1uNqrKb4iECF7tRVHeZvnLZKie7Us",
+            "E4wCAnoPNqdNojVXCxKrECrwTrzAwYfA7Z5oZXMFMh2m"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "epoch-deadline",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 5,
+      "fee_lamports": 25000,
+      "net_rent_held_lamports": 10210800,
+      "rows": [
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+              "after": 3738880,
+              "before": 0
+            },
+            {
+              "address": "7AVmTRtBCtiFEvgxrRrHREzaPWZdzsFD6JH3UgGdZV14",
+              "after": 1341120,
+              "before": 0
+            },
+            {
+              "address": "ABaeX1eA4jbCbo6k6psLGubNYqAu7MLBBGVR6RcvoHf1",
+              "after": 1066800,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 20247,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 1,
+          "instruction_count": 1,
+          "loaded_account_bytes": 1426016,
+          "other_lamports_delta": 6146800,
+          "packet_bytes": 836,
+          "paid_client": false,
+          "payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+          "payer_after": 9993848200,
+          "payer_before": 10000000000,
+          "pda_worker": false,
+          "stage": "other",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+            "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+            "7AVmTRtBCtiFEvgxrRrHREzaPWZdzsFD6JH3UgGdZV14",
+            "ABaeX1eA4jbCbo6k6psLGubNYqAu7MLBBGVR6RcvoHf1"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "GWTasEF463MQJKoscmUkowukQoaLrq24v8rtawMaEfdx",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 6385,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 2,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703708,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 374,
+          "paid_client": false,
+          "payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+          "payer_after": 9991811200,
+          "payer_before": 9993848200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+            "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+            "GWTasEF463MQJKoscmUkowukQoaLrq24v8rtawMaEfdx"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "GWTasEF463MQJKoscmUkowukQoaLrq24v8rtawMaEfdx",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 3,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+          "payer_after": 9991806200,
+          "payer_before": 9991811200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+            "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+            "GWTasEF463MQJKoscmUkowukQoaLrq24v8rtawMaEfdx"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "GsRHAx3Fw3fHPCUQsmf7f3zvYzze6uxt5MtV8EPuaYcX",
+              "after": 2032000,
+              "before": 0
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 6118,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 4,
+          "instruction_count": 3,
+          "loaded_account_bytes": 704044,
+          "other_lamports_delta": 2032000,
+          "packet_bytes": 406,
+          "paid_client": false,
+          "payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+          "payer_after": 9989769200,
+          "payer_before": 9991806200,
+          "pda_worker": false,
+          "stage": "epoch-start",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+            "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+            "GsRHAx3Fw3fHPCUQsmf7f3zvYzze6uxt5MtV8EPuaYcX"
+          ]
+        },
+        {
+          "account_lamport_deltas": [
+            {
+              "address": "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+              "after": 3738880,
+              "before": 3738880
+            },
+            {
+              "address": "GsRHAx3Fw3fHPCUQsmf7f3zvYzze6uxt5MtV8EPuaYcX",
+              "after": 2032000,
+              "before": 2032000
+            }
+          ],
+          "aggregate_mode": null,
+          "cleanup_mode": "epoch-deadline",
+          "compute_units": 4598,
+          "detached": false,
+          "fee_lamports": 5000,
+          "index": 5,
+          "instruction_count": 3,
+          "loaded_account_bytes": 703959,
+          "other_lamports_delta": 0,
+          "packet_bytes": 330,
+          "paid_client": false,
+          "payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+          "payer_after": 9989764200,
+          "payer_before": 9989769200,
+          "pda_worker": false,
+          "stage": "epoch-seed",
+          "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "writable_accounts": [
+            "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+            "6tuoNS2pRdd4GgZ1JzBxDXifx9ntHhmWWLhkqGvXq7qL",
+            "GsRHAx3Fw3fHPCUQsmf7f3zvYzze6uxt5MtV8EPuaYcX"
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_control_row_counts": {
+    "epoch_budget_refusal": 18,
+    "replacement_budget_refusal": 12,
+    "epoch_history_refusal": 18,
+    "epoch_history_observation_refusal": 48,
+    "epoch_bootstrap_rent": 10,
+    "epoch_bootstrap_seed": 8
+  },
+  "asserted_committed_reply_loss_SIGKILLs": 18,
+  "old_epoch_deadline_emission_state": "actual passing assertions; standalone before/after state preimages not printed/retained beyond test pass and Source",
+  "admitted_SBF_execution": {
+    "invoked": [
+      "Mine solana.so",
+      "Token Gate coremine_token_gate.so"
+    ],
+    "included_but_not_invoked": [
+      "coremine_advance_proxy.so"
+    ],
+    "rebuild": false,
+    "mining_commitment_proof_admission_collection_instructions": false
+  },
+  "host_test_artifact": {
+    "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+      "bytes": 167974688,
+      "sha256": "472e4f5c9f059e700c99f5bb0163cf70b73d83c7a1d27a68d8963ffdb9ec9b5f"
+    }
+  },
+  "full_worker_live_or_shared_acceptance": false,
+  "original_DATA_reviews": "REQUIRED"
+}
