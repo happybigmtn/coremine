@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { BorshInstructionCoder } from "@anchor-lang/core";
 import {
   AccountRole,
@@ -186,4 +187,19 @@ test("artifact carries the deployment admission pins for the currency the progra
   });
   // Program executable pins come from separately trusted artifacts, never from a profile.
   assert.ok(!("programs" in prepared.admission));
+});
+
+test("prepare:deployment command prints the unsigned artifact and refuses a bad profile", async () => {
+  const run = (...args: Array<string>) => spawnSync(process.execPath, ["--import", "tsx", "tools/prepare-deployment.ts", ...args],
+    { encoding: "utf8" });
+  const ok = run("configs/example-local-profile.json");
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.deepEqual(JSON.parse(ok.stdout), JSON.parse(JSON.stringify(await prepareNativeDeployment(example))));
+  const usage = run();
+  assert.equal(usage.status, 1);
+  assert.match(usage.stderr, /Usage: npm run prepare:deployment/);
+  const bad = run("package.json");
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /Unsupported profile field/);
+  assert.equal(bad.stdout, "");
 });

@@ -8,6 +8,6 @@
 
 **Size:** S
 
-- [ ] The tool type-checks and its tests pass on main
-- [ ] Its output is accepted by the existing deployment admission check after a local deployment
+- [x] The tool type-checks and its tests pass on main
+- [x] Its output is accepted by the existing deployment admission check after a local deployment
 - [ ] The WIP branch is deleted once ported

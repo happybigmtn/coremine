@@ -602,3 +602,26 @@ plus the immutable airdrop ceiling. A burn does not reduce cumulative counters,
 reopen issuance capacity or authorize new minting. These predicates have
 mock-only API regressions for both token programs; real burn execution retains its
 separate existing `token_gate.rs` evidence scope.
+
+## Prepare a currency deployment offline
+
+`npm run prepare:deployment -- path/to/profile.json` (from `solana/`) reads a public
+profile such as `configs/example-local-profile.json` and prints one unsigned
+`create_currency_v3` instruction. It opens no wallet, signs nothing and makes no RPC
+call. The founder signs and sends the printed instruction separately.
+
+The profile names the founder, token program, genesis hash, identity, name, symbol,
+modulus, decimal units, supply schedule, work and proof windows, airdrop ceiling and
+airdrop Merkle root. The mint, supply and airdrop accounts are program addresses
+derived from it; a profile that still names a mint key is refused. Windows must
+exceed the declared conservative work and proof budgets, which include 95 finalized
+dependencies. Passing that check never qualifies the windows for live use. A positive
+airdrop ceiling needs a nonzero root, because no proof can claim against a zero root.
+
+The printed artifact includes an `admission` block with the genesis, currency, mint,
+token program, decimals and immutable currency hash that `admitNativeDeploymentV1`
+pins. Add the four program executable pins from separately trusted artifacts to form
+the complete deployment manifest. The local SVM tests
+`prepared_deployment_admission_{classic,extensions}_inputs` deploy the prepared
+instruction and admit the resulting currency with that manifest. The example profile
+uses the public test modulus and is for local planning only.
