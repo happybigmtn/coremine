@@ -67,6 +67,96 @@ fn native_bank_observation(bank: &LiteSVM, method: &str, params: &Value) -> Resu
     }
 }
 
+// A batch always uses ONE selected owned bank and that bank's actual Clock.
+fn native_bank_accounts(bank: &LiteSVM, params: &Value) -> Result<Value, Value> {
+    let invalid = || json!({"code":-32602,"message":"Invalid owned-bank account batch parameters"});
+    let addresses = params[0].as_array().ok_or_else(invalid)?;
+    if addresses.len() > 100 || params[1]["encoding"] != "base64" {
+        return Err(invalid());
+    }
+    let clock: Clock = bank.get_sysvar();
+    if let Some(minimum) = params[1].get("minContextSlot") {
+        let minimum = minimum.as_u64().ok_or_else(invalid)?;
+        if clock.slot < minimum {
+            return Err(json!({"code":-32016,"message":"Minimum context slot has not been reached",
+                "data":{"contextSlot":clock.slot}}));
+        }
+    }
+    let mut values = Vec::with_capacity(addresses.len());
+    for value in addresses {
+        let address = anchor_lang::Address::from_str(value.as_str().ok_or_else(invalid)?)
+            .map_err(|_| invalid())?;
+        values.push(bank.get_account(&address).map(|account| json!({
+            "data":[STANDARD.encode(&account.data),"base64"],"owner":account.owner.to_string(),
+            "lamports":account.lamports,"executable":account.executable,"rentEpoch":0,"space":account.data.len()
+        })).unwrap_or(Value::Null));
+    }
+    Ok(json!({"context":{"slot":clock.slot},"value":values}))
+}
+
+// Pinned LiteSVM0.18 MAINNET_ACTIVE_FEATURES maximum (features.rs), checked
+// against the constructor policy separately from actual bank/RPC observations.
+const ADMISSION_INSTALLATION_SLOT: u64 = 447_552_000;
+
+// Expected byte inputs are provided out-of-band BEFORE any Node RPC request.
+// These expected loader bytes are never installed as fabricated bank state.
+fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
+    loader: anchor_lang::Address, code: &[u8], artifact_sha256: &str) -> Value {
+    use solana_loader_v3_interface::state::UpgradeableLoaderState;
+    let mut input = json!({"program":program.to_string(),"owner":loader.to_string(),
+        "artifactSha256":artifact_sha256,"codeBase64":STANDARD.encode(code)});
+    let expected = if loader == solana_sdk_ids::bpf_loader_upgradeable::id() {
+        let (data_address, _) = anchor_lang::Address::find_program_address(&[program.as_ref()], &loader);
+        let metadata = wincode::serialize(&UpgradeableLoaderState::ProgramData {
+            slot:ADMISSION_INSTALLATION_SLOT, upgrade_authority_address:None,
+        }).unwrap();
+        let mut data = metadata;
+        data.resize(UpgradeableLoaderState::size_of_programdata_metadata(),0);
+        data.extend_from_slice(code);
+        let actual = bank.get_account(&data_address).unwrap();
+        assert_eq!(actual.owner,loader); assert!(!actual.executable);
+        assert_eq!(actual.data,data,"owned installation must match independently reconstructed artifact/loader inputs");
+        input["programData"] = json!({"address":data_address.to_string(),"accountBase64":STANDARD.encode(&data),"upgradeAuthority":null});
+        wincode::serialize(&UpgradeableLoaderState::Program { programdata_address:data_address }).unwrap()
+    } else { code.to_vec() };
+    let actual = bank.get_account(&program).unwrap();
+    assert_eq!(actual.owner,loader); assert!(actual.executable); assert_eq!(actual.data,expected);
+    input["accountBase64"] = json!(STANDARD.encode(expected));
+    input
+}
+
+fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: anchor_lang::Address) -> Value {
+    let upgradeable = solana_sdk_ids::bpf_loader_upgradeable::id();
+    let classic = anchor_lang::Address::from_str("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA").unwrap();
+    let associated = anchor_lang::Address::from_str("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL").unwrap();
+    let replacement = bank.get_feature_set_ref().is_active(&agave_feature_set::replace_spl_token_with_p_token::ID);
+    // Fixed hashes identify the pinned LiteSVM embedded artifact, independently
+    // of either its installed account bytes or the tested IPC/RPC observations.
+    let (token_loader, token_sha) = if token == classic && !replacement {
+        (solana_sdk_ids::bpf_loader::id(),"7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c")
+    } else if token == classic {
+        (upgradeable,"53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc")
+    } else {
+        assert_eq!(token,anchor_spl::token_2022::Token2022::id());
+        (upgradeable,"495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad")
+    };
+    let token_code = if token_loader == upgradeable {
+        let (data,_) = anchor_lang::Address::find_program_address(&[token.as_ref()],&upgradeable);
+        bank.get_account(&data).unwrap().data[45..].to_vec()
+    } else { bank.get_account(&token).unwrap().data };
+    let associated_code = bank.get_account(&associated).unwrap().data;
+    json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
+        "programs":{
+            "mining":native_admission_program_input(bank,solana::ID,upgradeable,
+                include_bytes!("../../../target/deploy/solana.so"),"b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"),
+            "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
+                include_bytes!("../../../target/deploy/coremine_token_gate.so"),"3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"),
+            "token":native_admission_program_input(bank,token,token_loader,&token_code,token_sha),
+            "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
+                "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d")
+        }})
+}
+
 #[test]
 fn native_bank_observations_match_real_fee_balance_and_rent() {
     let mut bank = LiteSVM::new();
@@ -273,6 +363,14 @@ fn budgeted_native_root_paid_extensions_recovery() {
 }
 // SOURCE ONLY / UNRUN: one bank from no epoch through finite caller and full mining recovery.
 #[test]
+fn finite_deployment_admission_classic_inputs() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(),false,false,false,None,"admission");
+}
+#[test]
+fn finite_deployment_admission_extensions_inputs() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(),false,false,false,None,"admission");
+}
+#[test]
 fn finite_cold_mining_classic_recovery() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "cold");
 }
@@ -287,10 +385,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         .canonicalize()
         .unwrap();
     let cold = cleanup == "cold";
+    let admission = cleanup == "admission";
     let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
     let bootstrap = cleanup == "epoch-bootstrap" || replacement;
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
-    if !bootstrap { MINER_BUILD.call_once(|| {
+    if !bootstrap && !admission { MINER_BUILD.call_once(|| {
         assert!(Command::new("make")
             .args(["-s", "-C", "perp_miner"])
             .current_dir(root.parent().unwrap())
@@ -299,6 +398,12 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
             .success());
     }); }
     let mut svm = LiteSVM::new();
+    let installation_clock: Clock = svm.get_sysvar();
+    if admission {
+        assert_eq!(anchor_v2_testing::litesvm::MAINNET_DEFAULT_SLOT,ADMISSION_INSTALLATION_SLOT,
+            "pinned cached default installation policy");
+        assert_eq!(installation_clock.slot,ADMISSION_INSTALLATION_SLOT,"pinned default installation slot");
+    }
     let payer = Keypair::new();
     let recipient = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
@@ -320,7 +425,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         .unwrap();
     }
     let mut clock: Clock = svm.get_sysvar();
-    clock.slot = 100;
+    clock.slot = if admission { ADMISSION_INSTALLATION_SLOT } else { 100 };
     clock.unix_timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
@@ -335,6 +440,13 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     std::fs::create_dir(&directory).unwrap();
     use std::os::unix::fs::PermissionsExt;
     std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700)).unwrap();
+    if admission {
+        use std::os::unix::fs::OpenOptionsExt;
+        let trusted = native_admission_inputs(&svm,payer.pubkey(),token_program);
+        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600)
+            .open(directory.join("trusted-deployment-inputs.json")).unwrap();
+        file.write_all(&serde_json::to_vec(&trusted).unwrap()).unwrap(); file.sync_all().unwrap();
+    }
     let mut statuses: HashMap<String, Value> = HashMap::new();
     let mut lose_next = false;
     let mut lost = 0;
@@ -345,7 +457,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
     let mut epoch_start_hash = None;
-    let phases: &[&str] = if cold {
+    let phases: &[&str] = if admission {
+        &["admission-setup","admission-controls"]
+    } else if cold {
         &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
           "upload", "uncertain-submit", "selection-controls", "verify-resume", "collect-only", "cleanup-controls",
           "uncertain-cleanup", "collect", "closed-restart"]
@@ -551,6 +665,20 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 "getRecentPrioritizationFees" => json!([]),
                 "getBlock" => {
                     json!({"blockhash":solana_keccak_hasher::Hash::new_from_array([19;32]).to_string(),"previousBlockhash":solana_keccak_hasher::Hash::new_from_array([18;32]).to_string(),"parentSlot":clock.slot-1,"blockTime":clock.unix_timestamp,"blockHeight":clock.slot})
+                }
+                "getMultipleAccounts" => {
+                    let finalized = params[1].get("commitment").is_none_or(|value| value == "finalized");
+                    let includes_filter = params[0].as_array().is_some_and(|addresses| finalized_filter
+                        .is_none_or(|filter| addresses.iter().any(|value| value.as_str().and_then(|text| anchor_lang::Address::from_str(text).ok()) == Some(filter))));
+                    // A filtered old-fork observation selects the WHOLE batch;
+                    // never mix old and current account state under one context.
+                    let bank = if finalized && finalized_before_prework { before_prework.as_ref().unwrap() }
+                        else if finalized && finalized_before_collection && includes_filter { before_collection.as_ref().unwrap() }
+                        else { &svm };
+                    match native_bank_accounts(bank,params) {
+                        Ok(value) => value,
+                        Err(failure) => { error = Some(failure); Value::Null }
+                    }
                 }
                 "getAccountInfo" => {
                     let address =
@@ -766,6 +894,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 }
                 "testResult" => {
                     assert_eq!(params[0]["phase"], phase);
+                    if admission { println!("{}",json!({"admission_result":params[0]})); }
                     json!(true)
                 }
                 _ => panic!("unsupported client method {method}"),
@@ -792,6 +921,10 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         if (bootstrap || cold) && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
             before_collection = Some(svm.clone());
         }
+    }
+    if admission {
+        assert_eq!(lost,0); assert_eq!(committed,1,"only genuine currency creation; no epoch/miner/proof transaction");
+        std::fs::remove_dir_all(&directory).unwrap(); return;
     }
     if bootstrap {
         assert_eq!(lost, if cleanup == "epoch-deadline" {4} else if replacement {3} else {2}, "actual finite caller operations committed before killed lost responses");

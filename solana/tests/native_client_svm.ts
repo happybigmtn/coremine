@@ -1,6 +1,7 @@
 // The Rust integration test owns the SVM and synthetic signer. This IPC adapter
 // transports Kit JSON-RPC payloads to actual transaction execution, without a server.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
 import { readFile, writeFile, lstat, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -14,6 +15,7 @@ import {
   getU64Encoder,
   getBase64EncodedWireTransaction,
   getBase64Encoder,
+  getBase58Decoder,
   getTransactionDecoder,
   getSignatureFromTransaction,
   createTransactionMessage,
@@ -28,7 +30,7 @@ import {
   type Instruction,
   type KeyPairSigner,
 } from "@solana/kit";
-import { Program } from "@anchor-lang/core";
+import { Program, type IdlAccounts } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
 import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
 import idl from "../idl/coremine.json" with { type: "json" };
@@ -44,6 +46,10 @@ import {
   NativeMiningClient,
   stepNativeEpochV1,
   stepNativeMiningV1,
+  admitNativeDeploymentV1,
+  nativeDeploymentCurrencyHashV1,
+  type NativeDeploymentAdmissionV1,
+  type NativeExecutablePinV1,
   type NativeClientOptions,
   PROGRAM,
   TOKEN_GATE,
@@ -85,7 +91,7 @@ async function request(
   ) {
     if (phase.startsWith("uncertain-") && method === "sendTransaction")
       process.kill(process.pid, "SIGKILL");
-    if (epochBootstrapMode && typeof response === "object" && response !== null && "error" in response)
+    if ((epochBootstrapMode || admissionMode) && typeof response === "object" && response !== null && "error" in response)
       return response;
     throw new Error("IPC test RPC error");
   }
@@ -158,7 +164,7 @@ const transport: RpcTransport = async <TResponse>({
     }
     result=response;
   }
-  if (epochBootstrapMode && typeof result === "object" && result !== null && "error" in result)
+  if ((epochBootstrapMode || admissionMode) && typeof result === "object" && result !== null && "error" in result)
     return { jsonrpc: "2.0", id: p.id, error: result.error } as TResponse;
   return { jsonrpc: "2.0", id: p.id, result } as TResponse;
 };
@@ -174,6 +180,7 @@ const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
 const coldMode = cleanupMode === "cold";
+const admissionMode = cleanupMode === "admission";
 const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic";
 const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
@@ -185,8 +192,59 @@ const pdaMode=process.argv[5]==="pda";
 const controller=address("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
 const checkpointFilename = aggregate?"aggregate-v1.json":pdaMode?"pda-paid-tip-v1.json":paid ? "paid-tip-v1.json" : "journey.json";
 const payee:Address|null=pdaMode && tokenProgram===address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")?null:address("11111111111111111111111111111111");
+type TrustedAdmissionInputs = {
+  version: number; payer: string; genesis: string;
+  programs: Record<"mining" | "gate" | "token" | "associated", {
+    program: string; owner: string; artifactSha256: string; codeBase64: string; accountBase64: string;
+    programData?: { address: string; accountBase64: string; upgradeAuthority: null };
+  }>;
+};
+async function trustedAdmissionFixture(): Promise<{ payer: string; fileSha256: string; pins: NativeDeploymentAdmissionV1 }> {
+  const path = join(directory,"trusted-deployment-inputs.json");
+  const stat = await lstat(path);
+  assert.ok(stat.isFile() && !stat.isSymbolicLink() && stat.uid === process.getuid?.() && (stat.mode & 0o077) === 0);
+  // Separate host-provisioned artifact/constructor inputs, never an RPC response.
+  const fileText = await readFile(path,"utf8");
+  const input = JSON.parse(fileText) as TrustedAdmissionInputs;
+  assert.equal(input.version,1); address(input.payer);
+  assert.equal(input.genesis,getBase58Decoder().decode(new Uint8Array(32).fill(7)));
+  const sha = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
+  const programPin = (role: keyof TrustedAdmissionInputs["programs"], expected: Address): NativeExecutablePinV1 => {
+    const selected = input.programs[role]; assert.equal(selected.program,expected);
+    assert.match(selected.artifactSha256,/^[0-9a-f]{64}$/);
+    const code = Buffer.from(selected.codeBase64,"base64");
+    assert.equal(sha(code),`0x${selected.artifactSha256}`,"installed input must match independent pinned artifact SHA256 before any RPC");
+    const data = selected.programData;
+    if(data) assert.equal(data.upgradeAuthority,null);
+    return { owner:address(selected.owner), accountSha256:sha(Buffer.from(selected.accountBase64,"base64")),
+      codeSha256:`0x${selected.artifactSha256}`,...(data?{programData:{address:address(data.address),
+        accountSha256:sha(Buffer.from(data.accountBase64,"base64")),upgradeAuthority:null}}:{}) };
+  };
+  const programs = { mining:programPin("mining",PROGRAM),gate:programPin("gate",TOKEN_GATE),
+    token:programPin("token",tokenProgram),associated:programPin("associated",address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL")) };
+  const founder = address(input.payer), identity = new Uint8Array(32).fill(42);
+  const [currency,bump] = await getProgramDerivedAddress({programAddress:PROGRAM,
+    seeds:[new TextEncoder().encode("native-currency"),new Uint8Array(getAddressEncoder().encode(founder)),identity]});
+  const mint = await deriveNativeMintV2(currency,new Uint8Array(32).fill(7),TOKEN_GATE);
+  const supply = (await getProgramDerivedAddress({programAddress:TOKEN_GATE,
+    seeds:[new TextEncoder().encode("native-supply"),new Uint8Array(getAddressEncoder().encode(currency))]}))[0];
+  const vector = JSON.parse(await readFile(resolve("../docs/specs/perp-mining-vectors/vectors.json"),"utf8")) as {modulus:{N:string}};
+  const name = new Array<number>(64).fill(0),symbol = new Array<number>(16).fill(0);
+  name.splice(0,10,...new TextEncoder().encode("Kit native"));symbol.splice(0,3,75,73,84);
+  // This is an independent expected constructor descriptor, NOT injected SVM state.
+  const expected: IdlAccounts<Solana>["nativeCurrency"] = {
+    founder,identity:Array.from(identity),genesis:new Array<number>(32).fill(7),mint,supply,name,symbol,
+    modulus:Array.from(Buffer.from(vector.modulus.N.slice(2),"hex")),epochBudget:5n,eraLength:2n,squarings:1000n,
+    workWindow:10n,proofWindow:14n,earliestStart:0n,airdropCeiling:0n,minedLifetime:16n,minedTotal:0n,
+    latestEpoch:0n,seededCount:0n,lastSeededEpoch:0n,bump,decimals:6,padding:new Array<number>(6).fill(0),
+  };
+  return {payer:input.payer,fileSha256:sha(Buffer.from(fileText,"utf8")),pins:{version:1,genesis:input.genesis,currency,mint,tokenProgram,decimals:6,
+    immutableCurrencySha256:nativeDeploymentCurrencyHashV1(expected),programs}};
+}
+const trustedAdmission = admissionMode ? await trustedAdmissionFixture() : undefined;
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
+if(trustedAdmission) assert.equal(signer.address,trustedAdmission.payer);
 const recipientWallet=detached?(await request("testRecipientWallet")) as {bytes:Array<number>}:wallet;
 const recipientSigner=detached?await createKeyPairSignerFromBytes(new Uint8Array(recipientWallet.bytes)):signer;
 const recipient=pdaMode?(await getProgramDerivedAddress({programAddress:controller,seeds:[new TextEncoder().encode("tip-recipient")]}))[0]:recipientSigner.address;
@@ -226,7 +284,7 @@ async function submit(
     })
     .send();
 }
-if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup") {
+if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup" || phase === "admission-setup") {
   const currency = await pda(
     "native-currency",
     new Uint8Array(bytes(signer.address)),
@@ -323,6 +381,41 @@ if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup
   addresses = JSON.parse(
     await readFile(addressFile, "utf8"),
   ) as typeof addresses;
+if(admissionMode) {
+  assert.ok(trustedAdmission);assert.equal(addresses.currency,trustedAdmission.pins.currency);assert.equal(addresses.mint,trustedAdmission.pins.mint);
+  if(phase === "admission-controls") {
+    const pins = trustedAdmission.pins;
+    const boundaryRpcs = [{identity:"owned-IPC-a",rpc},{identity:"owned-IPC-b",rpc:otherRpc}] as const;
+    const floor = await rpc.getSlot({commitment:"finalized"}).send();
+    const options = {rpc,boundaryRpcs,currency:addresses.currency,deploymentAdmission:pins};
+    const admitted = await admitNativeDeploymentV1(options,floor);
+    assert.deepEqual(admitted,{minimumContextSlot:floor,ready_to_mine:false});
+    const created = (await program.account.nativeCurrency.fetch(addresses.currency,{commitment:"finalized",minContextSlot:floor})).data;
+    assert.equal(created.latestEpoch,0n);assert.equal(created.minedTotal,0n);
+    assert.equal((await program.account.nativeEpoch.fetchNullable(addresses.epoch)).exists,false);
+    assert.equal((await fetchMint(rpc,addresses.mint)).data.supply,0n);
+    const missing = await pda("admission-missing",new Uint8Array(bytes(addresses.currency)));
+    const batch = await rpc.getMultipleAccounts([addresses.currency,missing,addresses.currency],
+      {commitment:"finalized",encoding:"base64",minContextSlot:floor}).send();
+    assert.equal(batch.context.slot,floor);assert.ok(batch.value[0]);assert.equal(batch.value[1],null);
+    assert.deepEqual(batch.value[0],batch.value[2],"batch preserves request order and duplicate identities");
+    await assert.rejects(rpc.getMultipleAccounts([addresses.currency],
+      {commitment:"finalized",encoding:"base64",minContextSlot:floor+1n}).send(),/Minimum context slot/);
+    const invalid = structuredClone(pins);invalid.programs.mining.codeSha256=`0x${"00".repeat(32)}`;
+    let signatures=0;const before=broadcasts;
+    const counted={...signer,signTransactions:async()=>{signatures+=1;throw new Error("No signing before admission");}};
+    const refused=join(directory,"admission-refused");
+    await assert.rejects(stepNativeMiningV1({...options,deploymentAdmission:invalid,signer:counted,
+      recipient,expectedGenesis:pins.genesis,directory:refused,minerExecutable:"/not-invoked",
+      maximumPriorityMicroLamports:0n,miningBudget}),/program code hash differs/);
+    assert.equal(signatures,0);assert.equal(broadcasts,before);
+    await assert.rejects(lstat(refused),{code:"ENOENT"});
+    await assert.rejects(lstat(join(directory,"cold-entry","mining","values")),{code:"ENOENT"});
+  } else assert.equal(phase,"admission-setup");
+  await request("testResult",[{phase,result:{kind:"real-owned-bank-admission-inputs-no-native-work",
+    trustedFileSha256:trustedAdmission.fileSha256,pins:trustedAdmission.pins}}]);
+  input.close();process.stdin.unref();
+} else
 // SOURCE ONLY / UNRUN: the finite assembly owns the selection, not the test caller.
 if (coldMode && (phase.startsWith("cold-") || phase.startsWith("uncertain-cold-"))) {
   const directoryRoot = join(directory, "cold-entry");

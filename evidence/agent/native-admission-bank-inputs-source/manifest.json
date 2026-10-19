@@ -1,0 +1,80 @@
+{
+  "base": "96723375827dbfd6ed763b4935d2464c8649ac11",
+  "source": "33995415426a39bb2a8e2003abce8078a0e6c806",
+  "source_pins": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/tests/native_client.rs",
+      "bytes": 53870,
+      "sha256": "c50c0a5e108b848d1f8bc5dfea682612671e49ad4d47999aaf61fdb2fea97c28"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/tests/native_client_svm.ts",
+      "bytes": 80009,
+      "sha256": "37aae9fff3faea546b890ea7ff7ac9e8968f510b59448ad29542c669ab3002ac"
+    }
+  ],
+  "unchanged_source_pins": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/client/native-client.ts",
+      "bytes": 111533,
+      "sha256": "2591280f73b7fceb954eccc5091fdc6eed0766e583b2567be11f3ded4051f7d4"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/tests/startup.test.ts",
+      "bytes": 27581,
+      "sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/Cargo.toml",
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/handoff.md",
+      "bytes": 3268,
+      "sha256": "35814b9586a3d021c2936ec4e08db54689cd3439c05890281cabf1a2dae0418d"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/initial-capture-preparation-failure.json",
+      "bytes": 303,
+      "sha256": "0d0fb37adca5be35f1670116d6e4c160b59ccf174e19b907f1b25b934d043713"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/offline-checks.json",
+      "bytes": 748,
+      "sha256": "eb83b48c64f8d24b6a946df5aba9576824f05c19f4b6570adefb0c198d38f7f5"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/resources.json",
+      "bytes": 2571,
+      "sha256": "bf0025e88ebb4951cda7e8248264f0056802ec7a584a982fba74b52b6b385e3e"
+    }
+  ],
+  "status": "SOURCE_PROPOSAL_UNRUN",
+  "required_reviews": [
+    "original Standards",
+    "original Spec/funds"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "error": "RuntimeError: Missing named unchanged input: solana/programs/solana/Cargo.lock",
+  "cause": "Evidence assembly named wrong lockfile path; source discovery found solana/Cargo.lock and perp_miner/src/miner.c before corrected assembly. No target command or source correction."
+}

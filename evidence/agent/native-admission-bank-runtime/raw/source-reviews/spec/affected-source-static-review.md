@@ -1,0 +1,11 @@
+Affected Source CLEAR; SPEC-COREMINE-ADMISSION-BANK-001/P2 is closed on `4153bc125003bcff431575817d8006af07a7c6b9`. Retained TypeScript static DATA CLEAR within that scope; Rust compilation and bank runtime remain NOT_RUN.
+
+The one-file correction binds `ADMISSION_INSTALLATION_SLOT`447552000 to the independently pinned maximum of250 cached feature activations. It compares that constant with both LiteSVM’s exported constructor policy and the initial bank Clock. Expected ProgramData serialization uses the same constant; admission-mode observations retain that slot, satisfying the unchanged metadata-slot/context ordering. Legacy modes still use Clock100. Installed-account byte comparisons and production admission fences remain strict; expected pins are not learned from the tested RPC and no fabricated program state is introduced.
+
+All38 Rust test bodies and the TS fixture, production client, programs, IDLs, Cargo graph and miner are unchanged. The prior339/872 unaffected analysis carries forward; its adverse receipt remains preserved. This closure addresses the installation/context mismatch and does not establish successful bank admission.
+
+The retained configured TypeScript noEmit command exits0 in0.440seconds with empty streams and integrity0. I verified all35 manifest records against evidence Git, the351-source map against the tested commit, and351/47/4155 before/after checks. Cached primary-source hashes and the250-entry maximum agree. The PATH lookup and86-versus250 preparation-parser failures remain preserved and launched no target.
+
+The prospective filtered host scope remains two `finite_deployment_admission_` controls,36 filtered, offline/locked/jobs2,180seconds+15grace, conditional on original reviews and Root’s explicit eligibility. No make/C/SBF build is proposed. Setup may invoke Mine/Gate/token creation and charge fees; ATA is pinned/observed only. No seed/proof/collection, admitted cold lifecycle, worker/shared/live/PRRP/public qualification follows. Existing provider and experiment holds remain unchanged.
+
+Evidence `1e66000802f1a53c44d5c0904df72ec3e6ac48de`; manifest SHA-256 `59c444b9073395d6c7c76604d82e18c82e471f1a4c14adaf54948ca8482f0f09`. Detailed pins are in the adjacent JSON. This review executed no target.

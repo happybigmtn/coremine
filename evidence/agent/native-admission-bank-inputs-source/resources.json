@@ -1,0 +1,59 @@
+{
+  "source_only": true,
+  "target_commands_run": [],
+  "target_active_seconds": 0,
+  "typecheck": "NOT_RUN",
+  "host_compile": "NOT_RUN",
+  "owned_bank_controls": "NOT_RUN",
+  "old_test_bodies_exact": 36,
+  "reuse_limit": "Shared fixture harness changed additively; no prior runtime acceptance is reasserted.",
+  "primary_cached_sources": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs",
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/mod.rs",
+      "bytes": 2169,
+      "sha256": "6c19dc49fdbe4d9b26945529cebd386e3f31b12e76c8190f503d947616803cec"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-loader-v3-interface-8.1.1/src/state.rs",
+      "bytes": 4943,
+      "sha256": "64f6ee5c4e712bcccae38b4450f679d25e50c132dc8cf9ec40d1756e5c63cb1c"
+    }
+  ],
+  "reference_artifacts_read_only": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/pinocchio_token_program.so",
+      "bytes": 100312,
+      "sha256": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token-3.5.0.so",
+      "bytes": 134080,
+      "sha256": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token_2022-11.0.0.so",
+      "bytes": 615936,
+      "sha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_associated_token_account-1.1.1.so",
+      "bytes": 105032,
+      "sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-units-20261019/solana/target/deploy/solana.so",
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-units-20261019/solana/target/deploy/coremine_token_gate.so",
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    }
+  ]
+}
