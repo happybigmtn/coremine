@@ -96,9 +96,9 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   const singleReadOverrides = new Map<Address, MockAdmissionAccount>();
   const requests: Array<string> = [];
   let workBarrierCalls = 0;
-  let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false;
+  let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false, moves = 0, differing = false;
   let mutatePins: (() => void) | undefined;
-  const transport = (): RpcTransport => async <TResponse>({ payload }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
+  const transport = (provider = "a"): RpcTransport => async <TResponse>({ payload }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
     const request = payload as { method: string; id: string; params: Array<unknown> };
     requests.push(request.method);
     let result: unknown;
@@ -113,7 +113,12 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
       assert.ok(config.minContextSlot >= 0);
       responses += 1;
       result = { context: { slot: stale ? 1 : disagree && responses % 3 === 2 ? slot + 1 : slot },
-        value: accounts.map(account => bank.get(account) ?? null) };
+        value: accounts.map(account => {
+          const item = bank.get(account);
+          return item && differing && provider === "b" && account === mint ? { ...item, lamports: item.lamports + 1n } : item ?? null;
+        }) };
+      // A live cluster finalizes new slots between the snapshots of one admission.
+      if (moves > 0) { moves -= 1; slot += 1; }
     } else if (request.method === "getAccountInfo") {
       if (request.params[0] === "SysvarC1ock11111111111111111111111111111111") {
         workBarrierCalls += 1;
@@ -125,7 +130,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   };
   const rpc = createSolanaRpcFromTransport(transport());
   const boundaryRpcs = [{ identity: "mock-a", rpc },
-    { identity: "mock-b", rpc: createSolanaRpcFromTransport(transport()) }] as const;
+    { identity: "mock-b", rpc: createSolanaRpcFromTransport(transport("b")) }] as const;
   const program = new Program<Solana>(miningIdl, { rpc });
   const gate = new Program<CoremineTokenGate>(gateIdl, { rpc });
   const identity = new Array<number>(32).fill(2);
@@ -185,6 +190,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   return { rpc, boundaryRpcs, currency, epoch, mint, supply, pins, bank, singleReadOverrides, requests, program, gate, setAccount,
     options: { rpc, boundaryRpcs, currency, epoch, deploymentAdmission: pins },
     stale: () => { stale = true; }, disagree: () => { disagree = true; },
+    moving: (count: number) => { moves = count; }, differing: () => { differing = true; },
     workBarrierCalls: () => workBarrierCalls,
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
   };
@@ -227,13 +233,22 @@ test("deployment admission refuses missing, stale, mismatched code, loader, nati
       mintAuthority: PROGRAM, supply: 0n, decimals: 6, isInitialized: true, freezeAuthority: null }))),
     f => f.setAccount(f.mint, f.pins.tokenProgram, false, new Uint8Array(getMintEncoder().encode({
       mintAuthority: f.supply, supply: 0n, decimals: 6, isInitialized: true, freezeAuthority: PROGRAM }))),
-    f => f.stale(), f => f.disagree(), f => f.wrongGenesis(),
+    f => f.stale(), f => f.disagree(), f => f.differing(), f => f.wrongGenesis(),
   ];
   for (const token of tokenPrograms) for (const defect of defects) {
     const fixture = await admissionFixture(address(token), true); defect(fixture);
     await assert.rejects(admitNativeDeploymentV1(fixture.options, 64n));
     assert.ok(!fixture.requests.includes("sendTransaction"));
   }
+});
+
+test("deployment admission rereads until both providers' snapshots share one finalized slot", async () => {
+  // The finalized slot moves after each of the first four snapshots: 64, 65, 66 then 67, 68,
+  // 68 disagree on the slot; the third round agrees on slot 68 with identical accounts.
+  const fixture = await admissionFixture(address(tokenPrograms[0]), true);
+  fixture.moving(4);
+  assert.deepEqual(await admitNativeDeploymentV1(fixture.options, 64n), { minimumContextSlot: 68n, ready_to_mine: false });
+  assert.equal(fixture.requests.filter(method => method === "getMultipleAccounts").length, 9);
 });
 
 test("deployment admission copies pins before asynchronous reads and binds new journals without relabeling", async () => {
