@@ -1,7 +1,8 @@
-// SOURCE ONLY: these pure supplied-data controls are unrun.
+// Supplied-data controls; the deployment observation controls below are Source-only/UNRUN.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PROGRAM, TOKEN_GATE, validateNativeStartupDataV1 } from "../client/native-client.js";
+import { PROGRAM, TOKEN_GATE, validateNativeStartupDataV1, admitNativeDeploymentV1, nativeDeploymentCurrencyHashV1,
+  NativeMiningClient, stepNativeMiningV1, stepNativeEpochV1, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
 const tokenPrograms = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
 function offered(tokenProgram: string) {
   const manifest = { version: 1, mode: "independent-native", genesis: PROGRAM,
@@ -66,5 +67,214 @@ test("integer fee caps, refundable rent, reserve, overflow and private metadata 
       { absolute: 1 }, { isDirectory: false }]) {
     const { manifest, observations } = offered(tokenPrograms[0]);
     check(manifest, { ...observations, directory: { ...observations.directory, ...delta } }, "unsafe_supplied_directory");
+  }
+});
+
+
+// Proposed mocked-observation controls, not loader/SVM/runtime admission evidence.
+import { createHash } from "node:crypto";
+import { mkdtemp, rm, lstat, writeFile, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { Program, type IdlAccounts } from "@anchor-lang/core";
+import { address, createSolanaRpcFromTransport, createNoopSigner, getAddressEncoder, getProgramDerivedAddress,
+  getBase58Encoder, type Address, type RpcTransport } from "@solana/kit";
+import { getMintEncoder } from "@solana-program/token";
+import miningIdl from "../idl/coremine.json" with { type: "json" };
+import gateIdl from "../idl/token-gate.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import type { CoremineTokenGate } from "../idl/token-gate.js";
+
+type MockAdmissionAccount = { data: readonly [string, "base64"]; owner: Address; executable: boolean;
+  lamports: bigint; space: bigint };
+const admissionHash = (bytes: Uint8Array) => `0x${createHash("sha256").update(bytes).digest("hex")}`;
+const addressBytes = (value: Address) => new Uint8Array(getAddressEncoder().encode(value));
+async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
+  const loader = address(upgradeable ? "BPFLoaderUpgradeab1e11111111111111111111111" : "BPFLoader2111111111111111111111111111111111");
+  const associated = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+  const bank = new Map<Address, MockAdmissionAccount>();
+  const requests: Array<string> = [];
+  let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false;
+  let mutatePins: (() => void) | undefined;
+  const transport = (): RpcTransport => async <TResponse>({ payload }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
+    const request = payload as { method: string; id: string; params: Array<unknown> };
+    requests.push(request.method);
+    let result: unknown;
+    if (request.method === "getGenesisHash") {
+      mutatePins?.(); mutatePins = undefined;
+      result = wrongGenesis ? TOKEN_GATE : PROGRAM;
+    } else if (request.method === "getMultipleAccounts") {
+      const [accounts, config] = request.params as [Array<Address>, { encoding: string; commitment?: string; minContextSlot: number }];
+      assert.equal(config.encoding, "base64");
+      // Kit omits finalized when serializing its default. Both forms mean finalized.
+      assert.ok(config.commitment === undefined || config.commitment === "finalized");
+      assert.ok(config.minContextSlot >= 0);
+      responses += 1;
+      result = { context: { slot: stale ? 1 : disagree && responses % 3 === 2 ? slot + 1 : slot },
+        value: accounts.map(account => bank.get(account) ?? null) };
+    } else if (request.method === "getAccountInfo") {
+      result = { context: { slot }, value: bank.get(request.params[0] as Address) ?? null };
+    } else throw new Error(`Unexpected admission-only mock method ${request.method}`);
+    return { jsonrpc: "2.0", id: request.id, result } as TResponse;
+  };
+  const rpc = createSolanaRpcFromTransport(transport());
+  const boundaryRpcs = [{ identity: "mock-a", rpc },
+    { identity: "mock-b", rpc: createSolanaRpcFromTransport(transport()) }] as const;
+  const program = new Program<Solana>(miningIdl, { rpc });
+  const gate = new Program<CoremineTokenGate>(gateIdl, { rpc });
+  const identity = new Array<number>(32).fill(2);
+  const [currency, currencyBump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [new TextEncoder().encode("native-currency"), addressBytes(TOKEN_GATE), new Uint8Array(identity)] });
+  const mint = (await getProgramDerivedAddress({ programAddress: TOKEN_GATE,
+    seeds: [new TextEncoder().encode("admission-unit-mint"), addressBytes(currency)] }))[0];
+  const [supply, supplyBump] = await getProgramDerivedAddress({ programAddress: TOKEN_GATE,
+    seeds: [new TextEncoder().encode("native-supply"), addressBytes(currency)] });
+  const [epoch, epochBump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [new TextEncoder().encode("native-epoch"), addressBytes(currency), Uint8Array.from([1,0,0,0,0,0,0,0])] });
+  const setAccount = (key: Address, owner: Address, executable: boolean, data: Uint8Array) => {
+    bank.set(key, { owner, executable, data: [Buffer.from(data).toString("base64"), "base64"], space: BigInt(data.length), lamports: 1n });
+  };
+  const pinProgram = async (key: Address): Promise<NativeExecutablePinV1> => {
+    // Deliberately tiny synthetic bytes: this only tests observation parsing/hash binding.
+    const code = Uint8Array.from([0x7f,0x45,0x4c,0x46,1,2,3,4]);
+    let data = code;
+    let programData: NativeExecutablePinV1["programData"];
+    if (upgradeable) {
+      const pd = (await getProgramDerivedAddress({ programAddress: loader, seeds: [addressBytes(key)] }))[0];
+      data = new Uint8Array(36); data[0] = 2; data.set(addressBytes(pd), 4);
+      const deployed = new Uint8Array(45 + code.length); deployed[0] = 3; deployed[4] = 12;
+      deployed[12] = 1; deployed.set(addressBytes(TOKEN_GATE), 13); deployed.set(code, 45);
+      setAccount(pd, loader, false, deployed);
+      programData = { address: pd, accountSha256: admissionHash(deployed), upgradeAuthority: TOKEN_GATE };
+    }
+    setAccount(key, loader, true, data);
+    return { owner: loader, accountSha256: admissionHash(data), codeSha256: admissionHash(code), ...(programData ? { programData } : {}) };
+  };
+  const programs = { mining: await pinProgram(PROGRAM), gate: await pinProgram(TOKEN_GATE),
+    token: await pinProgram(tokenProgram), associated: await pinProgram(associated) };
+  const currencyValue: IdlAccounts<Solana>["nativeCurrency"] = {
+    founder: TOKEN_GATE, identity, genesis: Array.from(getBase58Encoder().encode(PROGRAM)), mint, supply,
+    name: new Array<number>(64).fill(0), symbol: new Array<number>(16).fill(0), modulus: new Array<number>(256).fill(255),
+    epochBudget: 5n, eraLength: 1n, squarings: 1000n, workWindow: 10n, proofWindow: 14n,
+    earliestStart: 0n, airdropCeiling: 0n, minedLifetime: 8n, minedTotal: 0n,
+    latestEpoch: 1n, seededCount: 1n, lastSeededEpoch: 1n, bump: currencyBump, decimals: 6, padding: new Array<number>(6).fill(0),
+  };
+  const currencyData = new Uint8Array(await program.coder.accounts.encode("nativeCurrency", currencyValue));
+  setAccount(currency, PROGRAM, false, currencyData);
+  setAccount(supply, TOKEN_GATE, false, new Uint8Array(await gate.coder.accounts.encode("nativeSupply", {
+    currency, mint, epochBudget: 5n, workWindow: 10n, eraLength: 1n, earliestStart: 0n,
+    airdropCeiling: 0n, minedLifetime: 8n, minedTotal: 0n, decimals: 6, bump: supplyBump, padding: new Array<number>(6).fill(0),
+  })));
+  const mintData = new Uint8Array(getMintEncoder().encode({ mintAuthority: supply, supply: 0n, decimals: 6,
+    isInitialized: true, freezeAuthority: null }));
+  setAccount(mint, tokenProgram, false, mintData);
+  setAccount(epoch, PROGRAM, false, new Uint8Array(await program.coder.accounts.encode("nativeEpoch", {
+    currency, number: 1n, startSlot: 1n, startTime: 1n, commitDeadline: 11n, proofDeadline: 25n,
+    budget: 5n, count: 0n, collectedCount: 0n, rentRecipient: PROGRAM,
+    seed: new Array<number>(32).fill(1), digest: new Array<number>(32).fill(0),
+    previousSeed: new Array<number>(32).fill(0), previousDigest: new Array<number>(32).fill(0), bump: epochBump, padding: new Array<number>(7).fill(0),
+  })));
+  const pins: NativeDeploymentAdmissionV1 = { version: 1, genesis: PROGRAM, currency, mint, tokenProgram,
+    decimals: 6, immutableCurrencySha256: nativeDeploymentCurrencyHashV1(program.coder.accounts.decode<IdlAccounts<Solana>["nativeCurrency"]>("nativeCurrency", currencyData)), programs };
+  return { rpc, boundaryRpcs, currency, epoch, mint, supply, pins, bank, requests, program, gate, setAccount,
+    options: { rpc, boundaryRpcs, currency, epoch, deploymentAdmission: pins },
+    stale: () => { stale = true; }, disagree: () => { disagree = true; },
+    wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
+  };
+}
+
+test("deployment admission observes pinned finalized legacy/upgradeable code and both mint programs", async () => {
+  for (const token of tokenPrograms) for (const upgradeable of [false, true]) {
+    const fixture = await admissionFixture(address(token), upgradeable);
+    const result = await admitNativeDeploymentV1(fixture.options, 64n);
+    assert.deepEqual(result, { minimumContextSlot: 64n, ready_to_mine: false });
+    assert.equal(fixture.requests.filter(method => method === "getMultipleAccounts").length, 3);
+    assert.ok(fixture.requests.every(method => ["getGenesisHash", "getMultipleAccounts"].includes(method)));
+  }
+});
+
+test("deployment admission refuses missing, stale, mismatched code, loader, native state and mint authority", async () => {
+  type Fixture = Awaited<ReturnType<typeof admissionFixture>>;
+  const defects: Array<(fixture: Fixture) => void> = [
+    f => f.bank.delete(PROGRAM),
+    f => f.pins.programs.mining.accountSha256 = `0x${"00".repeat(32)}`,
+    f => f.pins.programs.mining.codeSha256 = `0x${"00".repeat(32)}`,
+    f => f.pins.programs.mining.owner = PROGRAM,
+    f => f.bank.set(PROGRAM, { ...f.bank.get(PROGRAM)!, executable: false }),
+    f => f.bank.set(f.currency, { ...f.bank.get(f.currency)!, owner: TOKEN_GATE }),
+    f => f.bank.set(f.supply, { ...f.bank.get(f.supply)!, owner: PROGRAM }),
+    f => f.bank.set(f.mint, { ...f.bank.get(f.mint)!, owner: PROGRAM }),
+    f => f.setAccount(f.mint, f.pins.tokenProgram, false, new Uint8Array(83)),
+    f => f.setAccount(f.currency, PROGRAM, false, new Uint8Array(f.program.account.nativeCurrency.size)),
+    f => f.pins.immutableCurrencySha256 = `0x${"00".repeat(32)}`,
+    f => f.pins.decimals = 7,
+    f => f.pins.programs.mining.programData!.upgradeAuthority = PROGRAM,
+    f => f.pins.programs.mining.programData!.accountSha256 = `0x${"00".repeat(32)}`,
+    f => f.bank.delete(f.pins.programs.mining.programData!.address),
+    f => {
+      const replaced = new Uint8Array(36); replaced[0] = 2; replaced.set(addressBytes(f.mint), 4);
+      f.setAccount(PROGRAM, f.pins.programs.mining.owner, true, replaced);
+      f.pins.programs.mining.accountSha256 = admissionHash(replaced);
+    },
+    f => f.setAccount(f.mint, f.pins.tokenProgram, false, new Uint8Array(getMintEncoder().encode({
+      mintAuthority: PROGRAM, supply: 0n, decimals: 6, isInitialized: true, freezeAuthority: null }))),
+    f => f.setAccount(f.mint, f.pins.tokenProgram, false, new Uint8Array(getMintEncoder().encode({
+      mintAuthority: f.supply, supply: 0n, decimals: 6, isInitialized: true, freezeAuthority: PROGRAM }))),
+    f => f.stale(), f => f.disagree(), f => f.wrongGenesis(),
+  ];
+  for (const token of tokenPrograms) for (const defect of defects) {
+    const fixture = await admissionFixture(address(token), true); defect(fixture);
+    await assert.rejects(admitNativeDeploymentV1(fixture.options, 64n));
+    assert.ok(!fixture.requests.includes("sendTransaction"));
+  }
+});
+
+test("deployment admission copies pins before asynchronous reads and binds new journals without relabeling", async () => {
+  const fixture = await admissionFixture(address(tokenPrograms[0]), true);
+  fixture.mutatePins(() => { fixture.pins.programs.mining.codeSha256 = `0x${"00".repeat(32)}`; });
+  assert.equal((await admitNativeDeploymentV1(fixture.options)).minimumContextSlot, 64n);
+  await assert.rejects(admitNativeDeploymentV1(fixture.options));
+  const good = await admissionFixture(address(tokenPrograms[0]), false);
+  const directory = await mkdtemp(join(tmpdir(), "coremine-admission-journal-"));
+  try {
+    const options = { ...good.options, signer: createNoopSigner(PROGRAM), recipient: TOKEN_GATE,
+      directory, minerExecutable: "/not-invoked", maximumPriorityMicroLamports: 0n };
+    const legacy = await NativeMiningClient.open({ ...options, deploymentAdmission: undefined });
+    const checkpoint: unknown = Reflect.get(legacy, "checkpoint");
+    assert.ok(checkpoint && typeof checkpoint === "object" && "binding" in checkpoint);
+    await writeFile(join(directory, "journey.json"), JSON.stringify(checkpoint), { mode: 0o600 });
+    const before = await readFile(join(directory, "journey.json"), "utf8");
+    await assert.rejects(NativeMiningClient.open(options), /binding differs/);
+    assert.equal(await readFile(join(directory, "journey.json"), "utf8"), before);
+    assert.ok(!good.requests.includes("sendTransaction"));
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("invalid deployment refuses all finite entrypoints before journal, work or signer use", async () => {
+  for (const token of tokenPrograms) for (const defect of ["code", "owner", "mint-layout", "disagreement"] as const) {
+    const fixture = await admissionFixture(address(token), true);
+    if (defect === "code") fixture.pins.programs.gate.codeSha256 = `0x${"00".repeat(32)}`;
+    if (defect === "owner") fixture.bank.set(fixture.currency, { ...fixture.bank.get(fixture.currency)!, owner: TOKEN_GATE });
+    if (defect === "mint-layout") fixture.setAccount(fixture.mint, fixture.pins.tokenProgram, false, new Uint8Array(83));
+    if (defect === "disagreement") fixture.disagree();
+    const refusal = /Deployment admission/;
+    const root = await mkdtemp(join(tmpdir(), "coremine-admission-before-work-"));
+    let signatures = 0;
+    const signer = { ...createNoopSigner(PROGRAM), signTransactions: async () => {
+      signatures += 1; throw new Error("No transaction signature before deployment admission");
+    }, signMessages: async () => { signatures += 1; throw new Error("No consent signature before deployment admission"); } };
+    try {
+      const options = { ...fixture.options, signer, recipient: TOKEN_GATE, directory: join(root, "journey"),
+        minerExecutable: "/not-invoked", maximumPriorityMicroLamports: 0n,
+        miningBudget: { maximumFeeLamports: 10000n, maximumRentLamports: 10000000n, reserveLamports: 1n } };
+      await assert.rejects(NativeMiningClient.open(options), refusal);
+      const { epoch, ...cold } = options; assert.ok(epoch);
+      await assert.rejects(stepNativeMiningV1({ ...cold, expectedGenesis: PROGRAM }), refusal);
+      await assert.rejects(stepNativeEpochV1({ ...options, expectedGenesis: PROGRAM,
+        maximumTransactionFeeLamports: 10000n, maximumEpochRentLamports: 10000000n, balanceReserveLamports: 1n }), refusal);
+      assert.equal(signatures, 0); assert.ok(!fixture.requests.includes("sendTransaction"));
+      assert.ok(!fixture.requests.includes("simulateTransaction"));
+      await assert.rejects(lstat(options.directory), { code: "ENOENT" });
+    } finally { await rm(root, { recursive: true, force: true }); }
   }
 });

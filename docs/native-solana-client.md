@@ -512,3 +512,63 @@ solana/programs/solana/Cargo.toml --test native_client finite_cold_mining_
 Both original affected reviews and an eligible finite validation assignment remain
 prerequisites. All original provider refusals and held external/continuous/live/
 window/public scopes remain intact; Root alone integrates/remotes.
+
+
+## Caller-pinned deployment admission (Source proposal)
+
+`deploymentAdmission` opts `stepNativeMiningV1`, `stepNativeEpochV1` and
+`NativeMiningClient.open` into actual finalized account observations before any
+bootstrap transaction signing/submission or native computation. This is an additive
+client option; absent-option callers retain their historical behavior and do not
+acquire deployment-admission guarantees. `validateNativeStartupDataV1` still only
+compares supplied data and always reports runtime admission pending.
+
+The trusted deployment manifest supplies genesis, exact currency/mint/token program,
+minor-unit decimals and `immutableCurrencySha256`, plus all four Mine/Gate/token/ATA
+executable pins. Each pin has an explicit loader owner, full Program-account
+`accountSha256` and `codeSha256`; upgradeable-loader pins also supply canonical
+ProgramData address, its full allocated-account SHA256 and expected upgrade authority
+(or null). Hashes are lowercase `0x`-prefixed SHA256. Code means raw allocated ELF
+bytes for legacy loaders, or all allocated bytes after the pinned loader's45-byte
+ProgramData metadata, including trailing padding. A build-template/raw-file hash need
+not match a deployed allocated account. Only the two legacy BPF loaders and the
+upgradeable loader are supported; other loaders fail closed. Pins must come from a
+trusted deployment decision, never be populated as expected values from the RPC
+being checked. `nativeDeploymentCurrencyHashV1` canonically hashes decoded native
+currency configuration with bigint values in decimal strings and the four operational
+counters omitted; use it only on trusted deployment configuration when preparing pins.
+
+`admitNativeDeploymentV1` reads each primary/boundary provider's genesis and one
+finalized `getMultipleAccounts` snapshot. The two existing boundary identities and
+transports must differ; that does not prove independent infrastructure. Snapshots
+must meet the durable minimum slot and agree in context slot and all account bytes
+and metadata. Missing, stale, replaced, unsupported or disagreeing observations refuse
+without signing or computation. Strict same-context agreement may require a later
+finite retry; this helper does not poll. It verifies executable/loader/ProgramData
+links, hashes and authority, native state owners/discriminators/layouts and canonical
+currency/supply/selected-epoch PDAs, full pinned immutable currency configuration,
+Gate schedule, fixed82-byte initialized mint, selected token owner, decimals, Gate
+mint authority, absent freeze authority and bounded supply. Existing stored mint
+addresses remain exact; no legacy account is relabeled as a newer mint version.
+
+Pins are defensively copied and enter selection, bootstrap and mining journal
+bindings. Adding, removing or changing admission cannot adopt an old checkpoint or
+pending wire. Admitted bootstrap resends and mining ticks/transaction preparations
+recheck against the persisted finalized floor. A changed deployment blocks progress;
+a previously signed pending transaction can still land. Observation is not an atomic
+code pin at future inclusion: a caller-pinned non-null upgrade authority retains its
+upgrade power, and cooperating or dishonest RPC providers remain a trust boundary.
+Use an immutable deployment policy when that power is unacceptable. Fee-message,
+reserve, actual rent and balance guards, consent and full proof verification remain
+separate and unchanged. Budgeted arbitrary-PDA-controller debit remains refused.
+
+New controls in `tests/startup.test.ts` are mocked API Source proposals, **UNRUN**;
+a strict typecheck is only static evidence. Existing loader/token/bank receipts carry
+only their original exact scope, not execution of this new admission seam. The owned
+bank IPC fixture does not yet implement `getMultipleAccounts` for this option; actual
+same-bank positive/negative integration requires its separately reviewed finite
+fixture extension and eligible runtime stage. No worker loop, transport factory,
+key loader, deployment or public operation is added. Owner42's complete direct
+user-paid worker, durable later epochs and whole-worker status/resume/stop without a
+coordinator/API/aggregator remain unaccepted. Both native families, full security,
+shared supply and complete setup/failure/recovery/refundable-rent cost remain required.

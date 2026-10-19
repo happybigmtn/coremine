@@ -5,6 +5,8 @@ import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { lstat } from "node:fs/promises";
+import gateIdl from "../idl/token-gate.json" with { type: "json" };
+import type { CoremineTokenGate } from "../idl/token-gate.js";
 import { Program, type IdlAccounts } from "@anchor-lang/core";
 import {
   address,
@@ -15,6 +17,10 @@ import {
   createSignableMessage,
   isMessagePartialSigner,
   getAddressEncoder,
+  getAddressDecoder,
+  getU32Decoder,
+  getU8Decoder,
+  isSome,
   getBase58Decoder,
   getBase58Encoder,
   getProgramDerivedAddress,
@@ -46,7 +52,7 @@ import {
   type MiningStatement,
   type FinalizedBoundary,
 } from "./miner.js";
-import { getCreateAssociatedTokenIdempotentInstruction, getMintSize, getTokenSize } from "@solana-program/token";
+import { getCreateAssociatedTokenIdempotentInstruction, getMintDecoder, getMintSize, getTokenSize } from "@solana-program/token";
 import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
 import { buildNativePdaRootTipHandoffV1, type NativePdaRootTipAccountsV1 } from "./pda-root-tip-v1.js";
 import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-tip-v1.js";
@@ -156,6 +162,192 @@ export function validateNativeStartupDataV1(manifest: unknown, observations: unk
   return { ...result, supplied_data: "consistent", refusals };
 }
 
+/** Pins come from a trusted deployment manifest, never from the RPC being admitted.
+ * Hashes include the exact allocated account bytes (and padding), not a build template. */
+export interface NativeExecutablePinV1 {
+  owner: Address;
+  accountSha256: string;
+  codeSha256: string;
+  programData?: { address: Address; accountSha256: string; upgradeAuthority: Address | null };
+}
+export interface NativeDeploymentAdmissionV1 {
+  version: 1;
+  genesis: string;
+  currency: Address;
+  mint: Address;
+  tokenProgram: Address;
+  decimals: number;
+  immutableCurrencySha256: string;
+  programs: { mining: NativeExecutablePinV1; gate: NativeExecutablePinV1;
+    token: NativeExecutablePinV1; associated: NativeExecutablePinV1 };
+}
+const UPGRADEABLE_LOADER = address("BPFLoaderUpgradeab1e11111111111111111111111");
+const LEGACY_LOADERS = [address("BPFLoader1111111111111111111111111111111111"),
+  address("BPFLoader2111111111111111111111111111111111")];
+const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+const accountHash = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
+export function nativeDeploymentCurrencyHashV1(currency: Currency): string {
+  const immutable = Object.fromEntries(Object.entries(currency).filter(([key]) =>
+    !["minedTotal", "latestEpoch", "seededCount", "lastSeededEpoch"].includes(key)));
+  return accountHash(utf8(JSON.stringify(immutable, (_, value: unknown) =>
+    typeof value === "bigint" ? value.toString() : value)));
+}
+function copyNativeDeploymentAdmissionV1(value: NativeDeploymentAdmissionV1): NativeDeploymentAdmissionV1 {
+  const shape = (item: unknown, keys: string) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)
+      || Object.keys(item).sort().join(" ") !== keys.split(" ").sort().join(" "))
+      throw new Error("Deployment admission pin shape differs");
+  };
+  const hash = (item: unknown) => {
+    if (typeof item !== "string" || !/^0x[0-9a-f]{64}$/.test(item))
+      throw new Error("Deployment admission requires explicit SHA256 pins");
+    return item;
+  };
+  shape(value, "version genesis currency mint tokenProgram decimals immutableCurrencySha256 programs");
+  if (value.version !== 1 || !Number.isInteger(value.decimals) || value.decimals < 0 || value.decimals > 19)
+    throw new Error("Deployment admission version or native decimal units differ");
+  address(value.genesis); address(value.currency); address(value.mint); address(value.tokenProgram);
+  if (value.tokenProgram !== CLASSIC_TOKEN && value.tokenProgram !== EXTENSIONS_TOKEN)
+    throw new Error("Deployment admission token program is unsupported");
+  shape(value.programs, "mining gate token associated");
+  const pin = (item: NativeExecutablePinV1): NativeExecutablePinV1 => {
+    shape(item, item?.programData === undefined ? "owner accountSha256 codeSha256" : "owner accountSha256 codeSha256 programData");
+    const owner = address(item.owner);
+    if (owner !== UPGRADEABLE_LOADER && !LEGACY_LOADERS.includes(owner))
+      throw new Error("Deployment admission loader is unsupported");
+    if ((owner === UPGRADEABLE_LOADER) !== (item.programData !== undefined))
+      throw new Error("Deployment admission requires the exact loader/ProgramData policy");
+    const programData = item.programData;
+    if (programData) {
+      shape(programData, "address accountSha256 upgradeAuthority");
+      address(programData.address);
+      if (programData.upgradeAuthority !== null) address(programData.upgradeAuthority);
+    }
+    return Object.freeze({ owner, accountSha256: hash(item.accountSha256), codeSha256: hash(item.codeSha256),
+      ...(programData ? { programData: Object.freeze({ address: programData.address,
+        accountSha256: hash(programData.accountSha256), upgradeAuthority: programData.upgradeAuthority }) } : {}) });
+  };
+  return Object.freeze({ version: 1, genesis: value.genesis, currency: value.currency, mint: value.mint,
+    tokenProgram: value.tokenProgram, decimals: value.decimals, immutableCurrencySha256: hash(value.immutableCurrencySha256),
+    programs: Object.freeze({ mining: pin(value.programs.mining), gate: pin(value.programs.gate),
+      token: pin(value.programs.token), associated: pin(value.programs.associated) }) });
+}
+function immutableNativeAdmissionOptions<T extends { deploymentAdmission?: NativeDeploymentAdmissionV1 }>(options: T): T {
+  return options.deploymentAdmission === undefined ? options
+    : Object.freeze({ ...options, deploymentAdmission: copyNativeDeploymentAdmissionV1(options.deploymentAdmission) });
+}
+type AdmissionAccount = { owner: Address; executable: boolean; space: bigint; data: readonly [string, string] };
+/** A finite observation, not a transport factory, inclusion promise or mining-ready result. */
+export async function admitNativeDeploymentV1(options: {
+  rpc: NativeRpc; boundaryRpcs: NativeClientOptions["boundaryRpcs"]; currency: Address;
+  deploymentAdmission: NativeDeploymentAdmissionV1; epoch?: Address;
+}, minimumContextSlot: bigint = 0n): Promise<{ minimumContextSlot: bigint; ready_to_mine: false }> {
+  if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
+    throw new Error("Deployment admission read fence must be native u64");
+  const pins = copyNativeDeploymentAdmissionV1(options.deploymentAdmission);
+  const suppliedProviders = options.boundaryRpcs;
+  if (!suppliedProviders || suppliedProviders.length !== 2 || suppliedProviders[0].identity === suppliedProviders[1].identity
+    || suppliedProviders[0].rpc === suppliedProviders[1].rpc)
+    throw new Error("Deployment admission requires distinct boundary identities and transports");
+  options = { ...options };
+  const providers = suppliedProviders.map(provider => ({ ...provider }));
+  if (pins.currency !== options.currency) throw new Error("Deployment admission currency pin differs");
+  const [supply, supplyBump] = await getProgramDerivedAddress({ programAddress: TOKEN_GATE,
+    seeds: [utf8("native-supply"), addrBytes(pins.currency)] });
+  const programs: Array<readonly [Address, NativeExecutablePinV1]> = [
+    [PROGRAM, pins.programs.mining], [TOKEN_GATE, pins.programs.gate],
+    [pins.tokenProgram, pins.programs.token], [ASSOCIATED, pins.programs.associated],
+  ];
+  const accounts = [...programs.flatMap(([program, pin]) => [program, ...(pin.programData ? [pin.programData.address] : [])]),
+    pins.currency, pins.mint, supply, ...(options.epoch ? [options.epoch] : [])];
+  if (new Set(accounts).size !== accounts.length) throw new Error("Deployment admission account identities alias");
+  const snapshot = async (rpc: NativeRpc) => {
+    if (await rpc.getGenesisHash().send() !== pins.genesis) throw new Error("Deployment admission RPC genesis differs");
+    const read = await rpc.getMultipleAccounts(accounts,
+      { commitment: "finalized", encoding: "base64", minContextSlot: minimumContextSlot }).send();
+    if (typeof read.context.slot !== "bigint" || read.context.slot < minimumContextSlot || read.context.slot > (1n << 64n) - 1n
+      || read.value.length !== accounts.length || read.value.some(item => item === null))
+      throw new Error("Deployment admission finalized account or context is missing/stale");
+    return read;
+  };
+  const first = await snapshot(options.rpc);
+  const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
+    typeof item === "bigint" ? item.toString() : item);
+  for (const provider of providers) {
+    const observed = await snapshot(provider.rpc);
+    if (observed.context.slot !== first.context.slot || compare(observed.value) !== compare(first.value))
+      throw new Error("Deployment admission finalized snapshots disagree");
+  }
+  const bank = new Map(accounts.map((key, index) => [key, first.value[index]!]));
+  const bytes = (key: Address, owner: Address, executable: boolean) => {
+    const account: AdmissionAccount | undefined = bank.get(key);
+    if (!account || account.owner !== owner || account.executable !== executable || account.data[1] !== "base64")
+      throw new Error("Deployment admission account owner/executable/encoding differs");
+    const data = new Uint8Array(getBase64Encoder().encode(account.data[0]));
+    if (account.space !== BigInt(data.length)) throw new Error("Deployment admission account layout differs");
+    return data;
+  };
+  for (const [program, pin] of programs) {
+    const encoded = bytes(program, pin.owner, true);
+    if (accountHash(encoded) !== pin.accountSha256) throw new Error("Deployment admission executable account hash differs");
+    let code = encoded;
+    if (pin.programData) {
+      const canonical = (await getProgramDerivedAddress({ programAddress: UPGRADEABLE_LOADER, seeds: [addrBytes(program)] }))[0];
+      const linked = getStructDecoder([["kind", getU32Decoder()], ["address", getAddressDecoder()]]).decode(encoded);
+      if (encoded.length !== 36 || linked.kind !== 2 || linked.address !== pin.programData.address || linked.address !== canonical)
+        throw new Error("Deployment admission ProgramData link differs");
+      const data = bytes(linked.address, UPGRADEABLE_LOADER, false);
+      // Pinned loader-v3 UpgradeableLoaderState: Program=36B; ProgramData metadata=45B.
+      const metadata = getStructDecoder([["kind", getU32Decoder()], ["slot", getU64Decoder()],
+        ["hasAuthority", getU8Decoder()], ["authority", getAddressDecoder()]]).decode(data);
+      if (data.length <= 45 || metadata.kind !== 3 || metadata.slot > first.context.slot
+        || metadata.hasAuthority > 1 || (metadata.hasAuthority === 0 ? null : metadata.authority) !== pin.programData.upgradeAuthority
+        || accountHash(data) !== pin.programData.accountSha256)
+        throw new Error("Deployment admission ProgramData metadata/hash/upgrade authority differs");
+      code = data.slice(45);
+    }
+    if (code.length < 4 || code[0] !== 0x7f || code[1] !== 0x45 || code[2] !== 0x4c || code[3] !== 0x46
+      || accountHash(code) !== pin.codeSha256) throw new Error("Deployment admission program code hash differs");
+  }
+  const program = new Program<Solana>(idl, { rpc: options.rpc });
+  const gate = new Program<CoremineTokenGate>(gateIdl, { rpc: options.rpc });
+  const currencyBytes = bytes(pins.currency, PROGRAM, false), supplyBytes = bytes(supply, TOKEN_GATE, false);
+  if (currencyBytes.length !== program.account.nativeCurrency.size || supplyBytes.length !== gate.account.nativeSupply.size)
+    throw new Error("Deployment admission native state layout is unsupported");
+  const currency = program.coder.accounts.decode<Currency>("nativeCurrency", currencyBytes);
+  const schedule = gate.coder.accounts.decode<IdlAccounts<CoremineTokenGate>["nativeSupply"]>("nativeSupply", supplyBytes);
+  const [canonical, currencyBump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [utf8("native-currency"), addrBytes(currency.founder), new Uint8Array(currency.identity)] });
+  if (canonical !== pins.currency || currency.bump !== currencyBump || hex(new Uint8Array(currency.genesis)) !== hex(new Uint8Array(getBase58Encoder().encode(pins.genesis)))
+    || currency.mint !== pins.mint || currency.supply !== supply || currency.decimals !== pins.decimals
+    || nativeDeploymentCurrencyHashV1(currency) !== pins.immutableCurrencySha256)
+    throw new Error("Deployment admission immutable currency domain/configuration differs");
+  if (schedule.currency !== pins.currency || schedule.mint !== pins.mint || schedule.bump !== supplyBump || schedule.decimals !== pins.decimals
+    || schedule.epochBudget !== currency.epochBudget || schedule.workWindow !== currency.workWindow
+    || schedule.eraLength !== currency.eraLength || schedule.earliestStart !== currency.earliestStart
+    || schedule.airdropCeiling !== currency.airdropCeiling || schedule.minedLifetime !== currency.minedLifetime
+    || schedule.minedTotal !== currency.minedTotal || schedule.minedTotal > schedule.minedLifetime)
+    throw new Error("Deployment admission Gate schedule/binding differs");
+  const mintBytes = bytes(pins.mint, pins.tokenProgram, false);
+  if (mintBytes.length !== getMintSize()) throw new Error("Deployment admission requires the supported fixed mint layout");
+  const mint = getMintDecoder().decode(mintBytes);
+  if (!mint.isInitialized || mint.decimals !== pins.decimals || !isSome(mint.mintAuthority)
+    || mint.mintAuthority.value !== supply || isSome(mint.freezeAuthority)
+    || mint.supply < schedule.minedTotal || mint.supply > schedule.minedLifetime + schedule.airdropCeiling)
+    throw new Error("Deployment admission mint authority/units/supply differs");
+  if (options.epoch) {
+    const encoded = bytes(options.epoch, PROGRAM, false);
+    if (encoded.length !== program.account.nativeEpoch.size) throw new Error("Deployment admission epoch layout differs");
+    const epoch = program.coder.accounts.decode<Epoch>("nativeEpoch", encoded);
+    const [canonicalEpoch, epochBump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [utf8("native-epoch"), addrBytes(pins.currency), new Uint8Array(getU64Encoder().encode(epoch.number))] });
+    if (epoch.bump !== epochBump || epoch.currency !== pins.currency || epoch.number === 0n || options.epoch !== canonicalEpoch || !new Uint8Array(epoch.seed).some(Boolean))
+      throw new Error("Deployment admission selected epoch domain/seed differs");
+  }
+  return { minimumContextSlot: first.context.slot, ready_to_mine: false };
+}
+
 export type ClientState =
   | "committed"
   | "waiting-boundary"
@@ -191,6 +383,8 @@ export interface NativeClientOptions {
   maximumPriorityMicroLamports: bigint;
   /** Optional per-transaction policy; separate immutable journey binding. */
   miningBudget?: NativeMiningBudgetV1;
+  /** Opt-in actual finalized deployment observation; absent keeps legacy behavior. */
+  deploymentAdmission?: NativeDeploymentAdmissionV1;
   recoverRent?: boolean;
   /** Optional atomic cleanup of one direct zero-tip journey, after final collection.
    * Independent cleanup remains the default and the unsigned-refusal fallback. */
@@ -237,6 +431,8 @@ export interface NativeEpochStepOptionsV1 {
   maximumTransactionFeeLamports: bigint;
   maximumEpochRentLamports: bigint;
   balanceReserveLamports: bigint;
+  deploymentAdmission?: NativeDeploymentAdmissionV1;
+  boundaryRpcs?: NativeClientOptions["boundaryRpcs"];
 }
 export interface NativeEpochStepResultV1 {
   state: "pending" | "waiting-start" | "waiting-starting-block" | "waiting-starting-hash" | "seeded-epoch";
@@ -251,7 +447,7 @@ export interface NativeEpochStepResultV1 {
 export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minimumContextSlot: bigint = 0n): Promise<NativeEpochStepResultV1> {
   if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
     throw new Error("Initial epoch read fence must be native u64");
-  options = Object.freeze({ ...options });
+  options = immutableNativeAdmissionOptions(Object.freeze({ ...options }));
   assertNativeBudgetSigner(options.signer);
   for (const value of [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
       options.maximumEpochRentLamports, options.balanceReserveLamports])
@@ -259,6 +455,12 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       throw new Error("Epoch fee/rent policy must contain native u64 lamports");
   if (options.maximumTransactionFeeLamports === 0n) throw new Error("Epoch transaction fee cap must be positive");
   address(options.currency); address(options.signer.address); address(options.expectedGenesis);
+  if (options.deploymentAdmission) {
+    if (!options.boundaryRpcs) throw new Error("Deployment admission boundary providers are missing");
+    const admitted = await admitNativeDeploymentV1({ rpc: options.rpc, currency: options.currency, boundaryRpcs: options.boundaryRpcs,
+      deploymentAdmission: options.deploymentAdmission }, minimumContextSlot);
+    minimumContextSlot = admitted.minimumContextSlot;
+  }
   const program = new Program<Solana>(idl, { rpc: options.rpc });
   const store = new CheckpointFile<JourneyCheckpoint>(options.directory, {
     filename: "epoch-bootstrap-v1.json", decode: decodeCheckpoint,
@@ -279,6 +481,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       !["minedTotal", "latestEpoch", "seededCount", "lastSeededEpoch"].includes(key)));
     const binding = createHash("sha256").update(JSON.stringify({ kind: "native-epoch-bootstrap-v1", program: PROGRAM,
       currency: options.currency, genesis, payer: options.signer.address, immutable,
+      ...(options.deploymentAdmission ? { deploymentAdmission: options.deploymentAdmission } : {}),
       policy: [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
         options.maximumEpochRentLamports, options.balanceReserveLamports] },
       (_, value: unknown) => typeof value === "bigint" ? value.toString() : value)).digest("hex");
@@ -288,11 +491,25 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     const floor = minimumContextSlot > previous ? minimumContextSlot : previous;
     state.minimumContextSlot = (first.context.slot > floor ? first.context.slot : floor).toString();
     await store.save(state);
+    if (options.deploymentAdmission && floor > minimumContextSlot) {
+      const admitted = await admitNativeDeploymentV1({ rpc: options.rpc, currency: options.currency, boundaryRpcs: options.boundaryRpcs!,
+        deploymentAdmission: options.deploymentAdmission }, floor);
+      state.minimumContextSlot = admitted.minimumContextSlot.toString();
+      await store.save(state);
+    }
     const result = (status: NativeEpochStepResultV1["state"], nextAction: NativeEpochStepResultV1["nextAction"],
       epoch?: Address, number?: bigint): NativeEpochStepResultV1 => ({ state: status, nextAction,
       ready_to_mine: false, minimumContextSlot: state.minimumContextSlot ?? "0", ...(epoch ? { epoch } : {}), ...(number === undefined ? {} : { epochNumber: number.toString() }) });
     const budget = (rent: bigint) => ({ maximumFeeLamports: options.maximumTransactionFeeLamports,
       additionalDebitLamports: rent, reserveLamports: options.balanceReserveLamports });
+    const admitBeforeTransaction = async () => {
+      if (!options.deploymentAdmission) return;
+      const admitted = await admitNativeDeploymentV1({ rpc: options.rpc, currency: options.currency,
+        boundaryRpcs: options.boundaryRpcs!, deploymentAdmission: options.deploymentAdmission },
+        BigInt(state.minimumContextSlot ?? "0"));
+      state.minimumContextSlot = admitted.minimumContextSlot.toString();
+      await store.save(state);
+    };
     const epochRent = async (): Promise<bigint> => {
       const value = await options.rpc.getMinimumBalanceForRentExemption(BigInt(program.account.nativeEpoch.size)).send();
       if (typeof value !== "bigint" || value < 0n || value > options.maximumEpochRentLamports)
@@ -303,6 +520,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
       if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
       const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
+      await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state,
         options.maximumPriorityMicroLamports, budget(rent)).reconcile();
       return result("pending", "refresh");
@@ -387,6 +605,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       previousEpoch: latest, lastSeededEpoch: last, slotHashes: SLOT_HASHES, systemProgram: SYSTEM,
     } }) : program.instruction.fixSeed({ accounts: { currency: options.currency, epoch, slotHashes: SLOT_HASHES } });
     try {
+      await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
         budget(starting ? await epochRent() : 0n)).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
     } catch (thrownObject) {
@@ -425,14 +644,17 @@ interface NativeSelectionCheckpointV1 extends JourneyCheckpoint {
 export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): Promise<NativeMiningStepResultV1> {
   if (!supplied.miningBudget) throw new Error("Combined native mining requires a mining budget");
   if (Object.hasOwn(supplied, "epoch")) throw new Error("Combined mining cannot override its selected epoch");
-  const copied = immutableMiningBudgetOptions({ ...supplied, epoch: PROGRAM,
+  const copied = immutableNativeAdmissionOptions(immutableMiningBudgetOptions({ ...supplied, epoch: PROGRAM,
     ...(supplied.paidTip ? { paidTip: { ...supplied.paidTip,
       ...(supplied.paidTip.detachedConsent ? { detachedConsent: Uint8Array.from(supplied.paidTip.detachedConsent) } : {}) } } : {}),
     ...(supplied.aggregate ? { aggregate: copyNativeAggregatePlanV1(supplied.aggregate) } : {}),
-  });
+  }));
   assertNativeBudgetSigner(copied.signer);
   const policy = copied.miningBudget!;
   const expectedGenesis = address(supplied.expectedGenesis);
+  const admissionFloor = copied.deploymentAdmission
+    ? (await admitNativeDeploymentV1({ rpc: copied.rpc, currency: copied.currency, boundaryRpcs: copied.boundaryRpcs,
+      deploymentAdmission: copied.deploymentAdmission })).minimumContextSlot : 0n;
   const program = new Program<Solana>(idl, { rpc: copied.rpc });
   const store = new CheckpointFile<NativeSelectionCheckpointV1>(copied.directory, {
     filename: "active-epoch-v1.json",
@@ -460,7 +682,9 @@ export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): P
   const release = await store.lock();
   try {
     const genesis = await copied.rpc.getGenesisHash().send();
-    const first = await program.account.nativeCurrency.fetchAndContext(copied.currency, { commitment: "finalized" });
+    const first = await program.account.nativeCurrency.fetchAndContext(copied.currency, { commitment: "finalized",
+      ...(copied.deploymentAdmission ? { minContextSlot: admissionFloor } : {}) });
+    if (copied.deploymentAdmission && first.context.slot < admissionFloor) throw new Error("Deployment admission currency read is stale");
     if (genesis !== expectedGenesis || hex(new Uint8Array(getBase58Encoder().encode(genesis)))
       !== hex(new Uint8Array(first.account.data.genesis)))
       throw new Error("Combined native genesis differs from immutable currency domain");
@@ -474,6 +698,7 @@ export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): P
     const immutable = serialize(configuration(first.account.data));
     const binding = createHash("sha256").update(serialize({ kind: "native-active-epoch-v1", program: PROGRAM,
       tokenGate: TOKEN_GATE, genesis, currency: copied.currency, payer: copied.signer.address, recipient: copied.recipient,
+      ...(copied.deploymentAdmission ? { deploymentAdmission: copied.deploymentAdmission } : {}),
       configuration: immutable, miningBudget: policy, priorityCap: copied.maximumPriorityMicroLamports,
       recoverRent: copied.recoverRent ?? false, cleanupMode: copied.cleanupMode ?? "independent",
       aggregate: copied.aggregate ? nativeAggregateBindingV1(copied.aggregate) : null,
@@ -500,6 +725,7 @@ export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): P
       }
       const bootstrap = await stepNativeEpochV1({ rpc: copied.rpc, signer: copied.signer, currency: copied.currency,
         expectedGenesis, directory: join(copied.directory, "bootstrap"),
+        ...(copied.deploymentAdmission ? { deploymentAdmission: copied.deploymentAdmission, boundaryRpcs: copied.boundaryRpcs } : {}),
         maximumPriorityMicroLamports: copied.maximumPriorityMicroLamports,
         maximumTransactionFeeLamports: policy.maximumFeeLamports,
         maximumEpochRentLamports: policy.maximumRentLamports, balanceReserveLamports: policy.reserveLamports }, fence);
@@ -593,7 +819,7 @@ export class NativeMiningClient {
   static async open(options: NativeClientOptions, minimumContextSlot: bigint = 0n): Promise<NativeMiningClient> {
     if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
       throw new Error("Initial mining read fence must be native u64");
-    options = immutableMiningBudgetOptions(options);
+    options = immutableNativeAdmissionOptions(immutableMiningBudgetOptions(options));
     if (options.cleanupMode !== undefined && options.cleanupMode !== "independent"
       && options.cleanupMode !== "atomic-direct-v1")
       throw new Error("Unknown native cleanup mode");
@@ -628,6 +854,9 @@ export class NativeMiningClient {
         throw new Error("PDA aggregate requires actual root admission controller before work");
       options=Object.freeze({...options,aggregate:copyNativeAggregatePlanV1(options.aggregate)});
     }
+    if (options.deploymentAdmission)
+      minimumContextSlot = (await admitNativeDeploymentV1({ ...options,
+        deploymentAdmission: options.deploymentAdmission }, minimumContextSlot)).minimumContextSlot;
     const client = new NativeMiningClient(options, minimumContextSlot);
     let config: Currency;
     let epoch: Epoch;
@@ -699,6 +928,7 @@ export class NativeMiningClient {
             recipient: options.recipient,
             payer: options.signer.address,
             ...(client.#miningBudget ? { miningBudgetV1: client.#miningBudget } : {}),
+            ...(options.deploymentAdmission ? { deploymentAdmission: options.deploymentAdmission } : {}),
             ...(client.#aggregatePlan?{aggregate:nativeAggregateBindingV1(client.#aggregatePlan)}:{}),
             genesis,
             ...(client.preworkReceipt?{pdaReceipt:client.preworkReceipt}:{}),
@@ -895,6 +1125,7 @@ export class NativeMiningClient {
     return total;
   }
   private async miningTransactions(action: string, advance = false): Promise<DurableTransactions> {
+    await this.admitDeployment();
     let budget: NativeSubmissionBudget | undefined;
     if (this.#miningBudget) {
       if (this.paidTip?.pdaAuthorization) throw new Error("Budgeted PDA controller debit is unbounded");
@@ -918,6 +1149,13 @@ export class NativeMiningClient {
     }
     return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
       this.state(), this.options.maximumPriorityMicroLamports, budget);
+  }
+  private async admitDeployment(): Promise<void> {
+    if (!this.options.deploymentAdmission) return;
+    const admitted = await admitNativeDeploymentV1({ ...this.options,
+      deploymentAdmission: this.options.deploymentAdmission }, this.readOptions("finalized").minContextSlot);
+    this.state().minimumContextSlot = admitted.minimumContextSlot.toString();
+    await this.store.save(this.state());
   }
   private async admitWorkBudget(action: "commit" | "begin"): Promise<void> {
     const budget = this.#miningBudget;
@@ -1155,6 +1393,7 @@ export class NativeMiningClient {
     if (state.failure)
       throw new Error(`Retained transaction failure: ${state.failure}`);
     if (state.paused === true) return "paused";
+    await this.admitDeployment();
     if (this.initialReadFence > BigInt(state.minimumContextSlot ?? "0")) {
       state.minimumContextSlot = this.initialReadFence.toString();
       await this.store.save(state);
