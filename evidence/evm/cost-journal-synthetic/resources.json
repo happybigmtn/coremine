@@ -1,0 +1,65 @@
+{
+  "base": "bc918fac119a451ee07f628651049eca3a7d3057",
+  "tested_source": "798a1c454d7c178188902e13f2e630353025d92c",
+  "stages": [
+    {
+      "name": "red",
+      "source": "c725c90d21eddc9feb4b14797704e3d9028bcef4",
+      "exit": 1,
+      "tests": 8,
+      "pass": 1,
+      "errors": 7,
+      "test_seconds": 0.005
+    },
+    {
+      "name": "green",
+      "source": "b1ac68dbe4e7f6e48fb9234f43d278575a8b357c",
+      "exit": 0,
+      "tests": 11,
+      "pass": 11,
+      "test_seconds": 0.415
+    },
+    {
+      "name": "final",
+      "source": "798a1c454d7c178188902e13f2e630353025d92c",
+      "exit": 0,
+      "tests": 11,
+      "pass": 11,
+      "test_seconds": 0.046
+    }
+  ],
+  "source_maps_equal": {
+    "red": true,
+    "green": true,
+    "final": true
+  },
+  "runner": "unittest.BaseTestSuite; fake LocalChain.__new__/transport only; hard guards forbid compiler/C/Anvil construction",
+  "environment": {
+    "interpreter": "/home/r/Projects/coremine/.venv/bin/python",
+    "TMPDIR": "/home/r/.cache/prrp-tmp/cm-cost",
+    "PYTHONPATH": "/home/r/Projects/coremine-evm-cost-journal-20261018",
+    "command": "<proven interpreter> -B /home/r/.cache/prrp-tmp/coremine-evm-cost-journal-20261018/unit.py"
+  },
+  "guarded_actual_target_launches": 0,
+  "actual_chain_transactions": 0,
+  "synthetic_fee_quantities_NOT_measured": true,
+  "real_lifecycle_cost_or_durable_crash_recovery_qualification": false,
+  "old_consumer_AST": {
+    "old_test_definitions_preserved_AST": {
+      "setUpModule": true,
+      "discloses": true,
+      "derived_wait": true,
+      "World": true,
+      "LocalChainCase": true,
+      "ManyItemsReceiptTests": true,
+      "OneEpochTests": true,
+      "VersionTests": true,
+      "LocalOnlyTests": true,
+      "StartingTests": true,
+      "SeedCheckTests": true,
+      "ReleaseTests": true
+    },
+    "default_demo_body_after_only_opt_in_branches_and_name_signature_normalization_AST_equal": true,
+    "execution": "stdlib text/AST only; no target import or execution"
+  }
+}

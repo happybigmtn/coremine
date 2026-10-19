@@ -1,0 +1,205 @@
+{
+  "scope": "Additive cost-journal Source and SYNTHETIC units only; real chain/full cost UNRUN; independent reviews pending",
+  "tested_source": "798a1c454d7c178188902e13f2e630353025d92c",
+  "base": "bc918fac119a451ee07f628651049eca3a7d3057",
+  "source": [
+    {
+      "path": "scripts/perp_miner_local_chain.py",
+      "bytes": 21019,
+      "sha256": "10fce3b4ce493b8440df9c64bf1395f59b8db4a4efa289a58d1c7f2459dac817"
+    },
+    {
+      "path": "coremine/local_demo.py",
+      "bytes": 16467,
+      "sha256": "71e63b64dc78e425609d3050de60454481a172e5f80470f9d535e755f6032896"
+    },
+    {
+      "path": "tests/test_perp_miner_local_chain.py",
+      "bytes": 47573,
+      "sha256": "42c7fa5027e82619f7798fc35c41f19748e64769ad30e9ad548a7eca096144c1"
+    }
+  ],
+  "required_unchanged": [
+    {
+      "path": "contracts/perp/src/core/CoreMine.sol",
+      "bytes": 81680,
+      "sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+    },
+    {
+      "path": "contracts/perp/test/mining/ManyItems.sol",
+      "bytes": 12675,
+      "sha256": "5fa9770dfed2af071e340670b5e14a8a055ef724d8b9fcc8e93ed989eb37501e"
+    },
+    {
+      "path": "contracts/perp/test/mining/PrrpMineManyItems.t.sol",
+      "bytes": 41974,
+      "sha256": "fb124810499e101769228f117bec6afe7c8ccd6035e054ff5a0c9fd2fe7250be"
+    },
+    {
+      "path": "coremine/configuration.py",
+      "bytes": 6372,
+      "sha256": "e2ec2a02db6b0d39478b9fed6f37f11e3bc4002c003d54f74d1be8582184efaa"
+    },
+    {
+      "path": "configurations/prrp-local.json",
+      "bytes": 1081,
+      "sha256": "d4f21e5c49d7ba0439c4713a05da93e897004803c73504b804273d21d017fd6c"
+    },
+    {
+      "path": "configurations/copper-local.json",
+      "bytes": 1085,
+      "sha256": "5a520d442e020b2e0425794fe83df2930bfe96650a24972acf98f97d4722fcd2"
+    },
+    {
+      "path": "perp_reference/mining.py",
+      "bytes": 19809,
+      "sha256": "32a013dc729d15fd418829d71c1b0aaf724d4f82cc46368c3fd899d12105c58a"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "contracts/perp/foundry.toml",
+      "bytes": 7162,
+      "sha256": "f4d404f4874955ced680d9c7f1e0282f98b5ca74fc10d46dd926443f6a2df2c0"
+    }
+  ],
+  "resources": {
+    "path": "evidence/evm/cost-journal-synthetic/resources.json",
+    "bytes": 2005,
+    "sha256": "cedf42cb5fe165f62305ff4b1ba20ff0ebf05adc93278e7441ee9566ce196710"
+  },
+  "outcome": {
+    "path": "evidence/evm/cost-journal-synthetic/outcome.md",
+    "bytes": 3462,
+    "sha256": "a5d92c27aac42daf64d4ea61649f8202f3f22941970e77bcc8335073637fee5f"
+  },
+  "matched_cost_plan": {
+    "path": "evidence/evm/cost-journal-synthetic/matched-cost-plan.md",
+    "bytes": 3655,
+    "sha256": "fef3e2d5db2b4475a3b7fa786347542b80579c7adca43aad7b5f625f90f73d4d"
+  },
+  "raw_artifacts": [
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/ast-preservation.json",
+      "bytes": 536,
+      "sha256": "5fc7e3eb414c9849e89a86f68d26642ef300cd66d5a342855c24ed046357c149",
+      "uncompressed_bytes": 536,
+      "uncompressed_sha256": "5fc7e3eb414c9849e89a86f68d26642ef300cd66d5a342855c24ed046357c149"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/final/source-after.sha256.gz",
+      "bytes": 70736,
+      "sha256": "c5a4a3ff9228443532589c1f0062d1b7ede2d0e9fdf2611358d24f12283f92c7",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "457aa012cf27f5a74016d4e0ae3c27be8ef2e24c3b30633bb2516b1fff7df7f7"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/final/source-before.sha256.gz",
+      "bytes": 70736,
+      "sha256": "c5a4a3ff9228443532589c1f0062d1b7ede2d0e9fdf2611358d24f12283f92c7",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "457aa012cf27f5a74016d4e0ae3c27be8ef2e24c3b30633bb2516b1fff7df7f7"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/final/unit.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "uncompressed_bytes": 7,
+      "uncompressed_sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/final/unit.stderr",
+      "bytes": 2297,
+      "sha256": "60d540ff3757dcb6e4b672f7b063ad4dab97f91dd58d95ef6f3d68f9c84e56d4",
+      "uncompressed_bytes": 2297,
+      "uncompressed_sha256": "60d540ff3757dcb6e4b672f7b063ad4dab97f91dd58d95ef6f3d68f9c84e56d4"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/final/unit.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/green/source-after.sha256.gz",
+      "bytes": 70733,
+      "sha256": "688a18f56694a0ce7065664139ffa59cd865840c95af9f105cb949612a24a0d8",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "d0c9e1e110aaba4a76284670266b99a0c8d495936e7c6222eb8e820592621665"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/green/source-before.sha256.gz",
+      "bytes": 70733,
+      "sha256": "688a18f56694a0ce7065664139ffa59cd865840c95af9f105cb949612a24a0d8",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "d0c9e1e110aaba4a76284670266b99a0c8d495936e7c6222eb8e820592621665"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/green/unit.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "uncompressed_bytes": 7,
+      "uncompressed_sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/green/unit.stderr",
+      "bytes": 2297,
+      "sha256": "e8a122d047ba6ab22a324c74776f0236fbb0d484a3d032119a524376bd714988",
+      "uncompressed_bytes": 2297,
+      "uncompressed_sha256": "e8a122d047ba6ab22a324c74776f0236fbb0d484a3d032119a524376bd714988"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/green/unit.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/red/source-after.sha256.gz",
+      "bytes": 70733,
+      "sha256": "e8fda63a66bb5f0c5ac24263ac6faff1bec793f634b626ccfe4a38a34c5703b6",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "936b94cc07013801c79f979e511f24dcd9a45864fcd20e72682dab0586a72fd8"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/red/source-before.sha256.gz",
+      "bytes": 70733,
+      "sha256": "e8fda63a66bb5f0c5ac24263ac6faff1bec793f634b626ccfe4a38a34c5703b6",
+      "uncompressed_bytes": 242186,
+      "uncompressed_sha256": "936b94cc07013801c79f979e511f24dcd9a45864fcd20e72682dab0586a72fd8"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/red/unit.exit",
+      "bytes": 7,
+      "sha256": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22",
+      "uncompressed_bytes": 7,
+      "uncompressed_sha256": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/red/unit.stderr",
+      "bytes": 7952,
+      "sha256": "f141b0c22fa13114f8802a4e10265c2f4657355ad72cfdd8a3e52e90d8f7b0ff",
+      "uncompressed_bytes": 7952,
+      "uncompressed_sha256": "f141b0c22fa13114f8802a4e10265c2f4657355ad72cfdd8a3e52e90d8f7b0ff"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/red/unit.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/cost-journal-synthetic/raw/unit.py",
+      "bytes": 598,
+      "sha256": "0272b82df9e81ef58bbc88d29ce002ac1bebdd4b72f8210587c02c876d4e9020",
+      "uncompressed_bytes": 598,
+      "uncompressed_sha256": "0272b82df9e81ef58bbc88d29ce002ac1bebdd4b72f8210587c02c876d4e9020"
+    }
+  ]
+}

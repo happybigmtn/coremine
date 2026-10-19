@@ -1,0 +1,86 @@
+test_capture_failure_does_not_hide_an_actual_mined_refusal (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_capture_failure_does_not_hide_an_actual_mined_refusal) ... ERROR
+test_default_success_keeps_original_receipt_and_no_extra_reads (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_default_success_keeps_original_receipt_and_no_extra_reads) ... ok
+test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten) ... ERROR
+test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction) ... ERROR
+test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt) ... ERROR
+test_raw_reader_failure_cannot_replace_original_mined_refusal (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_raw_reader_failure_cannot_replace_original_mined_refusal) ... ERROR
+test_submitted_hash_survives_later_receipt_transport_failure_without_retry (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_submitted_hash_survives_later_receipt_transport_failure_without_retry) ... ERROR
+test_success_and_actual_fee_value_are_durable_before_later_abort (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_success_and_actual_fee_value_are_durable_before_later_abort) ... ERROR
+
+======================================================================
+ERROR: test_capture_failure_does_not_hide_an_actual_mined_refusal (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_capture_failure_does_not_hide_an_actual_mined_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 259, in test_capture_failure_does_not_hide_an_actual_mined_refusal
+    self.assertEqual(refused.exception.receipt, receipt)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RuntimeError' object has no attribute 'receipt'
+
+======================================================================
+ERROR: test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 288, in test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten
+    with self.journal(path) as journal:
+         ~~~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 177, in journal
+    from coremine.local_demo import CostJournal
+ImportError: cannot import name 'CostJournal' from 'coremine.local_demo' (/home/r/Projects/coremine-evm-cost-journal-20261018/coremine/local_demo.py)
+
+======================================================================
+ERROR: test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 222, in test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction
+    with self.journal(path) as journal:
+         ~~~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 177, in journal
+    from coremine.local_demo import CostJournal
+ImportError: cannot import name 'CostJournal' from 'coremine.local_demo' (/home/r/Projects/coremine-evm-cost-journal-20261018/coremine/local_demo.py)
+
+======================================================================
+ERROR: test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 186, in test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt
+    self.assertEqual(refused.exception.transaction_hash, self.HASH)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'RuntimeError' object has no attribute 'transaction_hash'
+
+======================================================================
+ERROR: test_raw_reader_failure_cannot_replace_original_mined_refusal (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_raw_reader_failure_cannot_replace_original_mined_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 242, in test_raw_reader_failure_cannot_replace_original_mined_refusal
+    with self.journal(path) as journal:
+         ~~~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 177, in journal
+    from coremine.local_demo import CostJournal
+ImportError: cannot import name 'CostJournal' from 'coremine.local_demo' (/home/r/Projects/coremine-evm-cost-journal-20261018/coremine/local_demo.py)
+
+======================================================================
+ERROR: test_submitted_hash_survives_later_receipt_transport_failure_without_retry (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_submitted_hash_survives_later_receipt_transport_failure_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 273, in test_submitted_hash_survives_later_receipt_transport_failure_without_retry
+    with self.journal(path) as journal:
+         ~~~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 177, in journal
+    from coremine.local_demo import CostJournal
+ImportError: cannot import name 'CostJournal' from 'coremine.local_demo' (/home/r/Projects/coremine-evm-cost-journal-20261018/coremine/local_demo.py)
+
+======================================================================
+ERROR: test_success_and_actual_fee_value_are_durable_before_later_abort (tests.test_perp_miner_local_chain.CostJournalUnitTests.test_success_and_actual_fee_value_are_durable_before_later_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 200, in test_success_and_actual_fee_value_are_durable_before_later_abort
+    with self.journal(path) as journal:
+         ~~~~~~~~~~~~^^^^^^
+  File "/home/r/Projects/coremine-evm-cost-journal-20261018/tests/test_perp_miner_local_chain.py", line 177, in journal
+    from coremine.local_demo import CostJournal
+ImportError: cannot import name 'CostJournal' from 'coremine.local_demo' (/home/r/Projects/coremine-evm-cost-journal-20261018/coremine/local_demo.py)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+FAILED (errors=7)
