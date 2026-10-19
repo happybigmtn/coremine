@@ -53,7 +53,8 @@ describes them. The program is written in C on the GMP library and shares no cod
   chain (the commitment deadline, and what each endpoint reports) is passed in by the caller; the comparison of
   endpoints that supplies it is `perp_services/endpoint_comparison.py` (ticket 190). The one thing the program
   reads for itself is this machine's clock. Reading the epoch, recording the commitment, submitting the proof and
-  collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on local chains only. Mining
+  collecting are done by `mine_epoch.py` beside it (ticket 40, "On a chain" below), on the local chain or a chain
+  with a checked configuration. Mining
   every epoch, with the proof of one built while the next is computed, is `keep_mining.py` (ticket 47, "Left
   running" below). Handing the commitment to an aggregator is `mine_through_aggregator.py` (ticket 50, "Through an
   aggregator" below). The benchmark is `perp-miner benchmark` (ticket 52, "The benchmark" below). Relayers that
@@ -118,9 +119,11 @@ things and decides nothing of its own about them: `perp-miner` (which computes, 
 wait rule and the release rule), the chain's settings file and the comparison of the user's endpoints
 (`perp_services/`). Until a release, the result exists only inside `perp-miner` and its file of saved values.
 
-- **Local chains only.** It refuses, with `not_a_local_chain` and before it reads the key file or opens a
-  connection, a settings file whose chain number is not a local one or whose endpoints are not on this machine.
-  Nothing here is readiness to send a transaction anywhere else.
+- **The local chain, or chain 998 through its checked configuration.** It refuses, with `not_a_local_chain` and
+  before it reads the key file or opens a connection, a settings file that names neither the local chain with
+  endpoints on this machine nor chain 998 with every fact of the shipped `perp_services/chains/hyperevm-testnet.json`
+  (only the endpoints are the user's: an anvil fork of 998 on loopback, or HTTPS). See
+  `perp_services/sending_chains.py`. Admission is no authorization to spend anything.
 - **Keys.** The recipient is an address; the program has no option that takes a key of the recipient and refuses a
   sending key whose address is the recipient's. `--sending-key-file` holds the key of the separate address that
   pays for the transactions. It is read once, never printed, and on a local chain it is a throwaway key. The
@@ -237,9 +240,9 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   not known until the chain shows it.
 - **The proof and the collection** are the sending key's own transactions, as in `mine_epoch.py`. Carrying proofs
   is the open relayer of ticket 187.
-- **Local chains only**, and an aggregator is spoken to only on this machine: the call goes to the loopback
-  address its URL names, through no proxy from the environment (`http_proxy` and the like are not used), and a
-  redirect is not followed.
+- **The chains of `mine_epoch.py`**, and an aggregator is spoken to on this machine, or over HTTPS on chain 998:
+  the call goes to the address its URL names, through no proxy from the environment (`http_proxy` and the like are
+  not used), and a redirect is not followed.
 
 The reference aggregator's calls, its policy file and its rules are at the head of `perp_services/aggregator.py`.
 In short: it takes a commitment for the epoch whose work window is open and answers at once; it posts on a
@@ -338,8 +341,9 @@ by the next start; the mine skips the second one (`already_verified`), at the co
 
 ### Not a local chain
 
-Without more, the worker sends transactions only on a local chain on this machine: a settings file of any other
-chain number, or with an endpoint off this machine, is refused (`not_a_local_chain`) before the key file is read.
+Without more, the worker sends transactions only on the local chain on this machine or on chain 998 through its
+checked configuration (as `mine_epoch.py`): a settings file of any other chain number, or with an endpoint off this
+machine, is refused (`not_a_local_chain`) before the key file is read.
 `--non-local-chain-id <chain number>` is the explicit opt-in: it must give the chain number of the settings file
 again, and any other number is refused the same way. The opt-in changes nothing else; every check above holds.
 Running on a public chain needs a mine deployed with a modulus whose factors nobody knows, the deployment's own

@@ -625,9 +625,10 @@ class VersionTests(LocalChainCase):
 
 
 class LocalOnlyTests(unittest.TestCase):
-    def test_a_settings_file_of_a_public_chain_is_refused_before_the_key_file_is_read(self):
+    def test_a_settings_file_of_a_chain_with_no_checked_configuration_is_refused_before_the_key_file_is_read(self):
+        # Chain 998 has a checked configuration (tests/test_perp_sending_chains.py); 99801 has none.
         done = subprocess.run(
-            [sys.executable, '-B', str(PROGRAM), '--settings', str(ROOT / 'perp_services/chains/hyperevm-testnet.json'),
+            [sys.executable, '-B', str(PROGRAM), '--settings', str(ROOT / 'perp_services/chains/elysium-testnet.json'),
              '--mine', ZERO_ADDRESS, '--recipient', ZERO_ADDRESS, '--sending-key-file', '/nonexistent/key',
              '--dir', '/nonexistent/values'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 2, done.stdout + done.stderr)
