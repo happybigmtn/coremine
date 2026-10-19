@@ -1,0 +1,252 @@
+// The Rust integration test (native_client.rs, "worker" mode) owns the SVM, clock
+// and synthetic payer. This fixture serves that bank over local HTTP JSON-RPC so the
+// actual worker command runs as a separate process with two RPC URLs, then plays the
+// cluster's clock: it produces the starting block and moves time to each deadline.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { spawn } from "node:child_process";
+import { createInterface } from "node:readline";
+import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { type AddressInfo } from "node:net";
+import {
+  address,
+  createKeyPairSignerFromBytes,
+  createSolanaRpcFromTransport,
+  createTransactionMessage,
+  appendTransactionMessageInstructions,
+  getAddressEncoder,
+  getBase58Decoder,
+  getBase64EncodedWireTransaction,
+  getProgramDerivedAddress,
+  getU64Encoder,
+  setTransactionMessageFeePayerSigner,
+  setTransactionMessageLifetimeUsingBlockhash,
+  signTransactionMessageWithSigners,
+  type Address,
+  type RpcTransport,
+} from "@solana/kit";
+import { Program } from "@anchor-lang/core";
+import { fetchMint, fetchToken } from "@solana-program/token";
+import idl from "../idl/coremine.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
+import { prepareNativeDeployment } from "../client/deployment.js";
+import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
+
+const [phase, directory, tokenArgument] = process.argv.slice(2) as [string, string, string];
+const tokenProgram = address(tokenArgument);
+const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+
+type RpcResponse = { result?: unknown; error?: unknown };
+const pending = new Map<string, (value: RpcResponse) => void>();
+let nextId = 1;
+const input = createInterface({ input: process.stdin });
+input.on("line", (line) => {
+  const response = JSON.parse(line) as RpcResponse & { id: string };
+  pending.get(String(response.id))?.(response);
+});
+/** One request to the Rust-owned bank; returns its result or error unchanged. */
+function bank(method: string, params: Array<unknown> = []): Promise<RpcResponse> {
+  const id = String(nextId++);
+  return new Promise((resolve) => {
+    pending.set(id, (response) => { pending.delete(id); resolve(response); });
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, method, params },
+      (_, value: unknown) => typeof value === "bigint" ? Number(value) : value) + "\n");
+  });
+}
+async function control(method: string, params: Array<unknown> = []): Promise<unknown> {
+  const response = await bank(method, params);
+  if (!("result" in response)) throw new Error(`Test bank refused ${method}`);
+  return response.result;
+}
+const transport: RpcTransport = async <T>({ payload }: Parameters<RpcTransport>[0]): Promise<T> => {
+  const request = payload as { id: string; method: string; params: Array<unknown> };
+  return { jsonrpc: "2.0", id: request.id, ...await bank(request.method, request.params) } as T;
+};
+const rpc = createSolanaRpcFromTransport(transport);
+const program = new Program<Solana>(idl, { rpc });
+
+const wallet = await control("testWallet") as { bytes: Array<number> };
+const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
+const genesis = getBase58Decoder().decode(new Uint8Array(32).fill(7));
+// Short windows so the cluster clock (started 120s behind this machine's) passes the
+// commitment deadline in real time too: the native miner waits for its own clock.
+const prepared = await prepareNativeDeployment({ ...exampleProfile, founder: signer.address, tokenProgram, genesis,
+  workWindow: "10", proofWindow: "100", windowBudget: { sequentialWorkSeconds: "1", seedFinalitySeconds: "1",
+    commitInclusionSeconds: "1", boundaryFinalitySeconds: "1", proofGenerationSeconds: "1", finalizedStepSeconds: "1",
+    retrySeconds: "0", admissionInclusionSeconds: "1" } });
+const epochAddress = async (number: bigint) => (await getProgramDerivedAddress({ programAddress: PROGRAM,
+  seeds: [new TextEncoder().encode("native-epoch"), getAddressEncoder().encode(prepared.currency),
+    getU64Encoder().encode(number)] }))[0];
+const worker = join(directory, "worker");
+const stateRoot = join(worker, "state");
+
+type TrustedProgram = { program: string; owner: string; artifactSha256: string; codeBase64: string;
+  accountBase64: string; programData?: { address: string; accountBase64: string; upgradeAuthority: null } };
+/** Executable pins from the host-provisioned artifact inputs, never from the RPC being admitted. */
+async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"]> {
+  const path = join(directory, "trusted-deployment-inputs.json");
+  const stat = await lstat(path);
+  assert.ok(stat.isFile() && (stat.mode & 0o077) === 0);
+  const inputs = JSON.parse(await readFile(path, "utf8")) as { payer: string; genesis: string;
+    programs: Record<"mining" | "gate" | "token" | "associated", TrustedProgram> };
+  assert.equal(inputs.payer, signer.address); assert.equal(inputs.genesis, genesis);
+  const sha = (base64: string) => `0x${createHash("sha256").update(Buffer.from(base64, "base64")).digest("hex")}`;
+  const pin = (role: keyof typeof inputs.programs, expected: Address): NativeExecutablePinV1 => {
+    const item = inputs.programs[role];
+    assert.equal(item.program, expected);
+    assert.equal(sha(item.codeBase64), `0x${item.artifactSha256}`, "installed code matches its pinned artifact");
+    return { owner: address(item.owner), accountSha256: sha(item.accountBase64), codeSha256: `0x${item.artifactSha256}`,
+      ...(item.programData ? { programData: { address: address(item.programData.address),
+        accountSha256: sha(item.programData.accountBase64), upgradeAuthority: null } } : {}) };
+  };
+  return { mining: pin("mining", PROGRAM), gate: pin("gate", TOKEN_GATE), token: pin("token", tokenProgram),
+    associated: pin("associated", ASSOCIATED) };
+}
+
+if (phase === "worker-setup") {
+  // The founder signs the offline-prepared v3 deployment; the worker never deploys.
+  const { value: lifetime } = await rpc.getLatestBlockhash().send();
+  const transaction = await signTransactionMessageWithSigners(appendTransactionMessageInstructions([{
+    programAddress: prepared.instruction.programAddress, accounts: prepared.instruction.accounts,
+    data: new Uint8Array(Buffer.from(prepared.instruction.dataBase64, "base64")) }],
+  setTransactionMessageLifetimeUsingBlockhash(lifetime, setTransactionMessageFeePayerSigner(signer,
+    createTransactionMessage({ version: 0 })))));
+  await rpc.sendTransaction(getBase64EncodedWireTransaction(transaction), { encoding: "base64" }).send();
+  assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch, 0n);
+  await writeFile(join(directory, "addresses.json"), JSON.stringify({ currency: prepared.currency,
+    epoch: await epochAddress(1n), mint: prepared.mint }), { mode: 0o600 });
+  await mkdir(worker, { mode: 0o700 });
+  await writeFile(join(worker, "id.json"), JSON.stringify(wallet.bytes), { mode: 0o600 });
+  await writeFile(join(worker, "deployment.json"),
+    JSON.stringify({ ...prepared.admission, programs: await trustedPrograms() }), { mode: 0o600 });
+  await control("testResult", [{ phase, result: { currency: prepared.currency } }]);
+  input.close(); process.exit(0);
+}
+assert.equal(phase, "worker-run");
+
+// Local HTTP JSON-RPC over the owned bank. Test controls are not reachable from it.
+let sends = 0, simulations = 0;
+const server = createServer((request: IncomingMessage, response: ServerResponse) => {
+  const chunks: Array<Buffer> = [];
+  request.on("data", (chunk: Buffer) => chunks.push(chunk));
+  request.on("end", () => void (async () => {
+    const call = JSON.parse(Buffer.concat(chunks).toString("utf8")) as { id: unknown; method: string; params?: Array<unknown> };
+    let answer: RpcResponse;
+    if (call.method.startsWith("test")) answer = { error: { code: -32601, message: "Method not found" } };
+    else if (request.url === "/other-chain" && call.method === "getGenesisHash")
+      answer = { result: getBase58Decoder().decode(new Uint8Array(32).fill(8)) };
+    else {
+      if (call.method === "sendTransaction") sends += 1;
+      if (call.method === "simulateTransaction") simulations += 1;
+      answer = await bank(call.method, call.params ?? []);
+    }
+    response.writeHead(200, { "content-type": "application/json" });
+    response.end(JSON.stringify({ jsonrpc: "2.0", id: call.id, ...answer }));
+  })());
+});
+await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+const { port } = server.address() as AddressInfo;
+const url = (path: string) => `http://127.0.0.1:${port}/${path}`;
+
+async function configure(name: string, change: { config?: Record<string, unknown>; budget?: Record<string, string>;
+  manifest?: (manifest: NativeDeploymentAdmissionV1) => void } = {}) {
+  const manifest = JSON.parse(await readFile(join(worker, "deployment.json"), "utf8")) as NativeDeploymentAdmissionV1;
+  change.manifest?.(manifest);
+  await writeFile(join(worker, `${name}-deployment.json`), JSON.stringify(manifest), { mode: 0o600 });
+  const config = { version: 1, rpcUrls: [url("a"), url("b")], keypairPath: "id.json", currency: prepared.currency,
+    recipient: signer.address, deploymentManifest: `${name}-deployment.json`,
+    budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "1000000",
+      maximumPriorityMicroLamports: "0", ...change.budget },
+    minerExecutable: join(process.cwd(), "../perp_miner/build/perp-miner"), stateRoot: `${name}-state`,
+    pollIntervalMs: "20", ...change.config };
+  const path = join(worker, `${name}.json`);
+  await writeFile(path, JSON.stringify(config), { mode: 0o600 });
+  return path;
+}
+function run(config: string): { done: Promise<{ code: number | null; stdout: string }>; running: () => boolean } {
+  const child = spawn(process.execPath, ["--import", "tsx", "client/worker.ts", "start", "--config", config],
+    { stdio: ["ignore", "pipe", "inherit"] });
+  let stdout = "", exited = false;
+  child.stdout.on("data", (chunk: Buffer) => { stdout += chunk.toString("utf8"); });
+  return { running: () => !exited, done: new Promise((resolve) => child.on("close", (code) => {
+    exited = true; resolve({ code, stdout });
+  })) };
+}
+const document = (stdout: string) => {
+  assert.equal(stdout.trim().split("\n").length, 1, `one JSON document: ${stdout}`);
+  return JSON.parse(stdout) as Record<string, unknown>;
+};
+
+// Each preflight failure refuses before any transaction, with a distinct reason.
+const refusals: Array<[string, Parameters<typeof configure>[1]]> = [
+  ["rpc_genesis_disagrees", { config: { rpcUrls: [url("a"), url("other-chain")] } }],
+  ["genesis_mismatch", { manifest: (manifest) => { manifest.genesis = address("11111111111111111111111111111111"); } }],
+  ["deployment_not_admitted", { manifest: (manifest) => { manifest.programs.mining.codeSha256 = `0x${"00".repeat(32)}`; } }],
+  ["fee_cap_exceeded", { budget: { maximumFeeLamports: "4999" } }],
+  ["insufficient_funds", { budget: { reserveLamports: "10000000000" } }],
+];
+for (const [reason, change] of refusals) {
+  const before = { sends, simulations };
+  const result = await run(await configure(reason, change)).done;
+  const output = document(result.stdout);
+  assert.equal(result.code, 2, result.stdout);
+  assert.equal(output.status, "refused"); assert.equal(output.reason, reason, result.stdout);
+  assert.deepEqual({ sends, simulations }, before, `${reason} refuses before any transaction`);
+  await assert.rejects(lstat(join(worker, `${reason}-state`)), { code: "ENOENT" });
+  console.error(JSON.stringify({ worker_refusal: { reason, tokenProgram } }));
+}
+assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.latestEpoch, 0n);
+
+// Cold start to a collected epoch. The fixture only moves the cluster clock, from chain state
+// and the worker's finalized commitment record, as block production and time would.
+const balanceBefore = (await rpc.getBalance(signer.address).send()).value;
+const mining = run(await configure("mining"));
+const journal = join(worker, "mining-state", "journeys", "0001", "mining", "journey.json");
+const moved = { startingBlock: false, commitDeadline: false, proofDeadline: false };
+while (mining.running()) {
+  const currency = (await program.account.nativeCurrency.fetch(prepared.currency)).data;
+  if (currency.latestEpoch >= 1n) {
+    const epoch = (await program.account.nativeEpoch.fetch(await epochAddress(1n))).data;
+    const seeded = new Uint8Array(epoch.seed).some(Boolean);
+    if (!seeded && !moved.startingBlock) { await control("testEpochHashes", ["available"]); moved.startingBlock = true; }
+    const committed = seeded && await readFile(journal, "utf8").then((text) =>
+      (JSON.parse(text) as { completedActions: Array<string> }).completedActions.includes("commit"), () => false);
+    if (committed && !moved.commitDeadline) { await control("testWarp", [epoch.commitDeadline]); moved.commitDeadline = true; }
+    if (epoch.count >= 1n && !moved.proofDeadline) { await control("testWarp", [epoch.proofDeadline]); moved.proofDeadline = true; }
+  }
+  await Promise.race([mining.done, new Promise((resolve) => setTimeout(resolve, 25))]);
+}
+const result = await mining.done;
+const output = document(result.stdout);
+assert.equal(result.code, 0, result.stdout);
+assert.equal(output.status, "collected"); assert.equal(output.state, "closed");
+assert.equal(output.epochNumber, "1"); assert.equal(output.epoch, await epochAddress(1n));
+assert.equal(output.currency, prepared.currency); assert.equal(output.recipient, signer.address);
+assert.deepEqual(moved, { startingBlock: true, commitDeadline: true, proofDeadline: true });
+
+// The first era's whole epoch budget (example profile) is minted to the recipient.
+const reward = BigInt(exampleProfile.epochBudget);
+const epoch = (await program.account.nativeEpoch.fetch(await epochAddress(1n))).data;
+assert.equal(epoch.count, 1n); assert.equal(epoch.collectedCount, 1n);
+assert.equal((await program.account.nativeCurrency.fetch(prepared.currency)).data.minedTotal, reward);
+assert.equal((await fetchMint(rpc, prepared.mint)).data.supply, reward);
+const destination = (await getProgramDerivedAddress({ programAddress: ASSOCIATED, seeds: [
+  getAddressEncoder().encode(signer.address), getAddressEncoder().encode(tokenProgram),
+  getAddressEncoder().encode(prepared.mint)] }))[0];
+const tokens = (await fetchToken(rpc, destination)).data;
+assert.equal(tokens.amount, reward); assert.equal(tokens.owner, signer.address);
+const completed = (JSON.parse(await readFile(journal, "utf8")) as { completedActions: Array<string> }).completedActions;
+for (const action of ["commit", "begin", "admit", "collect", "close-direct-v1"])
+  assert.equal(completed.filter((item) => item === action).length, 1, action);
+assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 89);
+const bootstrap = JSON.parse(await readFile(join(worker, "mining-state", "journeys", "0001", "bootstrap",
+  "epoch-bootstrap-v1.json"), "utf8")) as { completedActions: Array<string> };
+assert.deepEqual(bootstrap.completedActions, ["epoch-start:1", "epoch-seed:1"]);
+assert.ok((await rpc.getBalance(signer.address).send()).value < balanceBefore);
+server.close();
+await control("testResult", [{ phase, result: output }]);
+input.close();
+process.exit(0);

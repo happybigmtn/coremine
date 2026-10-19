@@ -394,6 +394,16 @@ fn finite_cold_mining_extensions_recovery() {
 fn epoch_boundary_prefix_failure_retries_classic() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-boundary");
 }
+// One worker command takes a fresh state root from cold start to a collected epoch
+// over real-time HTTP JSON-RPC bridged to this owned bank; preflight refusals sign nothing.
+#[test]
+fn native_worker_classic_one_epoch_from_cold_start() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "worker");
+}
+#[test]
+fn native_worker_extensions_one_epoch_from_cold_start() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -404,6 +414,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let admission = cleanup == "admission" || cleanup == "prepared-admission";
     let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
     let bootstrap = cleanup == "epoch-bootstrap" || replacement;
+    // The worker command starts from a cold, admitted deployment and drives its own epoch.
+    let worker = cleanup == "worker";
+    let installed = admission || worker;
+    let epochs = bootstrap || cold || worker;
+    let script = if worker { "tests/native_worker_svm.ts" } else { "tests/native_client_svm.ts" };
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
     if !bootstrap && !admission { MINER_BUILD.call_once(|| {
         assert!(Command::new("make")
@@ -415,7 +430,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }); }
     let mut svm = LiteSVM::new();
     let installation_clock: Clock = svm.get_sysvar();
-    if admission {
+    if installed {
         assert_eq!(anchor_v2_testing::litesvm::MAINNET_DEFAULT_SLOT,ADMISSION_INSTALLATION_SLOT,
             "pinned cached default installation policy");
         assert_eq!(installation_clock.slot,ADMISSION_INSTALLATION_SLOT,"pinned default installation slot");
@@ -441,7 +456,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         .unwrap();
     }
     let mut clock: Clock = svm.get_sysvar();
-    clock.slot = if admission { ADMISSION_INSTALLATION_SLOT } else { 100 };
+    clock.slot = if installed { ADMISSION_INSTALLATION_SLOT } else { 100 };
     clock.unix_timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
@@ -456,7 +471,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     std::fs::create_dir(&directory).unwrap();
     use std::os::unix::fs::PermissionsExt;
     std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700)).unwrap();
-    if admission {
+    if installed {
         use std::os::unix::fs::OpenOptionsExt;
         let trusted = native_admission_inputs(&svm,payer.pubkey(),token_program);
         let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600)
@@ -475,7 +490,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
     let mut epoch_start_hash = None;
-    let phases: &[&str] = if admission {
+    let phases: &[&str] = if worker {
+        &["worker-setup", "worker-run"]
+    } else if admission {
         &["admission-setup","admission-controls"]
     } else if cold {
         &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
@@ -542,7 +559,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     };
     for &phase in phases {
         let mut child = Command::new("node")
-            .args(["--import", "tsx", "tests/native_client_svm.ts", phase])
+            .args(["--import", "tsx", script, phase])
             .arg(&directory)
             .arg(token_program.to_string())
             .arg(if pda {
@@ -651,7 +668,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     json!(true)
                 }
                 "testEpochHashes" => {
-                    assert!(bootstrap || cold);
+                    assert!(epochs);
                     let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
                     let epoch = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
                     let account = svm.get_account(&epoch).unwrap();
@@ -687,7 +704,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     json!({"absoluteSlot":clock.slot,"blockHeight":clock.slot,"epoch":0,"slotIndex":clock.slot,"slotsInEpoch":432000,"transactionCount":committed})
                 }
                 "getLatestBlockhash" => {
-                    json!({"context":{"slot":clock.slot},"value":{"blockhash":svm.latest_blockhash().to_string(),"lastValidBlockHeight":10000}})
+                    json!({"context":{"slot":clock.slot},"value":{"blockhash":svm.latest_blockhash().to_string(),"lastValidBlockHeight":if worker {clock.slot+10_000} else {10_000}}})
                 }
                 "getFeeForMessage" | "getBalance" | "getMinimumBalanceForRentExemption" => {
                     // Match the actual finalized fork selected by account reads.
@@ -748,7 +765,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     };
                     let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
                     let bank_clock: Clock = bank.get_sysvar();
-                    if (bootstrap || cold) && params[1].get("minContextSlot").and_then(Value::as_u64)
+                    if epochs && params[1].get("minContextSlot").and_then(Value::as_u64)
                         .is_some_and(|minimum| bank_clock.slot < minimum) {
                         error = Some(json!({"code":-32016,"message":"Minimum context slot has not been reached",
                             "data":{"contextSlot":bank_clock.slot}}));
@@ -826,9 +843,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                             })
                             .collect();
                         let data = tx.message.instructions().last().unwrap().data.as_slice();
-                        let stage = if (bootstrap || cold) && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR) {
+                        let stage = if epochs && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR) {
                             "epoch-start"
-                        } else if (bootstrap || cold) && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR) {
+                        } else if epochs && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR) {
                             "epoch-seed"
                         } else if data
                             .starts_with(solana::instruction::AdmitNativeTip::DISCRIMINATOR)
@@ -868,13 +885,13 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                         if stage == "collect_native_tip" {
                             before_collection = Some(svm.clone());
                         }
-                        let started_epoch = if (bootstrap || cold) && stage == "epoch-start" {
+                        let started_epoch = if epochs && stage == "epoch-start" {
                             Some(tx.message.static_account_keys()[usize::from(tx.message.instructions().last().unwrap().accounts[2])])
                         } else { None };
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
-                                if (bootstrap || cold) && stage == "epoch-start" {
+                                if epochs && stage == "epoch-start" {
                                     epoch_start_hash = Some(svm.latest_blockhash());
                                 }
                                 let after_payer =
@@ -887,7 +904,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                 }).collect();
                                 assert_eq!(i128::from(before_payer)-i128::from(after_payer),i128::from(meta.fee)+other_delta,
                                     "actual payer debit equals fee plus net rent held by other writable accounts");
-                                if (bootstrap || cold) && stage == "epoch-start" {
+                                if epochs && stage == "epoch-start" {
                                     let epoch_address = started_epoch.unwrap();
                                     assert!(before_other.iter().any(|(address,lamports)| *address == epoch_address && *lamports == 0));
                                     let account = svm.get_account(&epoch_address).unwrap();
@@ -900,7 +917,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                         "rent_lamports":actual_rent,"fee_lamports":meta.fee,
                                         "payer_before":before_payer,"payer_after":after_payer}}));
                                 }
-                                if (bootstrap || cold) && stage == "epoch-seed" {
+                                if epochs && stage == "epoch-seed" {
                                     assert_eq!(other_delta,0);
                                     let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
                                     let epoch_address = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
@@ -970,13 +987,22 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         } else {
             assert!(status.success(), "client phase {phase} failed");
         }
-        if (bootstrap || cold) && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
+        if epochs && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
             before_collection = Some(svm.clone());
         }
     }
     if admission {
         assert_eq!(lost,0); assert_eq!(committed,1,"only genuine currency creation; no epoch/miner/proof transaction");
         std::fs::remove_dir_all(&directory).unwrap(); return;
+    }
+    if worker {
+        assert_eq!(lost, 0);
+        assert!(held.is_none());
+        // Currency creation, then the worker's start, seed, commitment, 96 proof-phase
+        // submissions, collection and one atomic cleanup; refused preflights add none.
+        assert_eq!(committed, 102, "the worker commits exactly one cold epoch journey");
+        std::fs::remove_dir_all(&directory).unwrap();
+        return;
     }
     if bootstrap {
         assert_eq!(lost, if cleanup == "epoch-deadline" {4} else if replacement {3} else {2}, "actual finite caller operations committed before killed lost responses");

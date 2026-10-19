@@ -1,0 +1,136 @@
+// The Solana mining worker's command interface: one JSON document on stdout.
+// These controls need no chain; the simulator journey is in native_worker_svm.ts.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { mkdtemp, writeFile, readFile, rm, chmod, lstat, mkdir, rename, symlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { generateKeyPair } from "@solana/kit";
+
+const solana = dirname(dirname(fileURLToPath(import.meta.url)));
+
+async function worker(...argv: Array<string>): Promise<{ code: number; output: Record<string, unknown> }> {
+  return new Promise((resolve, reject) => {
+    execFile(process.execPath, ["--import", "tsx", "client/worker.ts", ...argv], { cwd: solana },
+      (error, stdout) => {
+        if (error && typeof error.code !== "number") return reject(error);
+        try {
+          resolve({ code: error ? Number(error.code) : 0, output: JSON.parse(stdout) as Record<string, unknown> });
+        } catch (thrown) { reject(new Error(`stdout is not one JSON document: ${stdout}`, { cause: thrown })); }
+      });
+  });
+}
+
+test("worker refuses unsupported arguments with one JSON document", async () => {
+  for (const argv of [[], ["mine"], ["start"], ["start", "--config"], ["start", "--config", "a", "--config", "b"],
+    ["start", "--config", "a", "extra"], ["start", "--config", "a", "--rpc", "b"]]) {
+    const { code, output } = await worker(...argv);
+    assert.equal(code, 2);
+    assert.equal(output.status, "refused");
+    assert.equal(output.reason, "invalid_arguments");
+  }
+});
+
+const ADDRESS = "11111111111111111111111111111112";
+async function privateDirectory(): Promise<string> {
+  const directory = await mkdtemp(join(tmpdir(), "coremine-worker-"));
+  await chmod(directory, 0o700);
+  return directory;
+}
+/** A complete config whose local inputs are valid; RPC URLs point at a closed port. */
+async function configured(directory: string, change: (config: Record<string, unknown>) => void = () => {}) {
+  const key = await generateKeyPair(true);
+  const pkcs8 = new Uint8Array(await crypto.subtle.exportKey("pkcs8", key.privateKey));
+  const publicKey = new Uint8Array(await crypto.subtle.exportKey("raw", key.publicKey));
+  await writeFile(join(directory, "id.json"), JSON.stringify([...pkcs8.slice(-32), ...publicKey]), { mode: 0o600 });
+  const pin = { owner: "BPFLoaderUpgradeab1e11111111111111111111111", accountSha256: `0x${"11".repeat(32)}`,
+    codeSha256: `0x${"22".repeat(32)}`, programData: { address: ADDRESS, accountSha256: `0x${"33".repeat(32)}`, upgradeAuthority: null } };
+  await writeFile(join(directory, "deployment.json"), JSON.stringify({ version: 1, genesis: ADDRESS, currency: ADDRESS,
+    mint: ADDRESS, tokenProgram: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", decimals: 6,
+    immutableCurrencySha256: `0x${"44".repeat(32)}`, programs: { mining: pin, gate: pin, token: pin, associated: pin } }), { mode: 0o600 });
+  await writeFile(join(directory, "miner"), "#!/bin/sh\nexit 1\n", { mode: 0o700 });
+  await chmod(join(directory, "id.json"), 0o600);
+  await chmod(join(directory, "miner"), 0o700);
+  const config: Record<string, unknown> = {
+    version: 1, rpcUrls: ["http://127.0.0.1:1/a", "http://127.0.0.1:1/b"], keypairPath: "id.json",
+    currency: ADDRESS, recipient: ADDRESS, deploymentManifest: "deployment.json",
+    budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "1000000",
+      maximumPriorityMicroLamports: "0" },
+    minerExecutable: "miner", stateRoot: "state",
+  };
+  change(config);
+  const path = join(directory, "worker.json");
+  await writeFile(path, JSON.stringify(config), { mode: 0o600 });
+  return path;
+}
+
+test("worker refuses a malformed config before reading keys or RPC", async () => {
+  const directory = await privateDirectory();
+  try {
+    const cases: Array<(config: Record<string, unknown>) => void> = [
+      (config) => { config.version = 2; },
+      (config) => { config.extra = true; },
+      (config) => { delete config.recipient; },
+      (config) => { config.rpcUrls = ["http://127.0.0.1:1/a"]; },
+      (config) => { config.rpcUrls = ["http://127.0.0.1:1/a", "http://127.0.0.1:1/a"]; },
+      (config) => { config.rpcUrls = ["ftp://127.0.0.1/a", "http://127.0.0.1:1/b"]; },
+      (config) => { config.currency = "not-an-address"; },
+      (config) => { config.budget = { maximumFeeLamports: "0", maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
+      (config) => { config.budget = { maximumFeeLamports: "01", maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
+      (config) => { config.budget = { maximumFeeLamports: 1, maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
+      (config) => { config.budget = { maximumFeeLamports: "18446744073709551616", maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
+    ];
+    for (const change of cases) {
+      const { code, output } = await worker("start", "--config", await configured(directory, change));
+      assert.equal(code, 2);
+      assert.equal(output.reason, "invalid_config", JSON.stringify(output));
+    }
+    const missing = await worker("start", "--config", join(directory, "absent.json"));
+    assert.equal(missing.output.reason, "invalid_config");
+    await writeFile(join(directory, "broken.json"), "{", { mode: 0o600 });
+    assert.equal((await worker("start", "--config", join(directory, "broken.json"))).output.reason, "invalid_config");
+    await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("worker refuses unsafe local inputs with distinct reasons before any RPC", async () => {
+  const directory = await privateDirectory();
+  const reason = async (prepare: (path: string) => Promise<void>) => {
+    const path = await configured(directory);
+    await prepare(path);
+    const { code, output } = await worker("start", "--config", path);
+    assert.equal(code, 2, JSON.stringify(output));
+    assert.equal(output.status, "refused");
+    return output.reason;
+  };
+  try {
+    assert.equal(await reason(async () => { await chmod(join(directory, "id.json"), 0o644); }), "keypair_permissions");
+    assert.equal(await reason(async () => {
+      await rename(join(directory, "id.json"), join(directory, "real-id.json"));
+      await symlink(join(directory, "real-id.json"), join(directory, "id.json"));
+    }), "keypair_permissions");
+    await rm(join(directory, "real-id.json"));
+    assert.equal(await reason(async () => { await rm(join(directory, "id.json")); }), "invalid_keypair");
+    assert.equal(await reason(async () => {
+      await writeFile(join(directory, "id.json"), JSON.stringify(new Array(63).fill(1)), { mode: 0o600 });
+    }), "invalid_keypair");
+    assert.equal(await reason(async () => {
+      const bytes = JSON.parse(await readFile(join(directory, "id.json"), "utf8")) as Array<number>;
+      bytes[40] ^= 1;
+      await writeFile(join(directory, "id.json"), JSON.stringify(bytes), { mode: 0o600 });
+    }), "signer_not_possessed");
+    assert.equal(await reason(async () => { await chmod(join(directory, "miner"), 0o600); }), "miner_unavailable");
+    assert.equal(await reason(async () => { await mkdir(join(directory, "state"), { mode: 0o755 }); await chmod(join(directory, "state"), 0o755); }),
+      "state_root_unsafe");
+    await rm(join(directory, "state"), { recursive: true });
+    assert.equal(await reason(async () => { await symlink(directory, join(directory, "state")); }), "state_root_unsafe");
+    await rm(join(directory, "state"));
+    assert.equal(await reason(async () => { await writeFile(join(directory, "deployment.json"), "{", { mode: 0o600 }); }),
+      "invalid_deployment_manifest");
+    // Every local input is valid: the first RPC call fails on the closed port.
+    assert.equal(await reason(async () => {}), "rpc_unavailable");
+    await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

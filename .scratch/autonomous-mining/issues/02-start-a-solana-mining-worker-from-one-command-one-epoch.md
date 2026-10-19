@@ -8,6 +8,6 @@
 
 **Size:** M
 
-- [ ] On the simulator, the command takes a fresh state root from cold start to a collected epoch
-- [ ] Each preflight failure refuses before any transaction with a distinct JSON reason
-- [ ] Status is printed as one JSON document
+- [x] On the simulator, the command takes a fresh state root from cold start to a collected epoch
+- [x] Each preflight failure refuses before any transaction with a distinct JSON reason
+- [x] Status is printed as one JSON document
