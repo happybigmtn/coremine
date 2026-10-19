@@ -1,0 +1,17 @@
+{
+  "base": "d8b5c58ea856a3369bc28555f9b9113b92dd3cae",
+  "source": "2f6f530d173f974e989574b014cd4d4c45f15fc6",
+  "old_native_journey_class_AST_equal": true,
+  "only_implementation_path": "tests/test_coremine_native.py",
+  "runtime_status": "ALL UNRUN",
+  "source_only_target_invocations": 0,
+  "baseline_helper_source_sha256": "575301ede6ea28b174f3f6c1a33d9406f9d6e583399df6d283e92d7f0f49bdf9",
+  "current_helper_source_sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7",
+  "outside_helper_bytes_equal": true,
+  "syntax_inspection": "stdlib AST read only, no module import/test/build/target execution",
+  "production_diff": {
+    "path": "evidence/evm/matched-cost-source/production-compatibility.diff",
+    "bytes": 2176,
+    "sha256": "5047a3928c31d8bda60844728bec819f636f8240bdf4c77735581510f792b438"
+  }
+}
