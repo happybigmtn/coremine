@@ -5,15 +5,15 @@ import {CoreConfiguration} from "./CoreConfiguration.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
-import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
+import {ChainLayer} from "chain-layer/ChainLayer.sol";
 
 /// @notice A configured 18-decimal mining token with no transfer fee, no rebase and no callback
 /// (specification annex `token-and-mining.md`, sections 1.1 to 1.4).
 ///
-/// PRRP is created in two ways only, each with its own lifetime counter that destroying PRRP
+/// Coins are created in two ways only, each with its own lifetime counter that destroying coins
 /// never lowers, so total supply is always `minedTotal + airdroppedTotal` less what was destroyed.
 ///
-/// One address, given to the constructor, can create mined PRRP: the mining contract. No function
+/// One address, given to the constructor, can create mined coins: the mining contract. No function
 /// changes it, and the token has no owner, role, pause or blocklist. Everything it creates is
 /// counted in `minedTotal`.
 ///
@@ -33,11 +33,11 @@ import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
 /// the whole windows elapsed, and a creation is refused unless `minedTotal` stays within it.
 ///
 /// A holder can approve a spender by signature (EIP-2612 `permit`), so that an approval needs no
-/// transaction from the holder, and can destroy its own PRRP.
+/// transaction from the holder, and can destroy its own coins.
 ///
 /// Balances, allowances, signature recovery and the signing domain come from OpenZeppelin
 /// Contracts v5.7.0 (MIT licence; the notice is kept with the library's sources).
-contract CoreToken is ERC20, EIP712, PrrpChainLayer {
+contract CoreToken is ERC20, EIP712, ChainLayer {
     struct Metadata { string name; string symbol; uint256 airdropCeiling; }
 
     /// @notice The fingerprint of the schedule the release's chain layer approves for a public
@@ -57,7 +57,7 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
     /// @notice The most sibling hashes the path of an airdrop claim may have.
     uint256 public constant AIRDROP_LONGEST_PATH = 32;
 
-    /// @notice The only address that can create mined PRRP.
+    /// @notice The only address that can create mined coins.
     address public immutable creator;
     /// @notice `B`: the budget of each work window of the first era, in base units.
     uint256 public immutable epochBudget;
@@ -68,12 +68,12 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
     /// @notice `t0`: the earliest time at which mining may start.
     uint256 public immutable earliestStart;
 
-    /// @notice Everything the creator has ever created. Destroying PRRP does not lower it.
+    /// @notice Everything the creator has ever created. Destroying coins does not lower it.
     uint256 public minedTotal;
 
     /// @notice The Merkle root of the list of airdrop entitlements. No function changes it.
     bytes32 public immutable airdropRoot;
-    /// @notice Everything ever created by airdrop claims. Destroying PRRP does not lower it.
+    /// @notice Everything ever created by airdrop claims. Destroying coins does not lower it.
     uint256 public airdroppedTotal;
     /// @notice Whether the airdrop entitlement of each account has been created.
     mapping(address account => bool) public airdropClaimed;
@@ -138,7 +138,7 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         AIRDROP_CEILING = metadata_.airdropCeiling;
     }
 
-    /// Only the fixed PRRP adapter overrides this for its inherited local fixtures.
+    /// Only a configuration adapter with inherited local fixtures overrides this.
     /// Generic deployments cannot enable the exception through metadata or arguments.
     function _legacyLocalFixtures() internal view virtual returns (bool) { return false; }
 
@@ -148,7 +148,7 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         return keccak256(abi.encode(legacy, name_, symbol_, airdropCeiling_));
     }
 
-    /// @notice The most mined PRRP that may ever have been created by the current time.
+    /// @notice The most mined coins that may ever have been created by the current time.
     function minedCeiling() public view returns (uint256) {
         if (block.timestamp < earliestStart) return 0;
         uint256 windows = (block.timestamp - earliestStart) / workWindow;
@@ -157,7 +157,7 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         return eraLength * _sumOfFirstHalvings(wholeEras) + (windows % eraLength) * (epochBudget >> wholeEras);
     }
 
-    /// @notice Create `amount` of mined PRRP for `to`. Only the creator, only once a whole work
+    /// @notice Create `amount` of mined coins for `to`. Only the creator, only once a whole work
     /// window has passed since `earliestStart`, and only up to the mined ceiling.
     function mint(address to, uint256 amount) external {
         if (msg.sender != creator) revert NotCreator(msg.sender);
@@ -192,12 +192,12 @@ contract CoreToken is ERC20, EIP712, PrrpChainLayer {
         emit AirdropClaimed(account, amount);
     }
 
-    /// @notice Destroy `amount` of the caller's own PRRP. Nobody can destroy another holder's.
+    /// @notice Destroy `amount` of the caller's own coins. Nobody can destroy another holder's.
     function burn(uint256 amount) external {
         _burn(msg.sender, amount);
     }
 
-    /// @notice Set `spender`'s allowance over `owner`'s PRRP to `value`, on `owner`'s signature.
+    /// @notice Set `spender`'s allowance over `owner`'s coins to `value`, on `owner`'s signature.
     /// Anyone may deliver the signature. It is good once, until `deadline`.
     function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s)
         external

@@ -407,8 +407,22 @@ fn native_worker_classic_two_epochs_with_kill_and_resume() {
 fn native_worker_extensions_two_epochs_with_kill_and_resume() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker");
 }
+// The worker run over each named configuration profile (configs/<name>.json), so both named
+// configurations create a currency and mine, kill, resume and collect on the program.
+#[test]
+fn native_worker_named_prrp_profile_two_epochs_with_kill_and_resume() {
+    run_native_client_profile(anchor_spl::token::Token::id(), false, false, false, None, "worker", "prrp-local");
+}
+#[test]
+fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume() {
+    run_native_client_profile(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker", "copper-local");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
+    run_native_client_profile(token_program, paid, detached, pda, aggregate, cleanup, "example-local-profile");
+}
+fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
+    aggregate:Option<&str>, cleanup:&str, profile:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -566,6 +580,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     };
     for &phase in phases {
         let mut child = Command::new("node")
+            .env("COREMINE_SOLANA_PROFILE", profile)
             .args(["--import", "tsx", script, phase])
             .arg(&directory)
             .arg(token_program.to_string())

@@ -1,13 +1,13 @@
 # Chain settings files
 
-One file per chain holds everything about that chain a PRRP client must know
+One file per chain holds everything about that chain a client must know
 (`docs/specs/prrp/deployment-and-gates.md`, section 4.1, item 3). A user may replace any file with
 one of their own; a client is given the path of the file to use.
 
 | File | What it is |
 |---|---|
 | `chain-settings.schema.json` | The published schema (JSON Schema, draft 2020-12). Every settings file names it in `schema` and is checked against it when loaded. |
-| `hyperevm-testnet.json` | The HyperEVM test network. |
+| `hyperevm-testnet.json` | The HyperEVM test network. The PRRP configuration lists it as the checked configuration of chain 998 (`configurations/checked-chains.json`). |
 | `elysium-testnet.json` | The Elysium test network, chain number 99801. Written from the specification and the project's research report; the ticket that wrote it called no Elysium endpoint, and its `provenance` says which values are unmeasured. |
 | `local.json` | A local development chain: one block is settled. |
 

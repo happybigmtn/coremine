@@ -1,7 +1,0 @@
-"""PRRP's named legacy reference configuration; amounts are EVM minor units."""
-BASE_UNITS = 10 ** 18
-FIRST_BUDGET = 1_000_000 * BASE_UNITS // 24
-WINDOW = 3600
-ERA_LENGTH = 3500
-REHEARSAL_ERA_LENGTH = 72
-AIRDROP_CEILING = 15_350_877_192982456140344000

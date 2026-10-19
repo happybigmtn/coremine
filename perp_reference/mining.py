@@ -12,7 +12,6 @@ from functools import cached_property
 
 from Crypto.Hash import keccak as _keccak
 
-from .schedule import FIRST_BUDGET
 
 VALUE_BYTES = 256          # a value modulo N in a hash or a submission
 BASE_BLOCKS = 9            # 9 x 32 bytes = 2,304 bits
@@ -57,10 +56,12 @@ class Mine:
     modulus: int
     squarings: int       # T
     rounds: int          # R
-    first_budget: int = FIRST_BUDGET     # B, in base units: the largest tip a proof may carry
+    # B, in the configured token's base units: the largest tip a proof may carry. A configuration supplies it;
+    # without it a proof may carry no tip.
+    first_budget: int | None = None
 
     def __post_init__(self):
-        if not 0 < self.first_budget < 1 << 88:
+        if self.first_budget is not None and not 0 < self.first_budget < 1 << 88:
             raise ValueError('B is positive and below 2^88')
         if len(self.address) != 20:
             raise ValueError('address is 20 bytes')
@@ -168,7 +169,7 @@ def work_fingerprint(mine: Mine, epoch: int, recipient: bytes, y: int) -> bytes:
 
 
 def commitment_input(w: bytes, tip: int, payee: bytes) -> bytes:
-    """92 bytes: the label, w, the tip in PRRP base units and the payee. No tip is a tip of zero with the zero
+    """92 bytes: the label, w, the tip in the token's base units and the payee. No tip is a tip of zero with the zero
     address; the zero address with a tip above zero means whoever submits the proof."""
     if len(w) != 32 or len(payee) != 20:
         raise ValueError('the work fingerprint is 32 bytes, the payee is 20 bytes')
@@ -457,7 +458,9 @@ def check_proof(mine: Mine, epoch: int, epoch_seed: bytes, records: Records, rec
         raise ValueError('payee is 20 bytes')
     if not 0 <= tip < 1 << 256:
         raise ValueError('a tip is a whole number that fits 32 bytes')
-    if tip > mine.first_budget:
+    if tip and mine.first_budget is None:
+        raise ValueError("a tip is checked against the mine's first budget, which this model was not given")
+    if tip and tip > mine.first_budget:
         raise Refused('tip_above_maximum')
     from .mining_tip import authorized
     if not authorized(mine.chain_id, mine.address, epoch, tip, payee, recipient, submitter, tip_authorization):

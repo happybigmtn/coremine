@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpChainRules, ChainKind} from "../common/PrrpChainRules.sol";
+import {ChainKind} from "../../../../src/chains/common/ChainRules.sol";
+import {PrrpChainRules} from "../common/PrrpChainRules.sol";
 import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 
 /// @notice The chain layer of Elysium's test network: everything a PRRP contract needs to know
 /// about the chain it runs on (specification annex `decentralized-operation.md`, section 10.1).
-/// Chosen at build time by the import path `prrp-chain/` (build profile `elysium`).
+/// Chosen at build time by the import path `chain-layer/` (build profile `elysium`).
 ///
 /// NOTHING HERE WAS SENT TO ELYSIUM. The layer was written from the specification and proven on
 /// a local chain whose contract at `0x64` is a stand-in (`test/standins/ElysiumBuiltIn.sol`); a
@@ -37,7 +38,7 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///
 /// The answers are `virtual` only so that a test can build a contract over answers the test
 /// sets. No contract under `src/` overrides one.
-abstract contract PrrpChainLayer is PrrpChainRules {
+abstract contract ChainLayer is PrrpChainRules {
     uint256 internal constant LOCAL_CHAIN = 31337;
     uint256 internal constant ELYSIUM_TESTNET = 99801;
 

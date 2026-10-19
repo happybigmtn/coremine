@@ -208,7 +208,7 @@ typedef struct {
     mpz_t modulus, half;
     uint64_t spacing, digit_bits, report_every, hint_from;
     const char *directory;
-    mpz_t tip, budget;                                /* PRRP base units; the budget only if it was given */
+    mpz_t tip, budget;                                /* token base units; the budget only if it was given */
     uint8_t payee[20];                            /* unchanged EVM/legacy option */
     uint8_t native_payee[32];
     int native_payee_present;
@@ -308,7 +308,7 @@ static void compute_commitment(const uint8_t w[32], const mpz_t tip, const uint8
 
 /* ------------------------------------------------------------------ the tip
  *
- * Amounts are PRRP base units and are divided once, rounding down. */
+ * Amounts are token base units and are divided once, rounding down. */
 
 /* The largest tip the program offers by default: floor(budget / (2 * max(1000, m))), with m the largest count of
  * verified claims in any of the last 24 final epochs, zero when there are none. */
@@ -422,7 +422,7 @@ static void value_from_mpz(Value out, const mpz_t number);
 /* The arithmetic path of the delay computation. Every path squares in Montgomery form and gives the same numbers.
  *
  * A build from the Makefile has one: GMP's limb routines (mpn_sqr, mpn_addmul_1). The published builds
- * (build_artifacts.py defines PRRP_MONTGOMERY_ASSEMBLY and links OpenSSL's crypto/bn/asm) add OpenSSL's Montgomery
+ * (build_artifacts.py defines COREMINE_MONTGOMERY_ASSEMBLY and links OpenSSL's crypto/bn/asm) add OpenSSL's Montgomery
  * multiplication in assembly and use it: on Intel and AMD processors the routine written for MULX and ADX where
  * the processor has both and the one for the plain multiply instruction where it has not, on ARM the armv8
  * routine. None uses vector instructions, and there is no path for AVX-512 IFMA: a processor that has it runs the
@@ -435,7 +435,7 @@ static const char *const PATH_NAMES[] = {"montgomery_squaring_on_gmp_limb_routin
 static int PATH = -1;
 static int HAS_MULX_AND_ADX = -1, HAS_AVX512_IFMA = -1;        /* -1: not a question for this processor */
 
-#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+#if defined(COREMINE_MONTGOMERY_ASSEMBLY)
 /* rp = ap * bp / 2^(64 num) modulo np, below np for ap and bp below np; rp may be ap or bp. *n0 is -1 / np modulo
  * 2^64. Returns 0 only for a num it does not serve. */
 int bn_mul_mont(mp_limb_t *rp, const mp_limb_t *ap, const mp_limb_t *bp, const mp_limb_t *np, const mp_limb_t *n0,
@@ -459,7 +459,7 @@ static void choose_arithmetic(void) {
     HAS_AVX512_IFMA = b >> 21 & 1;
 #endif
     PATH = PATH_GMP;
-#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+#if defined(COREMINE_MONTGOMERY_ASSEMBLY)
 #if defined(__x86_64__)
     PATH = HAS_MULX_AND_ADX && !(asked && !strcmp(asked, "no_mulx_adx")) ? PATH_ASSEMBLY_MULX_ADX : PATH_ASSEMBLY;
     OPENSSL_ia32cap_P[2] = PATH == PATH_ASSEMBLY_MULX_ADX ? b : 0;
@@ -509,7 +509,7 @@ static void reduce(Value out, mp_limb_t wide[2 * NL]) {
 static void square_many(Value x, uint64_t count) {
     mp_limb_t wide[2 * NL];
     if (count == 0) return;
-#if defined(PRRP_MONTGOMERY_ASSEMBLY)
+#if defined(COREMINE_MONTGOMERY_ASSEMBLY)
     if (PATH != PATH_GMP) {
         static const Value one = {1};
         int served = bn_mul_mont(x, x, RADIX_SQUARED, MODULUS, &MINUS_INVERSE, NL);
@@ -888,7 +888,7 @@ static uint64_t parse_number(const char *name, const char *text) {
     return number;
 }
 
-/* An amount of PRRP base units: a whole number below 2^256 in decimal. */
+/* An amount of token base units: a whole number below 2^256 in decimal. */
 static void parse_amount(const char *name, const char *text, mpz_t out) {
     size_t length = strlen(text);
     int well_formed = length >= 1 && length <= 78;
@@ -1580,15 +1580,15 @@ static int arithmetic_command(void) {
     printf("{\"step\":\"arithmetic\",\"program\":\"perp-miner\",\"version\":\"%s\",\"delay_computation\":\"%s\""
            ",\"paths_in_this_build\":[",
            VERSION, PATH_NAMES[PATH]);
-#if defined(PRRP_MONTGOMERY_ASSEMBLY) && defined(__x86_64__)
+#if defined(COREMINE_MONTGOMERY_ASSEMBLY) && defined(__x86_64__)
     printf("\"%s\",\"%s\",", PATH_NAMES[PATH_ASSEMBLY_MULX_ADX], PATH_NAMES[PATH_ASSEMBLY]);
-#elif defined(PRRP_MONTGOMERY_ASSEMBLY)
+#elif defined(COREMINE_MONTGOMERY_ASSEMBLY)
     printf("\"%s\",", PATH_NAMES[PATH_ASSEMBLY_ARMV8]);
 #endif
     printf("\"%s\"],\"proof\":\"gmp_multiplication_and_division\",\"gmp\":\"%s\",\"openssl\":", PATH_NAMES[PATH_GMP],
            gmp_version);
-#if defined(PRRP_MONTGOMERY_ASSEMBLY)
-    printf("\"%s\"", PRRP_MONTGOMERY_ASSEMBLY);
+#if defined(COREMINE_MONTGOMERY_ASSEMBLY)
+    printf("\"%s\"", COREMINE_MONTGOMERY_ASSEMBLY);
 #else
     printf("null");
 #endif

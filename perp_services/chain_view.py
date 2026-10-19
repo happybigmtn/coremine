@@ -96,7 +96,7 @@ def http_rpc(url, *, timeout=10):
     def rpc(method, params):
         body = json.dumps(dict(jsonrpc='2.0', id=1, method=method, params=params)).encode()
         # Identify this application rather than urllib's generic client.
-        request = Request(url, body, {'Content-Type': 'application/json', 'User-Agent': 'PRRP'})
+        request = Request(url, body, {'Content-Type': 'application/json', 'User-Agent': 'Coremine'})
         with opener.open(request, timeout=timeout) as response:
             answer = read_answer(response)
         if type(answer) is not dict or 'error' in answer or 'result' not in answer:

@@ -767,7 +767,8 @@ separate existing `token_gate.rs` evidence scope.
 ## Prepare a currency deployment offline
 
 `npm run prepare:deployment -- path/to/profile.json` (from `solana/`) reads a public
-profile such as `configs/example-local-profile.json` and prints one unsigned
+profile such as `configs/example-local-profile.json` or one of the named configurations
+`configs/prrp-local.json` and `configs/copper-local.json`, and prints one unsigned
 `create_currency_v3` instruction. It opens no wallet, signs nothing and makes no RPC
 call. The founder signs and sends the printed instruction separately.
 

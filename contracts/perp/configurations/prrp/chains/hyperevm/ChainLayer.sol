@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpChainRules, ChainKind} from "../common/PrrpChainRules.sol";
+import {ChainKind} from "../../../../src/chains/common/ChainRules.sol";
+import {PrrpChainRules} from "../common/PrrpChainRules.sol";
 import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 
 /// @notice The chain layer of HyperEVM's test network: everything a PRRP contract needs to know
 /// about the chain it runs on (specification annex `decentralized-operation.md`, section 10.1).
-/// Chosen at build time by the import path `prrp-chain/` (build profile `hyperevm`).
+/// Chosen at build time by the import path `chain-layer/` (build profile `hyperevm`).
 ///
 /// - Permitted chain numbers: 31337 locally and 998 publicly. HyperEVM mainnet, 999, is not
 ///   listed, so every contract of this build refuses to deploy there; a mainnet release is a
@@ -40,7 +41,7 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///
 /// The answers are `virtual` only so that a test can build a contract over answers the test
 /// sets. Production consumers override only their own configuration approval.
-abstract contract PrrpChainLayer is PrrpChainRules {
+abstract contract ChainLayer is PrrpChainRules {
     uint256 internal constant LOCAL_CHAIN = 31337;
     uint256 internal constant HYPEREVM_TESTNET = 998;
 

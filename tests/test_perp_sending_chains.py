@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 from perp_services.chain_settings import CHAINS, load_chain_settings
-from perp_services.sending_chains import NotAdmitted, admit
+from perp_services.sending_chains import CHECKED_CHAINS, NotAdmitted, admit, checked_chains
 
 CHECKED_998 = CHAINS / 'hyperevm-testnet.json'
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +99,47 @@ class UnconfiguredChainTests(unittest.TestCase):
                 with self.assertRaises(NotAdmitted):
                     admit(settings_like(CHECKED_998, lambda document: (on_a_fork(document),
                                                                       document.update(chain_id=chain_id))))
+
+
+class CheckedChainRegistryTests(unittest.TestCase):
+    """Which public chains are checked is configuration data (`configurations/checked-chains.json`), not kit
+    source: each entry names the configuration that ships the chain's settings file."""
+
+    def registry(self, directory, entries):
+        path = Path(directory) / 'checked-chains.json'
+        path.write_text(json.dumps(entries))
+        return path
+
+    def test_the_shipped_registry_lists_998_for_the_prrp_configuration(self):
+        self.assertEqual(json.loads(CHECKED_CHAINS.read_text()),
+                         {'998': {'configuration': 'prrp', 'settings': 'perp_services/chains/hyperevm-testnet.json'}})
+        self.assertEqual(checked_chains(), {998: CHECKED_998})
+
+    def test_another_configuration_checks_its_own_chain_and_not_998(self):
+        with tempfile.TemporaryDirectory(prefix='checked-chains-') as directory:
+            shipped = Path(directory) / 'chain-4242.json'
+            document = json.loads(CHECKED_998.read_text())
+            document.update(chain_id=4242, name='another project\'s chain')
+            shipped.write_text(json.dumps(document))
+            registry = self.registry(directory, {'4242': {'configuration': 'copper', 'settings': str(shipped)}})
+            self.assertEqual(admit(load_chain_settings(shipped), checked=registry), 'configured')
+            with self.assertRaises(NotAdmitted) as refused:
+                admit(load_chain_settings(CHECKED_998), checked=registry)
+            self.assertIn('chain 4242 only', str(refused.exception))
+
+    def test_a_registry_whose_settings_file_names_another_chain_is_refused(self):
+        with tempfile.TemporaryDirectory(prefix='checked-chains-') as directory:
+            registry = self.registry(directory, {'4242': {'configuration': 'copper', 'settings': str(CHECKED_998)}})
+            with self.assertRaises(ValueError):
+                checked_chains(registry)
+
+    def test_a_registry_entry_without_its_configuration_or_with_a_non_canonical_chain_number_is_refused(self):
+        for entries in ({'998': {'settings': str(CHECKED_998)}}, {'0998': {'configuration': 'prrp', 'settings':
+                        str(CHECKED_998)}}, {'998': {'configuration': 'prrp', 'settings': str(CHECKED_998),
+                                                     'extra': 1}}):
+            with self.subTest(entries=entries), tempfile.TemporaryDirectory(prefix='checked-chains-') as directory:
+                with self.assertRaises(ValueError):
+                    checked_chains(self.registry(directory, entries))
 
 
 class DriverTests(unittest.TestCase):

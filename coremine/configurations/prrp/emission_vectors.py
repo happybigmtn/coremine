@@ -8,15 +8,17 @@ The first file (`vectors.py`, format `perp-mining-vectors-v1`) is separate and i
 import json
 import pathlib
 
-from . import airdrop, mining, schedule
-from .mining import Refused
+from perp_reference import airdrop, mining, schedule
+from perp_reference.mining import Refused
+
+from coremine.configurations import prrp
 
 FORMAT = 'prrp-emission-vectors-v1'
-DIRECTORY = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'specs' / 'prrp-emission-vectors'
+DIRECTORY = pathlib.Path(__file__).resolve().parents[3] / 'docs' / 'specs' / 'prrp-emission-vectors'
 VECTOR_FILE = DIRECTORY / 'vectors.json'
 
-B, W, H = schedule.FIRST_BUDGET, schedule.WINDOW, schedule.ERA_LENGTH
-SHORT = schedule.REHEARSAL_ERA_LENGTH
+B, W, H = prrp.FIRST_BUDGET, prrp.WINDOW, prrp.ERA_LENGTH
+SHORT = prrp.REHEARSAL_ERA_LENGTH
 LARGE = 1 << 200                                # a first budget that halving alone would not exhaust in 76 eras
 T0 = 1_800_000_000                              # an artificial earliest start
 HELD = (1, 250, 2, 1, 5, 2, 1)                  # artificial holdings in whole tokens, in the order listed
@@ -97,7 +99,7 @@ def refused_json(*claim, expect, **more) -> dict:
 
 
 def build() -> dict:
-    if schedule.AIRDROP_CEILING * 19 != schedule.MINED_CEILING:
+    if prrp.AIRDROP_CEILING * 19 != prrp.MINED_CEILING:
         raise AssertionError('the airdrop ceiling is not one nineteenth of the mined ceiling')
 
     eras, running = [], 0
@@ -106,7 +108,7 @@ def build() -> dict:
         running += H * era_budget
         eras.append({'era': era, 'budget': str(era_budget), 'created_in_era_at_most': str(H * era_budget),
                      'created_by_its_end': str(running)})
-    if running != schedule.MINED_CEILING:
+    if running != prrp.MINED_CEILING:
         raise AssertionError('the eras do not sum to the mined ceiling')
 
     budgets = [
@@ -180,9 +182,9 @@ def build() -> dict:
 
     # The entitlement list: seven artificial holders, listed out of address order.
     holders = [holder(index) for index in range(len(HELD))]
-    holdings = {account: held * schedule.BASE_UNITS for account, held in zip(holders, HELD)}
+    holdings = {account: held * prrp.BASE_UNITS for account, held in zip(holders, HELD)}
     total = sum(holdings.values())
-    ceiling = schedule.AIRDROP_CEILING
+    ceiling = prrp.AIRDROP_CEILING
     amounts = dict(airdrop.entitlements(holdings, ceiling))
     rows = []
     for account in holders:
@@ -202,7 +204,7 @@ def build() -> dict:
     # stands beside it, and no list of 2^32 leaves is needed to exercise the longest path.
     deep_path = [sibling(index) for index in range(airdrop.MAX_PATH)]
     deep_position = 0xA500_0001
-    deep_amount = 3 * schedule.BASE_UNITS
+    deep_amount = 3 * prrp.BASE_UNITS
     deep_root = airdrop.root_from_path(holders[1], deep_amount, deep_position, deep_path)
 
     # A leaf presented as an inner node. After their prefix byte a leaf and an inner node are both 64 bytes, so a
@@ -255,11 +257,11 @@ def build() -> dict:
                      'ceiling, reward, uncreated, held, amount and the like) is a decimal string; times, counts, '
                      'places, eras, W, H and positions are JSON numbers, all below 2^53',
         'refusal_reasons': 'the names under "refused" are the reference model\'s own, not a contract\'s codes',
-        'constants': {'base_units_per_prrp': str(schedule.BASE_UNITS), 'B': str(B), 'W': W, 'H': H,
+        'constants': {'base_units_per_prrp': str(prrp.BASE_UNITS), 'B': str(B), 'W': W, 'H': H,
                       'H_rehearsal': SHORT, 'last_era': schedule.LAST_ERA,
-                      'mined_ceiling': str(schedule.MINED_CEILING),
-                      'airdrop_ceiling': str(schedule.AIRDROP_CEILING),
-                      'largest_supply': str(schedule.LARGEST_SUPPLY)},
+                      'mined_ceiling': str(prrp.MINED_CEILING),
+                      'airdrop_ceiling': str(prrp.AIRDROP_CEILING),
+                      'largest_supply': str(prrp.LARGEST_SUPPLY)},
         'eras': eras,
         'budgets': budgets,
         'reported_era': reported,

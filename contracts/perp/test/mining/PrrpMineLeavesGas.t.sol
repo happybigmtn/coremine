@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
 import {gasVm} from "./PrrpMineAdvanceGas.t.sol";

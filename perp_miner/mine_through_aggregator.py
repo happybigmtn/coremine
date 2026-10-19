@@ -124,7 +124,7 @@ class Relayed(Run):
     def __init__(self, args):
         # Before the key file is read or any connection is opened.
         if args.tip < 0:
-            raise Refused('invalid_field', 'a tip is a whole number of PRRP base units', field='tip')
+            raise Refused('invalid_field', 'a tip is a whole number of token base units', field='tip')
         public = configured_chain(args.settings)
         for url in args.aggregator:
             parts = urlsplit(url)
@@ -366,7 +366,7 @@ def main(argv=None):
     parser.add_argument('--aggregator', action='append', required=True,
                         help='the address of an aggregator on this machine; may be given several times, in the '
                         'order they are tried')
-    parser.add_argument('--tip', type=int, default=0, help='the relay tip offered out of the reward, in PRRP base '
+    parser.add_argument('--tip', type=int, default=0, help='the relay tip offered out of the reward, in token base '
                         'units (default: none)')
     parser.add_argument('--recipient-key-file', help='private-mode file holding the recipient key; required '
                         'to sign a paid tip before computing')
