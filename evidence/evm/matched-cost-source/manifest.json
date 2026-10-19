@@ -1,0 +1,79 @@
+{
+  "scope": "ONE existing native test-module Source proposal; all execution UNRUN",
+  "base": "d8b5c58ea856a3369bc28555f9b9113b92dd3cae",
+  "source": "2f6f530d173f974e989574b014cd4d4c45f15fc6",
+  "changed_source": [
+    {
+      "path": "tests/test_coremine_native.py",
+      "bytes": 24637,
+      "sha256": "eb2ebf26988214322e4cacd570e0a6c5d661562b44bd8f77981f8a9cd8c5965e"
+    }
+  ],
+  "required_unchanged": [
+    {
+      "path": "contracts/perp/src/core/CoreMine.sol",
+      "bytes": 81680,
+      "sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+    },
+    {
+      "path": "contracts/perp/src/core/CoreToken.sol",
+      "bytes": 15404,
+      "sha256": "b2b87ddf65365a8933b8a7f8b4b2305df16f48c27d314d0d52d63fffa44eef27"
+    },
+    {
+      "path": "coremine/local_demo.py",
+      "bytes": 16467,
+      "sha256": "71e63b64dc78e425609d3050de60454481a172e5f80470f9d535e755f6032896"
+    },
+    {
+      "path": "coremine/configuration.py",
+      "bytes": 6372,
+      "sha256": "e2ec2a02db6b0d39478b9fed6f37f11e3bc4002c003d54f74d1be8582184efaa"
+    },
+    {
+      "path": "scripts/perp_miner_local_chain.py",
+      "bytes": 21019,
+      "sha256": "10fce3b4ce493b8440df9c64bf1395f59b8db4a4efa289a58d1c7f2459dac817"
+    },
+    {
+      "path": "perp_miner/Makefile",
+      "bytes": 515,
+      "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "contracts/perp/foundry.toml",
+      "bytes": 7162,
+      "sha256": "f4d404f4874955ced680d9c7f1e0282f98b5ca74fc10d46dd926443f6a2df2c0"
+    },
+    {
+      "path": "configurations/prrp-local.json",
+      "bytes": 1081,
+      "sha256": "d4f21e5c49d7ba0439c4713a05da93e897004803c73504b804273d21d017fd6c"
+    },
+    {
+      "path": "configurations/copper-local.json",
+      "bytes": 1085,
+      "sha256": "5a520d442e020b2e0425794fe83df2930bfe96650a24972acf98f97d4722fcd2"
+    }
+  ],
+  "proposal": {
+    "path": "evidence/evm/matched-cost-source/proposal.md",
+    "bytes": 5227,
+    "sha256": "1058c2961433004b3b1f655ec68ed0abf11e41943f79d8c18b898a3dee6dc1f3"
+  },
+  "inspection": {
+    "path": "evidence/evm/matched-cost-source/source-inspection.json",
+    "bytes": 836,
+    "sha256": "93b2f55d347123d82071b25e63f2ebe126ce53c8ab5a9481cfa8f3e7bbcd742a"
+  },
+  "static_diff": {
+    "path": "evidence/evm/matched-cost-source/production-compatibility.diff",
+    "bytes": 2176,
+    "sha256": "5047a3928c31d8bda60844728bec819f636f8240bdf4c77735581510f792b438"
+  }
+}

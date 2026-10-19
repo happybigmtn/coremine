@@ -1,0 +1,42 @@
+diff --git a/contracts/perp/src/core/CoreMine.sol b/contracts/perp/src/core/CoreMine.sol
+index 27cf729..62d692e 100644
+--- a/contracts/perp/src/core/CoreMine.sol
++++ b/contracts/perp/src/core/CoreMine.sol
+@@ -1140,19 +1140,32 @@ contract CoreMine is PrrpChainLayer {
+     }
+ 
+     /// The built-in modular exponentiation with a modulus of 256 bytes: it must succeed and
+-    /// return exactly 256 bytes.
++    /// return exactly 256 bytes. Internal only for the test harness; no deployed
++    /// entry point exposes arbitrary modular-exponentiation operands.
+     function _modexp(bytes memory base, bytes memory exponent, bytes memory modulus_)
+-        private
++        internal
+         view
+         returns (bytes memory result)
+     {
+-        bytes memory input =
+-            abi.encodePacked(base.length, exponent.length, modulus_.length, base, exponent, modulus_);
+         result = new bytes(VALUE_BYTES);
+         bool answered;
+         uint256 size;
+         assembly ("memory-safe") {
+-            answered := staticcall(gas(), MODEXP, add(input, 0x20), mload(input), add(result, 0x20), VALUE_BYTES)
++            // Only the result survives this call. Temporary input starts after
++            // that allocation, leaving the allocator and all live inputs/outputs
++            // intact. No Solidity allocation occurs before the staticcall ends.
++            let input := mload(0x40)
++            mstore(input, mload(base))
++            mstore(add(input, 0x20), mload(exponent))
++            mstore(add(input, 0x40), mload(modulus_))
++            let cursor := add(input, 0x60)
++            mcopy(cursor, add(base, 0x20), mload(base))
++            cursor := add(cursor, mload(base))
++            mcopy(cursor, add(exponent, 0x20), mload(exponent))
++            cursor := add(cursor, mload(exponent))
++            mcopy(cursor, add(modulus_, 0x20), mload(modulus_))
++            let length := sub(add(cursor, mload(modulus_)), input)
++            answered := staticcall(gas(), MODEXP, input, length, add(result, 0x20), VALUE_BYTES)
+             size := returndatasize()
+         }
+         if (!answered || size != VALUE_BYTES) revert BuiltInOperationFailed();

@@ -370,6 +370,16 @@ fn finite_deployment_admission_classic_inputs() {
 fn finite_deployment_admission_extensions_inputs() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(),false,false,false,None,"admission");
 }
+// The offline-prepared unsigned v3 instruction, signed only by the founder here,
+// creates a currency that the unchanged deployment admission check accepts.
+#[test]
+fn prepared_deployment_admission_classic_inputs() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(),false,false,false,None,"prepared-admission");
+}
+#[test]
+fn prepared_deployment_admission_extensions_inputs() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(),false,false,false,None,"prepared-admission");
+}
 #[test]
 fn finite_cold_mining_classic_recovery() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "cold");
@@ -391,7 +401,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         .canonicalize()
         .unwrap();
     let cold = cleanup == "cold";
-    let admission = cleanup == "admission";
+    let admission = cleanup == "admission" || cleanup == "prepared-admission";
     let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
     let bootstrap = cleanup == "epoch-bootstrap" || replacement;
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
