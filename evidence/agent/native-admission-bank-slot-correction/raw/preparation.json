@@ -1,0 +1,25 @@
+{
+  "operation": "Source/text preparation, no target imports/execution",
+  "source": "4153bc125003bcff431575817d8006af07a7c6b9",
+  "counts": {
+    "source": 351,
+    "inputs": 47,
+    "cache": 4155
+  },
+  "cached_feature_table": {
+    "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/features.rs",
+    "sha256": "2c17a8bd74358705b13227a4191f3f5d67454b4be9c62dfa6259743b05ea6d75",
+    "tuple_count": 250,
+    "maximum_slot": 447552000
+  },
+  "short_tmpdir": "/home/r/.cache/prrp-tmp/cm-su",
+  "initial_path_preparation_failure": {
+    "command": "command -v test-slot && dependent metadata reads",
+    "exit": 1,
+    "cause": "test-slot is an existing Python CLI subcommand, not an executable on shell PATH; no target launch",
+    "resolution": "Root supplied existing prrp_codex_fleet.py absolute invocation; no substitute scheduler"
+  },
+  "scope": "Pure configured tsc only60+15; no host/SVM runtime",
+  "script_sha256": "d6685dc0a180ba656d7bb5d2e3379197cdea6ccc05dcada6874973d2d61e4f2b",
+  "preparation_exit": 0
+}

@@ -1,0 +1,39 @@
+{
+  "source": "4153bc125003bcff431575817d8006af07a7c6b9",
+  "base": "872bb0ac9fc2aa2349f11cd7e5df3a1ab51913b9",
+  "changed_paths": [
+    "solana/programs/solana/tests/native_client.rs"
+  ],
+  "old38_rust_test_bodies_exact": true,
+  "old36_original_test_bodies_included": true,
+  "diff_check_exit": 0,
+  "cached_primary_source": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/features.rs",
+      "bytes": 22247,
+      "sha256": "2c17a8bd74358705b13227a4191f3f5d67454b4be9c62dfa6259743b05ea6d75"
+    },
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs",
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    }
+  ],
+  "feature_table_source_calculation": {
+    "tuple_count": 250,
+    "maximum_slot": 447552000
+  },
+  "slot_policy": "Fixed independently source-pinned constant is compared to exported MAINNET_DEFAULT_SLOT and initial bank Clock; expected ProgramData uses same constant. ADMISSION only observation context stays447552000; legacy modes remain100.",
+  "tsc_observation": {
+    "child_exit": 0,
+    "integrity_exit": 0,
+    "elapsed_seconds": 0.44,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "source_checks": 351,
+    "input_checks": 47,
+    "cache_checks": 4155
+  },
+  "runtime": "NOT_RUN",
+  "source_vote": "NOT_SELF_CLEARED"
+}

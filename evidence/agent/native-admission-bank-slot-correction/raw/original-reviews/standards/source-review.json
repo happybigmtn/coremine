@@ -1,0 +1,314 @@
+{
+  "review_role": "Original independent Standards; affected two-file fixture Source only",
+  "created_utc": "2026-10-19T08:42:16.430703+00:00",
+  "base": "96723375827dbfd6ed763b4935d2464c8649ac11",
+  "head": "33995415426a39bb2a8e2003abce8078a0e6c806",
+  "evidence_head": "872bb0ac9fc2aa2349f11cd7e5df3a1ab51913b9",
+  "checkout": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019",
+  "source_verdict": "CHANGES_REQUIRED",
+  "data_verdict": "NOT_RUN",
+  "offline_pins_verdict": "VERIFIED_ONLY_NO_RUNTIME_ACCEPTANCE",
+  "prospective_plan_verdict": "BLOCKED_BY_STD-COREMINE-ADMISSION-BANK-001",
+  "findings": [
+    {
+      "id": "STD-COREMINE-ADMISSION-BANK-001",
+      "priority": "P2",
+      "status": "OPEN",
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "line": 398,
+      "related_lines": [
+        107,
+        114
+      ],
+      "title": "Slot-zero expectation conflicts with the pinned LiteSVM installation metadata",
+      "classification": "Concrete Source compatibility defect; not a runtime reproduction or a Fowler style advisory",
+      "call_chain": [
+        "Both new finite_deployment_admission_ tests call run_native_client_cleanup with admission mode.",
+        "At396 LiteSVM::new runs default\u2192into_basic\u2192with_sysvars/default programs.",
+        "Pinned lib.rs428\u2013438 defines MAINNET_DEFAULT_SLOT as the maximum MAINNET_ACTIVE_FEATURES activation slot; lib.rs589 sets Clock.slot to that value.",
+        "All250 cached feature activation-slot values were read statically; the maximum is447552000 (reduce_slot_time_to_250ms at features.rs743).",
+        "native_client.rs398 asserts installation Clock.slot equals0 before payer setup/creation/Node launch.",
+        "Even if only that assertion is removed, native_admission_program_input107 uses ProgramData slot0 while LiteSVM add_program_internal1095\u20131115 serializes the installation Clock slot into both default and explicitly added upgradeable programs. The exact data equality114 then fails."
+      ],
+      "impact": "Both new both-token controls stop before the intended positive bank admission and negative no-sign/no-C controls; the proposed runtime cannot establish its acceptance question with these inputs.",
+      "required_correction": "Use a single independently justified pinned installation-slot policy in the initial Clock check and expected ProgramData metadata before the later controlled Clock movement. Keep artifact/hash/owner/executable/authority and exact allocated-account comparisons. Do not derive expected hashes from the RPC under test, fabricate replacement program state, or relax equality.",
+      "acceptance_seam": "After a sealed correction, retained static checks should show both installation expectations agree with the exact cached LiteSVM loader policy. The same two proposed controls must retain genuine createCurrency setup, positive ready_to_mine=false admission, ordered duplicate/null accounts, stale-floor and wrong-code refusal before signer/send/journal/native work. Runtime remains separately pending; this receipt authorizes no execution.",
+      "runtime_reproduction": "NOT_RUN; derived from exact local primary cached Source and frozen test call chain"
+    }
+  ],
+  "documented_standards_breaches": [],
+  "heuristic_advisories": [],
+  "scope": {
+    "paths": [
+      "solana/programs/solana/tests/native_client.rs",
+      "solana/tests/native_client_svm.ts"
+    ],
+    "insertions": 224,
+    "deletions": 6,
+    "commits": [
+      "469aa29fe702b59fcaed15aed1d9ed9d1906ad97",
+      "33995415426a39bb2a8e2003abce8078a0e6c806"
+    ],
+    "production_client_program_IDL_locks_miner_unchanged": true,
+    "runtime_UNRUN_all": true,
+    "separate_unreviewed_sources_excluded": true
+  },
+  "source_postimages": [
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/tests/native_client.rs",
+      "bytes": 53870,
+      "sha256": "c50c0a5e108b848d1f8bc5dfea682612671e49ad4d47999aaf61fdb2fea97c28",
+      "git_blob": "a6be3943d1c3cbf9e6f2e153e342aeff2114f865"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/tests/native_client_svm.ts",
+      "bytes": 80009,
+      "sha256": "37aae9fff3faea546b890ea7ff7ac9e8968f510b59448ad29542c669ab3002ac",
+      "git_blob": "01f079551302402632ecc3dc94590a34b5f5c632"
+    }
+  ],
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/manifest.json",
+    "bytes": 3534,
+    "sha256": "9db8f6152192acf139c62867d72743e5845911521f76d57108c49bd23a4bc255"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/handoff.md",
+    "bytes": 3268,
+    "sha256": "35814b9586a3d021c2936ec4e08db54689cd3439c05890281cabf1a2dae0418d"
+  },
+  "resources": {
+    "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/resources.json",
+    "bytes": 2571,
+    "sha256": "bf0025e88ebb4951cda7e8248264f0056802ec7a584a982fba74b52b6b385e3e"
+  },
+  "offline_checks": {
+    "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/offline-checks.json",
+    "bytes": 748,
+    "sha256": "eb83b48c64f8d24b6a946df5aba9576824f05c19f4b6570adefb0c198d38f7f5"
+  },
+  "initial_assembly_failure": {
+    "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/initial-capture-preparation-failure.json",
+    "bytes": 303,
+    "sha256": "0d0fb37adca5be35f1670116d6e4c160b59ccf174e19b907f1b25b934d043713"
+  },
+  "verified_manifest_records": {
+    "count": 22,
+    "source_pins": [
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/tests/native_client.rs",
+        "bytes": 53870,
+        "sha256": "c50c0a5e108b848d1f8bc5dfea682612671e49ad4d47999aaf61fdb2fea97c28"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/tests/native_client_svm.ts",
+        "bytes": 80009,
+        "sha256": "37aae9fff3faea546b890ea7ff7ac9e8968f510b59448ad29542c669ab3002ac"
+      }
+    ],
+    "unchanged_source_pins": [
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/client/native-client.ts",
+        "bytes": 111533,
+        "sha256": "2591280f73b7fceb954eccc5091fdc6eed0766e583b2567be11f3ded4051f7d4"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/tests/startup.test.ts",
+        "bytes": 27581,
+        "sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/idl/coremine.json",
+        "bytes": 89991,
+        "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/idl/coremine.ts",
+        "bytes": 90002,
+        "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/Cargo.toml",
+        "bytes": 2664,
+        "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/Cargo.lock",
+        "bytes": 120741,
+        "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/perp_miner/src/miner.c",
+        "bytes": 81207,
+        "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/handoff.md",
+        "bytes": 3268,
+        "sha256": "35814b9586a3d021c2936ec4e08db54689cd3439c05890281cabf1a2dae0418d"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/initial-capture-preparation-failure.json",
+        "bytes": 303,
+        "sha256": "0d0fb37adca5be35f1670116d6e4c160b59ccf174e19b907f1b25b934d043713"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/offline-checks.json",
+        "bytes": 748,
+        "sha256": "eb83b48c64f8d24b6a946df5aba9576824f05c19f4b6570adefb0c198d38f7f5"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/evidence/agent/native-admission-bank-inputs-source/resources.json",
+        "bytes": 2571,
+        "sha256": "bf0025e88ebb4951cda7e8248264f0056802ec7a584a982fba74b52b6b385e3e"
+      }
+    ],
+    "cached_sources": [
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs",
+        "bytes": 89868,
+        "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/mod.rs",
+        "bytes": 2169,
+        "sha256": "6c19dc49fdbe4d9b26945529cebd386e3f31b12e76c8190f503d947616803cec"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-loader-v3-interface-8.1.1/src/state.rs",
+        "bytes": 4943,
+        "sha256": "64f6ee5c4e712bcccae38b4450f679d25e50c132dc8cf9ec40d1756e5c63cb1c"
+      }
+    ],
+    "reference_artifacts": [
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/pinocchio_token_program.so",
+        "bytes": 100312,
+        "sha256": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token-3.5.0.so",
+        "bytes": 134080,
+        "sha256": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token_2022-11.0.0.so",
+        "bytes": 615936,
+        "sha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_associated_token_account-1.1.1.so",
+        "bytes": 105032,
+        "sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-units-20261019/solana/target/deploy/solana.so",
+        "bytes": 682040,
+        "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-units-20261019/solana/target/deploy/coremine_token_gate.so",
+        "bytes": 127264,
+        "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+      }
+    ],
+    "size_SHA_mismatches": [],
+    "two_source_and_seven_unchanged_files_match_Git": true,
+    "unchanged_files_match_base_Git": true,
+    "worktree_status": "clean"
+  },
+  "additional_primary_source_pins": [
+    {
+      "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/features.rs",
+      "bytes": 22247,
+      "sha256": "2c17a8bd74358705b13227a4191f3f5d67454b4be9c62dfa6259743b05ea6d75"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/dist/esm/program/namespace/account.js",
+      "bytes": 9445,
+      "sha256": "70026a1f6cf88197152aef8dcd448eea9069635533a0413f5eb36f622c2af34c"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@anchor-lang/core/dist/esm/program/namespace/account.d.ts",
+      "bytes": 6610,
+      "sha256": "d65d421937d13985df859eed42b7e13a3fed8dc20e6ce6756aaf363c57485e75"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/rpc-api/dist/types/getMultipleAccounts.d.ts",
+      "bytes": 6538,
+      "sha256": "8a9d9f7f8e86f82310044d76fbcf69e1974330bff8b37076566594ae659c0844"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-admission-bank-inputs-source-20261019/solana/programs/solana/src/instructions/native.rs",
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    }
+  ],
+  "inherited_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-deployment-admission-correction-20261019/standards/affected-source-data-review.md",
+      "bytes": 2309,
+      "sha256": "7eada98df4d60f1f5e3864b59f6da35b86e3b6c56c069c7f02d0139d93493544"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-deployment-admission-correction-20261019/standards/affected-source-data-review.json",
+      "bytes": 34657,
+      "sha256": "33a5fe7188399f7592ca9782ab578e7dc2f1511b76f5aa27e16c86cfc8e04172"
+    }
+  ],
+  "affected_assessment": {
+    "batch_semantics": "native_bank_accounts uses a single bank parameter, reads Clock once, preserves requested address order and duplicate identity with one result per address, null for actual absence, rejects malformed addresses/encoding/>100 batch and unmet numeric minContextSlot. Fork selection occurs once for the whole batch, so no old/current state mixture is mislabeled with one context. Confirmed/finalized labels are owned fixture conditions, not public consensus finality.",
+    "trusted_input_seam": "Host writes a private create-new0600 file under0700 temp directory and fsyncs file bytes before Node RPC. Fixed known Mine/Gate include_bytes hashes and cached embedded token/ATA hashes are checked before testWallet/RPC. Selected code bytes may be read from owned installation but are compared against independently fixed artifact hashes; expected allocated program/ProgramData descriptor is reconstructed, then compared to actual owned state. The slot-zero reconstruction is the finding above.",
+    "constructor_descriptor": "Public currency/mint/supply PDAs derive from the setup payer/identity42/genesis7. Name/symbol/modulus/vector, decimals6, epochBudget5/eraLength2/squarings1000/workWindow10/proofWindow14/earliestStart0/airdrop0 and derived minedLifetime16 agree with actual createCurrencyV2 constructor arguments/IDL order, not queried configuration copied as expectations.",
+    "SDK_compatibility": "Pinned Anchor fetchNullable returns MaybeAccount with .exists. Kit getMultipleAccounts accepts readonly address arrays with base64/minContextSlot config and context/value result; actual IPC response wiring passes typed RPC errors only in admission/previous bootstrap modes. Typechecking/compilation remain UNRUN and this inspection is not compiler proof.",
+    "proposed_controls": "Two Rust registrations call genuine createCurrencyV2 on each token program, then admitNativeDeploymentV1 with actual batch observations; assert minimum floor/readyfalse, latestEpoch/minedTotal/mint supply0, absent epoch, duplicate/null ordering, future-floor error. Wrong expected mining code enters stepNativeMiningV1 and must reject before counted signer/send, refused directory or native values. Opaque readyfalse is not mining authorization.",
+    "no_C_and_existing_behavior": "Admission mode bypasses make and selects only admission-setup/admission-controls; it returns before the old mining/cleanup stages and expects exactly one committed setup transaction/lost0. Old36 Rust test bodies are byte-exact; two new controls are additive. Shared harness semantics changed only by explicit admission branches, so prior runtime outcomes are not relabelled as new-fixture execution.",
+    "financial_and_resource_limits": "Real setup is not zero-cost: it would use one signed transaction per proposed token control with existing fee/account guards. Zero-send/no-sign applies only after the invalid admission begins. New states do not demonstrate emission/proof/claim/cleanup/cost lifecycle acceptance. Input/pin reports are returned through existing testResult before temp cleanup. No key material is reported as public pin provenance."
+  },
+  "proposed_plan": {
+    "configured_strict": {
+      "command": "Pinned node typescript/bin/tsc --noEmit -p solana/tsconfig.json",
+      "limit_seconds": 60,
+      "kill_grace_seconds": 15,
+      "status": "NOT_RUN"
+    },
+    "host_controls": {
+      "command": "cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client finite_deployment_admission_ -- --test-threads=1 --nocapture",
+      "limit_seconds": 180,
+      "kill_grace_seconds": 15,
+      "proposed_selected": 2,
+      "proposed_filtered": 36,
+      "status": "NOT_RUN_BLOCKED_SOURCE"
+    },
+    "sequence": "Actual strict success/integrity first, then only eligible separately scheduled host controls after both affected Source axes. This is a proposed dependency definition, no execution permission.",
+    "invoked_scope_if_later_run": "Existing Mine/Gate/token/native creation would execute in owned SVM; proxy compile-time input unused. No SBF build or C/miner/proof. Current evidence contains no execution of any of them."
+  },
+  "standards_basis": {
+    "canonical_current": [
+      "/home/r/Projects/papertrade-sim/AGENTS.md",
+      "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md",
+      "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md"
+    ],
+    "inherited_skills": [
+      "/home/r/.codex/skills/code-review/SKILL.md",
+      "/home/r/.agents/skills/solana/SKILL.md"
+    ],
+    "heuristics": "Original twelve Fowler heuristics are judgment-only; repository rules override and tooling issues are omitted. No unrelated full Source re-review."
+  },
+  "limitations": [
+    "Source-only, all new TS/Rust/compiler/SVM/bank tests and runtime are UNRUN. No mock/native GREEN or compiler acceptance is inferred from22 verified pins.",
+    "The initial wrong Cargo.lock metadata path failure is evidence assembly only; original JSON is preserved and no target command ran.",
+    "Expected program/loader/config inputs remain caller/host selected; same-bank boundary adapters do not prove independent infrastructure.",
+    "Original848/967 Source and13mock/.470static clearances retain those exact Source/runtime identities only. Their findings and all prior adverse/failed evidence remain preserved.",
+    "Actual bank admission, unseeded\u2192initialseed, full cold admitted claim/cleanup, authentic full proofs, later worker autonomy, budgeted PDA/full user-paid costs/native security/shared supply/live/public/PRRP qualification remain open.",
+    "No reviewer execution, imports, tests/typecheck/Cargo/compiler/C/SBF/miner/SVM/RPC/signing/keys/funds/network/public or Source edits occurred. Original provider/continuous/live/externalRPC/Gate/window/123/238/SERVER/211/Core/public holds remain; Root alone integration/Main/remotes."
+  ],
+  "review_actions": [
+    "Read frozen two-file Git diff and sealed Source-only packet",
+    "Compare cached primary LiteSVM loader/clock/features and Anchor/Kit account APIs",
+    "Verify22 size/hash pins, seven unchanged preimages and36 old Rust test bodies",
+    "Write only requested Standards report files"
+  ]
+}
