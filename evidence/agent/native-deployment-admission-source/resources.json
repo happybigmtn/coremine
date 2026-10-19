@@ -1,0 +1,52 @@
+{
+  "phase": "SOURCE_AND_CONFIGURED_STATIC_ONLY",
+  "source": "82d34bee9b0ec2347fb92560211e0228e2d10bcd",
+  "base": "8927d2d8068605529d27d44fcfe11489b0d3f194",
+  "lease": [
+    "docs/native-solana-client.md",
+    "solana/client/native-client.ts",
+    "solana/tests/startup.test.ts"
+  ],
+  "static_attempts": [
+    {
+      "source": "a81fc60aeefd4ebaa72a8859edb5eb9e29c5bc42",
+      "child_exit": 1,
+      "integrity_exit": 0,
+      "seconds": 0.423,
+      "diagnostic": "TS2345 native-client.ts217:66; loader-literal-array includes type inference",
+      "raw": "raw/strict"
+    },
+    {
+      "source": "c389f60ba74f2b68f013779f22881642912b2472",
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.416,
+      "delta": "explicit Array<Address> type annotation only",
+      "raw": "raw/static-corrective01/strict"
+    },
+    {
+      "source": "82d34bee9b0ec2347fb92560211e0228e2d10bcd",
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.405,
+      "delta": "consume agreeing decoded snapshot instead of un-compared work-domain reads; proposed no-work controls",
+      "raw": "raw/static-final/strict"
+    }
+  ],
+  "total_static_child_seconds": 1.244,
+  "source_members": 351,
+  "inputs": 46,
+  "cache_members": 4155,
+  "before_after_matches_each_attempt": true,
+  "old_four_supplied_data_test_bodies_preserved": true,
+  "configured_test_file_methods": 9,
+  "new_mocked_methods": 5,
+  "new_unit_status": "UNRUN",
+  "Rust_SVM_C_SBF_miner_RPC_signing_funds_public": "UNRUN",
+  "unchanged_admitted_ELF_C_references": "reference pins only; no target directory or program execution in this phase",
+  "source_self_clearance": false,
+  "final_source_and_static_reviews_required": [
+    "original Standards",
+    "original Spec/funds"
+  ]
+}
