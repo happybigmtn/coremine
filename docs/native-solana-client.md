@@ -161,3 +161,52 @@ client requires its own affected reviews. Deployable native configuration/window
 requirements, code/version admission, remaining native claim families and a
 multi-epoch worker remain required. Shared supply follows as a separate mode
 and must not turn the native independent supplies into one implied global supply.
+
+## Finite epoch caller source proposal
+
+`stepNativeEpochV1(options)` is the finite start/seed seam before the single-epoch
+client. Its source-only phase adds no worker loop, endpoint factory, key loader or
+miner invocation. The caller supplies an existing RPC and transaction signer,
+currency, expected genesis, private directory, priority-price cap, total-message
+fee cap, refundable epoch-rent cap and balance reserve. Lamport budgets are separate
+from the priority cap's micro-lamports per CU. The function uses a dedicated
+`epoch-bootstrap-v1.json` journal and the existing file lock/finalized-wire helper;
+it never overwrites a mining journey's pending record.
+
+A call reconciles an existing pending transaction before choosing any new action.
+Otherwise it reads finalized canonical currency/epoch/Clock state, waits for the
+start time or a produced starting block, and submits at most one generated
+`startEpoch` or `fixSeed` instruction. Missing/unavailable starting hashes are an
+unsigned refusal and explicit waiting state. This first caller does not classify
+retained-history expiry to trigger early replacement before the commitment
+boundary; it can wait until the normal deadline instead. The onchain early-void
+rule remains unchanged; complete worker liveness remains a later criterion.
+
+A submitted or finalized instruction is not seed evidence. A later call must read
+an actual nonzero canonical seed through its finalized read fence while the
+commitment window remains open before returning `seeded-epoch` and
+`nextAction: open-single-epoch`. Every return retains `ready_to_mine: false`.
+The caller must still supply the single-epoch client's recipient, boundary providers
+and admission context. No public deployment/code-admission or work-window
+qualification is implied.
+
+The optional `DurableTransactions` submission budget quotes the exact final
+unsigned message, including its required signatures and selected CU/priority
+instructions, before signing. Unknown fees, cap violations or insufficient
+payer balance for fee plus refundable rent plus reserve refuse. Pending-wire
+resends quote that same immutable message again; finalized retirement needs no
+new payment authorization. These checks observe the configured RPC and cannot
+reserve the payer's balance against concurrent outside spending. Existing users
+without this optional policy retain their prior behavior.
+
+As authored in this source-only slice, new controls and compilation are UNRUN.
+Proposed API tests cover policy refusal without transport/journal effects, exact
+quoted-message identity, unknown/capped fees, rent/reserve balance equality,
+no-sign/no-send refusal, same-wire resends and finalized retirement. Required
+follow-up is a real owned-SVM currency created by existing handlers: no epoch →
+start → produced block → seed → finalized handoff, both token programs, competing
+start/idempotent seed, missing/expired hashes, canonical-domain refusals and
+lost-response/restart/fence recovery with genuine payer/rent equations. Its IPC
+adapter must return actual fee/rent/balance observations; a guessed fee constant
+is not a substitute. Full agent-entrypoint, continuous/live/external-RPC, shared
+supply and public acceptance remain separate, with original holds intact.
