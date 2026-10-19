@@ -34,6 +34,10 @@ solana-ed25519-program = "=3.0.0"
 solana-program-log = { version = "1.2.0", features = ["macro"] }
 
 [dev-dependencies]
+# Fixture quotes use the same cached fee/configuration implementations as LiteSVM.
+solana-fee = { version = "=4.3.2", features = ["agave-unstable-api"] }
+solana-runtime-transaction = { version = "=4.3.2", features = ["agave-unstable-api"] }
+solana-message = { version = "=4.6.0", features = ["wincode"] }
 # Enable the real cached precompiles; a parser-only test cannot qualify consent.
 litesvm = { version = "=0.18.0", features = ["precompiles"] }
 # Genuine System-created on-curve accounts exercise the caller authentication boundary.
