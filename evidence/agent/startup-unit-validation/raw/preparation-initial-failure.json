@@ -1,0 +1,6 @@
+{
+  "operations": "Preparation only, no target/test/compiler",
+  "actual_exit": 1,
+  "actual_output": "Traceback (most recent call last):\n  File \"<stdin>\", line 82, in <module>\nAssertionError\n",
+  "diagnosis": "Existing root-leaves node_modules itself resolves to native-client cached tree; initial preparation compared canonical execution-link target with unresolved cache alias. Wrapper would likewise have failed that preflight. Corrected exact physical dependency path; no source/runtime change."
+}

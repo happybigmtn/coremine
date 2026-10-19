@@ -1,0 +1,1 @@
+timeout 20 env PYTHONPATH=/home/r/Projects/coremine-startup-units-20261019 /home/r/Projects/coremine/.venv/bin/python -B -m unittest discover -s /home/r/Projects/coremine-startup-units-20261019/tests -p test_coremine_configuration_units.py -v 

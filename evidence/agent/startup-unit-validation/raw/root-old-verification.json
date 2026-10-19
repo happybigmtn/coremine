@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-19T03:12:20.538188+00:00",
+  "phase": "MEANINGFUL_OLD_API_RED_VERIFIED",
+  "actual_child_exit": 1,
+  "integrity_exit": 0,
+  "methods": 11,
+  "failures": 2,
+  "error_subtests": 22,
+  "trace_sha256": "827854ff53b40dd7d04658e17fd94d85110ce18239d0fe6b11a6716a16e8990e",
+  "observed": "nonstringmodulus/root AttributeErrors and directvalidate_configuration acceptingarraypairs",
+  "not_observed": "oldfileloadarraypairs branch aborted after directvalidator assertion; no falseoldFILEloadtestclaim",
+  "no_import_runner_error": true,
+  "next": "separate remaining120s ordinaryAPIunit/typecheckscope only, no mining/chain/RPC"
+}

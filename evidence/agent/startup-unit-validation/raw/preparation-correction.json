@@ -1,0 +1,37 @@
+{
+  "preparation_exit": 0,
+  "actions": "Git local execution clone exact52cf, origin removed/no alternates; ignored cached dependency symlink; local text/hash/directory preparation only",
+  "source": {
+    "unit": {
+      "head": "52cf344a76536518d3245869ccba57e2f6a7d880",
+      "source_map_sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4",
+      "clean": true
+    },
+    "old": {
+      "head": "4360c1f4985f3247941ec8b47066788b4171f96a",
+      "source_map_sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990",
+      "clean": true
+    }
+  },
+  "full_final_python_test_file": {
+    "path": "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py",
+    "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+  },
+  "dependency_alias": "/home/r/Projects/coremine-native-root-leaves-20261017/solana/node_modules",
+  "actual_dependency_tree": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules",
+  "short_tmpdir": "/home/r/.cache/prrp-tmp/cm-su",
+  "tsx_offline_socket_envelope": {
+    "source": "tsx/dist/temporary-directory-Du7LpLp9.mjs + index-Bqjv9TxC.mjs",
+    "formula": "join(tmpdir,tsx-<geteuid>,<pid>.pipe)",
+    "conservative_sample": "/home/r/.cache/prrp-tmp/cm-su/tsx-1000/9999999999.pipe",
+    "sample_bytes": 54,
+    "unix_sun_path_bytes": 108,
+    "no_socket_opened": true
+  },
+  "wrapper_sha256": "ac49ddb9bc52312d136f926ab0effe030ef98810014b9f697d6b388de76e4baa",
+  "diff_sha256": "3996cfc3532cf6bab872cf376e08383d346f7ce2103db910ad686ce9166848cc",
+  "dependency_pins_sha256": "1df5caad99ed137201ee13eee9458cbca93e20505f614f15b3ab3c088ab56dbf",
+  "target_compiler_tests_run": 0,
+  "release": "NO UNIT LAUNCH; actual Root OLD release required; remaining requires actual meaningful RED review separately",
+  "retained_preparation_error": "preparation-initial-failure.json; dependency alias canonicalization mismatch only"
+}

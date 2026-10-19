@@ -1,0 +1,385 @@
+test_canonical_strings_and_integers_bind_the_same_exact_deployment_values (test_coremine_configuration_units.ConfigurationUnits.test_canonical_strings_and_integers_bind_the_same_exact_deployment_values) ... ok
+test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused (test_coremine_configuration_units.ConfigurationUnits.test_json_floats_booleans_and_noncanonical_decimal_spellings_are_refused) ... ok
+test_native_consumer_and_reference_bounds_are_enforced_before_approval (test_coremine_configuration_units.ConfigurationUnits.test_native_consumer_and_reference_bounds_are_enforced_before_approval) ... ok
+test_negative_or_overflowing_integers_and_strings_are_refused (test_coremine_configuration_units.ConfigurationUnits.test_negative_or_overflowing_integers_and_strings_are_refused) ... ok
+test_window_addition_and_combined_lifetime_ceiling_are_checked (test_coremine_configuration_units.ConfigurationUnits.test_window_addition_and_combined_lifetime_ceiling_are_checked) ... ok
+test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) ... 
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='list') ... FAIL
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='list') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='NoneType') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='bool') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='bool') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='int') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='float') ... ERROR
+  test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='str') ... FAIL
+test_each_chain_code_account_and_configuration_binding_is_required (test_coremine_configuration_units.SuppliedStartupData.test_each_chain_code_account_and_configuration_binding_is_required) ... ok
+test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) ... 
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=None) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=True) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=False) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=0) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=1.5) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=[]) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value={}) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=[['a', 'b']]) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=None) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=True) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=False) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=0) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=1.5) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=[]) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value={}) ... ERROR
+  test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=[['a', 'b']]) ... ERROR
+test_matching_supplied_facts_are_never_runtime_admission (test_coremine_configuration_units.SuppliedStartupData.test_matching_supplied_facts_are_never_runtime_admission) ... ok
+test_missing_unknown_lossy_shared_and_secret_fields_refuse_without_echo (test_coremine_configuration_units.SuppliedStartupData.test_missing_unknown_lossy_shared_and_secret_fields_refuse_without_echo) ... ok
+test_supplied_funds_caps_overflow_and_private_directory_metadata (test_coremine_configuration_units.SuppliedStartupData.test_supplied_funds_caps_overflow_and_private_directory_metadata) ... ok
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 34, in validate_configuration
+    if config['mode'] != 'independent-native':
+       ~~~~~~^^^^^^^^
+KeyError: 'mode'
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='NoneType')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 33, in validate_configuration
+    config = dict(configuration)
+TypeError: 'NoneType' object is not iterable
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='bool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 33, in validate_configuration
+    config = dict(configuration)
+TypeError: 'bool' object is not iterable
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='bool')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 33, in validate_configuration
+    config = dict(configuration)
+TypeError: 'bool' object is not iterable
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 33, in validate_configuration
+    config = dict(configuration)
+TypeError: 'int' object is not iterable
+
+======================================================================
+ERROR: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='float')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 172, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    validate_configuration(invalid)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 33, in validate_configuration
+    config = dict(configuration)
+TypeError: 'float' object is not iterable
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='modulus', value=[['a', 'b']])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 59, in validate_configuration
+    modulus = bytes.fromhex(config['modulus'].removeprefix('0x'))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'removeprefix'
+
+======================================================================
+ERROR: test_each_hex_field_json_shape_is_redacted_before_legacy_validation (test_coremine_configuration_units.SuppliedStartupData.test_each_hex_field_json_shape_is_redacted_before_legacy_validation) (field='airdrop_root', value=[['a', 'b']])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 156, in test_each_hex_field_json_shape_is_redacted_before_legacy_validation
+    self.check(manifest, observed, 'invalid_manifest')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 102, in check
+    outcome = validate_startup_data(manifest, observed)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 116, in validate_startup_data
+    config = validate_configuration(supplied_config)
+  File "/home/r/Projects/coremine-startup-source-20261019/coremine/configuration.py", line 62, in validate_configuration
+    root = bytes.fromhex(config['airdrop_root'].removeprefix('0x'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'removeprefix'
+
+======================================================================
+FAIL: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='list')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 171, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    with self.assertRaisesRegex(ValueError, 'JSON object'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_configuration_objects_preserve_canonical_values_and_file_shapes_reject (test_coremine_configuration_units.SuppliedStartupData.test_configuration_objects_preserve_canonical_values_and_file_shapes_reject) (shape='str')
+----------------------------------------------------------------------
+ValueError: dictionary update sequence element #0 has length 1; 2 is required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/r/Projects/coremine-startup-units-20261019/tests/test_coremine_configuration_units.py", line 171, in test_configuration_objects_preserve_canonical_values_and_file_shapes_reject
+    with self.assertRaisesRegex(ValueError, 'JSON object'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "JSON object" does not match "dictionary update sequence element #0 has length 1; 2 is required"
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.065s
+
+FAILED (failures=2, errors=22)
