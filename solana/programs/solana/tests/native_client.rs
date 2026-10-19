@@ -94,6 +94,10 @@ fn native_bank_accounts(bank: &LiteSVM, params: &Value) -> Result<Value, Value> 
     Ok(json!({"context":{"slot":clock.slot},"value":values}))
 }
 
+// Pinned LiteSVM0.18 MAINNET_ACTIVE_FEATURES maximum (features.rs), checked
+// against the constructor policy separately from actual bank/RPC observations.
+const ADMISSION_INSTALLATION_SLOT: u64 = 447_552_000;
+
 // Expected byte inputs are provided out-of-band BEFORE any Node RPC request.
 // These expected loader bytes are never installed as fabricated bank state.
 fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
@@ -104,7 +108,7 @@ fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
     let expected = if loader == solana_sdk_ids::bpf_loader_upgradeable::id() {
         let (data_address, _) = anchor_lang::Address::find_program_address(&[program.as_ref()], &loader);
         let metadata = wincode::serialize(&UpgradeableLoaderState::ProgramData {
-            slot:0, upgrade_authority_address:None,
+            slot:ADMISSION_INSTALLATION_SLOT, upgrade_authority_address:None,
         }).unwrap();
         let mut data = metadata;
         data.resize(UpgradeableLoaderState::size_of_programdata_metadata(),0);
@@ -395,7 +399,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }); }
     let mut svm = LiteSVM::new();
     let installation_clock: Clock = svm.get_sysvar();
-    if admission { assert_eq!(installation_clock.slot,0,"pinned default installation slot"); }
+    if admission {
+        assert_eq!(anchor_v2_testing::litesvm::MAINNET_DEFAULT_SLOT,ADMISSION_INSTALLATION_SLOT,
+            "pinned cached default installation policy");
+        assert_eq!(installation_clock.slot,ADMISSION_INSTALLATION_SLOT,"pinned default installation slot");
+    }
     let payer = Keypair::new();
     let recipient = Keypair::new();
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
@@ -417,7 +425,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         .unwrap();
     }
     let mut clock: Clock = svm.get_sysvar();
-    clock.slot = 100;
+    clock.slot = if admission { ADMISSION_INSTALLATION_SLOT } else { 100 };
     clock.unix_timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
