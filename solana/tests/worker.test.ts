@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { mkdtemp, writeFile, readFile, rm, chmod, lstat, mkdir, rename, symlink } from "node:fs/promises";
+import { mkdtemp, writeFile, readFile, readdir, rm, chmod, lstat, mkdir, rename, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { generateKeyPair } from "@solana/kit";
 
@@ -182,5 +182,37 @@ test("worker refuses an epoch limit that is not a positive canonical decimal", a
       assert.equal(code, 2);
       assert.equal(output.reason, "invalid_config", JSON.stringify(output));
     }
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("worker stop with no worker running reports not_running and creates no state", async () => {
+  const directory = await privateDirectory();
+  try {
+    const path = await configured(directory);
+    for (let round = 0; round < 2; round++) {
+      const { code, output } = await worker("stop", "--config", path);
+      assert.equal(code, 0, JSON.stringify(output));
+      assert.equal(output.status, "stopped");
+      assert.equal(output.reason, "not_running");
+      await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
+    }
+    // An existing state root is left exactly as it was: no stop request lingers for a later start.
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    const { output } = await worker("stop", "--config", path);
+    assert.equal(output.reason, "not_running");
+    assert.deepEqual((await readdir(join(directory, "state"))).filter((name) => name !== "worker.lock"), []);
+    for (const argv of [["stop"], ["status"], ["stop", "--config", path, "extra"]])
+      assert.equal((await worker(...argv)).output.reason, "invalid_arguments");
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("worker status needs a state root with worker state", async () => {
+  const directory = await privateDirectory();
+  try {
+    const path = await configured(directory);
+    const { code, output } = await worker("status", "--config", path);
+    assert.equal(code, 2, JSON.stringify(output));
+    assert.equal(output.reason, "no_worker_state");
+    await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
