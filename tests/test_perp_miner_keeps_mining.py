@@ -933,6 +933,22 @@ class ControlTests(WorkerCase):
         self.assertEqual((status, said['step'], said['running'], said['jobs']), (0, 'status', False, []))
 
 
+class StateFileTests(unittest.TestCase):
+    """A worker state file this version did not write is refused as one JSON line, never a traceback."""
+
+    def test_status_refuses_a_state_file_whose_jobs_lack_their_fields(self):
+        directory = tempfile.mkdtemp(prefix='perp-miner-state-')
+        self.addCleanup(shutil.rmtree, directory, ignore_errors=True)
+        os.chmod(directory, 0o700)
+        for state in (dict(version=1, jobs=[dict(epoch=3)]), dict(version=99, jobs=[]), [1, 2],
+                      dict(version=1, jobs='none')):
+            with open(os.path.join(directory, 'worker.json'), 'w') as file:
+                json.dump(state, file)
+            status, said = control('status', directory)
+            self.assertEqual(status, 2, said)
+            self.assertEqual((said['step'], said['code'], said['field']), ('refused', 'invalid_field', 'dir'), said)
+
+
 class NonLocalChainTests(unittest.TestCase):
     """A chain that is neither the local one nor one with a checked configuration (chain 998,
     tests/test_perp_sending_chains.py) is mined on only when the command names its chain number. Every run here
