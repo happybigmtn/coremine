@@ -1,0 +1,90 @@
+{
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "failure_evidence": "e58375906a3ed33b391c326b826e8a906107cbb4",
+  "cases": [
+    {
+      "payer": "8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG",
+      "slot_fences": {
+        "bootstrap": "102",
+        "selection": "102",
+        "mining": "102"
+      },
+      "bootstrap_pending": false,
+      "selected_epoch": {
+        "epoch": "2Tc7XMEhHPct2TwuPVTkpCAfmrQok1DadZzVK5NAzGTa",
+        "number": "1",
+        "seed": "f7398489af70d2ffe687edba8d51d1920fb7bb9ed475ea0ab4a1cdfb00d5515f"
+      },
+      "mining_pending_action": "commit",
+      "mining_pending_signature_matches_saved_wire": true,
+      "saved_wire_sha256": "db40fcd762bb3de5cb76a2111c2a6bf172b9976a7ac0b48e740593196ebab9da",
+      "packet_bytes": 475,
+      "instruction_count": 4,
+      "message_signature_count": 1,
+      "last_instruction": "record_commitment",
+      "last_program": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
+      "last_instruction_commitment_matches_journal": true,
+      "matched_runtime_record_index": 4,
+      "raw_record_fee": 5000,
+      "raw_record_CU": 8892,
+      "scope_of_match": "Saved wire fields and Source send path match fourth actual successful bank record; signature is not a separately logged receipt field."
+    },
+    {
+      "payer": "EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN",
+      "slot_fences": {
+        "bootstrap": "102",
+        "selection": "102",
+        "mining": "102"
+      },
+      "bootstrap_pending": false,
+      "selected_epoch": {
+        "epoch": "GyRZfPoxfQUnUR94agisE1z9R4jNZ9PeyraNZNBqeTvP",
+        "number": "1",
+        "seed": "50996ebf1a9fa2f897568023861263938f72e9ab98d956d8c185b3f831782fe7"
+      },
+      "mining_pending_action": "commit",
+      "mining_pending_signature_matches_saved_wire": true,
+      "saved_wire_sha256": "0a08091b35ade612ba117892bd361903997792c9cec1d7cb79d70a167e759a0f",
+      "packet_bytes": 475,
+      "instruction_count": 4,
+      "message_signature_count": 1,
+      "last_instruction": "record_commitment",
+      "last_program": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
+      "last_instruction_commitment_matches_journal": true,
+      "matched_runtime_record_index": 4,
+      "raw_record_fee": 5000,
+      "raw_record_CU": 8892,
+      "scope_of_match": "Saved wire fields and Source send path match fourth actual successful bank record; signature is not a separately logged receipt field."
+    }
+  ],
+  "cause": "First commitment broadcast returns pending by unchanged DurableTransactions contract, even after successful bank send; no post-send status requery in that call. Not an unresolved bootstrap seed.",
+  "next_expected_states_by_source": [
+    "pending after initial commitment send",
+    "submitted after following tick retires finalized same wire",
+    "committed after subsequent account-driven tick before deadline"
+  ],
+  "production_repair_indicated": false,
+  "target_rerun": "NONE",
+  "source_edit": "NONE",
+  "compiled_host_artifact": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-runtime-independent-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7",
+    "bytes": 167989712,
+    "sha256": "d6be638bcfcee0e96e0f76f7bda3572a2b3558c41a8a8e18d6c0874ac490d0b3"
+  },
+  "source_contract_references": {
+    "wire_saved_before_send": "solana/client/transactions.ts:286-293",
+    "queries_then_broadcast_returns_pending_without_post_send_requery": "solana/client/transactions.ts:123-184",
+    "retirement_only_after_finalized_status": "solana/client/transactions.ts:141-146",
+    "wrapper_does_not_transform_state": "solana/client/native-client.ts:539-542",
+    "pending_tick_returns_submitted_after_retirement": "solana/client/native-client.ts:1181-1182",
+    "fixture_finalized_status_after_real_bank_success": "solana/programs/solana/tests/native_client.rs:742",
+    "failing_fixture_expectation": "solana/tests/native_client_svm.ts:400"
+  },
+  "remaining_validation": [
+    "Actual retirement submitted and committed states not executed after failing assertion",
+    "Full proof generation/upload/64MR verification/admission/ATA collection/cleanup/restart and later selected-epoch protection remain unqualified",
+    "Independent original assessment and separately assigned test-only correction/validation required"
+  ],
+  "new_phase_charge_seconds": 12.12,
+  "new_phase_unused_seconds_not_transferred": 487.88
+}
