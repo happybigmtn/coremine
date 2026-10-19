@@ -1,0 +1,11 @@
+Source **CHANGES REQUIRED**; retained final static DATA **CLEAR for typechecking only**. Exact `8927d2d → 82d34bee`, evidence `3bd6387b`; three leased paths.
+
+**STD-COREMINE-ADMISSION-001 / P2 — epoch anchor replacement.** `native-client.ts:1193` overwrites `admittedEpoch` on every refresh. Open at seed S1; later agreeing batch and single-account reads can supply the same canonical epoch with another nonzero seed S2. Refresh installs S2 before `epoch()` compares it, so work may consume S2 while the checkpoint remains bound to S1. The proposed test changes only the single read, leaving the batch unchanged, and misses this case. Preserve the original opened immutable epoch anchor and reject a changed refreshed domain before work or pending mutation.
+
+**STD-COREMINE-ADMISSION-002 / P2 — outstanding versus cumulative supply.** At `native-client.ts:337`, `mint.supply < schedule.minedTotal` rejects legitimate holder burns. The cached standard SPL burn processor reduces outstanding mint supply; Gate/Mine cumulative mined totals are not decremented. Five minted then one burned leaves valid supply4/minedTotal5. Keep authority/layout/units/emission safeguards while accepting valid burned supply. Both findings are static counterexamples, not claimed runtime failures.
+
+The remaining inspection covers copied caller pins, loader/ProgramData layout and authority, canonical native state/PDAs, matching finalized snapshots/floors, journal identities, admission ordering, legacy defaults, pending wires, consent and budgeted-PDA refusal. No broad unchanged Source vote is recreated.
+
+Verified manifest SHA `5d622f6e7068f710f6cfc8b65f3d37f188448c2de03a220e5af1fb35faab06a8`, all 21 Source / 55 raw / five cached API pins and every stage’s 351/46/4155 checks. Original a81 TypeScript **FAIL1/.423s**, c389 **PASS0/.416s**, final82 **PASS0/.405s**, integrity0, retain exact identities. Four old test bodies remain byte-exact; all nine startup methods are **UNRUN**.
+
+No reviewer target execution or Source edits. Actual bank admission, worker/native/live/shared/PRRP/public qualification and original provider stops remain separate. Detailed JSON pins findings, evidence and faithful correction controls.

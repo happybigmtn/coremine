@@ -1,0 +1,95 @@
+✔ both token programs accept only supplied consistency and never mining readiness (2.299207ms)
+✔ every native domain/units/account/code observation is bound (4.751437ms)
+✔ strict JSON rejects absent fields, shared mode, bad identity/units and unknown secrets (4.831109ms)
+✔ integer fee caps, refundable rent, reserve, overflow and private metadata stay separate (2.515387ms)
+✔ deployment admission observes pinned finalized legacy/upgradeable code and both mint programs (91.872521ms)
+✔ deployment admission refuses missing, stale, mismatched code, loader, native state and mint authority (546.698796ms)
+✔ deployment admission copies pins before asynchronous reads and binds new journals without relabeling (44.16532ms)
+✔ invalid deployment refuses all finite entrypoints before journal, work or signer use (184.463265ms)
+✔ admitted work consumes verified snapshot and refuses later substituted immutable work bytes (141.58031ms)
+✖ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (63.854538ms)
+✖ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (20.79901ms)
+✖ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (61.632365ms)
+✖ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (15.484918ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1577.611525
+
+✖ failing tests:
+
+test at tests/startup.test.ts:1:18382
+✖ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (63.854538ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Deployment admission opened immutable epoch anchor differs/. Input:
+  
+  'Error: Mock boundary before native work'
+  
+      at async TestContext.<anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:352:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Mock boundary before native work
+        at <anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:120:15)
+        at Object.execute (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/rpc-spec/src/rpc-api.ts:131:48)
+        at Object.send (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/rpc-spec/src/rpc.ts:138:31)
+        at fetchEncodedAccount (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/accounts/src/fetch-account.ts:60:94)
+        at fetchEncodedSysvarAccount (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/sysvars/src/sysvar.ts:57:18)
+        at fetchSysvarClock (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/sysvars/src/clock.ts:76:27)
+        at NativeMiningClient.tickLocked (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:1441:27)
+        at async NativeMiningClient.tick (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:1419:14)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25),
+    expected: /Deployment admission opened immutable epoch anchor differs/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/startup.test.ts:1:20757
+✖ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (20.79901ms)
+  Error: Deployment admission mint authority/units/supply differs
+      at readNativeDeploymentV1 (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:338:11)
+      at async admitNativeDeploymentV1 (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:353:20)
+      at async TestContext.<anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:375:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/startup.test.ts:1:18382
+✖ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (61.632365ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Deployment admission opened immutable epoch anchor differs/. Input:
+  
+  'Error: Mock boundary before native work'
+  
+      at async TestContext.<anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:352:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Mock boundary before native work
+        at <anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:120:15)
+        at Object.execute (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/rpc-spec/src/rpc-api.ts:131:48)
+        at Object.send (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/rpc-spec/src/rpc.ts:138:31)
+        at fetchEncodedAccount (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/accounts/src/fetch-account.ts:60:94)
+        at fetchEncodedSysvarAccount (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/sysvars/src/sysvar.ts:57:18)
+        at fetchSysvarClock (/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/sysvars/src/clock.ts:76:27)
+        at NativeMiningClient.tickLocked (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:1441:27)
+        at async NativeMiningClient.tick (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:1419:14)
+        at async waitForActual (node:assert:615:5)
+        at async strict.rejects (node:assert:738:25),
+    expected: /Deployment admission opened immutable epoch anchor differs/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/startup.test.ts:1:20757
+✖ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (15.484918ms)
+  Error: Deployment admission mint authority/units/supply differs
+      at readNativeDeploymentV1 (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:338:11)
+      at async admitNativeDeploymentV1 (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/client/native-client.ts:353:20)
+      at async TestContext.<anonymous> (/home/r/Projects/coremine-native-deployment-admission-correction-20261019/solana/tests/startup.test.ts:375:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

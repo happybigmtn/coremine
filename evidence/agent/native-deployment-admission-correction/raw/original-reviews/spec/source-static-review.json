@@ -1,0 +1,298 @@
+{
+  "schema": "original-spec-funds-source-static-review-v1",
+  "reviewer": "/root/coremine_crypto_review",
+  "source_verdict": "CHANGES_REQUIRED",
+  "static_data_verdict": "CLEAR_CONFIGURED_TYPESCRIPT_ONLY",
+  "runtime_data_verdict": "NOT_RUN",
+  "source": "82d34bee9b0ec2347fb92560211e0228e2d10bcd",
+  "base": "8927d2d8068605529d27d44fcfe11489b0d3f194",
+  "evidence_commit": "3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef",
+  "worktree": "/home/r/Projects/coremine-native-deployment-admission-source-20261019",
+  "scope": "Exactly three changed paths; original Spec/funds Source inspection plus retained configured TypeScript results. No product execution or new Source edits.",
+  "source_images": [
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 111422,
+      "sha256": "9aab1f1410733386fdcbf9db5140f726398cee2fe6c5db0eee31a81f436e85c3"
+    },
+    {
+      "path": "solana/tests/startup.test.ts",
+      "bytes": 22251,
+      "sha256": "600f06ba80a6a114eec014a48d4ff8956d0c6c88ff65e437ae2e22ce42dce2c9"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 40113,
+      "sha256": "8fa7807d53eb681c7f20f24c1dce665a4003adf237f05a1edd0c456a2be9fec3"
+    }
+  ],
+  "evidence_pins": {
+    "manifest": {
+      "path": "evidence/agent/native-deployment-admission-source/manifest.json",
+      "sha256": "5d622f6e7068f710f6cfc8b65f3d37f188448c2de03a220e5af1fb35faab06a8"
+    },
+    "handoff": {
+      "path": "evidence/agent/native-deployment-admission-source/handoff.md",
+      "sha256": "b1672dfca9f1b789d0ef6e7c2715e2f305875c0c41756531bdecebc620469ed6"
+    },
+    "resources": {
+      "path": "evidence/agent/native-deployment-admission-source/resources.json",
+      "sha256": "888750915d0f586dcf28bcf4af1d4a3d2ef013f04860fd7578eccfce51ca76cf"
+    },
+    "final_command_sha256": "34d3961a55b6fe29ee8691b32f2f91d722d7e49131617720a35b72ed780b69dc",
+    "final_meta_sha256": "ace0d03928e6a8ed00c1356c194abc66bfc4133cfd7935177e1c4c642e68105c",
+    "final_phase_exit_sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e",
+    "final_source_map_sha256": "7d3783acf62538717b70b97ec056b4e6e22aacc89f166457d719ffa33a5d5618",
+    "final_inputs_map_sha256": "8ed76707b896e68138e2033a27c42d3b747015927f7e9222de70f67eb9d8ecb5",
+    "cache_map_sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+  },
+  "requirements": [
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md",
+      "reference": "statement42",
+      "requirement": "Validate deployment identity, RPC, signer, funds and fee caps before authentic mining; preserve full proof, conservation and recovery; direct worker remains unfinished."
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/tickets/perp/254-split-the-mining-kit-into-its-own-repository.md",
+      "reference": "owner agent entrypoint acceptance and cost priority",
+      "requirement": "Safe deployment validation before work/submission, meaningful recovery and conserved rewards/fees/deposits; no savings from reduced safeguards."
+    },
+    {
+      "path": "solana/programs/token-gate/src/instructions.rs",
+      "lines": [
+        112,
+        126,
+        145
+      ],
+      "requirement": "Mined issuance is cumulative, bounded independently of outstanding supply; minting changes actual supply by the exact minted amount."
+    },
+    {
+      "path": "solana/programs/token-gate/src/airdrop.rs",
+      "lines": [
+        82,
+        88,
+        107
+      ],
+      "requirement": "Outstanding supply may be below cumulative mined plus airdropped issuance."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SPEC-COREMINE-DEPLOYMENT-ADMISSION-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "title": "Deployment admission rejects legitimate burned supply",
+      "path": "solana/client/native-client.ts",
+      "line": 337,
+      "evidence_type": "STATIC_SOURCE_COMPATIBILITY_COUNTEREXAMPLE",
+      "detail": "mint.supply < schedule.minedTotal treats cumulative issuance as a lower bound on outstanding supply. Both supported token programs permit holder burns without decrementing the immutable emission counters. A legitimate burned deployment consequently fails opt-in admission at open/bootstrap/tick and transaction preparation/resend.",
+      "counterexample": "Nine minted, three burned leaves outstanding six and minedTotal nine. For otherwise valid matching snapshots and Gate/currency counters, the new predicate rejects. This combines native burn semantics with the unchanged issuance counters; it was not executed against the new admission API.",
+      "primary_references": [
+        {
+          "path": "solana/programs/solana/tests/token_gate.rs",
+          "lines": [
+            188,
+            235,
+            237,
+            260,
+            262,
+            313
+          ],
+          "scope": "Retained source definition for both-token burn/no-reopened-allowance control; no rerun or new historical DATA claim."
+        },
+        {
+          "path": "solana/programs/token-gate/src/instructions.rs",
+          "lines": [
+            119,
+            125,
+            145
+          ]
+        },
+        {
+          "path": "solana/programs/token-gate/src/airdrop.rs",
+          "lines": [
+            86,
+            88,
+            107
+          ]
+        },
+        {
+          "path": "solana/programs/solana/src/instructions/native.rs",
+          "lines": [
+            805,
+            809,
+            814,
+            848
+          ]
+        }
+      ],
+      "impact": "Valid deployments and already-started journeys can be refused after burns, including recovery/cleanup entry points. This is refusal/compatibility failure, not a claim that the patch creates excess issuance.",
+      "required_closure": [
+        "Use a supply invariant compatible with cumulative issuance minus burned tokens; do not decrement minedTotal or reopen emission allowance.",
+        "Keep Gate/currency counter equality, cumulative/lifetime limits, mint authority, token ownership, units and code/domain/finality checks.",
+        "Add distinguishing both-token controls with positive cumulative issuance and smaller outstanding supply, including full burn to zero, plus preserved invalid-counter/ceiling refusal cases.",
+        "Retain the original source/static receipt; inspect an immutable minimal successor before assigning any runtime eligibility."
+      ],
+      "control_gap": "All current proposed positive admission fixtures use minedTotal=0 and mint supply=0. Nine startup methods are unrun."
+    }
+  ],
+  "inspected_unaffected_boundaries": [
+    "Pins are copied/frozen before asynchronous observation and include explicit expected executable/account/code/ProgramData/upgrade-authority/configuration identities; tested RPC does not select expected pins in the production API.",
+    "Primary and two distinct boundary transport objects must match finalized context and account payloads above the requested durable floor. Distinct transports do not prove infrastructure independence or RPC honesty.",
+    "Loader-v3 Program/ProgramData tags, 36/45-byte metadata sizes, canonical ProgramData address, owner/executable flags and hashes match cached primary interfaces; code hashes cover allocated code bytes including padding.",
+    "Native currency/Gate/epoch discriminators, exact layouts, canonical PDAs/bumps, genesis/configuration and fixed mint layout/authority checks inspected; unsupported layouts refuse.",
+    "Open/bootstrap/selection consume the agreeing decoded snapshot. Follow-up currency/epoch reads retain immutable work-domain comparisons.",
+    "Pins are part of bootstrap, selection and mining journal identities. Changing admission policy cannot silently relabel legacy pending journals.",
+    "Admission precedes recipient consent/open/work and guards transaction preparation or actual resend. Existing exact-message fee/rent/reserve, immutable wire, finalized reconciliation, proof, replay and recipient rules are unchanged.",
+    "Absent-option branches retain legacy behavior and make no deployment-admission claim. All 18 unchanged manifest source dependencies match the base.",
+    "Repeated admission performs three complete finalized account snapshots plus genesis reads, sometimes more than once per tick/submission; no latency, cost or lifecycle-saving measurement exists."
+  ],
+  "retained_static_data": [
+    {
+      "source": "a81fc60aeefd4ebaa72a8859edb5eb9e29c5bc42",
+      "result": "FAIL",
+      "exit": 1,
+      "integrity_exit": 0,
+      "seconds": 0.423,
+      "diagnostic": "TS2345 at native-client.ts217:66",
+      "path": "raw/strict"
+    },
+    {
+      "source": "c389f60ba74f2b68f013779f22881642912b2472",
+      "result": "PASS",
+      "exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.416,
+      "path": "raw/static-corrective01/strict",
+      "qualification": "Type annotation successor only; not final runtime."
+    },
+    {
+      "source": "82d34bee9b0ec2347fb92560211e0228e2d10bcd",
+      "result": "PASS",
+      "exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.405,
+      "path": "raw/static-final/strict",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "command": "timeout --kill-after=5 60 /home/r/.local/share/mise/installs/node/26.8.2/bin/node /home/r/Projects/coremine-native-client-20261016/solana/node_modules/typescript/bin/tsc --noEmit -p /home/r/Projects/coremine-native-deployment-admission-source-20261019/solana/tsconfig.json"
+    }
+  ],
+  "integrity": {
+    "source_pins": {
+      "count": 21,
+      "errors": []
+    },
+    "raw_artifacts": {
+      "count": 55,
+      "errors": []
+    },
+    "primary_api_references": {
+      "count": 5,
+      "errors": []
+    },
+    "resources": true,
+    "handoff": true,
+    "manifest_sha": "5d622f6e7068f710f6cfc8b65f3d37f188448c2de03a220e5af1fb35faab06a8",
+    "source_final": {
+      "entries": 351,
+      "current_hash_errors": [],
+      "before": 351,
+      "after": 351,
+      "all_ok": true,
+      "before_after_equal": true
+    },
+    "inputs_final": {
+      "entries": 46,
+      "current_hash_errors": [],
+      "before": 46,
+      "after": 46,
+      "all_ok": true,
+      "before_after_equal": true
+    },
+    "cache_final": {
+      "entries": 4155,
+      "current_hash_errors": [],
+      "before": 4155,
+      "after": 4155,
+      "all_ok": true,
+      "before_after_equal": true
+    },
+    "four_old_test_prefix_exact": true,
+    "changed_paths": [
+      "docs/native-solana-client.md",
+      "solana/client/native-client.ts",
+      "solana/tests/startup.test.ts"
+    ],
+    "head": "3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef",
+    "status": "",
+    "raw/strict": {
+      "meta": "elapsed_seconds=0.423\nexit=1\n",
+      "phase_exit": "child_or_stage_exit=1\nintegrity_exit=0\n",
+      "stdout_bytes": 415,
+      "stderr_bytes": 0
+    },
+    "raw/static-corrective01/strict": {
+      "meta": "elapsed_seconds=0.416\nexit=0\n",
+      "phase_exit": "child_or_stage_exit=0\nintegrity_exit=0\n",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "raw/static-final/strict": {
+      "meta": "elapsed_seconds=0.405\nexit=0\n",
+      "phase_exit": "child_or_stage_exit=0\nintegrity_exit=0\n",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  },
+  "additional": {
+    "unchanged_source_pin_count": 18,
+    "errors": [],
+    "additional_primary_evidence": [
+      {
+        "path": "solana/programs/solana/tests/token_gate.rs",
+        "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72",
+        "bytes": 18389
+      },
+      {
+        "path": "solana/programs/token-gate/src/airdrop.rs",
+        "sha256": "00635823c30706dbc386543870ae5434810aab95308d8513cbd3011288104627",
+        "bytes": 8187
+      },
+      {
+        "path": "solana/programs/solana/src/instructions/native.rs",
+        "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba",
+        "bytes": 39966
+      }
+    ]
+  },
+  "proposed_test_scope": {
+    "status": "UNRUN",
+    "total_methods": 9,
+    "old_four_bodies_exact": true,
+    "new_mocked_methods": 5,
+    "covered_definitions": [
+      "Both token programs and legacy/upgradeable account parsing",
+      "Missing/malformed/wrong domain/code/authority/context refusals",
+      "Caller-pin copying and unchanged opaque old-journal bytes on binding refusal",
+      "All three finite entry points refuse before signatures/journal/work",
+      "Good snapshot followed by substituted immutable currency/epoch read refuses"
+    ],
+    "limitations": [
+      "Synthetic tiny ELF-magic bytes are not valid admitted executable programs.",
+      "Opaque journal marker is not a valid signed transaction.",
+      "Mock transports and caller-created pins do not demonstrate real independent RPC or genuine deployed-byte admission.",
+      "No burn-compatible positive proposed vector."
+    ]
+  },
+  "residuals": [
+    "Source finding remains open; configured tsc success does not establish behavioral correctness.",
+    "All nine API tests, actual bank IPC and genuine deployment-admitted lifecycle are unrun.",
+    "Existing owned-bank IPC lacks getMultipleAccounts; trusted expected deployed/account/ProgramData bytes require separately reviewed inputs and implementation.",
+    "Upgrade-authority pinning is point-in-time; non-null authority may upgrade before inclusion. Already-signed pending transactions may still land.",
+    "General deployment/RPC/signer possession/funds admission, budgeted PDA, later-epoch/full durable worker, both-native-family full lifecycle costs, shared supply, live windows and PRRP pin remain unfinished.",
+    "Specific original continuous/Gate/window/live/externalRPC/provider/123/238/SERVER/211/public holds are preserved; no execution or public authority supplied."
+  ],
+  "review_operations": "Only local source/Git/cached API/retained raw read and hash comparison; writes limited to these two review reports."
+}
+

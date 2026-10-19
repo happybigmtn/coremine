@@ -1,0 +1,56 @@
+{
+  "source": "8489766a36ae207dbb728120100ef71582361c32",
+  "red_source": "732e0b1a1da819ce84c3550cbfd7d1bb28b8198c",
+  "frozen_original_evidence": "3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef",
+  "phase": "MOCKED_NODE_API_AND_STATIC_ONLY",
+  "red": {
+    "child_exit": 1,
+    "integrity_exit": 0,
+    "seconds": 1.609,
+    "passed": 9,
+    "failed": 4,
+    "skipped": 0,
+    "cause": "both token programs: refreshed S2 reached mock work-read barrier instead of original opened-anchor refusal; outstanding4/cumulative5 rejected"
+  },
+  "strict": {
+    "child_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 0.47,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  "green": {
+    "child_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 1.739,
+    "harness_milliseconds": 1703.674029,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total_child_seconds": 3.818,
+  "each_child_limit": 60,
+  "each_kill_grace": 15,
+  "source_members": 351,
+  "input_members": 47,
+  "cache_members": 4155,
+  "all_before_after_match_each_stage": true,
+  "test_assertion_code_identical_red_green": true,
+  "literal_test_status_comment_delta": "Two comments updated from UNRUN/proposed after real RED; no test code/assertion change",
+  "observed_green_guards": [
+    "S2 in all3 refreshed batches plus single read rejected before work-read barrier, signature-status reconciliation or journal/pending mutation",
+    "Opened S1 journal binding and opaque unit pending bytes unchanged; values absent; signer callback0/send0",
+    "Both token programs accept outstanding4 and0 with cumulative5, refuse outstanding6 without airdrop allowance and refuse mismatched Mine/Gate cumulative counters"
+  ],
+  "scope_limits": [
+    "Synthetic account observations and opaque unit pending markers; no claimed valid signed pending transaction or real burn execution",
+    "No miner/SVM/program/host/C/SBF build/actual chain RPC/network/key loading/signing/funds/public operation",
+    "Existing bootstrap unseeded-to-initial-seed path unchanged, not newly executed with admission in these mock units",
+    "Actual owned-bank admission getMultipleAccounts/trusted-deployed-pin integration, fullworker/cold-admitted lifecycle/later epochs/fullcost/shared/live/public still unaccepted"
+  ],
+  "findings_addressed_pending_original_review": [
+    "STD-COREMINE-ADMISSION-001",
+    "STD-COREMINE-ADMISSION-002",
+    "SPEC-COREMINE-DEPLOYMENT-ADMISSION-001"
+  ]
+}

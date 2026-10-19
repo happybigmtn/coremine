@@ -1,0 +1,21 @@
+✔ both token programs accept only supplied consistency and never mining readiness (2.455762ms)
+✔ every native domain/units/account/code observation is bound (4.980452ms)
+✔ strict JSON rejects absent fields, shared mode, bad identity/units and unknown secrets (4.705766ms)
+✔ integer fee caps, refundable rent, reserve, overflow and private metadata stay separate (2.77185ms)
+✔ deployment admission observes pinned finalized legacy/upgradeable code and both mint programs (93.56038ms)
+✔ deployment admission refuses missing, stale, mismatched code, loader, native state and mint authority (555.46706ms)
+✔ deployment admission copies pins before asynchronous reads and binds new journals without relabeling (63.292237ms)
+✔ invalid deployment refuses all finite entrypoints before journal, work or signer use (186.741508ms)
+✔ admitted work consumes verified snapshot and refuses later substituted immutable work bytes (197.586294ms)
+✔ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (59.965464ms)
+✔ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (44.156611ms)
+✔ opened epoch anchor refuses matching refreshed batch and single seed substitution: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (47.660467ms)
+✔ admission accepts holder burns while cumulative issuance and outstanding caps remain bound: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (43.550736ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1703.674029
