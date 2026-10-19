@@ -1,0 +1,207 @@
+{
+  "review_axis": "Standards",
+  "review_kind": "AFFECTED_SINGLE_TEST_LINE_SOURCE_ONLY",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+  "data_verdict": "NOT_RUN",
+  "base": "551f843d5fbc129ba164f6a84152a4b6b872f361",
+  "original_source": "5c3675c187680a2dbec908e512ed7fee9bf0b0de",
+  "head": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "evidence": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "worktree": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019",
+  "findings": [],
+  "closure": [
+    {
+      "id": "SPEC-COREMINE-COLD-EPOCH-001",
+      "prior_severity": "P2",
+      "status": "CLOSED_IN_SUCCESSOR_SOURCE_ONLY",
+      "path": "solana/tests/native_client_svm.ts",
+      "line": 1004,
+      "change": "if(coldMode) staleReadAddress=addresses.epoch immediately after saved staleReadFence arming",
+      "basis": "Initial assembly currency lookup differs from selected epoch, so targeted injection reaches explicit fenced selected-epoch read; same controlled error/assertions and pending/no-send guards preserved."
+    }
+  ],
+  "source_image": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "747d66d213e1efc408989054dac0f685ab69147ec24067dcd2270a4431466ec2",
+    "after_sha256": "0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8",
+    "bytes": 69877
+  },
+  "verification": {
+    "whole_changed_file_equals_single_insertion": true,
+    "exact_one_changed_Git_path": true,
+    "other_three_original_source_images_exact": true,
+    "19_dependencies_exact": true,
+    "all_prior_review_hashes_match": true,
+    "old_modes_default_behavior_unchanged": true,
+    "error_fence_consumption_broadcast_pending_guards_byte_exact": true,
+    "no_product_execution": true
+  },
+  "unchanged_images": [
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 35508,
+      "sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 90823,
+      "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 45839,
+      "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    {
+      "path": "solana/client/journey-control.ts",
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b"
+    },
+    {
+      "path": "solana/client/tip-v1.ts",
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+    },
+    {
+      "path": "solana/client/pda-prework-v1.ts",
+      "bytes": 1514,
+      "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85"
+    },
+    {
+      "path": "solana/client/root-v1.ts",
+      "bytes": 4099,
+      "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+    },
+    {
+      "path": "solana/tests/checkpoint.test.ts",
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    {
+      "path": "solana/tests/transactions.test.ts",
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "bytes": 4697,
+      "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  ],
+  "packet": [
+    {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019/evidence/agent/native-cold-epoch-correction/manifest.json",
+      "bytes": 2061,
+      "sha256": "bb934572fe58ad5b3db7595778098694f70a9d6e6a1bc2d7a948e0fcc1bf5e29"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019/evidence/agent/native-cold-epoch-correction/handoff.md",
+      "bytes": 1645,
+      "sha256": "6cff9a7d0b94bf2466dcf7e2cad8e8aa57a5c0c1393bf38eec0f3b87745eb8fe"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019/evidence/agent/native-cold-epoch-source/manifest.json",
+      "bytes": 8282,
+      "sha256": "721109fb34f412e76f0ef07558df8cf085853b3ddf6b4c83f53a46b7bca8e6e6"
+    }
+  ],
+  "original_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.md",
+      "sha256": "414afd19901ae6b9cb695c7599cc4d974f4815cb30f797286114501968cb201f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.json",
+      "sha256": "954cee3e438145e11f70a16c8687f65c2e0d9da15a5fca79c57456be8e7eabae"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.md",
+      "sha256": "87122de27fcc5637f10a5003e3baf234d62a83143d43b9bf4fc859aff2a6caf7"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.json",
+      "sha256": "2ab8239fd863414fa0bcd90980a73e4305fa14231673e687d2e335b144d62a44"
+    }
+  ],
+  "evidence_only_child": [
+    "evidence/agent/native-cold-epoch-correction/handoff.md",
+    "evidence/agent/native-cold-epoch-correction/manifest.json"
+  ],
+  "runtime": {
+    "imports": "UNRUN",
+    "configured_TypeScript": "UNRUN",
+    "compiler": "UNRUN",
+    "C_miner": "UNRUN",
+    "SVM": "UNRUN",
+    "two_cold_tests": "UNRUN",
+    "no_runtime_RED_GREEN_claim": true
+  },
+  "prospective_preparation": "Old5192f41f prospective preparation must rebind this exact changed TS image before any separately eligible invocation; no new run authority supplied.",
+  "standards": "Reuse original canonical standards/code-review/Solana baseline; Fowler heuristics judgment-only/repo overrides; no actionable new smell or tooling finding.",
+  "limits": [
+    "Production/financial/recovery Source clearances carry by exact unchanged identity only.",
+    "Original adverse/failures/refusal retained; no actual stale acceptance or runtime failure inferred.",
+    "Full worker/cold pre-C executable-layout/PDA/later epochs/full costs/shared supply/live/public remain open.",
+    "Every original provider/Gate/window/continuous/live/externalRPC/123/238/SERVER/211/native/public hold remains."
+  ]
+}

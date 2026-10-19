@@ -1,0 +1,11 @@
+Bounded corrected cold-lifecycle DATA **CLEAR**. No new findings. This reuses the unchanged Source clearance for `5b72aae`; actual tested head is `cf39f8f`, with sealed evidence `8927d2d`.
+
+The one offline host command exited 0 with integrity 0: **2 PASS, 34 filtered**, 35.559s outer / 29.64s harness / 5.87s host compilation. I verified all 26 retained raw artifacts, 19 Source pins, nine artifacts and 351 Git-matched Source / 43 input / 4,155 cache identities and before/after checks. No C or SBF rebuild occurred; miner hash and nanosecond mtime stayed exact.
+
+Both token cases exercise actual finite start/seed, canonical domain/floor, the corrected exact-wire `pending → submitted → committed` sequence, unchanged selected epoch, real RSA2048/T1000/all64-MR proof and 89 advance completions, four committed lost-response/SIGKILL recoveries per case, stale-read refusal, atomic ATA collection, wrong-refund rollback, atomic cleanup and closed restart. Passing assertions reconcile recipient, mint, Mine and Gate amounts of 5, with one claim/collection. These are controlled owned-bank results; the public-factor modulus and simulated time/finality retain their limits.
+
+Independently recomputed: **204 successful transactions / 1,020,000 fees**, 102 / 510,000 per token; every payer and writable-account equation and observed balance continuity reconciles. Each cleanup refunds 15,199,360 for a 5,000 fee. Total live CU is 173,068,701; maximum packet 836B. Two cloned-bank failed cleanup probes cost 10,000 separately and are excluded. These unmatched banks prove no savings or complete cost taxonomy.
+
+Successful journals were removed after assertions: exact successful wire/signature checks passed, but their bytes are not independently retained. Original e583 **2 FAIL**, read-only 055 diagnosis and TS failures remain unchanged. Earlier static/three units carry only their original identities. Full worker, general later autonomy, native/live14s/shared-supply/PRRP/public qualification remain open.
+
+Manifest SHA `f671ba2d6bfb1d216d49425bb2e44169b094e9c8848c44030fc8fa59e16203f5`; detailed JSON pins raw results, maps, artifacts, equations and limits. No execution or Source edits by reviewer.

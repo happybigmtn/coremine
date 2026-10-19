@@ -1,0 +1,241 @@
+{
+  "role": "Original independent Spec/funds/crypto",
+  "scope": "Exact single-expression fixture type correction plus retained failed/passing static TypeScript results",
+  "base": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+  "original_source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "head": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "evidence_commit": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "checkout": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019",
+  "source_verdict": "CLEAR_AFFECTED_TYPE_CORRECTION",
+  "static_data_verdict": "CLEAR_SCOPED_TYPESCRIPT",
+  "runtime_data_verdict": "NOT_RUN",
+  "findings": [],
+  "source_image": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8",
+    "after_sha256": "6f4649f43a42837804b943e633a81078eb142bc9f49dd63d0531e108eb65a963",
+    "bytes": 69893
+  },
+  "production": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/solana/client/native-client.ts",
+    "bytes": 90823,
+    "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+  },
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/manifest.json",
+    "bytes": 4943,
+    "sha256": "b4c5751b41c2f9e6fea74b5f81033b655faaecb29c9150f7645140fa52a1887b"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/handoff.md",
+    "bytes": 1871,
+    "sha256": "8bd732403dd280f720106a3dd2a856d003f44ab3896821e85334e28eefdf4b4e"
+  },
+  "resources": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/resources.json",
+    "bytes": 876,
+    "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+  },
+  "retained_raw": [
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/inputs.expected.sha256",
+      "bytes": 6412,
+      "sha256": "f9186a8da8d71065e2c4b55e1c4a287d2becedbdedf8d677adc7a64155b0ea06"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/preparation.json",
+      "bytes": 576,
+      "sha256": "fd9a0178ce7171fa429ebf2135605a024bda61a72333142a212250cd6cfdf57a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/resources.json",
+      "bytes": 876,
+      "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/source.expected.sha256",
+      "bytes": 60931,
+      "sha256": "a407919137d7413029551c64edcfeffb60760a528c722cfd71272ded5ccfe55b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/command.txt",
+      "bytes": 265,
+      "sha256": "2d716297b7af645030aa271e953d15ce664ffe4415843664e363c91d94f66d2b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-after.check",
+      "bytes": 3746,
+      "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-before.check",
+      "bytes": 3746,
+      "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/meta",
+      "bytes": 29,
+      "sha256": "2ea27f59606e46b306904d83d3f8cf7fbf8509d2ca043f3a17e9e2a7d35d5568"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/source-after.check",
+      "bytes": 39169,
+      "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/source-before.check",
+      "bytes": 39169,
+      "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/validate.sh",
+      "bytes": 2815,
+      "sha256": "e615b6a9aa8501e9d33906a29fad3bf6d1a7edb48950da0ff3b48f7c9ba3f2de"
+    }
+  ],
+  "original_failure": {
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/manifest.json",
+      "bytes": 6771,
+      "sha256": "7cb9f1c0203dab838bf301e68f425c878c1019084c5c9eed0b013eb8c54b131f"
+    },
+    "resources": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/resources.json",
+      "bytes": 1169,
+      "sha256": "98f97662ba01c566b62a5e0cfdfb85f020efb8c054ec48216ae3231546f2fc0f"
+    },
+    "outcome": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/outcome.md",
+      "bytes": 1889,
+      "sha256": "394af1a40f5ca228cb91aeb53d955dcfe25ced7db34b39fe86d22d1745d16391"
+    },
+    "raw_count": 27,
+    "tested_head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+    "tested_source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+    "sealed_failure": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+    "child_exit": 1,
+    "outer_exit": 1,
+    "integrity_exit": 0,
+    "seconds": 0.432,
+    "diagnostic": "solana/tests/native_client_svm.ts(967,61): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort",
+    "not_started": [
+      "units",
+      "host Rust build",
+      "miner",
+      "SVM",
+      "C/SBF build"
+    ],
+    "unused_not_transferred_seconds": 599.568
+  },
+  "corrected_static": {
+    "tested_head": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+    "command": "timeout --kill-after=5 60 /home/r/.local/share/mise/installs/node/26.8.2/bin/node /home/r/Projects/coremine-native-client-20261016/solana/node_modules/typescript/bin/tsc --noEmit -p /home/r/Projects/coremine-native-cold-epoch-typefix-20261019/solana/tsconfig.json",
+    "child_exit": 0,
+    "outer_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 0.408,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "limit_seconds": 60,
+    "kill_grace_seconds": 5,
+    "result_scope": "Configured tsc --noEmit only; not target execution or financial/runtime validation."
+  },
+  "verification": {
+    "new_manifest_raw_members": 19,
+    "original_manifest_raw_members": 27,
+    "raw_hashes_sizes_and_evidence_Git_checked": true,
+    "whole_test_exact_after_one_expression_replacement": true,
+    "all_other_Source_images_unchanged": true,
+    "source_before_after_count": 351,
+    "input_before_after_count": 43,
+    "cache_before_after_count": 4155,
+    "all_before_after_entries_OK": true,
+    "before_after_git_diffs_empty": true,
+    "current_source_Git_disk_maps_checked": true,
+    "current_input_and_cache_hashes_checked": true,
+    "normalized_source_input_delta_only_test": true,
+    "cache_map_exact": true,
+    "artifact_path_qualification": "Three admitted ELF plus miner remain references to original frozen execution clone; same hashes, no artifact load or rebuild. First reviewer normalization assumed all inputs rebased to new clone and raised AssertionError; corrected comparison preserves these four explicitly documented historical paths. No product or result changes."
+  },
+  "semantic_assessment": {
+    "bytes": "New Uint8Array copies the encoded address bytes in order into a mutable typed array; no scalar cast, truncation or alternative address derivation.",
+    "unchanged": [
+      "PDA helper and PROGRAM",
+      "native-epoch label",
+      "currency address",
+      "latestEpoch u64 seed",
+      "explicit override refusal",
+      "pending/no-send/fence and all other assertions",
+      "production budget/consent/domain/journal/proof/emission rules"
+    ]
+  },
+  "reused_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.md",
+      "bytes": 2374,
+      "sha256": "87122de27fcc5637f10a5003e3baf234d62a83143d43b9bf4fc859aff2a6caf7"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.json",
+      "bytes": 14800,
+      "sha256": "2ab8239fd863414fa0bcd90980a73e4305fa14231673e687d2e335b144d62a44"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/correction-review.md",
+      "bytes": 1909,
+      "sha256": "b84f999a7598117f0aaa8fdc3f6109dba5bf25cceaa239a55661a6315c6ddbb6"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/correction-review.json",
+      "bytes": 4570,
+      "sha256": "b7c8d94302158660f3097c63d9dce2a5554900f204f5d0861d0424bb0d4e65c6"
+    }
+  ],
+  "limits": [
+    "Previous compile failure remains failed; no actual old runtime failure or new cold-journey GREEN inferred.",
+    "No units/host build/miner/SVM/native proof/RPC/signing/funds/public operation assessed or executed by this review.",
+    "Transaction counts, fees, rent and CU remain unknown for this cold candidate.",
+    "Separately eligible current input/command binding and actual both-token result required before runtime acceptance.",
+    "Full owner42 worker/pre-C admission/budgeted PDA/later autonomy/shared supply/full lifecycle cost/live/public and original specific provider/Gate/window/continuous/externalRPC holds remain open."
+  ]
+}

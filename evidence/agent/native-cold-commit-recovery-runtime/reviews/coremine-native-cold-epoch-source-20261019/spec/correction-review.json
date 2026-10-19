@@ -1,0 +1,101 @@
+{
+  "role": "Original independent Spec/funds/crypto",
+  "scope": "Affected closure only; unchanged full Source inspection reused",
+  "base": "5c3675c187680a2dbec908e512ed7fee9bf0b0de",
+  "base_evidence": "551f843d5fbc129ba164f6a84152a4b6b872f361",
+  "head": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "evidence_commit": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "checkout": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+  "data_verdict": "NOT_RUN",
+  "runtime_eligibility": "NOT_GRANTED",
+  "finding_closed": "SPEC-COREMINE-COLD-EPOCH-001",
+  "findings": [],
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019/evidence/agent/native-cold-epoch-correction/manifest.json",
+    "bytes": 2061,
+    "sha256": "bb934572fe58ad5b3db7595778098694f70a9d6e6a1bc2d7a948e0fcc1bf5e29"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-cold-epoch-correction-20261019/evidence/agent/native-cold-epoch-correction/handoff.md",
+    "bytes": 1645,
+    "sha256": "6cff9a7d0b94bf2466dcf7e2cad8e8aa57a5c0c1393bf38eec0f3b87745eb8fe"
+  },
+  "source_image": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "747d66d213e1efc408989054dac0f685ab69147ec24067dcd2270a4431466ec2",
+    "sha256": "0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8",
+    "bytes": 69877,
+    "git_blob": "cb440ef67054cee67d9c00d700683a448d963a9e"
+  },
+  "original_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.md",
+      "sha256": "414afd19901ae6b9cb695c7599cc4d974f4815cb30f797286114501968cb201f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.json",
+      "sha256": "954cee3e438145e11f70a16c8687f65c2e0d9da15a5fca79c57456be8e7eabae"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.md",
+      "sha256": "87122de27fcc5637f10a5003e3baf234d62a83143d43b9bf4fc859aff2a6caf7"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/spec/source-review.json",
+      "sha256": "2ab8239fd863414fa0bcd90980a73e4305fa14231673e687d2e335b144d62a44"
+    }
+  ],
+  "original_source_manifest": {
+    "path": "evidence/agent/native-cold-epoch-source/manifest.json",
+    "sha256": "721109fb34f412e76f0ef07558df8cf085853b3ddf6b4c83f53a46b7bca8e6e6"
+  },
+  "verification": {
+    "one_line_only": true,
+    "whole_test_exact_after_removing_added_line": true,
+    "other_source_images_unchanged": true,
+    "original_evidence_preserved": true,
+    "evidence_descendant_only_two_metadata_paths": true,
+    "disk_equals_immutable_git": true,
+    "working_tree_clean": true
+  },
+  "closure_reason": "The address filter excludes the initial unfenced currency lookup and directs the cold verify-resume fault at the canonical selected epoch. The adapter still first asserts minContextSlot >= persisted mining fence, consumes the fault once, and emits the same -32016 error. The rejection matcher and no-send/pending controls are unchanged. Non-cold behavior is unchanged.",
+  "exact_references": [
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "lines": [
+        998,
+        1012
+      ]
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "lines": [
+        111,
+        127
+      ]
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        462,
+        463
+      ]
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        512,
+        521
+      ]
+    }
+  ],
+  "carried_scope": "All unaffected original87122de2/2ab8239f production, financial, durability, consent, domain/finality and default-compatibility assessment carries by exact Source identity; no new full Source vote.",
+  "limitations": [
+    "All new typecheck/import/build/compiler/miner/SVM/runtime tests UNRUN.",
+    "No observed old runtime failure or new GREEN claimed.",
+    "Future plan/input map must bind corrected test SHA; conditional review is not execution authority.",
+    "Full worker, pre-C deployment/executable/layout admission, budgeted PDA, later autonomy, lifecycle cost/shared supply/live/public qualification remain required.",
+    "Original provider, Gate/window/continuous/live/external-RPC and specific operation holds remain intact."
+  ]
+}

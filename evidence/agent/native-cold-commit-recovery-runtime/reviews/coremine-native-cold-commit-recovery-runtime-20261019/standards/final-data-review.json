@@ -1,0 +1,1108 @@
+{
+  "review_role": "Original Standards; final bounded DATA only; no new Source vote",
+  "created_utc": "2026-10-19T07:42:36.476064+00:00",
+  "data_verdict": "CLEAR_BOUNDED_CORRECTED_COLD_TWO_TOKEN_LIFECYCLE",
+  "findings": [],
+  "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "tested_head": "cf39f8f85a746fd733dfcfe72487c0b4e83f1704",
+  "evidence_head": "8927d2d8068605529d27d44fcfe11489b0d3f194",
+  "checkout": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019",
+  "source_vote": "REUSED_UNCHANGED_CLEAR_AFFECTED_TEST_CORRECTION_ONLY",
+  "source_review_receipts": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/standards/source-static-review.md",
+      "bytes": 2264,
+      "sha256": "f0f4eed7bdc0eed9788e0f2618e5682a2398296a8aecb1a9d6f1a4129bfbfe6d"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/standards/source-static-review.json",
+      "bytes": 24356,
+      "sha256": "12f66e70de039922c130b5eb098586cc899466d0c0558d958192b9cc52e39444"
+    }
+  ],
+  "source_identity": {
+    "evidence_descendant_changes_only_evidence": true,
+    "source_pins_verified": [
+      {
+        "path": "solana/tests/native_client_svm.ts",
+        "bytes": 72812,
+        "sha256": "772432993a552562025c930e37c6a6d09862ce7967f503a4c5765bf169d0e678"
+      },
+      {
+        "path": "solana/programs/solana/tests/native_client.rs",
+        "bytes": 45839,
+        "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+      },
+      {
+        "path": "solana/client/native-client.ts",
+        "bytes": 90823,
+        "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+      },
+      {
+        "path": "solana/client/transactions.ts",
+        "bytes": 12518,
+        "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+      },
+      {
+        "path": "solana/client/checkpoint.ts",
+        "bytes": 10604,
+        "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+      },
+      {
+        "path": "solana/client/miner.ts",
+        "bytes": 4084,
+        "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+      },
+      {
+        "path": "solana/package.json",
+        "bytes": 700,
+        "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+      },
+      {
+        "path": "solana/package-lock.json",
+        "bytes": 70268,
+        "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+      },
+      {
+        "path": "solana/tsconfig.json",
+        "bytes": 395,
+        "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+      },
+      {
+        "path": "solana/Cargo.toml",
+        "bytes": 439,
+        "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be"
+      },
+      {
+        "path": "solana/Cargo.lock",
+        "bytes": 120741,
+        "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+      },
+      {
+        "path": "solana/programs/solana/Cargo.toml",
+        "bytes": 2664,
+        "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+      },
+      {
+        "path": "solana/programs/token-gate/Cargo.toml",
+        "bytes": 741,
+        "sha256": "430cbac5f6069e909d601b611feefe4555dc742399c3f3b3f6d16ffe984006b1"
+      },
+      {
+        "path": "solana/idl/coremine.json",
+        "bytes": 89991,
+        "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+      },
+      {
+        "path": "solana/idl/coremine.ts",
+        "bytes": 90002,
+        "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+      },
+      {
+        "path": "perp_miner/src/miner.c",
+        "bytes": 81207,
+        "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+      },
+      {
+        "path": "perp_miner/Makefile",
+        "bytes": 515,
+        "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+      },
+      {
+        "path": "docs/native-solana-client.md",
+        "bytes": 35508,
+        "sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d"
+      },
+      {
+        "path": "docs/specs/perp-mining-vectors/vectors.json",
+        "bytes": 207089,
+        "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+      }
+    ],
+    "all_351_source_hashes_rehashed_and_matched_tested_Git": true,
+    "all_43_primary_inputs_and_4155_cached_files_rehashed": true,
+    "all_runtime_before_after_OK_rows_and_empty_Git_diff_captures_verified": true,
+    "reviewer_product_execution": false
+  },
+  "evidence": {
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/manifest.json",
+      "bytes": 11926,
+      "sha256": "f671ba2d6bfb1d216d49425bb2e44169b094e9c8848c44030fc8fa59e16203f5"
+    },
+    "resources": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/resources.json",
+      "bytes": 15294,
+      "sha256": "ccbd2e49b2f3b556bc1dd630a7a79d4a241447fb8c23e20d1b99e515aa95d2fb"
+    },
+    "outcome": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/outcome.md",
+      "bytes": 4792,
+      "sha256": "f3a788aec4755e3daaeca11156b30f6ea5660912b48d352f614958bbac239972"
+    },
+    "raw_descriptors_verified": [
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/inputs.expected.sha256",
+        "bytes": 6670,
+        "sha256": "d689195f05d73a5157e94344c761a4e396ce9a066234dc6fbb92bf6d31022068"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/miner.expected.mtime",
+        "bytes": 47,
+        "sha256": "ed0e9e9a1cc3f28675c157e87c654191ca235c88a9148422c669b2a25602d40d"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/preparation.json",
+        "bytes": 700,
+        "sha256": "c26f4a1ab0f74361af6ca6f7929b884779cc375ec1e6d7755000c9eb38b4561c"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/resources.json",
+        "bytes": 15294,
+        "sha256": "ccbd2e49b2f3b556bc1dd630a7a79d4a241447fb8c23e20d1b99e515aa95d2fb"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reuse-observation.json",
+        "bytes": 504,
+        "sha256": "e507ab96ccc8498abdd9ef59ae202a4e197155535bddb4cb175a3b447de65219"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/spec/source-static-review.json",
+        "bytes": 13290,
+        "sha256": "d991a9f755dfa649e313e4ea0df9d201bc744bab8c27888a4eccd37834cdeab8"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/spec/source-static-review.md",
+        "bytes": 2545,
+        "sha256": "0660d96eee4e119ff277b42a0cf72bc95b4ee2ad39f07c3b2a7683fa944b7c1f"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/standards/source-static-review.json",
+        "bytes": 24356,
+        "sha256": "12f66e70de039922c130b5eb098586cc899466d0c0558d958192b9cc52e39444"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/reviews/standards/source-static-review.md",
+        "bytes": 2264,
+        "sha256": "f0f4eed7bdc0eed9788e0f2618e5682a2398296a8aecb1a9d6f1a4129bfbfe6d"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/root-corrective-runtime-scheduling.json",
+        "bytes": 2421,
+        "sha256": "6383e3ec000d3694b6c0a61b21a56f5757931786f8e02575529830ea4a0c5b53"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/after.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/before.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/cache-after.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/cache-before.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/command.txt",
+        "bytes": 254,
+        "sha256": "ff54a77d399efaef845d33f8ea7145c59a12b540ef2b5c74ae5c46037df8ef59"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/inputs-after.check",
+        "bytes": 4004,
+        "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/inputs-before.check",
+        "bytes": 4004,
+        "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/meta",
+        "bytes": 30,
+        "sha256": "0711259707234a8d072ae8a4703ba37e4eb19d24a0e19dab0ba8735d665d232d"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/source-after.check",
+        "bytes": 42679,
+        "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/source-before.check",
+        "bytes": 42679,
+        "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stderr",
+        "bytes": 12421,
+        "sha256": "829c7ecf1cc1bca03294f8982b78c52d645311669099b2a7e99bc8704a4f7c5f"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stdout",
+        "bytes": 148455,
+        "sha256": "085906ef6fc4136725f587a9f01ab3224e26fd5fa28be34ec29c64f9ef8e8fe3"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/source.expected.sha256",
+        "bytes": 64441,
+        "sha256": "d305ad77967de95d1614c9409b77405ebc00ddc6206876394316b49062958cd4"
+      },
+      {
+        "path": "evidence/agent/native-cold-commit-recovery-runtime/raw/validate.sh",
+        "bytes": 3321,
+        "sha256": "1711f4b078ddf28d4148812925817980ff521584a8e953a55940b6ec81be7485"
+      }
+    ],
+    "actual_original_log_or_review_sources_verified": [
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/inputs.expected.sha256",
+        "bytes": 6670,
+        "sha256": "d689195f05d73a5157e94344c761a4e396ce9a066234dc6fbb92bf6d31022068"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/miner.expected.mtime",
+        "bytes": 47,
+        "sha256": "ed0e9e9a1cc3f28675c157e87c654191ca235c88a9148422c669b2a25602d40d"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/preparation.json",
+        "bytes": 700,
+        "sha256": "c26f4a1ab0f74361af6ca6f7929b884779cc375ec1e6d7755000c9eb38b4561c"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/resources.json",
+        "bytes": 15294,
+        "sha256": "ccbd2e49b2f3b556bc1dd630a7a79d4a241447fb8c23e20d1b99e515aa95d2fb"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/reuse-observation.json",
+        "bytes": 504,
+        "sha256": "e507ab96ccc8498abdd9ef59ae202a4e197155535bddb4cb175a3b447de65219"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/spec/source-static-review.json",
+        "bytes": 13290,
+        "sha256": "d991a9f755dfa649e313e4ea0df9d201bc744bab8c27888a4eccd37834cdeab8"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/spec/source-static-review.md",
+        "bytes": 2545,
+        "sha256": "0660d96eee4e119ff277b42a0cf72bc95b4ee2ad39f07c3b2a7683fa944b7c1f"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/standards/source-static-review.json",
+        "bytes": 24356,
+        "sha256": "12f66e70de039922c130b5eb098586cc899466d0c0558d958192b9cc52e39444"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-source-20261019/standards/source-static-review.md",
+        "bytes": 2264,
+        "sha256": "f0f4eed7bdc0eed9788e0f2618e5682a2398296a8aecb1a9d6f1a4129bfbfe6d"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/root-corrective-runtime-scheduling.json",
+        "bytes": 2421,
+        "sha256": "6383e3ec000d3694b6c0a61b21a56f5757931786f8e02575529830ea4a0c5b53"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/after.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/before.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/cache-after.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/cache-before.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/command.txt",
+        "bytes": 254,
+        "sha256": "ff54a77d399efaef845d33f8ea7145c59a12b540ef2b5c74ae5c46037df8ef59"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/inputs-after.check",
+        "bytes": 4004,
+        "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/inputs-before.check",
+        "bytes": 4004,
+        "sha256": "139a7bae3f90fe66be6fb500bc981cc3d0ea546c7df428bce967383d950f1618"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/meta",
+        "bytes": 30,
+        "sha256": "0711259707234a8d072ae8a4703ba37e4eb19d24a0e19dab0ba8735d665d232d"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/source-after.check",
+        "bytes": 42679,
+        "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/source-before.check",
+        "bytes": 42679,
+        "sha256": "17ae4eb33bfe383eb7ec23727c951f50caa9c3a04b07af92b072c55a743f85b6"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/stderr",
+        "bytes": 12421,
+        "sha256": "829c7ecf1cc1bca03294f8982b78c52d645311669099b2a7e99bc8704a4f7c5f"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/runtime/stdout",
+        "bytes": 148455,
+        "sha256": "085906ef6fc4136725f587a9f01ab3224e26fd5fa28be34ec29c64f9ef8e8fe3"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/source.expected.sha256",
+        "bytes": 64441,
+        "sha256": "d305ad77967de95d1614c9409b77405ebc00ddc6206876394316b49062958cd4"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-commit-recovery-runtime-20261019/validate.sh",
+        "bytes": 3321,
+        "sha256": "1711f4b078ddf28d4148812925817980ff521584a8e953a55940b6ec81be7485"
+      }
+    ],
+    "artifact_pins_verified": [
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/solana.so",
+        "bytes": 682040,
+        "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_token_gate.so",
+        "bytes": 127264,
+        "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/deploy/coremine_advance_proxy.so",
+        "bytes": 767552,
+        "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_associated_token_account-1.1.1.so",
+        "bytes": 105032,
+        "sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/pinocchio_token_program.so",
+        "bytes": 100312,
+        "sha256": "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token-3.5.0.so",
+        "bytes": 134080,
+        "sha256": "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/programs/elf/spl_token_2022-11.0.0.so",
+        "bytes": 615936,
+        "sha256": "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/perp_miner/build/perp-miner",
+        "bytes": 71568,
+        "sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7",
+        "bytes": 167989704,
+        "sha256": "3fdb50d37bf20cfbf9ecc49509562a72a316b40f672f91b55b56b6acb04d4387",
+        "scope": "actual compiled host test executable; not SBF"
+      }
+    ]
+  },
+  "actual_terminal": {
+    "command": "timeout --kill-after=15 450 /home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client finite_cold_mining_ -- --test-threads=1 --nocapture",
+    "child_exit": 0,
+    "outer_exit": 0,
+    "integrity_exit": 0,
+    "wrapper_seconds": 35.559,
+    "host_compile_reported_seconds": 5.87,
+    "test_harness_seconds": 29.64,
+    "passed": 2,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 34,
+    "bound_seconds": 450,
+    "kill_grace_seconds": 15,
+    "stdout": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stdout",
+      "bytes": 148455,
+      "sha256": "085906ef6fc4136725f587a9f01ab3224e26fd5fa28be34ec29c64f9ef8e8fe3"
+    },
+    "stderr": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/stderr",
+      "bytes": 12421,
+      "sha256": "829c7ecf1cc1bca03294f8982b78c52d645311669099b2a7e99bc8704a4f7c5f"
+    },
+    "meta": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/meta",
+      "bytes": 30,
+      "sha256": "0711259707234a8d072ae8a4703ba37e4eb19d24a0e19dab0ba8735d665d232d"
+    },
+    "exit": {
+      "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-commit-recovery-runtime/raw/runtime/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "compiler_warning_headers_including_summaries": 32,
+    "tool_handle_root_reported": 21260,
+    "root_reported_handle_consumed_exit": 0,
+    "scope": "One actual offline locked host Cargo command filtered to finite_cold_mining_ and both token variants; 34 other host tests were not run."
+  },
+  "build_and_workload": {
+    "actual_host_compile": true,
+    "host_compile_seconds": 5.87,
+    "C_rebuild": false,
+    "SBF_rebuild": false,
+    "make_invoked_by_fixture": "Existing make -s prerequisite check runs; prebuilt newer miner and exact before/after hash + nanosecond mtime establish no C rebuilding.",
+    "native_miner": {
+      "bytes": 71568,
+      "sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736",
+      "before_after_mtime_ns": 1792395270970658836
+    },
+    "actual_SBF_invocations": [
+      "Mine createCurrencyV2/startEpoch/fixSeed/proof/admission/collection/cleanup",
+      "Token Gate initialization/mint CPI"
+    ],
+    "advance_proxy": "Compile-time included ELF; pda=false so not loaded or invoked.",
+    "token_and_ATA_programs": "Exact cached LiteSVM binaries pinned; both Classic Token and Token Extensions exercised.",
+    "proof_parameters": {
+      "modulus_bytes": 256,
+      "public_test_factors": true,
+      "squarings": 1000,
+      "primality_rounds": 64,
+      "successful_advance_actions_per_case": 89,
+      "work_window_seconds": 10,
+      "proof_window_seconds": 14
+    },
+    "proof_scope": "Real existing C native-run/native-prove plus SVM proof instructions under controlled Clock/SlotHashes/finalized reports. Public-factor test modulus and T1000 do not qualify real setup assumptions, EVM T65536 or live timing."
+  },
+  "actual_assertion_coverage": [
+    {
+      "scope": "cold initial admission",
+      "source": "solana/tests/native_client_svm.ts:337",
+      "actual": "Each case starts with created currency/no epoch. Fee-cap, reserve/funds, rent and unknown fee refusals preserve no mining directory, no signed pending/completed action and no new broadcast; explicit signature counters cover fee/funds/rent refusals."
+    },
+    {
+      "scope": "canonical bootstrap",
+      "source": "solana/tests/native_client_svm.ts:373; solana/programs/solana/tests/native_client.rs:725",
+      "actual": "Pending bootstrap cannot release work; missing starting block/hash remains unavailable; retained bootstrap failure refuses. Actual start/fixSeed instructions produce a nonzero canonical epoch-1 seed tied to native domain and captured starting-bank hash and floor."
+    },
+    {
+      "scope": "named commitment boundary",
+      "source": "solana/tests/native_client_svm.ts:398",
+      "actual": "First send pending; decoded persisted wire signature exactly equals saved signature; actual finalized/no-error status; pending bytes unchanged before retirement; next call submitted with exactly one completion, no pending, same commitment and retained finality floor; next call committed without rebroadcast. Permanent selected epoch unchanged."
+    },
+    {
+      "scope": "four committed lost replies/restarts per token",
+      "source": "solana/programs/solana/tests/native_client.rs:349; solana/programs/solana/tests/native_client.rs:785; solana/tests/native_client_svm.ts:80",
+      "actual": "Each uncertain-start, uncertain-seed, uncertain-proof-submission and uncertain-cleanup child is actually killed with SIGKILL after the SVM commit and deliberately lost response. Subsequent finite child phases resume the same private journal. Rust asserts four lost committed replies and exact 102 successful sends."
+    },
+    {
+      "scope": "old epoch retention and stale pool refusal",
+      "source": "solana/tests/native_client_svm.ts:988; solana/tests/native_client_svm.ts:1031",
+      "actual": "A newer latest epoch exists while old proof wire pending. Overriding selection refuses without sending/mutation; targeted epoch minimum-context failure preserves journal/wire and no broadcast; valid next call retires old finalized pending and retains selection. Separate verify-resume stale read also refuses without sending."
+    },
+    {
+      "scope": "full configured proof and conservation",
+      "source": "solana/tests/native_client_svm.ts:1064; solana/tests/native_client_svm.ts:1114",
+      "actual": "Upload and proof phases reach waiting-finality, 89 exact advance completions, single commit/begin/admit/collect/close-direct-v1, no invented individual-close actions. On collection and closed restart: mined total, mint supply, Gate mined total and recipient ATA amount each 5; claim and collected count each 1; recipient owner/mint and epoch/currency bindings exact."
+    },
+    {
+      "scope": "atomic collection, rollback, cleanup and closed restart",
+      "source": "solana/tests/native_client_svm.ts:901; solana/programs/solana/tests/native_client.rs:440",
+      "actual": "Actual collection + ATA creation send at index101, then deliberate wrong-refund cleanup on a cloned already-collected bank fails second close with Custom2012; full nonpayer accounts/data/owners/rent unchanged and payer fee only. Live atomic cleanup index102 closes three accounts/refunds exact balance and one journaled action. Closed restart makes no duplicate lifecycle completion."
+    }
+  ],
+  "independent_financial_audit": {
+    "live_records": 204,
+    "per_transaction_payer_equations_checked": 204,
+    "per_transaction_nonpayer_account_sum_equations_checked": 204,
+    "sequential_payer_equations_checked": 202,
+    "sequential_nonpayer_lamport_observations_checked": 220,
+    "live_fees_lamports": 1020000,
+    "live_compute_units": 173068701,
+    "per_token": [
+      {
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+        "transactions": 102,
+        "fees_lamports": 510000,
+        "payer_initial": 10000000000,
+        "payer_final": 9985758760,
+        "net_payer_debit": 14241240,
+        "net_other_lamports": 13731240,
+        "positive_other_lamport_increments": 28930600,
+        "negative_other_lamport_decrements": 15199360,
+        "peak_payer_capital_debit": 29435600,
+        "compute_units": 86038207,
+        "maximum_compute_units": 1183370,
+        "maximum_signed_packet_bytes": 836,
+        "maximum_loaded_account_bytes": 1038048,
+        "account_lamport_continuity_checks": 110,
+        "observed_nonpayer_accounts": 10,
+        "last_two_actual_records": [
+          {
+            "account_lamport_deltas": [
+              {
+                "address": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+                "after": 2032000,
+                "before": 2032000
+              },
+              {
+                "address": "6QaYanswzucVPCEX2rtSaPeoCNVUjzrCd1PNNU79rrkD",
+                "after": 3738880,
+                "before": 3738880
+              },
+              {
+                "address": "AnucBqKjXZBCKdHBskrPVfzybR8UArakR4p2H87vQkbh",
+                "after": 1066800,
+                "before": 1066800
+              },
+              {
+                "address": "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+                "after": 1503680,
+                "before": 1503680
+              },
+              {
+                "address": "BJFZUWYLeojLEQmdzAcn2eysekuBXY8Geach7mfaeS8f",
+                "after": 2032000,
+                "before": 0
+              },
+              {
+                "address": "CGPhd6uceQ3Yz5wJFS7wu9aXkqGTxhqnpKgn4wfMa46f",
+                "after": 2032000,
+                "before": 2032000
+              },
+              {
+                "address": "F7BVE9g9q3y3MBKGAPBCshFJKajp1eaeY4JNXhnSUNF",
+                "after": 1488440,
+                "before": 0
+              },
+              {
+                "address": "J6HM1rZU9HmyqKUzNqrVN3L8CtJWWzku4Wb4vNdXDSjY",
+                "after": 1341120,
+                "before": 1341120
+              }
+            ],
+            "aggregate_mode": null,
+            "cleanup_mode": "cold",
+            "compute_units": 59995,
+            "detached": false,
+            "fee_lamports": 5000,
+            "index": 101,
+            "instruction_count": 4,
+            "loaded_account_bytes": 1038048,
+            "other_lamports_delta": 3520440,
+            "packet_bytes": 711,
+            "paid_client": false,
+            "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+            "payer_after": 9970564400,
+            "payer_before": 9974089840,
+            "pda_worker": false,
+            "stage": "other",
+            "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "writable_accounts": [
+              "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+              "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+              "6QaYanswzucVPCEX2rtSaPeoCNVUjzrCd1PNNU79rrkD",
+              "AnucBqKjXZBCKdHBskrPVfzybR8UArakR4p2H87vQkbh",
+              "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+              "BJFZUWYLeojLEQmdzAcn2eysekuBXY8Geach7mfaeS8f",
+              "CGPhd6uceQ3Yz5wJFS7wu9aXkqGTxhqnpKgn4wfMa46f",
+              "F7BVE9g9q3y3MBKGAPBCshFJKajp1eaeY4JNXhnSUNF",
+              "J6HM1rZU9HmyqKUzNqrVN3L8CtJWWzku4Wb4vNdXDSjY"
+            ]
+          },
+          {
+            "account_lamport_deltas": [
+              {
+                "address": "51JRnpRtQ37AVkXpRBhtzdYhK8MnpYwSq8m3Rq76UoNn",
+                "after": 0,
+                "before": 12232640
+              },
+              {
+                "address": "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+                "after": 0,
+                "before": 1503680
+              },
+              {
+                "address": "Bwm56wygGPEN5GYB8W9EuaxnFufS2nY7YDaGm4imswTU",
+                "after": 0,
+                "before": 1463040
+              }
+            ],
+            "aggregate_mode": null,
+            "cleanup_mode": "cold",
+            "compute_units": 19691,
+            "detached": false,
+            "fee_lamports": 5000,
+            "index": 102,
+            "instruction_count": 8,
+            "loaded_account_bytes": 706759,
+            "other_lamports_delta": -15199360,
+            "packet_bytes": 531,
+            "paid_client": false,
+            "payer": "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+            "payer_after": 9985758760,
+            "payer_before": 9970564400,
+            "pda_worker": false,
+            "stage": "other",
+            "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "writable_accounts": [
+              "51EcuDV5iU3tdkwETSZN64XeneRGrFtADLN86LmEaDsV",
+              "51JRnpRtQ37AVkXpRBhtzdYhK8MnpYwSq8m3Rq76UoNn",
+              "AQ77m7HwBMkAWa6KBwYcJwv6J3ESX5NetGgtm8M5Xto6",
+              "Bwm56wygGPEN5GYB8W9EuaxnFufS2nY7YDaGm4imswTU"
+            ]
+          }
+        ]
+      },
+      {
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+        "transactions": 102,
+        "fees_lamports": 510000,
+        "payer_initial": 10000000000,
+        "payer_final": 9985733360,
+        "net_payer_debit": 14266640,
+        "net_other_lamports": 13756640,
+        "positive_other_lamport_increments": 28956000,
+        "negative_other_lamport_decrements": 15199360,
+        "peak_payer_capital_debit": 29461000,
+        "compute_units": 87030494,
+        "maximum_compute_units": 1184517,
+        "maximum_signed_packet_bytes": 836,
+        "maximum_loaded_account_bytes": 1553672,
+        "account_lamport_continuity_checks": 110,
+        "observed_nonpayer_accounts": 10,
+        "last_two_actual_records": [
+          {
+            "account_lamport_deltas": [
+              {
+                "address": "7aaemtWvZe7r1w76MYHn1sSKMDZJGKK7WxevpCeuRKGp",
+                "after": 1066800,
+                "before": 1066800
+              },
+              {
+                "address": "7idYbtkj3exQkV9FYtadHUMYW4ChsFQ8XGunUtqAjdjj",
+                "after": 2032000,
+                "before": 2032000
+              },
+              {
+                "address": "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+                "after": 1503680,
+                "before": 1503680
+              },
+              {
+                "address": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+                "after": 2032000,
+                "before": 2032000
+              },
+              {
+                "address": "DLPEegVE3KDAcUBfkYtSAiypT4yraZY4pV1eWZatsuRC",
+                "after": 3738880,
+                "before": 3738880
+              },
+              {
+                "address": "EFmXbsJsLsf6q3gvHaVmB5A3hXY2m8Qsm5Egu8FLw6a7",
+                "after": 1341120,
+                "before": 1341120
+              },
+              {
+                "address": "FbY3BrNA38YLQhqhMyFqGrjiCrRokcfcGvWAixeWQk3F",
+                "after": 2032000,
+                "before": 0
+              },
+              {
+                "address": "J3e4J5cmPrCYfzJVoLuBDC2UFZNcKcpjHXVWBTXNkFyz",
+                "after": 1513840,
+                "before": 0
+              }
+            ],
+            "aggregate_mode": null,
+            "cleanup_mode": "cold",
+            "compute_units": 60953,
+            "detached": false,
+            "fee_lamports": 5000,
+            "index": 101,
+            "instruction_count": 4,
+            "loaded_account_bytes": 1553672,
+            "other_lamports_delta": 3545840,
+            "packet_bytes": 711,
+            "paid_client": false,
+            "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+            "payer_after": 9970539000,
+            "payer_before": 9974089840,
+            "pda_worker": false,
+            "stage": "other",
+            "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "writable_accounts": [
+              "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+              "7aaemtWvZe7r1w76MYHn1sSKMDZJGKK7WxevpCeuRKGp",
+              "7idYbtkj3exQkV9FYtadHUMYW4ChsFQ8XGunUtqAjdjj",
+              "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+              "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+              "DLPEegVE3KDAcUBfkYtSAiypT4yraZY4pV1eWZatsuRC",
+              "EFmXbsJsLsf6q3gvHaVmB5A3hXY2m8Qsm5Egu8FLw6a7",
+              "FbY3BrNA38YLQhqhMyFqGrjiCrRokcfcGvWAixeWQk3F",
+              "J3e4J5cmPrCYfzJVoLuBDC2UFZNcKcpjHXVWBTXNkFyz"
+            ]
+          },
+          {
+            "account_lamport_deltas": [
+              {
+                "address": "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+                "after": 0,
+                "before": 1503680
+              },
+              {
+                "address": "AhffRXb148eBMAMrR7GRQp8kKzrg1pKpjXCPMLAqZEkr",
+                "after": 0,
+                "before": 12232640
+              },
+              {
+                "address": "zhJyovf7Tj1CLtEGk3J8XjjYbrEkYMq8z88kz59HU4t",
+                "after": 0,
+                "before": 1463040
+              }
+            ],
+            "aggregate_mode": null,
+            "cleanup_mode": "cold",
+            "compute_units": 19691,
+            "detached": false,
+            "fee_lamports": 5000,
+            "index": 102,
+            "instruction_count": 8,
+            "loaded_account_bytes": 706759,
+            "other_lamports_delta": -15199360,
+            "packet_bytes": 531,
+            "paid_client": false,
+            "payer": "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+            "payer_after": 9985733360,
+            "payer_before": 9970539000,
+            "pda_worker": false,
+            "stage": "other",
+            "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "writable_accounts": [
+              "4BPtRf2rLgKUwxypmCupJDFi69cLitXwvkUysT59vEME",
+              "87UxPXTdWvc8axCmvKRt4g6fRjocDLvZWwAwvgXVnVg",
+              "AhffRXb148eBMAMrR7GRQp8kKzrg1pKpjXCPMLAqZEkr",
+              "zhJyovf7Tj1CLtEGk3J8XjjYbrEkYMq8z88kz59HU4t"
+            ]
+          }
+        ]
+      }
+    ],
+    "separate_cloned_failed_cleanup_controls": [
+      {
+        "all_nonpayer_accounts_unchanged": true,
+        "compute_units": 10687,
+        "error": {
+          "InstructionError": [
+            5,
+            {
+              "Custom": 2012
+            }
+          ]
+        },
+        "fee_lamports": 5000,
+        "packet_bytes": 563,
+        "payer_fee_only": true
+      },
+      {
+        "all_nonpayer_accounts_unchanged": true,
+        "compute_units": 10687,
+        "error": {
+          "InstructionError": [
+            5,
+            {
+              "Custom": 2012
+            }
+          ]
+        },
+        "fee_lamports": 5000,
+        "packet_bytes": 563,
+        "payer_fee_only": true
+      }
+    ],
+    "separate_failure_fees_not_added_to_live_totals": 10000,
+    "separate_failure_CU_not_added_to_live_totals": 21374,
+    "epoch_rent_records": [
+      {
+        "epoch": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+        "epoch_account_bytes": 272,
+        "fee_lamports": 5000,
+        "payer_after": 9991811200,
+        "payer_before": 9993848200,
+        "rent_lamports": 2032000,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+        "epoch": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+        "epoch_account_bytes": 272,
+        "fee_lamports": 5000,
+        "payer_after": 9991811200,
+        "payer_before": 9993848200,
+        "rent_lamports": 2032000,
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      }
+    ],
+    "epoch_seed_records": [
+      {
+        "actual_seed": [
+          246,
+          58,
+          60,
+          156,
+          108,
+          27,
+          164,
+          26,
+          251,
+          51,
+          108,
+          129,
+          183,
+          72,
+          4,
+          151,
+          41,
+          7,
+          85,
+          155,
+          136,
+          136,
+          177,
+          73,
+          182,
+          46,
+          105,
+          117,
+          75,
+          228,
+          167,
+          132
+        ],
+        "epoch": "278oL4tCq4Y1XmEh8KEXzm8r9quuJsiCv9U6HuY5XSGX",
+        "fee_lamports": 5000,
+        "payer_after": 9991806200,
+        "payer_before": 9991811200,
+        "slot": 102,
+        "starting_bank_hash": [
+          174,
+          235,
+          173,
+          74,
+          121,
+          111,
+          204,
+          46,
+          21,
+          220,
+          76,
+          96,
+          97,
+          180,
+          94,
+          217,
+          179,
+          115,
+          242,
+          106,
+          223,
+          199,
+          152,
+          202,
+          125,
+          45,
+          140,
+          197,
+          129,
+          130,
+          113,
+          142
+        ],
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+        "actual_seed": [
+          38,
+          247,
+          132,
+          128,
+          194,
+          37,
+          18,
+          71,
+          128,
+          208,
+          74,
+          236,
+          37,
+          169,
+          252,
+          219,
+          240,
+          254,
+          245,
+          208,
+          115,
+          4,
+          191,
+          90,
+          19,
+          171,
+          164,
+          202,
+          92,
+          48,
+          4,
+          104
+        ],
+        "epoch": "AavuwMpnKm1mNturf7uL2YRu4j8NWbWxgXRSXyJGm9Rp",
+        "fee_lamports": 5000,
+        "payer_after": 9991806200,
+        "payer_before": 9991811200,
+        "slot": 102,
+        "starting_bank_hash": [
+          174,
+          235,
+          173,
+          74,
+          121,
+          111,
+          204,
+          46,
+          21,
+          220,
+          76,
+          96,
+          97,
+          180,
+          94,
+          217,
+          179,
+          115,
+          242,
+          106,
+          223,
+          199,
+          152,
+          202,
+          125,
+          45,
+          140,
+          197,
+          129,
+          130,
+          113,
+          142
+        ],
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      }
+    ],
+    "scope": "204 live transactions means successful transactions in two independent owned SVM banks. It does not mean external/live network traffic. Account net flows include persistent setup/epoch/ATA deposits and do not supply a complete rent/deposit classification, lifecycle cap or matched savings comparison."
+  },
+  "retained_evidence_limits": [
+    "Successful fixture removes private directories only after assertions. Successful exact wire/signature/pending/fence/selection checks are executed assertion evidence, not independently retained successful wire bytes/signatures or complete final journal snapshots.",
+    "Raw transaction observations retain fee/CU/packet/account-lamport deltas, not complete successful raw transaction wire/hash and final account-data dumps. Supply/recipient/claim/Gate state claims are supported by actual passing assertions against SVM state.",
+    "Controlled two-identity RPC facades share the owned SVM. Controlled Clock/SlotHashes/cache hashes/finality are not independent endpoint consensus, real block production or live14s qualification.",
+    "Both token banks have independent supplies; no global shared-supply, general future-epoch autonomy or budgeted PDA/full cold pre-C deployment/layout admission is established.",
+    "No full user-paid worker/coldstart/status-resume-stop/full cancellation, throughput/complete lifecycle cost optimization, matched savings, full native EVM/Solana, PRRP integration or public qualification is inferred.",
+    "No target execution, product imports, compiler invocation, test, RPC, signing, keys, funds or public operation performed by reviewer; existing provider/continuous/live/Gate/window/external RPC/123/238/SERVER/211/Core holds remain."
+  ],
+  "reused_only": {
+    "static": {
+      "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+      "child_exit": 0,
+      "elapsed_seconds": 0.428,
+      "new_execution": false
+    },
+    "compatibility_units": {
+      "original_evidence": "e58375906a3ed33b391c326b826e8a906107cbb4",
+      "passed": 3,
+      "elapsed_seconds": 0.438,
+      "scope": "Unchanged default/refusal unit modules and production consumed inputs only; not new positive cold acceptance.",
+      "new_execution": false
+    },
+    "not_a_combined_five_test_command": true
+  },
+  "original_failures_preserved": [
+    {
+      "runtime_evidence": "e58375906a3ed33b391c326b826e8a906107cbb4",
+      "manifest": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-epoch-runtime-failure/manifest.json",
+        "bytes": 18329,
+        "sha256": "15884a8f2edc19fba8357a3bbc97b4cae6df041cbbd7707c1954332f9a4a3e4f"
+      },
+      "disposition": "Original host 0 PASS/2 FAIL/exit101 remains failed, including wrong first-call submitted expectation and partial 8 tx/40,000 fees; not relabelled by new run."
+    },
+    {
+      "diagnosis_evidence": "05518c477fa44412897c7227c95eed9583232f64",
+      "manifest": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-epoch-runtime-diagnosis/manifest.json",
+        "bytes": 974,
+        "sha256": "a13ab5fd82a66e28de297a657e80c4d45533bd99c39b6226ebf60f59252e9d03"
+      },
+      "disposition": "Read-only diagnosis retained; no old runtime GREEN fabricated."
+    },
+    {
+      "earlier_typecheck_failure": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-epoch-validation-failure/manifest.json",
+        "bytes": 6771,
+        "sha256": "7cb9f1c0203dab838bf301e68f425c878c1019084c5c9eed0b013eb8c54b131f"
+      },
+      "later_typefix": {
+        "path": "/home/r/Projects/coremine-native-cold-commit-recovery-runtime-20261019/evidence/agent/native-cold-epoch-typefix/manifest.json",
+        "bytes": 4943,
+        "sha256": "b4c5751b41c2f9e6fea74b5f81033b655faaecb29c9150f7645140fa52a1887b"
+      },
+      "disposition": "Original TS2739 failure and actual once-only static correction retain their exact historic scopes."
+    }
+  ],
+  "integration_authority": "Review is bounded DATA disposition only. Root remains sole integrator/Main/remote writer; no runtime/public/provider exception supplied."
+}

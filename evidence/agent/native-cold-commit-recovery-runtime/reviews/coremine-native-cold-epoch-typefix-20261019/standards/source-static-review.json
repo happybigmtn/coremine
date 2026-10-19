@@ -1,0 +1,487 @@
+{
+  "review_axis": "Standards",
+  "review_kind": "AFFECTED_FIXTURE_SOURCE_PLUS_FAILED_AND_CORRECTED_STATIC_DATA",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+  "bounded_static_data_verdict": "CLEAR",
+  "runtime_data_verdict": "UNRUN",
+  "head": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "base_failed_evidence": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+  "original_source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+  "original_tested_head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+  "evidence": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "worktree": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019",
+  "findings": [],
+  "source_image": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8",
+    "after_sha256": "6f4649f43a42837804b943e633a81078eb142bc9f49dd63d0531e108eb65a963",
+    "bytes": 69893
+  },
+  "verification": {
+    "entire_Source_delta_one_explicit_byte_copy": true,
+    "all_other_Source_production_assertions_unchanged": true,
+    "readonly_encoder_and_mutable_helper_types_checked": {
+      "encoder": "getAddressEncoder():FixedSizeEncoder<Address,32>",
+      "helper": "pda(label:string,...seeds:Array<Uint8Array>)",
+      "SDK_declaration": {
+        "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/addresses/dist/types/address.d.ts",
+        "bytes": 6037,
+        "sha256": "f7e6fd45ca574d4d594ccb5d44d997b12e56b3753a653debee80f23c3e293715"
+      }
+    },
+    "32seedbytes_and_domain_unchanged": true,
+    "casts_added": false,
+    "assertions_removed": false,
+    "maps": {
+      "old": {
+        "source": {
+          "count": 351,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/source.expected.sha256",
+            "bytes": 60229,
+            "sha256": "1ebcd67cc994e586c4cb1a4902fb51dc44b63270f4f0678d2e9ba89a3a690af0"
+          },
+          "current_bytes_and_both_checks_match": true
+        },
+        "inputs": {
+          "count": 43,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/inputs.expected.sha256",
+            "bytes": 6370,
+            "sha256": "612946045ba5b38cefad70a8156fb497f67ebdb2f9da8faeb2cf67cb1266eb98"
+          },
+          "current_bytes_and_both_checks_match": true
+        },
+        "cache": {
+          "count": 4155,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/cache.expected.sha256",
+            "bytes": 766659,
+            "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+          },
+          "current_bytes_and_both_checks_match": true
+        }
+      },
+      "new": {
+        "source": {
+          "count": 351,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/source.expected.sha256",
+            "bytes": 60931,
+            "sha256": "a407919137d7413029551c64edcfeffb60760a528c722cfd71272ded5ccfe55b"
+          },
+          "current_bytes_and_both_checks_match": true
+        },
+        "inputs": {
+          "count": 43,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/inputs.expected.sha256",
+            "bytes": 6412,
+            "sha256": "f9186a8da8d71065e2c4b55e1c4a287d2becedbdedf8d677adc7a64155b0ea06"
+          },
+          "current_bytes_and_both_checks_match": true
+        },
+        "cache": {
+          "count": 4155,
+          "expected": {
+            "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/cache.expected.sha256",
+            "bytes": 766659,
+            "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+          },
+          "current_bytes_and_both_checks_match": true
+        }
+      }
+    },
+    "original_raw_count": 27,
+    "corrected_raw_count": 19
+  },
+  "packet": {
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/manifest.json",
+      "bytes": 4943,
+      "sha256": "b4c5751b41c2f9e6fea74b5f81033b655faaecb29c9150f7645140fa52a1887b"
+    },
+    "failed_manifest": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/manifest.json",
+      "bytes": 6771,
+      "sha256": "7cb9f1c0203dab838bf301e68f425c878c1019084c5c9eed0b013eb8c54b131f"
+    },
+    "handoff": {
+      "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/handoff.md",
+      "bytes": 1871,
+      "sha256": "8bd732403dd280f720106a3dd2a856d003f44ab3896821e85334e28eefdf4b4e"
+    },
+    "old_and_new_raw_summary_pins": [
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/inputs.expected.sha256",
+        "bytes": 6370,
+        "sha256": "612946045ba5b38cefad70a8156fb497f67ebdb2f9da8faeb2cf67cb1266eb98"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/miner.expected.mtime",
+        "bytes": 47,
+        "sha256": "35536582a456af0970bb6b22fad5a6f9e7ec52fcb6737f035831703bc35e843f"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/preparation.json",
+        "bytes": 1545,
+        "sha256": "5323fe9046d70c875f24784514aa9f34a3e0b0e7219fea65f7d60b607d40cdc2"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/resources.json",
+        "bytes": 1169,
+        "sha256": "98f97662ba01c566b62a5e0cfdfb85f020efb8c054ec48216ae3231546f2fc0f"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/handoff.txt",
+        "bytes": 5041,
+        "sha256": "5192f41f0fc1d01f514dcc279f50205d20ac8a77ef420a714567837eaf340456"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/inputs.json",
+        "bytes": 11104,
+        "sha256": "746e4376f223dadc599337c24549f7e2f065f981a23993f270f3ea508ae46af6"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/root-runtime-scope.json",
+        "bytes": 1282,
+        "sha256": "7a376fd39222bca113fb2cffa2eece73390619a177f2ba0ec4fe93f3e1395da6"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/spec-correction-review.json",
+        "bytes": 4570,
+        "sha256": "b7c8d94302158660f3097c63d9dce2a5554900f204f5d0861d0424bb0d4e65c6"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/spec-correction-review.md",
+        "bytes": 1909,
+        "sha256": "b84f999a7598117f0aaa8fdc3f6109dba5bf25cceaa239a55661a6315c6ddbb6"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/standards-correction-review.json",
+        "bytes": 8309,
+        "sha256": "a31c38d12fd83183420c1846deb948696d7008e0567f7ae230a1d55494051674"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/review-and-scope/standards-correction-review.md",
+        "bytes": 1892,
+        "sha256": "6c850098e18a02bc51876f994d14cdd5390081da2ee2d0f68b103f61472ba3c1"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/source.expected.sha256",
+        "bytes": 60229,
+        "sha256": "1ebcd67cc994e586c4cb1a4902fb51dc44b63270f4f0678d2e9ba89a3a690af0"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/after.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/before.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/cache-after.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/cache-before.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/command.txt",
+        "bytes": 263,
+        "sha256": "a265ba0567b5e0db4a840699d794d3a20f08551bc8232f0cda6459b16eb8653e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/inputs-after.check",
+        "bytes": 3704,
+        "sha256": "5c1ab9ffdeb52b9de0946c4aa121c1b061bdf54074ad106712a374a0ab97341b"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/inputs-before.check",
+        "bytes": 3704,
+        "sha256": "5c1ab9ffdeb52b9de0946c4aa121c1b061bdf54074ad106712a374a0ab97341b"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/meta",
+        "bytes": 29,
+        "sha256": "70898b9eaab4080bcd31bc9e99d55af590c3af7d56896c6aef89f7df392f03bf"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/phase.exit",
+        "bytes": 39,
+        "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/source-after.check",
+        "bytes": 38467,
+        "sha256": "dca366b6741773c5d2e26269d97030f841c0a2c440f723055333dd838a215663"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/source-before.check",
+        "bytes": 38467,
+        "sha256": "dca366b6741773c5d2e26269d97030f841c0a2c440f723055333dd838a215663"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/stdout",
+        "bytes": 210,
+        "sha256": "3fc8ad42229030289afe7e6c997d467d0424006d6e17d23a935888f77c2f741e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/validate.sh",
+        "bytes": 3987,
+        "sha256": "88f5d6b7941c839123448a13f99ee9b560e5d516c2b0961a423fd245e01cb12d"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/resources.json",
+        "bytes": 1169,
+        "sha256": "98f97662ba01c566b62a5e0cfdfb85f020efb8c054ec48216ae3231546f2fc0f"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/outcome.md",
+        "bytes": 1889,
+        "sha256": "394af1a40f5ca228cb91aeb53d955dcfe25ced7db34b39fe86d22d1745d16391"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/inputs.expected.sha256",
+        "bytes": 6412,
+        "sha256": "f9186a8da8d71065e2c4b55e1c4a287d2becedbdedf8d677adc7a64155b0ea06"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/preparation.json",
+        "bytes": 576,
+        "sha256": "fd9a0178ce7171fa429ebf2135605a024bda61a72333142a212250cd6cfdf57a"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/resources.json",
+        "bytes": 876,
+        "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/source.expected.sha256",
+        "bytes": 60931,
+        "sha256": "a407919137d7413029551c64edcfeffb60760a528c722cfd71272ded5ccfe55b"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/after.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/before.diff",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/cache-after.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/cache-before.check",
+        "bytes": 509049,
+        "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/command.txt",
+        "bytes": 265,
+        "sha256": "2d716297b7af645030aa271e953d15ce664ffe4415843664e363c91d94f66d2b"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-after.check",
+        "bytes": 3746,
+        "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-before.check",
+        "bytes": 3746,
+        "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/meta",
+        "bytes": 29,
+        "sha256": "2ea27f59606e46b306904d83d3f8cf7fbf8509d2ca043f3a17e9e2a7d35d5568"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/source-after.check",
+        "bytes": 39169,
+        "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/source-before.check",
+        "bytes": 39169,
+        "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/validate.sh",
+        "bytes": 2815,
+        "sha256": "e615b6a9aa8501e9d33906a29fad3bf6d1a7edb48950da0ff3b48f7c9ba3f2de"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/resources.json",
+        "bytes": 876,
+        "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/handoff.md",
+        "bytes": 1871,
+        "sha256": "8bd732403dd280f720106a3dd2a856d003f44ab3896821e85334e28eefdf4b4e"
+      }
+    ]
+  },
+  "actual_static": {
+    "original": {
+      "tested_head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+      "sealed_evidence": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+      "child_exit": 1,
+      "seconds": 0.432,
+      "integrity_exit": 0,
+      "diagnostic": "solana/tests/native_client_svm.ts(967,61): error TS2739: Type 'ReadonlyUint8Array<ArrayBuffer>' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': copyWithin, fill, reverse, set, sort\n",
+      "phase_exit": "child_or_stage_exit=1\nintegrity_exit=0\n",
+      "resource": {
+        "tested_source": "8f485f99e1cb124cf0a21d63c32f61af6590b7c4",
+        "tested_head": "0356c4e2b2fa0d64cc07fba6ba1a06fcae05b206",
+        "strict": {
+          "exit": 1,
+          "integrity_exit": 0,
+          "elapsed_seconds": 0.432,
+          "diagnostic": "solana/tests/native_client_svm.ts(967,61): error TS2739: Type ReadonlyUint8Array<ArrayBuffer> is missing the following properties from type Uint8Array<ArrayBufferLike>: copyWithin, fill, reverse, set, sort"
+        },
+        "unit": "NOT_STARTED",
+        "rust_host_build": "NOT_STARTED",
+        "SVM_journeys": "NOT_STARTED",
+        "miner_C_or_rebuild": "NOT_STARTED",
+        "SBF_build": "NOT_STARTED",
+        "source_images_fixed": 351,
+        "inputs_fixed": 43,
+        "node_cache_fixed": 4155,
+        "prebuilt_miner_hash": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736",
+        "prebuilt_miner_mtime_unchanged": true,
+        "active_child_seconds": 0.432,
+        "allocation_seconds": 600,
+        "unused_not_transferred_seconds": 599.568,
+        "transaction_counts_fees_rent_CU": "UNKNOWN; no current runtime executed",
+        "next_dependency": "Owned test-source readonly-byte copy correction only after separately assigned affected source/review; no correction or rerun in this phase."
+      }
+    },
+    "corrected": {
+      "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+      "child_exit": 0,
+      "seconds": 0.408,
+      "integrity_exit": 0,
+      "empty_stdout_stderr": true,
+      "phase_exit": "child_or_stage_exit=0\nintegrity_exit=0\n",
+      "resource": {
+        "phase": "ELIGIBLE_SOURCE_STATIC_PREFLIGHT_ONLY",
+        "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+        "base_failed_evidence": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+        "strict": {
+          "child_exit": 0,
+          "outer_exit": 0,
+          "integrity_exit": 0,
+          "seconds": 0.408,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "limit_seconds": 60,
+          "kill_grace_seconds": 5
+        },
+        "source_images_fixed": 351,
+        "input_images_fixed": 43,
+        "node_cache_fixed": 4155,
+        "source_change": "one explicit mutable byte copy at test PDA seed",
+        "units": "UNRUN",
+        "Cargo_host": "UNRUN",
+        "C_or_SBF_build": "UNRUN",
+        "miner_or_SVM": "UNRUN",
+        "transaction_fee_rent_CU": "UNKNOWN; no target runtime",
+        "budget_relationship": "Distinct assigned static preflight; no transfer of prior unused599.568 seconds",
+        "independent_affected_source_static_data_reviews": "REQUIRED"
+      }
+    },
+    "commands": [
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-validation-failure/raw/strict/command.txt",
+        "bytes": 263,
+        "sha256": "a265ba0567b5e0db4a840699d794d3a20f08551bc8232f0cda6459b16eb8653e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-cold-epoch-typefix-20261019/evidence/agent/native-cold-epoch-typefix/raw/strict/command.txt",
+        "bytes": 265,
+        "sha256": "2d716297b7af645030aa271e953d15ce664ffe4415843664e363c91d94f66d2b"
+      }
+    ],
+    "config_and_compiler_cache_identity": "Same pinned compiler/config/dependencies; Source changed only byte copy, output path relocated; compiler ran --noEmit."
+  },
+  "prior_source_clearances": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.md",
+      "bytes": 2740,
+      "sha256": "414afd19901ae6b9cb695c7599cc4d974f4815cb30f797286114501968cb201f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/source-review.json",
+      "bytes": 14658,
+      "sha256": "954cee3e438145e11f70a16c8687f65c2e0d9da15a5fca79c57456be8e7eabae"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/correction-review.md",
+      "bytes": 1892,
+      "sha256": "6c850098e18a02bc51876f994d14cdd5390081da2ee2d0f68b103f61472ba3c1"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-source-20261019/standards/correction-review.json",
+      "bytes": 8309,
+      "sha256": "a31c38d12fd83183420c1846deb948696d7008e0567f7ae230a1d55494051674"
+    }
+  ],
+  "limits": [
+    "Original TypeScript failure remains failed; no host/SVM/proof/financial failure invented.",
+    "New TypeScript static pass is not target module execution/Node units/Cargo/host/C/SBF/miner/SVM/RPC/signing/fee/rent/CU result.",
+    "Native artifacts referenced for hashes only in corrected static phase, not loaded/rebuilt.",
+    "Old unused599.568 child seconds not transferred; no new runtime authority from review.",
+    "Full both-token cold journey/worker/PDA/pre-C layout/later autonomy/full lifecycle costs/shared/live/public remain open.",
+    "All original adverse/failure/provider/Gate/window/continuous/live/externalRPC/123/238/SERVER/211/native/public holds preserved."
+  ],
+  "standards_application": "Reuse canonical/source Standards/code-review/Solana TS baseline; Fowler heuristics judgment-only/repo overrides; tooling-enforced style omitted.",
+  "review_actions": {
+    "read_only_Git_raw_hash_JSON": true,
+    "test_or_typecheck_or_compiler_execution": false,
+    "Source_changed": false,
+    "duplicate_whole_Source_review": false
+  }
+}
