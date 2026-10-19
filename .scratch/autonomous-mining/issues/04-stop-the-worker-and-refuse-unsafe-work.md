@@ -8,6 +8,6 @@
 
 **Size:** S
 
-- [ ] stop leaves no orphaned miner process and a later start resumes cleanly
-- [ ] Insufficient funds and fee-cap breaches refuse with JSON reasons in simulator tests
-- [ ] status reports totals that match chain state
+- [x] stop leaves no orphaned miner process and a later start resumes cleanly
+- [x] Insufficient funds and fee-cap breaches refuse with JSON reasons in simulator tests
+- [x] status reports totals that match chain state
