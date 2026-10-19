@@ -1,0 +1,243 @@
+{
+  "review_role": "Original independent Spec/funds",
+  "scope": "Affected lock resolution and exact composition; unchanged implementation reviews reused",
+  "source_verdict": "CLEAR_AFFECTED_LOCK_AND_COMPOSITION",
+  "bounded_data_verdict": "CLEAR_OFFLINE_RESOLVER_METADATA_ONLY",
+  "findings": [],
+  "source": "d11176c9acf854f51c4a69ff31c789437191308e",
+  "evidence": "fa309611d364242c5669595b5f3784c3248e3413",
+  "base": "4ae6e2b91d7eb87b5074aa5390520fa7381b7697",
+  "parents": {
+    "api": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+    "bank": "87a2648c23e6b4dc3e8e8222b2f353af40f4eed0"
+  },
+  "worktree": "/home/r/Projects/coremine-native-bank-composed-20261019",
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-bank-composed-20261019/evidence/agent/native-bank-lock-resolution/manifest.json",
+    "sha256": "24082c08206dca7887d0c0acfc4d4aa157da7d69de960f27421dc6b21b1765e2"
+  },
+  "source_paths": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    }
+  },
+  "raw_artifacts": {
+    "evidence/agent/native-bank-lock-resolution/raw/after-source.sha256": {
+      "bytes": 284968,
+      "sha256": "4f04ad7131e4fe2c11014639fe612b0f438cbf212c0a6f2ed2d26525f58ec278"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/after.Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/before-source.sha256": {
+      "bytes": 284968,
+      "sha256": "4f04ad7131e4fe2c11014639fe612b0f438cbf212c0a6f2ed2d26525f58ec278"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/before.Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/command.txt": {
+      "bytes": 111,
+      "sha256": "1b56fb39a28abed28b1d2778e3e932342169068b84de58626d0dd74c47f80db5"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/composition-images.json": {
+      "bytes": 55467,
+      "sha256": "c10cde81d9c83f02205e5d4e1894d3063245d6080acdb8c2ef7a35f48d19a533"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/lock-comparison.json": {
+      "bytes": 318,
+      "sha256": "2d1e8ee44a890845c48e69919c603be8ff168758fc6930a41f8af04add481211"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/lock.diff": {
+      "bytes": 487,
+      "sha256": "b51db2d1bbea8ad3220dbf6aea1705362133f64fde220dd047842c6c8f25b05e"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/meta": {
+      "bytes": 29,
+      "sha256": "fee462ee1957cafa5c8e337c865408c774e692162c846fde73486d8c8dca1405"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/preparation.json": {
+      "bytes": 1215,
+      "sha256": "80a8f24b9c1385a6830764f54908e1cf47f0b6c96ff857c10c88c257a730f7f6"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/resolve.sh": {
+      "bytes": 1796,
+      "sha256": "c90ebeb1f7b38018954be71e24e97e644906396c7711ef002a7228bc8aca0358"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/stderr": {
+      "bytes": 124,
+      "sha256": "3b155580f6a6959f91ff699e590cec7264cf9742ed8afcc1f90fd120525d695d"
+    },
+    "evidence/agent/native-bank-lock-resolution/raw/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "summaries": {
+    "/home/r/Projects/coremine-native-bank-composed-20261019/evidence/agent/native-bank-lock-resolution/resources.json": {
+      "bytes": 408,
+      "sha256": "e58cc4a6db0119281b05e6acaf9a541630d6582f8680fccd2b09ff59e60d47fb"
+    },
+    "/home/r/Projects/coremine-native-bank-composed-20261019/evidence/agent/native-bank-lock-resolution/handoff.md": {
+      "bytes": 2071,
+      "sha256": "102919527c3b57181838cf795ff620c1874dd589324b0160dbfc0b684e147676"
+    }
+  },
+  "reused_reviews": {
+    "original_bank_source_adverse": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.json",
+      "sha256": "9d2034ef941265a3a330b2a053b30716197f07fc00f057e007890f0320e25d7b"
+    },
+    "feature_source_closure": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-feature-source-20261019/spec/source-review.json",
+      "sha256": "bf2c7df9c52c234f8091d923718fd9e44c7f5cc6b420607b06cd345df243685e"
+    },
+    "signer_and_test_source_closure": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/spec/source-review.json",
+      "sha256": "08ed21df55f283a2c1714ab61a8db92f5040738e386fef7558ab212716076140"
+    },
+    "prior_api_unit_data": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-api-units-20261019/spec/final-data-review.json",
+      "sha256": "ef252b4358713026a02cc9d9e3dc26c4ecaa19e1d86446120ddd209195ad618a"
+    }
+  },
+  "independent_verification": {
+    "clean_worktree": true,
+    "manifest_members_git_and_disk_exact": 30,
+    "source_members_at_tested_source_exact": 12,
+    "non_evidence_composition_images": 349,
+    "bank_parent_paths": [
+      "solana/programs/solana/Cargo.toml",
+      "solana/programs/solana/tests/native_client.rs"
+    ],
+    "remaining_347_images_exact_api_parent": true,
+    "only_composition_to_source_delta": "solana/Cargo.lock: three insertions",
+    "before_after_map_images_excluding_lock": 2295,
+    "maps_identical_and_each_before_image_matches_composition_git": true,
+    "lock_records_total": 431,
+    "external_full_records_unchanged": 428,
+    "other_records_unchanged": true,
+    "only_changed_package": {
+      "name": "solana",
+      "version": "0.1.0",
+      "source": null,
+      "other_keys_identical": true
+    },
+    "root_dependencies_added": [
+      "solana-fee",
+      "solana-message",
+      "solana-runtime-transaction"
+    ],
+    "no_dependency_removed": true,
+    "compiled_or_resolved_feature_tree_claim": false,
+    "feature_intent": "Cargo.toml retains reviewed precompiles + persistence-internal; cached LiteSVM 0.18 feature is empty and getter cfg matches; no algorithm or assertion delta."
+  },
+  "actual_resolver": {
+    "argv": [
+      "timeout",
+      "120",
+      "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo",
+      "update",
+      "--offline",
+      "--workspace"
+    ],
+    "cwd": "/home/r/Projects/coremine-native-bank-composed-20261019/solana",
+    "cargo": {
+      "bytes": 42839824,
+      "sha256": "828980723df339d62434390e9fb8ef8831036583343ae2316b7ab5646b5c1953"
+    },
+    "version_record": "cargo1.97.1 c980f4866 2026-06-30",
+    "environment": {
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_HOME": "/home/r/.cargo",
+      "RUSTUP_TOOLCHAIN": "1.97.1",
+      "TMPDIR": "/home/r/.cache/prrp-tmp/cm-su"
+    },
+    "exit_code": 0,
+    "integrity_exit": 0,
+    "child_seconds": 0.533,
+    "child_limit_seconds": 120,
+    "stderr": "Locking 0 packages to latest compatible versions; 11 unchanged dependencies behind latest",
+    "scope": "Actual offline resolver only. Launcher contains no hand-edit, compiler, test or target execution. No independent whole-system network telemetry claim."
+  },
+  "prior_api_identity": {
+    "tested": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+    "evidence": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+    "passes": 14,
+    "bank_fixture_included": false,
+    "current_runtime_requalification": false
+  },
+  "not_run": [
+    "Rust compilation",
+    "native_bank_observations_ two Rust controls",
+    "genuine both-token finite start and seed",
+    "SVM/native bank runtime",
+    "new client typecheck/tests on composed bank tree"
+  ],
+  "residuals": [
+    "Actual bank fee/signature/precompile/priority receipt parity and balance/rent controls remain unexecuted.",
+    "Current-blockhash-only quoting, ALT and nonce limitations remain; full runtime admission is not established.",
+    "Genuine finite caller bootstrap/recovery, early expired-hash replacement, full worker, real mining windows, shared/global and live/public qualification remain open.",
+    "Original 826 signer/test and 11a feature adverse evidence remains preserved; no blanket acceptance or provider-stop exception."
+  ],
+  "authority": "Read-only local review and own report writes only; no new Source implementation vote, execution, native/compiler/RPC/signing/funds/public permission."
+}

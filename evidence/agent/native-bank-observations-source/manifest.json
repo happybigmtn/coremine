@@ -1,0 +1,100 @@
+{
+  "baseline": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "source": "11a057809750ddc17ae285400106227dc011e6ac",
+  "source_paths": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2640,
+      "sha256": "d81b036b027004ae71e12d0b78d6781cdefe38f11e91ca203bf51bc6cd2c473f"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    }
+  },
+  "unchanged": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 36567,
+      "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    }
+  },
+  "inspected_cached_primary_source": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/accounts_db.rs": {
+      "bytes": 20605,
+      "sha256": "ab9aa19dd4ab16d290ed37a981d459e2f9ea759234a9b6e65f9ea46172c05605"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-fee-4.3.2/src/lib.rs": {
+      "bytes": 3837,
+      "sha256": "ef2edccd6b5a4f8095e8473eb0ec0cc5afff3e60c07493194c95c10780ef1349"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-runtime-transaction-4.3.2/src/transaction_meta.rs": {
+      "bytes": 12823,
+      "sha256": "bca73591af8c2466cd1417f5bbd97a9debd25c2a3d688db56332ac4b95dbdb68"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/sanitized.rs": {
+      "bytes": 27824,
+      "sha256": "6b01691ce0f4436628ef1ed11db6f9af6e51b197db33f0605308f1bfea38b19c"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/versions/sanitized.rs": {
+      "bytes": 1482,
+      "sha256": "77cabec0826d6daceb857463b47dfa931d4af47cf8acdb391fe9a09845f61c4b"
+    }
+  },
+  "artifacts": {
+    "evidence/agent/native-bank-observations-source/handoff.md": {
+      "bytes": 3341,
+      "sha256": "5f9bb0858a8132521a413b66ca8648b8222f797d84c83b8df88ccaf60bdce90d"
+    }
+  },
+  "lock_generation": "DEFERRED_ACTUAL_OFFLINE_RESOLVER_REQUIRED",
+  "compilation_tests_runtime": "UNRUN",
+  "affected_source_votes": "REQUIRED",
+  "separate_signer_stub_correction": "6d46658f632264ff22289935d3c67457b75d68d3 / acf0710635d348467008eb0bdb9868ccd3b623ce NOT_COMPOSED"
+}

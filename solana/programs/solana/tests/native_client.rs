@@ -13,6 +13,118 @@ use std::{
     str::FromStr,
 };
 
+// SOURCE ONLY: these bank observations and their proposed controls are UNRUN.
+// This fixture quotes only the bank's current blockhash. It does not invent a
+// historical blockhash queue or resolve durable-nonce fees from outside state.
+fn native_bank_observation(bank: &LiteSVM, method: &str, params: &Value) -> Result<Value, Value> {
+    let invalid = || json!({"code":-32602,"message":"Invalid owned-bank observation parameters"});
+    let clock: Clock = bank.get_sysvar();
+    let config = params.get(1);
+    if let Some(minimum) = config.and_then(|value| value.get("minContextSlot")) {
+        let minimum = minimum.as_u64().ok_or_else(invalid)?;
+        if clock.slot < minimum {
+            return Err(json!({"code":-32016,"message":"Minimum context slot has not been reached",
+                "data":{"contextSlot":clock.slot}}));
+        }
+    }
+    match method {
+        "getBalance" => {
+            let address = anchor_lang::Address::from_str(params[0].as_str().ok_or_else(invalid)?)
+                .map_err(|_| invalid())?;
+            // RPC balance of an absent account is zero; this comes from actual
+            // bank absence, not an invented balance for unavailable observations.
+            Ok(json!({"context":{"slot":clock.slot},"value":bank.get_balance(&address).unwrap_or(0)}))
+        }
+        "getMinimumBalanceForRentExemption" => {
+            let length = usize::try_from(params[0].as_u64().ok_or_else(invalid)?)
+                .map_err(|_| invalid())?;
+            Ok(json!(bank.minimum_balance_for_rent_exemption(length)))
+        }
+        "getFeeForMessage" => {
+            let bytes = STANDARD.decode(params[0].as_str().ok_or_else(invalid)?)
+                .map_err(|_| invalid())?;
+            let message: solana_message::VersionedMessage = wincode::deserialize(&bytes)
+                .map_err(|_| invalid())?;
+            let message = solana_message::SanitizedVersionedMessage::try_from(message)
+                .map_err(|_| invalid())?;
+            if message.message.recent_blockhash() != &bank.latest_blockhash() {
+                return Ok(json!({"context":{"slot":clock.slot},"value":null}));
+            }
+            // Reserved write-lock demotion does not enter either fee calculation
+            // or compute-budget parsing. Actual lookup tables use this bank.
+            let message = solana_message::SanitizedMessage::try_new(
+                message, bank.accounts_db(), &std::collections::HashSet::new(),
+            ).map_err(|_| invalid())?;
+            let config = solana_runtime_transaction::transaction_meta::TransactionConfiguration
+                ::try_from_sanitized_message(&message, bank.get_feature_set_ref())
+                .map_err(|_| invalid())?;
+            let fee = solana_fee::calculate_fee(&message,
+                bank.get_fee_structure().lamports_per_signature,
+                config.priority_fee_lamports, solana_fee::FeeFeatures {});
+            Ok(json!({"context":{"slot":clock.slot},"value":fee}))
+        }
+        _ => Err(invalid()),
+    }
+}
+
+#[test]
+fn native_bank_observations_match_real_fee_balance_and_rent() {
+    let mut bank = LiteSVM::new();
+    let payer = Keypair::new();
+    let recipient = Keypair::new();
+    bank.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
+    let consent = [43u8; 32];
+    let instructions = [
+        solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(100_003),
+        solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_price(123),
+        solana_ed25519_program::new_ed25519_instruction_with_signature(&consent,
+            recipient.sign_message(&consent).as_array(), recipient.pubkey().as_array()),
+        solana_system_interface::instruction::transfer(&payer.pubkey(), &recipient.pubkey(), 1_000_000),
+    ];
+    let message = solana_message::Message::new_with_blockhash(
+        &instructions, Some(&payer.pubkey()), &bank.latest_blockhash());
+    let message = solana_message::VersionedMessage::Legacy(message);
+    let wire = STANDARD.encode(wincode::serialize(&message).unwrap());
+    let quote = native_bank_observation(&bank, "getFeeForMessage", &json!([wire])).unwrap();
+    let before = bank.get_balance(&payer.pubkey()).unwrap();
+    let transaction = VersionedTransaction::try_new(message, &[&payer]).unwrap();
+    let receipt = bank.send_transaction(transaction).unwrap();
+    assert_eq!(quote["value"].as_u64().unwrap(), receipt.fee);
+    assert_eq!(before - bank.get_balance(&payer.pubkey()).unwrap(), 1_000_000 + receipt.fee);
+    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([payer.pubkey().to_string()])).unwrap()["value"],
+        bank.get_balance(&payer.pubkey()).unwrap());
+    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([Keypair::new().pubkey().to_string()])).unwrap()["value"],0);
+    for length in [0, 165, 4096] {
+        assert_eq!(native_bank_observation(&bank,"getMinimumBalanceForRentExemption",&json!([length])).unwrap(),
+            json!(bank.minimum_balance_for_rent_exemption(length)));
+    }
+    // Two actual transaction signatures are distinct from precompile signatures.
+    let instructions = [solana_system_interface::instruction::transfer(&payer.pubkey(), &recipient.pubkey(), 1),
+        solana_system_interface::instruction::transfer(&recipient.pubkey(), &payer.pubkey(), 1)];
+    let message = solana_message::VersionedMessage::Legacy(solana_message::Message::new_with_blockhash(
+        &instructions, Some(&payer.pubkey()), &bank.latest_blockhash()));
+    let quote = native_bank_observation(&bank,"getFeeForMessage",
+        &json!([STANDARD.encode(wincode::serialize(&message).unwrap())])).unwrap();
+    let receipt = bank.send_transaction(VersionedTransaction::try_new(message,&[&payer,&recipient]).unwrap()).unwrap();
+    assert_eq!(quote["value"].as_u64().unwrap(),receipt.fee);
+}
+
+#[test]
+fn native_bank_observations_refuse_invalid_and_unavailable_inputs() {
+    let bank = LiteSVM::new();
+    assert_eq!(native_bank_observation(&bank,"getFeeForMessage",&json!(["not base64!"])).unwrap_err()["code"],-32602);
+    assert_eq!(native_bank_observation(&bank,"getFeeForMessage",&json!([STANDARD.encode([255;4])])).unwrap_err()["code"],-32602);
+    assert_eq!(native_bank_observation(&bank,"getBalance",&json!(["invalid address"])).unwrap_err()["code"],-32602);
+    assert_eq!(native_bank_observation(&bank,"getMinimumBalanceForRentExemption",&json!([-1])).unwrap_err()["code"],-32602);
+    let clock: Clock = bank.get_sysvar();
+    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([solana::ID.to_string(),{"minContextSlot":clock.slot+1}]))
+        .unwrap_err()["code"],-32016);
+    let mut message = solana_message::Message::new_with_blockhash(&[],Some(&Keypair::new().pubkey()),&bank.latest_blockhash());
+    message.recent_blockhash = [99;32].into();
+    let bytes = wincode::serialize(&solana_message::VersionedMessage::Legacy(message)).unwrap();
+    assert!(native_bank_observation(&bank,"getFeeForMessage",&json!([STANDARD.encode(bytes)])).unwrap()["value"].is_null());
+}
+
 #[test]
 fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
     run_native_client(anchor_spl::token::Token::id(), false, false);
@@ -308,6 +420,26 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 }
                 "getLatestBlockhash" => {
                     json!({"context":{"slot":clock.slot},"value":{"blockhash":svm.latest_blockhash().to_string(),"lastValidBlockHeight":10000}})
+                }
+                "getFeeForMessage" | "getBalance" | "getMinimumBalanceForRentExemption" => {
+                    // Match the actual finalized fork selected by account reads.
+                    // Balance filtering is account-specific; fees/rent use that
+                    // same snapshot when a finalized-fork control is active.
+                    let finalized = params.get(1).and_then(|value| value.get("commitment"))
+                        .is_none_or(|value| value == "finalized");
+                    let balance_address = if method == "getBalance" {
+                        params[0].as_str().and_then(|value| anchor_lang::Address::from_str(value).ok())
+                    } else { None };
+                    let bank = if finalized && finalized_before_prework {
+                        before_prework.as_ref().unwrap()
+                    } else if finalized && finalized_before_collection
+                        && (method != "getBalance" || finalized_filter.is_none_or(|filter| Some(filter) == balance_address)) {
+                        before_collection.as_ref().unwrap()
+                    } else { &svm };
+                    match native_bank_observation(bank,method,params) {
+                        Ok(value) => value,
+                        Err(failure) => { error = Some(failure); Value::Null }
+                    }
                 }
                 "getRecentPrioritizationFees" => json!([]),
                 "getBlock" => {

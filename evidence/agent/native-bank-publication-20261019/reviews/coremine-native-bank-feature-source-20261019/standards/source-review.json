@@ -1,0 +1,106 @@
+{
+  "review_role": "original independent Standards affected Source only",
+  "base": "0ff8147e0cce102c4f2f7e4dee47015b9c51b2c4",
+  "head": "1220e81d93fe472319c2c7a5171c3e2b559fd114",
+  "evidence_head": "87a2648c23e6b4dc3e8e8222b2f353af40f4eed0",
+  "source_verdict": "CLEAR_FEATURE_CLOSURE",
+  "data_verdict": "ALL_NOT_RUN",
+  "new_execution_performed": false,
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-bank-feature-source-20261019/evidence/agent/native-bank-feature-correction/manifest.json",
+    "bytes": 2670,
+    "sha256": "04beafd4873d5ffde8871dbd72af7ec4e8177fd2a745b9c9a94f9b6a3a8d9a09"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-bank-feature-source-20261019/evidence/agent/native-bank-feature-correction/handoff.md",
+    "bytes": 1331,
+    "sha256": "52396a24a47d7f592269d89732d0fb6133f6f487fcb0fcb2a64a2e6c4973f6af"
+  },
+  "source_paths": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    }
+  },
+  "unchanged_images": {
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    }
+  },
+  "cached_feature_gate": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/Cargo.toml": {
+      "bytes": 8209,
+      "sha256": "633cd7ac493eed86d496813b04015214934fb896e969d857bde5ab9eca44060d"
+    }
+  },
+  "original_adverse_receipts": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.md": {
+      "bytes": 2281,
+      "sha256": "9c90ec34f9780a5d3f06a2e2e66db85816f9cdf5e6a1f43d1b6f14fc58324bf6"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.json": {
+      "bytes": 10812,
+      "sha256": "3bbb48d783c3199dec03b7e16ae042faedc34016fdc13d4f323af8f0ee97c77b"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.md": {
+      "bytes": 2416,
+      "sha256": "18e0e537400339fe2cbc618fe1da664aa02e74663ccd630a3b83521b5c1dd91f"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.json": {
+      "bytes": 9660,
+      "sha256": "9d2034ef941265a3a330b2a053b30716197f07fc00f057e007890f0320e25d7b"
+    }
+  },
+  "verification": {
+    "source_git_size_sha": 1,
+    "unchanged_base_head_git_size_sha": 4,
+    "cached_primary_size_sha": 2,
+    "original_adverse_size_sha": 4,
+    "handoff_evidence_git_size_sha": 1,
+    "single_literal_replacement_exact": true
+  },
+  "finding_disposition": [
+    {
+      "id": "STD-COREMINE-BANK-001",
+      "priority": "P2",
+      "status": "CLOSED_IN_AFFECTED_SOURCE",
+      "reason": "Same LiteSVM package now explicitly enables persistence-internal, the exact cfg gate of get_feature_set_ref and get_fee_structure",
+      "compatibility_limit": "Actual Cargo feature resolution/compiler execution remains unrun"
+    }
+  ],
+  "source_assessment": {
+    "feature": "Cached persistence-internal=[]; no added dependency and exact version unchanged",
+    "fee_ipc_and_assertions": "All unchanged 11a assessment reused; no full Source re-review",
+    "production_scope": "Dev-dependency declaration only, no client/program/algorithm change",
+    "heuristic_findings": []
+  },
+  "remaining_prerequisites": [
+    "Compose separately cleared 6d test-stub correction; absent from this branch",
+    "Actual eligible offline Cargo resolver updates direct dependency lock metadata; no hand-edited lock",
+    "Separate eligible compile/test and genuine owned-bank fee/balance/rent/epoch acceptance"
+  ],
+  "limits": [
+    "No resolver/import/compiler/typecheck/test/SVM/RPC/signing/miner/native/external/public execution",
+    "No actual bank fee, successful epoch start/fixSeed, full worker/shared/native/live/public acceptance",
+    "Original 826/fcb/11a adverse records, refusals and all specific continuous/live/externalRPC/window/123/238/SERVER/211/Core/native0/public holds preserved",
+    "Root sole Main/remote writer; Source closure supplies no runtime or public authority"
+  ],
+  "findings": []
+}

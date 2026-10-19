@@ -1,0 +1,33 @@
+{
+  "reason": "Lossless raw-log encoding for publication; original whitespace failure retained. Original manifests/raw paths resolve by this map or original immutable Git refs; no raw byte trimming.",
+  "original_evidence": "98eabca216695fd1251825fe58b36cd1750eb171",
+  "entries": [
+    {
+      "original_path": "evidence/agent/native-bank-lock-resolution/raw/command.txt",
+      "original_bytes": 111,
+      "original_sha256": "1b56fb39a28abed28b1d2778e3e932342169068b84de58626d0dd74c47f80db5",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-bank-lock-resolution/raw/command.txt.gz",
+      "encoded_bytes": 117,
+      "encoded_sha256": "bfc62d28ca9d3ce634bc3f94ba976c15fe7ac87e04cafad0f562dd2c153cfd45"
+    },
+    {
+      "original_path": "evidence/agent/native-bank-unit-validation/raw/command.txt",
+      "original_bytes": 248,
+      "original_sha256": "6ff8650b7f1468228f0591ffb4552632b877d787beb69f3890d1e1d20e037877",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-bank-unit-validation/raw/command.txt.gz",
+      "encoded_bytes": 198,
+      "encoded_sha256": "a7eba763570cece14879fc8720db301ce5b0891117ac205c1cd1e9a3e544b23f"
+    },
+    {
+      "original_path": "evidence/agent/native-bank-unit-validation/raw/stdout",
+      "original_bytes": 258,
+      "original_sha256": "7caf19a8795d11cc18ffa68e745cea5b9527f77eda8e935bd27bc935f403812e",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-bank-unit-validation/raw/stdout.gz",
+      "encoded_bytes": 173,
+      "encoded_sha256": "d2eaef71488ae51eed7ea089a737e3a9e48c8d6e3ddd0d682c77c6b4fae88391"
+    }
+  ]
+}

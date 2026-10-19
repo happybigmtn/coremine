@@ -1,0 +1,162 @@
+{
+  "review_kind": "Original Spec/funds affected bank-observation Source only",
+  "source_verdict": "CHANGES_REQUIRED_DEPENDENCY_FEATURE",
+  "data_verdict": "ALL_NOT_RUN",
+  "base": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "head": "11a057809750ddc17ae285400106227dc011e6ac",
+  "evidence": "0ff8147e0cce102c4f2f7e4dee47015b9c51b2c4",
+  "manifest_sha256": "43d3bf79b59d078c093c01d5b1f308c08e56694a2d8d2acf059a9c594a518a41",
+  "handoff_sha256": "5f9bb0858a8132521a413b66ca8648b8222f797d84c83b8df88ccaf60bdce90d",
+  "source_images": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2640,
+      "sha256": "d81b036b027004ae71e12d0b78d6781cdefe38f11e91ca203bf51bc6cd2c473f"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    }
+  },
+  "unchanged_images": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 36567,
+      "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    }
+  },
+  "cached_primary_source": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/accounts_db.rs": {
+      "bytes": 20605,
+      "sha256": "ab9aa19dd4ab16d290ed37a981d459e2f9ea759234a9b6e65f9ea46172c05605"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-fee-4.3.2/src/lib.rs": {
+      "bytes": 3837,
+      "sha256": "ef2edccd6b5a4f8095e8473eb0ec0cc5afff3e60c07493194c95c10780ef1349"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-runtime-transaction-4.3.2/src/transaction_meta.rs": {
+      "bytes": 12823,
+      "sha256": "bca73591af8c2466cd1417f5bbd97a9debd25c2a3d688db56332ac4b95dbdb68"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/sanitized.rs": {
+      "bytes": 27824,
+      "sha256": "6b01691ce0f4436628ef1ed11db6f9af6e51b197db33f0605308f1bfea38b19c"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/versions/sanitized.rs": {
+      "bytes": 1482,
+      "sha256": "77cabec0826d6daceb857463b47dfa931d4af47cf8acdb391fe9a09845f61c4b"
+    }
+  },
+  "additional_cached_pins": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/Cargo.toml": {
+      "bytes": 8209,
+      "sha256": "633cd7ac493eed86d496813b04015214934fb896e969d857bde5ab9eca44060d"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-compute-budget-4.3.2/src/compute_budget_limits.rs": {
+      "bytes": 3493,
+      "sha256": "2d945ab0c88f2f0964f1468ea4f3fa49d3acf066ba89a33aa84f7c3cad073d9c"
+    }
+  },
+  "original_standards_receipts": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.md": "9c90ec34f9780a5d3f06a2e2e66db85816f9cdf5e6a1f43d1b6f14fc58324bf6",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.json": "3bbb48d783c3199dec03b7e16ae042faedc34016fdc13d4f323af8f0ee97c77b"
+  },
+  "verification": {
+    "all_manifest_source_2_unchanged_12_cached_6_artifact_1_verified": true,
+    "all_relative_members_git_exact": true,
+    "previous_Rust_file_byte_exact_after_removing_two_additions": true,
+    "new_source_paths": 2,
+    "additions": 136,
+    "deletions": 0,
+    "no_target_import_resolver_compile_execution": true
+  },
+  "findings": [
+    {
+      "id": "STD-COREMINE-BANK-001",
+      "severity": "P2",
+      "status": "INDEPENDENTLY_CONFIRMED_STATIC_SOURCE",
+      "location": "solana/programs/solana/Cargo.toml:42; tests/native_client.rs:59,62",
+      "requirement": "Owner42/ticket254 requires actual signer/funds/fee-cap validation; this fixture must use available bank APIs rather than invented observations.",
+      "evidence": "Cached LiteSVM lib.rs:2026-2037 gates get_fee_structure and get_feature_set_ref behind persistence-internal. Cargo enables only precompiles; LiteSVM default features are empty. Required getters are unavailable in the declared source configuration.",
+      "minimum_closure": "Enable the required cached feature on the existing dev-dependency, preserving the exact bank algorithm. Retain separate real offline Cargo resolver/lock and compilation prerequisites.",
+      "not_claimed": "No compiler failure or runtime outcome was executed in this phase."
+    }
+  ],
+  "fee_semantics": [
+    "VersionedMessage is deserialized and sanitized; SanitizedMessage resolves ALTs from the selected bank AccountsDb with native owner/data/index checks.",
+    "TransactionConfiguration uses the bank feature set, including compute-budget parser, clamps/validation and priority fee ceiling arithmetic.",
+    "solana_fee uses the actual bank lamports_per_signature plus native transaction/Ed25519/secp256k1/secp256r1 signature counts and priority fee. This matches LiteSVM process_transaction and get_transaction_config.",
+    "Empty reserved-write-demotion set does not affect the inspected signature/configuration fee inputs; quote does not claim account-lock or execution admission.",
+    "Only current bank blockhash is supported. Other hashes, including unsupported durable nonce cases, return context plus null; historical queue/nonce admission remains unsupported.",
+    "Malformed encoded/message/lookup/compute-budget input becomes invalid parameters; stale minContextSlot becomes -32016 with selected bank slot."
+  ],
+  "balance_rent_context": [
+    "Balance reads actual account lamports; only known bank absence maps to zero.",
+    "Rent uses exact LiteSVM API, including minimum1 and oversize u64::MAX sentinel; this is not public-RPC parity or evidence of available funds.",
+    "Bank selection follows existing finalized-before-work/collection snapshots and account filter. Fee/rent observations use selected snapshot; context checks use that bank Clock.",
+    "No sends, simulation or invented fee constant in the observation helper; existing send/simulate branches and all prior lifecycle assertions are unchanged."
+  ],
+  "proposed_controls": [
+    "First legacy transaction includes one actual transaction signer, genuine Ed25519 precompile signature and priority100003*123 micro-lamports, statically ceil13 lamports; compare quote to actual send fee and payer decrement fee+transfer.",
+    "Second legacy transaction uses two actual transaction signatures and quote/send comparison.",
+    "Actual balance/known absent zero/rent API equality; malformed base64/message/address/length, stale context and unknown-blockhash null.",
+    "All controls UNRUN; no v0/ALT/nonce/full-limit or production epoch execution acceptance from definitions."
+  ],
+  "remaining_prerequisites": [
+    "Actual offline Cargo resolver must update root solana package direct dependency metadata in Cargo.lock; existing versions in cache/lock do not prove resolved build.",
+    "Compose separately reviewed 6d signer-test correction; this source still contains original fcb typed stubs.",
+    "Compile and execute the two named bank controls only under separately eligible scope, then genuine both-token start/seed caller tests with actual fee/balance/rent and conservation.",
+    "Existing full recovery, early expired-hash caller, complete worker, shared/native/live/public criteria remain unfinished."
+  ],
+  "scope_boundaries": [
+    "Mining-currency purpose disclosed; supplied review changes no handlers/proofs/domain/work/supply/signing policy.",
+    "No resolver/build/compile/test/SVM/RPC/network/key/signing/funds/public execution or authority follows.",
+    "All original failures/adverse reports and cyber/continuous/live/externalRPC/window/123/238/SERVER/211/provider/native/public holds preserved."
+  ]
+}

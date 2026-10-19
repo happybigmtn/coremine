@@ -1,0 +1,1398 @@
+{
+  ".gitignore": {
+    "bytes": 403,
+    "sha256": "00fe60ab008f98b419d49693a162609fa9922f2c036b62e59e6ef327d3ab7585"
+  },
+  "CHANGELOG.md": {
+    "bytes": 4665,
+    "sha256": "608fcf845799af6ad07828b5f0cb3460d1b31c7289d58db0d034b4d903f55d3b"
+  },
+  "GLOSSARY.md": {
+    "bytes": 989,
+    "sha256": "6adea7e21907906492f6ac195a8b64ceb2ef94858fb5feb9060c68a629a49cd3"
+  },
+  "README.md": {
+    "bytes": 6811,
+    "sha256": "31f1c9409f95cf1810ba3aed61e000b31d169683ded5d568e9f6a6afbff8da77"
+  },
+  "configurations/copper-local.json": {
+    "bytes": 1085,
+    "sha256": "5a520d442e020b2e0425794fe83df2930bfe96650a24972acf98f97d4722fcd2"
+  },
+  "configurations/prrp-local.json": {
+    "bytes": 1081,
+    "sha256": "d4f21e5c49d7ba0439c4713a05da93e897004803c73504b804273d21d017fd6c"
+  },
+  "contracts/perp/configurations/prrp/PrrpMine.sol": {
+    "bytes": 1735,
+    "sha256": "bc3a317e52b7dd2cf50839a97b7aabd7bdee1bf006b348508909ee61ec0e922b"
+  },
+  "contracts/perp/configurations/prrp/PrrpToken.sol": {
+    "bytes": 1065,
+    "sha256": "d5298ee82777ee433442eaca51a5ee08e5732e0d08b91bb5d8f9d136d0d03b3d"
+  },
+  "contracts/perp/foundry.toml": {
+    "bytes": 7162,
+    "sha256": "f4d404f4874955ced680d9c7f1e0282f98b5ca74fc10d46dd926443f6a2df2c0"
+  },
+  "contracts/perp/src/chains/common/PrrpChainRules.sol": {
+    "bytes": 7928,
+    "sha256": "466a09a030eb5c33fe9fb70b285bcdb4d9c67c3b886fa2e701c0d39a1a5cb716"
+  },
+  "contracts/perp/src/chains/elysium/PrrpChainLayer.sol": {
+    "bytes": 11684,
+    "sha256": "f6dde24e285eeb6ef421ab696b5b485b1b6056888cd7d269a5ea8c1829129cb6"
+  },
+  "contracts/perp/src/chains/elysium/releases/testnet/PrrpApprovedRelease.sol": {
+    "bytes": 1825,
+    "sha256": "3e4524e714f18c920d8f6e5700a2afcf9e447a1d580a24e182057cc2716bc571"
+  },
+  "contracts/perp/src/chains/hyperevm/PrrpChainLayer.sol": {
+    "bytes": 13433,
+    "sha256": "1a7a13ef7faa6582709edf3f15cbedaae6dafd453000c17af1f24ba52dab12e3"
+  },
+  "contracts/perp/src/chains/hyperevm/releases/rehearsal/PrrpApprovedRelease.sol": {
+    "bytes": 1619,
+    "sha256": "29301fbb86bf9d8539ebab82d69e4822c3d7b61974a6fbfa0e535789f68613a3"
+  },
+  "contracts/perp/src/chains/hyperevm/releases/testnet/PrrpApprovedRelease.sol": {
+    "bytes": 1550,
+    "sha256": "817a24088d9019228281cbdd7797fe3a742763c977cdd3f76dcd7cd07c87bd5f"
+  },
+  "contracts/perp/src/core/CoreConfiguration.sol": {
+    "bytes": 1681,
+    "sha256": "06380342ffed351636a651eec1792759d1437ea84e64692320f5b64d07c8ce20"
+  },
+  "contracts/perp/src/core/CoreMine.sol": {
+    "bytes": 81680,
+    "sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+  },
+  "contracts/perp/src/core/CoreToken.sol": {
+    "bytes": 15404,
+    "sha256": "b2b87ddf65365a8933b8a7f8b4b2305df16f48c27d314d0d52d63fffa44eef27"
+  },
+  "contracts/perp/src/mining/PrrpMine.sol": {
+    "bytes": 122,
+    "sha256": "74775ea19a507fda7b4552db234d5693ab76a16038e9fc0e0dd852876d79f6ca"
+  },
+  "contracts/perp/src/token/PrrpToken.sol": {
+    "bytes": 124,
+    "sha256": "b09d6633a6c2e91b3de2b0580fc3e99b3730e71f7e831f8f902ab7bae2851c32"
+  },
+  "contracts/perp/test/TestModulus.t.sol": {
+    "bytes": 3777,
+    "sha256": "8972a2c24f035f8d3c4b863c5f68a5b5f4bf4a67759af324097523ea2573223e"
+  },
+  "contracts/perp/test/Vm.sol": {
+    "bytes": 1582,
+    "sha256": "2f6a3b9dfea70ebaf8b3b9f3553da491e95067f55fded871de4d0c4184d4d842"
+  },
+  "contracts/perp/test/chains/facts/elysium/ChainFacts.sol": {
+    "bytes": 753,
+    "sha256": "4226252d7709abe4bc26e267c2b21a4f4a0c9728519b0a51dff17fabc5dfe83a"
+  },
+  "contracts/perp/test/chains/facts/hyperevm/ChainFacts.sol": {
+    "bytes": 754,
+    "sha256": "8f971995e0b147234aa8732d0b6c7fd0763f99ff1856c445298c1e852b7cc33d"
+  },
+  "contracts/perp/test/core/CoreConfiguration.t.sol": {
+    "bytes": 3892,
+    "sha256": "835cb5d43a18b57b7f58985b7771dd1c2e64232928b20a231779b0657efd0273"
+  },
+  "contracts/perp/test/fixtures/prrp_adversarial_composite.json": {
+    "bytes": 15554,
+    "sha256": "a512ad063c08035c0ffe4cb0a2837ccee51a6e27ffea6437d18a36c426dd8c37"
+  },
+  "contracts/perp/test/fixtures/prrp_airdrop_test_lists.json": {
+    "bytes": 5982,
+    "sha256": "4d554180675c6849f5e9c28f233f5a3da1a2117adb47d0170d4031806c88ff62"
+  },
+  "contracts/perp/test/fixtures/prrp_claims_history_test_proofs.json": {
+    "bytes": 256780,
+    "sha256": "2687cf00411f682d5dd6600dcb9d5ee4560effd84b0512a1a0fca6e120bae1cc"
+  },
+  "contracts/perp/test/fixtures/prrp_claims_history_test_proofs_consent_v2.json": {
+    "bytes": 257066,
+    "sha256": "823f8eee17430f507889e30b68049e2c4913b3e1104eff797d67b79f9ad73048"
+  },
+  "contracts/perp/test/fixtures/prrp_collection_test_proofs.json": {
+    "bytes": 639280,
+    "sha256": "d3b578a185a094e156d2150062b502e86659eb9e4315e6f4599e48880a46bfaa"
+  },
+  "contracts/perp/test/fixtures/prrp_collection_test_proofs_consent_v2.json": {
+    "bytes": 692371,
+    "sha256": "1288cb200932a74932d144691547cb972b941be9da939c4d94476825780ab21a"
+  },
+  "contracts/perp/test/fixtures/prrp_many_items_gas_test_proofs.json": {
+    "bytes": 74626,
+    "sha256": "6475dfd20e454acc4de1883ab75f12a9390fcd4629972a5bd696173e8b8d0711"
+  },
+  "contracts/perp/test/fixtures/prrp_many_items_gas_test_proofs_consent_v2.json": {
+    "bytes": 78097,
+    "sha256": "b3d0cc2222c36d013352fc35115e25cdd6ea66a2df5f723d177d3575fd9e8d04"
+  },
+  "contracts/perp/test/fixtures/prrp_mine_entry_test_proofs.json": {
+    "bytes": 12140,
+    "sha256": "4b50f4dadb3e725eb6118faba3ba9c43e863061d110f587aa6924b78dda81990"
+  },
+  "contracts/perp/test/fixtures/prrp_mine_entry_test_proofs_consent_v2.json": {
+    "bytes": 12458,
+    "sha256": "407cc6abb43d45b1bd0e0cbbe1e14a80ec3014653a9513fc9c7f0f363eeeb66c"
+  },
+  "contracts/perp/test/fixtures/prrp_public_modulus_test_proof.json": {
+    "bytes": 2563,
+    "sha256": "7df19ad85709eb97582576be8f2ec5680ceeb69f13429fa7b313d5504d074e16"
+  },
+  "contracts/perp/test/fixtures/prrp_public_modulus_test_proof_consent_v2.json": {
+    "bytes": 2725,
+    "sha256": "256dfa6373e0e9e84d5c4dbdaaa6e13dea092f43686df65cf8dba634f921eb5f"
+  },
+  "contracts/perp/test/fixtures/prrp_tip_test_proofs_consent_v2.json": {
+    "bytes": 55138,
+    "sha256": "102c40c0378b90d9586c68653cfe14792674d82cf4736145030f3e6e341f044b"
+  },
+  "contracts/perp/test/fixtures/test_modulus.json": {
+    "bytes": 1135,
+    "sha256": "0f8b512c3b0ae6f9fee1ed660d7e8a2b20ed6d8a5a30793d9e59a1f95826e024"
+  },
+  "contracts/perp/test/mining/AdvanceMine.sol": {
+    "bytes": 1948,
+    "sha256": "25d102f8e77c652b8fc2e4f7b8b2bc9f6391de50e507137066b5a18a0bb51a38"
+  },
+  "contracts/perp/test/mining/CollectionMine.sol": {
+    "bytes": 8881,
+    "sha256": "768c68792c37b87c06be88bceff4103278c74eb4f080f5b7a7c3efc0b45f954e"
+  },
+  "contracts/perp/test/mining/HostileChain.sol": {
+    "bytes": 5603,
+    "sha256": "0bcd8de35b462ff19623815df66da8d044f6e3d195c7224a603692b7bc5adcfd"
+  },
+  "contracts/perp/test/mining/LeavesMine.sol": {
+    "bytes": 1804,
+    "sha256": "e6b9d652e7d35ec14bf12e2746dae8371b2bdf6d6f242f28dee77c7268908e7f"
+  },
+  "contracts/perp/test/mining/ManyItems.sol": {
+    "bytes": 12675,
+    "sha256": "5fa9770dfed2af071e340670b5e14a8a055ef724d8b9fcc8e93ed989eb37501e"
+  },
+  "contracts/perp/test/mining/MineEntry.sol": {
+    "bytes": 11399,
+    "sha256": "81d5c98cb7d8cdbd32ba45aec5d1a30f7bde774c4827bd445df95ce5a7c31a2a"
+  },
+  "contracts/perp/test/mining/MiningVm.sol": {
+    "bytes": 1359,
+    "sha256": "2f7fff8045c81c6c1551ffcf1dd640076e0946600b8a05b3d9640ea6439fa8c2"
+  },
+  "contracts/perp/test/mining/ProofVectors.sol": {
+    "bytes": 16371,
+    "sha256": "78986df92b4a4cc38aa21daf67493e97e3f822f60330014247ac83975f0ae5a7"
+  },
+  "contracts/perp/test/mining/PrrpMine.t.sol": {
+    "bytes": 26919,
+    "sha256": "29d834e9a774b88d609677904850d06632c23a19735126146a13216829a4c926"
+  },
+  "contracts/perp/test/mining/PrrpMineAdvance.t.sol": {
+    "bytes": 27079,
+    "sha256": "324928b5c52be9c854bca09da20c1f3c280d491373707b110bc9207e5ff2286c"
+  },
+  "contracts/perp/test/mining/PrrpMineAdvanceGas.t.sol": {
+    "bytes": 4945,
+    "sha256": "0eb9edffb15601eac1200f5f514d2b1de5dd6816761539c227a588d9b1e0bcd5"
+  },
+  "contracts/perp/test/mining/PrrpMineAdvanceProperties.t.sol": {
+    "bytes": 14674,
+    "sha256": "9b27771a0dab1062ec09acf6a17d6db2362771f0eeea061fd6da1e35a8efe9de"
+  },
+  "contracts/perp/test/mining/PrrpMineAdversarialComposite.t.sol": {
+    "bytes": 9557,
+    "sha256": "9743aad0cd3bb9e8da8234f4569b1d4d4ada68a018018cc5d11264d7ddf895f2"
+  },
+  "contracts/perp/test/mining/PrrpMineApprovedConfiguration.t.sol": {
+    "bytes": 27583,
+    "sha256": "37aaa802fcf1cfe7a1c959d2750bdf709e571b7d075dcf1cce6c0ec9ed1e2828"
+  },
+  "contracts/perp/test/mining/PrrpMineChainLayer.t.sol": {
+    "bytes": 13743,
+    "sha256": "dfd91fb12ce88e4a07b701c27b38a32eefb5c2b5cb48ca786ed59fbc68dbe1ce"
+  },
+  "contracts/perp/test/mining/PrrpMineChainOnlyReads.t.sol": {
+    "bytes": 21165,
+    "sha256": "89b5b8f0288596ec15f142fb2c4c9ee61fec168e94a39d60462d5c707e413827"
+  },
+  "contracts/perp/test/mining/PrrpMineCollection.t.sol": {
+    "bytes": 26141,
+    "sha256": "b7ef4635fbc23e106f4f7167bcb84db2222690c14a98bd20db4415caf1cd8ff6"
+  },
+  "contracts/perp/test/mining/PrrpMineCollectionCounts.t.sol": {
+    "bytes": 19418,
+    "sha256": "b16d73486b0492e0dae5dda76d67fbbe4168d97d50dfadf57aaea13f61b84d3c"
+  },
+  "contracts/perp/test/mining/PrrpMineCollectionEdges.t.sol": {
+    "bytes": 9286,
+    "sha256": "cc02e21b51d3a53505e00401139f9ddfe4909e3ff42767246084a0d54789c90a"
+  },
+  "contracts/perp/test/mining/PrrpMineCommitments.t.sol": {
+    "bytes": 48911,
+    "sha256": "a4a1b0773c7045afdeab585f5e1f56a7c9252850682eb7b2627ca003bef83073"
+  },
+  "contracts/perp/test/mining/PrrpMineDeploymentRoute.t.sol": {
+    "bytes": 12598,
+    "sha256": "eb532743f854e6b646fad31c32865f21640b94d80cde8d0bb2b6296e5849142f"
+  },
+  "contracts/perp/test/mining/PrrpMineEntry.t.sol": {
+    "bytes": 31592,
+    "sha256": "c99374462dd1ab25155a687a8a1e2b6c7582039fe35bbadf6a71b74c9b735166"
+  },
+  "contracts/perp/test/mining/PrrpMineEntryChainLayer.t.sol": {
+    "bytes": 3943,
+    "sha256": "87da7d0928b6b545c665ed4ad8995daf80c7222965167a4c20cd851e80b006d7"
+  },
+  "contracts/perp/test/mining/PrrpMineEntryGas.t.sol": {
+    "bytes": 21468,
+    "sha256": "5664e0b672cb0931a392bedca521222f52d589854745c8a3c7c40aaf9c418606"
+  },
+  "contracts/perp/test/mining/PrrpMineEntryReserve.t.sol": {
+    "bytes": 5271,
+    "sha256": "9ae0d17e796051175913288706d39ef296904a9de84c62dd88c823212231d8e6"
+  },
+  "contracts/perp/test/mining/PrrpMineEras.t.sol": {
+    "bytes": 25453,
+    "sha256": "1408c3c91b81c67de66b92009d8383144ec91f851d11c93a89691ad9de76f61c"
+  },
+  "contracts/perp/test/mining/PrrpMineErasProperties.t.sol": {
+    "bytes": 11437,
+    "sha256": "c7845d4ab1bf78f2c0368a95fd24d12491a95027f3fdc7abdec69880dccc1a52"
+  },
+  "contracts/perp/test/mining/PrrpMineHaltSeed.t.sol": {
+    "bytes": 10997,
+    "sha256": "1b8848d7963a6881ad3ffcc9f68d0eb2b4d897675a87df8eb7080b20600b361a"
+  },
+  "contracts/perp/test/mining/PrrpMineHostileChain.t.sol": {
+    "bytes": 7785,
+    "sha256": "39db361c25932c0cb69a4834d3289b07c018ac30d88465e19bf02e8ed47b4b12"
+  },
+  "contracts/perp/test/mining/PrrpMineLeavesGas.t.sol": {
+    "bytes": 4953,
+    "sha256": "a80181a78bfc178b9a9b117a8290ccbf70892b58e53ec229a3315063c695a2bb"
+  },
+  "contracts/perp/test/mining/PrrpMineManyItems.t.sol": {
+    "bytes": 41974,
+    "sha256": "fb124810499e101769228f117bec6afe7c8ccd6035e054ff5a0c9fd2fe7250be"
+  },
+  "contracts/perp/test/mining/PrrpMineManyItemsChainLayer.t.sol": {
+    "bytes": 4165,
+    "sha256": "e37a10baa2a86e86a2a909cf45d99dcab37bcf28865c9cdc6f066b6e7406d9f5"
+  },
+  "contracts/perp/test/mining/PrrpMineManyItemsGas.t.sol": {
+    "bytes": 23323,
+    "sha256": "6e66567f15e058da91ebbfd549c74b2f6d991eb9fc5b04e70c2207248d1ecb04"
+  },
+  "contracts/perp/test/mining/PrrpMineModexpScratch.t.sol": {
+    "bytes": 6075,
+    "sha256": "9ec52348f059145cb59c70a8c41e75a552c1f688e9c9893b2aa092d4247cefe9"
+  },
+  "contracts/perp/test/mining/PrrpMineProof.t.sol": {
+    "bytes": 46802,
+    "sha256": "74331afa1b6310b5a8c2398ac9ebd6a440562cacacbafa224b3bae3a65c3a5b1"
+  },
+  "contracts/perp/test/mining/PrrpMineProofGas.t.sol": {
+    "bytes": 7059,
+    "sha256": "ffd7c25f4a549dff06b87b0dd0cf81e671266d07cf350464170f3ef7b7cee66d"
+  },
+  "contracts/perp/test/mining/PrrpMineProperties.t.sol": {
+    "bytes": 10740,
+    "sha256": "3698b0aafbb751dce6a1284d4547ee078a55d9f17ff34ef6eb1fa90d7059c1b9"
+  },
+  "contracts/perp/test/mining/PrrpMineTipConsent.t.sol": {
+    "bytes": 8144,
+    "sha256": "423b7e503a1179346ccf3525ee2ca3d3e401de26a5f386244847a2c4e705866c"
+  },
+  "contracts/perp/test/mining/TokenlessMine.sol": {
+    "bytes": 882,
+    "sha256": "255c7e45fab9e71fbb64e76361d6baa5d33e496981c65172b3c30e0f69c66792"
+  },
+  "contracts/perp/test/mining/broken-builds/bare-fingerprint-accepted-as-the-commitment.patch": {
+    "bytes": 630,
+    "sha256": "f2d07eb11cd38f182ac34f2a2b7282a9b7293d3e95af9745e11cbdb9c5433aca"
+  },
+  "contracts/perp/test/mining/broken-builds/failed-advance-fails-the-call.patch": {
+    "bytes": 336,
+    "sha256": "a4d214dfb8ad5da31567629ad00f69de0e5a5096a49437b10f42a09b1dae2a43"
+  },
+  "contracts/perp/test/mining/broken-builds/refused-commitment-leaves-a-started-epoch.patch": {
+    "bytes": 335,
+    "sha256": "9c429b46ce2fcd56a0e9a7652b29f72cdb77664d512d8340c3cffb748be7acc5"
+  },
+  "contracts/perp/test/mining/broken-builds/second-creation-fails-and-the-first-stays.patch": {
+    "bytes": 480,
+    "sha256": "2f0178690effc3bbe477fa122e25e78b810ceaf992d1334daba382090e73046a"
+  },
+  "contracts/perp/test/mining/broken-builds/seed-fixed-in-the-starting-block.patch": {
+    "bytes": 510,
+    "sha256": "d5b67f6c3aed7fcf70d28bee76573e9555bdfb2cc3ca999923732666affac64a"
+  },
+  "contracts/perp/test/mining/broken-builds/seed-from-the-block-before-the-start.patch": {
+    "bytes": 589,
+    "sha256": "92c0c0a15727120d132e6208eded3e81b42135ec78e2608bccb207e9df667d64"
+  },
+  "contracts/perp/test/token/AirdropLists.sol": {
+    "bytes": 5181,
+    "sha256": "ebdf7ad2a01a4077eb0aeb3964d7c3ae9996194f835ea872534144d702ce8d96"
+  },
+  "contracts/perp/test/token/PrrpToken.t.sol": {
+    "bytes": 15894,
+    "sha256": "83982ebd682d7d81445ba5e2b9452757634c8e15d7a53e1ce3769ccb2164edbf"
+  },
+  "contracts/perp/test/token/PrrpTokenAirdrop.t.sol": {
+    "bytes": 24800,
+    "sha256": "4bf011ad1bfabae2479d540543dcf458f9f412ae8606ba71e4aa550d89c8d81e"
+  },
+  "contracts/perp/test/token/PrrpTokenAirdropManifest.t.sol": {
+    "bytes": 4802,
+    "sha256": "4255649cb863a035bc1c1057ea9743ae4be6b69524a439390576e36f64a2c6e8"
+  },
+  "contracts/perp/test/token/PrrpTokenAirdropProperties.t.sol": {
+    "bytes": 13474,
+    "sha256": "81abe4d7b94305fb16ff27d71f0d73efd6da535e1e289c833f3342a1f179fc9c"
+  },
+  "contracts/perp/test/token/PrrpTokenAirdropZeroRoot.t.sol": {
+    "bytes": 3082,
+    "sha256": "a26ddbfbdca89823105ed6f2b2761fbb0301254295be8159a5f58ea6c84e2c2e"
+  },
+  "contracts/perp/test/token/PrrpTokenProperties.t.sol": {
+    "bytes": 14105,
+    "sha256": "d1d5759fd67e3f3c9e60dcde197b0a86a46d7a879ad3d7b37774b7c46b51f611"
+  },
+  "contracts/perp/test/token/PrrpTokenSchedule.t.sol": {
+    "bytes": 11553,
+    "sha256": "7fb93dfa97987322b996e8364c093452125612df58c8a739227fe2fe41a68c4e"
+  },
+  "coremine/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "coremine/build.py": {
+    "bytes": 2058,
+    "sha256": "ca72744ba21686a65fecaf48a3f17ab7f380bf8fbab67b65d454e7ebc5cca9ab"
+  },
+  "coremine/configuration.py": {
+    "bytes": 11774,
+    "sha256": "3e480c86717e86545317dbb97ebbcdf8ad61c4d1f9c15725402648cb5670072f"
+  },
+  "coremine/configurations/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "coremine/configurations/prrp.py": {
+    "bytes": 252,
+    "sha256": "0e8a63df2f9d17e5982d1fd58da5a3e7339047cbd5ba70c37ac3561e0fde9e01"
+  },
+  "coremine/local_demo.py": {
+    "bytes": 16467,
+    "sha256": "71e63b64dc78e425609d3050de60454481a172e5f80470f9d535e755f6032896"
+  },
+  "coremine/solana_reference.py": {
+    "bytes": 4760,
+    "sha256": "b4f5c97a1dbf6f50b514d43df3ebbf094d0f15429ab71d13311988c0284632c2"
+  },
+  "coremine/vectors.py": {
+    "bytes": 1985,
+    "sha256": "32c026f2bf65f85d7f2743b60e9c7d1fe0a8d0543e4a3823ba96a276c1ce05e0"
+  },
+  "docs/adr/0001-native-pda-prework-authorization.md": {
+    "bytes": 5782,
+    "sha256": "7153ebff07e34cbfcc1fcf6c1e1ca84eb73d169ad00738fa7c19c2869ddc6a65"
+  },
+  "docs/adr/0002-staged-native-commitment-membership.md": {
+    "bytes": 3871,
+    "sha256": "452f972b9fffd06d4feb8857d2cbe8cacc22369e6a2a25858b97d2c4b6fbbd4a"
+  },
+  "docs/evm-modexp-scratch-source-proposal.md": {
+    "bytes": 9031,
+    "sha256": "ba02d23ac4fc94efa8836908cad4da8f5e40367c4c004238f9cdd3bae6b59801"
+  },
+  "docs/native-advance-acceptance.md": {
+    "bytes": 5124,
+    "sha256": "f3d906ac429a0564058963731d5a2d9d94e09fe6ccdcb034919904130e5b9192"
+  },
+  "docs/native-aggregate-client.md": {
+    "bytes": 3596,
+    "sha256": "33f16c7474f98cbad09829abcb6e87f5a3ad57a28f5b704448f9f40de8c0a6e2"
+  },
+  "docs/native-airdrop-client.md": {
+    "bytes": 6496,
+    "sha256": "d4f7219395d6f76a59a23199a592f16ea7b4be331d84e8dae581afb7ebe63871"
+  },
+  "docs/native-airdrop-source-proposal.md": {
+    "bytes": 17468,
+    "sha256": "5403053617b728d5be0933008558c11889ffbca9d97c769a855cde2c7eaa9a7a"
+  },
+  "docs/native-direct-cleanup-source-proposal.md": {
+    "bytes": 4879,
+    "sha256": "bf6498eac89379a21a92443db4cbd184f3fb7f2122e34471b949f5a0891e4586"
+  },
+  "docs/native-evm.md": {
+    "bytes": 5518,
+    "sha256": "9a733b1a2549a205e1e3f0fdca345222270a382bb4d7571c8e34450a0b58321d"
+  },
+  "docs/native-mint-pda-source-proposal.md": {
+    "bytes": 12273,
+    "sha256": "06e4452cd5ee8e0aad06fd6536017d6902c2a358a20fafb855c03aca50b2cc41"
+  },
+  "docs/native-paid-tip-client-v1.md": {
+    "bytes": 3578,
+    "sha256": "a11579eb11d9c4ae1e21190f8891666db83847a133ef8e56f0ce54a7d027adbd"
+  },
+  "docs/native-pda-prework.md": {
+    "bytes": 2987,
+    "sha256": "e5da8e4d68807120d8070d068cca9d085a3a6a3717dcc93d55a076ef61fef61b"
+  },
+  "docs/native-pda-tip-v1.md": {
+    "bytes": 3051,
+    "sha256": "5e635396127dbb038f842e76906842ac6565f519a4ec64935c6d07847a755fd7"
+  },
+  "docs/native-root-membership.md": {
+    "bytes": 2316,
+    "sha256": "a543abcfcea4a8972cf5224822ae9c46aa13f7fee7714e84974e6a48f1fbf8e8"
+  },
+  "docs/native-solana-client.md": {
+    "bytes": 16308,
+    "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+  },
+  "docs/native-solana.md": {
+    "bytes": 10831,
+    "sha256": "7f88429f77af941f726db67c478a47f0d0f78cf35c0a9590e79388a51e1739f6"
+  },
+  "docs/native-tip-routing.md": {
+    "bytes": 6618,
+    "sha256": "6e24691da1949dc45f0cd3a5a73193f13be1b94c2ab135089309ff04fcfd941a"
+  },
+  "docs/native-token-gate.md": {
+    "bytes": 6592,
+    "sha256": "f91bb577281227a9894b84e6b3a547890886ad3784abbc2bc976f6308c8e1b29"
+  },
+  "docs/provenance/README.md": {
+    "bytes": 1611,
+    "sha256": "d6858e0912411814fbd0c2b72b1571428cd633675d7dc3cc0164b37322b5305a"
+  },
+  "docs/provenance/additional-history.md": {
+    "bytes": 2233,
+    "sha256": "ac16b8ab12314c0909c56043b5f47e184a311e443077e9e54b16a8b078f59c2e"
+  },
+  "docs/provenance/commit-map.txt": {
+    "bytes": 223331,
+    "sha256": "df796558086f67e355310e3ea2e986e36676926513affd77b262a07a677a2361"
+  },
+  "docs/provenance/extracted-baseline.txt": {
+    "bytes": 41,
+    "sha256": "328574aa7381a2dc4adfe37faf72de3d448615bcd0288bbb642d223a53997ac6"
+  },
+  "docs/provenance/extracted-paths.txt": {
+    "bytes": 8640,
+    "sha256": "354dec6ac1a62e8c11be727f4f6b276e17984d153518022c2f4068a50730fdce"
+  },
+  "docs/provenance/reachable-objects.txt": {
+    "bytes": 75639,
+    "sha256": "d4c45fbea71f2062b02b2528af40c34312a8ee090e68a289276f1141a094038c"
+  },
+  "docs/research/perp-expansion/miner-artifacts/manifest.json": {
+    "bytes": 18739,
+    "sha256": "e99abf92925269694a744d3d6dd22bd5c1db36d438757aa26ac3544ea355a995"
+  },
+  "docs/reviews/evm-cost-journal-20261019/README.md": {
+    "bytes": 2227,
+    "sha256": "81611b2a983e1e3c621a1501175ab80af87b5e1cd45087de9b3cf0400ee4093e"
+  },
+  "docs/reviews/evm-cost-journal-20261019/compatibility.json": {
+    "bytes": 880,
+    "sha256": "4e9d691725b692d89a06fcb57e11dde95943e24eff8264de208ddb6465d6bb5a"
+  },
+  "docs/reviews/evm-cost-journal-20261019/integration-spec.json.gz": {
+    "bytes": 6955,
+    "sha256": "e7a71b64fc4a4cd737273da32ff0a750d32bf8d9d57a18347142665ed97845de"
+  },
+  "docs/reviews/evm-cost-journal-20261019/integration-spec.md.gz": {
+    "bytes": 1365,
+    "sha256": "3ede65c548df8b464ebd9d5d4c706f273e71736c3f44e34c5b993f0d42713848"
+  },
+  "docs/reviews/evm-cost-journal-20261019/integration-standards.json.gz": {
+    "bytes": 10437,
+    "sha256": "fdeebff88980f74c1df43748fbad9d074c59e62f4f2913f27e70b4e1abb381e1"
+  },
+  "docs/reviews/evm-cost-journal-20261019/integration-standards.md.gz": {
+    "bytes": 1509,
+    "sha256": "be2c3d5e4468f26794c3f4cddd9f99b9fe25d2c5846191f92c76189240b029c0"
+  },
+  "docs/reviews/evm-cost-journal-20261019/packet-manifest.json": {
+    "bytes": 1722,
+    "sha256": "d73b687ff47264d6ae8361e8758b4f6515ca056d9e5496829ba59f3cc18976a6"
+  },
+  "docs/reviews/evm-cost-journal-20261019/raw-encoding.json": {
+    "bytes": 2745,
+    "sha256": "516dd5ea8a270d996df8ce4b7ec92efeddc604c120d774a77173d20a7e1899b2"
+  },
+  "docs/reviews/evm-cost-journal-20261019/root-acceptance.json": {
+    "bytes": 2202,
+    "sha256": "e3076ac17330f5c939197a3150857d7bb38eab2be6ad1444a5cb6282d277fdcc"
+  },
+  "docs/reviews/evm-cost-journal-20261019/source-spec.json.gz": {
+    "bytes": 4573,
+    "sha256": "c506ed6d4aaa8e8c94ce8b6d33fa7bead76a8ccbd16810d741c6cc3ef980a8e9"
+  },
+  "docs/reviews/evm-cost-journal-20261019/source-spec.md.gz": {
+    "bytes": 1470,
+    "sha256": "6432551e0eafbddc287a7a02adc50db37b54a043c5968244b4ce77cb5a0f8d15"
+  },
+  "docs/reviews/evm-cost-journal-20261019/source-standards.json.gz": {
+    "bytes": 4114,
+    "sha256": "7eae4b141477497cf487c27b9aba8c961edb7e0e116ce6db972bb09b45fdac32"
+  },
+  "docs/reviews/evm-cost-journal-20261019/source-standards.md.gz": {
+    "bytes": 1349,
+    "sha256": "82c6e21eca492db1441586a3d889956b8c2f8308310c0eb3e620d096111f6ad4"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/README.md": {
+    "bytes": 3204,
+    "sha256": "aef19a9a705759a637a44a7391037542d4d61ead67e20b010a52500918f28521"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/capture/spec/source-review.json.gz": {
+    "bytes": 3513,
+    "sha256": "63556691818f4f16f11447e1dd6e9335c53f1a370c7535091442e760d001536e"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/capture/spec/source-review.md.gz": {
+    "bytes": 1376,
+    "sha256": "839ff69f8109697b9584122ec58180dd83f66c3b9fdc94a2e18c29acffe0b73d"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/capture/standards/source-review.json.gz": {
+    "bytes": 3706,
+    "sha256": "6a146d3d9c7895799746d55971000bd9196b9eeb3a56ff6b0f7eb069f865d128"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/capture/standards/source-review.md.gz": {
+    "bytes": 1271,
+    "sha256": "36cf40c3fc5558fd4b2ca83b650a608330f2f0ba24b1545345ff9ab2924a6e48"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/spec/final-data-review.json.gz": {
+    "bytes": 6401,
+    "sha256": "695af9b968697bd6d9bd55b3bbf4e96907c3150031dfa4bf8506c4558b6b21b5"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/spec/final-data-review.md.gz": {
+    "bytes": 1321,
+    "sha256": "fa2fcd9068db79f3536a013aa152b7ffe1dc94d9440da44a88ddd072173236fc"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/spec/source-review.json.gz": {
+    "bytes": 4467,
+    "sha256": "3450df3e78ad0627fa90d6d73dd40d3f84cb2bcf31eb322fea1f66b0043a6ee1"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/spec/source-review.md.gz": {
+    "bytes": 1413,
+    "sha256": "e53427c907beda7f414dcae55c67d87e95a69291950052c24bb8e50e7f416b70"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/standards/final-data-review.json.gz": {
+    "bytes": 8091,
+    "sha256": "03c57fa9be2086b9ae1e69537d76237daae461e787e95edd1756a2f410a120b6"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/standards/final-data-review.md.gz": {
+    "bytes": 1497,
+    "sha256": "e4ddd290c24e68c79a741a82d469d38388d52b6fbc1fca0f5c47f281c15eb583"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/standards/source-review.json.gz": {
+    "bytes": 5253,
+    "sha256": "a473d2c8b8c2a2221143179cac6f40083bb974071498bd5857bf5ded3062a84d"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/observation/standards/source-review.md.gz": {
+    "bytes": 1460,
+    "sha256": "07e8acd823cf485dfa93d903adc9632ee11ad3ff53f4e2c4c2c25d47ef634276"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/packet-manifest.json": {
+    "bytes": 4315,
+    "sha256": "c52b5cae4b1be5fe1f6c04ef12479719598b94c2d53af84804bef5f591a2ab2a"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/raw-encoding.json": {
+    "bytes": 10842,
+    "sha256": "b45fedffa1547d899353d895a12b4d4cd1615169bf85140588e349146a1da7c9"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/root-acceptance.json": {
+    "bytes": 1181,
+    "sha256": "01489b56910eb5aa4fee3a855aa872295bbd1a16cbcd0ac0c76112631a5fdb2e"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/failed-data-assessment.json.gz": {
+    "bytes": 4441,
+    "sha256": "9aab37a1d70599c3e554061199e64849633d2b33e953450886bbe7e4cf96fa6b"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/failed-data-assessment.md.gz": {
+    "bytes": 1457,
+    "sha256": "aa947a93efb239bfbd4f591799eb827edcb4293ce0b486b4ab4840d1700a0647"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/source-correction-review.json.gz": {
+    "bytes": 2634,
+    "sha256": "0268fa71777f125adc5fa02d6873b76be884454b74ce83af408e638e3cfbd844"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/source-correction-review.md.gz": {
+    "bytes": 951,
+    "sha256": "bac58c2b2b22a782a5b298d8bb3abc4492991a03365d73b76eaa0a6b877eeb79"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/source-review.json.gz": {
+    "bytes": 4389,
+    "sha256": "a4da0ea8260fd35cf9d00db8e36f79380b7c9eb7a18aba7bca4cc49f0eae4ff8"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/spec/source-review.md.gz": {
+    "bytes": 1304,
+    "sha256": "455ed646d9a2185013d358668364fa5297802d160d32b7d9866d9f3f160d972a"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/failed-data-assessment.json.gz": {
+    "bytes": 5900,
+    "sha256": "c069794fc3aee1990578222af3afd1755f71542132e4cf8026bbd7d79bc5ff60"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/failed-data-assessment.md.gz": {
+    "bytes": 1486,
+    "sha256": "2354eb0a2533c582905fd9cee19b9bd330b657cd72318ed6e09f351b9f8da241"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/source-correction-review.json.gz": {
+    "bytes": 3456,
+    "sha256": "cbca780f5ed0744018bbb85630a0c8c185fed64d409bd19363a47281745d6a04"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/source-correction-review.md.gz": {
+    "bytes": 1382,
+    "sha256": "f7e4fb47df661f1d1ce2d0c7e7d0ff0bca2b6f3112157b3323091dfa37a05071"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/source-review.json.gz": {
+    "bytes": 3820,
+    "sha256": "c32493378484245c156862362f2bad24cb04edb25f61cc74903b18a3b433763d"
+  },
+  "docs/reviews/evm-modexp-scratch-20261019/scratch/standards/source-review.md.gz": {
+    "bytes": 1556,
+    "sha256": "c17b0c1f33582fd551c67166690703559542c0089650f19aeb24dbaff5ad3d82"
+  },
+  "docs/reviews/perp-258/test-and-hash-inventory.json": {
+    "bytes": 13665,
+    "sha256": "7225f03ed7102bfa5f7a5efc72b3dfaaf12217f5ad7234732f21fce754ebb054"
+  },
+  "docs/reviews/perp-258/test-lines.patch": {
+    "bytes": 53350,
+    "sha256": "ff4ec1faa6865c96729fcff55881bbd129198354c698eae76e8dd76f810dd378"
+  },
+  "docs/reviews/perp-258/whole-suite-results.json": {
+    "bytes": 46486,
+    "sha256": "2dfeb5a35edf97c22e2d13dc4218c65bfe02657be235c9c20e133bb1968dcace"
+  },
+  "docs/solana-verifier-feasibility.md": {
+    "bytes": 14175,
+    "sha256": "8a40e5c8e42b34801c17edf6225c33c8cd8d8394ca7bfc20fb408c002abfe1bb"
+  },
+  "docs/specs/perp-mining-vectors/README.md": {
+    "bytes": 29758,
+    "sha256": "1b9a3d7e15a9ade3ab31477cc44f5c19c9b87fc41ed554e9184145a8ea7b9298"
+  },
+  "docs/specs/perp-mining-vectors/chain-99801/README.md": {
+    "bytes": 3833,
+    "sha256": "c934446bc26e9146038ef34812e70d45eeb1eb620310f0aa03bfc3d85fd5a963"
+  },
+  "docs/specs/perp-mining-vectors/chain-99801/tip-vectors.json": {
+    "bytes": 58463,
+    "sha256": "619bd055dc95f074336a19c8a55e58928ebd03b54befe1c7e30f2dd0141566d5"
+  },
+  "docs/specs/perp-mining-vectors/chain-99801/vectors.json": {
+    "bytes": 207117,
+    "sha256": "d689b0128347823decc5ffb26702018055a3b66d8a1e66aef2ec1351d14ae18b"
+  },
+  "docs/specs/perp-mining-vectors/test_modulus.json": {
+    "bytes": 1135,
+    "sha256": "0f8b512c3b0ae6f9fee1ed660d7e8a2b20ed6d8a5a30793d9e59a1f95826e024"
+  },
+  "docs/specs/perp-mining-vectors/tip-consent-v2.json": {
+    "bytes": 8530,
+    "sha256": "7a57d673fb118a8d6fe7cefee0e1d2d65319bfe422b71fd2301b2612397eb551"
+  },
+  "docs/specs/perp-mining-vectors/tip-vectors.json": {
+    "bytes": 58465,
+    "sha256": "aee528f93cbed85e1dfba4ed7970a9d3907d0e2e270ddea214c2c9c98bd88016"
+  },
+  "docs/specs/perp-mining-vectors/vectors.json": {
+    "bytes": 207089,
+    "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+  },
+  "docs/specs/prrp-emission-vectors/README.md": {
+    "bytes": 18359,
+    "sha256": "72278b6dfb2fad754378d0a2df2aea1b918bb4aca11157e02ab7d9674561fe2f"
+  },
+  "docs/specs/prrp-emission-vectors/vectors.json": {
+    "bytes": 47128,
+    "sha256": "eaf807229ba34a48b9f48e245fc31a9fdf1a939f8835fe3f6bf377e3f8ac290c"
+  },
+  "docs/specs/prrp/token-and-mining.md": {
+    "bytes": 55085,
+    "sha256": "c01d541fb5d797ef5356f1a73718ada23c5f16c910d6fb2f9e8deb53d50bcc43"
+  },
+  "docs/tickets/perp/02-mining-reference-model-and-test-vectors.md": {
+    "bytes": 7810,
+    "sha256": "f3722dc420df203aeec35ae5433bd7205e7d28c3dab7cd1aca026d87b0f2b59c"
+  },
+  "perp_miner/.gitignore": {
+    "bytes": 7,
+    "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+  },
+  "perp_miner/Makefile": {
+    "bytes": 515,
+    "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+  },
+  "perp_miner/README.md": {
+    "bytes": 90018,
+    "sha256": "400b5604b7f2c89a24cf91d1d94308883ef04fa78fe33db835e09426520dd346"
+  },
+  "perp_miner/artifact_checks.py": {
+    "bytes": 14493,
+    "sha256": "e13ffeeb073c69f40ede0cf12bef8c00512c0beaa5fb5cd03c2c3d80bbc97ae0"
+  },
+  "perp_miner/artifact_index.py": {
+    "bytes": 11808,
+    "sha256": "8e9f244651355ee1f5e3b0ea7f24f1edc3ef4041113784eae35372ba9430911b"
+  },
+  "perp_miner/build_artifacts.py": {
+    "bytes": 31370,
+    "sha256": "533157c140928d6888a596a23da7a1c413833d459a5c6c152a93f582432e9849"
+  },
+  "perp_miner/keep_mining.py": {
+    "bytes": 50564,
+    "sha256": "b05123cee37d2f7696b45ef42060949ec29b7650ca0f7d43ad7abbdbf5b2ddea"
+  },
+  "perp_miner/mine_epoch.py": {
+    "bytes": 37595,
+    "sha256": "8eb474e85dd3ae0d02e2a648406038e51467002582e5941e273fb99feac1e017"
+  },
+  "perp_miner/mine_through_aggregator.py": {
+    "bytes": 22339,
+    "sha256": "30da210820165ea8b32a23d3a8b8cf97dde549d18a2f043c746cb2b04cb95cff"
+  },
+  "perp_miner/src/miner.c": {
+    "bytes": 81207,
+    "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+  },
+  "perp_reference/__init__.py": {
+    "bytes": 252,
+    "sha256": "d8a0fdde139eaa8df8614f7e55b389ce17f3b91d14f208002f9183f15ece2dc5"
+  },
+  "perp_reference/__main__.py": {
+    "bytes": 4330,
+    "sha256": "0b100f4fd72c2d33ab50c24265d2daa14e28f79935a18d563813d43188f6aac9"
+  },
+  "perp_reference/airdrop.py": {
+    "bytes": 4921,
+    "sha256": "99283d363a95a5e2eeee1069b6e8416e01830a340b89681fb44e34d47d8f9b18"
+  },
+  "perp_reference/chain_vectors.py": {
+    "bytes": 1840,
+    "sha256": "903f615ac8031235711fbcae9850be9569ead027c388024b75997c4b26e0388f"
+  },
+  "perp_reference/emission_vectors.py": {
+    "bytes": 17349,
+    "sha256": "2a0a0b454997a877913f19976e51fb4470d2ce4a0ed250b3e14c2491c3c38c68"
+  },
+  "perp_reference/fixed_values.py": {
+    "bytes": 2092,
+    "sha256": "84ce67f2c0feeaae9320dbfb8f2150a9967f187d012116d7df0e08001b5f4652"
+  },
+  "perp_reference/mining.py": {
+    "bytes": 19809,
+    "sha256": "32a013dc729d15fd418829d71c1b0aaf724d4f82cc46368c3fd899d12105c58a"
+  },
+  "perp_reference/mining_tip.py": {
+    "bytes": 1484,
+    "sha256": "d0091032c0a4e85d63365109d0db6844e5f9ba1d5e55261036b3c3d3d0303320"
+  },
+  "perp_reference/schedule.py": {
+    "bytes": 5040,
+    "sha256": "c1827a44aba19dcc6d11c7252b6ecc583040f41e3ce6a9e9e0ece451d399ab3f"
+  },
+  "perp_reference/shortcut.py": {
+    "bytes": 1322,
+    "sha256": "d8e55394ca08441f9f98ad702d4bb26f389cf4076c4f9b4c6e40be93440db218"
+  },
+  "perp_reference/tip_consent_vectors.py": {
+    "bytes": 3610,
+    "sha256": "8b5b8574729001fce3630c54888e4010a86ec9880dd2639e7267b90a43517960"
+  },
+  "perp_reference/tip_vectors.py": {
+    "bytes": 15595,
+    "sha256": "d40e3e18579975f61921852e944a02920cbd6daafaa46f81fb69b11a9f89a276"
+  },
+  "perp_reference/vectors.py": {
+    "bytes": 20876,
+    "sha256": "96fe1956f0c55205fbf5571b1e67b305f57551eb9936cb7631ecb92334b2259f"
+  },
+  "perp_services/__init__.py": {
+    "bytes": 95,
+    "sha256": "369916aa8260d86661be0801db699a084bd49b3827130a96590cd9798fc6b7a7"
+  },
+  "perp_services/aggregator.py": {
+    "bytes": 42762,
+    "sha256": "87d583617e24db8c6a05f747ef268bf9b0b770e9e5236a2fd5bc1f33df9e35e0"
+  },
+  "perp_services/chain_settings.py": {
+    "bytes": 7212,
+    "sha256": "021600b4d78beb0898f88c05a8b652f69a8dcd0199d8f1223dbadc6224a5e671"
+  },
+  "perp_services/chain_view.py": {
+    "bytes": 12455,
+    "sha256": "0c3e8bbf1368eafbfac9b6fa14f87ddb48f7668027e20c44384742f9ea3ffca8"
+  },
+  "perp_services/chains/README.md": {
+    "bytes": 5131,
+    "sha256": "a23f142af9859236c2b38d4d17149b26b742435417e6bc9a5a721a6afe28b98b"
+  },
+  "perp_services/chains/chain-settings.schema.json": {
+    "bytes": 8055,
+    "sha256": "bd03f600f187233ef843726c7e5726edc08374e2f9cca41ecc76a501558c6f91"
+  },
+  "perp_services/chains/elysium-testnet.json": {
+    "bytes": 4451,
+    "sha256": "15ca0ef45e44e00caa7e1fb96fb5a9c8ff2056fbfe1afb286ad3e62934fc00fc"
+  },
+  "perp_services/chains/hyperevm-testnet.json": {
+    "bytes": 5349,
+    "sha256": "7d047dd2d3c611a69b1711d8ff3f0eeba10e77b4ac6ee6b56bdbccccce9e2c7a"
+  },
+  "perp_services/chains/local.json": {
+    "bytes": 1576,
+    "sha256": "be827fa3d66762fb0224c036521903c5f76a2674915f94d25394f0b3cf8620a2"
+  },
+  "perp_services/endpoint_comparison.py": {
+    "bytes": 11082,
+    "sha256": "7b813babd9c9ce5fe8dd4121ccb0f738204915855ec20bd67fbdbc9e1a83c12d"
+  },
+  "perp_services/private_keys.py": {
+    "bytes": 1156,
+    "sha256": "6ae5203ee676bcadcbdb4e3b228b2029c569bd2f6ef2c8d943a27440de41a14e"
+  },
+  "perp_services/request_deadline.py": {
+    "bytes": 1630,
+    "sha256": "cb91ab562bc5ca250f014e3455ec50ef8e32a023abeae4ab9acc386e7d01f0a3"
+  },
+  "pyproject.toml": {
+    "bytes": 467,
+    "sha256": "35612c87914c6ba9913c072152dd5afca249acc02a7a2b9d5fe06096947a0c78"
+  },
+  "scripts/perp_aggregator_local_chain.py": {
+    "bytes": 15549,
+    "sha256": "db2f464142a2e68a9b5f7ba2d337577b1c28c746005d15915b013417a0dd682b"
+  },
+  "scripts/perp_airdrop_test_lists.py": {
+    "bytes": 4643,
+    "sha256": "7463d5f5c65add975de6d56b05f35d85aa5dbcb914febb0bdc7b03c6c1c58361"
+  },
+  "scripts/perp_consent_test_proofs.py": {
+    "bytes": 11435,
+    "sha256": "2140161e9266f29c0c69959e514bd368bcfe0fd2e0610fe8937b2fa34180d835"
+  },
+  "scripts/perp_many_items_gas_test_proofs.py": {
+    "bytes": 5168,
+    "sha256": "2e44b18c713941d6578f7a7b21015b9da5f63469db7744289bb585ee5bb5b0d7"
+  },
+  "scripts/perp_mine_entry_test_proofs.py": {
+    "bytes": 7741,
+    "sha256": "539bd18ea270777565c1994d7c5ca5392b707227ae1129493ceddff6535c9cde"
+  },
+  "scripts/perp_miner_keeps_mining.py": {
+    "bytes": 22448,
+    "sha256": "0f958905d6a6e605732909beac17e55c223a5ea451ca2820317eec3158a9ed1a"
+  },
+  "scripts/perp_miner_local_chain.py": {
+    "bytes": 21019,
+    "sha256": "10fce3b4ce493b8440df9c64bf1395f59b8db4a4efa289a58d1c7f2459dac817"
+  },
+  "scripts/perp_miner_pace.py": {
+    "bytes": 1881,
+    "sha256": "e4218bf818a5e3ceefc20947ac3d03e532e4ba0e96a1fdbb29075b77f51bfe6f"
+  },
+  "scripts/perp_replace_blocks.py": {
+    "bytes": 5338,
+    "sha256": "f2721f6e102f958c402e07675340eb397b1e80558140dc739ea1916e5e83e803"
+  },
+  "solana/.gitignore": {
+    "bytes": 77,
+    "sha256": "03ef6fe7beb345e747e50fa9f13a614ea91900b5ac42a21f72b36b56f6f0f5ae"
+  },
+  "solana/.prettierignore": {
+    "bytes": 61,
+    "sha256": "5e0368022141f5120d220f47ae5134cd3153b13ca523ed0f61915bc312ec7db9"
+  },
+  "solana/Anchor.toml": {
+    "bytes": 407,
+    "sha256": "36fa02179f5f4947ef4e4a560fa42e5e11e6b1ea877f1fe127148e5d8e484fb3"
+  },
+  "solana/Cargo.lock": {
+    "bytes": 120676,
+    "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+  },
+  "solana/Cargo.toml": {
+    "bytes": 439,
+    "sha256": "3a81eb2c9e62418a1333c5cd25543f00fadf93af25c2fcf1381798d1a85f93be"
+  },
+  "solana/client/aggregate-v1.ts": {
+    "bytes": 3566,
+    "sha256": "53c74de575d614b20f2acbcfb624c4ce193defb2a3a98cc13e096204bd38a9cc"
+  },
+  "solana/client/airdrop-client.ts": {
+    "bytes": 14047,
+    "sha256": "74ed939d50a9549f90c43789b68fcbb044484cc42aff2708a7fc6da88ab0916b"
+  },
+  "solana/client/airdrop-v3.ts": {
+    "bytes": 13877,
+    "sha256": "2c98394797cca59895c29bb69aa5719fd9ff5162dc234ac47dfc79d4a05728dd"
+  },
+  "solana/client/checkpoint.ts": {
+    "bytes": 7009,
+    "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+  },
+  "solana/client/miner.ts": {
+    "bytes": 4084,
+    "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+  },
+  "solana/client/mint-v2.ts": {
+    "bytes": 731,
+    "sha256": "964608a4b92e1c023319c21b857f539031efd73f843c62fcdf2a927d039be060"
+  },
+  "solana/client/native-client.ts": {
+    "bytes": 69398,
+    "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+  },
+  "solana/client/pda-prework-v1.ts": {
+    "bytes": 1514,
+    "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85"
+  },
+  "solana/client/pda-root-tip-v1.ts": {
+    "bytes": 3168,
+    "sha256": "d7fc45682df4ef3105b91b847c11601f7a25a2c79bb6f4d535916978f2107466"
+  },
+  "solana/client/pda-tip-v1.ts": {
+    "bytes": 3427,
+    "sha256": "d6f2d403e641875e7100e21d1194f6ff52bed8605e0c40eb2e6a570e3700026f"
+  },
+  "solana/client/root-v1.ts": {
+    "bytes": 4099,
+    "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+  },
+  "solana/client/tip-v1.ts": {
+    "bytes": 5945,
+    "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+  },
+  "solana/client/transactions.ts": {
+    "bytes": 12518,
+    "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+  },
+  "solana/idl/coremine.json": {
+    "bytes": 89991,
+    "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+  },
+  "solana/idl/coremine.ts": {
+    "bytes": 90002,
+    "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+  },
+  "solana/idl/token-gate.json": {
+    "bytes": 24541,
+    "sha256": "58f98ebd435aa7ad11d993f27a86926da29f4e1be297237e274705bf1f0f7d1d"
+  },
+  "solana/idl/token-gate.ts": {
+    "bytes": 24745,
+    "sha256": "18188a13112ae3f29b0a0f1ce7d52da2c18e78ddb720d47800d1fa1c7dbab015"
+  },
+  "solana/package-lock.json": {
+    "bytes": 70268,
+    "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+  },
+  "solana/package.json": {
+    "bytes": 700,
+    "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+  },
+  "solana/programs/solana/Cargo.toml": {
+    "bytes": 2664,
+    "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+  },
+  "solana/programs/solana/src/instructions/advance.rs": {
+    "bytes": 9193,
+    "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+  },
+  "solana/programs/solana/src/instructions/airdrop.rs": {
+    "bytes": 10726,
+    "sha256": "e598a8600281bc5a0074fa83af1bc73cb9679b7f0a3af21c167d73b4847df950"
+  },
+  "solana/programs/solana/src/instructions/epoch_hash.rs": {
+    "bytes": 1745,
+    "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+  },
+  "solana/programs/solana/src/instructions/mod.rs": {
+    "bytes": 170,
+    "sha256": "15b976a7a56f468a4a37e136d853a99c1d3c089c98c384e1c87194c097bc19b4"
+  },
+  "solana/programs/solana/src/instructions/native.rs": {
+    "bytes": 39966,
+    "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+  },
+  "solana/programs/solana/src/instructions/pda_prework.rs": {
+    "bytes": 4432,
+    "sha256": "cac3f0110181cd158bcd62cc5f1944ebe65a8a3f89b7a0d982963f51ed77d2f7"
+  },
+  "solana/programs/solana/src/instructions/pda_root_tip.rs": {
+    "bytes": 10136,
+    "sha256": "d693c2805b8ec92fe1f67add9176be7b2e07af4f5c99c8f88cdce55b1e27d382"
+  },
+  "solana/programs/solana/src/instructions/pda_tip.rs": {
+    "bytes": 11803,
+    "sha256": "ebcff185299ebf98b22cd83af92654ac07dc494e25a14183dcae06585d6eed99"
+  },
+  "solana/programs/solana/src/instructions/roots.rs": {
+    "bytes": 20350,
+    "sha256": "f6a0450f931ca88ec47db299960a25aa41458cce274ad41990f0a610fa202ee3"
+  },
+  "solana/programs/solana/src/instructions/tip.rs": {
+    "bytes": 17798,
+    "sha256": "4074bdc87a2e42ecc5179844d8cdcbf3585fdba3a51128ebe8d1bc15b78d065b"
+  },
+  "solana/programs/solana/src/lib.rs": {
+    "bytes": 13703,
+    "sha256": "df69dc9cee06ab827cf68c9bf8ccbfca9e8619d00d77f4a51f49bb2533d6fece"
+  },
+  "solana/programs/solana/src/modexp_probe.rs": {
+    "bytes": 5546,
+    "sha256": "650e7fa8f7b7d69b14467f3fc53e44a37ffcb0253019f53924d0bfebd6f99531"
+  },
+  "solana/programs/solana/src/software.rs": {
+    "bytes": 10837,
+    "sha256": "a07815abf81481cc939de63df829431da670a26f78dba386362f24e14d13ac49"
+  },
+  "solana/programs/solana/src/state/mod.rs": {
+    "bytes": 16,
+    "sha256": "cf38556459d8b8ede4f96d49148e2b8746eb9dda54394e45a3b12396f22a141e"
+  },
+  "solana/programs/solana/src/state/native.rs": {
+    "bytes": 4697,
+    "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6"
+  },
+  "solana/programs/solana/tests/airdrop_client.rs": {
+    "bytes": 15407,
+    "sha256": "874d1aca3071fea26f9164e689e8eae560dae089d16a6d23b1cbc0edfa81ba99"
+  },
+  "solana/programs/solana/tests/loader_acceptance.rs": {
+    "bytes": 5207,
+    "sha256": "9d04d85a7e7aef1cb35730b14fa043058d93d15e2d5208c22f5d61880df54987"
+  },
+  "solana/programs/solana/tests/native_airdrop.rs": {
+    "bytes": 40548,
+    "sha256": "b1c8f28a8bad8c898e5f73fd892ec0a9afef52388cafd0c14930ee2446b09b50"
+  },
+  "solana/programs/solana/tests/native_client.rs": {
+    "bytes": 34423,
+    "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+  },
+  "solana/programs/solana/tests/native_lifecycle.rs": {
+    "bytes": 148558,
+    "sha256": "48f2ffa37ff642747bd03156beb79bb41ba2444323669113186c336240b65f9c"
+  },
+  "solana/programs/solana/tests/native_roots.rs": {
+    "bytes": 36696,
+    "sha256": "8adaa30fd651739d34cbcbd4d21e375a806368b26640ee58f841a2d8655f9cda"
+  },
+  "solana/programs/solana/tests/token_gate.rs": {
+    "bytes": 18389,
+    "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72"
+  },
+  "solana/programs/solana/tests/verifier_cost.rs": {
+    "bytes": 23993,
+    "sha256": "69108351f95fff29515b61e43b5f4bc280ac892661583e70445df4441c604fb1"
+  },
+  "solana/programs/token-gate/Cargo.toml": {
+    "bytes": 741,
+    "sha256": "430cbac5f6069e909d601b611feefe4555dc742399c3f3b3f6d16ffe984006b1"
+  },
+  "solana/programs/token-gate/src/airdrop.rs": {
+    "bytes": 8187,
+    "sha256": "00635823c30706dbc386543870ae5434810aab95308d8513cbd3011288104627"
+  },
+  "solana/programs/token-gate/src/instructions.rs": {
+    "bytes": 7803,
+    "sha256": "9826eb52fb0c735e37b630b5faeb1e0b902fea2f60bf004c211d31786c19dce2"
+  },
+  "solana/programs/token-gate/src/lib.rs": {
+    "bytes": 3155,
+    "sha256": "b0fd575f57ce54b50c8dce1909fd4904654fbaf18b9ea5bc3e083b383eabf312"
+  },
+  "solana/programs/token-gate/src/staged_airdrop.rs": {
+    "bytes": 8064,
+    "sha256": "abd170e0484c45d7f449b7df6aa5d30ba79973aef4eed26446c4c2d418e1fa35"
+  },
+  "solana/programs/token-gate/src/state.rs": {
+    "bytes": 1892,
+    "sha256": "5392a813ba5af2b8b77ee5aa105d1634e0bf66990eb06b7a7d39bccd9df1abcc"
+  },
+  "solana/rust-toolchain.toml": {
+    "bytes": 85,
+    "sha256": "6a3fa749861aa71db106e6af83cbb5a6aad948088727af23f2d5249b9fb94ae8"
+  },
+  "solana/test-programs/advance-proxy/Cargo.lock": {
+    "bytes": 55868,
+    "sha256": "9a74a6fc08977f0fc58c3ed5b0d3df958e4f7917979cb81d5fcfb2a3840c86bd"
+  },
+  "solana/test-programs/advance-proxy/Cargo.toml": {
+    "bytes": 514,
+    "sha256": "4fbf9a3779be81565e4ac7a887b42a08889b0bf47bf9283a79bbf132c2ffd4d9"
+  },
+  "solana/test-programs/advance-proxy/src/lib.rs": {
+    "bytes": 13673,
+    "sha256": "0f4be9fc0d7e7f2a9f524e4f8f03b5446790cae524a3945f5ee462c3d51b051e"
+  },
+  "solana/test-programs/faulty-mine/Cargo.lock": {
+    "bytes": 52708,
+    "sha256": "4afc13d5a6aca88ca9e0c0b373764cf9dbaf080ce55700f6e451fbbcce04e467"
+  },
+  "solana/test-programs/faulty-mine/Cargo.toml": {
+    "bytes": 582,
+    "sha256": "56e82abbc561f83bfcd187b84d4d36a7525570ee24638339ed0681bf628f904c"
+  },
+  "solana/test-programs/faulty-mine/src/lib.rs": {
+    "bytes": 5952,
+    "sha256": "3eea2f46c99b7611b7cb58350174fb56a7293b28e897c1f39c75e504c1484810"
+  },
+  "solana/tests/aggregate-v1.test.ts": {
+    "bytes": 1825,
+    "sha256": "b106485ed730384c6885fc152c4ceb32aa3e533c54471bf3a0754cd25e9521b3"
+  },
+  "solana/tests/airdrop-client.test.ts": {
+    "bytes": 2585,
+    "sha256": "3578d09497df10bc0fa2988565ecafb9f2ff309301419b64a61f66c72934da22"
+  },
+  "solana/tests/airdrop-v3.test.ts": {
+    "bytes": 5604,
+    "sha256": "8f6af71383840c6b4c7bf123aad0865061e5f073ab93d5ae9cc1e5ebb833cd9e"
+  },
+  "solana/tests/airdrop_client_svm.ts": {
+    "bytes": 19017,
+    "sha256": "b61dffdaa10026337ad6f6d92f352bfa0e5b86d9aeb4c7b6a7b98c942457bb7d"
+  },
+  "solana/tests/checkpoint.test.ts": {
+    "bytes": 4230,
+    "sha256": "5acc79e673a4c41dad1e06e482ce96be4fd59c92abe4b4284d2d4a9cbe96b357"
+  },
+  "solana/tests/miner-lock.test.ts": {
+    "bytes": 2973,
+    "sha256": "a195f5be5f7658089d66cc94be3bfcd62cb9f6b1a0f09d16602a187af69cb305"
+  },
+  "solana/tests/miner_parent.ts": {
+    "bytes": 1857,
+    "sha256": "f840b47b20d2368b8ebd8739b3c0a29f0687eca7176a48942e18481309699bf4"
+  },
+  "solana/tests/native-epoch.test.ts": {
+    "bytes": 3112,
+    "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+  },
+  "solana/tests/native_client_svm.ts": {
+    "bytes": 36567,
+    "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14"
+  },
+  "solana/tests/pda-tip-v1.test.ts": {
+    "bytes": 3968,
+    "sha256": "c99f1f0f8488431667d14c6a7f9be22a37f5653819a96134e9722c9b6815131b"
+  },
+  "solana/tests/root-v1.test.ts": {
+    "bytes": 1419,
+    "sha256": "c42bfcce073c08fef369d0f44b68834dd297bb55717d282d695b3bd8a4229993"
+  },
+  "solana/tests/startup.test.ts": {
+    "bytes": 4725,
+    "sha256": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+  },
+  "solana/tests/tip-v1.test.ts": {
+    "bytes": 6036,
+    "sha256": "7cd20287aaf765608f9aff106a847c93f7252c1c2217537801270fa65d753724"
+  },
+  "solana/tests/transactions.test.ts": {
+    "bytes": 18821,
+    "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+  },
+  "solana/tsconfig.json": {
+    "bytes": 395,
+    "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+  },
+  "tests/fixtures/perp/observe_emulated_benchmark.py": {
+    "bytes": 1627,
+    "sha256": "8cfc36669307fd5336341f57f8252d7e69e328a9564229232a939d23dd55e1a6"
+  },
+  "tests/mining_arithmetic_oracle.py": {
+    "bytes": 1407,
+    "sha256": "b4590f447b094f040bace750cebda498f3a99bf571544e5f1fd2089e9dd3a7c2"
+  },
+  "tests/test_coremine_configuration_hex.py": {
+    "bytes": 1995,
+    "sha256": "b1449300d471bfd8cf9384155767005100ecb72646a61dbb431e0afabe9ee24e"
+  },
+  "tests/test_coremine_configuration_units.py": {
+    "bytes": 10621,
+    "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+  },
+  "tests/test_coremine_configured_vectors.py": {
+    "bytes": 3949,
+    "sha256": "89c6292cefc7de1091c78cf24cd9d37e99e7dac287047d66641637e2cac177a9"
+  },
+  "tests/test_coremine_native.py": {
+    "bytes": 1463,
+    "sha256": "e9d764c94529c0c18bc18162493f2341d65d47ecaa48c236ec06523c720f4d58"
+  },
+  "tests/test_coremine_solana_miner.py": {
+    "bytes": 10116,
+    "sha256": "aa1b8527609f68bebd90e1cd1e4839a16c929f418f0fa6a165d30c128365412e"
+  },
+  "tests/test_perp_aggregator.py": {
+    "bytes": 35550,
+    "sha256": "9deb0e4554ce86180731ea174ec4dc8818804d1feaba5a64bb9ab30ceec4620b"
+  },
+  "tests/test_perp_chain_settings.py": {
+    "bytes": 8141,
+    "sha256": "fd45e41d925ca8021f7aeaa6709da712acd2e3d52ea38349c4499d6d7b426e6b"
+  },
+  "tests/test_perp_chain_settings_elysium.py": {
+    "bytes": 5736,
+    "sha256": "8f70762deb581f5b58d0080277aa8f7683f6401d40b7adc2e7680f48887d356b"
+  },
+  "tests/test_perp_chain_view.py": {
+    "bytes": 10444,
+    "sha256": "4982561b032819e6ce4ebc67033eb3d246ede8cb114deb5cb420764612f6ade7"
+  },
+  "tests/test_perp_emission_reference.py": {
+    "bytes": 40599,
+    "sha256": "108d12de26e8cfe8315307cf0bc54d5d1a0bfda2192004dcd370cc418d56f7b8"
+  },
+  "tests/test_perp_endpoint_comparison.py": {
+    "bytes": 22818,
+    "sha256": "7306f85c267fb80388825f6c9d7c54a236707f708c6d63bed37eba3e1c4987f7"
+  },
+  "tests/test_perp_miner.py": {
+    "bytes": 22399,
+    "sha256": "086681e74ed8a53d453e11ec3ea2f6f1fb6495d1654cf5610d24c1a5856e251b"
+  },
+  "tests/test_perp_miner_arithmetic.py": {
+    "bytes": 4715,
+    "sha256": "88d882493eaf82e1705d691640c2d6fd4e6742c1da33d37f8b2c05e8e552fa97"
+  },
+  "tests/test_perp_miner_artifact_checks.py": {
+    "bytes": 6330,
+    "sha256": "465f72d212da7e0ad4c3180c1c3a0872ff216c913bf55aa1b52c8a667a1047de"
+  },
+  "tests/test_perp_miner_artifacts.py": {
+    "bytes": 26457,
+    "sha256": "845c95ac7e85f716b9dff12a14695237a625767e2f6bcc35575cc5ccf5a12e2d"
+  },
+  "tests/test_perp_miner_file_access.py": {
+    "bytes": 7147,
+    "sha256": "aec01d1601aba04e163c17c7752ea0e7d1320bdd44f2e027f1e229997ecb8d89"
+  },
+  "tests/test_perp_miner_keeps_mining.py": {
+    "bytes": 28639,
+    "sha256": "dbaca222284eb0db7bf186f1d9f55e841d84b2da8e22a906c5013eaef45b4ddc"
+  },
+  "tests/test_perp_miner_local_chain.py": {
+    "bytes": 47573,
+    "sha256": "42c7fa5027e82619f7798fc35c41f19748e64769ad30e9ad548a7eca096144c1"
+  },
+  "tests/test_perp_miner_tip_terms.py": {
+    "bytes": 41161,
+    "sha256": "f435a5b947767a222a90d9bb91133f243bbedd69660e67fa17e46105baead526"
+  },
+  "tests/test_perp_mining_consent_fixtures.py": {
+    "bytes": 4099,
+    "sha256": "63893f510f5b8ce020ba1973c4dca6d516dc3475cc94cdfbd24965c85eb39a5e"
+  },
+  "tests/test_perp_mining_reference.py": {
+    "bytes": 41590,
+    "sha256": "1a65f4d8aaffa00daccf1865987c8b3326744fcc6737f30797ddef2484bb0e80"
+  },
+  "tests/test_perp_mining_tip_consent.py": {
+    "bytes": 3996,
+    "sha256": "fe44c2fbd705a5b979fe54f7600df641f2e8fef7bf3bd9658389b9550a709f32"
+  },
+  "tests/test_perp_tip_reference.py": {
+    "bytes": 37995,
+    "sha256": "55c8a413e5610ca0fa69785907f4952e27ab0eb66456884339d2fe2768026702"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/LICENSE": {
+    "bytes": 1090,
+    "sha256": "20aebc68b11c063133aa2af0ef4bb29875477c6d16d715718f0daec563938b84"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol": {
+    "bytes": 740,
+    "sha256": "f89772d2d4fafcbef8b73bb10ee9a3373edec2eedb2f1b302320915b351dc3d1"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol": {
+    "bytes": 6540,
+    "sha256": "fa7068f56bc180571a6095be6eaef06d51dbe81e30cb128397d993c9599ecc30"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol": {
+    "bytes": 10800,
+    "sha256": "50f34ae16a067a41c2c1091445d11d63788e54c717677cb6d6b0e4cdea2ad21d"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": {
+    "bytes": 2781,
+    "sha256": "01b6f5c4fa45fd38822b286ecef6daf983d27306dd6362496fa71b3e4600b72c"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": {
+    "bytes": 684,
+    "sha256": "0b7132f17d14d1d84b41b0bb429be62dafdff00fd3470f68724d8018eb07f57a"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/Bytes.sol": {
+    "bytes": 14701,
+    "sha256": "78b01e1da6f6e6aaa8ef97b5d5ed885f638520bfdafb65e813b900a14c9d4eac"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/Context.sol": {
+    "bytes": 963,
+    "sha256": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/Panic.sol": {
+    "bytes": 1973,
+    "sha256": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol": {
+    "bytes": 4310,
+    "sha256": "0b66f6166641f1951f7a412d55df071224f1ba3a629bab73d185505026851c06"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol": {
+    "bytes": 4182,
+    "sha256": "75704538dcb223239280c6726d9a31cf769a7816718517c997fc7d63bdb70778"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/Strings.sol": {
+    "bytes": 21538,
+    "sha256": "e318709bbe73a7831d64c1351e8bdc43780b245f25191234e361e6ab9b98c67b"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": {
+    "bytes": 12126,
+    "sha256": "e3758f08ce5e53ada22c743450d3b61d965c92d4c76fcc8633a7eebd0455eb7c"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol": {
+    "bytes": 6988,
+    "sha256": "1023ca2a7f9590767a9cf7b7ed1259801d81c576787b7e25d5a40683c8c3fd97"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol": {
+    "bytes": 8631,
+    "sha256": "538a0d7c4f0ec5a8562f58561890f7b49d14580674ecf58bc5f505b45c73df65"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/math/Math.sol": {
+    "bytes": 32664,
+    "sha256": "bdfdbe133991c0c78042957ff5cd97167926fcaf6d15664f3835a076cb066457"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": {
+    "bytes": 34940,
+    "sha256": "5779bc848bde39f1ad7bc02b4f708a0040888e0083b1a33f119cd94639350134"
+  },
+  "tutorial/contracts/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol": {
+    "bytes": 2613,
+    "sha256": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7"
+  },
+  "uv.lock": {
+    "bytes": 483378,
+    "sha256": "39862dd13ebbb1cded1d42b2ef8762902dd8055e9ba2bbcd996702d5938dcfdf"
+  },
+  "vectors/copper-local.json": {
+    "bytes": 2920,
+    "sha256": "14303e5e0574013f9cb99e084461e10af77b576b181a8f0629e9c3e2a8b18e73"
+  },
+  "vectors/prrp-local.json": {
+    "bytes": 2919,
+    "sha256": "4f8f6a79fffd5e6a1bef9f2834911e1fa7f1257fa05fc01e876079709a853d4a"
+  }
+}

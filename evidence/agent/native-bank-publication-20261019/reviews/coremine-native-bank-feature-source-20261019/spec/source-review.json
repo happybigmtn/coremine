@@ -1,0 +1,93 @@
+{
+  "review_kind": "Original Spec/funds affected dependency feature Source-only closure",
+  "base": "0ff8147e0cce102c4f2f7e4dee47015b9c51b2c4",
+  "head": "1220e81d93fe472319c2c7a5171c3e2b559fd114",
+  "evidence": "87a2648c23e6b4dc3e8e8222b2f353af40f4eed0",
+  "source_verdict": "CLEAR_AFFECTED_FEATURE_SOURCE_ONLY",
+  "data_verdict": "ALL_NOT_RUN",
+  "manifest_sha256": "04beafd4873d5ffde8871dbd72af7ec4e8177fd2a745b9c9a94f9b6a3a8d9a09",
+  "handoff_sha256": "52396a24a47d7f592269d89732d0fb6133f6f487fcb0fcb2a64a2e6c4973f6af",
+  "source_images": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    }
+  },
+  "unchanged_pins": {
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    }
+  },
+  "reused_original_adverse_reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.md": {
+      "bytes": 2281,
+      "sha256": "9c90ec34f9780a5d3f06a2e2e66db85816f9cdf5e6a1f43d1b6f14fc58324bf6"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.json": {
+      "bytes": 10812,
+      "sha256": "3bbb48d783c3199dec03b7e16ae042faedc34016fdc13d4f323af8f0ee97c77b"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.md": {
+      "bytes": 2416,
+      "sha256": "18e0e537400339fe2cbc618fe1da664aa02e74663ccd630a3b83521b5c1dd91f"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.json": {
+      "bytes": 9660,
+      "sha256": "9d2034ef941265a3a330b2a053b30716197f07fc00f057e007890f0320e25d7b"
+    }
+  },
+  "cached_api_pins": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/Cargo.toml": {
+      "bytes": 8209,
+      "sha256": "633cd7ac493eed86d496813b04015214934fb896e969d857bde5ab9eca44060d"
+    }
+  },
+  "verification": {
+    "single_exact_literal_feature_addition": true,
+    "all_manifest_members_git_and_hash_verified": true,
+    "unchanged_fixture_lock_clients_exact_parent": true,
+    "new_resolver_dependency_from_feature": false,
+    "resolver_actually_executed": false
+  },
+  "closed_findings": [
+    {
+      "id": "STD-COREMINE-BANK-001",
+      "status": "CLOSED_IN_AFFECTED_SOURCE_ONLY",
+      "evidence": "Existing exact LiteSVM0.18 dev-dependency now enables persistence-internal alongside precompiles. Cached Cargo declares persistence-internal=[]; cached lib.rs gates get_fee_structure/get_feature_set_ref under that exact feature.",
+      "limits": "This closes the missing declared feature, not actual dependency resolution, compilation or bank execution."
+    }
+  ],
+  "findings": [],
+  "reused_assessment": "Exact original11a Spec/funds fee/IPC/rent/context assessment remains applicable; fixture algorithm and every assertion unchanged.",
+  "remaining_prerequisites": [
+    "Actual offline Cargo resolver root-package dependency metadata update; Cargo.lock unchanged and no hand-authored lock substitute.",
+    "Compose separately reviewed6d signer test correction; it is not in this branch.",
+    "Compile and run named bank controls only under separately eligible scope, then actual both-token finite start/seed and payer/rent/finality/recovery checks."
+  ],
+  "limits": [
+    "All resolver/build/compile/typecheck/tests/SVM/native-bank/RPC/signing/public execution UNRUN.",
+    "Current-bank-hash-only fee quote: unsupported historical/nonce returns null; quote does not grant execution admission.",
+    "ALT/v0/limit cases are Source-supported but not covered by the two proposed legacy-message controls.",
+    "Bank absence zero, exact LiteSVM rent minimum/oversize sentinel and synthetic snapshot semantics remain qualified.",
+    "No full worker, early expired-hash caller, shared/native/live/public acceptance.",
+    "Original11a adverse records remain unchanged; original cyber/continuous/live/externalRPC/window/123/238/SERVER/211/provider/native/public holds preserved.",
+    "No runtime or publication authority follows; Root alone owns Main/remote."
+  ]
+}

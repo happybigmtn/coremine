@@ -1,0 +1,6 @@
+{
+  "scope": "preparation-only metadata inspection, no compiler/target launched",
+  "error": "KeyError: 'evidence_head'",
+  "cause": "Spec review uses evidence field, unlike Standards evidence_head; inspect actual independent receipt schema instead of assuming identical keys",
+  "target_execution": "NOT_STARTED"
+}

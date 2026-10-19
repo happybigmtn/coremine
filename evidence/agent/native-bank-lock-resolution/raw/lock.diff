@@ -1,0 +1,17 @@
+diff --git i/solana/Cargo.lock w/solana/Cargo.lock
+index b3e6532..4a951b2 100644
+--- i/solana/Cargo.lock
++++ w/solana/Cargo.lock
+@@ -2595,9 +2595,12 @@ dependencies = [
+  "solana-clock 4.0.0",
+  "solana-compute-budget-interface",
+  "solana-ed25519-program",
++ "solana-fee",
+  "solana-keccak-hasher",
+  "solana-loader-v3-interface 8.1.1",
++ "solana-message",
+  "solana-program-log",
++ "solana-runtime-transaction",
+  "solana-sdk-ids",
+  "solana-slot-hashes",
+  "solana-system-interface",

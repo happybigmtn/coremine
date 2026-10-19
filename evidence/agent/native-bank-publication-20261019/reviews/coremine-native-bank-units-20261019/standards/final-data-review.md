@@ -1,0 +1,11 @@
+Bounded DATA verdict: **CLEAR_OWNED_BANK_OBSERVATION_CONTROLS**. No new Source vote or reviewer execution.
+
+Reviewed evidence `98eabca216695fd1251825fe58b36cd1750eb171`, tested Source `fa309611d364242c5669595b5f3784c3248e3413`. Manifest `b455f62561182d2e93a58e5b696c97a7b2ee8549196be04937587517877684db` independently matches twelve Source images, sixteen raw records, two summaries, original review receipts and the actual host executable.
+
+The retained Cargo1.97.1 command is `test --offline --locked --jobs 2 --test native_client native_bank_observations_ -- --test-threads=1`, with the named manifest and600s child bound. Actual terminal records show **exit0/integrity0,6.255s child**, build5.98s and harness0.24s; **2PASS/0FAIL/0IGNORE,20filtered**. All2315 prepared tracked Source images match Git and before/after maps; all15 admitted input/tool/cache/ELF hashes and checks agree. The initial receipt-schema KeyError occurred during preparation before any target launch and remains preserved.
+
+Assertions compare the real serialized-message quote with actual bare-LiteSVM receipt fees for an Ed25519 precompile plus nonintegral priority rounding, and separately two transaction signers. They check payer transfer-plus-fee debit, observed/absent balances, rent API equality, malformed base64/message/address/length, stale-context refusal and unknown-blockhash null. Source semantics and actual selected test names agree. No discrepancy found.
+
+Numeric fees, rent and compute units were not printed; this is passing equality/assertion evidence, **not a retained numerical cost benchmark**. Three admitted ELFs were compile-time includes only; these two functions do not load/invoke them. The produced167751488-byte host executable is distinguished from SBF artifacts. Existing compiler warnings remain raw.
+
+Actual IPC caller/Node, both-token epoch start/fixSeed, miner/proof/SBF execution, recovery/window controls, complete worker, ALT/nonce/public-RPC parity and full native/shared/live/public qualification remain outside this result. Earlier API14 remains on acf, not this run. Original001/002/feature-adverse records and all specific provider/continuous/live/externalRPC/123/238/SERVER/211 holds remain intact. Root alone owns integration/remotes and later eligibility.

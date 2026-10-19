@@ -1,0 +1,29 @@
+{
+  "prepared_at": "2026-10-19T04:27:09.417012+00:00",
+  "private_base": "df4f2bee234cdfd9f1fc1d09698c5ca43a0fb68b",
+  "tested_bank_source": "fa309611d364242c5669595b5f3784c3248e3413",
+  "evidence": "98eabca216695fd1251825fe58b36cd1750eb171",
+  "state": "ELIGIBLE_PRIVATE_PUBLICATION_AFTER_BOTH_FINAL_DATA",
+  "changed_non_evidence_paths": [
+    "solana/Cargo.lock",
+    "solana/programs/solana/Cargo.toml",
+    "solana/programs/solana/tests/native_client.rs"
+  ],
+  "all_non_evidence_images_exact_tested_descendant": 349,
+  "mismatches": [],
+  "source_pins": {
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    }
+  },
+  "both_original_final_data_clear": true
+}

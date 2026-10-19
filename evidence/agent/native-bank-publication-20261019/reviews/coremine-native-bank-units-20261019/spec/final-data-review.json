@@ -1,0 +1,303 @@
+{
+  "role": "Original independent Spec/funds",
+  "data_verdict": "CLEAR_BOUNDED_OWNED_BANK_OBSERVATION_CONTROLS",
+  "source_verdict": "REUSED_UNCHANGED_NO_NEW_SOURCE_VOTE",
+  "findings": [],
+  "execution_source": "fa309611d364242c5669595b5f3784c3248e3413",
+  "evidence": "98eabca216695fd1251825fe58b36cd1750eb171",
+  "worktree": "/home/r/Projects/coremine-native-bank-units-20261019",
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-bank-units-20261019/evidence/agent/native-bank-unit-validation/manifest.json",
+    "sha256": "b455f62561182d2e93a58e5b696c97a7b2ee8549196be04937587517877684db"
+  },
+  "source_paths": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    }
+  },
+  "raw_artifacts": {
+    "evidence/agent/native-bank-unit-validation/raw/after-source.sha256": {
+      "bytes": 287462,
+      "sha256": "66f17a76eba2960debe55985be1e26e7509a0bf92d5cef08edb33e4f2001bf80"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/before-source.sha256": {
+      "bytes": 287462,
+      "sha256": "66f17a76eba2960debe55985be1e26e7509a0bf92d5cef08edb33e4f2001bf80"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/command.txt": {
+      "bytes": 248,
+      "sha256": "6ff8650b7f1468228f0591ffb4552632b877d787beb69f3890d1e1d20e037877"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/inputs-after.check": {
+      "bytes": 1378,
+      "sha256": "102650dd0879ea1ed6b07381a6ba2e966a6f8f98c1eb3a8fd469d52df893ac93"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/inputs-before.check": {
+      "bytes": 1378,
+      "sha256": "102650dd0879ea1ed6b07381a6ba2e966a6f8f98c1eb3a8fd469d52df893ac93"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/inputs.expected.sha256": {
+      "bytes": 2308,
+      "sha256": "1cbbb514900aac7563ea3b1c4e200781cdba572fd7625f5a04df07ca1dd54433"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/meta": {
+      "bytes": 29,
+      "sha256": "fbc3b7d0ab02e33072abbd5d58e1839ac5dea787cbb5235b5fb8f8792425b092"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/preparation-initial-failure.json": {
+      "bytes": 316,
+      "sha256": "e7c4577d6521a0c66af1d3b3ecb3bba5bbcb52f81ed81b61541aa8750f36842f"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/preparation.json": {
+      "bytes": 4371,
+      "sha256": "44efccb4025f68df445b28e6aa8c0eb376b2b2d1b4106a56955a6c412f0eb543"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/stderr": {
+      "bytes": 12497,
+      "sha256": "7c7b6dc626038987381b40f6cdc5d1af41119be2d53651f654ebd725551b28f2"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/stdout": {
+      "bytes": 258,
+      "sha256": "7caf19a8795d11cc18ffa68e745cea5b9527f77eda8e935bd27bc935f403812e"
+    },
+    "evidence/agent/native-bank-unit-validation/raw/validate.sh": {
+      "bytes": 2179,
+      "sha256": "ba24282e614a24c299e7430cb309c3086e6b2556f233ceac2225829f25d6660d"
+    }
+  },
+  "resources": {
+    "bytes": 857,
+    "sha256": "995303c131b258911db41de2683235c535ea1d9f338aca75df9d1179cbf73047"
+  },
+  "outcome": {
+    "bytes": 2524,
+    "sha256": "7e2baea7f01581fcc672ce4ac96b7c53db91a2ca0ce7974739da5f1761f78150"
+  },
+  "reused_reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-composed-20261019/standards/source-data-review.json": {
+      "bytes": 10778,
+      "sha256": "0d59ed897a7fe411e5a3ff0174ad4db7631a41ec57f2c9f2c10f04de7c3a0cef"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-composed-20261019/spec/source-data-review.json": {
+      "bytes": 10695,
+      "sha256": "2e46db97af1c3d0476546bea44bb4a3b2619cbf6669d1a71c0b9b0ec714cd7bd"
+    }
+  },
+  "actual": {
+    "source": "fa309611d364242c5669595b5f3784c3248e3413",
+    "child_exit": 0,
+    "integrity_exit": 0,
+    "elapsed_child_seconds": 6.255,
+    "cargo_reported_build_seconds": 5.98,
+    "test_harness_seconds": 0.24,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "ignored": 0,
+    "filtered_out": 20,
+    "child_limit_seconds": 600,
+    "jobs": 2,
+    "selected_test_functions": [
+      "native_bank_observations_match_real_fee_balance_and_rent",
+      "native_bank_observations_refuse_invalid_and_unavailable_inputs"
+    ],
+    "host_artifact": {
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+        "bytes": 167751488,
+        "sha256": "c6692e8d5d1359e158cf239786214b73b40e9eac80a8b082d241d265a733b341"
+      }
+    },
+    "exact_fee_amounts_printed": false,
+    "genuine_epoch_start_seed_proof_miner_execution": "NOT_RUN"
+  },
+  "actual_command": {
+    "text": "timeout --kill-after=15 600 /home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client native_bank_observations_ -- --test-threads=1",
+    "environment": "CARGO_NET_OFFLINE=true; pinned cargo/rustc1.97.1; CARGO_BUILD_JOBS=2; target isolated clone/solana/target",
+    "child_limit_seconds": 600,
+    "kill_grace_seconds": 15,
+    "test_threads": 1,
+    "exit": 0,
+    "integrity_exit": 0,
+    "source_frozen": true
+  },
+  "verification": {
+    "manifest_git_and_disk_members": 30,
+    "source_paths_execution_git_exact": 12,
+    "raw_members": 16,
+    "fixed_before_after_git_images": 2315,
+    "input_checks_before_after_identical": 15,
+    "pinned_inputs": {
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/solana.so": {
+        "bytes": 682040,
+        "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/coremine_token_gate.so": {
+        "bytes": 127264,
+        "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/coremine_advance_proxy.so": {
+        "bytes": 767552,
+        "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e"
+      },
+      "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo": {
+        "bytes": 42839824,
+        "sha256": "828980723df339d62434390e9fb8ef8831036583343ae2316b7ab5646b5c1953"
+      },
+      "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc": {
+        "bytes": 645000,
+        "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/Cargo.lock": {
+        "bytes": 120741,
+        "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/package-lock.json": {
+        "bytes": 70268,
+        "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/idl/coremine.json": {
+        "bytes": 89991,
+        "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+      },
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/idl/coremine.ts": {
+        "bytes": 90002,
+        "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+        "bytes": 89868,
+        "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/accounts_db.rs": {
+        "bytes": 20605,
+        "sha256": "ab9aa19dd4ab16d290ed37a981d459e2f9ea759234a9b6e65f9ea46172c05605"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-fee-4.3.2/src/lib.rs": {
+        "bytes": 3837,
+        "sha256": "ef2edccd6b5a4f8095e8473eb0ec0cc5afff3e60c07493194c95c10780ef1349"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-runtime-transaction-4.3.2/src/transaction_meta.rs": {
+        "bytes": 12823,
+        "sha256": "bca73591af8c2466cd1417f5bbd97a9debd25c2a3d688db56332ac4b95dbdb68"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/sanitized.rs": {
+        "bytes": 27824,
+        "sha256": "6b01691ce0f4436628ef1ed11db6f9af6e51b197db33f0605308f1bfea38b19c"
+      },
+      "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/versions/sanitized.rs": {
+        "bytes": 1482,
+        "sha256": "77cabec0826d6daceb857463b47dfa931d4af47cf8acdb391fe9a09845f61c4b"
+      }
+    },
+    "host_artifacts": {
+      "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+        "bytes": 167751488,
+        "sha256": "c6692e8d5d1359e158cf239786214b73b40e9eac80a8b082d241d265a733b341"
+      }
+    },
+    "evidence_commit_changes_only_evidence_directory": true
+  },
+  "control_assessment": [
+    {
+      "name": "native_bank_observations_match_real_fee_balance_and_rent",
+      "path": "solana/programs/solana/tests/native_client.rs:71",
+      "supported": [
+        "Actual serialized-message quote equals actual receipt.fee with Ed25519 precompile and nonintegral priority calculation (CU limit100003, micro-lamport price123).",
+        "Payer decrement equals1,000,000 transfer plus receipt fee.",
+        "Two transaction signatures separately quote and send with receipt fee equality.",
+        "Existing-account balance and known-absent zero match bank; rent lengths0,165,4096 match actual bank API."
+      ],
+      "limits": [
+        "Legacy message cases only.",
+        "Fee paths share native runtime calculator dependency; not independent formula oracle.",
+        "No raw numeric fee/CU/rent outputs; assertions only."
+      ]
+    },
+    {
+      "name": "native_bank_observations_refuse_invalid_and_unavailable_inputs",
+      "path": "solana/programs/solana/tests/native_client.rs:113",
+      "supported": [
+        "Malformed base64, invalid serialized message/address and negative rent length return-32602.",
+        "minContextSlot beyond actualClock returns-32016.",
+        "Unknown recent blockhash produces null, not zero."
+      ],
+      "limits": [
+        "No historical-hash/ALT/durable-nonce parity or full endpoint observation context programme."
+      ]
+    }
+  ],
+  "preserved_failure": {
+    "path": "/home/r/Projects/coremine-native-bank-units-20261019/evidence/agent/native-bank-unit-validation/raw/preparation-initial-failure.json",
+    "sha256": "e7c4577d6521a0c66af1d3b3ecb3bba5bbcb52f81ed81b61541aa8750f36842f",
+    "type": "KeyError: 'evidence_head'",
+    "scope": "Metadata inspection only; target not started. Correct receipt fields inspected before compiler invocation, not target retry."
+  },
+  "remaining": [
+    "Two real bank observation tests do not run the20 filtered client/handler/proof/cleanup journeys.",
+    "Three admitted compile-time ELF bytes are not execution evidence for either token or Coremine handlers.",
+    "Both-token finite cold-start/start+seed, stale/competing/recovery controls and early expired-hash caller remain unqualified.",
+    "No new SBF compilation, Node client, native miner/proof, external transport, public key/funds/deployment operation.",
+    "No whole worker/window/shared supply/full mining currency/native/live/public qualification or cost saving."
+  ],
+  "holds": "Original refusals/continuous/live/externalRPC/window/123/238/SERVER/211/native/public and source adverse evidence remain preserved. No runtime or publication authority."
+}
