@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Program } from "@anchor-lang/core";
+import { Program, type IdlAccounts } from "@anchor-lang/core";
 import {
   address,
   createSolanaRpcFromTransport,
@@ -10,7 +10,7 @@ import {
 } from "@solana/kit";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { PROGRAM, TOKEN_GATE } from "./native-client.js";
+import { PROGRAM, TOKEN_GATE, nativeDeploymentCurrencyHashV1 } from "./native-client.js";
 import { deriveNativeMintV2 } from "./mint-v2.js";
 import { deriveNativeAirdropV3 } from "./airdrop-v3.js";
 
@@ -212,16 +212,14 @@ export async function prepareNativeDeployment(input: unknown) {
     throw new Error(
       `Windows must exceed declared design budgets for strict admission deadlines: work ${budget.workSeconds}s, proof ${budget.proofSeconds}s including 95 finalized dependencies`,
     );
-  const currency = (
-    await getProgramDerivedAddress({
-      programAddress: PROGRAM,
-      seeds: [
-        new TextEncoder().encode("native-currency"),
-        getAddressEncoder().encode(founder),
-        new Uint8Array(identity),
-      ],
-    })
-  )[0];
+  const [currency, currencyBump] = await getProgramDerivedAddress({
+    programAddress: PROGRAM,
+    seeds: [
+      new TextEncoder().encode("native-currency"),
+      getAddressEncoder().encode(founder),
+      new Uint8Array(identity),
+    ],
+  });
   const mint = await deriveNativeMintV2(currency, new Uint8Array(genesis), TOKEN_GATE);
   const airdrop = await deriveNativeAirdropV3(currency, TOKEN_GATE);
   const supply = (
@@ -239,22 +237,31 @@ export async function prepareNativeDeployment(input: unknown) {
     throw new Error("Deployment preparation is offline");
   });
   const program = new Program<Solana>(idl, { rpc });
+  const parameters = {
+    identity,
+    genesis,
+    name: paddedText(config.name, 64, "name"),
+    symbol: paddedText(config.symbol, 16, "symbol"),
+    modulus,
+    decimals,
+    epochBudget,
+    eraLength,
+    squarings,
+    workWindow,
+    proofWindow,
+    earliestStart,
+    airdropCeiling,
+  };
+  // The state create_currency_v3 stores, in IDL order, so admission can pin it before deployment.
+  const created: IdlAccounts<Solana>["nativeCurrency"] = {
+    founder, identity, genesis, mint, supply,
+    name: parameters.name, symbol: parameters.symbol, modulus,
+    epochBudget, eraLength, squarings, workWindow, proofWindow, earliestStart, airdropCeiling,
+    minedLifetime, minedTotal: 0n, latestEpoch: 0n, seededCount: 0n, lastSeededEpoch: 0n,
+    bump: currencyBump, decimals, padding: new Array<number>(6).fill(0),
+  };
   const instruction: Instruction = program.instruction.createCurrencyV3(
-    {
-      identity,
-      genesis,
-      name: paddedText(config.name, 64, "name"),
-      symbol: paddedText(config.symbol, 16, "symbol"),
-      modulus,
-      decimals,
-      epochBudget,
-      eraLength,
-      squarings,
-      workWindow,
-      proofWindow,
-      earliestStart,
-      airdropCeiling,
-    },
+    parameters,
     airdropRoot,
     {
       accounts: {
@@ -301,6 +308,16 @@ export async function prepareNativeDeployment(input: unknown) {
       finalityPolicy: "finalized-with-durable-same-bank-read-fences",
       liveQualification: "UNQUALIFIED",
       collectionExpiry: null,
+    },
+    // Executable pins are deliberately absent: they come from separately trusted artifacts.
+    admission: {
+      version: 1 as const,
+      genesis: text(config.genesis, "genesis"),
+      currency,
+      mint,
+      tokenProgram,
+      decimals,
+      immutableCurrencySha256: nativeDeploymentCurrencyHashV1(created),
     },
     instruction: {
       programAddress: instruction.programAddress,

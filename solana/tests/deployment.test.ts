@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { BorshInstructionCoder } from "@anchor-lang/core";
 import {
   AccountRole,
+  address,
   getAddressEncoder,
   getBase58Encoder,
   getProgramDerivedAddress,
@@ -12,7 +13,7 @@ import example from "../configs/example-local-profile.json" with { type: "json" 
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { prepareNativeDeployment } from "../client/deployment.js";
-import { PROGRAM, TOKEN_GATE } from "../client/native-client.js";
+import { PROGRAM, TOKEN_GATE, nativeDeploymentCurrencyHashV1 } from "../client/native-client.js";
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -152,4 +153,37 @@ test("toy windows cannot pass declared finalized scheduling budget and larger nu
     prepareNativeDeployment({ ...example, workWindow: "420" }),
     /must exceed declared design budgets/,
   );
+});
+
+test("artifact carries the deployment admission pins for the currency the program will create", async () => {
+  const prepared = await prepareNativeDeployment(example);
+  const [, bump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [seed("native-currency"), getAddressEncoder().encode(prepared.founder), Buffer.from(example.identity.slice(2), "hex")] });
+  const padded = (text: string, size: number) => {
+    const bytes = new Array<number>(size).fill(0);
+    bytes.splice(0, text.length, ...new TextEncoder().encode(text));
+    return bytes;
+  };
+  // Expected stored state from the program's create_currency_v2 field assignment, in IDL order.
+  const created = {
+    founder: address(example.founder), identity: new Array<number>(32).fill(0x2a),
+    genesis: Array.from(getBase58Encoder().encode(example.genesis)), mint: prepared.mint, supply: prepared.supply,
+    name: padded("Example local planning", 64), symbol: padded("EXMPL", 16),
+    modulus: Array.from(Buffer.from(example.modulus.slice(2), "hex")),
+    epochBudget: 41666666666n, eraLength: 3500n, squarings: 1000n, workWindow: 3600n, proofWindow: 7200n,
+    earliestStart: 0n, airdropCeiling: 15350877192982n, minedLifetime: 291666666602500n,
+    minedTotal: 0n, latestEpoch: 0n, seededCount: 0n, lastSeededEpoch: 0n,
+    bump, decimals: 6, padding: new Array<number>(6).fill(0),
+  } as Parameters<typeof nativeDeploymentCurrencyHashV1>[0];
+  assert.deepEqual(prepared.admission, {
+    version: 1,
+    genesis: example.genesis,
+    currency: prepared.currency,
+    mint: prepared.mint,
+    tokenProgram: example.tokenProgram,
+    decimals: 6,
+    immutableCurrencySha256: nativeDeploymentCurrencyHashV1(created),
+  });
+  // Program executable pins come from separately trusted artifacts, never from a profile.
+  assert.ok(!("programs" in prepared.admission));
 });
