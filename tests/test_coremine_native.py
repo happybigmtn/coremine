@@ -125,6 +125,7 @@ class CounterfactualNativeCosts(unittest.TestCase):
 
     def runtime(self, chain, address, artifact):
         code = chain.rpc('eth_getCode', [address, 'latest'])
+        print(json.dumps({'runtime_observation_before_assertions': address, 'actual_code': code}), flush=True)
         actual = bytes.fromhex(code[2:])
         template = bytes.fromhex(artifact['deployedBytecode']['object'].removeprefix('0x'))
         self.assertEqual(len(actual), len(template))
@@ -165,8 +166,16 @@ class CounterfactualNativeCosts(unittest.TestCase):
         request = request | {'gasPrice': hex(self.PRICE)}
         payer = chain.accounts[0]
         before = int(chain.rpc('eth_getBalance', [payer, 'latest']), 16)
-        receipt = chain.send(request)
+        try:
+            receipt = chain.send(request)
+        except Exception as failure:
+            print(json.dumps({'send_failed': action, 'request': request, 'error': str(failure),
+                'transaction_hash': getattr(failure, 'transaction_hash', None),
+                'receipt': getattr(failure, 'receipt', None)}), flush=True)
+            raise
         transaction = chain.transaction(receipt['transactionHash'])
+        print(json.dumps({'transaction_observation_before_assertions': action, 'request': request,
+                          'receipt': receipt, 'transaction': transaction, 'payer_before': str(before)}), flush=True)
         self.assertEqual(transaction['hash'], receipt['transactionHash'])
         self.assertEqual(transaction['blockHash'], receipt['blockHash'])
         self.assertEqual(transaction['input'], request['data'])
@@ -284,6 +293,8 @@ class CounterfactualNativeCosts(unittest.TestCase):
                         for action, request, timestamp in requests:
                             records.append(self.send(chain, action, request, timestamp))
                             records[-1]['state_after'] = self.state(chain, mine, token, recipient)
+                            print(json.dumps({'branch': variant, 'action': action, 'record_before_assertions': records[-1]},
+                                             default=lambda value: '0x' + value.hex()), flush=True)
                             if action == 'commit':
                                 self.assertTrue(chain.call(mine, 'commitmentRecorded(uint256,bytes32)',
                                     ['uint256', 'bytes32'], [1, bytes.fromhex(result['commitment'][2:])], ['bool'])[0])
