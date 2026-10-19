@@ -317,9 +317,11 @@ How the program decides, at every look at which it holds a released proof that i
 4. **A later epoch has started.** The program predicts `c` and holds the proof for the shared call only if
    `c + m ≤ P − d` holds with the prediction. Otherwise the proof is sent now and the commitment follows by itself.
 
-**The prediction of `c` is made from this machine's measured speed.** The speed is the time, by this machine's
-clock, from starting the computation of the last epoch it computed to that computation's `result`, divided by the
-squarings of that run; `--seconds-per-squaring` supplies a figure for the time before the first epoch is computed.
+**The prediction of `c` is made from this machine's measured speed.** The speed is the computing time the
+computing program reports in the `result` of the last epoch it computed (`compute_seconds`), divided by the
+squarings of that run. A run that made fewer than half of the squarings, as one resumed from saved values near the
+end of its computation does, leaves the speed as it was: its time is mostly starting and checking the saved
+values. `--seconds-per-squaring` supplies a figure for the time before the first epoch is computed.
 `c` is the time after the start of `L` at which the computation began (or the present moment, while it has not
 begun) plus that speed times `T`. With no measurement there is no prediction, and the proof is not held. The
 prediction can be wrong, for example when the machine is slowed during an epoch; rule 1 is what then sends the

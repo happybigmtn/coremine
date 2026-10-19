@@ -79,8 +79,11 @@ def replacement_schedule(first, highest, sent_at, reach_at, least_increase_perce
     of them and is due at `reach_at`; the replacements are evenly spaced from `sent_at`. There are `steps`
     of them, or as many fewer as it takes for every one to be at least `least_increase_percent` above the
     price before it, which is what a node asks of a replacement. None when the highest price is not that far
-    above the first bid.
+    above the first bid, or when the first bid is nothing (an endpoint that reports a gas price of zero), from
+    which no factor rises.
     """
+    if first <= 0:
+        return []
     for count in range(steps, 0, -1):
         prices = [first] + [highest if step == count else int(first * (highest / first) ** (step / count))
                             for step in range(1, count + 1)]
@@ -254,6 +257,7 @@ class Mining(Run):
             if other.process is not None and other.result is None and not other.dead:
                 self.stop(other)
                 other.dead = True
+                self.forget(other)
                 say('abandoned', epoch=other.number, code='work_window_closed',
                     detail='the computation was not finished when the next epoch started')
         # What is settled about epochs long past is let go, so that a run without an end does not grow.
@@ -303,8 +307,12 @@ class Mining(Run):
                 job.h = step['h']
             elif step['step'] == 'result':
                 job.result, job.ready_at = step, self.clock()
-                if step['squarings_this_run']:
-                    self.seconds_per_squaring = (job.ready_at - job.launched_at) / step['squarings_this_run']
+                # The speed is the computing time the program reports, and only from a run that made at least
+                # half of the squarings. A run resumed near the end of its computation is mostly starting, the
+                # base and the check of the saved values: measured on it, the speed would seem many times slower
+                # than it is, every later epoch would be skipped for want of time and none would measure it again.
+                if 2 * step['squarings_this_run'] >= self.fixed['squarings'] and step['compute_seconds'] > 0:
+                    self.seconds_per_squaring = step['compute_seconds'] / step['squarings_this_run']
             if step['step'] != 'done':
                 say(**step)
             if step['step'] == 'result' and step['squarings_this_run'] == self.fixed['squarings']:
@@ -337,7 +345,9 @@ class Mining(Run):
             job.process.wait()
 
     def forget(self, job):
-        """The saved values of an epoch that is proved or lost are of no further use."""
+        """The saved values of an epoch that is proved or lost are of no further use. Called wherever a job
+        becomes over or dead with its computation stopped: nothing else deletes them, and a run without an end
+        would otherwise keep one file for every epoch it lost."""
         try:
             os.unlink(self.values_file(job))
         except OSError:
@@ -617,6 +627,7 @@ class Mining(Run):
             job.commit_tries += 1
             if job.commit_tries >= ATTEMPTS:
                 job.dead = True
+                self.forget(job)
                 say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
                     code='refused_in_simulation')
             return
@@ -675,10 +686,11 @@ class Mining(Run):
         pending = Pending(action, data, gas, nonce, parts)
         pending.highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
         first, now = min(pending.highest, seen), self.clock()
-        if not self.bid(pending, first):
-            return None
+        # Made before the hand-over: once an endpoint holds the transaction, nothing may stop it being tracked.
         pending.schedule = replacement_schedule(first, pending.highest, now, reach_at, self.increase,
                                                 self.args.replacement_steps)
+        if not self.bid(pending, first):
+            return None
         self.pending.append(pending)
         say('submitted', action=action, nonce=pending.nonce, gas=gas, gas_price=str(first),
             highest_gas_price=str(pending.highest), reach_highest_at=round(reach_at, 3),
@@ -827,6 +839,7 @@ class Mining(Run):
             say('committed', epoch=job.number, commitment=commitment, tip='0', payee=ZERO_ADDRESS)
         elif job.commit_tries >= ATTEMPTS:
             job.dead = True
+            self.forget(job)
             say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline, code='commitment_missing')
 
     def after_proof(self, job, logs, block):

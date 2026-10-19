@@ -17,15 +17,25 @@ A passing run authorizes no deployment, signing or use of capital.
     python -B -m unittest discover -s tests -p 'test_perp_miner_keeps_mining.py'      # about seven minutes
 
 `PERP_MINER_SCENES=alone,backlog` runs only the named scenes; the tests of the others are skipped.
+
+The tests at the end run no scene: the miner is made without a chain, with stand-in endpoints, a computing program
+whose printed lines the test hands it and a clock the test moves (`PERP_MINER_SCENES=none` runs them alone).
 """
+import contextlib
+import io
+import json
 import os
 import shutil
 import tempfile
 import time
+import types
 import unittest
+from unittest import mock
 
 from eth_abi import decode
+from eth_account import Account
 
+from perp_miner import keep_mining
 from scripts.perp_miner_keeps_mining import (
     MARGIN, MINE, MINE_TYPES, REFUSING_TOKEN, STEADY, TIMING_RUNS, WINDOW, Scene, build_contracts, build_miner,
     in_epoch, timing, timing_run, together)
@@ -512,6 +522,186 @@ class SmallBlockTests(SceneCase):
         self.assertEqual([(step['proof_epoch'], step['commitment_epoch'], step['block_gas_limit']) for step in said],
                          [(1, 2, 1_000_000), (2, 3, 1_000_000)])
         self.assertEqual([self.epochs[number]['claim'] for number in (1, 2, 3)], [COLLECTED] * 3)
+
+
+SQUARINGS = 2 ** 20                 # T of the stand-in miner below
+SEED = '0x' + '01' * 32
+
+
+def printed(call):
+    """What `call` returns, and the steps it printed."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        value = call()
+    return value, [json.loads(line) for line in out.getvalue().splitlines()]
+
+
+class StandIn(unittest.TestCase):
+    """The miner left running with what its constructor would have read: no chain, an endpoint that answers
+    here, a clock the test moves, and a directory of saved values of its own."""
+
+    gas_price = GWEI
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix='perp-miner-keeps-standin-')
+        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
+        self.now, self.handed = 1_000_000.0, []
+        mining = self.mining = object.__new__(keep_mining.Mining)
+        mining.settings = types.SimpleNamespace(chain_id=31337)
+        mining.args = types.SimpleNamespace(
+            dir=self.dir, computer='perp-miner', epochs=None, highest_gas_price=None, highest_gas_price_multiple=8,
+            replacement_steps=6, least_margin_percent=10, seconds_per_squaring=None)
+        mining.mine, mining.recipient, mining.account = '0x' + '11' * 20, '0x' + '33' * 20, Account.create()
+        mining.fixed = dict(squarings=SQUARINGS)
+        mining.jobs, mining.pending, mining.told, mining.outstanding = {}, [], set(), set()
+        mining.starting, mining.seeding = set(), set()
+        mining.taken, mining.margin_said, mining.increase, mining.margin = 0, False, 10, 10
+        mining.seconds_per_squaring = None
+        mining.clock = lambda: self.now
+        mining.rpcs = [self.endpoint]
+        mining.identity = lambda number: dict(start_block=number, start_block_hash='0x00', seed=SEED)
+        mining.statement = lambda number, seed: []
+
+    def endpoint(self, method, params):
+        if method == 'eth_estimateGas':
+            return hex(100_000)
+        if method == 'eth_gasPrice':
+            return hex(self.gas_price)
+        if method == 'eth_getTransactionCount':
+            return hex(0)
+        if method == 'eth_sendRawTransaction':
+            self.handed.append(params[0])
+            return '0x' + '77' * 32
+        raise AssertionError(method)
+
+    def latest(self, number, window=40):
+        start = int(self.now)
+        return dict(number=number, state=keep_mining.WORK_WINDOW, seed=SEED, start=start,
+                    commit_deadline=start + window, proof_deadline=start + 2 * window)
+
+    def job(self, number, window=40):
+        job = self.mining.jobs[number] = keep_mining.Job(number, self.mining.identity(number),
+                                                          self.latest(number, window))
+        job.process = mock.Mock()
+        job.process.poll.return_value = None    # still computing until the test hands over its `result`
+        return job
+
+    def values(self, h):
+        path = os.path.join(self.dir, f'{h[2:]}-spacing-2400.values')
+        with open(path, 'wb') as file:
+            file.write(b'saved')
+        return path
+
+    def begun(self, job, h='0x' + 'ab' * 32):
+        """The computing program of `job` has printed its first steps, and has saved values."""
+        path = self.values(h)
+        for step in (dict(step='start', spacing=2400), dict(step='base', h=h, g='0x02')):
+            job.lines.put(json.dumps(step))
+        printed(lambda: self.mining.drain(job))
+        return path
+
+    def computed(self, job, squarings, compute_seconds, seconds):
+        """The computing program of `job` hands over its `result` `seconds` after it was started, having
+        computed `squarings` squarings in `compute_seconds` of them."""
+        job.launched_at = self.now
+        path = self.begun(job)
+        self.now += seconds
+        job.lines.put(json.dumps(dict(step='result', commitment='0x' + 'cd' * 32, squarings_this_run=squarings,
+                                      compute_seconds=compute_seconds, saved_values=1, disk_bytes=1,
+                                      saved_values_file=path)))
+        printed(lambda: self.mining.drain(job))
+        return path
+
+    def work(self, latest):
+        with mock.patch.object(keep_mining.subprocess, 'Popen') as started:
+            started.return_value.stdout = []
+            return printed(lambda: self.mining.work(latest))[1]
+
+
+class MeasuredSpeedTests(StandIn):
+    """Review finding 5: the speed is measured on a computation, not on a run that resumed near its end."""
+
+    def test_the_speed_is_the_computing_time_the_program_reports_for_a_whole_computation(self):
+        self.computed(self.job(1), SQUARINGS, 10.48576, seconds=12.5)
+        self.assertAlmostEqual(self.mining.seconds_per_squaring, 10.48576 / SQUARINGS)
+
+    def test_a_run_resumed_near_the_end_of_its_computation_leaves_the_measured_speed_as_it_was(self):
+        self.computed(self.job(1), SQUARINGS, 10.48576, seconds=12.5)
+        measured = self.mining.seconds_per_squaring
+        # Restarted: the run computes the 736 squarings left, after starting, computing the base and checking
+        # the saved values, and its result is taken up to a poll later.
+        self.computed(self.job(2), 736, 0.007, seconds=3.0)
+        self.assertEqual(self.mining.seconds_per_squaring, measured)
+
+    def test_after_a_restart_near_the_end_of_a_computation_the_next_epoch_is_still_computed(self):
+        self.computed(self.job(1), 736, 0.007, seconds=3.0)
+        self.now += 10
+        steps = self.work(self.latest(2, window=40))
+        self.assertEqual([step['step'] for step in steps], ['seed'])
+        self.assertEqual((self.mining.taken, self.mining.jobs[2].dead), (1, False))
+
+
+class ForgottenValuesTests(StandIn):
+    """Review finding 6: the saved values of an epoch that can no longer be proved are deleted."""
+
+    def test_a_computation_abandoned_when_the_next_epoch_starts_leaves_no_saved_values(self):
+        kept = self.values('0x' + 'ef' * 32)
+        abandoned = self.job(1)
+        path = self.begun(abandoned)
+        steps = self.work(self.latest(2))
+        self.assertEqual([step['step'] for step in steps], ['abandoned', 'seed'])
+        self.assertTrue(abandoned.dead)
+        self.assertFalse(os.path.exists(path))
+        self.assertTrue(os.path.exists(kept))
+
+    def test_a_commitment_that_could_not_be_sent_in_any_attempt_leaves_no_saved_values(self):
+        job = self.job(1)
+        path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
+        self.mining.submit = lambda *arguments, **said: None
+        for attempt in range(1, keep_mining.ATTEMPTS):
+            printed(lambda: self.mining.send_commitment(job))
+            self.assertEqual((job.dead, os.path.exists(path)), (False, True), attempt)
+        _, steps = printed(lambda: self.mining.send_commitment(job))
+        self.assertEqual(steps[-1]['step'], 'not_committed')
+        self.assertTrue(job.dead)
+        self.assertFalse(os.path.exists(path))
+
+    def test_a_commitment_the_mine_did_not_record_after_every_attempt_leaves_no_saved_values(self):
+        job = self.job(1)
+        path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
+        self.mining.read_from = lambda block, calls: [(False,)]
+        job.commit_tries = keep_mining.ATTEMPTS - 1
+        printed(lambda: self.mining.after_commitment(job, 30))
+        self.assertEqual((job.dead, os.path.exists(path)), (False, True))
+        job.commit_tries = keep_mining.ATTEMPTS
+        _, steps = printed(lambda: self.mining.after_commitment(job, 31))
+        self.assertEqual((steps[-1]['step'], steps[-1]['code']), ('not_committed', 'commitment_missing'))
+        self.assertTrue(job.dead)
+        self.assertFalse(os.path.exists(path))
+
+
+class NoGasPriceTests(StandIn):
+    """An endpoint that reports a gas price of nothing."""
+
+    gas_price = 0
+
+    def test_there_is_no_replacement_schedule_from_a_first_bid_of_nothing(self):
+        for highest in (0, HIGHEST):
+            self.assertEqual(keep_mining.replacement_schedule(0, highest, 0, 60, 10, 6), [])
+
+    def test_a_transaction_bid_at_nothing_is_sent_and_held_as_pending(self):
+        pending, steps = printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3),
+                                                            self.now + 10))
+        self.assertEqual(len(self.handed), 1)
+        self.assertEqual(self.mining.pending, [pending])
+        self.assertEqual((pending.bids[0][0], pending.schedule), (0, []))
+        self.assertEqual((steps[-1]['step'], steps[-1]['replacements_planned']), ('submitted', 0))
+
+    def test_the_schedule_is_made_before_the_transaction_is_handed_over(self):
+        with mock.patch.object(keep_mining, 'replacement_schedule', side_effect=ArithmeticError):
+            with self.assertRaises(ArithmeticError):
+                printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3), self.now + 10))
+        self.assertEqual((self.handed, self.mining.pending), ([], []))
 
 
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases
