@@ -215,7 +215,8 @@ export function nativeDeploymentCurrencyHashV1(currency: Currency): string {
   return accountHash(utf8(JSON.stringify(immutable, (_, value: unknown) =>
     typeof value === "bigint" ? value.toString() : value)));
 }
-function copyNativeDeploymentAdmissionV1(value: NativeDeploymentAdmissionV1): NativeDeploymentAdmissionV1 {
+/** Validates and freezes a trusted deployment manifest; performs no RPC. */
+export function copyNativeDeploymentAdmissionV1(value: NativeDeploymentAdmissionV1): NativeDeploymentAdmissionV1 {
   const shape = (item: unknown, keys: string) => {
     if (!item || typeof item !== "object" || Array.isArray(item)
       || Object.keys(item).sort().join(" ") !== keys.split(" ").sort().join(" "))
