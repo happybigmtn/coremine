@@ -95,8 +95,16 @@ class CounterfactualNativeCosts(unittest.TestCase):
                    '--out', str(output / 'out'), '--cache-path', str(output / 'cache'),
                    '--extra-output', 'storageLayout']
         built = self.checked(command, env=os.environ | {'FOUNDRY_REMAPPINGS': '\n'.join(remappings)})
-        artifacts = {name: json.loads((output / 'out' / f'{name}.sol' / f'{name}.json').read_text())
-                     for name in ('CoreMine', 'CoreToken')}
+        raw_artifacts = {}
+        for name in ('CoreMine', 'CoreToken'):
+            artifact_path = output / 'out' / f'{name}.sol' / f'{name}.json'
+            raw = artifact_path.read_bytes()
+            raw_artifacts[name] = raw
+            print(json.dumps({'compiler_artifact_before_parsing': str(artifact_path),
+                'source_root': str(repo), 'variant': output.name, 'configuration': config,
+                'contract': name, 'bytes': len(raw), 'sha256': self.sha(raw),
+                'raw_json_utf8': raw.decode('utf-8')}), flush=True)
+        artifacts = {name: json.loads(raw) for name, raw in raw_artifacts.items()}
         layers = [value['keccak256'] for name, value in artifacts['CoreMine']['metadata']['sources'].items()
                   if name.endswith('/PrrpChainLayer.sol')]
         from eth_utils import keccak
