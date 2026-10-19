@@ -8,6 +8,6 @@
 
 **Size:** S–M
 
-- [ ] Each finding has a failing test before its fix
+- [x] Each finding has a failing test before its fix
 - [ ] The native_client simulator suite, TypeScript tests and forge default profile pass
-- [ ] Program and vector changes are rebuilt reproducibly and recorded in the changelog
+- [x] Program and vector changes are rebuilt reproducibly and recorded in the changelog
