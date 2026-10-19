@@ -1,0 +1,248 @@
+{
+  "phase": "FINITE_OWNED_LOCAL_VALIDATION_TERMINAL",
+  "source_commit": "a9bb77435191826053ccbcb0fd7da5382264a73d",
+  "tested_head": "b8be9c088e55029740f9cbddbc66a93f16070911",
+  "checkout": "/home/r/Projects/coremine-native-mining-budget-units-20261019",
+  "source_images": {
+    "solana/client/native-client.ts": {
+      "bytes": 79764,
+      "sha256": "22f4c71019168584f23d15ae6d5ec883ec7f1348329c089fbef18bcd149a5e48"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 59699,
+      "sha256": "4f971bdfa5d6e5cae147726e88e7dbe6e837cf5e6984a2866390b21d6b88efa7"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 44981,
+      "sha256": "72c793a2a243b2cea2f712e62b6f4444fb382b24991527360c206bdf71009cef"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 30750,
+      "sha256": "8871584980cef7e53c1caba16abc16479ab212ea7c838fc7e2677d19a651aa8e"
+    }
+  },
+  "source_unchanged": true,
+  "raw_artifacts": [
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/coremine-owner-provider-stop-20261017.json",
+      "bytes": 1409,
+      "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/final-integrity.json",
+      "bytes": 820,
+      "sha256": "4f40d57e4de619ada44927453b821b7aa3a553fbcf23dbcdf93f12ebf14283e0"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/initial-summary-parser-failure.txt",
+      "bytes": 305,
+      "sha256": "a66437786bdc4eb3801a2d9e7fc56ed3949a4f514b3524ac39418704f645ce0f"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/inputs.expected.sha256",
+      "bytes": 5804,
+      "sha256": "d2986ca4d6ddb7f1d35f953b45ff85c5ca86c951463d8df1fd6c7ef0528c0910"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/preparation.json",
+      "bytes": 1669,
+      "sha256": "1ecd0af4ede1ceea5fc6bed510ab81553daead8aa66b0d96be57e8bc2c1f030d"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/read-only-preparation/handoff.txt",
+      "bytes": 4901,
+      "sha256": "16a84b3b194f0cb7ba2d067c7a8cdf8005ee423f8eb26958c9a1358b45205e34"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/read-only-preparation/inputs.json",
+      "bytes": 9808,
+      "sha256": "a88195e3aa9760b63390078574941cb169cdced496d71335ae7bd446053324f5"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/resources.json",
+      "bytes": 18195,
+      "sha256": "4599a04b26f56a1db7515128a30b7dc857065fc6e2755dcf262099e0c629a685"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/command.txt",
+      "bytes": 251,
+      "sha256": "b6756953ba464d2ed40c107db72536df7e8e0428d0774330590b60b653b14d6b"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/inputs-after.check",
+      "bytes": 3386,
+      "sha256": "2619f25d4c478b1facdc3145ae454d2d0c3d6f2eb1a61f96ec8099513c052549"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/inputs-before.check",
+      "bytes": 3386,
+      "sha256": "2619f25d4c478b1facdc3145ae454d2d0c3d6f2eb1a61f96ec8099513c052549"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/meta",
+      "bytes": 30,
+      "sha256": "00fdc3896a29b0f37cd709021e2ac8619192e8fcdac4eceda5b136cd9643962c"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/source-after.check",
+      "bytes": 39520,
+      "sha256": "02f2641f3eaec5164cadd6e4b2375fbd291012e4c2a79306e4aa820f13d2b5ab"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/source-before.check",
+      "bytes": 39520,
+      "sha256": "02f2641f3eaec5164cadd6e4b2375fbd291012e4c2a79306e4aa820f13d2b5ab"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/stderr",
+      "bytes": 18108,
+      "sha256": "394c0d00e30e0387df8849ba3198c6c508a12aeaca83490983e581c2a24d3c31"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/runtime/stdout",
+      "bytes": 457097,
+      "sha256": "caced4d67cbc123dc4d9ea2f19e95487d79b24957a9cf433eb3fd257329c5a7e"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/source-reviews/spec-correction-review.json",
+      "bytes": 3454,
+      "sha256": "81a889b09e6c754eb48c00e6ad89484bf281753fc6249f395ae2ca11a2b0365f"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/source-reviews/spec-correction-review.md",
+      "bytes": 2066,
+      "sha256": "13eb2e4b2ce818a192aa39cead5fd4f31d1618fa3c966c68c913fca9dddca472"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/source-reviews/standards-correction-review.json",
+      "bytes": 11218,
+      "sha256": "65fa43a03aa7d433f50e791cb59137fb5de7a720ae687af65ed6098b79f6eed3"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/source-reviews/standards-correction-review.md",
+      "bytes": 1915,
+      "sha256": "b3d5e81961cbfb911f7508df3a7daec3fce4776e1af0746af9be779f728cc2f0"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/source.expected.sha256",
+      "bytes": 61282,
+      "sha256": "066613c1be1e47ceefafce47f7fedff93b3503a931db7f6da5bca1a011810433"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/command.txt",
+      "bytes": 266,
+      "sha256": "d4c14e11a340334a597e9c06f2c9ffec406724243ca527626d6396f7b6344c68"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/inputs-after.check",
+      "bytes": 3386,
+      "sha256": "2619f25d4c478b1facdc3145ae454d2d0c3d6f2eb1a61f96ec8099513c052549"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/inputs-before.check",
+      "bytes": 3386,
+      "sha256": "2619f25d4c478b1facdc3145ae454d2d0c3d6f2eb1a61f96ec8099513c052549"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/meta",
+      "bytes": 29,
+      "sha256": "ea3fefa2b9e0bf6f5d70cb339bd053122586e4b1a9df7ec35bf9b7002adbef7a"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/source-after.check",
+      "bytes": 39520,
+      "sha256": "02f2641f3eaec5164cadd6e4b2375fbd291012e4c2a79306e4aa820f13d2b5ab"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/source-before.check",
+      "bytes": 39520,
+      "sha256": "02f2641f3eaec5164cadd6e4b2375fbd291012e4c2a79306e4aa820f13d2b5ab"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/strict-observation.json",
+      "bytes": 1516,
+      "sha256": "f75e8dc8c87342c24b65a2869f7862606feca9d760ecf8b5b012712c3de6e65f"
+    },
+    {
+      "path": "evidence/agent/native-mining-budget-validation/raw/validate.sh",
+      "bytes": 3477,
+      "sha256": "e398547596ebc001657a2b28fff9dd21bef83f4781f224b4980cac06eec69b48"
+    }
+  ],
+  "resources": {
+    "path": "evidence/agent/native-mining-budget-validation/resources.json",
+    "bytes": 18195,
+    "sha256": "4599a04b26f56a1db7515128a30b7dc857065fc6e2755dcf262099e0c629a685"
+  },
+  "outcome": {
+    "path": "evidence/agent/native-mining-budget-validation/outcome.md",
+    "bytes": 4805,
+    "sha256": "8e834b96249cb2ae8cda20e96ea305aa59f4b603a8d50bb346b98b91bde753dc"
+  },
+  "final_independent_reviews": "PENDING; no self-clearance"
+}

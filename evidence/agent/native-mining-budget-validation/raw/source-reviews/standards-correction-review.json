@@ -1,0 +1,279 @@
+{
+  "review_axis": "Standards",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+  "bounded_data_verdict": "NOT_RUN",
+  "head": "a9bb77435191826053ccbcb0fd7da5382264a73d",
+  "base": "1bb47e34c39812ef233b3199bebc5f8798e239f1",
+  "original_source": "3f212512c67167b67c4b17dc81e1148cf1f43c21",
+  "evidence_commit": "b8be9c088e55029740f9cbddbc66a93f16070911",
+  "source_tree": "2a5f24dff0e657ac4769b3878ea5ad81ab4a92ec",
+  "scope": {
+    "files": [
+      "solana/tests/native_client_svm.ts"
+    ],
+    "insertions": 3,
+    "deletions": 3,
+    "production_changed": false,
+    "review_only": true
+  },
+  "finding_disposition": [
+    {
+      "id": "SPEC-COREMINE-MINING-BUDGET-001",
+      "prior_severity": "P2",
+      "status": "CLOSED_IN_SUCCESSOR_SOURCE_ONLY",
+      "prior_report": {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.md",
+        "bytes": 2480,
+        "sha256": "ca9d310f0afbd5c7340a381d0ff0cedc70b67d479978f542213fab409afa7d38"
+      },
+      "locations": [
+        {
+          "path": "solana/tests/native_client_svm.ts",
+          "line": 990,
+          "behavior": "require close-direct-v1 exactly once for atomic and budget-atomic"
+        },
+        {
+          "path": "solana/tests/native_client_svm.ts",
+          "line": 1006,
+          "behavior": "subtract two independent-close actions for successful atomic modes"
+        },
+        {
+          "path": "solana/tests/native_client_svm.ts",
+          "line": 1007,
+          "behavior": "assert no invented independent-close entries for successful atomic modes"
+        }
+      ],
+      "runtime_disposition": "UNRUN; static source inconsistency only"
+    }
+  ],
+  "findings": [],
+  "standards": {
+    "canonical_guidelines": "Reuse original Standards review; current canonical AGENTS/PRRP delivery rules consulted",
+    "skills": [
+      "/home/r/.codex/skills/code-review/SKILL.md",
+      "/home/r/.agents/skills/solana/SKILL.md",
+      "/home/r/.agents/skills/solana/TYPESCRIPT.md"
+    ],
+    "heuristics": "Inherited twelve Fowler heuristics are judgment calls subordinate to documented rules; no actionable new smell; tooling checks omitted",
+    "execution_override": "Explicit read-only assignment; no target tests or compiler invoked"
+  },
+  "changed_image": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "470a2c6f0b8eb96133ea25067a02edf60e2e65d75202654f5ccd0d280022bd28",
+    "after_sha256": "4f971bdfa5d6e5cae147726e88e7dbe6e837cf5e6984a2866390b21d6b88efa7",
+    "bytes": 59699,
+    "git_blob": "87be9a8d618a203e34b5c0e13f218ee0e7457129"
+  },
+  "verification": {
+    "exact_three_replacements_reproduce_full_changed_file": true,
+    "other_original_source_images_exact": 3,
+    "unchanged_dependency_images_exact": 19,
+    "all_other_Git_paths_unchanged": true,
+    "source_disk_evidence_match": true,
+    "evidence_child_only_adds_two_packet_documents": [
+      "evidence/agent/native-mining-budget-correction/handoff.md",
+      "evidence/agent/native-mining-budget-correction/manifest.json"
+    ],
+    "runtime_executed_by_reviewer": false,
+    "assertion_guards_outside_three_conditions_byte_exact": true
+  },
+  "packet": [
+    {
+      "path": "/home/r/Projects/coremine-native-mining-budget-correction-20261019/evidence/agent/native-mining-budget-correction/manifest.json",
+      "bytes": 1749,
+      "sha256": "f7513155f6f8a87af734ed9b9be0ebd7320a4c86129e0b69e0c38f95adfeb89b"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-mining-budget-correction-20261019/evidence/agent/native-mining-budget-correction/handoff.md",
+      "bytes": 1888,
+      "sha256": "a2394a8dcf81331ac4a916a597a3193e59a1182af673fa899faedea33617772e"
+    },
+    {
+      "path": "/home/r/Projects/coremine-native-mining-budget-correction-20261019/evidence/agent/native-mining-budget-source/manifest.json",
+      "bytes": 7921,
+      "sha256": "64c26abb5bf00191e859b8afc28117404e65c79fce7d37320098ad640c4ad215"
+    }
+  ],
+  "prior_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/source-review.md",
+      "bytes": 2653,
+      "sha256": "569252ca99ad177eaff060de2b750cd66b31e5102c5149d49eab26efec1643b3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/source-review.json",
+      "bytes": 18396,
+      "sha256": "e79b6db5ce32660631ab7137356f0d72b6588aed3f48941286085b9a30d4f93f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.md",
+      "bytes": 2480,
+      "sha256": "ca9d310f0afbd5c7340a381d0ff0cedc70b67d479978f542213fab409afa7d38"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.json",
+      "bytes": 14842,
+      "sha256": "2cf5d22484c9b9e8a139fb78b5d730151b8141ac45910142282a1f3bbc79ac66"
+    }
+  ],
+  "unchanged_images": [
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 79764,
+      "sha256": "22f4c71019168584f23d15ae6d5ec883ec7f1348329c089fbef18bcd149a5e48",
+      "git_blob": "5c5be1bc39569c897c04ad6b0057eded461b126b"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 44981,
+      "sha256": "72c793a2a243b2cea2f712e62b6f4444fb382b24991527360c206bdf71009cef",
+      "git_blob": "8e4cb4d0387b162ff69d085ea5662d850c2a6fa8"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 30750,
+      "sha256": "8871584980cef7e53c1caba16abc16479ab212ea7c838fc7e2677d19a651aa8e",
+      "git_blob": "52ca05fd29dba70d59abe709801d542671a49ce6"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d",
+      "git_blob": "7d9485b9a4e7758889c2c92ea4abd373bdeb687e"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96",
+      "git_blob": "4fe5e9445fa2b06f80b2677a2de983498aef812c"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09",
+      "git_blob": "7b7835111d832c7fc6be9e2f264358b8cc519088"
+    },
+    {
+      "path": "solana/client/journey-control.ts",
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b",
+      "git_blob": "39abca19ae9f74152c4ca495df5517204bd4e68d"
+    },
+    {
+      "path": "solana/client/tip-v1.ts",
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d",
+      "git_blob": "82309375da80c0a383f3dd58a8ebc9942c2f3623"
+    },
+    {
+      "path": "solana/client/pda-prework-v1.ts",
+      "bytes": 1514,
+      "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85",
+      "git_blob": "27ecf662e616a1b097fdfd1bfc43db7837990545"
+    },
+    {
+      "path": "solana/client/root-v1.ts",
+      "bytes": 4099,
+      "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084",
+      "git_blob": "58aeb9a7fe88e8d4fb674a8d47acba2888d033d7"
+    },
+    {
+      "path": "solana/tests/checkpoint.test.ts",
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121",
+      "git_blob": "1b33ea6b0a8ef942fa92affe8b8cecd8c4e494ed"
+    },
+    {
+      "path": "solana/tests/transactions.test.ts",
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f",
+      "git_blob": "1925b64421067d0dba9cb6a1075afd1d97ea7a0f"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6",
+      "git_blob": "6834b1d6fb88c0d959d37f3eda458feae29ea20d"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f",
+      "git_blob": "053cec995024dfab439b09ae7c611cab4c806fd1"
+    },
+    {
+      "path": "solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54",
+      "git_blob": "3aab44eba31e916572a2d48f337928db4341a27f"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5",
+      "git_blob": "4a951b2778749c866d349481fbc379efb8da425d"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf",
+      "git_blob": "8a37d9d6e4e8662b641a88823e90847e7c4121df"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6",
+      "git_blob": "7bbfb2d872c3488944cf9534639197f8fd3df17f"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba",
+      "git_blob": "8f712dad15fc2a221f167d1b3a460173098511f6"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7",
+      "git_blob": "59cd767b83308058837ec6cdc3d97c077e626059"
+    },
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "bytes": 4697,
+      "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6",
+      "git_blob": "6d9885574532916a6bdb74937cb4d6aaa6e3b89b"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e",
+      "git_blob": "b32926341a85aefefaa07c421f0c46dfa40c272f"
+    }
+  ],
+  "semantic_checks": {
+    "successful_atomic_modes": [
+      "atomic",
+      "budget-atomic"
+    ],
+    "independent_and_forced_fallback_unchanged": true,
+    "broader_atomicCleanup_flag_not_substituted": true,
+    "full_proof_advance_count": 89,
+    "strict_action_uniqueness_and_financial_assertions_retained": true,
+    "matches_unchanged_Rust_cleanup_saving_classification": true
+  },
+  "data": {
+    "six_proposed_budget_controls": "UNRUN",
+    "configured_TypeScript": "UNRUN",
+    "compiler": "UNRUN",
+    "miner": "UNRUN",
+    "SVM": "UNRUN",
+    "no_runtime_or_cost_acceptance": true
+  },
+  "limitations": [
+    "Collection-time mint layout check is not pre-C cold-start admission.",
+    "Pre-C rent/fee/reserve buffer is not exact future fee or full lifecycle affordability guarantee.",
+    "Budgeted PDA support, cold bootstrap/deployment admission, full worker, full lifecycle cost/shared supply remain open.",
+    "Original Source/failures/adverse reviews/refusal and continuous/live/externalRPC/Gate/window/123/238/SERVER/211/native/public holds remain.",
+    "No execution, integration or publication authority supplied."
+  ]
+}

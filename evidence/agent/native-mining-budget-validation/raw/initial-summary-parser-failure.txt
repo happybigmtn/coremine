@@ -1,0 +1,1 @@
+After runtime terminal0: one read-only summary parser failed before writing resources.json at Counter.update(d), treating JSON dict values as counts. Exact response: TypeError: unsupported operand type(s) for +: dict and dict. Corrected only summary parsing to count keys; no target/source/runtime rerun.

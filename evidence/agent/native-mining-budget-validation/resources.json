@@ -1,0 +1,682 @@
+{
+  "strict": {
+    "exit": 0,
+    "seconds": 0.415
+  },
+  "runtime": {
+    "exit": 0,
+    "seconds": 70.641,
+    "host_compile_reported_seconds": 6.05,
+    "test_harness_seconds": 64.56,
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 28
+  },
+  "charged_child_seconds": 71.056,
+  "allocation_seconds": 600,
+  "unused_seconds": 528.944,
+  "all_payer_and_account_equations": 632,
+  "transaction_count": 632,
+  "fees_lamports": 3170000,
+  "cases": [
+    {
+      "payer": "FrUW9Ko32QxqFtQdB1z3pCU49gk94QuwuWpxXat39neU",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "cleanup_mode": "budget-atomic",
+      "aggregate_mode": null,
+      "paid_client": false,
+      "transactions": 102,
+      "fees_lamports": 510000,
+      "initial_payer": 10000000000,
+      "final_payer": 9985758760,
+      "gross_nonpayer_increases": 28930600,
+      "gross_nonpayer_decreases": 15199360,
+      "net_nonpayer_lamports": 13731240,
+      "peak_net_nonpayer_lamports": 28930600,
+      "compute_units": 87633717,
+      "maximum_transaction_compute_units": 1183731,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 102
+      }
+    },
+    {
+      "payer": "6cKQXT1Q2hheFSabzP8rDGpfTrMym2NJo6F22YiNkehB",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "cleanup_mode": "budget-atomic",
+      "aggregate_mode": null,
+      "paid_client": false,
+      "transactions": 102,
+      "fees_lamports": 510000,
+      "initial_payer": 10000000000,
+      "final_payer": 9985733360,
+      "gross_nonpayer_increases": 28956000,
+      "gross_nonpayer_decreases": 15199360,
+      "net_nonpayer_lamports": 13756640,
+      "peak_net_nonpayer_lamports": 28956000,
+      "compute_units": 85762146,
+      "maximum_transaction_compute_units": 1124787,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 102
+      }
+    },
+    {
+      "payer": "5sHY94RC7fc3zMhcSmnXwstvj2fscemcGn1Cgs6ME5Pa",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "cleanup_mode": "budget",
+      "aggregate_mode": null,
+      "paid_client": false,
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "initial_payer": 10000000000,
+      "final_payer": 9985748760,
+      "gross_nonpayer_increases": 28930600,
+      "gross_nonpayer_decreases": 15199360,
+      "net_nonpayer_lamports": 13731240,
+      "peak_net_nonpayer_lamports": 28930600,
+      "compute_units": 87810299,
+      "maximum_transaction_compute_units": 1183673,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 104
+      }
+    },
+    {
+      "payer": "4PUjX15z8jhcGf4baUQPFBuxR8jPxrwQzTabhgtxhwCG",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "cleanup_mode": "budget",
+      "aggregate_mode": null,
+      "paid_client": false,
+      "transactions": 104,
+      "fees_lamports": 520000,
+      "initial_payer": 10000000000,
+      "final_payer": 9985723360,
+      "gross_nonpayer_increases": 28956000,
+      "gross_nonpayer_decreases": 15199360,
+      "net_nonpayer_lamports": 13756640,
+      "peak_net_nonpayer_lamports": 28956000,
+      "compute_units": 86334944,
+      "maximum_transaction_compute_units": 1183667,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 104
+      }
+    },
+    {
+      "payer": "EZLaJkw3khvX4Hdgi1atCX9J1jHeuo2TRPxjjPKK7xmi",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "cleanup_mode": "budget",
+      "aggregate_mode": "root",
+      "paid_client": true,
+      "transactions": 110,
+      "fees_lamports": 555000,
+      "initial_payer": 10000000000,
+      "final_payer": 9984225320,
+      "gross_nonpayer_increases": 38872160,
+      "gross_nonpayer_decreases": 23652480,
+      "net_nonpayer_lamports": 15219680,
+      "peak_net_nonpayer_lamports": 38872160,
+      "compute_units": 85901997,
+      "maximum_transaction_compute_units": 1183632,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 102,
+        "record_native_root": 1,
+        "begin_native_root_path": 1,
+        "write_native_root_path": 3,
+        "admit_native_root_tip": 1,
+        "collect_native_tip": 1,
+        "close_native_tip": 1
+      }
+    },
+    {
+      "payer": "BNMh4BMN61xMkpuPUfeFnZtXLGAM5oYxKBh44QFgGaxH",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "cleanup_mode": "budget",
+      "aggregate_mode": "root",
+      "paid_client": true,
+      "transactions": 110,
+      "fees_lamports": 555000,
+      "initial_payer": 10000000000,
+      "final_payer": 9984174520,
+      "gross_nonpayer_increases": 38922960,
+      "gross_nonpayer_decreases": 23652480,
+      "net_nonpayer_lamports": 15270480,
+      "peak_net_nonpayer_lamports": 38922960,
+      "compute_units": 88046276,
+      "maximum_transaction_compute_units": 1242410,
+      "maximum_signed_packet_bytes": 836,
+      "stages": {
+        "other": 102,
+        "record_native_root": 1,
+        "begin_native_root_path": 1,
+        "write_native_root_path": 3,
+        "admit_native_root_tip": 1,
+        "collect_native_tip": 1,
+        "close_native_tip": 1
+      }
+    }
+  ],
+  "raw_json_record_types": {
+    "kit_transaction": 632,
+    "cleanup_rollback": 2,
+    "mining_budget_prework_refusal": 12,
+    "invalid_consent_before_work": 22,
+    "public_aggregate_plan_mutation": 2
+  },
+  "prework_refusal_records": 12,
+  "additional_records": [
+    {
+      "stream": "stdout",
+      "line": 104,
+      "data": {
+        "cleanup_rollback": {
+          "all_nonpayer_accounts_unchanged": true,
+          "compute_units": 10687,
+          "error": {
+            "InstructionError": [
+              5,
+              {
+                "Custom": 2012
+              }
+            ]
+          },
+          "fee_lamports": 5000,
+          "packet_bytes": 563,
+          "payer_fee_only": true
+        }
+      }
+    },
+    {
+      "stream": "stdout",
+      "line": 208,
+      "data": {
+        "cleanup_rollback": {
+          "all_nonpayer_accounts_unchanged": true,
+          "compute_units": 10687,
+          "error": {
+            "InstructionError": [
+              5,
+              {
+                "Custom": 2012
+              }
+            ]
+          },
+          "fee_lamports": 5000,
+          "packet_bytes": 563,
+          "payer_fee_only": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 226,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 227,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 228,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 229,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 230,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 231,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 232,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 233,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 234,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 235,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 236,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 0,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 237,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 1,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Detached recipient consent must be an actual64-byte signature"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 238,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 2,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 239,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 3,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 240,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 4,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 241,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 5,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 242,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 6,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 243,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 7,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 244,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 8,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 245,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 9,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 246,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 10,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 247,
+      "data": {
+        "public_aggregate_plan_mutation": "root"
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 248,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "rent",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 249,
+      "data": {
+        "mining_budget_prework_refusal": {
+          "label": "funds",
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "signatures": 0,
+          "broadcasts": 0,
+          "valuesAbsent": true
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 250,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 0,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 251,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 1,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Detached recipient consent must be an actual64-byte signature"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 252,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 2,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 253,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 3,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 254,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 4,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 255,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 5,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 256,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 6,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 257,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 7,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 258,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 8,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 259,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 9,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 260,
+      "data": {
+        "invalid_consent_before_work": {
+          "case": 10,
+          "workerStarted": false,
+          "broadcasts": 0,
+          "signatures": 0,
+          "refused": "Invalid recipient consent for exact native domain and terms"
+        }
+      }
+    },
+    {
+      "stream": "stderr",
+      "line": 261,
+      "data": {
+        "public_aggregate_plan_mutation": "root"
+      }
+    }
+  ],
+  "scope": "Actual six full-proof controlled-owned-bank journeys only; independent banks not sequential one-payer cost; clone setup/deploy/SBF build excluded; no savings or live timing claim.",
+  "separate_snapshot_failures": {
+    "count": 2,
+    "fee_lamports_each": 5000,
+    "compute_units_each": 10687,
+    "packet_bytes_each": 563,
+    "error": "InstructionError[5]/Custom2012",
+    "all_nonpayer_accounts_unchanged": true,
+    "payer_fee_only": true,
+    "not_additive_to_live_bank_total": true
+  },
+  "actual_total_compute_units": 521489379
+}

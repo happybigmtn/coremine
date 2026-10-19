@@ -1,0 +1,60 @@
+{
+  "role": "Original independent Spec/funds reviewer",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+  "data_verdict": "NOT_RUN",
+  "base": "1bb47e34c39812ef233b3199bebc5f8798e239f1",
+  "original_source": "3f212512c67167b67c4b17dc81e1148cf1f43c21",
+  "head": "a9bb77435191826053ccbcb0fd7da5382264a73d",
+  "evidence_commit": "b8be9c088e55029740f9cbddbc66a93f16070911",
+  "worktree": "/home/r/Projects/coremine-native-mining-budget-correction-20261019",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "SPEC-COREMINE-MINING-BUDGET-001",
+      "status": "CLOSED_ON_SUCCESSOR_SOURCE_ONLY",
+      "path": "solana/tests/native_client_svm.ts",
+      "lines": [
+        990,
+        1006,
+        1007
+      ],
+      "basis": "Three explicit successful-mode conditions now include budget-atomic. One bundled close/action count minus2/no independent-close entries; fallback stays independent. No runtime closure claimed."
+    }
+  ],
+  "source": {
+    "path": "solana/tests/native_client_svm.ts",
+    "bytes": 59699,
+    "before_sha256": "470a2c6f0b8eb96133ea25067a02edf60e2e65d75202654f5ccd0d280022bd28",
+    "after_sha256": "4f971bdfa5d6e5cae147726e88e7dbe6e837cf5e6984a2866390b21d6b88efa7",
+    "diff_sha256": "5ffea671e8969797ba83a4312ad0da1db09a9950d351e34b00789d90de1ac9de"
+  },
+  "reused_original_reviews": {
+    "source-review.md": "ca9d310f0afbd5c7340a381d0ff0cedc70b67d479978f542213fab409afa7d38",
+    "source-review.json": "2cf5d22484c9b9e8a139fb78b5d730151b8141ac45910142282a1f3bbc79ac66"
+  },
+  "evidence_pins": {
+    "manifest.json": "f7513155f6f8a87af734ed9b9be0ebd7320a4c86129e0b69e0c38f95adfeb89b",
+    "handoff.md": "a2394a8dcf81331ac4a916a597a3193e59a1182af673fa899faedea33617772e",
+    "directory": "evidence/agent/native-mining-budget-correction"
+  },
+  "verification": {
+    "exact_three_text_replacements_reproduce_complete_delta": true,
+    "git_source_evidence_disk_identical": true,
+    "other_original_source_images_unchanged": 3,
+    "unchanged_dependency_images_hash_checked": 19,
+    "clean_evidence_head": true,
+    "all_other_test_assertions_preserved": true
+  },
+  "assessment": {
+    "mode_selection": "Rust atomic both-token controls pass budget-atomic; existing client atomicCleanup maps it to atomic-direct-v1. Final checks now agree. No broader atomicCleanup request-based weakening.",
+    "conservation": "Production client/program/miner/IDL/journal unmodified. Token ownership/mint/amount,89advance, uniqueness/recovery/refund/finality protections carry unchanged; no measured fees/rent/supply/savings result.",
+    "legacy": "independent,budget,fallback and root-paid expectations unchanged."
+  },
+  "required_next": [
+    "Separately eligible configured strict TypeScript and six actual both-token direct/atomic/root-paid controls; all remain UNRUN",
+    "Actual runtime inputs/proof/compiler/artifact/budget binding and explicit Root eligibility remain separate",
+    "Full pre-mining deployment/layout admission and budgeted PDA controller requirements remain open",
+    "Full lifecycle/cumulative cost and native/shared-supply/full-worker/live/public qualification remain open"
+  ],
+  "boundaries": "Read-only local source/Git/hash evidence review and report writes only. No imports/tests/typecheck/compiler/SVM/miner/proof/RPC/network/signing/keys/funds/deployment/public action. Original provider refusal and Gate/window/continuous/live/externalRPC/123/238/SERVER/211/native/public holds unchanged."
+}
