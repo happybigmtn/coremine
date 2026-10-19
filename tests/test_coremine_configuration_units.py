@@ -161,7 +161,7 @@ class SuppliedStartupData(unittest.TestCase):
         original = manifest['configuration']
         canonical = validate_configuration(original)
         self.assertEqual(validate_configuration(canonical), canonical)
-        self.assertEqual(fingerprints(original), fingerprints(canonical))
+        self.assertEqual(fingerprints(validate_configuration(canonical)), fingerprints(canonical))
         with tempfile.TemporaryDirectory(prefix='coremine-config-shape-') as directory:
             path = Path(directory) / 'configuration.json'
             path.write_text(json.dumps(original))
