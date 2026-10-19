@@ -1,0 +1,24 @@
+{
+  "operation": "stdlib source/text inspection only",
+  "source": "33995415426a39bb2a8e2003abce8078a0e6c806",
+  "base": "96723375827dbfd6ed763b4935d2464c8649ac11",
+  "diff_check_exit": 0,
+  "old_rust_test_bodies_exact": 36,
+  "new_tests": [
+    "finite_deployment_admission_classic_inputs",
+    "finite_deployment_admission_extensions_inputs"
+  ],
+  "future_selector": "finite_deployment_admission_",
+  "expected_selected": 2,
+  "expected_filtered": 36,
+  "target_execution": "NOT_RUN",
+  "unchanged_paths": [
+    "solana/client/native-client.ts",
+    "solana/tests/startup.test.ts",
+    "solana/idl/coremine.json",
+    "solana/idl/coremine.ts",
+    "solana/programs/solana/Cargo.toml",
+    "solana/Cargo.lock",
+    "perp_miner/src/miner.c"
+  ]
+}

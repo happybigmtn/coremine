@@ -1,0 +1,320 @@
+{
+  "role": "original independent Spec/funds",
+  "source_verdict": "CLEAR_AFFECTED_INSTALLATION_SLOT_CORRECTION",
+  "bounded_data_verdict": "CLEAR_RETAINED_TYPESCRIPT_STATIC_ONLY",
+  "runtime_data_verdict": "NOT_RUN",
+  "head": "4153bc125003bcff431575817d8006af07a7c6b9",
+  "base": "872bb0ac9fc2aa2349f11cd7e5df3a1ab51913b9",
+  "evidence_commit": "1e66000802f1a53c44d5c0904df72ec3e6ac48de",
+  "worktree": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "SPEC-COREMINE-ADMISSION-BANK-001",
+      "priority": "P2",
+      "resolution": "Independently pinned447552000 constant checked against cached MAINNET_DEFAULT_SLOT and actual initialClock; expected ProgramData slot matches; admission observation context no longer regresses to100.",
+      "limits": "Original339 source/static finding preserved. This closure is Source-based; no actual Rust compile/bank admission result exists."
+    }
+  ],
+  "affected_scope": {
+    "one_path": "solana/programs/solana/tests/native_client.rs",
+    "insertions": 11,
+    "deletions": 3,
+    "constant": 447552000,
+    "source_calculation": {
+      "cached_feature_tuples": 250,
+      "maximum": 447552000
+    },
+    "preserved": [
+      "All38 Rust test method bodies byte-identical",
+      "36 original controls included",
+      "TS fixture exact",
+      "All production/client/IDL/Cargo/miner unchanged",
+      "Legacy observation Clock100",
+      "Independent artifact/config pins",
+      "Exact installed loader metadata comparisons",
+      "Production ProgramData.slot <= observation context",
+      "No-sign/send/journal/work refusals and financial assertions"
+    ]
+  },
+  "retained_static": {
+    "command": "timeout --kill-after=15 60 /home/r/.local/share/mise/installs/node/26.8.2/bin/node /home/r/Projects/coremine-native-client-20261016/solana/node_modules/typescript/bin/tsc --noEmit -p /home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/tsconfig.json",
+    "child_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 0.44,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "source_checks": 351,
+    "input_checks": 47,
+    "cache_checks": 4155,
+    "before_after_exact_all_OK": true,
+    "source_expected_matches_tested_Git": true,
+    "limits": "TypeScript interfaces only. The changed Rust line has not been compiled or executed; no bank/miner/native qualification."
+  },
+  "integrity": {
+    "manifest": {
+      "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/manifest.json",
+      "bytes": 9964,
+      "sha256": "59c444b9073395d6c7c76604d82e18c82e471f1a4c14adaf54948ca8482f0f09"
+    },
+    "records_verified": 35,
+    "all_manifest_bytes_sizes_hashes_evidence_git_exact": true,
+    "all38_rust_bodies_exact": true,
+    "cached_source_size_sha_verified": true,
+    "clean_head_observed": true,
+    "pins": {
+      "source_pins": [
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/programs/solana/tests/native_client.rs",
+          "bytes": 54355,
+          "sha256": "72932777b3a994b39114fe8fd898558b7e53ea7bd90714cb2986d1da2084a57e"
+        }
+      ],
+      "unchanged_source_pins": [
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/tests/native_client_svm.ts",
+          "bytes": 80009,
+          "sha256": "37aae9fff3faea546b890ea7ff7ac9e8968f510b59448ad29542c669ab3002ac"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/client/native-client.ts",
+          "bytes": 111533,
+          "sha256": "2591280f73b7fceb954eccc5091fdc6eed0766e583b2567be11f3ded4051f7d4"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/tests/startup.test.ts",
+          "bytes": 27581,
+          "sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/idl/coremine.json",
+          "bytes": 89991,
+          "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/idl/coremine.ts",
+          "bytes": 90002,
+          "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/programs/solana/Cargo.toml",
+          "bytes": 2664,
+          "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/solana/Cargo.lock",
+          "bytes": 120741,
+          "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/perp_miner/src/miner.c",
+          "bytes": 81207,
+          "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/handoff.md",
+          "bytes": 2607,
+          "sha256": "51c4920f8057bfe86fce0fd15f77e19c95cf268d2b818b5cab9e2f9f5d7f2c4a"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/offline-observation.json",
+          "bytes": 1416,
+          "sha256": "9d7606f040b1b0e3b465f869e37214e3c141398ce96cd63d4b9f3f00ea5b410c"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/cache.expected.sha256",
+          "bytes": 766659,
+          "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/inputs.expected.sha256",
+          "bytes": 7243,
+          "sha256": "98253506c73164dedad3cca5eb956f0b7eaae4cd7231ad4d2fd9a116f290e4c7"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/original-reviews/spec/source-review.json",
+          "bytes": 16205,
+          "sha256": "f602637785f912207886acee2910c083bd8e9635ca67ccd32cb017d57059dbf5"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/original-reviews/spec/source-review.md",
+          "bytes": 2831,
+          "sha256": "90c10fdc844504a861cd1deb63c497295e8f528b08bb397107f88783a5d8cea0"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/original-reviews/standards/source-review.json",
+          "bytes": 20004,
+          "sha256": "d67712eedeeae2aff67d2c1462f52fe7624288bc6086ceb053e9f5513a1c7f7a"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/original-reviews/standards/source-review.md",
+          "bytes": 2554,
+          "sha256": "e80163fbd531294bcd04892a8c7f1f6d898f757a7ee5b23296b74dba6d3580d4"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/preparation-initial-slot-parser-failure.json",
+          "bytes": 261,
+          "sha256": "978ecee698435ea3fa74c52c0e6202e11e99164c8f1ebefb7eb291e949c32d16"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/preparation.json",
+          "bytes": 1057,
+          "sha256": "c8ee8fbd7a261da789f48f00917d82b833be06624f881ca1ebf33cc744d60f7c"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/source.expected.sha256",
+          "bytes": 65143,
+          "sha256": "03b771d623d137f835696f7e3a3450fe2b7b359e308445946a98a7e0cf94b012"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/after.diff",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/before.diff",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/cache-after.check",
+          "bytes": 509049,
+          "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/cache-before.check",
+          "bytes": 509049,
+          "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/command.txt",
+          "bytes": 278,
+          "sha256": "9858e79685f449cc50d79a2aa06ec321e7c8cc2f22027a320776b82619106ce5"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/inputs-after.check",
+          "bytes": 4329,
+          "sha256": "b1119e4a6103ec572a19b832a1500360f61815e891d3c9965dff32858fa6c220"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/inputs-before.check",
+          "bytes": 4329,
+          "sha256": "b1119e4a6103ec572a19b832a1500360f61815e891d3c9965dff32858fa6c220"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/meta",
+          "bytes": 29,
+          "sha256": "d45f67f8658a4c43970c79cd9502a671b33462437a0946bad3883bb3a25fc2f3"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/phase.exit",
+          "bytes": 39,
+          "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/source-after.check",
+          "bytes": 43381,
+          "sha256": "86e227b1280fb34ee0e29f37a21c66ebbdeee7cd4954d77847ef835ede4df823"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/source-before.check",
+          "bytes": 43381,
+          "sha256": "86e227b1280fb34ee0e29f37a21c66ebbdeee7cd4954d77847ef835ede4df823"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/strict/stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/raw/validate.sh",
+          "bytes": 2775,
+          "sha256": "d6685dc0a180ba656d7bb5d2e3379197cdea6ccc05dcada6874973d2d61e4f2b"
+        },
+        {
+          "path": "/home/r/Projects/coremine-native-admission-bank-slot-correction-20261019/evidence/agent/native-admission-bank-slot-correction/resources.json",
+          "bytes": 1271,
+          "sha256": "952fec60e2ccfbc1a620f319b7d97fc900b3309142c9cf14f6a2fab9794026fe"
+        }
+      ]
+    },
+    "cached_primary_sources": [
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/features.rs",
+        "bytes": 22247,
+        "sha256": "2c17a8bd74358705b13227a4191f3f5d67454b4be9c62dfa6259743b05ea6d75"
+      },
+      {
+        "path": "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs",
+        "bytes": 89868,
+        "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+      }
+    ]
+  },
+  "reuse": {
+    "original_adverse": [
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-admission-bank-inputs-source-20261019/spec/source-review.md",
+        "bytes": 2831,
+        "sha256": "90c10fdc844504a861cd1deb63c497295e8f528b08bb397107f88783a5d8cea0"
+      },
+      {
+        "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-admission-bank-inputs-source-20261019/spec/source-review.json",
+        "bytes": 16205,
+        "sha256": "f602637785f912207886acee2910c083bd8e9635ca67ccd32cb017d57059dbf5"
+      }
+    ],
+    "scope": "Unchanged339 batch/trusted artifacts/config/private input/proposed controls analysis reused; no broader review restart or production runtime clearance."
+  },
+  "prospective_plan": {
+    "disposition": "CLEAR_SCOPE_CONDITIONALLY_ONLY_NO_RUN_GRANT",
+    "selector": "finite_deployment_admission_",
+    "selected": 2,
+    "filtered": 36,
+    "host": "cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client finite_deployment_admission_ -- --test-threads=1 --nocapture",
+    "timeout_seconds": 180,
+    "kill_grace_seconds": 15,
+    "prerequisites": [
+      "Both original affected Source receipts",
+      "Root binds exact current source/dependencies/artifacts/runtime and separately observes prerequisite success",
+      "Root explicit finite ordinary-local eligibility"
+    ],
+    "excluded": [
+      "make/C/SBF rebuild",
+      "Unfiltered old native tests",
+      "Seed/fullproof/collection/cold-worker lifecycle",
+      "External RPC, live/public/continuous operations"
+    ]
+  },
+  "preserved_preparation_failures": [
+    {
+      "exit": 1,
+      "trace": "AssertionError at stdin line15 (expected250 feature tuples using a regex that omitted legal Rust trailing comma)",
+      "no_target_launch": true,
+      "actual_narrow_count": 86,
+      "actual_wide_count": 250,
+      "unchanged_cache_exact": true
+    },
+    {
+      "command": "command -v test-slot && dependent metadata reads",
+      "exit": 1,
+      "cause": "test-slot is an existing Python CLI subcommand, not an executable on shell PATH; no target launch",
+      "resolution": "Root supplied existing prrp_codex_fleet.py absolute invocation; no substitute scheduler"
+    }
+  ],
+  "residuals": [
+    "Actual Rust/host compilation and both proposed bank controls unrun.",
+    "Same-bank callbacks remain synthetic controlled transport, not independent upstreams or public consensus finality.",
+    "Setup may execute Mine/Gate/token creation and fees if later authorized; ATA artifact only, proxy not invoked.",
+    "Full admitted cold lifecycle, worker/later autonomy/budgetedPDA/shared supply/full cost/live/PRRP/public remain unaccepted.",
+    "All original provider refusals, continuous/Gate/window/live/externalRPC and123/238/SERVER/211/native/public boundaries preserved."
+  ],
+  "review_operations": "Read-only Git/source/raw/cached references and standard-library metadata/hash inspection; own reports only; no product imports or target execution."
+}

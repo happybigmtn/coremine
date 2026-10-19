@@ -1,0 +1,35 @@
+{
+  "source": "4153bc125003bcff431575817d8006af07a7c6b9",
+  "base": "872bb0ac9fc2aa2349f11cd7e5df3a1ab51913b9",
+  "target_commands": [
+    {
+      "kind": "pure configured TypeScript noEmit",
+      "handle": 9661,
+      "child_exit": 0,
+      "wrapper_exit": 0,
+      "integrity_exit": 0,
+      "child_elapsed_seconds": 0.44,
+      "timeout_seconds": 60,
+      "kill_grace_seconds": 15,
+      "canonical_heavy_slot": 0,
+      "raw_command": "raw/strict/command.txt"
+    }
+  ],
+  "host_compile": "NOT_RUN",
+  "SVM_or_loader_runtime": "NOT_RUN",
+  "C_SBF_miners_proofs": "NOT_RUN",
+  "source_delta": "Rust fixture only11 insertions3 deletions; TS source byte-exact",
+  "old_adverse_findings": [
+    "STD-COREMINE-ADMISSION-BANK-001/P2",
+    "SPEC-COREMINE-ADMISSION-BANK-001/P2"
+  ],
+  "original_failure_classification": "Static source counterexample, not executed runtime failure",
+  "future_filter": {
+    "prefix": "finite_deployment_admission_",
+    "selected": 2,
+    "filtered": 36,
+    "status": "NOT_RUN"
+  },
+  "execution_claim_correction": "Future setup invokes relevant Mine/Gate/token handlers; ATA code is observed/pinned only, not an ATA instruction execution claim; proxy compile-time input not invoked.",
+  "full_admitted_cold_lifecycle": "NOT_QUALIFIED"
+}
