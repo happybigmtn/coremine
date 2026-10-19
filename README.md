@@ -38,7 +38,9 @@ For Solana you also need:
 
 - Node 22.12+
 - Rust 1.97.1
-- the Agave 4.3 release (`cargo build-sbf`, `solana-test-validator`)
+- the Agave 4.3 release (`cargo build-sbf`, `solana-test-validator`), with
+  rustup's `cargo` first on `PATH` so that `cargo build-sbf` can select its
+  own toolchain
 
 From a fresh clone:
 
