@@ -27,6 +27,7 @@ import {
 } from "@solana/kit";
 import { Program } from "@anchor-lang/core";
 import { fetchMint, fetchToken } from "@solana-program/token";
+import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { buildNativePdaRootTipConsentCpiV1, type NativePdaRootTipAccountsV1 } from "../client/pda-root-tip-v1.js";
@@ -45,6 +46,8 @@ import {
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
 let broadcasts = 0;
+let refusedCleanupSimulation: unknown;
+let cleanupFallbackConsumed = false;
 let nextId = 1;
 const input = createInterface({ input: process.stdin });
 input.on("line", (line) => {
@@ -82,6 +85,19 @@ const transport: RpcTransport = async <TResponse>({
 }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
   const p = payload as { method: string; params: Array<unknown>; id: string };
   if (p.method === "sendTransaction") broadcasts += 1;
+  if (p.method === "sendTransaction" && phase === "uncertain-cleanup") {
+    const journal=JSON.parse(await readFile(join(directory,"journey",checkpointFilename),"utf8"));
+    assert.equal(journal.pending.action,cleanupMode==="fallback"?"close-progress":"close-direct-v1");
+    if(cleanupMode==="fallback")assert.equal(cleanupFallbackConsumed,true);
+  }
+  if (p.method === "simulateTransaction" && refusedCleanupSimulation !== undefined) {
+    // Reuse a real failed owned-bank cleanup result to distinguish the public
+    // client's unsigned-refusal fallback. This is not a program success claim.
+    const result = { context: { slot: await rpc.getSlot({commitment:"finalized"}).send() }, value: refusedCleanupSimulation };
+    refusedCleanupSimulation = undefined;
+    cleanupFallbackConsumed = true;
+    return { jsonrpc: "2.0", id: p.id, result } as TResponse;
+  }
   if (p.method === "getAccountInfo" && staleReadFence !== undefined) {
     const config = p.params[1] as { minContextSlot?: bigint };
     assert.ok(
@@ -111,6 +127,8 @@ const phase = process.argv[2],
 const tokenProgram = address(process.argv[4]);
 const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
+const cleanupMode = process.argv[7] ?? "independent";
+const atomicCleanup = cleanupMode !== "independent";
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
 const pdaMode=process.argv[5]==="pda";
@@ -276,6 +294,7 @@ const clientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
   minerExecutable:resolve("../perp_miner/build/perp-miner"),maximumPriorityMicroLamports:0n,recoverRent:true,
+  ...(atomicCleanup ? {cleanupMode:"atomic-direct-v1" as const} : {}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 };
 if(detached && phase==="setup-commit") {
@@ -397,6 +416,7 @@ const client = await NativeMiningClient.open({
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
   recoverRent: true,
+  ...(atomicCleanup ? {cleanupMode:"atomic-direct-v1" as const} : {}),
   ...(aggregate?{aggregate:aggregatePlan}:{}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
@@ -410,6 +430,42 @@ if (aggregate && phase === "setup-commit") {
   assert.ok(exposedWord);
   exposedWord.fill(0xa5);
   console.error(JSON.stringify({ public_aggregate_plan_mutation: exposedPlan.kind }));
+}
+// SOURCE-ONLY candidate controls: not executed or typechecked in this phase.
+if (phase === "cleanup-controls") {
+  const saved = JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8")) as {
+    commitment:string; transcript:string;
+  };
+  const config = (await program.account.nativeCurrency.fetch(addresses.currency)).data;
+  const verification = await pda("native-proof",new Uint8Array(bytes(addresses.currency)),
+    new Uint8Array(bytes(addresses.epoch)),new Uint8Array(bytes(signer.address)),
+    Uint8Array.from(Buffer.from(saved.transcript.replace(/^0x/,""),"hex")));
+  const claim = await pda("native-claim",new Uint8Array(bytes(addresses.epoch)),new Uint8Array(bytes(recipient)));
+  const commitment = await pda("native-commit",new Uint8Array(bytes(addresses.epoch)),
+    Uint8Array.from(Buffer.from(saved.commitment.replace(/^0x/,""),"hex")));
+  const latest = config.latestEpoch === 0n ? PROGRAM : await pda("native-epoch",
+    new Uint8Array(bytes(addresses.currency)),new Uint8Array(getU64Encoder().encode(config.latestEpoch)));
+  const check = program.instruction.checkEpochAdvance({accounts:{currency:addresses.currency,latestEpoch:latest,
+    slotHashes:address("SysvarS1otHashes111111111111111111111111111")}});
+  const originalClaim = (await program.account.nativeClaim.fetch(claim)).data;
+  assert.equal(originalClaim.collected,1n);
+  const otherWallet=(await request("testRecipientWallet")) as {bytes:Array<number>};
+  const other=await createKeyPairSignerFromBytes(new Uint8Array(otherWallet.bytes));
+  assert.notEqual(other.address,originalClaim.rentRecipient);
+  const common={currency:addresses.currency,instructions:address("Sysvar1nstructions1111111111111111111")};
+  const closeProgress=program.instruction.closeNativeProof({accounts:{...common,verification,refund:signer.address}});
+  const wrongCloseClaim=program.instruction.closeNativeClaim({accounts:{...common,claim,refund:other.address}});
+  const registered=(await program.account.nativeCommitment.fetch(commitment)).data;
+  const closeCommitment=program.instruction.closeNativeCommitment({accounts:{...common,commitment,refund:registered.rentRecipient}});
+  const blockhash=(await rpc.getLatestBlockhash().send()).value;
+  const transaction=await signTransactionMessageWithSigners(appendTransactionMessageInstructions(
+    [getSetComputeUnitLimitInstruction({units:1_400_000}),getSetComputeUnitPriceInstruction({microLamports:0n}),
+      check,closeProgress,check,wrongCloseClaim,check,closeCommitment],
+    setTransactionMessageLifetimeUsingBlockhash(blockhash,setTransactionMessageFeePayerSigner(signer,createTransactionMessage({version:0})))));
+  const refusal=await request("testCleanupRollback",[getBase64EncodedWireTransaction(transaction)]);
+  if(cleanupMode==="fallback")await writeFile(join(directory,"cleanup-refusal.json"),JSON.stringify(refusal),{mode:0o600});
+  await request("testResult",[{phase,result:"real-wrong-refund-atomic-rollback"}]);
+  input.close();process.stdin.unref();process.exit(0);
 }
 if(phase==="retire-prework") {
   const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
@@ -469,6 +525,8 @@ if (phase === "upload") {
   await request("testWarp", [epoch.commitDeadline]);
 }
 if (phase.startsWith("uncertain-")) {
+  if(phase==="uncertain-cleanup" && cleanupMode==="fallback")
+    refusedCleanupSimulation=JSON.parse(await readFile(join(directory,"cleanup-refusal.json"),"utf8"));
   if(aggregate && phase==="uncertain-collect") {
     const destination=(await getProgramDerivedAddress({programAddress:address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),seeds:[bytes(recipient),bytes(tokenProgram),bytes(addresses.mint)]}))[0];
     assert.equal((await rpc.getAccountInfo(destination,{encoding:"base64"}).send()).value,null,"root collection must actually create its ATA atomically");
@@ -490,7 +548,7 @@ if (phase === "verify-resume") {
     "lagging state cannot trigger another signed append",
   );
 }
-if (phase === "collect" || phase === "uncertain-collect") {
+if (phase === "collect" || phase === "uncertain-collect" || phase === "collect-only") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.proofDeadline+(pdaMode?1n:0n)]);
 }
@@ -506,6 +564,7 @@ for (let ticks = 0; ticks < 400; ticks++) {
   if (phase === "setup-commit" && final === "committed") break;
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
     break;
+  if (phase === "collect-only" && checkpoint.completedActions.includes("collect")) break;
   if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===89)break;
   if(aggregate && phase==="membership-resume") {
     const state=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
@@ -586,9 +645,8 @@ if (phase === "collect" || phase === "closed-restart") {
     "begin",
     "admit",
     "collect",
-    "close-progress",
-    "close-claim",
-    ...(aggregate?["close-root-path","close-root"]:["close-commitment"]),
+    ...(cleanupMode === "atomic" ? ["close-direct-v1"] : ["close-progress","close-claim",
+      ...(aggregate?["close-root-path","close-root"]:["close-commitment"])]),
   ])
     assert.equal(
       checkpoint.completedActions.filter((a) => a === action).length,
@@ -603,7 +661,11 @@ if (phase === "collect" || phase === "closed-restart") {
   // leave it live, so the worker must journal its one rent-refund transaction.
   const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
   assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
-  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose);
+  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic"?2:0));
+  if(cleanupMode === "atomic") {
+    for(const action of ["close-progress","close-claim","close-commitment"])
+      assert.equal(checkpoint.completedActions.includes(action),false,"one bundle is journaled without inventing per-item transactions");
+  }
   if(paid)assert.equal(checkpoint.completedActions.filter(action=>action==="close-tip").length,1);
 }
 if (phase === "expired-new-worker") {

@@ -89,6 +89,27 @@ fn aggregate_leaves_extensions_paid_pda_recovery() {
     run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,false,true,Some("leaves"));
 }
 fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,aggregate:Option<&str>) {
+    run_native_client_cleanup(token_program, paid, detached, pda, aggregate, "independent");
+}
+// SOURCE-ONLY candidate: these four new equivalent-workload controls are UNRUN.
+#[test]
+fn direct_cleanup_classic_atomic_lost_reply_recovery() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "atomic");
+}
+#[test]
+fn direct_cleanup_extensions_atomic_lost_reply_recovery() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "atomic");
+}
+#[test]
+fn direct_cleanup_classic_unsigned_refusal_keeps_independent_route() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "fallback");
+}
+#[test]
+fn direct_cleanup_extensions_unsigned_refusal_keeps_independent_route() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "fallback");
+}
+fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
+    aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -148,7 +169,10 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
     let mut finalized_before_prework = false;
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
-    let phases: &[&str] = if aggregate.is_some() {
+    let phases: &[&str] = if cleanup != "independent" {
+        &["setup-commit", "upload", "uncertain-submit", "verify-resume", "collect-only",
+          "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart", "expired-new-worker"]
+    } else if aggregate.is_some() {
         &["setup-commit","upload","uncertain-submit","verify-resume","uncertain-membership","membership-resume",
           "uncertain-admit","admit-resume","uncertain-collect","collect","closed-restart","expired-new-worker"]
     } else if pda {
@@ -206,6 +230,7 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
                 "direct"
             })
             .arg(aggregate.unwrap_or("direct"))
+            .arg(cleanup)
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -222,6 +247,33 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
             let result = match method {
                 "testWallet" => json!({"bytes":payer.to_bytes().to_vec()}),
                 "testRecipientWallet" => json!({"bytes":recipient.to_bytes().to_vec()}),
+                "testCleanupRollback" => {
+                    // Execute the deliberately wrong-refund bundle only in a
+                    // genuine fork of this already-collected bank. The live
+                    // journey remains available for its real recovery path.
+                    let bytes = STANDARD.decode(params[0].as_str().unwrap()).unwrap();
+                    assert!(bytes.len() <= 1232);
+                    let transaction: VersionedTransaction = wincode::deserialize(&bytes).unwrap();
+                    assert!(transaction.verify_and_hash_message().is_ok());
+                    let mut bank = svm.clone();
+                    let before_payer = bank.get_account(&payer.pubkey()).unwrap().lamports;
+                    let before: Vec<_> = transaction.message.static_account_keys().iter()
+                        .filter(|address| **address != payer.pubkey())
+                        .map(|address| (*address, bank.get_account(address))).collect();
+                    let failed = bank.send_transaction(transaction).unwrap_err();
+                    let failure = serde_json::to_value(&failed.err).unwrap();
+                    assert_eq!(failure["InstructionError"][0], 5,
+                        "second close must refuse after the first close was invoked");
+                    for (address, account) in before {
+                        assert_eq!(bank.get_account(&address), account,
+                            "failed cleanup must restore account data, owners and rent");
+                    }
+                    assert_eq!(before_payer - bank.get_account(&payer.pubkey()).unwrap().lamports, failed.meta.fee);
+                    println!("{}", json!({"cleanup_rollback":{"error":failure,"fee_lamports":failed.meta.fee,
+                        "packet_bytes":bytes.len(),"compute_units":failed.meta.compute_units_consumed,
+                        "all_nonpayer_accounts_unchanged":true,"payer_fee_only":true}}));
+                    json!({"err":failure,"logs":failed.meta.logs,"unitsConsumed":failed.meta.compute_units_consumed})
+                }
                 "testFinalizedBeforeWork" => {
                     finalized_before_prework = params[0].as_bool().unwrap();
                     assert!(before_prework.is_some());
@@ -405,7 +457,7 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
                                 println!(
                                     "{}",
                                     json!({"kit_transaction":{"index":committed,"paid_client":paid,"detached":detached,"token_program":token_program.to_string(),
-                                        "stage":stage,"pda_worker":pda,"aggregate_mode":aggregate,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
+                                        "stage":stage,"pda_worker":pda,"aggregate_mode":aggregate,"cleanup_mode":cleanup,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
                                         "other_lamports_delta":other_delta,"account_lamport_deltas":account_deltas,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
@@ -454,10 +506,11 @@ fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,deta
     }
     assert_eq!(
         lost,
-        if aggregate.is_some(){4}else if paid { 3 } else { 1 },
+        if cleanup != "independent" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
     let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
-    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra,"three shared setup transactions plus101claim/proof/closures, no duplicate submission effect after restart");
+    let cleanup_saving = if cleanup == "atomic" {2} else {0};
+    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving,"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }

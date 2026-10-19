@@ -100,6 +100,9 @@ export interface NativeClientOptions {
   minerExecutable: string;
   maximumPriorityMicroLamports: bigint;
   recoverRent?: boolean;
+  /** Optional atomic cleanup of one direct zero-tip journey, after final collection.
+   * Independent cleanup remains the default and the unsigned-refusal fallback. */
+  cleanupMode?: "independent" | "atomic-direct-v1";
   paidTip?: NativePaidTipPlanV1;
   aggregate?: NativeAggregatePlanV1;
 }
@@ -110,11 +113,13 @@ export class NativeMiningClient {
   private genesis?: string;
   private lease?: JourneyLease;
   private readonly paidTip?: NativePaidTipPlanV1;
+  private readonly cleanupMode: NativeClientOptions["cleanupMode"];
   readonly #aggregatePlan?: NativeAggregatePlanV1;
   private precomputeConsent?: Uint8Array;
   private preworkReceipt?:Address;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
+    this.cleanupMode = options.cleanupMode;
     this.#aggregatePlan = options.aggregate ? copyNativeAggregatePlanV1(options.aggregate) : undefined;
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
       ...(options.paidTip.pdaAuthorization?{pdaAuthorization:Object.freeze({...options.paidTip.pdaAuthorization})}:{}),
@@ -145,6 +150,11 @@ export class NativeMiningClient {
     }) : new CheckpointStore(options.directory);
   }
   static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
+    if (options.cleanupMode !== undefined && options.cleanupMode !== "independent"
+      && options.cleanupMode !== "atomic-direct-v1")
+      throw new Error("Unknown native cleanup mode");
+    if (options.cleanupMode === "atomic-direct-v1" && (options.paidTip || options.aggregate))
+      throw new Error("Atomic direct cleanup supports only direct zero-tip journeys");
     if (options.recipient === SYSTEM)
       throw new Error("Native reward recipient must be nonzero");
     if (
@@ -458,6 +468,81 @@ export class NativeMiningClient {
     }
     return result === "finalized" ? "submitted" : "pending";
   }
+  private async submitDirectCleanup(
+    verification: Address,
+    claim: Address,
+    epoch: Epoch,
+  ): Promise<ClientState | null> {
+    const state = this.state();
+    if (!state.commitment || !state.transcript) throw new Error("Missing direct cleanup transcript");
+    let fence = BigInt(state.minimumContextSlot ?? "0");
+    const progressRead = await this.program.account.nativeVerification.fetchNullableAndContext(
+      verification, { commitment: "finalized", minContextSlot: fence },
+    );
+    if (progressRead.context.slot > fence) fence = progressRead.context.slot;
+    const claimRead = await this.program.account.nativeClaim.fetchNullableAndContext(
+      claim, { commitment: "finalized", minContextSlot: fence },
+    );
+    if (claimRead.context.slot > fence) fence = claimRead.context.slot;
+    const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment));
+    const commitmentRead = await this.program.account.nativeCommitment.fetchNullableAndContext(
+      commitment, { commitment: "finalized", minContextSlot: fence },
+    );
+    if (commitmentRead.context.slot > fence) fence = commitmentRead.context.slot;
+    // A partially cleaned journey resumes through the unchanged independent route.
+    if (!progressRead.account.exists || !claimRead.account.exists || !commitmentRead.account.exists) return null;
+    const progress = progressRead.account.data;
+    const collected = claimRead.account.data;
+    const registered = commitmentRead.account.data;
+    if (progress.currency !== this.options.currency || progress.epoch !== this.options.epoch
+      || progress.recipient !== this.options.recipient || progress.core.authority !== this.options.signer.address
+      || progress.rentRecipient !== this.options.signer.address
+      || progress.core.verified !== 1n || progress.number !== epoch.number || progress.expires !== epoch.proofDeadline
+      || hex(new Uint8Array(progress.seed)) !== hex(new Uint8Array(epoch.seed))
+      || hex(new Uint8Array(progress.core.transcript)) !== hex(raw(state.transcript))
+      || collected.currency !== this.options.currency || collected.epoch !== this.options.epoch
+      || collected.recipient !== this.options.recipient || collected.admitted !== 1n || collected.collected !== 1n
+      || collected.expires !== epoch.proofDeadline
+      || registered.currency !== this.options.currency || registered.epoch !== this.options.epoch
+      || registered.registered !== 1n || registered.expires !== epoch.proofDeadline
+      || hex(new Uint8Array(registered.value)) !== hex(raw(state.commitment)))
+      throw new Error("Finalized direct cleanup domain or eligibility differs");
+    const clock = await fetchSysvarClock(this.options.rpc, { commitment: "finalized", minContextSlot: fence });
+    if (clock.unixTimestamp < collected.expires || clock.unixTimestamp < registered.expires) return null;
+    if (clock.slot > fence) fence = clock.slot;
+    state.minimumContextSlot = fence.toString();
+    await this.store.save(state);
+    const config = await this.currency();
+    const latest = config.latestEpoch === 0n ? PROGRAM : await this.pda(
+      "native-epoch", addrBytes(this.options.currency), new Uint8Array(getU64Encoder().encode(config.latestEpoch)),
+    );
+    const check = this.program.instruction.checkEpochAdvance({ accounts: {
+      currency: this.options.currency, latestEpoch: latest, slotHashes: SLOT_HASHES,
+    } });
+    const closeProgress = this.program.instruction.closeNativeProof({ accounts: {
+      currency: this.options.currency, verification, refund: progress.rentRecipient, instructions: INSTRUCTIONS,
+    } });
+    const closeClaim = this.program.instruction.closeNativeClaim({ accounts: {
+      currency: this.options.currency, claim, refund: collected.rentRecipient, instructions: INSTRUCTIONS,
+    } });
+    const closeCommitment = this.program.instruction.closeNativeCommitment({ accounts: {
+      currency: this.options.currency, commitment, refund: registered.rentRecipient, instructions: INSTRUCTIONS,
+    } });
+    const transactions = new DurableTransactions(this.options.rpc, this.options.signer, this.store, state,
+      this.options.maximumPriorityMicroLamports);
+    try {
+      // Each original top-level handler retains its own adjacent same-currency check.
+      const result = await transactions.submitInstructions("close-direct-v1", [
+        check, closeProgress, check, closeClaim, check, closeCommitment,
+      ]);
+      return result === "finalized" ? "submitted" : "pending";
+    } catch (thrownObject) {
+      // Only an unsigned simulation refusal can select the old route. Once a
+      // wire is signed/journaled, normal pending reconciliation owns its lifetime.
+      if (thrownObject instanceof SimulationRefused && !state.pending) return null;
+      throw thrownObject instanceof Error ? thrownObject : new Error(`Non-Error thrown: ${String(thrownObject)}`);
+    }
+  }
   private async finalizedBoundaries(
     epoch: Epoch,
   ): Promise<Array<FinalizedBoundary> | null> {
@@ -608,6 +693,10 @@ export class NativeMiningClient {
         addrBytes(this.options.signer.address),
         raw(state.transcript),
       );
+      if (this.cleanupMode === "atomic-direct-v1") {
+        const result = await this.submitDirectCleanup(verification, claim, epoch);
+        if (result !== null) return result;
+      }
       if(this.#aggregatePlan) {
         const path=await this.aggregatePath(config,epoch,verification);
         const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
