@@ -2689,6 +2689,10 @@ export type Solana = {
       ],
       "args": [
         {
+          "name": "expectedOffset",
+          "type": "u64"
+        },
+        {
           "name": "chunk",
           "type": {
             "vec": "u8"

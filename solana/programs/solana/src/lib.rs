@@ -103,9 +103,10 @@ pub mod solana {
     }
     pub fn write_native_proof(
         context: &mut Context<WriteNativeProofAccountConstraints>,
+        expected_offset: u64,
         chunk: Vec<u8>,
     ) -> Result<()> {
-        instructions::native::write_native_proof(context, chunk)
+        instructions::native::write_native_proof(context, expected_offset, chunk)
     }
     pub fn advance_native_proof(
         context: &mut Context<AdvanceNativeProofAccountConstraints>,

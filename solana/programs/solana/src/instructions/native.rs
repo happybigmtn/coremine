@@ -586,8 +586,12 @@ pub fn begin_native_proof(
     state.bump = context.bumps.verification;
     Ok(())
 }
+/// Appends `chunk` at `expected_offset`, which must equal the bytes already
+/// written: a chunk retried after a lost reply is refused instead of being
+/// appended a second time.
 pub fn write_native_proof(
     context: &mut Context<WriteNativeProofAccountConstraints>,
+    expected_offset: u64,
     chunk: Vec<u8>,
 ) -> Result<()> {
     super::advance::require_advance(
@@ -599,6 +603,10 @@ pub fn write_native_proof(
     require!(
         state.core.phase == 0 && state.core.verified == 0,
         MiningError::AlreadyVerified
+    );
+    require!(
+        state.core.length == expected_offset,
+        MiningError::InvalidLength
     );
     let start = usize::try_from(state.core.length).map_err(|_| MiningError::InvalidLength)?;
     let end = start

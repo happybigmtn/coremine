@@ -1852,6 +1852,7 @@ export class NativeMiningClient {
       return this.submit(
         `upload:${offset}`,
         this.program.instruction.writeNativeProof(
+          BigInt(offset),
           data.slice(offset, offset + 256),
           {
             accounts: {

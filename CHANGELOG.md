@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- Fix the open low-severity review findings (scratch ticket 01):
+  - `write_native_proof` takes an `expected_offset` that must equal the bytes
+    already written, so a chunk retried after a lost reply is refused
+    (`InvalidLength`) instead of being appended twice. The Kit client sends the
+    offset it read. Interface change: the regenerated `solana/idl/coremine.{json,ts}`
+    add the argument. `solana.so` rebuilt with
+    `cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml
+    --sbf-out-dir solana/target/deploy` (cargo-build-sbf 4.3.0, Rust 1.97.1):
+    sha256 `22e52458bc3fe386d9068ed61ccc1904f2a94c7a876663728fb2638e4e285231`
+    (previous `b95dc42a…d897`, which the unchanged source rebuilt bit for bit;
+    `anchor idl build -p solana` likewise reproduced the previous IDL exactly).
+    The native_client admission pin follows the new hash; the Gate is unchanged.
+  - The Solana miner wrapper reports the native miner's exit code or signal and
+    stderr when it fails, instead of a JSON parse error from a torn last line.
+  - `CoreMine` refuses a proof for the zero-address recipient (`ZeroRecipient`):
+    such a claim could never be collected yet diluted every other claim.
+  - The Elysium chain layer reverts with `BlockReferenceUnavailable` when the
+    built-in contract at `0x64` gives no 32-byte block number, instead of
+    returning block 0. Tests: `FOUNDRY_PROFILE=elysium forge test --root contracts/perp --offline --force`.
+  - The aggregator driver (`perp_miner/mine_through_aggregator.py`) decides
+    whether a root is settled by either rule of the settings file (it crashed on
+    `chain_tag`), through the new `EndpointComparison.settled_through()`, and
+    refuses a positive tip with no resolved payee before computing.
+
 - Retry, rather than retain, a finalized mining transaction whose own
   check/advance epoch prefix refused with `WrongDomain` or `EpochAdvanceRequired`
   after the latest epoch moved in flight. Other finalized failures stay terminal.
