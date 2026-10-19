@@ -1,0 +1,11 @@
+Affected Source **CLEAR**; retained static DATA **CLEAR for typechecking only**. No new findings. This review covers `05518c4 → 5b72aae` and evidence `cf39f8f`: one test file, +34/−1. Earlier bd088 production/helper and affected Source clearances carry by exact identity.
+
+The correction follows the unchanged durable transaction contract. The first commitment send leaves the fsynced signed wire pending. A later finalized-status observation retires it and returns `submitted`; the following account-driven call returns `committed`. The test requires those exact separate states, one broadcast, the decoded wire’s exact saved signature, finalized success, unchanged pending bytes before retirement, one completed commit, retained context floor, unchanged commitment and permanent epoch selection, and no rebroadcast. Existing subsequent seed/domain/budget/proof/conservation/lifecycle assertions remain. No production or security behavior changes.
+
+The actual configured offline `tsc --noEmit` exited 0 in 0.428s, with empty streams and integrity 0. I verified all 19 retained raw descriptors, 351 Git-matched Source images, 43 inputs and 4,155 cached files plus their before/after checks.
+
+Original e583 runtime remains **0 PASS / 2 FAIL**: both first-call expectations demanded `submitted` while the helper returned `pending`. Its separate three units passed. Both saved commitment wires match their journal signatures; eight retained partial bank transactions reconcile 40,000 fees and all payer equations. Their raw bank records do not independently print signatures. Initial native-run work occurred; later retirement, proof, claim, cleanup and restart assertions were unreached. The read-only 055 diagnosis is preserved.
+
+Corrected runtime remains **UNRUN**. Typechecking supplies no lifecycle, cost saving, native/full-worker, live or public qualification. All original failures and provider boundaries remain; Root alone integrates/remotes.
+
+Exact pins: Source `5b72aae784cab2142ec378cecb5af97f0bada7fe`; test SHA `772432993a552562025c930e37c6a6d09862ce7967f503a4c5765bf169d0e678`; manifest SHA `065db67b9b57a898a692371e1a274d4581da3d7bb0068113bd1a9404ff507160`. Detailed JSON pins the original failure, diagnosis, commands, maps and reused review.
