@@ -210,3 +210,14 @@ lost-response/restart/fence recovery with genuine payer/rent equations. Its IPC
 adapter must return actual fee/rent/balance observations; a guessed fee constant
 is not a substitute. Full agent-entrypoint, continuous/live/external-RPC, shared
 supply and public acceptance remain separate, with original holds intact.
+
+
+The finite epoch caller and optional submission-budget path require an immutable
+`TransactionPartialSigner`. Modifying wallets, including a wallet exposing both
+partial and modifying methods, are refused before their signing methods run.
+Every signer attached to a budgeted message is checked. The quoted compiled
+message is privately copied; budgeted signing uses that exact compiled transaction,
+and signed message bytes must match the copy before a journal entry or broadcast.
+Legacy unbudgeted helper callers retain their existing signer compatibility.
+This is a source-only correction; its interface/refusal/byte-identity controls
+are UNRUN and do not grant worker or runtime acceptance.

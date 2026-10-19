@@ -21,6 +21,7 @@ import {
   type Address,
   type Instruction,
   type TransactionSigner,
+  type TransactionPartialSigner,
 } from "@solana/kit";
 import { fetchSysvarClock } from "@solana/sysvars";
 import { keccak_256 } from "@noble/hashes/sha3.js";
@@ -46,6 +47,7 @@ import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-t
 import { deriveNativePdaWorkConsentV1, type NativePdaWorkerAuthorizationV1 } from "./pda-prework-v1.js";
 import {
   DurableTransactions,
+  assertNativeBudgetSigner,
   SimulationRefused,
   type NativeRpc,
 } from "./transactions.js";
@@ -188,7 +190,7 @@ export interface NativeClientOptions {
 }
 export interface NativeEpochStepOptionsV1 {
   rpc: NativeRpc;
-  signer: TransactionSigner;
+  signer: TransactionPartialSigner;
   currency: Address;
   expectedGenesis: string;
   directory: string;
@@ -208,6 +210,7 @@ export interface NativeEpochStepResultV1 {
 /** One finite, journaled start/seed step. Callers provide transports; no loop or miner is started. */
 export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Promise<NativeEpochStepResultV1> {
   options = Object.freeze({ ...options });
+  assertNativeBudgetSigner(options.signer);
   for (const value of [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
       options.maximumEpochRentLamports, options.balanceReserveLamports])
     if (typeof value !== "bigint" || value < 0n || value > (1n << 64n) - 1n)

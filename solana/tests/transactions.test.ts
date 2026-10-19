@@ -11,6 +11,8 @@ import {
   getCompiledTransactionMessageDecoder,
   type Instruction,
   type KeyPairSigner,
+  type TransactionSigner,
+  type TransactionModifyingSigner,
   type RpcTransport,
 } from "@solana/kit";
 import {
@@ -97,7 +99,8 @@ const upload: Instruction = {
   data: new Uint8Array(),
 };
 
-async function recoveryFixture(budget?: NativeSubmissionBudget) {
+async function recoveryFixture(budget?: NativeSubmissionBudget,
+  decorateSigner?: (original: KeyPairSigner) => TransactionSigner) {
   const directory = await mkdtemp(join(tmpdir(), "coremine-recovery-"));
   const original = await generateKeyPairSigner();
   let signCalls = 0;
@@ -201,7 +204,7 @@ async function recoveryFixture(budget?: NativeSubmissionBudget) {
   };
   const transactions = new DurableTransactions(
     createSolanaRpcFromTransport(transport),
-    signer,
+    decorateSigner ? decorateSigner(signer) : signer,
     store,
     state,
     0n,
@@ -465,5 +468,41 @@ test("exact final message quote covers fee+rental reserve and is rechecked for s
     fixture.control.status = { slot: 250, confirmations: null, err: null, confirmationStatus: "finalized" };
     assert.equal(await fixture.transactions.reconcile(), "finalized");
     assert.equal(fixture.control.quotedMessages.length, quotes, "known finalized action needs no new fee authorization");
+  } finally { await fixture.dispose(); }
+});
+
+
+// SOURCE ONLY: real cached signer-interface controls; no execution claim.
+test("budgeted helper refuses modifying and dual signers before any method or journal", async () => {
+  const original = await generateKeyPairSigner();
+  let signerCalls = 0, rpcCalls = 0, saves = 0;
+  const modifying: TransactionModifyingSigner = { address: original.address,
+    modifyAndSignTransactions: async (transactions) => { signerCalls += 1; return transactions; } };
+  const rpc = createSolanaRpcFromTransport(async () => { rpcCalls += 1; throw new Error("unexpected RPC"); });
+  const state: JourneyCheckpoint = { version: 1, binding: "signer-interface", completedActions: [] };
+  const store = { save: async () => { saves += 1; } };
+  const budget = { maximumFeeLamports: 5001n, additionalDebitLamports: 0n, reserveLamports: 0n };
+  for (const signer of [modifying, { ...original, ...modifying }]) {
+    assert.throws(() => new DurableTransactions(rpc, signer, store, state, 0n, budget), /immutable partial signer/);
+    assert.doesNotThrow(() => new DurableTransactions(rpc, signer, store, state, 0n), "legacy unbudgeted support is unchanged");
+  }
+  assert.equal(signerCalls, 0); assert.equal(rpcCalls, 0); assert.equal(saves, 0);
+  assert.equal(state.pending, undefined);
+});
+test("budgeted partial signer cannot journal a mutated message buffer", async () => {
+  const fixture = await recoveryFixture({ maximumFeeLamports: 5001n, additionalDebitLamports: 0n, reserveLamports: 0n },
+    (original) => ({ ...original, signTransactions: async (transactions, config) => {
+      // Deliberately violate the partial-signing interface to exercise the final
+      // private byte-copy check, rather than using a conforming modifying wallet.
+      const bytes = transactions[0].messageBytes;
+      assert.equal(Reflect.set(bytes, bytes.length - 1, bytes[bytes.length - 1] ^ 1), true);
+      return original.signTransactions(transactions, config);
+    } }));
+  try {
+    await assert.rejects(fixture.transactions.submit("epoch-start:1", upload), /immutable budget approval/);
+    assert.equal(fixture.signCalls(), 1);
+    assert.equal(fixture.control.sent.length, 0);
+    assert.equal(fixture.state.pending, undefined);
+    assert.equal((await fixture.store.load(fixture.state.binding)).pending, undefined);
   } finally { await fixture.dispose(); }
 });

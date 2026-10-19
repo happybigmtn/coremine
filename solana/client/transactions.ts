@@ -12,10 +12,15 @@ import {
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
   signTransactionMessageWithSigners,
+  signTransactionWithSigners,
+  getSignersFromTransactionMessage,
+  isTransactionPartialSigner,
+  isTransactionModifyingSigner,
   signature,
   type Base64EncodedWireTransaction,
   type Instruction,
   type TransactionSigner,
+  type TransactionPartialSigner,
   type ReadonlyUint8Array,
   type TransactionMessageBytesBase64,
 } from "@solana/kit";
@@ -56,6 +61,12 @@ export class SimulationRefused extends Error {
   }
 }
 
+/** Budgeted calls cannot approve a wallet that may rewrite the message before signing. */
+export function assertNativeBudgetSigner(signer: TransactionSigner): asserts signer is TransactionPartialSigner {
+  if (!isTransactionPartialSigner(signer) || isTransactionModifyingSigner(signer))
+    throw new Error("Budgeted native transactions require an immutable partial signer without a modifying interface");
+}
+
 export interface NativeSubmissionBudget {
   readonly maximumFeeLamports: bigint;
   readonly additionalDebitLamports: bigint;
@@ -75,6 +86,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     if (maximumPriorityMicroLamports < 0n)
       throw new Error("Priority fee cap must be nonnegative");
     if (budget) {
+      assertNativeBudgetSigner(signer);
       if (Object.keys(budget).sort().join(" ") !== "additionalDebitLamports maximumFeeLamports reserveLamports"
         || Object.values(budget).some((value) => typeof value !== "bigint" || value < 0n || value > (1n << 64n) - 1n))
         throw new Error("Submission budget must contain native u64 lamports");
@@ -83,6 +95,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
   }
   private async enforceBudget(messageBytes: ReadonlyUint8Array): Promise<void> {
     if (!this.budget) return;
+    assertNativeBudgetSigner(this.signer);
     const config = { commitment: "confirmed" as const,
       minContextSlot: BigInt(this.state.minimumContextSlot ?? "0") };
     // Encode the exact final unsigned message, whose header includes every required
@@ -227,7 +240,9 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       );
     // RPC simulation receives no broadcastable signatures. Only the final
     // measured-limit transaction is signed, then journaled before submission.
-    const probe = compileTransaction(message(1_400_000));
+    const probeMessage = message(1_400_000);
+    if (this.budget) getSignersFromTransactionMessage(probeMessage).forEach(assertNativeBudgetSigner);
+    const probe = compileTransaction(probeMessage);
     const simulation = await this.rpc
       .simulateTransaction(getBase64EncodedWireTransaction(probe), {
         encoding: "base64",
@@ -249,8 +264,22 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
         "Measured instruction lacks 10% compute headroom; do not weaken proof work",
       );
     const finalMessage = message(Math.max(1, limit));
-    await this.enforceBudget(compileTransaction(finalMessage).messageBytes);
-    const signed = await signTransactionMessageWithSigners(finalMessage);
+    const compiled = compileTransaction(finalMessage);
+    const approved = this.budget ? Uint8Array.from(compiled.messageBytes) : undefined;
+    const signers = this.budget ? getSignersFromTransactionMessage(finalMessage).map((signer) => {
+      assertNativeBudgetSigner(signer);
+      return signer;
+    }) : undefined;
+    await this.enforceBudget(approved ?? compiled.messageBytes);
+    signers?.forEach(assertNativeBudgetSigner);
+    // The budgeted branch signs the exact precompiled transaction, not a new
+    // compilation of potentially caller-owned instruction buffers after await.
+    const signed = signers
+      ? await signTransactionWithSigners(signers, compiled)
+      : await signTransactionMessageWithSigners(finalMessage);
+    if (approved && (signed.messageBytes.length !== approved.length
+      || approved.some((byte, index) => signed.messageBytes[index] !== byte)))
+      throw new Error("Signed transaction message differs from its immutable budget approval");
     const wire = getBase64EncodedWireTransaction(signed);
     if (Buffer.from(wire, "base64").length > 1232)
       throw new Error("Signed transaction exceeds packet limit");
