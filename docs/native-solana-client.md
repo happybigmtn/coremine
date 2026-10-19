@@ -105,10 +105,12 @@ the corrected lock audit reports zero. This does not constitute independent revi
 
 ## Local journey pause, resume and status
 
-`solana/client/checkpoint.ts` exports the source candidate
-`controlNativeJourneyV1({ directory, binding, kind, action })`. Its proposed
-filesystem/API controls are **UNRUN**. This is a finite local checkpoint operation;
-the complete durable agent entrypoint remains unaccepted.
+`solana/client/checkpoint.ts` exports
+`controlNativeJourneyV1({ directory, binding, kind, action })`. Its configured
+TypeScript check and eleven local filesystem/API controls passed in the
+[retained validation](../evidence/agent/native-journey-control-validation/outcome.md).
+This is a finite local checkpoint operation; the complete durable agent entrypoint
+remains unaccepted.
 
 The caller supplies an existing private journey directory, the exact lowercase
 64-hex immutable checkpoint binding, and one of `direct`, `paid-tip`,
@@ -142,15 +144,47 @@ conservative warning, not a lifetime observation. `locallyCollected` describes
 only the stored marker, and `ready_to_mine` is always false. Status acquires the
 lease and may create its private lock file; it performs no chain observation.
 
-Source controls cover all four journal formats, legacy optional-marker decoding,
+The eleven local controls cover all four journal formats, legacy optional-marker decoding,
 redaction, lock exclusion, exact pending/failure/fence preservation, unsafe paths
 and the paused public `tick()` boundary using a locally constructed test instance.
 That last control intentionally bypasses `open()` solely to isolate the local
-guard; it is not seeded-epoch or onchain admission evidence. Configured TypeScript
-checking and the focused `tests/checkpoint.test.ts` API controls require separately
-eligible validation after independent source review. No runtime result, fee saving,
+guard; it is not seeded-epoch or onchain admission evidence. No fee saving,
 continuous worker, transport, key loader or full stop/resume orchestration is
-established by this source candidate.
+established by those API controls.
+
+### Proposed finite local command
+
+`solana/client/journey-control.ts` adds a thin command over the same helper. This
+command and its four proposed `tests/journey-control.test.ts` controls are
+**SOURCE ONLY / UNRUN**. The earlier eleven API passes do not validate the command.
+From `solana/`, the proposed invocation is:
+
+```sh
+node --import tsx client/journey-control.ts status \
+  --directory /absolute/private/journey --binding "$BINDING" --kind direct
+```
+
+Supply the existing journey's exact lowercase 64-hex binding in `BINDING`; this
+command does not discover or derive it. Choose the actual mining format
+`direct`, `paid-tip`, `pda-paid-tip` or `aggregate`. Replace `status` with `pause`
+or `resume` for that one local operation. All three flags are required exactly
+once; unsupported actions, flags, extra positionals and option terminators are
+refused. There is no `stop`, mining, bootstrap, airdrop or continuous mode.
+
+The command emits one JSON line to stdout. Exit0 means the local helper returned;
+it does not establish onchain success. Exit1 returns
+`error: "local_journey_control_refused"` for a busy lease, missing/unsafe file,
+wrong binding or another helper refusal. Exit2 returns
+`error: "invalid_arguments"`. Error results omit raw exception messages and caller
+arguments; every result keeps `ready_to_mine: false` and local-evidence labeling.
+The command imports only the filesystem control helper and Node builtins; it
+loads no signer, transport, native miner or program client.
+
+The pending transaction, deadline and boundary-pause limitations above apply to
+this command. Its proposed source controls cover strict/redacted arguments,
+all four journal families, refusal without journal mutation, and the actual child
+process command's single JSON line and exit codes. Typechecking and those four
+tests need separately eligible validation after independent source review.
 
 ## Window and confirmation qualification
 

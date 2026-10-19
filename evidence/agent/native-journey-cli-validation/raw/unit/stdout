@@ -1,0 +1,12 @@
+✔ local command rejects missing, duplicate and unsupported arguments without creating a journey or echoing inputs (5.666527ms)
+✔ local command forwards each supported mining format and preserves exact pending/failure/fence data (47.401121ms)
+✔ local command returns a redacted refusal for busy, wrong-binding, missing and unsafe journals (8.65719ms)
+✔ actual finite command emits one JSON line with matching process status and redacted errors (650.286463ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 838.42748

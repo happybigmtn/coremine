@@ -1,0 +1,278 @@
+{
+  "review_axis": "Standards",
+  "review_kind": "AFFECTED_SOURCE_ONLY",
+  "source_verdict": "CLEAR",
+  "bounded_data_verdict": "NOT_RUN",
+  "findings": [],
+  "documented_standard_breaches": [],
+  "heuristic_advisories": [],
+  "base": "48abe50d439f239e329b1599a4e7c5c9b1b9f9d4",
+  "head": "3dcdc1b4eb0d6bb91c1c8d99593bad920de9e245",
+  "evidence_commit": "19c75557e65aefc0cfca55216f741e00c2a5a425",
+  "checkout": "/home/r/Projects/coremine-native-journey-cli-source-20261019",
+  "source_diff_command": "git diff 48abe50d439f239e329b1599a4e7c5c9b1b9f9d4...3dcdc1b4eb0d6bb91c1c8d99593bad920de9e245",
+  "commit_list": [
+    "3dcdc1b feat: expose finite local journey control command"
+  ],
+  "exact_changed_paths": [
+    "docs/native-solana-client.md",
+    "solana/client/journey-control.ts",
+    "solana/tests/journey-control.test.ts"
+  ],
+  "source_images": {
+    "solana/client/journey-control.ts": {
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b"
+    },
+    "solana/tests/journey-control.test.ts": {
+      "bytes": 7874,
+      "sha256": "79efe232b6de3f257a8e41cc70cee071588d25f5db90cc87b2cfa9dfea375515"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 26447,
+      "sha256": "82e9d93c84da1979f29141b9cf4ee6b17bcf36134934b4ac7f9d71f95173f6af"
+    }
+  },
+  "unchanged_images": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 71774,
+      "sha256": "374cd5413e6e07430925966c132bdad063991557d684913966f8133f099920c8"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/tests/checkpoint.test.ts": {
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    "solana/package.json": {
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "perp_miner/src/miner.c": {
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  },
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-journey-cli-source-20261019/evidence/agent/native-journey-cli-source/manifest.json",
+    "bytes": 5480,
+    "sha256": "3555d8b2c123d5711d3b14493abc4b30cd94a81bb2966e0e15aea72797bd9fa8"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-journey-cli-source-20261019/evidence/agent/native-journey-cli-source/handoff.md",
+    "bytes": 3492,
+    "sha256": "51a786b70ab54551a62b11bdff23187df530ffb30936cb108db3d753b10b17a3"
+  },
+  "verification": {
+    "three_source_images_size_SHA_and_Source_Git_and_evidence_Git_equal": true,
+    "fourteen_unchanged_images_match_base_Source_evidence": true,
+    "checkpoint_helper_matches123228b_exactly": true,
+    "whole_diff_exact_three_paths": true,
+    "four_new_test_definitions": true,
+    "cached_Node_primary_declarations_size_SHA_verified": true,
+    "prior_API_manifest_size_SHA_verified": true,
+    "provider_stop_original_size_SHA_verified": true,
+    "tracked_checkout_clean_observed": true
+  },
+  "standards_sources": [
+    {
+      "path": "/home/r/Projects/papertrade-sim/AGENTS.md",
+      "bytes": 4568,
+      "sha256": "9d289815c635ef604d1b4eb4259f32a883f0fe6f7dfaee24ef257c716b97a4a0"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md",
+      "bytes": 4796,
+      "sha256": "e0a0ec8c401d389e51eca0668c20cd31c0acf1d0dfc1e075790286fd405e1013"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md",
+      "bytes": 9916,
+      "sha256": "e1334652afb2fb3ba382a65dad1973adea17105c56f5b2e0d3aaccca50e7e1be"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md",
+      "bytes": 39487,
+      "sha256": "dfddf511cf73b733e828c9dc3876a3e3e3d44d8075feff0adefb2a59f5e58b84"
+    },
+    {
+      "path": "/home/r/.codex/skills/code-review/SKILL.md",
+      "bytes": 6589,
+      "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/SKILL.md",
+      "bytes": 54237,
+      "sha256": "ff81772031627744f08028e65f0d17c35a54b893f34aed42265238b2325fc90c"
+    },
+    {
+      "path": "/home/r/.agents/skills/solana/TYPESCRIPT.md",
+      "bytes": 5914,
+      "sha256": "0c03c013888ea54f63e828cb4030c8a565c3af42d2b93f670ecd114cc58281c5"
+    }
+  ],
+  "standards_application": "Delegated original Standards axis only. Documented repo rules override Fowler heuristics; tool-enforced issues omitted. Explicit read-only Source assignment excludes skill test execution/fixes and further delegation.",
+  "cached_primary_interfaces": {
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@types/node/util.d.ts": {
+      "bytes": 65566,
+      "sha256": "fb12cb2de38cc8b89e38ece1014b4ae1047cd89b8dd248c64adc1c53c358ca02"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@types/node/child_process.d.ts": {
+      "bytes": 59901,
+      "sha256": "7fb21326854faaa31ef02c9d51629fb6acedacb9396e74bf22ff8409441ea9ae"
+    }
+  },
+  "inspection": {
+    "argument_grammar": {
+      "actions": [
+        "status",
+        "pause",
+        "resume"
+      ],
+      "flags": [
+        "directory",
+        "binding",
+        "kind"
+      ],
+      "each_required_exactly_once": true,
+      "strict_unknown_flags_refused": true,
+      "extra_positionals_or_option_terminators_refused": true,
+      "permitted_kinds": [
+        "direct",
+        "paid-tip",
+        "pda-paid-tip",
+        "aggregate"
+      ],
+      "string_options_snapshotted_before_helper_IO": true,
+      "invalid_exact_binding_and_empty_or_unsafe_directory": "Refused by unchanged helper; reported as local helper refusal."
+    },
+    "private_journal_domain": "Unchanged helper validates lowercase64hex binding, existing format/kind, owner-only real directory/file, O_NOFOLLOW loader and shared kernel lease; no new filesystem bypass.",
+    "one_finite_operation": "runNativeJourneyControlCommandV1 calls unchanged helper once; no new mining/worker loop or signer/RPC/key loader.",
+    "redaction": "Both catches discard raw exception/arguments and emit fixed reason codes; success returns existing local-only whitelist, readiness false.",
+    "entrypoint": "Exact module URL vs resolved argv path guard; one JSON stdout line, process.exitCode0/1/2.",
+    "imports": "CLI imports only node:util/path/url and checkpoint; checkpoint imports Node builtins. Test imports local checkpoint and CLI plus Node builtins; no program/SDK transport/miner loaded.",
+    "source_compatibility": "Existing NativeMiningClient/transactions/programs/IDL/miner/locks/package unchanged."
+  },
+  "proposed_control_assessment": [
+    {
+      "method": "local command rejects missing, duplicate and unsupported arguments without creating a journey or echoing inputs",
+      "purpose": "Public wrapper rejects8invalid argv patterns; fixed exit2 JSON, no private-marker echo, missing directory remains absent.",
+      "state": "UNRUN"
+    },
+    {
+      "method": "local command forwards each supported mining format and preserves exact pending/failure/fence data",
+      "purpose": "All4formats; exact redacted status, original journal bytes and pending/failure/context/extensions across pause/resume.",
+      "state": "UNRUN"
+    },
+    {
+      "method": "local command returns a redacted refusal for busy, wrong-binding, missing and unsafe journals",
+      "purpose": "Existing real flock lease, wrong binding, file mode, symlink directory and missing journal through public wrapper; fixed exit1 and branch-specific unchanged bytes.",
+      "state": "UNRUN"
+    },
+    {
+      "method": "actual finite command emits one JSON line with matching process status and redacted errors",
+      "purpose": "Real child process definition runs status/pause/resume and exit1/2 refusals; JSON/empty stderr/single-line/status assertions;5s child limit.",
+      "state": "UNRUN"
+    }
+  ],
+  "proposed_validation": {
+    "methods": 4,
+    "status": "UNRUN",
+    "configured_tsc": "UNRUN",
+    "future_commands_from_solana": [
+      "node node_modules/typescript/bin/tsc --noEmit",
+      "node --import tsx --test tests/journey-control.test.ts"
+    ],
+    "proposed_child_limits_seconds": [
+      60,
+      30
+    ],
+    "child_cli_timeout_milliseconds": 5000,
+    "actual_current_execution_authority": false
+  },
+  "existing_results_reused_by_identity_only": {
+    "original_helper_source_review": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-source-20261019/standards/source-review.json",
+      "bytes": 11672,
+      "sha256": "27a15a75e7b8a7c7679a0ddc9ef3a1cd0105234cca96dd8f485448572216cc59"
+    },
+    "original_helper_final_DATA_review": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-units-20261019/standards/final-data-review.json",
+      "bytes": 23443,
+      "sha256": "301bd5d721ae7ad30f7fd1e1987fb20bf90d03f0b13139cb779c8937727b0173"
+    },
+    "prior_API_manifest": {
+      "path": "evidence/agent/native-journey-control-validation/manifest.json",
+      "bytes": 10150,
+      "sha256": "a36f085efb87a67259cdd6851aa33c15c16c22e464ecb76b599879d76cd17885",
+      "scope": "eleven filesystem/API passes; not CLI validation"
+    },
+    "qualification": "Prior11 actual filesystem/API passes retain tested7e36/evidencec0c3 identity. No CLI, new typecheck or child-process pass is claimed."
+  },
+  "runtime_disposition": {
+    "configured_tsc": "NOT_RUN",
+    "new_four_methods": "NOT_RUN",
+    "CLI_entrypoint": "NOT_RUN",
+    "runtime_permission": "NONE_GRANTED",
+    "future_release": "Separate eligible bounded validation after both independent Source axes; Source review is not execution authority."
+  },
+  "review_actions": "Read-only Git/source/cached Node declarations/JSON/hash verification and own report writes only; no product imports, compiler/typecheck/tests/CLI/RPC/network/SVM/native/signing/funds/public execution.",
+  "provider_stop": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+    "bytes": 1409,
+    "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef",
+    "exact_response": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+    "resume_condition": "Actual provider clearance/availability for the refused scope; owner supervision is not source/provider clearance."
+  },
+  "limits": [
+    "Local safe-boundary pause/status/resume only; signed pending may still land and deadlines can pass.",
+    "No cancellation/fullstop/active-C interruption/new crash durability or genuine recovery/admission evidence.",
+    "Synthetic local journal strings in proposed tests are not broadcastable signed transactions.",
+    "Full Owner42 decentralized durable worker/entrypoint and later epochs, both-chain costs, native/shared/live/PRRP/public acceptance remain open.",
+    "No change to original123/238/SERVER/211/Core/provider/Gate/window/continuous/live/externalRPC/native/public/real-key/funds/deployment boundaries.",
+    "No integration, remote publication or runtime authority granted."
+  ],
+  "markdown_report": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-cli-source-20261019/standards/source-review.md",
+    "bytes": 2428,
+    "sha256": "994e5e6001cbb81658b85d2bdfb1a1a94f80dcd18b0a72fda761145aad373a82"
+  }
+}
