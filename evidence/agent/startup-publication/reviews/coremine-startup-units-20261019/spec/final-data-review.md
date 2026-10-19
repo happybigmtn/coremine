@@ -1,0 +1,11 @@
+**CLEAR — bounded supplied-data API validation only.** Evidence `b8c113e03f936ee4f219f9cfbddeca0421a08a33` tests Source `52cf344a76536518d3245869ccba57e2f6a7d880` / implementation `85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9`. The prior correction Source clearance is reused; the original b79 adverse receipt remains unchanged.
+
+The actual OLD run executed the same final whole Python test file against old implementation 436: 11 methods, exit 1, two failures and 22 subtest errors (0.065s unit/0.267s child). Sixteen errors expose malformed modulus/root AttributeErrors. Direct list-of-pairs validation failed to reject; that subtest stopped before its file-load assertion. This is **not evidence that the old file-load branch ran or accepted the input**.
+
+Corrected Python passed all 11 methods without skips (0.079s unit/0.246s child), including direct/file rejection and valid object normalization. Strict configured TypeScript exited 0 (0.460s; `skipLibCheck` remains configured). Only `startup.test.ts` ran in Node: four tests passed without skips (454.905881ms runner/0.483s child). The controls exercise supplied domain/code/account/units binding, strict JSON, redaction and immutability, integer bounds, missing-value refusal, separate refundable deposits/rent, reserves and fee caps, and supplied private-directory metadata. Both token-program cases are data comparisons. Every accepted comparison remains `ready_to_mine:false`, `runtime_admission:pending`.
+
+Independently verified 58 raw members, four source images, eight prior review pins, all 2,150 old/2,153 corrected Git-image maps, matching before/after maps and 20 dependency pins. The preparation-only dependency-alias assertion failure remains preserved. The measured child sum is 1.456s; wrapper overhead and exact unused allocation are not established.
+
+No new finding. No runtime admission, observed funds/rent/permissions, worker cold-start/status/resume/stop, mining/proof/collection, shared supply, native/SVM, live or public qualification follows. Existing provider and specific task holds remain unchanged. No target execution or Source changes were performed by this review.
+
+Manifest: `b8b9fce895c51a3bd4ca701c67ea72d6261526b06d5ea023af8e455860829c6a`. Exact raw, source, dependency and prior-review pins accompany this receipt in JSON.

@@ -1,0 +1,13 @@
+# Standards: supplied startup-data validation DATA
+
+**CLEAR for bounded offline API units and configured TypeScript checking only.** Reviewed sealed evidence `b8c113e03f936ee4f219f9cfbddeca0421a08a33`, tested Source `52cf344a76536518d3245869ccba57e2f6a7d880`/implementation85e5. Existing affected Source clearance is reused; original b79 adverse reports remain intact.
+
+The actual OLD command uses the complete final11-method Python file with old436/b79 configuration selected by `PYTHONPATH`. Its exit1 is meaningful:16 `.removeprefix()` AttributeErrors,6 other non-object shape errors, direct list-of-pairs acceptance and a string-error-message mismatch yield2 failure/22 error subtests. The accepted-pairs assertion aborts before the subsequent file-load assertion; this run does **not** demonstrate old file-load acceptance. Traces identify the intended implementation, without import/runner failure.
+
+The same full test file then passes **11/11**, exit0 (0.079s unittest/0.246s child). It exercises both malformed-hex refusal boundaries, direct/file object-only rejection, canonical normalization/fingerprints, integer/domain/full64-round configuration bounds, supplied funds/fee/reserve/deposit distinctions, private-directory metadata, immutability and redacted pending/not-ready outcomes.
+
+Configured `tsc --noEmit` exits0 under the existing strict project configuration, with library checking skipped as configured. A separate startup-only Node command passes **4/4**, no skips (454.905881ms runner/0.483s child), including both token-program choices and supplied identity/units/rent/overflow/refusal controls. This is not a combined15-test command, transport test or Solana/native admission.
+
+Verified all58 archived/raw-original pairs, four Source images,2153 corrected/2150 old tracked-image maps against their exact Git commits, equal before/after maps in both stages,20 current dependency pins/four successful checks, and all8 review pins. Initial dependency-alias preparation failure remains preserved; canonical-path correction preceded execution. Old and remaining stages retain integrity_exit0. Measured child durations sum1.456s; wrapper overhead was not separately timed, so no exact unused budget or transfer is inferred from the30+120s outer envelopes.
+
+No new finding. Successful consistency always remains `ready_to_mine:false`/`runtime_admission:pending`. Actual deployment, signers, filesystem/funds observations, worker/open/tick, authentic work/proofs, recovery, shared supply, full ticket254/native/live/hosted/public qualification remain unaccepted. No reviewer execution or new Source vote; all original provider/continuous/live/native holds and Root-only Main/remote authority persist.

@@ -1,0 +1,140 @@
+{
+  "review_axis": "Original independent Spec/funds",
+  "source_verdict": "CHANGES_REQUIRED",
+  "data_verdict": "DATA_NOT_RUN",
+  "base": "d47389cf52e4e08125ff88471410efa550d7eab0",
+  "source": "b79b2b60b40314db417c18d9589784bd579dec58",
+  "evidence_commit": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "worktree": "/home/r/Projects/coremine-startup-source-20261019",
+  "scope": "Four-path supplied-data startup component only. Read-only source/Git/JSON/hash/AST inspection; no target code imported or executed.",
+  "packet_pins": {
+    "manifest.json": "136f767c6e78d065c51ccc7ffc243c796d2ab7b43b2a6047e2a3bfe926bfed1f",
+    "source-inspection.json": "2fa92dc0326e4f5a291ebf26ed4cf6b3f1295c5d0aa763a7faf32188e9f8f3c0",
+    "handoff.md": "8dc7dcceba63871e03fe1c5b42d8cac353064d2d1bd6b12df5c63e96bee337a2"
+  },
+  "source_paths": {
+    "coremine/configuration.py": {
+      "bytes": 11643,
+      "sha256": "6e7fe91d7a31b428c267badef58e2d11a7c29dde9ed5ba8660337aa289e6239a"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60079,
+      "sha256": "be7d84fd5148d714a8de6e4620df671ca744715621cc1558f38db9464ce792c6"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 8965,
+      "sha256": "dfd1f500febcd0d725e34e3a0f65e35d78601b28847273bf1393aad53e7ea94b"
+    },
+    "solana/tests/startup.test.ts": {
+      "bytes": 4725,
+      "sha256": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+    }
+  },
+  "unchanged_pins": {
+    "perp_miner/keep_mining.py": "b05123cee37d2f7696b45ef42060949ec29b7650ca0f7d43ad7abbdbf5b2ddea",
+    "perp_miner/mine_epoch.py": "8eb474e85dd3ae0d02e2a648406038e51467002582e5941e273fb99feac1e017",
+    "solana/client/transactions.ts": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+    "solana/client/checkpoint.ts": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+    "contracts/perp/src/core/CoreMine.sol": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+  },
+  "independent_binding_checks": {
+    "manifest_records": 11,
+    "source_disk_matches_source_and_evidence_git": true,
+    "unchanged_files_match_base_source_evidence_git": true,
+    "original_configuration_functions_except_load_ast_exact": true,
+    "original_load_validation_body_ast_exact": true,
+    "old_test_classes_ast_exact": true,
+    "old_native_client_bytes_exact_after_removing_new_import_and_function": true,
+    "clean_tracked_worktree": true
+  },
+  "findings": [
+    {
+      "id": "SPEC-COREMINE-STARTUP-001",
+      "priority": "P2",
+      "classification": "STATIC_SOURCE_FINDING_NOT_EXECUTED",
+      "path": "coremine/configuration.py",
+      "lines": [
+        59,
+        62,
+        111,
+        116,
+        159
+      ],
+      "title": "Malformed modulus/root values escape the redacted startup refusal",
+      "basis": "The supplied-data API promises deterministic redacted refusal codes and always pending/not-ready results. Ticket254:39 requires safe startup validation; owner42:175 preserves that requirement.",
+      "observation": "Exact-key validation admits non-string modulus and airdrop_root values. validate_configuration calls .removeprefix on each. JSON null, list, object, number or boolean therefore raises AttributeError, which the startup wrapper does not catch.",
+      "impact": "Malformed public manifest data can escape as an exception instead of the specified invalid_manifest/pending/not-ready result. This is not an observed runtime failure.",
+      "required_closure": "Validate modulus and airdrop_root string types before string operations, or otherwise narrowly normalize these malformed data types to invalid_manifest without broadly masking unrelated programmer errors.",
+      "required_controls": [
+        "Each field independently null/list/object/integer/boolean returns only the deterministic redacted invalid_manifest result, ready_to_mine false and runtime_admission pending, with input unchanged.",
+        "Keep valid canonical hex, invalid hex/length, odd full-width modulus and 32-byte root checks."
+      ]
+    },
+    {
+      "id": "SPEC-COREMINE-STARTUP-002",
+      "priority": "P2",
+      "classification": "STATIC_SOURCE_FINDING_NOT_EXECUTED",
+      "path": "coremine/configuration.py",
+      "lines": [
+        27,
+        28,
+        31,
+        33
+      ],
+      "title": "Extracted validation widens existing file admission to JSON lists of pairs",
+      "basis": "The scoped handoff explicitly requires the existing deployment configuration format/domain to remain unchanged and describes unchanged parsed mapping semantics.",
+      "observation": "Old load directly indexed the parsed JSON object by string. New load delegates to validate_configuration, whose dict(configuration) first converts a list of valid key/value pairs into an admitted object. Thus a JSON array previously rejected by load can now pass existing configuration validation.",
+      "impact": "Existing load/generate/constructor-facing admission changes outside the pure startup schema. Identical validation-body AST does not establish equivalent input admission.",
+      "required_closure": "Require the intended object/mapping shape before copying; preserve legacy rejection of JSON arrays/list-of-pairs and preserve no-mutation validation of ordinary objects.",
+      "required_controls": [
+        "File-load and pure-validation controls reject top-level list-of-pairs and other non-object JSON shapes.",
+        "Ordinary valid object loading, fingerprints, native bounds and existing valid configuration behavior remain unchanged."
+      ]
+    }
+  ],
+  "unaffected_assessment": [
+    "Both functions use supplied facts only; returned envelopes always retain not-ready/pending and explicit live admission prerequisites, subject to finding001 preventing a return.",
+    "Canonical integer and native-unit bounds, fee caps, balance plus separate refundable deposits/rent and reserve, checked addition bounds, domain/account/code equality, explicit unsupported native program IDs and private-directory metadata constraints are represented in Source.",
+    "No new worker, network, filesystem observation, key loading, work, signing or sending is invoked by the new validators. Existing native-client behavior is byte-preserved apart from the new import/function.",
+    "Existing EVM full-width modulus, 64-round validation, lifetime emission arithmetic and fingerprint body remain unchanged; this does not close the input-shape widening."
+  ],
+  "proposed_controls": {
+    "python_new_methods": 4,
+    "typescript_new_tests": 4,
+    "execution": "UNRUN",
+    "typescript_compilation": "UNRUN",
+    "missing_controls": "Malformed modulus/root types and existing load list-of-pairs rejection are not covered by the submitted new controls."
+  },
+  "requirements": [
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md",
+      "lines": [
+        173,
+        175
+      ],
+      "meaning": "Agent entrypoint validates identity/RPC/signer/funds/fee caps and preserves complete native work, collection, cleanup and recovery; supplies no new execution authority."
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/tickets/perp/254-split-the-mining-kit-into-its-own-repository.md",
+      "lines": [
+        39,
+        41,
+        43,
+        45
+      ],
+      "meaning": "Safe startup validation and deterministic status are required; full durable worker and actual admission remain unfinished."
+    },
+    {
+      "path": "/home/r/Projects/coremine-startup-source-20261019/evidence/agent/startup-source/handoff.md",
+      "meaning": "Supplied-data outputs deterministic/redacted; existing configuration format/domain unchanged."
+    }
+  ],
+  "limits": [
+    "Source-only disposition, no runtime/compile/test evidence or cost/readiness/worker acceptance.",
+    "No authenticated RPC/deployment/loader/full immutable verification, signer possession/recipient consent, actual fees/funds/rent, filesystem ownership, feasible window or worker lifecycle is established by supplied equality.",
+    "Shared supply, native EVM/Solana full acceptance, continuous/live RPC work and public operations remain separate.",
+    "Original provider/refusal/usage and 123/238/SERVER/211/Core/native/public holds remain; no retry, replacement or runtime grant.",
+    "Changed configuration.py prevents blanket unchanged-input reuse of prior matched-cost fixtures; any later composition must bind actual inputs."
+  ],
+  "next_action": "Original author may make a bounded isolated correction for these two findings under Root direction, preserving this adverse source/evidence and then obtaining affected review. No run is authorized by this receipt."
+}

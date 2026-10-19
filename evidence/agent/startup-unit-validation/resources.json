@@ -1,0 +1,50 @@
+{
+  "tested_source": "52cf344a76536518d3245869ccba57e2f6a7d880",
+  "implementation": "85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9",
+  "old_source": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "prospective_outer_allocation_seconds": 150,
+  "old_outer_limit": 30,
+  "remaining_outer_limit": 120,
+  "actual_child_seconds": {
+    "old_python": 0.267,
+    "corrected_python": 0.246,
+    "configured_strict_ts": 0.46,
+    "startup_node": 0.483
+  },
+  "measured_child_seconds_sum": 1.456,
+  "whole_wrapper_time": "Not separately measured; Source/dependency/capture overhead occurs inside actual30+120outer limits. No invented exact unused budget; no budget transfer.",
+  "original_old_result": {
+    "terminal": 1,
+    "methods": 11,
+    "unit_seconds": 0.065,
+    "subtest_failures": 2,
+    "subtest_errors": 22,
+    "hex_AttributeErrors": 16,
+    "limit": "Direct array-of-pairs acceptance observed before old file/load branch; file-load acceptance not claimed"
+  },
+  "corrected_python": {
+    "terminal": 0,
+    "methods": 11,
+    "unit_seconds": 0.079
+  },
+  "configured_typescript": {
+    "terminal": 0,
+    "scope": "Strict configured types only, no emitted files or target execution"
+  },
+  "node": {
+    "terminal": 0,
+    "tests": 4,
+    "failures": 0,
+    "skips": 0,
+    "runner_duration_ms": 454.905881,
+    "scope": "Only startup.test.ts pure supplied-data API units"
+  },
+  "integrity": {
+    "old": 0,
+    "remaining": 0,
+    "source_before_after_equal": true,
+    "dependency_checks_all_passed": true
+  },
+  "target_chain_worker_or_public_calls": "None in this phase; no NativeMiningClient.open/tick, miner, SDK transport, signer, native C, SBF, SVM, Forge or Anvil operation",
+  "operating_readiness": "always false; runtime admission pending; no full worker qualification"
+}

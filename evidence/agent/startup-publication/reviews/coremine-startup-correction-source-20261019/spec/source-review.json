@@ -1,0 +1,110 @@
+{
+  "review_axis": "Original independent Spec/funds; affected startup boundary correction only",
+  "base": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "original_source": "b79b2b60b40314db417c18d9589784bd579dec58",
+  "source": "85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9",
+  "production_commit": "e879494",
+  "evidence_commit": "52cf344a76536518d3245869ccba57e2f6a7d880",
+  "source_verdict": "CLEAR_AFFECTED_STARTUP_BOUNDARIES",
+  "data_verdict": "DATA_NOT_RUN",
+  "runtime_plan_verdict": "NOT_REVIEWED_OR_GRANTED",
+  "findings": [],
+  "prior_adverse_review_preserved": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/spec/source-review.json",
+    "bytes": 8725,
+    "sha256": "a1dbf8b836a7f8c771f943e8b7e2d9b7d8f227f0ab6b43af4791604ba27741ec"
+  },
+  "reuse": "All unaffected b79 Source assessment retained by exact identity; no original adverse receipt rewritten.",
+  "source_paths": {
+    "coremine/configuration.py": {
+      "bytes": 11774,
+      "sha256": "3e480c86717e86545317dbb97ebbcdf8ad61c4d1f9c15725402648cb5670072f"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60101,
+      "sha256": "5af18ab201a0c8762b6f4d08526c94bcedb7f75790541f517ca835eb724bcb7a"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 10621,
+      "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+    }
+  },
+  "unchanged_test_source": {
+    "solana/tests/startup.test.ts": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+  },
+  "packet_pins": {
+    "manifest.json": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/manifest.json",
+      "bytes": 1190,
+      "sha256": "b0d5e48cb29220af80c37068c1d00d3a711f791cf76549959cc79ae4bfa1b76c"
+    },
+    "handoff.md": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/handoff.md",
+      "bytes": 2505,
+      "sha256": "901a61af639258347811e0a1f00ad9973ca06de55387de0c545c7e550192b47d"
+    },
+    "source-inspection.json": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/source-inspection.json",
+      "bytes": 441,
+      "sha256": "ef23ea9408930e8a4579f9255bda11eb376f38c74f187d66ea2a59d7a4496c4a"
+    }
+  },
+  "closures": [
+    {
+      "id": "SPEC-COREMINE-STARTUP-001",
+      "status": "CLOSED_IN_SOURCE_ONLY",
+      "repair": "The existing configuration-text guard now requires actual nonempty strings for modulus and airdrop_root before validate_configuration invokes either removeprefix. Wrong JSON scalar/container types cannot reach those methods. Invalid hex and lengths retain the existing ValueError refusal route. No broad AttributeError swallowing.",
+      "proposed_control": "Both fields crossed with null, bool, integer, float, array, object, list-of-pairs, empty/malformed hex. Existing check helper asserts invalid_manifest, false readiness, pending admission, no input mutation and no hexadecimal identity echo.",
+      "control_execution": "UNRUN"
+    },
+    {
+      "id": "SPEC-COREMINE-STARTUP-002",
+      "status": "CLOSED_IN_SOURCE_ONLY",
+      "repair": "validate_configuration requires exact dict before dict-copy. Existing JSON-file load therefore rejects arrays of pairs, arrays and scalars/null instead of converting them to an accepted configuration. Valid object copy and original normalization/math remain.",
+      "proposed_control": "Direct validation and actual temporary file load reject list-of-pairs, empty array, null, bool, integer, float and string with explicit ValueError. Valid object file loading, canonical idempotence and fingerprint use are specified.",
+      "control_execution": "UNRUN"
+    }
+  ],
+  "independent_preservation_checks": {
+    "six_manifest_records_size_hash_and_git_verified": true,
+    "source_postimages_match_85e_and_evidence_git": true,
+    "tracked_worktree_clean": true,
+    "old_load_wrapper_ast_exact": true,
+    "legacy_configuration_math_body_ast_exact": true,
+    "other_original_configuration_functions_ast_exact": true,
+    "old_python_methods_ast_exact": 13,
+    "native_client_only_empty_array_type_declaration_changed": true,
+    "five_original_worker_transaction_checkpoint_core_dependencies_byte_exact": true,
+    "typescript_startup_test_source_byte_exact": true,
+    "product_import_or_execution_by_reviewer": false
+  },
+  "unrun_control_inventory": {
+    "added_python_methods": 2,
+    "python_startup_methods_now": 6,
+    "typescript_startup_tests_unchanged": 4,
+    "all_new_startup_tests": "UNRUN",
+    "typescript_compile": "UNRUN",
+    "no_red_green_claim": true
+  },
+  "requirements": [
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md:175",
+      "meaning": "Safe startup validation for the user-paid native mining worker; full work, conservation, recovery and existing scope boundaries preserved."
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/tickets/perp/254-split-the-mining-kit-into-its-own-repository.md:39",
+      "quote": "safe deployment/RPC/signer/funds/fee-cap validation before work or transaction submission"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/tickets/perp/254-split-the-mining-kit-into-its-own-repository.md:41",
+      "meaning": "Deterministic status without exposing private authority."
+    }
+  ],
+  "limits": [
+    "Supplied-data comparison only: never runtime admission, actual observation or attestation. Outputs remain ready_to_mine false/runtime_admission pending.",
+    "No test, TypeScript compile, RPC, filesystem-observation, key, signer, work, funds, transaction or worker action is accepted or authorized.",
+    "Full agent entrypoint, authenticated deployment/complete immutable observation, live funds/fee/rent/private-directory checks, epoch/window feasibility, status/resume/stop and recovery remain unfinished.",
+    "Native independent EVM/Solana and shared-supply requirements, full-security workload, original failures/provider/continuous/live/public holds remain unchanged.",
+    "An author offline unit plan, later Root local phase, Main integration and public operations require their own applicable eligibility; this Source-only review grants none."
+  ]
+}

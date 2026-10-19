@@ -1,0 +1,147 @@
+{
+  "reviewer": "original Standards",
+  "base": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "prior_source": "b79b2b60b40314db417c18d9589784bd579dec58",
+  "head": "85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9",
+  "production_edit": "e879494d06e8ceec36c0738a0d19cb83796b3b75",
+  "evidence_head": "52cf344a76536518d3245869ccba57e2f6a7d880",
+  "worktree": "/home/r/Projects/coremine-startup-correction-source-20261019",
+  "source_verdict": "CLEAR_AFFECTED_STARTUP_BOUNDARIES_ONLY",
+  "data_verdict": "NOT_RUN",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "STD-STARTUP-DATA-001",
+      "prior_priority": "P2",
+      "path": "coremine/configuration.py",
+      "line": 114,
+      "disposition": "CLOSED_IN_SOURCE",
+      "reason": "Modulus and airdrop_root are included in exact nonempty-string checks before legacy delegation; nonstring JSON types cannot raise the formerly uncaught AttributeError there. Malformed string bytes/length refuse through existing ValueError boundary.",
+      "control_definition": "Two fields x None/True/False/0/1.5/[]/{}/nested pairs/empty/0x/not-hex, existing check helper asserts redacted invalid_manifest/notready/pending and unchanged inputs. UNRUN."
+    },
+    {
+      "id": "STD-STARTUP-DATA-003",
+      "prior_priority": "P2",
+      "path": "coremine/configuration.py",
+      "line": 33,
+      "disposition": "CLOSED_IN_SOURCE",
+      "reason": "Exact dict type guard before dict(configuration) prevents conversion of a top-level JSON list-of-pairs. load still delegates parsed JSON through this guard; accepted object behavior keeps the extracted normalization math.",
+      "control_definition": "Direct validator and temporary JSON file load reject full pairs, empty array, null, booleans, int, float and string with ValueError; valid object canonical normalization/fingerprints/load source assertions retained. UNRUN."
+    },
+    {
+      "id": "STD-STARTUP-DATA-002",
+      "prior_priority": "P3",
+      "path": "solana/client/native-client.ts",
+      "line": 146,
+      "disposition": "CLOSED_IN_SOURCE",
+      "reason": "Replaces [] as string[] with const refusals: Array<string> = []; follows documented TYPESCRIPT.md style, no asserted compilation or runtime result."
+    }
+  ],
+  "prior_reviews_preserved": {
+    "source-review.md": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/standards/source-review.md",
+      "bytes": 2945,
+      "sha256": "b1fd89bb4f9495a270692b423ae455a41c3f59443b228bcecfe1522f7585cdc3"
+    },
+    "source-review.json": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/standards/source-review.json",
+      "bytes": 10888,
+      "sha256": "a3352d64d9c82ad615397d15910890129572cc45c6a7e3c2aeefbc9321c791ed"
+    },
+    "version01/source-review.md": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/standards/version01/source-review.md",
+      "bytes": 2694,
+      "sha256": "f2b9b8060b3641637bed32f625174a0d28b2359b3fa8023a7adbf54b21427999"
+    },
+    "version01/source-review.json": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/standards/version01/source-review.json",
+      "bytes": 8616,
+      "sha256": "33f9f82870260e5b43cc603fc66a9c4580b8372ca7c961071e77b47d31ab9a2a"
+    }
+  },
+  "packet": {
+    "manifest.json": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/manifest.json",
+      "bytes": 1190,
+      "sha256": "b0d5e48cb29220af80c37068c1d00d3a711f791cf76549959cc79ae4bfa1b76c"
+    },
+    "handoff.md": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/handoff.md",
+      "bytes": 2505,
+      "sha256": "901a61af639258347811e0a1f00ad9973ca06de55387de0c545c7e550192b47d"
+    },
+    "source-inspection.json": {
+      "path": "/home/r/Projects/coremine-startup-correction-source-20261019/evidence/agent/startup-boundary-correction/source-inspection.json",
+      "bytes": 441,
+      "sha256": "ef23ea9408930e8a4579f9255bda11eb376f38c74f187d66ea2a59d7a4496c4a"
+    }
+  },
+  "source_images": {
+    "coremine/configuration.py": {
+      "bytes": 11774,
+      "sha256": "3e480c86717e86545317dbb97ebbcdf8ad61c4d1f9c15725402648cb5670072f"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60101,
+      "sha256": "5af18ab201a0c8762b6f4d08526c94bcedb7f75790541f517ca835eb724bcb7a"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 10621,
+      "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+    }
+  },
+  "verification": {
+    "changed_source_sizes_hashes_and_git_verified": 3,
+    "declared_artifact_sizes_hashes_verified": 2,
+    "unchanged_startup_ts_test": {
+      "solana/tests/startup.test.ts": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+    },
+    "actual_clean_head": "52cf344a76536518d3245869ccba57e2f6a7d880",
+    "unchanged_python_function_asts": [
+      "exact_uint",
+      "load",
+      "fingerprints",
+      "generate",
+      "main",
+      "constructor_arguments"
+    ],
+    "old_configuration_body_after_added_guard_ast_exact": true,
+    "all_prior_python_methods_ast_exact": 13,
+    "added_python_tests": 2,
+    "ts_delta_only_local_Array_string_style": true,
+    "old_worker_transport_proof_recovery_sources_unchanged": true,
+    "qualification": "Body AST preservation alone did not establish object-format compatibility; the explicit pre-copy type guard closes the named input-domain defect."
+  },
+  "proposed_controls": {
+    "state": "SOURCE_DEFINITIONS_ONLY_ALL_UNRUN",
+    "new_python_methods": [
+      "test_each_hex_field_json_shape_is_redacted_before_legacy_validation",
+      "test_configuration_objects_preserve_canonical_values_and_file_shapes_reject"
+    ],
+    "old_startup_python_test_methods_unchanged": 4,
+    "old_configuration_python_test_methods_unchanged": 5,
+    "typescript_test_definitions_unchanged": 4,
+    "preseal_test_only_commit": "85e5e1d normalizes configuration before existing fingerprints use; no executed failure or RED/GREEN asserted.",
+    "return_invariants": "Always notready/pending; redacted fixed refusal codes; original input immutability assertions preserved."
+  },
+  "standards": {
+    "sources": [
+      "canonical AGENTS/current PRRP goal/acceleration and existing owner42/ticket254 context",
+      "original code-review Standards scope and12 Fowler heuristic baseline",
+      "/home/r/.agents/skills/solana/SKILL.md and TYPESCRIPT.md"
+    ],
+    "documented_findings_closed": "Array<T> style and both named public-boundary correctness findings.",
+    "heuristics": "Judgment calls only, repo/explicit Source-only scope override; no material advisory."
+  },
+  "limits": [
+    "SOURCE-only affected review, no new tests/module imports/compiler/RPC/native/worker/runtime/keys/signing/funds/network/deployment/public execution.",
+    "No executed RED/GREEN, test pass, TS compile or startup runtime admission claim.",
+    "Unchanged b79 checks reused by identity; original b79 adverse and version01 stay preserved, not retroactively cleared.",
+    "Supplied balance/rent/fee/private-directory/code facts remain supplied consistency only; ready_to_mine false and runtime_admission pending.",
+    "Full decentralized worker/authentic work/later epochs/recovery/live/shared supply/fullnative/full254/public qualification unchanged and unfinished.",
+    "Any later finite local validation awaits both independent Source axes and separately eligible Root plan; this review grants none.",
+    "All original provider/cyber/continuous/live/externalRPC/native0/123/238/SERVER/211/Core/public boundaries retained; Root sole Main/remote."
+  ],
+  "operations": "Read-only local Git/source/JSON/hash/stdlib AST inspection and independent review artifacts only.",
+  "markdown_sha256": "e27dcc172e964e7006156b7d1129da76b54420f355625371f5ca312d3e35c4dd"
+}

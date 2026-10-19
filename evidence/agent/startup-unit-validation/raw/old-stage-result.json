@@ -1,0 +1,84 @@
+{
+  "actual_exec_session": 36205,
+  "terminal_exit": 1,
+  "child_seconds": 0.267,
+  "unittest_report": "Ran11 tests in0.065s; failures2/errors22 (subtest outcomes)",
+  "meaningful_trace_observations": {
+    "actual_hex_boundary_errors": true,
+    "actual_pairs_direct_validator_acceptance_failure": true,
+    "no_import_or_runner_errors": true
+  },
+  "counts": {
+    "hex_AttributeErrors": 16,
+    "shape_errors": 6,
+    "assertion_failures": 2
+  },
+  "format_limit": "Array-of-pairs failure occurs at direct validate_configuration(invalid) before its subsequent file/load assertion; no actual old file-load acceptance claimed. Fixed final test iterates list(original.items()) first. Second FAIL is old string rejection message mismatch.",
+  "integrity_exit": 0,
+  "source_comparisons_equal": true,
+  "files": {
+    "old-b79-red.command": {
+      "bytes": 245,
+      "sha256": "b1c0fb926a56cc90ab57b6eba6fe4cd76469b297a2718d2ff91bbf3f4114c378"
+    },
+    "old-b79-red.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-b79-red.stderr": {
+      "bytes": 36748,
+      "sha256": "827854ff53b40dd7d04658e17fd94d85110ce18239d0fe6b11a6716a16e8990e"
+    },
+    "old-b79-red.meta": {
+      "bytes": 29,
+      "sha256": "baa7a856628e183a07e5a570cc4490f5cff37d54d3229934f59ec0b6b2244202"
+    },
+    "old-phase.exit": {
+      "bytes": 39,
+      "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+    },
+    "old-unit-before.sha256": {
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "old-unit-after.sha256": {
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "old-old-before.sha256": {
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "old-old-after.sha256": {
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "old-dependencies-before.check": {
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "old-dependencies-after.check": {
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "old-unit-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-old-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "not_run": [
+    "GREEN",
+    "configured TS check",
+    "Node test",
+    "native",
+    "SDK RPC/transport",
+    "open/tick",
+    "signing",
+    "public actions"
+  ],
+  "disposition": "STOP after OLD; Root must inspect actual retained trace and separately release remaining120s. Child time is measured; whole-wrapper Source/check overhead was not separately timed."
+}

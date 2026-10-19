@@ -1,0 +1,431 @@
+{
+  "review_axis": "Original independent Spec/funds; final retained DATA only",
+  "data_verdict": "CLEAR_BOUNDED_SUPPLIED_STARTUP_DATA_UNITS",
+  "source_verdict": "UNCHANGED_CORRECTION_CLEARANCE_REUSED_NO_NEW_SOURCE_VOTE",
+  "evidence_commit": "b8c113e03f936ee4f219f9cfbddeca0421a08a33",
+  "tested_source": "52cf344a76536518d3245869ccba57e2f6a7d880",
+  "implementation": "85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9",
+  "old_source": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "findings": [],
+  "prior_source_review": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-correction-source-20261019/spec/source-review.json",
+    "bytes": 6356,
+    "sha256": "f825fc5c867bfb754c4da8f9491a8ceaff4abcf57b3722fa5559436729d730c7"
+  },
+  "prior_adverse_review": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-startup-source-20261019/spec/source-review.json",
+    "bytes": 8725,
+    "sha256": "a1dbf8b836a7f8c771f943e8b7e2d9b7d8f227f0ab6b43af4791604ba27741ec"
+  },
+  "packet_pins": {
+    "manifest.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/manifest.json",
+      "bytes": 22268,
+      "sha256": "b8b9fce895c51a3bd4ca701c67ea72d6261526b06d5ea023af8e455860829c6a"
+    },
+    "resources.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/resources.json",
+      "bytes": 1786,
+      "sha256": "cf897b64a7594693450ac4f4cfe55464ede25b7f60de6cfeaf9002c9cce3ed5a"
+    },
+    "outcome.md": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/outcome.md",
+      "bytes": 2944,
+      "sha256": "4bb0019b84991f1c6f18d966a880a8d556f68a0c45a3bf166acd47fce3721be6"
+    }
+  },
+  "source_paths": {
+    "coremine/configuration.py": {
+      "bytes": 11774,
+      "sha256": "3e480c86717e86545317dbb97ebbcdf8ad61c4d1f9c15725402648cb5670072f"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60101,
+      "sha256": "5af18ab201a0c8762b6f4d08526c94bcedb7f75790541f517ca835eb724bcb7a"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 10621,
+      "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+    },
+    "solana/tests/startup.test.ts": {
+      "bytes": 4725,
+      "sha256": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+    }
+  },
+  "actual_results": {
+    "old_python": {
+      "exit": 1,
+      "methods": 11,
+      "failures": 2,
+      "subtest_errors": 22,
+      "unit_seconds": 0.065,
+      "child_seconds": 0.267,
+      "malformed_hex_attribute_errors": 16,
+      "other_nonobject_errors": 6,
+      "qualification": "Direct list-of-pairs assertion fails before file-load assertion; no old file-load execution or acceptance claim. Other failure is old string refusal-message mismatch. Same final whole test file selected from corrected checkout, not the older checkout test file."
+    },
+    "corrected_python": {
+      "exit": 0,
+      "methods": 11,
+      "skips": 0,
+      "unit_seconds": 0.079,
+      "child_seconds": 0.246,
+      "scope": "Five original configuration methods plus six supplied-data methods; actual direct and file shape rejection, valid canonical object loading."
+    },
+    "configured_typescript": {
+      "exit": 0,
+      "child_seconds": 0.46,
+      "strict": true,
+      "noEmit": true,
+      "skipLibCheck": true,
+      "scope": "Configured client/tests/generated Anchor typecheck; not execution of their test suites."
+    },
+    "startup_node_only": {
+      "exit": 0,
+      "tests": 4,
+      "failures": 0,
+      "skips": 0,
+      "runner_milliseconds": 454.905881,
+      "child_seconds": 0.483,
+      "scope": "Only startup.test.ts; supplied facts, including both token-program identifiers."
+    },
+    "phase_integrity": {
+      "old": 0,
+      "remaining": 0
+    },
+    "measured_child_seconds_sum": 1.456,
+    "outer_limits_seconds": [
+      30,
+      120
+    ],
+    "whole_wrapper_seconds": null,
+    "exact_unused_allocation": null
+  },
+  "independent_checks": {
+    "manifest_raw_members_hash_size_git_verified": 58,
+    "resources_and_outcome_hash_size_git_verified": true,
+    "source_images_hash_size_implementation_tested_git_verified": 4,
+    "prior_review_pins_verified": 8,
+    "old_git_images_and_all_prepared_before_after_maps_verified": 2150,
+    "corrected_git_images_and_all_prepared_before_after_maps_verified": 2153,
+    "current_dependency_hashes_and_four_before_after_check_sets_verified": 20,
+    "worktree_tracked_clean": true,
+    "evidence_commit_additions_only": true,
+    "same_final_whole_python_test_sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f",
+    "old_implementation_configuration_sha256": "6e7fe91d7a31b428c267badef58e2d11a7c29dde9ed5ba8660337aa289e6239a",
+    "reviewer_target_execution": false
+  },
+  "controlled_acceptance": {
+    "SPEC-COREMINE-STARTUP-001": "Corrected malformed modulus/root JSON and malformed hex refuse through redacted result; OLD sixteen AttributeErrors retained. Bounded component DATA supports the earlier Source closure.",
+    "SPEC-COREMINE-STARTUP-002": "Corrected direct and actual file-load non-object shapes refuse; valid canonical object, normalization and fingerprint checks pass. OLD direct array-of-pairs acceptance observed; OLD file-load branch unexecuted for that subtest."
+  },
+  "financial_and_authority_scope": [
+    "Integer-valued supplied balances, refundable deposits/rent, reserve and fee caps stay separate; missing values, lossy/noncanonical inputs, overflow and insufficient supplied balance refuse.",
+    "Domain, code-hash, account and unit mismatches refuse. These are supplied facts, not independent observations or onchain attestation.",
+    "Matching facts, both token-program cases and private-directory metadata never grant readiness; pending checks remain.",
+    "No NativeMiningClient.open/tick, SDK transport, worker, native C, chain/SVM/SBF, RPC, key/signing/funds or public operation is evidenced by this phase."
+  ],
+  "preserved_failures": {
+    "old_source_result": "11 methods, two failures/22 subtest errors; not rewritten",
+    "preparation": "Canonical dependency-alias mismatch asserted before unit/typecheck invocation; wrapper/preparation correction and original failure retained."
+  },
+  "raw_pins": {
+    "configured-strict-ts.command": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/configured-strict-ts.command",
+      "bytes": 238,
+      "sha256": "5c1abefa124e3746a06b7099a22f44016f818bc7e614aecdeafd1b7f45c7e89d"
+    },
+    "configured-strict-ts.meta": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/configured-strict-ts.meta",
+      "bytes": 29,
+      "sha256": "f5fe8d512faa6470cd9e07637094f7305c5a80e8aa2d0fdbc946061507056a43"
+    },
+    "configured-strict-ts.stderr": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/configured-strict-ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configured-strict-ts.stdout": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/configured-strict-ts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrected-85-green.command": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/corrected-85-green.command",
+      "bytes": 244,
+      "sha256": "c5de65ee2a8ac636b341f9345656d81701726bbfbf1c5c67378577c89754f027"
+    },
+    "corrected-85-green.meta": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/corrected-85-green.meta",
+      "bytes": 29,
+      "sha256": "1a71d73c7e39d8c2d56d876425c29d8a7557f4acc43509a5b02d97aa41964aee"
+    },
+    "corrected-85-green.stderr": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/corrected-85-green.stderr",
+      "bytes": 2283,
+      "sha256": "38ef3c39676d6daf8dac9d95e0f7953ec21b76ca7e1bc783842cd18ec2ce5097"
+    },
+    "corrected-85-green.stdout": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/corrected-85-green.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "corrected_85-source-preparation.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/corrected_85-source-preparation.json",
+      "bytes": 280263,
+      "sha256": "569f441bb0240ec158b1c0462bf93ceef43289476a4e242ff327fb584ff58de1"
+    },
+    "dependencies.expected.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/dependencies.expected.sha256",
+      "bytes": 3137,
+      "sha256": "1df5caad99ed137201ee13eee9458cbca93e20505f614f15b3ab3c088ab56dbf"
+    },
+    "old-b79-red.command": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-b79-red.command",
+      "bytes": 245,
+      "sha256": "b1c0fb926a56cc90ab57b6eba6fe4cd76469b297a2718d2ff91bbf3f4114c378"
+    },
+    "old-b79-red.meta": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-b79-red.meta",
+      "bytes": 29,
+      "sha256": "baa7a856628e183a07e5a570cc4490f5cff37d54d3229934f59ec0b6b2244202"
+    },
+    "old-b79-red.stderr": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-b79-red.stderr",
+      "bytes": 36748,
+      "sha256": "827854ff53b40dd7d04658e17fd94d85110ce18239d0fe6b11a6716a16e8990e"
+    },
+    "old-b79-red.stdout": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-b79-red.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-dependencies-after.check": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-dependencies-after.check",
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "old-dependencies-before.check": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-dependencies-before.check",
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "old-old-after.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-old-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-old-after.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-old-after.sha256",
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "old-old-before.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-old-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-old-before.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-old-before.sha256",
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "old-old-comparison.txt": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-old-comparison.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-phase.exit": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-phase.exit",
+      "bytes": 39,
+      "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+    },
+    "old-prepared.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-prepared.sha256",
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "old-stage-result.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-stage-result.json",
+      "bytes": 3025,
+      "sha256": "577e2fcff8f26392074e2763f42026f0aa735eaf3a3d32f6b9a8d6a7d8aaaa43"
+    },
+    "old-unit-after.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-unit-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-unit-after.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-unit-after.sha256",
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "old-unit-before.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-unit-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old-unit-before.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-unit-before.sha256",
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "old-unit-comparison.txt": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old-unit-comparison.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_b79-source-preparation.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/old_b79-source-preparation.json",
+      "bytes": 279867,
+      "sha256": "9410353eaf204bcc587336541fbd915cbe2aaf7752f19311320d45ef4aa2aeef"
+    },
+    "plan.txt": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/plan.txt",
+      "bytes": 3062,
+      "sha256": "8a888d3c4d36f60e112a5652eb81ce231f1a4d377faf662dc81f8cd7bf81a534"
+    },
+    "plan.txt.before-correction": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/plan.txt.before-correction",
+      "bytes": 3303,
+      "sha256": "d37bbab28e71adc113051c13f75a496b1d92e9a8c1c03fe68f6e99e0fa4033ea"
+    },
+    "preparation-correction.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/preparation-correction.json",
+      "bytes": 1963,
+      "sha256": "bf1b275630155d0321feff4dacffd0e99433ac0ad3c2326782106e323b0ecefd"
+    },
+    "preparation-initial-failure.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/preparation-initial-failure.json",
+      "bytes": 508,
+      "sha256": "2a271eb972e6499842ce67994974e07003847460b3eb74e7f6b2d6cbef633f0a"
+    },
+    "preparation.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/preparation.json",
+      "bytes": 8309,
+      "sha256": "6523d9becf4daa47d5e81feae64398204df7da0228b25117e173d0e3a66cdc0d"
+    },
+    "remaining-dependencies-after.check": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-dependencies-after.check",
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "remaining-dependencies-before.check": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-dependencies-before.check",
+      "bytes": 1897,
+      "sha256": "a7ba212f13a7ed92db8d541bb2eeef9cad2438c5fcddba9ec183e1e5f924c767"
+    },
+    "remaining-old-after.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-old-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remaining-old-after.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-old-after.sha256",
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "remaining-old-before.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-old-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remaining-old-before.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-old-before.sha256",
+      "bytes": 264814,
+      "sha256": "9f592b55cc3a2a19bf3e609cb2f943a9ecd521fe89d9c1bfd57ebb2be0ebf990"
+    },
+    "remaining-old-comparison.txt": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-old-comparison.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remaining-phase.exit": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "remaining-unit-after.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-unit-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remaining-unit-after.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-unit-after.sha256",
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "remaining-unit-before.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-unit-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "remaining-unit-before.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-unit-before.sha256",
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "remaining-unit-comparison.txt": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/remaining-unit-comparison.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "root-old-verification.json": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/root-old-verification.json",
+      "bytes": 641,
+      "sha256": "8c24ae032d1213147d96f20236fd6cbaec63a58a2d359dc9489078a7dd12317b"
+    },
+    "startup-node-only.command": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/startup-node-only.command",
+      "bytes": 110,
+      "sha256": "3821c31b680a237456a69251cbce2f9a978420d70f2624510d004dd78f5e2587"
+    },
+    "startup-node-only.meta": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/startup-node-only.meta",
+      "bytes": 29,
+      "sha256": "5d6384258e40c7b56bbc32e9e73e3d6f32e4a440082d682cd69dfecc1047261d"
+    },
+    "startup-node-only.stderr": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/startup-node-only.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "startup-node-only.stdout": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/startup-node-only.stdout",
+      "bytes": 498,
+      "sha256": "72c81d59c235041c16ba76dff0bd56b88b980d5f1cacca68c878bca0de541419"
+    },
+    "unit-prepared.sha256": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/unit-prepared.sha256",
+      "bytes": 265189,
+      "sha256": "6f045da0672c21b3ebeae012b37c38e0521099c10b60cbcaeed2b04dbf3790b4"
+    },
+    "validate.sh": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/validate.sh",
+      "bytes": 3786,
+      "sha256": "ac49ddb9bc52312d136f926ab0effe030ef98810014b9f697d6b388de76e4baa"
+    },
+    "validate.sh.before-correction": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/validate.sh.before-correction",
+      "bytes": 2967,
+      "sha256": "61ff2f712c39629aa7ab7bcce96904585ef61e53e649a2337a8d800204ed6b78"
+    },
+    "validate.sh.preparation-path-mismatch": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/validate.sh.preparation-path-mismatch",
+      "bytes": 3791,
+      "sha256": "7f687e1c0abfb4fbc9a86aa39197b03dc6bb7ae311e1ba449f4f82c76042710b"
+    },
+    "wrapper-correction.diff": {
+      "path": "/home/r/Projects/coremine-startup-units-20261019/evidence/agent/startup-unit-validation/raw/wrapper-correction.diff",
+      "bytes": 4647,
+      "sha256": "3996cfc3532cf6bab872cf376e08383d346f7ce2103db910ad686ce9166848cc"
+    }
+  },
+  "limits": [
+    "DATA-only; prior correction Source vote reused and original b79 adverse receipt preserved.",
+    "Typechecking has configured skipLibCheck and does not run other tests. Twenty selected dependency pins are not a complete environment closure.",
+    "No full worker entrypoint, cold-start, runtime admission, epoch progress, status/resume/stop/recovery, actual private-directory or funds attestation accepted.",
+    "No workload, mint/supply, independent native EVM/Solana, shared-supply, live/window/continuous/public or cost qualification.",
+    "All original provider, usage, cyber, native and specific 123/238/SERVER/211/Core task holds remain; no runtime, publication or provider exception is granted."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "reviewer": "original Standards",
+  "base": "d47389cf52e4e08125ff88471410efa550d7eab0",
+  "head": "b79b2b60b40314db417c18d9589784bd579dec58",
+  "evidence_head": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "source_verdict": "CHANGES_REQUIRED",
+  "data_verdict": "NOT_RUN",
+  "findings": [
+    {
+      "id": "STD-STARTUP-DATA-001",
+      "priority": "P2",
+      "path": "coremine/configuration.py",
+      "line": 116,
+      "related_lines": [
+        59,
+        62,
+        159
+      ],
+      "title": "Malformed modulus/airdrop-root values escape supplied-data refusal",
+      "classification": "Source correctness/strict input boundary; static, not executed",
+      "counterexample": "Otherwise well-shaped manifest with configuration.modulus=null, a number or array, or configuration.airdrop_root with those types. record() only checks keys, text guards omit these fields; inherited validator calls removeprefix on the nonstring; uncaught AttributeError leaves no structured pending/refused result.",
+      "required_correction": "Add explicit boundary type checks for both fields before delegating to unchanged validate_configuration; define both-field malformed-type controls asserting redacted invalid_manifest/notready/pending and no input mutation.",
+      "scope": "Pure validation only, no runtime execution authorization."
+    },
+    {
+      "id": "STD-STARTUP-DATA-002",
+      "priority": "P3",
+      "path": "solana/client/native-client.ts",
+      "line": 146,
+      "title": "Array type assertion contradicts applicable TypeScript style",
+      "classification": "documented style, nonblocking by itself, not heuristic/compiler defect",
+      "standard": "/home/r/.agents/skills/solana/TYPESCRIPT.md: Always use Array<item>, never item[].",
+      "hunk": "refusals: [] as string[]",
+      "correction": "Use Array<string> for the type assertion."
+    }
+  ],
+  "packet": {
+    "manifest_path": "/home/r/Projects/coremine-startup-source-20261019/evidence/agent/startup-source/manifest.json",
+    "manifest_sha256": "136f767c6e78d065c51ccc7ffc243c796d2ab7b43b2a6047e2a3bfe926bfed1f",
+    "source_paths": {
+      "coremine/configuration.py": {
+        "bytes": 11643,
+        "sha256": "6e7fe91d7a31b428c267badef58e2d11a7c29dde9ed5ba8660337aa289e6239a"
+      },
+      "solana/client/native-client.ts": {
+        "bytes": 60079,
+        "sha256": "be7d84fd5148d714a8de6e4620df671ca744715621cc1558f38db9464ce792c6"
+      },
+      "tests/test_coremine_configuration_units.py": {
+        "bytes": 8965,
+        "sha256": "dfd1f500febcd0d725e34e3a0f65e35d78601b28847273bf1393aad53e7ea94b"
+      },
+      "solana/tests/startup.test.ts": {
+        "bytes": 4725,
+        "sha256": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+      }
+    },
+    "unchanged": {
+      "perp_miner/keep_mining.py": "b05123cee37d2f7696b45ef42060949ec29b7650ca0f7d43ad7abbdbf5b2ddea",
+      "perp_miner/mine_epoch.py": "8eb474e85dd3ae0d02e2a648406038e51467002582e5941e273fb99feac1e017",
+      "solana/client/transactions.ts": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+      "solana/client/checkpoint.ts": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+      "contracts/perp/src/core/CoreMine.sol": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+    },
+    "artifacts": {
+      "evidence/agent/startup-source/source-inspection.json": {
+        "bytes": 554,
+        "sha256": "2fa92dc0326e4f5a291ebf26ed4cf6b3f1295c5d0aa763a7faf32188e9f8f3c0"
+      },
+      "evidence/agent/startup-source/handoff.md": {
+        "bytes": 4402,
+        "sha256": "8dc7dcceba63871e03fe1c5b42d8cac353064d2d1bd6b12df5c63e96bee337a2"
+      }
+    },
+    "all_declared_size_hashes_verified": true,
+    "source_images_git_exact": true,
+    "clean_frozen_source_at_review": true
+  },
+  "preservation": {
+    "python_old_functions_except_load_ast_exact": 5,
+    "original_load_validation_body_ast_exact_after_extraction": true,
+    "load": "delegates parsed file object to shallow-copy validate_configuration; existing supported file-validation body unchanged",
+    "old_python_test_classes_ast_exact": 1,
+    "native_client_old_bytes_exact_after_added_import_function_removal": true,
+    "no_old_worker_or_transport_source_changed": true
+  },
+  "assessment": {
+    "scope": "Supplied facts only, two independent native family-specific schemas; mode shared unsupported, no startup runtime admission, attestation or worker implemented.",
+    "return_privacy": "On structured return: only fixed version/family/status/refusal/pending labels, false readiness and pending runtime admission; no input addresses, paths, amounts, keys or thrown messages echoed. Fresh per-call result fields and copied normalization avoid mutation of legitimate JSON inputs.",
+    "evm": "Exact top-level/config/observation/financial/directory dictionaries; lowercase nonzero address spelling and32-byte code/genesis words, payer==signer, separate mine/token. Existing config and approval fingerprints bind supplied immutable parameters. uint256/signed64/work/round/18decimals/schedule/lifetime bounds reused. New boundary lacks modulus/root type guard as finding001.",
+    "solana": "Plain-object exact-key validation of unknown inputs; Kit address codec and current Mine/Gate constants, two native token programs, payer/signer identity, code hashes. Existing airdropMinorUnitsV3 supplies canonical u64 decimal strings/0..19 decimals; positive budget/work/windows, full64 rounds and signed64 window sum guarded. Unsupported program IDs explicitly refused.",
+    "funds": "Each family distinguishes balance, refundable deposits/rent, reserve, transaction fee and total lifecycle fee; transaction<=lifecycle and both positive/under caps; sums checked against uint256/u64 before balance comparison. Missing/invalid amounts refuse rather than default0.",
+    "metadata": "Only supplied boolean directory facts plus exact0700 mode, non-symlink/absolute/existing/owner match. No actual stat, RPC, code/loader admission, signer possession or funded fee observation; all remain pending.",
+    "heuristics": "Inherited12 Fowler heuristics treated as judgments subordinate to repo/skill rules; no additional material smell advisory."
+  },
+  "proposed_controls": {
+    "state": "ALL_NEW_TESTS_AND_TS_COMPILATION_UNRUN",
+    "defined_python_methods": 4,
+    "defined_typescript_tests": 4,
+    "defined_scope": [
+      "matching facts remain false/pending",
+      "domain/code/account/config field mismatch",
+      "both native Token programs",
+      "unknown/missing/secret/shared/units/integer/domain bounds",
+      "fee cap, deposits/rent/reserve/balance/overflow distinctions",
+      "private directory metadata, input immutability and output redaction"
+    ],
+    "missing_affected_controls": [
+      "configuration.modulus null/number/array",
+      "configuration.airdrop_root null/number/array"
+    ],
+    "no_red_green_or_runtime_claim": true
+  },
+  "standards_sources": [
+    "canonical /home/r/Projects/papertrade-sim/AGENTS.md and current PRRP goal/acceleration/domain",
+    "owner-brief statement42 and ticket254 current agent-entrypoint gap",
+    "/home/r/.codex/skills/code-review/SKILL.md original Standards axis and12 heuristics",
+    "/home/r/.agents/skills/solana/SKILL.md and TYPESCRIPT.md (Source rules applied; explicit no-execution scope overrides broader implementation/test workflow)"
+  ],
+  "limits": [
+    "No pure validator/test module import, TypeScript compiler, C/Anchor/native/Anvil/SVM/test/RPC/network/key/signing/funds/deployment/exploit execution performed.",
+    "No actual runtime deployment/program-loader/immutable parameter, signer-consent, balance/fee/rent, filesystem or work-window attestation supplied. Consistency must never become ready-to-mine admission.",
+    "No cold-start/seed/work/proof/collect/cleanup/later-epoch/status/resume/stop worker, decentralized-entrypoint/ticket254/shared-supply/native/full-suite/live/PRRP/public qualification.",
+    "Actual old matched-cost Source compatibility pins must be rebound if future composition changes configuration.py identity; extracted-body preservation is not whole-file identity.",
+    "Original continuous/live/externalRPC/cyber/provider/123/238/SERVER/211/Core/native0/public holds and all prior failures retained; reset supplies capacity only. Root sole Main/remote."
+  ],
+  "review_operations": "Read-only immutable local Git/Source/JSON/hash and stdlib AST inspection, independent review-artifact writes only.",
+  "markdown_sha256": "f2b9b8060b3641637bed32f625174a0d28b2359b3fa8023a7adbf54b21427999"
+}

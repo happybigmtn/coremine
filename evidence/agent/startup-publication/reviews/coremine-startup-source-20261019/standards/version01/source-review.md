@@ -1,0 +1,13 @@
+# Standards: supplied startup-data Source
+
+**CHANGES_REQUIRED; DATA NOT_RUN.** Reviewed four-path `d47389cf52e4e08125ff88471410efa550d7eab0` → `b79b2b60b40314db417c18d9589784bd579dec58`; evidence-only seal `4360c1f4985f3247941ec8b47066788b4171f96a`.
+
+**P2 — STD-STARTUP-DATA-001: malformed configuration escapes the refusal boundary.** `validate_startup_data` checks configuration keys/text/flags then delegates at `coremine/configuration.py:116`. A supplied JSON null/number/list in `modulus` or `airdrop_root` reaches inherited `.removeprefix()` calls at59/62 and raises `AttributeError`. The catch at159 excludes that error, so these malformed inputs escape rather than return deterministic `invalid_manifest`, not-ready/pending output. This is static call-chain evidence; no target reproduction occurred. Validate those input types at the new boundary while retaining the extracted legacy body, and define adversarial controls for both fields.
+
+**P3 — documented TypeScript style:** `native-client.ts:146` uses `[] as string[]`; the applicable Solana `TYPESCRIPT.md` requires `Array<T>`. Use `Array<string>`. This is a style finding, not a compiler/runtime defect or a Fowler heuristic.
+
+The remaining reduced boundary is coherent: strict field inventories, explicit independent-native/client-program support, canonical accounts/code hashes, existing integer/unit conversion, full64 rounds and signed64 bounds, positive transaction/lifecycle caps, balance≥refundable deposits/rent+reserve+lifecycle fees with overflow checks, and supplied0700/non-symlink/owner metadata. Returned successful/refused objects carry fixed codes and remain `ready_to_mine:false`/`runtime_admission:pending`; they do not echo input facts or thrown messages. No runtime observation, signer possession or filesystem admission is asserted.
+
+Verified manifest and four Git images plus five unchanged pins. Five other old Python functions and the extracted load-validation body are AST-exact; old test class is preserved. Removing the added pure TypeScript function/import restores all old client bytes exactly. All eight new test-method definitions and TS compilation are UNRUN; malformed modulus/root type controls are absent.
+
+Owner42/ticket254’s durable decentralized entrypoint, authentic work, lifecycle recovery, live admission, fees and private-state checks remain unfinished. Solana skill/TypeScript guidelines and canonical standards were applied within this read-only Source scope; broader skill execution guidance does not authorize excluded work. No execution, compiler, worker, RPC, keys, signing, deployment or public authority follows; original provider/continuous/live/native holds remain.

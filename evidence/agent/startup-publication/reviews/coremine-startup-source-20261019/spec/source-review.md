@@ -1,0 +1,12 @@
+Source **CHANGES_REQUIRED** for `b79b2b60b40314db417c18d9589784bd579dec58` against `d47389cf52e4e08125ff88471410efa550d7eab0`. Evidence commit: `4360c1f4985f3247941ec8b47066788b4171f96a`. **DATA_NOT_RUN**: all new tests and TypeScript compilation remain unrun.
+
+- **P2 SPEC-COREMINE-STARTUP-001 — malformed data escapes refusal.** `coremine/configuration.py:111–116` permits non-string `modulus`/`airdrop_root`; lines59/62 call `.removeprefix`, while line159 excludes `AttributeError`. JSON null/list/object/number/bool can therefore escape instead of returning the promised redacted `invalid_manifest`, pending/not-ready result. Require narrow string/type validation and controls for each malformed field, preserving valid bytes, redaction and input immutability.
+- **P2 SPEC-COREMINE-STARTUP-002 — existing load admission widens.** Lines27–33 copy parsed JSON with `dict(configuration)`. A valid list of key/value pairs now becomes a valid configuration, whereas old `load` rejected that array through string indexing. Require object-shape validation before copying and controls preserving legacy array rejection and valid-object behavior. The unchanged validation-body AST alone does not prove unchanged admission.
+
+These are static findings, not executed failures. They contradict the packet’s “deterministic redacted refusal codes” and “existing deployment configuration format/domain remains unchanged” promises. Owner42 and ticket254:39 require safe startup validation; ticket254:41 requires deterministic status without exposing private authority.
+
+All11 manifest entries match immutable Git/files. The four source hashes, five unchanged dependencies and two artifacts are pinned in JSON. Original configuration functions except `load`, extracted validation body and old test classes retain their AST; original native-client bytes reconstruct exactly after removing the added import/function.
+
+The supplied-data design otherwise separates fees from refundable deposits/rent and reserve, bounds native integers/additions, binds supplied identity/code/configuration and retains `ready_to_mine:false` / admission pending. Matching supplied values establishes no observed chain, signer or filesystem fact. No target code was imported or executed.
+
+Original author should close only these findings in an isolated successor. Full live admission, worker/status/recovery, shared supply, native/genuine acceptance and every existing provider/runtime/public hold remain. This receipt grants no execution or publication authority.

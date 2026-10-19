@@ -1,3 +1,4 @@
+import { airdropMinorUnitsV3 } from "./airdrop-v3.js";
 import { copyNativeAggregatePlanV1, nativeAggregateBindingV1, prepareNativeAggregateV1, type NativeAggregatePlanV1 } from "./aggregate-v1.js";
 import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, buildNativeRootPathWritesV1 } from "./root-v1.js";
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
@@ -67,6 +68,85 @@ const concat = (...values: Array<Uint8Array>) =>
 const utf8 = (a: string) => new TextEncoder().encode(a);
 type Currency = IdlAccounts<Solana>["nativeCurrency"];
 type Epoch = IdlAccounts<Solana>["nativeEpoch"];
+/** Pure supplied-data comparison. This performs no RPC, filesystem or signer operation. */
+export function validateNativeStartupDataV1(manifest: unknown, observations: unknown) {
+  const result = { version: 1, family: "solana", ready_to_mine: false,
+    runtime_admission: "pending", pending_checks: ["live_rpc_and_deployment_admission",
+      "signer_possession_and_consent", "live_funds_fees_and_refundable_rent",
+      "private_filesystem", "work_window_feasibility_and_worker_lifecycle"] };
+  let code = "invalid_manifest";
+  try {
+    const record = (value: unknown, keys: string): Record<string, unknown> => {
+      if (typeof value !== "object" || value === null || Array.isArray(value)
+        || Object.keys(value).sort().join(" ") !== keys.split(" ").sort().join(" "))
+        throw new Error("shape");
+      if (Object.getPrototypeOf(value) !== Object.prototype) throw new Error("plain JSON object");
+      return value as Record<string, unknown>;
+    };
+    const integer = (value: unknown): bigint => {
+      if (typeof value !== "string" || value.length > 20) throw new Error("integer");
+      return airdropMinorUnitsV3(value, 0);
+    };
+    const account = (value: unknown) => {
+      if (typeof value !== "string") throw new Error("address");
+      return address(value);
+    };
+    const hash = (value: unknown) => {
+      if (typeof value !== "string" || !/^0x[0-9a-f]{64}$/.test(value)) throw new Error("hash");
+    };
+    const fields = "genesis miningProgram tokenGateProgram currency mint tokenProgram payer signer recipient miningProgramCodeSha256 tokenGateCodeSha256 decimals epochBudget squarings primalityRounds workWindow proofWindow";
+    const offered = record(manifest, "version mode " + fields + " maximumTransactionFee maximumLifecycleFee");
+    if (offered.version !== 1 || offered.mode !== "independent-native") throw new Error("version or mode");
+    for (const key of ["genesis", "miningProgram", "tokenGateProgram", "currency", "mint", "tokenProgram", "payer", "signer", "recipient"])
+      account(offered[key]);
+    if (offered.miningProgram !== PROGRAM || offered.tokenGateProgram !== TOKEN_GATE) {
+      code = "unsupported_client_programs";
+      throw new Error("programs");
+    }
+    code = "invalid_manifest";
+    if (offered.tokenProgram !== "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      && offered.tokenProgram !== "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb") throw new Error("token program");
+    if (offered.payer !== offered.signer || offered.currency === offered.mint || offered.recipient === SYSTEM)
+      throw new Error("identity");
+    hash(offered.miningProgramCodeSha256); hash(offered.tokenGateCodeSha256);
+    if (typeof offered.decimals !== "number") throw new Error("decimals");
+    airdropMinorUnitsV3(0n, offered.decimals);
+    for (const key of ["epochBudget", "squarings", "workWindow", "proofWindow"])
+      if (integer(offered[key]) === 0n) throw new Error("positive configuration");
+    for (const key of ["squarings", "workWindow", "proofWindow"])
+      if (integer(offered[key]) > (1n << 63n) - 1n) throw new Error("native signed64 domain");
+    if (integer(offered.workWindow) + integer(offered.proofWindow) > (1n << 63n) - 1n)
+      throw new Error("native deadline addition");
+    if (integer(offered.primalityRounds) !== 64n) throw new Error("full primality");
+    const txCap = integer(offered.maximumTransactionFee), totalCap = integer(offered.maximumLifecycleFee);
+    if (txCap === 0n || txCap > totalCap) throw new Error("fee caps");
+    code = "invalid_observations";
+    const observed = record(observations, fields + " financials directory");
+    for (const key of fields.split(" "))
+      if (typeof observed[key] !== typeof offered[key] || observed[key] !== offered[key])
+        throw new Error("binding");
+    code = "invalid_financials";
+    const financials = record(observed.financials, "balance refundableRent reserve transactionFee lifecycleFee");
+    const balance = integer(financials.balance), rent = integer(financials.refundableRent);
+    const reserve = integer(financials.reserve), txFee = integer(financials.transactionFee);
+    const totalFee = integer(financials.lifecycleFee), needed = rent + reserve + totalFee;
+    if (needed > (1n << 64n) - 1n || txFee === 0n || txFee > totalFee) throw new Error("financial bounds");
+    code = "fee_cap_exceeded";
+    if (txFee > txCap || totalFee > totalCap) throw new Error("cap");
+    code = "insufficient_supplied_balance";
+    if (balance < needed) throw new Error("balance");
+    code = "unsafe_supplied_directory";
+    const directory = record(observed.directory, "exists isDirectory absolute ownerMatches symlink mode");
+    for (const key of ["exists", "isDirectory", "absolute", "ownerMatches"])
+      if (directory[key] !== true) throw new Error("directory metadata");
+    if (directory.symlink !== false || directory.mode !== 0o700) throw new Error("permissions");
+  } catch {
+    return { ...result, supplied_data: "refused", refusals: [code] };
+  }
+  const refusals: Array<string> = [];
+  return { ...result, supplied_data: "consistent", refusals };
+}
+
 export type ClientState =
   | "committed"
   | "waiting-boundary"

@@ -1,0 +1,41 @@
+{
+  "base": "d47389cf52e4e08125ff88471410efa550d7eab0",
+  "source": "b79b2b60b40314db417c18d9589784bd579dec58",
+  "source_paths": {
+    "coremine/configuration.py": {
+      "bytes": 11643,
+      "sha256": "6e7fe91d7a31b428c267badef58e2d11a7c29dde9ed5ba8660337aa289e6239a"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60079,
+      "sha256": "be7d84fd5148d714a8de6e4620df671ca744715621cc1558f38db9464ce792c6"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 8965,
+      "sha256": "dfd1f500febcd0d725e34e3a0f65e35d78601b28847273bf1393aad53e7ea94b"
+    },
+    "solana/tests/startup.test.ts": {
+      "bytes": 4725,
+      "sha256": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+    }
+  },
+  "unchanged": {
+    "perp_miner/keep_mining.py": "b05123cee37d2f7696b45ef42060949ec29b7650ca0f7d43ad7abbdbf5b2ddea",
+    "perp_miner/mine_epoch.py": "8eb474e85dd3ae0d02e2a648406038e51467002582e5941e273fb99feac1e017",
+    "solana/client/transactions.ts": "5f7665044737139b51dc7c640c1e6bbd94e29d56de7e5b86b7611985028f6b78",
+    "solana/client/checkpoint.ts": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40",
+    "contracts/perp/src/core/CoreMine.sol": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+  },
+  "artifacts": {
+    "evidence/agent/startup-source/source-inspection.json": {
+      "bytes": 554,
+      "sha256": "2fa92dc0326e4f5a291ebf26ed4cf6b3f1295c5d0aa763a7faf32188e9f8f3c0"
+    },
+    "evidence/agent/startup-source/handoff.md": {
+      "bytes": 4402,
+      "sha256": "8dc7dcceba63871e03fe1c5b42d8cac353064d2d1bd6b12df5c63e96bee337a2"
+    }
+  },
+  "compilation_tests_runtime": "UNRUN",
+  "source_clearance": "REQUIRED from original independent roles"
+}
