@@ -25,7 +25,9 @@ import contextlib
 import io
 import json
 import os
+import secrets
 import shutil
+import subprocess
 import tempfile
 import time
 import types
@@ -37,12 +39,14 @@ from eth_account import Account
 
 from perp_miner import keep_mining
 from scripts.perp_miner_keeps_mining import (
-    MARGIN, MINE, MINE_TYPES, REFUSING_TOKEN, STEADY, TIMING_RUNS, WINDOW, Scene, build_contracts, build_miner,
-    in_epoch, timing, timing_run, together)
+    HARDFORK, MARGIN, MINE, MINE_TYPES, PROGRAM, REFUSING_TOKEN, SQUARINGS as SCENE_SQUARINGS, STEADY, TIMING_RUNS,
+    WINDOW, Scene, build_contracts, build_miner, in_epoch, timing, timing_run, together)
+from scripts.perp_miner_local_chain import PYTHON, SHORT, LocalChain, address_of, write_settings
 
 GWEI = 10 ** 9
 VOID, COLLECTED = 5, 2
 RECORDS = {}
+BUILT = {}                          # the mine's creation code and the computing program, built once
 
 
 def alone(code, computer):
@@ -154,6 +158,7 @@ def setUpModule():
     build = tempfile.mkdtemp(prefix='perp-miner-keeps-build-')
     unittest.addModuleCleanup(shutil.rmtree, build, ignore_errors=True)
     code, computer = build_contracts(), build_miner(build)
+    BUILT.update(code=code, computer=computer)
     wanted = os.environ.get('PERP_MINER_SCENES')
     scenes = {name: scene for name, scene in SCENES.items() if wanted is None or name in wanted.split(',')}
     RECORDS.update(together({name: (lambda scene=scene: scene(code, computer)) for name, scene in scenes.items()}))
@@ -702,6 +707,71 @@ class NoGasPriceTests(StandIn):
             with self.assertRaises(ArithmeticError):
                 printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3), self.now + 10))
         self.assertEqual((self.handed, self.mining.pending), ([], []))
+
+
+class WorkerCase(unittest.TestCase):
+    """The worker run as a user runs it, one command at a time, against a disposable local chain of its own."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix='perp-miner-worker-')
+        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
+        self.chain = LocalChain(hardfork=HARDFORK)
+        self.addCleanup(self.chain.close)
+        self.settings = write_settings(self.dir, [(self.chain.url, True)], wait=(2, 2), proof_margin=3)
+        key = secrets.token_bytes(32)
+        self.sender = Account.from_key(key).address
+        self.key_file = os.path.join(self.dir, 'sending-key')
+        with open(self.key_file, 'w') as file:
+            file.write('0x' + key.hex())
+        os.chmod(self.key_file, 0o600)
+        self.values = os.path.join(self.dir, 'values')
+        self.recipient = address_of(f'{self.id()}: a recipient nobody holds a key for')
+
+    def deploy(self):
+        mine, _ = self.chain.deploy_mine(BUILT['code'], squarings=SCENE_SQUARINGS, rounds=64, work_window=12,
+                                         proof_window=12, budget=10 ** 21 + 1)
+        return mine
+
+    def command(self, mine, *options):
+        return [PYTHON, '-B', str(PROGRAM), '--settings', str(self.settings), '--mine', mine,
+                '--recipient', self.recipient, '--sending-key-file', self.key_file, '--dir', self.values,
+                '--computer', str(BUILT['computer']), '--poll-seconds', '0.2', *SHORT, *options]
+
+    def run_worker(self, mine, *options):
+        """Run the worker to its end; its exit status and the steps it printed."""
+        done = subprocess.run(self.command(mine, *options), capture_output=True, text=True, timeout=60)
+        return done.returncode, [json.loads(line) for line in done.stdout.splitlines()]
+
+    def sent_by_sender(self):
+        return int(self.chain.rpc('eth_getTransactionCount', [self.sender, 'latest']), 16)
+
+
+class PreflightTests(WorkerCase):
+    """Before it signs anything the worker checks the deployment and the sending key's funds."""
+
+    def test_a_mine_address_with_no_code_is_refused_before_anything_is_signed(self):
+        self.chain.fund(self.sender, 10 ** 21)
+        status, steps = self.run_worker(address_of('no mine was ever deployed here'))
+        self.assertEqual(status, 2, steps)
+        refused = steps[-1]
+        self.assertEqual((refused['step'], refused['code'], refused['field'], refused['sent']),
+                         ('refused', 'no_code', 'mine', 'nothing_sent'))
+        self.assertEqual(self.sent_by_sender(), 0)
+
+    def test_a_sending_key_that_cannot_pay_for_one_epoch_at_the_highest_price_is_refused(self):
+        mine = self.deploy()
+        self.chain.fund(self.sender, 10 ** 15)
+        status, steps = self.run_worker(mine, '--highest-gas-price', str(100 * GWEI))
+        self.assertEqual(status, 2, steps)
+        refused = steps[-1]
+        self.assertEqual((refused['step'], refused['code'], refused['field'], refused['sent']),
+                         ('refused', 'insufficient_funds', 'sending-key-file', 'nothing_sent'))
+        # One epoch is a start, a seed fix and a `mine` carrying a proof, a commitment and collections: more
+        # than a million gas, which at 100 gwei is more than the 0.001 of the gas token the key holds.
+        self.assertEqual((refused['balance'], refused['highest_gas_price']), (str(10 ** 15), str(100 * GWEI)))
+        self.assertGreater(int(refused['gas']), 1_000_000)
+        self.assertEqual(int(refused['needed']), int(refused['gas']) * 100 * GWEI)
+        self.assertEqual(self.sent_by_sender(), 0)
 
 
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases

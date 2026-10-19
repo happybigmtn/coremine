@@ -68,6 +68,7 @@ ADVANCE_GAS = 130_000
 FIRST_COLLECTION_GAS = 120_000
 NEXT_COLLECTION_GAS = 70_000
 COMMITMENT_GAS = 40_000
+ADVANCE_LIMIT = 2 * ADVANCE_GAS + 200_000   # the limit `submit` gives a call it estimates: twice, and a margin
 GAS_HEADROOM_PERCENT = 5
 ATTEMPTS = 3                       # how often a part that the chain skipped or refused is sent again
 
@@ -181,11 +182,13 @@ class Mining(Run):
     # ------------------------------------------------------------------ the run
 
     def run(self):
+        self.mine_code_bytes = self.deployed('mine', self.mine)
         self.begin()
         (self.least, _), (self.reserve,), (limit,) = self.read([
             ('itemGas()', [], [], ['uint256', 'uint256']), ('itemReserveGas()', [], [], ['uint256']),
             ('maxCollections()', [], [], ['uint256'])])[0]
         self.collections = min(limit, self.args.collections_per_call or limit)
+        self.preflight()
         say('plan', proof_margin_seconds=self.margin, collections_per_call=self.collections,
             block_gas_limit=self.block_gas, epochs=self.args.epochs,
             highest_gas_price=self.args.highest_gas_price and str(self.args.highest_gas_price),
@@ -209,6 +212,52 @@ class Mining(Run):
             for job in self.jobs.values():
                 self.stop(job)
         say('done')
+
+    # ------------------------------------------------------------------ before anything is signed
+
+    def deployed(self, field, address):
+        """The size of the code at `address` as every endpoint reports it; refused when any reports none."""
+        sizes = set()
+        for rpc in self.rpcs:
+            try:
+                sizes.add(len(rpc('eth_getCode', [address, 'latest'])) // 2 - 1)
+            except (RpcError, OSError) as error:
+                raise Refused('unavailable', f'an endpoint did not say what code is at the {field}: {error}',
+                              field=field)
+        if 0 in sizes:
+            raise Refused('no_code', f'there is no contract at {address}: check the {field} address and the chain '
+                          'of the settings file', field=field, address=address)
+        return max(sizes)
+
+    def epoch_gas(self):
+        """The most gas one epoch's transactions are given: a start and a seed fix, each by `advance()`, and a
+        `mine` call that carries a proof, a commitment and as many collections as one call takes."""
+        data = selector(MINE) + encode(
+            ['(uint256,bytes32)', PROOF, '(uint256,address)[]'],
+            [(1, bytes(32)), (1, ZERO_ADDRESS, bytes(256), bytes(256), 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [],
+                              b''), [(1, ZERO_ADDRESS)] * self.collections])
+        return (2 * ADVANCE_LIMIT
+                + mine_gas_limit(len(data), self.collections, True, True, self.least, self.reserve))
+
+    def preflight(self):
+        """Refuse, before anything is signed, a token without code and a sending key that cannot pay for one
+        epoch at the highest gas price this run would bid."""
+        token_bytes = self.deployed('token', self.token)
+        try:
+            seen = int(self.rpcs[0]('eth_gasPrice', []), 16)
+            balance = int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
+        except (RpcError, OSError) as error:
+            raise Refused('unavailable', f'the endpoint did not give the gas price and the balance: {error}')
+        highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
+        gas = self.epoch_gas()
+        checked = dict(sender=self.account.address, balance=str(balance), gas=str(gas),
+                       highest_gas_price=str(highest), needed=str(gas * highest))
+        if balance < gas * highest:
+            raise Refused('insufficient_funds', 'the sending key cannot pay for the transactions of one epoch at '
+                          'the highest gas price: fund it, or lower --highest-gas-price', field='sending-key-file',
+                          **checked)
+        say('preflight', mine_code_bytes=self.mine_code_bytes, token_code_bytes=token_bytes, gas_price_seen=str(seen),
+            **checked)
 
     def finished(self):
         return (self.args.epochs is not None and self.taken >= self.args.epochs and not self.outstanding
