@@ -171,7 +171,7 @@ const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
 const coldMode = cleanupMode === "cold";
-const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic" || coldMode;
+const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic";
 const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
 const epochNumber = epochReplacement && ["uncertain-epoch-seed","epoch-finalized-read","epoch-idempotent"].includes(phase) ? 2n : 1n;
