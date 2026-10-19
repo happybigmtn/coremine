@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
 """The reference miner left running: every epoch it computes, commits, proves the epoch before and collects.
 
-    python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \\
-        --sending-key-file <file> --dir <directory for saved values> [--epochs <n>] [--highest-gas-price <wei>]
+This is the EVM mining worker: the one command that starts, resumes, reports on and stops mining on an EVM chain.
+
+    python -B perp_miner/keep_mining.py [start] --settings <chain settings file> --mine 0x<mine> \\
+        --recipient 0x<address> --sending-key-file <file> --dir <directory for saved values> \\
+        [--epochs <n>] [--highest-gas-price <wei>] [--non-local-chain-id <chain number>]
+    python -B perp_miner/keep_mining.py status --dir <directory>
+    python -B perp_miner/keep_mining.py stop --dir <directory> [--wait-seconds <s>]
+
+Before it signs anything it checks that the mine and its token have code and that the sending key can pay for
+one epoch's transactions at the highest gas price it would bid (`refused` with `no_code` or
+`insufficient_funds`). Its jobs are saved in `worker.json` in the directory, which one running worker holds
+locked, so that a worker that is stopped or killed and started again with the same directory proves and
+collects every epoch it had committed. `status` and `stop` print one JSON line each.
 
 It is `mine_epoch.py` kept going: the same reads through the comparison of the user's endpoints, the same
 computing program `perp-miner` (which alone holds a result until its release rule lets it go), the same
@@ -24,8 +35,10 @@ separate sending key and no key of the recipient. What is new is decided here:
 
 A proof that misses its window earns nothing. Nothing here promises one transaction an epoch.
 
-LOCAL CHAINS ONLY, as `mine_epoch.py`: a settings file of any other chain is refused before the key file is
-read. Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
+LOCAL CHAINS BY DEFAULT, as `mine_epoch.py`: a settings file of any other chain is refused before the key file
+is read, unless `--non-local-chain-id` gives that settings file's chain number again: the explicit opt-in.
+Research code that nobody has reviewed; running it authorizes no deployment and no use of capital, and the
+opt-in authorizes neither.
 """
 import argparse
 import fcntl

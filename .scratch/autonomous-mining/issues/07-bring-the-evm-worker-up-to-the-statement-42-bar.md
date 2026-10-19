@@ -8,6 +8,6 @@
 
 **Size:** M
 
-- [ ] An anvil test restarts the real worker mid-run and every committed epoch is still proved and collected
-- [ ] Preflight refuses on missing code or insufficient balance with JSON reasons
-- [ ] Docs name it as the EVM entrypoint; running on a non-local chain stays an explicit, documented opt-in
+- [x] An anvil test restarts the real worker mid-run and every committed epoch is still proved and collected
+- [x] Preflight refuses on missing code or insufficient balance with JSON reasons
+- [x] Docs name it as the EVM entrypoint; running on a non-local chain stays an explicit, documented opt-in
