@@ -535,13 +535,18 @@ test("the journal adds the exact quoted fee of every landed budgeted transaction
       confirmationStatus: "finalized" };
     assert.equal(await fixture.transactions.reconcile(), "expired");
     assert.equal(fixture.state.feeLamports, "10001");
+    // It is counted as a landed failed transaction, beside the completed actions.
+    assert.deepEqual(fixture.state.completedActions, ["commit"]);
+    assert.deepEqual(fixture.state.failedActions, ["advance:0"]);
     // A signature that expired unlanded paid nothing.
     fixture.control.status = null;
     fixture.control.slot = 400;
     await fixture.transactions.submit("advance:0", upload);
     fixture.control.height = 101;
     assert.equal(await fixture.transactions.reconcile(), "expired");
-    assert.equal((await fixture.store.load(fixture.state.binding)).feeLamports, "10001");
+    const saved = await fixture.store.load(fixture.state.binding);
+    assert.equal(saved.feeLamports, "10001");
+    assert.deepEqual(saved.failedActions, ["advance:0"]);
   } finally { await fixture.dispose(); }
 });
 test("exact final message quote covers fee+rental reserve and is rechecked for same-wire resend", async () => {

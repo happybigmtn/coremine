@@ -308,7 +308,9 @@ The directory given with `--dir` (mode 0700, as above) is the worker's. Beside t
   claims, its totals (`committed`, `proved`, `collected`, `unpaid_work`, `not_committed`, `abandoned`, `skipped`
   and `reward_collected`) and every job: the epoch, its phase, seed, deadlines, commitment and the path of its
   saved values. Nothing in it is computed from a result before it is released except the commitment, which is
-  public once recorded. A directory whose state is of another chain, mine or recipient is refused.
+  public once recorded. A directory whose state is of another chain, mine or recipient is refused, and so is
+  one whose state this version did not write (another version, or a job without every field): `start` and
+  `status` each print `refused` with `invalid_field` for `dir`.
 - `worker.stop`, the request to stop.
 
 `stop --dir <directory>` writes the request and sends SIGTERM to the worker that holds the lock, then waits up to

@@ -29,6 +29,8 @@ export interface TransactionJournal {
   pending?: PendingTransaction;
   failure?: string;
   completedActions: Array<string>;
+  /** Actions whose transaction landed and failed (each paid its fee), in landing order. */
+  failedActions?: Array<string>;
   /** Fees of this journal's landed budgeted transactions, succeeded or failed. */
   feeLamports?: string;
   minimumContextSlot?: string;
@@ -92,6 +94,9 @@ export function decodeCheckpoint(
   }
   if (parsed.feeLamports !== undefined && !lamports(parsed.feeLamports))
     throw new Error("Invalid journal fee total");
+  if (parsed.failedActions !== undefined && (!Array.isArray(parsed.failedActions)
+    || parsed.failedActions.some((action: unknown) => typeof action !== "string")))
+    throw new Error("Invalid failed actions");
   if (parsed.collected !== undefined && typeof parsed.collected !== "boolean")
     throw new Error("Invalid collected marker");
   if (parsed.paused !== undefined && typeof parsed.paused !== "boolean")

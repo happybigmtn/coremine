@@ -114,7 +114,7 @@ document `{"status":"refused","reason":...}`, each failed preflight check:
 | `rpc_unavailable`, `rpc_genesis_disagrees`, `genesis_mismatch` | both endpoints answer for the manifest's chain |
 | `deployment_not_admitted` | finalized program, Gate, mint and currency state match the manifest's pins on both endpoints |
 | `fee_cap_exceeded` | the chain's fee for a one-signer transaction at the full compute limit and the priority cap is within `maximumFeeLamports` |
-| `insufficient_funds` | the payer holds `101 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's 101 transactions at the fee cap, the rent cap and the reserve |
+| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes), the rent cap and the reserve |
 
 The per-transaction fee, rent and reserve checks of the mining budget still apply
 to every later submission, and the fee cap and funds checks above are repeated
@@ -167,15 +167,19 @@ changes, the worker state and journals; it refuses `no_worker_state` before a fi
 start). It needs the keypair and manifest to check the state root's binding. Exit 0
 with one JSON document: `status` (`running` while a worker holds the state root,
 otherwise `stopped`); `currentEpoch` (the newest open journey, or null) and `active`,
-each with `journey`, `epoch`, `epochNumber`, committed `transactions`, `feeLamports`
-and whether a transaction is `pending`; `epochs` as above; `totals` with
-`epochsCollected`, `epochsExpired`, committed `transactions` (journal actions),
-`feeLamports` (the exact quoted fee of every landed transaction, recorded in the
-journals) and `rewardTokens` (each collected epoch's finalized `budget / count`);
+each with `journey`, `epoch`, `epochNumber`, committed `transactions`,
+`failedTransactions`, `feeLamports` and whether a transaction is `pending`; `epochs` as
+above; `totals` with `epochsCollected`, `epochsExpired`, committed `transactions`
+(journal actions), `failedTransactions` (transactions that landed and failed, for example
+just after an epoch boundary, and were retried), `feeLamports` (the exact quoted fee of
+every landed transaction, failed ones included, recorded in the journals) and
+`rewardTokens` (each collected epoch's finalized `budget / count`). Anyone may close a
+fully collected epoch's account; when one is gone `rewardTokens` is left out and
+`rewardsUnavailable` lists those epoch numbers instead;
 and `budget` with the payer's finalized `balanceLamports`, `reserveLamports`,
 `budgetLeftLamports` (balance above the reserve), `epochRequirementLamports` and
-`newEpochFunded`. When the first RPC endpoint does not answer, `rewardTokens` and
-`budget` are replaced by `chainError`. While an idle state root is read, `status`
+`newEpochFunded`. When the first RPC endpoint does not answer, whichever of
+`rewardTokens` and `budget` it could not give is left out and `chainError` says why. While an idle state root is read, `status`
 holds its lock for a moment, so a `start` at that instant refuses `state_root_locked`.
 
 The simulator test runs the actual command as a separate process against two local
@@ -263,8 +267,8 @@ the requested epochs are collected (each epoch's `collectedCount` equals its `co
 recipient's token balance, the mint supply and `minedTotal` all equal the rewards
 (`budget / count` per collected epoch), which equal `status`'s `rewardTokens`; the fees of
 every transaction the payer signed after the deployment, read back with `getTransaction`,
-equal `status`'s `feeLamports`, and their number equals its `transactions`, with none
-failed (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
+equal `status`'s `feeLamports`, and the numbers that succeeded and failed equal its
+`transactions` and `failedTransactions` (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
 so this history is read every 20 s while the worker runs, and once after); the payer's debit equals those fees plus the rent still held in the epoch accounts
 the run started and the recipient's token account; and `status`'s balance is the chain's.
 Otherwise it exits 1 with `"status":"failed"` and the reason (`worker_did_not_finish` with
@@ -289,7 +293,8 @@ show: the protocol's required advance made the worker's own proof transactions s
 new epoch after each 60 s commitment deadline, so many more epochs were started than
 mined, each holding its rent; and the atomic `close-direct-v1` cleanup was refused in
 simulation in two of the three journeys, so the worker fell back to three separate
-closes, two transactions more than the 101 that the funds check budgets per epoch. An
+closes, two transactions more than the 101 that the funds check then budgeted per epoch
+(it now budgets 103). An
 earlier two-epoch run collected both epochs but failed reconciliation because the
 validator had purged the first epoch's transactions before they were read; the history
 is now read while the worker runs. None of this qualifies any window or cost for a public

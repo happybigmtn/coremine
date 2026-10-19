@@ -807,16 +807,20 @@ class InterruptedRestartTests(StandIn):
         self.assertTrue(os.path.exists(self.kept))
 
     def test_a_malformed_saved_epoch_after_the_committed_one_keeps_every_saved_epoch_in_the_state(self):
-        # The committed epoch is taken up, then the next saved one, written without its identity, stops the run.
+        # A saved epoch written without its identity is refused before any epoch is taken up, and the state
+        # file is left exactly as the earlier run wrote it.
         older = {name: value for name, value in dict(self.committed, epoch=4).items() if name != 'identity'}
-        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+        path = os.path.join(self.dir, keep_mining.STATE_FILE)
+        with open(path, 'w') as file:
             json.dump(dict(self.earlier, jobs=[self.committed, older]), file)
+        with open(path) as file:
+            written = file.read()
         self.mining.latest = lambda: self.latest(4)
-        with self.assertRaises(KeyError):
+        with self.assertRaises(keep_mining.Refused) as refused:
             printed(self.mining.run)
-        state = keep_mining.read_state(self.dir)
-        self.assertEqual(state['jobs'], [self.committed, older])
-        self.assertEqual(state['taken'], 1)
+        self.assertEqual((refused.exception.fields['code'], refused.exception.fields['field']), ('invalid_field', 'dir'))
+        with open(path) as file:
+            self.assertEqual(file.read(), written)
         self.assertTrue(os.path.exists(self.kept))
 
 
@@ -931,6 +935,22 @@ class ControlTests(WorkerCase):
     def test_status_of_a_directory_no_worker_has_used(self):
         status, said = control('status', self.values)
         self.assertEqual((status, said['step'], said['running'], said['jobs']), (0, 'status', False, []))
+
+
+class StateFileTests(unittest.TestCase):
+    """A worker state file this version did not write is refused as one JSON line, never a traceback."""
+
+    def test_status_refuses_a_state_file_whose_jobs_lack_their_fields(self):
+        directory = tempfile.mkdtemp(prefix='perp-miner-state-')
+        self.addCleanup(shutil.rmtree, directory, ignore_errors=True)
+        os.chmod(directory, 0o700)
+        for state in (dict(version=1, jobs=[dict(epoch=3)]), dict(version=99, jobs=[]), [1, 2],
+                      dict(version=1, jobs='none')):
+            with open(os.path.join(directory, 'worker.json'), 'w') as file:
+                json.dump(state, file)
+            status, said = control('status', directory)
+            self.assertEqual(status, 2, said)
+            self.assertEqual((said['step'], said['code'], said['field']), ('refused', 'invalid_field', 'dir'), said)
 
 
 class NonLocalChainTests(unittest.TestCase):

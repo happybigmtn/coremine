@@ -370,7 +370,7 @@ for (;;) {
     assert.equal((status.currentEpoch as Record<string, unknown>).journey, "0001");
     assert.equal((status.currentEpoch as Record<string, unknown>).epochNumber, "1");
     assert.deepEqual(status.budget, { balanceLamports: "50000000", reserveLamports: "1000000",
-      budgetLeftLamports: "49000000", epochRequirementLamports: "111100000", newEpochFunded: false });
+      budgetLeftLamports: "49000000", epochRequirementLamports: "111300000", newEpochFunded: false });
     // Funds return: the running worker opens the next epoch's journey, whose miner is held.
     await writeFile(join(worker, "hold-miner"), "", { mode: 0o600 });
     payerCeiling = undefined; stage = "sigterm";
@@ -467,10 +467,10 @@ const status = document(report.stdout);
 assert.equal(status.status, "stopped");
 assert.equal(status.currentEpoch, null); assert.deepEqual(status.active, []);
 assert.deepEqual(status.epochs, expectedEpochs);
-assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed,
+assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed, failedTransactions: 0,
   feeLamports: fees.toString(), rewardTokens: tokens.amount.toString() });
 assert.deepEqual(status.budget, { balanceLamports: balanceAfter.toString(), reserveLamports: "1000000",
-  budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "111100000",
+  budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "111300000",
   newEpochFunded: true });
 
 // Resuming a finished state root mines nothing more and sends nothing.

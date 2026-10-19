@@ -216,3 +216,83 @@ test("worker status needs a state root with worker state", async () => {
     await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test("worker status counts landed failed transactions apart from completed ones, with every fee", async () => {
+  const directory = await privateDirectory();
+  try {
+    const path = await configured(directory);
+    // A start over an existing state root writes its worker state before the first RPC call.
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    assert.equal((await worker("start", "--config", path)).output.reason, "rpc_unavailable");
+    const statePath = join(directory, "state", "worker-state-v1.json");
+    const state = JSON.parse(await readFile(statePath, "utf8")) as Record<string, unknown>;
+    await writeFile(statePath, JSON.stringify({ ...state, next: 2, active: ["0001"] }), { mode: 0o600 });
+    const journey = join(directory, "state", "journeys", "0001");
+    await mkdir(join(journey, "bootstrap"), { recursive: true, mode: 0o700 });
+    await mkdir(join(journey, "mining"), { recursive: true, mode: 0o700 });
+    await writeFile(join(journey, "bootstrap", "epoch-bootstrap-v1.json"), JSON.stringify({
+      completedActions: ["epoch-start:1"], feeLamports: "5000" }), { mode: 0o600 });
+    await writeFile(join(journey, "mining", "journey.json"), JSON.stringify({
+      completedActions: ["commit", "advance:0"], failedActions: ["advance:0"], feeLamports: "15000" }), { mode: 0o600 });
+    const { code, output } = await worker("status", "--config", path);
+    assert.equal(code, 0, JSON.stringify(output));
+    const totals = output.totals as Record<string, unknown>;
+    assert.equal(totals.transactions, 3);
+    assert.equal(totals.failedTransactions, 1);
+    assert.equal(totals.feeLamports, "20000");
+    const [active] = output.active as Array<Record<string, unknown>>;
+    assert.equal(active?.failedTransactions, 1);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+/** A JSON-RPC endpoint that knows only getBalance (a fixed balance) and getAccountInfo (no
+ * account): every epoch account is gone, as after anyone's permissionless close_native_epoch. */
+async function closedEpochRpc(balance: number) {
+  const { createServer } = await import("node:http");
+  const server = createServer((request, response) => {
+    let body = "";
+    request.on("data", (chunk: string) => { body += chunk; });
+    request.on("end", () => {
+      const { id, method } = JSON.parse(body) as { id: unknown; method: string };
+      const answer = method === "getBalance" ? { result: { context: { slot: 9 }, value: balance } }
+        : method === "getAccountInfo" ? { result: { context: { slot: 9 }, value: null } }
+          : { error: { code: -32601, message: "Method not found" } };
+      response.setHeader("content-type", "application/json");
+      response.end(JSON.stringify({ jsonrpc: "2.0", id, ...answer }));
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const port = (server.address() as { port: number }).port;
+  return { urls: [`http://127.0.0.1:${port}/a`, `http://127.0.0.1:${port}/b`],
+    close: () => new Promise((resolve) => server.close(resolve)) };
+}
+
+test("worker status keeps the budget when a collected epoch's account is closed, and names that epoch", async () => {
+  const directory = await privateDirectory();
+  const rpc = await closedEpochRpc(250_000_000);
+  try {
+    const path = await configured(directory, (config) => { config.rpcUrls = rpc.urls; });
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    assert.equal((await worker("start", "--config", path)).output.reason, "rpc_unavailable");
+    const statePath = join(directory, "state", "worker-state-v1.json");
+    const state = JSON.parse(await readFile(statePath, "utf8")) as Record<string, unknown>;
+    await writeFile(statePath, JSON.stringify({ ...state, next: 2, active: [],
+      epochs: [{ journey: "0001", epoch: ADDRESS, epochNumber: "7", outcome: "collected" }] }), { mode: 0o600 });
+    const { code, output } = await worker("status", "--config", path);
+    assert.equal(code, 0, JSON.stringify(output));
+    assert.equal(output.chainError, undefined, JSON.stringify(output));
+    assert.deepEqual(output.budget, { balanceLamports: "250000000", reserveLamports: "1000000",
+      budgetLeftLamports: "249000000", newEpochFunded: true,
+      // One epoch's requirement: 103 transactions at the fee cap (the measured direct journey
+      // with the three-close cleanup a real validator fell back to), the rent cap and the reserve.
+      epochRequirementLamports: (103n * 100_000n + 100_000_000n + 1_000_000n).toString() });
+    const totals = output.totals as Record<string, unknown>;
+    assert.equal(totals.epochsCollected, 1);
+    // No reward is made up for an epoch whose account is gone.
+    assert.equal(totals.rewardTokens, undefined);
+    assert.deepEqual(totals.rewardsUnavailable, ["7"]);
+  } finally {
+    await rpc.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});

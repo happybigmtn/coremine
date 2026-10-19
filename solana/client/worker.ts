@@ -41,8 +41,10 @@ import { CheckpointFile, JourneyLockedError, type JourneyLease, type Transaction
 const U64_MAX = (1n << 64n) - 1n;
 /** Transactions of one measured direct epoch journey: start, seed, commitment,
  * 96 proof-phase submissions (begin, 5 uploads, 89 verifier steps, admission),
- * collection and one atomic rent cleanup. Each is capped by the per-transaction fee cap. */
-export const EPOCH_TRANSACTIONS = 101n;
+ * collection and the rent cleanup, counted as the three separate closes a real validator
+ * fell back to when it refused the atomic cleanup in simulation (one transaction when it
+ * does not). Each is capped by the per-transaction fee cap. */
+export const EPOCH_TRANSACTIONS = 103n;
 /** The largest compute budget one transaction may request. */
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
 /** Consecutive failed steps before the worker stops with `mining_failed`. */
@@ -568,8 +570,10 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   }
 }
 
-interface JournalRead { completedActions: Array<string>; feeLamports?: string; pending?: unknown }
-/** A journal's committed actions and fees, read as is (journals are replaced by atomic rename). */
+interface JournalRead { completedActions: Array<string>; failedActions?: Array<string>; feeLamports?: string;
+  pending?: unknown }
+/** A journal's committed and landed failed actions and fees, read as is (journals are replaced by
+ * atomic rename). */
 async function readJournal(path: string): Promise<JournalRead | undefined> {
   let text: string;
   try { text = await readFile(path, "utf8"); } catch (thrown) {
@@ -578,6 +582,7 @@ async function readJournal(path: string): Promise<JournalRead | undefined> {
   }
   const journal = JSON.parse(text) as JournalRead;
   if (!Array.isArray(journal.completedActions)
+    || (journal.failedActions !== undefined && !Array.isArray(journal.failedActions))
     || (journal.feeLamports !== undefined && !/^(0|[1-9][0-9]*)$/.test(String(journal.feeLamports))))
     throw new Error(`invalid journal ${path}`);
   return journal;
@@ -588,16 +593,17 @@ async function readJourney(stateRoot: string, name: string) {
   const directory = join(stateRoot, "journeys", name);
   const selection = await readFile(join(directory, "active-epoch-v1.json"), "utf8")
     .then((text) => (JSON.parse(text) as { selected?: { epoch: string; number: string } }).selected, () => undefined);
-  let transactions = 0, feeLamports = 0n, pending = false;
+  let transactions = 0, failedTransactions = 0, feeLamports = 0n, pending = false;
   for (const journal of await Promise.all([join(directory, "bootstrap", "epoch-bootstrap-v1.json"),
     join(directory, "mining", "journey.json")].map(readJournal))) {
     if (!journal) continue;
     transactions += journal.completedActions.length;
+    failedTransactions += journal.failedActions?.length ?? 0;
     feeLamports += BigInt(journal.feeLamports ?? "0");
     pending ||= journal.pending !== undefined;
   }
   return { journey: name, ...(selection ? { epoch: selection.epoch, epochNumber: selection.number } : {}),
-    transactions, feeLamports, pending };
+    transactions, failedTransactions, feeLamports, pending };
 }
 
 /** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */
@@ -625,30 +631,41 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
     epochsCollected: state.epochs.filter((epoch) => epoch.outcome === "collected").length,
     epochsExpired: state.epochs.filter((epoch) => epoch.outcome === "expired").length,
     transactions: journeys.reduce((total, journey) => total + journey.transactions, 0),
+    // Landed transactions whose instructions failed: each paid its fee, which feeLamports includes.
+    failedTransactions: journeys.reduce((total, journey) => total + journey.failedTransactions, 0),
     feeLamports: fees.toString(),
   };
   const active = journeys.filter((journey) => state.active.includes(journey.journey))
     .map(({ feeLamports, ...journey }) => ({ ...journey, feeLamports: feeLamports.toString() }));
   // Rewards and the balance come from finalized chain state: each collected claim minted its
-  // epoch's budget divided by that epoch's claim count.
-  let chain: Record<string, unknown>;
+  // epoch's budget divided by that epoch's claim count. Anyone may close a fully collected
+  // epoch's account, so an epoch whose account is gone is named instead of summed, and the
+  // budget is reported whatever the reward reads give.
+  let chain: Record<string, unknown> = {};
+  const rpc = createSolanaRpc(config.rpcUrls[0]);
+  const program = new Program<Solana>(idl as Solana, { rpc });
+  let rewards = 0n;
+  const unavailable: Array<string> = [];
+  const errors: Array<string> = [];
+  for (const epoch of state.epochs.filter((item) => item.outcome === "collected")) {
+    let read;
+    try { read = await program.account.nativeEpoch.fetchNullable(epoch.epoch, { commitment: "finalized" }); }
+    catch (thrown) { errors.push(message(thrown)); break; }
+    if (read.exists) rewards += read.data.budget / read.data.count;
+    else unavailable.push(epoch.epochNumber);
+  }
+  if (errors.length === 0) {
+    if (unavailable.length === 0) totals.rewardTokens = rewards.toString();
+    else totals.rewardsUnavailable = unavailable;
+  }
   try {
-    const rpc = createSolanaRpc(config.rpcUrls[0]);
-    const program = new Program<Solana>(idl as Solana, { rpc });
-    let rewards = 0n;
-    for (const epoch of state.epochs.filter((item) => item.outcome === "collected")) {
-      const data = (await program.account.nativeEpoch.fetch(epoch.epoch, { commitment: "finalized" })).data;
-      rewards += data.budget / data.count;
-    }
     const balance = (await rpc.getBalance(signer.address, { commitment: "finalized" }).send()).value;
     const required = epochRequirement(config);
-    totals.rewardTokens = rewards.toString();
-    chain = { budget: { balanceLamports: balance.toString(), reserveLamports: config.budget.reserveLamports.toString(),
+    chain.budget = { balanceLamports: balance.toString(), reserveLamports: config.budget.reserveLamports.toString(),
       budgetLeftLamports: (balance > config.budget.reserveLamports ? balance - config.budget.reserveLamports : 0n).toString(),
-      epochRequirementLamports: required.toString(), newEpochFunded: balance >= required } };
-  } catch (thrown) {
-    chain = { chainError: message(thrown) };
-  }
+      epochRequirementLamports: required.toString(), newEpochFunded: balance >= required };
+  } catch (thrown) { errors.push(message(thrown)); }
+  if (errors.length > 0) chain = { ...chain, chainError: errors[0] };
   return { exitCode: 0, output: { version: 1, family: "solana", status: release ? "stopped" : "running",
     currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot,
     currentEpoch: active.at(-1) ?? null, active, epochs: state.epochs, totals, ...chain } };

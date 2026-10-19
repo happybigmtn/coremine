@@ -137,6 +137,12 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     if (pending.feeLamports === undefined) return;
     this.state.feeLamports = (BigInt(this.state.feeLamports ?? "0") + BigInt(pending.feeLamports)).toString();
   }
+  /** A landed transaction whose instructions failed: it paid its fee and is counted apart
+   * from the completed actions, so the journal accounts for every transaction on chain. */
+  private landedFailed(pending: PendingTransaction): void {
+    this.chargeFee(pending);
+    this.state.failedActions = [...(this.state.failedActions ?? []), pending.action];
+  }
   private retainReadFence(slot: bigint): void {
     const previous = BigInt(this.state.minimumContextSlot ?? "0");
     this.state.minimumContextSlot = (
@@ -157,13 +163,13 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       // A failed transaction is atomic: it debited only its fee, and its
       // signature cannot land again. Reread state at its slot before replacing it.
       this.retainReadFence(observed.slot);
-      this.chargeFee(pending);
+      this.landedFailed(pending);
       delete this.state.pending;
       await this.store.save(this.state);
       return "expired";
     }
     if (observed?.confirmationStatus === "finalized" && observed.err) {
-      if (this.state.failure === undefined) this.chargeFee(pending);
+      if (this.state.failure === undefined) this.landedFailed(pending);
       this.state.failure = JSON.stringify(observed.err, (_, v: unknown) =>
         typeof v === "bigint" ? v.toString() : v,
       );

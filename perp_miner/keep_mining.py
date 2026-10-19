@@ -108,15 +108,26 @@ def say(step, **fields):
     print_step(step, **fields)
 
 
+JOB_FIELDS = frozenset({'epoch', 'phase', 'identity', 'start', 'commit_deadline', 'proof_deadline', 'commitment',
+                        'values_file', 'committed', 'over', 'dead'})
+
+
 def read_state(directory):
-    """The worker's last saved state in `directory`; empty when no worker has saved one."""
+    """The worker's last saved state in `directory`; empty when no worker has saved one. A state this version did
+    not write (another version, or a job without every field `save` writes) is refused, not guessed at."""
     try:
         with open(os.path.join(directory, STATE_FILE)) as file:
-            return json.load(file)
+            state = json.load(file)
     except FileNotFoundError:
         return {}
     except (OSError, ValueError) as error:
         raise Refused('invalid_field', f'the worker state in {directory} cannot be read: {error}', field='dir')
+    jobs = state.get('jobs', []) if type(state) is dict else None
+    if (type(state) is not dict or state.get('version') != STATE_VERSION or type(jobs) is not list
+            or any(type(job) is not dict or not JOB_FIELDS <= set(job) for job in jobs)):
+        raise Refused('invalid_field', f'the worker state in {directory} is not a version {STATE_VERSION} worker '
+                      'state: move it aside to start afresh', field='dir')
+    return state
 
 
 def lock_holder(directory):
