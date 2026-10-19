@@ -61,6 +61,7 @@ import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-t
 import { deriveNativePdaWorkConsentV1, type NativePdaWorkerAuthorizationV1 } from "./pda-prework-v1.js";
 import {
   DurableTransactions,
+  NativeBudgetRefusal,
   assertNativeBudgetSigner,
   SimulationRefused,
   customInstructionFailure,
@@ -1248,9 +1249,10 @@ export class NativeMiningClient {
     const floor = BigInt(this.state().minimumContextSlot ?? "0");
     const balance = await this.options.rpc.getBalance(this.options.signer.address,
       { commitment: "finalized", minContextSlot: floor }).send();
-    if (balance.context.slot < floor || typeof balance.value !== "bigint"
-      || balance.value > (1n << 64n) - 1n || balance.value < needed)
-      throw new Error("Payer cannot cover mining fee/rent/reserve before work");
+    if (balance.context.slot < floor || typeof balance.value !== "bigint" || balance.value > (1n << 64n) - 1n)
+      throw new Error("Payer balance is unavailable before work");
+    if (balance.value < needed)
+      throw new NativeBudgetRefusal("insufficient_funds", "Payer cannot cover mining fee/rent/reserve before work");
     this.state().minimumContextSlot = balance.context.slot.toString();
     await this.store.save(this.state());
   }

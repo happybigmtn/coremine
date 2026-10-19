@@ -22,11 +22,15 @@ export interface PendingTransaction {
   signature: string;
   wireBase64: string;
   lastValidBlockHeight: string;
+  /** The exact fee quoted for this budgeted message before it was signed. */
+  feeLamports?: string;
 }
 export interface TransactionJournal {
   pending?: PendingTransaction;
   failure?: string;
   completedActions: Array<string>;
+  /** Fees of this journal's landed budgeted transactions, succeeded or failed. */
+  feeLamports?: string;
   minimumContextSlot?: string;
 }
 export interface JourneyCheckpoint extends TransactionJournal {
@@ -38,6 +42,10 @@ export interface JourneyCheckpoint extends TransactionJournal {
   transcript?: string;
   collected?: boolean;
   paused?: boolean;
+}
+/** A canonical native u64 lamport amount as a decimal string. */
+function lamports(value: unknown): boolean {
+  return typeof value === "string" && /^(0|[1-9][0-9]*)$/.test(value) && BigInt(value) <= (1n << 64n) - 1n;
 }
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -77,10 +85,13 @@ export function decodeCheckpoint(
       !["action", "signature", "wireBase64", "lastValidBlockHeight"].every(
         (k) => typeof pending[k] === "string",
       ) ||
-      !/^(0|[1-9][0-9]*)$/.test(String(pending.lastValidBlockHeight))
+      !/^(0|[1-9][0-9]*)$/.test(String(pending.lastValidBlockHeight)) ||
+      (pending.feeLamports !== undefined && !lamports(pending.feeLamports))
     )
       throw new Error("Invalid pending transaction");
   }
+  if (parsed.feeLamports !== undefined && !lamports(parsed.feeLamports))
+    throw new Error("Invalid journal fee total");
   if (parsed.collected !== undefined && typeof parsed.collected !== "boolean")
     throw new Error("Invalid collected marker");
   if (parsed.paused !== undefined && typeof parsed.paused !== "boolean")
