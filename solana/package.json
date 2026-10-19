@@ -25,6 +25,7 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:svm": "cargo +1.97.1 test --test native_client -- --nocapture"
+    "test:svm": "cargo +1.97.1 test --test native_client -- --nocapture",
+    "prepare:deployment": "node --import tsx tools/prepare-deployment.ts"
   }
 }
