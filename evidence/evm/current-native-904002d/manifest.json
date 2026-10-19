@@ -1,0 +1,362 @@
+{
+  "scope": "Two original native EVM configured full-work demos from current private Source/fresh local clone; no matched-cost/journal/shared/live/public acceptance",
+  "tested_source": "904002d0f821ee9a049a0722428a06343a66ede1",
+  "source": [
+    {
+      "path": "coremine/local_demo.py",
+      "bytes": 10169,
+      "sha256": "36fe8da10dc5ebecf3af7e12cc4316e44d3a6e23b741dbb2eb16dc0bc962f879"
+    },
+    {
+      "path": "coremine/configuration.py",
+      "bytes": 6372,
+      "sha256": "e2ec2a02db6b0d39478b9fed6f37f11e3bc4002c003d54f74d1be8582184efaa"
+    },
+    {
+      "path": "scripts/perp_miner_local_chain.py",
+      "bytes": 19561,
+      "sha256": "b01293c0e0f03ef44893ce48286c0c6618beea6f50bc3e1e74faced99e764da7"
+    },
+    {
+      "path": "perp_miner/Makefile",
+      "bytes": 515,
+      "sha256": "9fd3888004d982062570c9fa06976eb92e9c12aa633e1222716a93b39e92ac09"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    },
+    {
+      "path": "contracts/perp/src/core/CoreMine.sol",
+      "bytes": 81680,
+      "sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7"
+    },
+    {
+      "path": "contracts/perp/src/core/CoreToken.sol",
+      "bytes": 15404,
+      "sha256": "b2b87ddf65365a8933b8a7f8b4b2305df16f48c27d314d0d52d63fffa44eef27"
+    },
+    {
+      "path": "contracts/perp/foundry.toml",
+      "bytes": 7162,
+      "sha256": "f4d404f4874955ced680d9c7f1e0282f98b5ca74fc10d46dd926443f6a2df2c0"
+    },
+    {
+      "path": "configurations/prrp-local.json",
+      "bytes": 1081,
+      "sha256": "d4f21e5c49d7ba0439c4713a05da93e897004803c73504b804273d21d017fd6c"
+    },
+    {
+      "path": "configurations/copper-local.json",
+      "bytes": 1085,
+      "sha256": "5a520d442e020b2e0425794fe83df2930bfe96650a24972acf98f97d4722fcd2"
+    },
+    {
+      "path": "contracts/perp/test/fixtures/test_modulus.json",
+      "bytes": 1135,
+      "sha256": "0f8b512c3b0ae6f9fee1ed660d7e8a2b20ed6d8a5a30793d9e59a1f95826e024"
+    }
+  ],
+  "resources": {
+    "path": "evidence/evm/current-native-904002d/resources.json",
+    "bytes": 13266,
+    "sha256": "60ffcf75f76f3e733f90da289af8e93701a6948588badcd47475192bcae92207"
+  },
+  "outcome": {
+    "path": "evidence/evm/current-native-904002d/outcome.md",
+    "bytes": 3314,
+    "sha256": "ecb98ee19899a704d4fb48a56e89c40047360d98227c0b3d47a76c3f133a0610"
+  },
+  "raw_artifacts": [
+    {
+      "path": "evidence/evm/current-native-904002d/raw/clone-fsck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/clone-fsck.stdout",
+      "bytes": 112,
+      "sha256": "315c16d04d133a0762f8994de524979ec073003431eced6bdd36366fd743c8fd",
+      "uncompressed_bytes": 112,
+      "uncompressed_sha256": "315c16d04d133a0762f8994de524979ec073003431eced6bdd36366fd743c8fd"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/config-preflight.json",
+      "bytes": 2251,
+      "sha256": "455617b557faf88977c58ba14bd0ee5608f8ee5ff764311e523c8c78e0e22ae5",
+      "uncompressed_bytes": 2251,
+      "uncompressed_sha256": "455617b557faf88977c58ba14bd0ee5608f8ee5ff764311e523c8c78e0e22ae5"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper-native-origin.txt",
+      "bytes": 71,
+      "sha256": "28894d458c70f9d4d626d58cd6cec988774980ad795872e316a65768d80b1e3e",
+      "uncompressed_bytes": 71,
+      "uncompressed_sha256": "28894d458c70f9d4d626d58cd6cec988774980ad795872e316a65768d80b1e3e"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper-native.bin.gz",
+      "bytes": 29127,
+      "sha256": "12b52f2faf56d55d21e7f8d49a16bffd2ab133cfd86878bb07fa1a349ae7eab2",
+      "uncompressed_bytes": 71568,
+      "uncompressed_sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper-native.sha256",
+      "bytes": 149,
+      "sha256": "3a4186a26ded76667e1e2aec918fb551e46d11858d701f415ccf9d5de620c6a9",
+      "uncompressed_bytes": 149,
+      "uncompressed_sha256": "3a4186a26ded76667e1e2aec918fb551e46d11858d701f415ccf9d5de620c6a9"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper-source-after.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper-source-before.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper.command",
+      "bytes": 198,
+      "sha256": "8aa9e12c35cda5dbe475bfd049610f462615350153f18ae5079c223b83d871c1",
+      "uncompressed_bytes": 198,
+      "uncompressed_sha256": "8aa9e12c35cda5dbe475bfd049610f462615350153f18ae5079c223b83d871c1"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper.json.gz",
+      "bytes": 25742,
+      "sha256": "cd3bb714be1a973570ceb2b1e2f74285b7b8d610ef2e212464cbf32daaacea13",
+      "uncompressed_bytes": 126889,
+      "uncompressed_sha256": "7ae2276379564036f05585764d9c341ce5272e1e0d2678b4308b2d7f6daf98e1"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper.meta",
+      "bytes": 30,
+      "sha256": "9f36e094906a205d23880895051a93f667de7db9f0778158d0dc04ea8a979b57",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "9f36e094906a205d23880895051a93f667de7db9f0778158d0dc04ea8a979b57"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/copper.stdout",
+      "bytes": 89,
+      "sha256": "621c216ef1fe7f50abe6f16c58a6d3585b649799932ad0689531721874e45f74",
+      "uncompressed_bytes": 89,
+      "uncompressed_sha256": "621c216ef1fe7f50abe6f16c58a6d3585b649799932ad0689531721874e45f74"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/native-elf-notes.txt",
+      "bytes": 666,
+      "sha256": "71ea0cb61a91579f1da186c16094bee7b61af81e215a3b95f1eaeae5efb2eb84",
+      "uncompressed_bytes": 666,
+      "uncompressed_sha256": "71ea0cb61a91579f1da186c16094bee7b61af81e215a3b95f1eaeae5efb2eb84"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/phase.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+      "uncompressed_bytes": 7,
+      "uncompressed_sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp-native-origin.txt",
+      "bytes": 71,
+      "sha256": "ebf5746d7f7153bcb5bab327d0ec0819ab7cd6804d011d2e56c03166eb791b3f",
+      "uncompressed_bytes": 71,
+      "uncompressed_sha256": "ebf5746d7f7153bcb5bab327d0ec0819ab7cd6804d011d2e56c03166eb791b3f"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp-native.bin.gz",
+      "bytes": 29127,
+      "sha256": "12b52f2faf56d55d21e7f8d49a16bffd2ab133cfd86878bb07fa1a349ae7eab2",
+      "uncompressed_bytes": 71568,
+      "uncompressed_sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp-native.sha256",
+      "bytes": 147,
+      "sha256": "fa38f742f67b0730867fda59aa978c746a32f09309cd75f47de52871d44e9524",
+      "uncompressed_bytes": 147,
+      "uncompressed_sha256": "fa38f742f67b0730867fda59aa978c746a32f09309cd75f47de52871d44e9524"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp-source-after.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp-source-before.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp.command",
+      "bytes": 194,
+      "sha256": "bf911e14b4d9e65a81a32d788f92016cc3c2a6df2b474f33d21da58e3500be8d",
+      "uncompressed_bytes": 194,
+      "uncompressed_sha256": "bf911e14b4d9e65a81a32d788f92016cc3c2a6df2b474f33d21da58e3500be8d"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp.json.gz",
+      "bytes": 25744,
+      "sha256": "3278ad68adf1cad77d6097f93fa311c67bb6ccdb840ac31ede3c077129765a35",
+      "uncompressed_bytes": 126881,
+      "uncompressed_sha256": "9da07adc3e02163a318c528cd0dc7ca3f015421bbf95805b2764f1dd5ace54de"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp.meta",
+      "bytes": 30,
+      "sha256": "7cd31af1c415eba88e1950faf86120c7ae1ee42c9cd9c822e6bed8826c26e9b2",
+      "uncompressed_bytes": 30,
+      "uncompressed_sha256": "7cd31af1c415eba88e1950faf86120c7ae1ee42c9cd9c822e6bed8826c26e9b2"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/prrp.stdout",
+      "bytes": 88,
+      "sha256": "0c938ff77535ebd484c07d6c34cd30c5b097d08c60fd9591b0a53e7ab47d0d93",
+      "uncompressed_bytes": 88,
+      "uncompressed_sha256": "0c938ff77535ebd484c07d6c34cd30c5b097d08c60fd9591b0a53e7ab47d0d93"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/source-after.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/source-before.sha256.gz",
+      "bytes": 72083,
+      "sha256": "ed7ae717dd5d199fc6b97a40b8775835408a75def32dd596eb0c8b9507b26f42",
+      "uncompressed_bytes": 246256,
+      "uncompressed_sha256": "199d999dfbfd653516c2c02294c60d95a2625c11b4dfb70d458d2a1abcef9406"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/tool-inputs-after.stdout",
+      "bytes": 224,
+      "sha256": "d4b4bce5525474291976e520f2051ee3d8a2faf18d0dcc4d79b8b4b322aa8d0d",
+      "uncompressed_bytes": 224,
+      "uncompressed_sha256": "d4b4bce5525474291976e520f2051ee3d8a2faf18d0dcc4d79b8b4b322aa8d0d"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/tool-inputs-before.sha256",
+      "bytes": 596,
+      "sha256": "cf80028bb9b0b3e4027a10f1cd216363e6a2da6547d05e7dfaea58cace4e2ab1",
+      "uncompressed_bytes": 596,
+      "uncompressed_sha256": "cf80028bb9b0b3e4027a10f1cd216363e6a2da6547d05e7dfaea58cace4e2ab1"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/validate.sh",
+      "bytes": 3461,
+      "sha256": "5012dd3c1cccfa5f5397bbd90b814ae1c9639664014dd6de1b18ce938eb61822",
+      "uncompressed_bytes": 3461,
+      "uncompressed_sha256": "5012dd3c1cccfa5f5397bbd90b814ae1c9639664014dd6de1b18ce938eb61822"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/raw/versions.stdout",
+      "bytes": 944,
+      "sha256": "a649cab1428928cc7c12a7ee12078c2da9e6fb80816d8a5a4204ba150309ec46",
+      "uncompressed_bytes": 944,
+      "uncompressed_sha256": "a649cab1428928cc7c12a7ee12078c2da9e6fb80816d8a5a4204ba150309ec46"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/prrp-local/chain/ApprovedConfiguration.sol",
+      "bytes": 294,
+      "sha256": "6d0924443c50b14c74f8424a550e0801dfa1fc8e3e27796ffd1cf0eca7953b3d"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/prrp-local/chain/PrrpChainLayer.sol",
+      "bytes": 13371,
+      "sha256": "fb839e9f1c2b6343d43aea8d64faed6527b8eda01d6199cba775afe8dd31c10c"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/prrp-local/chain/configuration.json",
+      "bytes": 1266,
+      "sha256": "6666a9d5febeb2bb225a536e6a3ee2e1ce2ac9c5dc10e56a39422ec2d27ff38a"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/prrp-local/CoreMine.json.gz",
+      "bytes": 77285,
+      "sha256": "783362735a9d84ffbef3872acf1cc9678db17e4c1ac9ffb716d103e71762e7dd",
+      "uncompressed_bytes": 302983,
+      "uncompressed_sha256": "23504cdb76f43acc4fa5f6eb4069e003ab826a97ef674095fd83da8a091ae8a6"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/prrp-local/CoreToken.json.gz",
+      "bytes": 28460,
+      "sha256": "703d726e447647a66489ae886a92c1a8683759e3b7d38110c7bbe9a00f4575bf",
+      "uncompressed_bytes": 131310,
+      "uncompressed_sha256": "d54b1edd31d09ecfd2a0c68d692a153e6eb201f1f70b407278ac15a130995d1a"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/copper-local/chain/ApprovedConfiguration.sol",
+      "bytes": 294,
+      "sha256": "420b8d0fe47803511401cd7cfe10d514391fe7a9fc80c8f2edd53d305983a6e9"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/copper-local/chain/PrrpChainLayer.sol",
+      "bytes": 13371,
+      "sha256": "4881af1b1359810f9b9c6c1742776542a83d737169825e0dfb938ca7e332828c"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/copper-local/chain/configuration.json",
+      "bytes": 1270,
+      "sha256": "32c34c3216b48a51659f24a050a2e24a19dae77b341855954a76f0ae83104286"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/copper-local/CoreMine.json.gz",
+      "bytes": 77302,
+      "sha256": "8840d3da95b288b4e73d9288bbc9071a1c1da729f3255c69024af7fbf0902edb",
+      "uncompressed_bytes": 302995,
+      "uncompressed_sha256": "f7679ac3e71eea700489379f2db338bfa4d397212153bccbbfb6a190575fd903"
+    },
+    {
+      "path": "evidence/evm/current-native-904002d/build/copper-local/CoreToken.json.gz",
+      "bytes": 28459,
+      "sha256": "558d40c1c745cc848506e61dec8c21b3870ffa4f2fa47720712c15abfa4e78f2",
+      "uncompressed_bytes": 131322,
+      "uncompressed_sha256": "62aa693834e595f8b131a287e3683c11c69b10bb81b27573995817b5d9957d62"
+    }
+  ]
+}
