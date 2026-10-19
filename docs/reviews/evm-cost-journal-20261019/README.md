@@ -1,0 +1,11 @@
+# Opt-in EVM transaction cost journal
+
+The existing local chain/demo now offers an exclusive mode0600 fsynced JSONL cost journal; it records transaction intent, submitted hash, mined receipt, available details and abort. Failed mined transactions preserve the actual hash/receipt in a RuntimeError-compatible exception. Default work, proof rules, windows, APIs and output remain unchanged when disabled. Unknown prices/deposits/refunds remain unknown, distinct from observed value and zero.
+
+Both original affected Source/synthetic DATA and final real-integration DATA axes clear their exact scopes. Eleven synthetic controls pass. The two genuine full-work native local demonstrations each bind all ten successful transactions to43 journal records, including three explicit advances. One separate real reverted creation records status0,53,064gas,106,128,000,000,000wei loss, exactly one nonce advance, and six abort records without retry. The failed transaction is generic plumbing, not a failed mining proof.
+
+Every306 prior non-evidence image of the tested tree matches the composed tree; only28 prior reviewed documentation receipt files are additional. Existing results are carried by exact runtime identity with their actual original HEADs; no new merged test, native invocation or savings result is asserted. Source/retained evidence history and original RED/error results are preserved.
+
+Raw success gas/fees are7,425,952gas/13,600,545,351,450,969wei for PRRP and7,423,813gas/13,598,176,635,510,000wei for Copper. They include deployment/advances and are not matched before/after measurements. Full lifecycle failure/recovery, crash/power-loss durability, proof-failure costs, matched savings/deployment break-even, complete native/shared currency/live/public and PRRP pin remain unaccepted. Original provider/execution/public boundaries remain unchanged.
+
+Five retained generated-source/command files contain original trailing whitespace. Their bytes are losslessly gzip-encoded with explicit logical-path identities in `raw-encoding.json`; the original evidence manifest and source-history commits remain unchanged. No raw byte is trimmed or corrected. The initial stage failure is retained in Root publication logs.

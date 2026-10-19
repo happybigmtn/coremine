@@ -1,0 +1,70 @@
+{
+  "reason": "Preserve exact reviewed raw bytes while avoiding raw whitespace violations; original manifest logical paths resolve through this map. Original history commits remain unchanged.",
+  "files": [
+    {
+      "original": "evidence/evm/cost-journal-integration/generated/copper-local/PrrpChainLayer.sol",
+      "encoded": "evidence/evm/cost-journal-integration/generated/copper-local/PrrpChainLayer.sol.gz",
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 13371,
+        "sha256": "4881af1b1359810f9b9c6c1742776542a83d737169825e0dfb938ca7e332828c"
+      },
+      "encoded_identity": {
+        "bytes": 4468,
+        "sha256": "7408f68a3dd291ddd6f16b08144e367f3a8503bc14fe3f8c71cb676cd29c398c"
+      }
+    },
+    {
+      "original": "evidence/evm/cost-journal-integration/generated/prrp-local/PrrpChainLayer.sol",
+      "encoded": "evidence/evm/cost-journal-integration/generated/prrp-local/PrrpChainLayer.sol.gz",
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 13371,
+        "sha256": "fb839e9f1c2b6343d43aea8d64faed6527b8eda01d6199cba775afe8dd31c10c"
+      },
+      "encoded_identity": {
+        "bytes": 4467,
+        "sha256": "e378a7298d753b5d548b462ea2cf6ca52ac98c0df4f55daec95d6fb1a5ba4c2f"
+      }
+    },
+    {
+      "original": "evidence/evm/cost-journal-integration/raw/copper.command",
+      "encoded": "evidence/evm/cost-journal-integration/raw/copper.command.gz",
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 300,
+        "sha256": "80c4ee55670b0b58ed417210467fdd9f8ba42b045c2101a886416afda5e880be"
+      },
+      "encoded_identity": {
+        "bytes": 172,
+        "sha256": "eb92b3cedd8a4a3d453319091705a8aaadbe8891ffb91fdbabf372d7830a930c"
+      }
+    },
+    {
+      "original": "evidence/evm/cost-journal-integration/raw/failed-creation.command",
+      "encoded": "evidence/evm/cost-journal-integration/raw/failed-creation.command.gz",
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 211,
+        "sha256": "337db9db713e1db16b64d43e58132c0f7448d69ebc289c6c64dc9f1e3a44fa90"
+      },
+      "encoded_identity": {
+        "bytes": 137,
+        "sha256": "bdf7eacd8b48c5beb0331403315542fe99072311a397a283c483e0b8b64ccb26"
+      }
+    },
+    {
+      "original": "evidence/evm/cost-journal-integration/raw/prrp.command",
+      "encoded": "evidence/evm/cost-journal-integration/raw/prrp.command.gz",
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 294,
+        "sha256": "5c3fbcbf263918bf42b09fd23c0c08a181d5a5c3473dfb4aca6e9852f6e293aa"
+      },
+      "encoded_identity": {
+        "bytes": 169,
+        "sha256": "b20ed7f08f0dcb97c3c827914e6dc46fcab8eb372d7c89c0a2741e52535b808b"
+      }
+    }
+  ]
+}

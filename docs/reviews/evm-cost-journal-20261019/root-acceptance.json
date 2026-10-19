@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-19T02:31:12.196049+00:00",
+  "base_private": "f90bc90f7ed3539c4ac6068fbbfe90646fca031e",
+  "reviewed_source": "798a1c454d7c178188902e13f2e630353025d92c",
+  "reviewed_evidence": "d8b5c58ea856a3369bc28555f9b9113b92dd3cae",
+  "both_source_synthetic_and_final_data_axes_clear": true,
+  "raw_descriptor_checks": 96,
+  "reviews_decoded_identities": {
+    "source-standards.md.gz": {
+      "bytes": 2382,
+      "sha256": "dba6bca148349573a3ac95229c04c5bdbb707d60311a73e0a968e8fb3a928a26"
+    },
+    "source-standards.json.gz": {
+      "bytes": 13677,
+      "sha256": "b155df96d0e1bf57cfc418137cdd4599dcb54d0acb6517ece64b8359e2deef47"
+    },
+    "source-spec.md.gz": {
+      "bytes": 2662,
+      "sha256": "090c4c8b9662e9a8857330811703855e3091af62f898b9da3c9216e0755fafad"
+    },
+    "source-spec.json.gz": {
+      "bytes": 14615,
+      "sha256": "ace661628df61c00db9136224100c7a1b00a4e109fe2d712c3a4b7105e959bbe"
+    },
+    "integration-standards.md.gz": {
+      "bytes": 2693,
+      "sha256": "8fb2b20f8bf5b443d067e6830977d94c751b37f36b9f67fd126e8b2a3de967a4"
+    },
+    "integration-standards.json.gz": {
+      "bytes": 45409,
+      "sha256": "738319ba0bfcbd4bcb70bf2524a161b0ed126315ab24848b279b6f7b114e87c8"
+    },
+    "integration-spec.md.gz": {
+      "bytes": 2318,
+      "sha256": "617ab7c4077e19b3a133b32ec798bcda5e137e1c34113ecaa66cf1795deb2906"
+    },
+    "integration-spec.json.gz": {
+      "bytes": 26654,
+      "sha256": "c56f2d0e77bbb04d89c2097fcb2407400ede02abb134c0efbb77f62d56ed9341"
+    }
+  },
+  "accepted_scope": "Opt-in journal/default-preserving failed hash and receipt;11 synthetic controls plus two full native local demos and one generic reverted creation at their original tested Source identities",
+  "new_composed_test_run": false,
+  "carry": "All306 prior non-evidence images match exact tested Source. Only28 prior reviewed documentation receipt files added. Test outcomes retain original HEAD/timing, not relabelled as a fresh Main run.",
+  "limits": "No proof-specific failure, power-loss/crash durability, complete recovery, matched lifecycle savings/breakeven, shared/live/fullnative/public/PRRP-pin qualification. All prior failures and stops retained."
+}
