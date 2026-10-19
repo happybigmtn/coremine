@@ -221,3 +221,42 @@ and signed message bytes must match the copy before a journal entry or broadcast
 Legacy unbudgeted helper callers retain their existing signer compatibility.
 This is a source-only correction; its interface/refusal/byte-identity controls
 are UNRUN and do not grant worker or runtime acceptance.
+
+
+The proposed finite-bootstrap IPC controls are SOURCE ONLY and UNRUN. The two
+`finite_epoch_bootstrap_` Rust tests select eight fixed phases in the existing
+Node IPC fixture, with both token programs. New-mode setup creates a currency
+through `createCurrencyV2` and leaves it without an epoch. Only
+`stepNativeEpochV1` submits start/seed; the old manual setup remains confined to
+old mining journeys. New-mode execution skips the native-miner build and every
+mining/proof/client tick path.
+
+The proposed controls retain real bank fee/rent admission, no-sign/no-send
+fee/reserve/rent-cap refusals, fsynced lost-start/lost-seed reply recovery after
+process SIGKILL, same-start-slot pending results, and finalized read fences before
+handing off the actual nonzero seeded account. Distinct new-journal callers
+observe the existing epoch and seeded no-op; this is not a simultaneous
+simulation-to-submission race benchmark. Payer debits must equal actual fees plus
+net rent; epoch rent is checked against its genuine handler-created data length.
+Wrong genesis and payer-bound checkpoint reuse must refuse. No work or minting
+occurs in these controls.
+
+LiteSVM does not produce consensus blocks. The fixture retains the actual
+starting-bank hash, rotates its blockhash cache, and controls Clock/SlotHashes to
+represent later-block availability, absent starting hash and genuinely expired
+retained history. Real handlers derive the seed; no program-account or seed bytes
+are fabricated. Current finite caller behavior returns waiting-starting-hash for
+both unavailable and predeadline-expired history. The tests distinguish those
+input conditions and preserve the missing early-replacement caller behavior as
+an OPEN residual. Controlled snapshot finality is not independent-provider or
+public consensus finality. A seeded-epoch response still has ready_to_mine=false;
+the full durable worker, later epochs/status/resume/stop, live work/proof windows
+and shared/public acceptance remain separate.
+
+Prospective validation, not executed: configured offline TypeScript checking,
+then the pinned host `cargo test --offline --locked --jobs 2 --manifest-path
+solana/programs/solana/Cargo.toml --test native_client finite_epoch_bootstrap_
+-- --test-threads=1 --nocapture`, using the admitted unchanged SBF inputs and
+cached Node/Kit dependencies. A separately eligible bounded local phase and both
+original affected Source/DATA votes are required. All original refusal and
+external/continuous/live/RPC/public-operation holds remain intact.

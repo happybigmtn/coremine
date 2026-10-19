@@ -1,0 +1,33 @@
+{
+  "original_evidence": "8b5f84f55688d72ded9b27803c86377b42bc7a35",
+  "entries": [
+    {
+      "original_path": "evidence/agent/native-epoch-ipc-validation/raw/runtime/command.txt",
+      "original_bytes": 258,
+      "original_sha256": "76d31e0dcaa88107bfcbf8d1e77aa51627bb5032bfb60efb83eaa9465968c4a4",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-epoch-ipc-validation/raw/runtime/command.txt.gz",
+      "encoded_bytes": 204,
+      "encoded_sha256": "0549aec2c2f79513827010b40d8b7f6a16d27c9440fcbeeb4d8128ee4b4423c0"
+    },
+    {
+      "original_path": "evidence/agent/native-epoch-ipc-validation/raw/runtime/stdout",
+      "original_bytes": 7060,
+      "original_sha256": "0a95ea57015e7db517f3a0346c4af54670e518969da17406c5740f58344c38fc",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-epoch-ipc-validation/raw/runtime/stdout.gz",
+      "encoded_bytes": 1476,
+      "encoded_sha256": "51bd7789c9ad9a079da3c2fd4ecac2ef9dee6f0d3060de9c192d5417aec752de"
+    },
+    {
+      "original_path": "evidence/agent/native-epoch-ipc-validation/raw/strict/command.txt",
+      "original_bytes": 247,
+      "original_sha256": "036d616369a5a32f8fd9dce8f5be1729eda8f315743e7f03d09a321f911c752f",
+      "encoding": "gzip",
+      "encoded_path": "evidence/agent/native-epoch-ipc-validation/raw/strict/command.txt.gz",
+      "encoded_bytes": 172,
+      "encoded_sha256": "f6467ac3851950611bc5f11d3974c4a10f105f1016b8b57d2a4f0c1d4b42fe36"
+    }
+  ],
+  "reason": "Lossless byte preservation after retained publication whitespace failure; original manifests/raw remain in immutable ancestry; decode before validation"
+}

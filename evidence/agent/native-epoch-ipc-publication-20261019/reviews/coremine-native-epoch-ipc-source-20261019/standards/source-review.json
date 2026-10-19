@@ -1,0 +1,203 @@
+{
+  "review_role": "original independent Standards affected Source only",
+  "base": "98eabca216695fd1251825fe58b36cd1750eb171",
+  "head": "b76430056fd4ecd1e59658458263611f0e264e0a",
+  "evidence_head": "3a7642ba712d40f71a8d59dd3fd2163d505f1222",
+  "source_verdict": "CLEAR_SCOPED_PROPOSED_CONTROLS",
+  "data_verdict": "ALL_UNRUN",
+  "reviewer_execution": false,
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-epoch-ipc-source-20261019/evidence/agent/native-epoch-ipc-source/manifest.json",
+    "bytes": 6309,
+    "sha256": "8ac08a56401635e5296c827b3ae38fa877e0181094afdf8e5ec78bacab776bf5"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-epoch-ipc-source-20261019/evidence/agent/native-epoch-ipc-source/handoff.md",
+    "bytes": 4288,
+    "sha256": "ee1268c9111e5297d84b9ce67488133293a91e7f3345dc0a096faa7ec5f00f1f"
+  },
+  "source_images": {
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 41678,
+      "sha256": "14855c5a33db8222219bd5b88973a12220e0d8cc14af8af772065534a4778d03"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 44974,
+      "sha256": "95d7481553196bdc8d685ee3df544aae8bb43556df676a4182edfe54346fa7f7"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 18836,
+      "sha256": "90010b0c7e2ec336cdbac712d105615e9a33d8ca75ee7940cd85e2d1ef759d24"
+    }
+  },
+  "unchanged_images": {
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    }
+  },
+  "declared_future_inputs": {
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/solana.so": {
+      "bytes": 682040,
+      "sha256": "b95dc42a38ebd24a3a92be581ef17819daad87ee9f29407f4911e9a4dc65d897"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/coremine_token_gate.so": {
+      "bytes": 127264,
+      "sha256": "3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/deploy/coremine_advance_proxy.so": {
+      "bytes": 767552,
+      "sha256": "ab0cd7f6c87a53ce20dc7cf375149dfc09eeecf93d92bf7dc52023bcc697126e"
+    },
+    "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo": {
+      "bytes": 42839824,
+      "sha256": "828980723df339d62434390e9fb8ef8831036583343ae2316b7ab5646b5c1953"
+    },
+    "/home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc": {
+      "bytes": 645000,
+      "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/accounts_db.rs": {
+      "bytes": 20605,
+      "sha256": "ab9aa19dd4ab16d290ed37a981d459e2f9ea759234a9b6e65f9ea46172c05605"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-fee-4.3.2/src/lib.rs": {
+      "bytes": 3837,
+      "sha256": "ef2edccd6b5a4f8095e8473eb0ec0cc5afff3e60c07493194c95c10780ef1349"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-runtime-transaction-4.3.2/src/transaction_meta.rs": {
+      "bytes": 12823,
+      "sha256": "bca73591af8c2466cd1417f5bbd97a9debd25c2a3d688db56332ac4b95dbdb68"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/sanitized.rs": {
+      "bytes": 27824,
+      "sha256": "6b01691ce0f4436628ef1ed11db6f9af6e51b197db33f0605308f1bfea38b19c"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/solana-message-4.6.0/src/versions/sanitized.rs": {
+      "bytes": 1482,
+      "sha256": "77cabec0826d6daceb857463b47dfa931d4af47cf8acdb391fe9a09845f61c4b"
+    }
+  },
+  "verification": {
+    "three_source_git_size_hash": true,
+    "twelve_base_head_unchanged_git_size_hash": true,
+    "fifteen_declared_input_size_hash": true,
+    "handoff_evidence_git_size_hash": true,
+    "unchanged_bank_helper_and_two_test_prefix_byte_exact": true,
+    "declared_inputs_not_future_run_admission": true
+  },
+  "standards": {
+    "canonical": "Current Papertrade AGENTS/PRRP goal/acceleration and established original Standards role",
+    "solana_skill": "Read-only source and pinned cached primary SDK/crate reasoning; user scope overrides execution instructions",
+    "heuristic_baseline": "Fowler12 judgment-only; documented repository rules override; no tooling/style nit raised"
+  },
+  "source_assessment": {
+    "isolation": "Rust bootstrap mode skips MINER_BUILD.call_once and selects eight fixed phases; returns before old proof/lifecycle count assertions. TS bootstrap branch is disjoint from existing NativeMiningClient journey body; module import does not open/tick miner",
+    "setup": "Actual CreateCurrencyV2 only; old manual StartEpoch/FixSeed gated by phase setup-commit. New phase verifies latestEpoch0 and absent epoch before public finite caller",
+    "policy": "Actual bank fee/balance/rent adapter reused; low fee cap, insufficient reserve and zero rent cap expect distinctive refusals plus zero signer/broadcast and empty pending/completed journal",
+    "lost_response": "Actual stage classified and bank send succeeds before response error; Node uncertain phases SIGKILL only on send reply error; Rust final lost2/committed3 guards require actual setup/start/seed commitments",
+    "recovery": "Fresh process reads bootstrap journal; finalized pending action retired before same-slot/account decision; no replacement before authoritative reread",
+    "domain_finality": "Actual native program currency/epoch PDA/type/seed checks remain production. Test checks genesis/payer binding and controls an older preseed bank below retained minContextSlot; rejects before seeded handoff",
+    "seed_oracle": "Rust word(epoch.number) uses32-byte big-endian; recomputation matches unchanged native tagged(label,genesis,program,currency,number,previous_seed,previous_digest,starting_hash). Actual handler seed/seededCount/currency compared",
+    "rent_fees": "New epoch account absent before create, actual owner/data-length rent exactly matched and net other lamports equal held rent; each payer delta equals actual fee plus net account rent; seed additional rent0",
+    "no_worker_authority": "Zero currency.minedTotal/epoch counts/mint supply; no values directory; seeded response stillready_to_minefalse"
+  },
+  "proposed_controls": {
+    "tokens": 2,
+    "phases": [
+      "epoch-setup",
+      "epoch-no-sign",
+      "uncertain-epoch-start",
+      "epoch-after-start",
+      "epoch-hash-controls",
+      "uncertain-epoch-seed",
+      "epoch-finalized-read",
+      "epoch-idempotent"
+    ],
+    "all_unrun": true,
+    "race_limit": "Sequential distinct journal callers observe existing start/seed; no simultaneous simulation-to-submission race test",
+    "owned_bank_control_limit": "Clock and SlotHashes are controlled; saved actual starting bank hash and real cache rotation are not consensus block production/public finality",
+    "expiry_limit": "Missing and genuinely expired retained history both yield current waiting-starting-hash; early replacement remains open",
+    "prospective_limits_not_allocated": {
+      "configured_tsc_seconds": 60,
+      "filtered_host_compile_and_two_tests_seconds": 180
+    }
+  },
+  "prior_evidence_reuse": {
+    "API": "14pass on acf0710635d348467008eb0bdb9868ccd3b623ce only; unchanged production/test images, not b764 runtime",
+    "bank": "2pass on fa309611d364242c5669595b5f3784c3248e3413 only; helper+two bank tests unchanged prefix, not whole current Rust target qualification"
+  },
+  "findings": [],
+  "limits": [
+    "No new compile/typecheck/Node/SVM/RPC/signing/key/funds/program/miner/proof/native/external/public execution by reviewer or accepted DATA for this path",
+    "Three old admitted ELFs are future input references, not re-admitted or executed here",
+    "Full worker, later epochs/status/resume/stop, early expired-hash replacement, simultaneous start races, live10/14s windows and shared/native/public acceptance remain open",
+    "Original adverse/failures/refusals and continuous/live/externalRPC/window/123/238/SERVER/211/Core/native/public provider holds preserved",
+    "Mining currency purpose and native EVM-first/true Solana/shared supply/usability/cost end state unchanged",
+    "Root soleMain/remotes; Source review gives no new runtime/public authority"
+  ]
+}

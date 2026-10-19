@@ -1,0 +1,245 @@
+{
+  "execution_source": "3a7642ba712d40f71a8d59dd3fd2163d505f1222",
+  "stages": {
+    "strict": {
+      "exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 0.427
+    },
+    "runtime": {
+      "exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 13.171
+    }
+  },
+  "total_timed_children_seconds": 13.598,
+  "strict_child_limit_seconds": 60,
+  "runtime_child_limit_seconds": 180,
+  "runtime_child_kill_grace_seconds": 15,
+  "cargo_build_reported_seconds": 5.88,
+  "harness_reported_seconds": 7.26,
+  "tests": 2,
+  "pass": 2,
+  "fail": 0,
+  "ignored": 0,
+  "filtered_out": 22,
+  "committed_transactions": 6,
+  "total_fee_lamports": 30000,
+  "per_token": {
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA": {
+      "committed_transactions": 3,
+      "fee_lamports": 15000,
+      "net_held_rent_lamports": 8178800,
+      "setup_fee": 5000,
+      "setup_held_rent": 6146800,
+      "epoch_account_bytes": 272,
+      "epoch_held_rent": 2032000,
+      "stages": [
+        {
+          "stage": "other",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 6146800,
+          "compute_units": 20528,
+          "packet_bytes": 836,
+          "loaded_account_bytes": 910392,
+          "payer_before": 10000000000,
+          "payer_after": 9993848200
+        },
+        {
+          "stage": "epoch-start",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 2032000,
+          "compute_units": 6385,
+          "packet_bytes": 374,
+          "loaded_account_bytes": 703708,
+          "payer_before": 9993848200,
+          "payer_after": 9991811200
+        },
+        {
+          "stage": "epoch-seed",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 0,
+          "compute_units": 4598,
+          "packet_bytes": 330,
+          "loaded_account_bytes": 703959,
+          "payer_before": 9991811200,
+          "payer_after": 9991806200
+        }
+      ]
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb": {
+      "committed_transactions": 3,
+      "fee_lamports": 15000,
+      "net_held_rent_lamports": 8178800,
+      "setup_fee": 5000,
+      "setup_held_rent": 6146800,
+      "epoch_account_bytes": 272,
+      "epoch_held_rent": 2032000,
+      "stages": [
+        {
+          "stage": "other",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 6146800,
+          "compute_units": 20247,
+          "packet_bytes": 836,
+          "loaded_account_bytes": 1426016,
+          "payer_before": 10000000000,
+          "payer_after": 9993848200
+        },
+        {
+          "stage": "epoch-start",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 2032000,
+          "compute_units": 6719,
+          "packet_bytes": 374,
+          "loaded_account_bytes": 703708,
+          "payer_before": 9993848200,
+          "payer_after": 9991811200
+        },
+        {
+          "stage": "epoch-seed",
+          "fee_lamports": 5000,
+          "other_lamports_delta": 0,
+          "compute_units": 4598,
+          "packet_bytes": 330,
+          "loaded_account_bytes": 703959,
+          "payer_before": 9991811200,
+          "payer_after": 9991806200
+        }
+      ]
+    }
+  },
+  "observed_no_sign_refusals": [
+    {
+      "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "label": "fee",
+      "signatures": 0,
+      "broadcasts": 0
+    },
+    {
+      "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "label": "funds",
+      "signatures": 0,
+      "broadcasts": 0
+    },
+    {
+      "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "label": "rent",
+      "signatures": 0,
+      "broadcasts": 0
+    },
+    {
+      "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "label": "fee",
+      "signatures": 0,
+      "broadcasts": 0
+    },
+    {
+      "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "label": "funds",
+      "signatures": 0,
+      "broadcasts": 0
+    },
+    {
+      "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "label": "rent",
+      "signatures": 0,
+      "broadcasts": 0
+    }
+  ],
+  "retained_history_cases": [
+    {
+      "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "mode": "missing",
+      "history": {
+        "currentSlot": 101,
+        "oldestRetainedSlot": 99,
+        "startSlot": 100,
+        "startingBankHash": "CmpNeggWJ4JaWJeJ8YKN1Zypmk7uvQq3PECGUCAEMbky"
+      },
+      "result": {
+        "state": "waiting-starting-hash",
+        "nextAction": "retry-later",
+        "ready_to_mine": false,
+        "epoch": "6gJQPtsgERqK9Q5gZeMT55vVwfiBPQsJFuCow3zaHdJG",
+        "epochNumber": "1"
+      },
+      "earlyExpiredHashReplacementStillMissing": false
+    },
+    {
+      "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "mode": "expired",
+      "history": {
+        "currentSlot": 102,
+        "oldestRetainedSlot": 101,
+        "startSlot": 100,
+        "startingBankHash": "CmpNeggWJ4JaWJeJ8YKN1Zypmk7uvQq3PECGUCAEMbky"
+      },
+      "result": {
+        "state": "waiting-starting-hash",
+        "nextAction": "retry-later",
+        "ready_to_mine": false,
+        "epoch": "6gJQPtsgERqK9Q5gZeMT55vVwfiBPQsJFuCow3zaHdJG",
+        "epochNumber": "1"
+      },
+      "earlyExpiredHashReplacementStillMissing": true
+    },
+    {
+      "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mode": "missing",
+      "history": {
+        "currentSlot": 101,
+        "oldestRetainedSlot": 99,
+        "startSlot": 100,
+        "startingBankHash": "CmpNeggWJ4JaWJeJ8YKN1Zypmk7uvQq3PECGUCAEMbky"
+      },
+      "result": {
+        "state": "waiting-starting-hash",
+        "nextAction": "retry-later",
+        "ready_to_mine": false,
+        "epoch": "arUZJUzdMmEvsHgYZRQ5JCncb94x7NdkWSjMvFshRmd",
+        "epochNumber": "1"
+      },
+      "earlyExpiredHashReplacementStillMissing": false
+    },
+    {
+      "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "mode": "expired",
+      "history": {
+        "currentSlot": 102,
+        "oldestRetainedSlot": 101,
+        "startSlot": 100,
+        "startingBankHash": "CmpNeggWJ4JaWJeJ8YKN1Zypmk7uvQq3PECGUCAEMbky"
+      },
+      "result": {
+        "state": "waiting-starting-hash",
+        "nextAction": "retry-later",
+        "ready_to_mine": false,
+        "epoch": "arUZJUzdMmEvsHgYZRQ5JCncb94x7NdkWSjMvFshRmd",
+        "epochNumber": "1"
+      },
+      "earlyExpiredHashReplacementStillMissing": true
+    }
+  ],
+  "lost_committed_response_SIGKILLs": 4,
+  "recovery_guarantees": "asserted by passing exact8phase control per token; no duplicate tx/count/mint",
+  "host_binary": {
+    "/home/r/Projects/coremine-native-epoch-ipc-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+      "bytes": 167927104,
+      "sha256": "313c8b50d57dbf6b90eb63143175a0d4066155343aa14efd2b8964da765eb433"
+    }
+  },
+  "full_claim_cost_or_live_window_qualification": false,
+  "original_DATA_votes": "REQUIRED",
+  "admitted_SBF_execution_scope": {
+    "actually_invoked": [
+      "solana.so: Mine createCurrencyV2/startEpoch/fixSeed",
+      "coremine_token_gate.so: currency mint/supply initialization CPI"
+    ],
+    "included_but_not_invoked": [
+      "coremine_advance_proxy.so"
+    ],
+    "SBF_rebuild": false,
+    "mining_commitment_proof_admission_or_collection_instructions_executed": false
+  }
+}

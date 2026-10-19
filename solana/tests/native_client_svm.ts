@@ -39,6 +39,7 @@ import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../c
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
+  stepNativeEpochV1,
   PROGRAM,
   TOKEN_GATE,
 } from "../client/native-client.js";
@@ -76,6 +77,8 @@ async function request(
   ) {
     if (phase.startsWith("uncertain-") && method === "sendTransaction")
       process.kill(process.pid, "SIGKILL");
+    if (epochBootstrapMode && typeof response === "object" && response !== null && "error" in response)
+      return response;
     throw new Error("IPC test RPC error");
   }
   return response.result;
@@ -116,6 +119,8 @@ const transport: RpcTransport = async <TResponse>({
     } as TResponse;
   }
   const result = await request(p.method, p.params);
+  if (epochBootstrapMode && typeof result === "object" && result !== null && "error" in result)
+    return { jsonrpc: "2.0", id: p.id, error: result.error } as TResponse;
   return { jsonrpc: "2.0", id: p.id, result } as TResponse;
 };
 const rpc = createSolanaRpcFromTransport(transport);
@@ -124,6 +129,7 @@ const otherRpc = createSolanaRpcFromTransport(async (config) =>
 );
 const phase = process.argv[2],
   directory = process.argv[3];
+const epochBootstrapMode = phase.startsWith("epoch-") || phase.startsWith("uncertain-epoch-");
 const tokenProgram = address(process.argv[4]);
 const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
@@ -176,7 +182,7 @@ async function submit(
     })
     .send();
 }
-if (phase === "setup-commit") {
+if (phase === "setup-commit" || phase === "epoch-setup") {
   const currency = await pda(
     "native-currency",
     new Uint8Array(bytes(signer.address)),
@@ -241,6 +247,7 @@ if (phase === "setup-commit") {
       },
     ),
   );
+  if (phase === "setup-commit") {
   await submit(
     program.instruction.startEpoch(1n, {
       accounts: {
@@ -265,12 +272,128 @@ if (phase === "setup-commit") {
       },
     }),
   );
+  }
   addresses = { currency, epoch, mint };
   await writeFile(addressFile, JSON.stringify(addresses), { mode: 0o600 });
 } else
   addresses = JSON.parse(
     await readFile(addressFile, "utf8"),
   ) as typeof addresses;
+// SOURCE ONLY: finite caller integration controls; no mining worker is opened.
+if (epochBootstrapMode) {
+  const bootstrapDirectory = join(directory, "epoch-bootstrap");
+  const options = { rpc, signer, currency: addresses.currency,
+    expectedGenesis: await rpc.getGenesisHash().send(), directory: bootstrapDirectory,
+    maximumPriorityMicroLamports: 0n, maximumTransactionFeeLamports: 100_000n,
+    maximumEpochRentLamports: 10_000_000n, balanceReserveLamports: 1_000_000n };
+  const checkpoint = async () => JSON.parse(await readFile(join(bootstrapDirectory,"epoch-bootstrap-v1.json"),"utf8")) as {
+    completedActions:Array<string>; minimumContextSlot?:string; pending?:{action:string;wireBase64:string;signature:string};
+  };
+  const noMiningValues = async () => {
+    await assert.rejects(lstat(join(bootstrapDirectory,"values")),{code:"ENOENT"});
+  };
+  let result: unknown;
+  if (phase === "epoch-setup") {
+    assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,0n);
+    await assert.rejects(program.account.nativeEpoch.fetch(addresses.epoch));
+    result = { createdWithoutEpoch:true };
+  } else if (phase === "epoch-no-sign") {
+    for (const [label,policy,pattern] of [
+      ["fee",{maximumTransactionFeeLamports:1n},/fee exceeds caller cap/],
+      ["funds",{balanceReserveLamports:10_000_000_000n},/cannot cover exact fee/],
+      ["rent",{maximumEpochRentLamports:0n},/rent is unavailable or exceeds/],
+    ] as const) {
+      let signatures=0;
+      const counted={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+        signatures+=1;return signer.signTransactions(...args);
+      }};
+      const before=broadcasts;
+      const badDirectory=join(directory,`epoch-refused-${label}`);
+      await assert.rejects(stepNativeEpochV1({...options,...policy,signer:counted,directory:badDirectory}),pattern);
+      assert.equal(signatures,0);assert.equal(broadcasts,before);
+      const journal=JSON.parse(await readFile(join(badDirectory,"epoch-bootstrap-v1.json"),"utf8"));
+      assert.equal(journal.pending,undefined);assert.deepEqual(journal.completedActions,[]);
+      await assert.rejects(lstat(join(badDirectory,"values")),{code:"ENOENT"});
+      console.error(JSON.stringify({epoch_budget_refusal:{tokenProgram,label,signatures,broadcasts:broadcasts-before}}));
+    }
+    result={noSignatureOrBroadcast:true};
+  } else if (phase === "uncertain-epoch-start" || phase === "uncertain-epoch-seed") {
+    if (phase === "uncertain-epoch-seed") await request("testEpochHashes",["available"]);
+    await request("testDropNextSendResponse");
+    await stepNativeEpochV1(options);
+    assert.fail("lost committed response must kill this process after the fsynced journal");
+  } else if (phase === "epoch-after-start") {
+    const previous=await checkpoint();assert.equal(previous.pending?.action,"epoch-start:1");
+    const before=broadcasts;
+    assert.equal((await stepNativeEpochV1(options)).state,"pending","retire finalized pending before account-driven decision");
+    const next=await stepNativeEpochV1(options);assert.equal(next.state,"waiting-starting-block");
+    assert.equal(next.ready_to_mine,false);assert.equal(broadcasts,before);
+    const currency=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
+    assert.equal(currency.latestEpoch,1n);assert.equal(currency.seededCount,0n);
+    const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+    assert.ok(new Uint8Array(epoch.seed).every(value=>value===0));
+    const competing=await stepNativeEpochV1({...options,directory:join(directory,"competing-bootstrap")});
+    assert.equal(competing.state,"waiting-starting-block");assert.equal(broadcasts,before);
+    const journal=await checkpoint();assert.equal(journal.pending,undefined);
+    assert.deepEqual(journal.completedActions,["epoch-start:1"]);
+    result=next;
+  } else if (phase === "epoch-hash-controls") {
+    const before=broadcasts;
+    for (const mode of ["missing","expired"] as const) {
+      const history=await request("testEpochHashes",[mode]) as {startSlot:number;oldestRetainedSlot:number;currentSlot:number};
+      assert.ok(history.currentSlot>history.startSlot);
+      if(mode==="missing")assert.ok(history.oldestRetainedSlot<history.startSlot);
+      else assert.ok(history.oldestRetainedSlot>history.startSlot);
+      const next=await stepNativeEpochV1(options);
+      assert.equal(next.state,"waiting-starting-hash");assert.equal(next.ready_to_mine,false);
+      assert.equal(broadcasts,before);
+      assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,1n);
+      console.error(JSON.stringify({epoch_history_refusal:{tokenProgram,mode,history,result:next,
+        earlyExpiredHashReplacementStillMissing:mode==="expired"}}));
+    }
+    result={missingVsRetainedExpiryDistinguished:true,earlyReplacementImplemented:false};
+  } else if (phase === "epoch-finalized-read") {
+    const previous=await checkpoint();assert.equal(previous.pending?.action,"epoch-seed:1");
+    const before=broadcasts;
+    assert.equal((await stepNativeEpochV1(options)).state,"pending");
+    const floor=BigInt((await checkpoint()).minimumContextSlot??"0");
+    await request("testFinalizedBeforeCollection",[true]);
+    await assert.rejects(stepNativeEpochV1(options),/Minimum context slot|durable fence/);
+    assert.ok(BigInt((await checkpoint()).minimumContextSlot??"0")>=floor);
+    await request("testFinalizedBeforeCollection",[false]);
+    const next=await stepNativeEpochV1(options);
+    assert.equal(next.state,"seeded-epoch");assert.equal(next.nextAction,"open-single-epoch");
+    assert.equal(next.epoch,addresses.epoch);assert.equal(next.epochNumber,"1");assert.equal(next.ready_to_mine,false);
+    const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch,{commitment:"finalized",minContextSlot:floor})).data;
+    assert.equal(epoch.currency,addresses.currency);assert.equal(epoch.number,1n);
+    assert.ok(new Uint8Array(epoch.seed).some(Boolean));assert.equal(broadcasts,before);
+    result=next;
+  } else if (phase === "epoch-idempotent") {
+    const before=broadcasts;
+    const first=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+    for(const callerDirectory of [bootstrapDirectory,join(directory,"competing-bootstrap")]) {
+      const next=await stepNativeEpochV1({...options,directory:callerDirectory});
+      assert.equal(next.state,"seeded-epoch");assert.equal(next.epoch,addresses.epoch);
+    }
+    const latest=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+    assert.deepEqual(latest,first);assert.equal(broadcasts,before);
+    const currency=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
+    assert.equal(currency.latestEpoch,1n);assert.equal(currency.seededCount,1n);assert.equal(currency.lastSeededEpoch,1n);
+    assert.equal(currency.minedTotal,0n);assert.equal(latest.count,0n);assert.equal(latest.collectedCount,0n);
+    assert.equal((await fetchMint(rpc,addresses.mint)).data.supply,0n);
+    const journal=await checkpoint();assert.equal(journal.pending,undefined);
+    assert.deepEqual(journal.completedActions,["epoch-start:1","epoch-seed:1"]);
+    await assert.rejects(stepNativeEpochV1({...options,expectedGenesis:address("11111111111111111111111111111111")}),/genesis differs/);
+    const otherWallet=await request("testRecipientWallet") as {bytes:Array<number>};
+    const otherSigner=await createKeyPairSignerFromBytes(new Uint8Array(otherWallet.bytes));
+    await assert.rejects(stepNativeEpochV1({...options,signer:otherSigner}),/binding differs/);
+    assert.equal(broadcasts,before);
+    result={seededIdempotentNoMint:true};
+  } else assert.fail(`unknown finite epoch phase ${phase}`);
+  await noMiningValues();
+  await request("testResult",[{phase,result}]);
+  input.close();process.stdin.unref();
+} else {
 const journeyDirectory = join(
   directory,
   phase === "expired-new-worker" ? "expired-journey" : "journey",
@@ -674,3 +797,5 @@ if (phase === "expired-new-worker") {
 await request("testResult", [{ phase, result: final }]);
 input.close();
 process.stdin.unref();
+
+}
