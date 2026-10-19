@@ -13,6 +13,9 @@ import {
   getAddressEncoder,
   getU64Encoder,
   getBase64EncodedWireTransaction,
+  getBase64Encoder,
+  getTransactionDecoder,
+  getSignatureFromTransaction,
   createTransactionMessage,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
@@ -395,12 +398,42 @@ if (coldMode && (phase.startsWith("cold-") || phase.startsWith("uncertain-cold-"
   } else if(phase === "cold-seeded") {
     const first=await stepNativeMiningV1(options);assert.equal(first.phase,"bootstrap");
     await noWork();
+    const beforeCommit=broadcasts;
     const next=await stepNativeMiningV1(options);assert.equal(next.phase,"mining");
     if(next.phase!=="mining")assert.fail("actual finalized seed must hand off");
-    assert.equal(next.epoch,addresses.epoch);assert.equal(next.state,"submitted");assert.equal(next.ready_to_mine,false);
+    assert.equal(next.epoch,addresses.epoch);assert.equal(next.state,"pending");assert.equal(next.ready_to_mine,false);
+    assert.equal(broadcasts,beforeCommit+1,"one commitment wire is broadcast before its finalized receipt is observed");
+    const journalFile=join(directoryRoot,"mining","journey.json");
+    const pendingCommit=JSON.parse(await readFile(journalFile,"utf8"));
+    assert.ok(pendingCommit.pending,"initial commitment stays journaled until finalized observation");
+    assert.equal(pendingCommit.pending.action,"commit");
+    assert.equal(typeof pendingCommit.pending.signature,"string");assert.ok(pendingCommit.pending.signature.length>0);
+    assert.equal(typeof pendingCommit.pending.wireBase64,"string");assert.ok(pendingCommit.pending.wireBase64.length>0);
+    assert.deepEqual(pendingCommit.completedActions,[]);assert.ok(pendingCommit.commitment);
+    const savedWire=getTransactionDecoder().decode(getBase64Encoder().encode(pendingCommit.pending.wireBase64));
+    const savedSignature=getSignatureFromTransaction(savedWire);
+    assert.equal(savedSignature,pendingCommit.pending.signature,"the status query identifies the exact fsynced wire");
+    const approvedSelection=JSON.parse(await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8")).selected;
+    const status=await rpc.getSignatureStatuses([savedSignature],{searchTransactionHistory:true}).send();
+    assert.equal(status.value[0]?.confirmationStatus,"finalized");assert.equal(status.value[0]?.err,null);
+    const beforeRetirement=JSON.parse(await readFile(journalFile,"utf8"));
+    assert.deepEqual(beforeRetirement.pending,pendingCommit.pending,"observation does not replace the fsynced signed wire");
+    const retired=await stepNativeMiningV1(options);assert.equal(retired.phase,"mining");
+    if(retired.phase!=="mining")assert.fail("finalized commitment retirement stays with the selected epoch");
+    assert.equal(retired.state,"submitted");assert.equal(retired.epoch,addresses.epoch);
+    const retiredJournal=JSON.parse(await readFile(journalFile,"utf8"));
+    assert.equal(retiredJournal.pending,undefined);assert.deepEqual(retiredJournal.completedActions,["commit"]);
+    assert.equal(retiredJournal.commitment,pendingCommit.commitment);
+    assert.ok(BigInt(retiredJournal.minimumContextSlot)>=status.value[0]!.slot);
+    assert.equal(broadcasts,beforeCommit+1,"finalized retirement must not rebroadcast or prepare a replacement");
+    assert.deepEqual(JSON.parse(await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8")).selected,approvedSelection);
     const committed=await stepNativeMiningV1(options);assert.equal(committed.phase,"mining");
     if(committed.phase!=="mining")assert.fail("selected commitment must remain on its old epoch");
     assert.equal(committed.state,"committed");assert.equal(committed.epoch,addresses.epoch);
+    assert.equal(broadcasts,beforeCommit+1,"account-driven commitment confirmation adds no send");
+    const confirmedJournal=JSON.parse(await readFile(journalFile,"utf8"));
+    assert.equal(confirmedJournal.pending,undefined);assert.deepEqual(confirmedJournal.completedActions,["commit"]);
+    assert.equal(confirmedJournal.commitment,pendingCommit.commitment);
     const selected=JSON.parse(await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8"));
     const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
     assert.equal(selected.selected.epoch,addresses.epoch);assert.equal(selected.selected.number,"1");
