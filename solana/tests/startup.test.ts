@@ -1,4 +1,4 @@
-// Supplied-data controls; the deployment observation controls below are Source-only/UNRUN.
+// Supplied-data and mocked account-observation controls; no loader/SVM admission claim.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PROGRAM, TOKEN_GATE, validateNativeStartupDataV1, admitNativeDeploymentV1, nativeDeploymentCurrencyHashV1,
@@ -71,7 +71,7 @@ test("integer fee caps, refundable rent, reserve, overflow and private metadata 
 });
 
 
-// Proposed mocked-observation controls, not loader/SVM/runtime admission evidence.
+// Mocked-observation controls, not loader/SVM/runtime admission evidence.
 import { createHash } from "node:crypto";
 import { mkdtemp, rm, lstat, writeFile, readFile } from "node:fs/promises";
 import { join } from "node:path";

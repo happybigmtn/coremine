@@ -565,8 +565,9 @@ Use an immutable deployment policy when that power is unacceptable. Fee-message,
 reserve, actual rent and balance guards, consent and full proof verification remain
 separate and unchanged. Budgeted arbitrary-PDA-controller debit remains refused.
 
-New controls in `tests/startup.test.ts` are mocked API Source proposals, **UNRUN**;
-a strict typecheck is only static evidence. Existing loader/token/bank receipts carry
+At the original Source82d proposal, new controls in `tests/startup.test.ts` were
+unrun mocked API proposals. Actual correction-stage mock/static outcomes are retained
+separately in its evidence; a strict typecheck is only static evidence. Existing loader/token/bank receipts carry
 only their original exact scope, not execution of this new admission seam. The owned
 bank IPC fixture does not yet implement `getMultipleAccounts` for this option; actual
 same-bank positive/negative integration requires its separately reviewed finite
@@ -575,3 +576,21 @@ key loader, deployment or public operation is added. Owner42's complete direct
 user-paid worker, durable later epochs and whole-worker status/resume/stop without a
 coordinator/API/aggregator remain unaccepted. Both native families, full security,
 shared supply and complete setup/failure/recovery/refundable-rent cost remain required.
+
+
+The admitted mining client anchors the opened epoch's immutable work fields as a
+hash before loading its bound journal. A refresh must match that anchor before it
+can save a new read floor or reconcile a pending wire; agreeing refreshed batch
+and single reads cannot replace it. Bootstrap may observe an unseeded canonical
+epoch and its later initial seed before selection/open; an already opened or
+persistently selected work epoch cannot change seed or immutable terms. Legacy
+absent-admission behavior remains unchanged.
+
+Mint supply measures outstanding tokens, whereas Mine/Gate mined totals count
+cumulative issuance. Legitimate holder burns can reduce outstanding supply below
+those totals. Admission retains exact cumulative Mine/Gate equality and the mined
+lifetime ceiling, and bounds outstanding supply above by cumulative mined issuance
+plus the immutable airdrop ceiling. A burn does not reduce cumulative counters,
+reopen issuance capacity or authorize new minting. These predicates have
+mock-only API regressions for both token programs; real burn execution retains its
+separate existing `token_gate.rs` evidence scope.

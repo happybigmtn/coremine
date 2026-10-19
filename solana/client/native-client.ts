@@ -334,7 +334,7 @@ async function readNativeDeploymentV1(options: {
   const mint = getMintDecoder().decode(mintBytes);
   if (!mint.isInitialized || mint.decimals !== pins.decimals || !isSome(mint.mintAuthority)
     || mint.mintAuthority.value !== supply || isSome(mint.freezeAuthority)
-    || mint.supply < schedule.minedTotal || mint.supply > schedule.minedLifetime + schedule.airdropCeiling)
+    || mint.supply > schedule.minedTotal + schedule.airdropCeiling)
     throw new Error("Deployment admission mint authority/units/supply differs");
   let selectedEpoch: Epoch | undefined;
   if (options.epoch) {
@@ -817,7 +817,7 @@ export class NativeMiningClient {
   readonly #aggregatePlan?: NativeAggregatePlanV1;
   private precomputeConsent?: Uint8Array;
   private preworkReceipt?:Address;
-  private admittedEpoch?: Epoch;
+  private admittedEpochHash?: string;
   readonly #miningBudget?: Readonly<NativeMiningBudgetV1>;
   private constructor(readonly options: NativeClientOptions, private readonly initialReadFence: bigint = 0n) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
@@ -898,7 +898,7 @@ export class NativeMiningClient {
     let epoch: Epoch;
     if (admission) {
       if (!admission.epoch) throw new Error("Admitted mining epoch is missing");
-      config = admission.currency; epoch = admission.epoch; client.admittedEpoch = admission.epoch;
+      config = admission.currency; epoch = admission.epoch; client.admittedEpochHash = immutableEpochHash(admission.epoch);
     } else if (minimumContextSlot > 0n) {
       const currencyRead = await client.program.account.nativeCurrency.fetchAndContext(options.currency,
         { commitment: "finalized", minContextSlot: minimumContextSlot });
@@ -1072,7 +1072,7 @@ export class NativeMiningClient {
   }
   private async epoch(): Promise<Epoch> {
     const epoch = (await this.program.account.nativeEpoch.fetch(this.options.epoch, this.readOptions())).data;
-    if (this.admittedEpoch && immutableEpochHash(epoch) !== immutableEpochHash(this.admittedEpoch))
+    if (this.admittedEpochHash && immutableEpochHash(epoch) !== this.admittedEpochHash)
       throw new Error("Deployment admission subsequent epoch configuration differs");
     return epoch;
   }
@@ -1190,7 +1190,8 @@ export class NativeMiningClient {
     if (!this.options.deploymentAdmission) return;
     const admitted = await readNativeDeploymentV1({ ...this.options,
       deploymentAdmission: this.options.deploymentAdmission }, this.readOptions("finalized").minContextSlot);
-    this.admittedEpoch = admitted.epoch;
+    if (!admitted.epoch || immutableEpochHash(admitted.epoch) !== this.admittedEpochHash)
+      throw new Error("Deployment admission opened immutable epoch anchor differs");
     this.state().minimumContextSlot = admitted.minimumContextSlot.toString();
     await this.store.save(this.state());
   }
