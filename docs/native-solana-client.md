@@ -445,3 +445,70 @@ and old proof-window mining remain unchanged and are not rerun by these caller
 controls. Simultaneous stale-plan races, full durable worker/later general
 lifecycle/status/resume/stop, live windows, shared-supply/public and PRRP pin
 remain separate unaccepted criteria. Original held scopes persist.
+
+
+## Finite cold-start selection assembly — source proposal
+
+`stepNativeMiningV1(options)` connects the finite epoch caller to one selected
+mining journey. The caller supplies existing transports, signer, currency,
+expected genesis, recipient, private root directory and a mandatory
+`miningBudget`. It provides no epoch override. This API adds no transport factory,
+key loader, polling or worker loop. Every proposed new control below is UNRUN;
+the prior six budget journeys are separately retained at
+`evidence/agent/native-mining-budget-validation/`.
+
+Each call holds the root directory's existing kernel/file lease. Before selection,
+`stepNativeEpochV1` operates in the `bootstrap` subdirectory with the same payer,
+priority cap, maximum transaction fee, potential epoch-rent cap and reserve.
+A pending, missing-hash, delayed-start or failed bootstrap never opens the miner.
+The bootstrap result exposes its durable finalized `minimumContextSlot`;
+a submitted start/seed is still not evidence of a seed. The assembly independently
+rereads the canonical epoch and immutable currency configuration at that fence,
+requires a nonzero seed and a finalized Clock strictly before the commitment
+deadline for first selection, and saves `active-epoch-v1.json` before opening work.
+The selector binds genesis/program/Gate/currency configuration, recipient, payer,
+financial policy, route/authorization/aggregate plan and cleanup policy. Its selected
+epoch address/number/seed are permanent for that private directory.
+
+After selection the caller reads that epoch, even if a newer epoch is discovered
+or the original work window has closed. It never calls bootstrap again in that
+directory and never replaces a prior mining pending wire, proof or collection.
+The selected journey remains in `mining`, using its original checkpoint format,
+consent verification, financial guard, signed-wire reconciliation and full proof.
+One call performs one existing `tick`; it may run that tick's finite C operation.
+An optional second read-fence argument on `open` and the epoch caller preserves
+old default behavior and passes real context forward; the mining floor is saved
+only under its existing tick lease. No supplied readiness flag admits work.
+A mining directory without a selection is refused rather than silently adopted.
+Use existing local journal controls on the mining subdirectory; these do not cancel
+an already signed pending transaction or interrupt a surviving C process.
+
+A closed or expired selected journey stays selected; rotating to another epoch or
+recovering an abandoned local directory requires a separately designed explicit
+lifecycle. This finite API is not the whole one-command agent worker. In particular,
+budgeted arbitrary PDA controllers, executable/mint-layout admission before work,
+full deployment/RPC/key/funds admission, later-epoch autonomy, continuous operation,
+full lifecycle costs, shared supply and live-window/public qualification remain
+required. Key-mode exact recipient message authorization remains enforced before
+computation by the existing client. Permissionless bootstrap preparations may incur
+bounded fees before the mining authorization is checked; no such fee is hidden or
+credited as rent. No program, IDL, seed rule, work window, proof or emission changes.
+
+Two proposed `finite_cold_mining_` Rust controls drive both token programs through
+actual create-without-epoch → finite start → controlled later SlotHashes → finite
+seed → finalized selection → authentic RSA2048/T1000/all64MR work/proof → actual
+ATA+claim collection → atomic cleanup and restart in one bank per token program.
+They retain uncertain committed replies/SIGKILL, context-fence rejection,
+exact payer fee/rent equations, reward/supply/claim counts and wrong-refund rollback.
+New source assertions check no epoch/work on fee/funds/rent refusal, waiting without
+a seed, permanent selection under a later latest epoch, refusal of an explicit epoch
+override, and preservation/reconciliation of an older pending proof wire.
+Controlled LiteSVM Clock/history is not consensus block production or independent
+endpoint finality. No target import, strict check, compiler, miner, SVM or signing
+has run for this proposal. Future eligible validation: configured pinned strict
+TypeScript first; then `cargo test --offline --locked --jobs 2 --manifest-path
+solana/programs/solana/Cargo.toml --test native_client finite_cold_mining_
+-- --test-threads=1 --nocapture`, with exact admitted artifacts/full miner inputs.
+Both original affected reviews and an eligible finite validation assignment remain
+prerequisites. All original provider refusals and held external/continuous/live/
+window/public scopes remain intact; Root alone integrates/remotes.

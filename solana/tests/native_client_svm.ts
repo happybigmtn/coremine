@@ -40,12 +40,15 @@ import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import {
   NativeMiningClient,
   stepNativeEpochV1,
+  stepNativeMiningV1,
+  type NativeClientOptions,
   PROGRAM,
   TOKEN_GATE,
 } from "../client/native-client.js";
 
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
+let staleReadAddress: Address | undefined;
 let epochHistoryFault: string | undefined;
 let miningBudgetUnavailableMethod: string | undefined;
 let broadcasts = 0;
@@ -93,7 +96,7 @@ const transport: RpcTransport = async <TResponse>({
     throw new Error("Controlled mining budget observation unavailable");
   if (p.method === "sendTransaction") broadcasts += 1;
   if (p.method === "sendTransaction" && phase === "uncertain-cleanup") {
-    const journal=JSON.parse(await readFile(join(directory,"journey",checkpointFilename),"utf8"));
+    const journal=JSON.parse(await readFile(join(directory,...(coldMode?["cold-entry","mining"]:["journey"]),checkpointFilename),"utf8"));
     assert.equal(journal.pending.action,cleanupMode==="fallback"?"close-progress":"close-direct-v1");
     if(cleanupMode==="fallback")assert.equal(cleanupFallbackConsumed,true);
   }
@@ -105,13 +108,14 @@ const transport: RpcTransport = async <TResponse>({
     cleanupFallbackConsumed = true;
     return { jsonrpc: "2.0", id: p.id, result } as TResponse;
   }
-  if (p.method === "getAccountInfo" && staleReadFence !== undefined) {
+  if (p.method === "getAccountInfo" && staleReadFence !== undefined
+    && (staleReadAddress === undefined || p.params[0] === staleReadAddress)) {
     const config = p.params[1] as { minContextSlot?: bigint };
     assert.ok(
       BigInt(config.minContextSlot ?? 0) >= staleReadFence,
       "restarted worker must fence lagging pool account reads",
     );
-    staleReadFence = undefined;
+    staleReadFence = undefined; staleReadAddress = undefined;
     return {
       jsonrpc: "2.0",
       id: p.id,
@@ -166,7 +170,8 @@ const tokenProgram = address(process.argv[4]);
 const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
-const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic";
+const coldMode = cleanupMode === "cold";
+const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic" || coldMode;
 const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
 const epochNumber = epochReplacement && ["uncertain-epoch-seed","epoch-finalized-read","epoch-idempotent"].includes(phase) ? 2n : 1n;
@@ -218,7 +223,7 @@ async function submit(
     })
     .send();
 }
-if (phase === "setup-commit" || phase === "epoch-setup") {
+if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup") {
   const currency = await pda(
     "native-currency",
     new Uint8Array(bytes(signer.address)),
@@ -315,8 +320,101 @@ if (phase === "setup-commit" || phase === "epoch-setup") {
   addresses = JSON.parse(
     await readFile(addressFile, "utf8"),
   ) as typeof addresses;
-// SOURCE ONLY: finite caller integration controls; no mining worker is opened.
-if (epochBootstrapMode) {
+// SOURCE ONLY / UNRUN: the finite assembly owns the selection, not the test caller.
+if (coldMode && (phase.startsWith("cold-") || phase.startsWith("uncertain-cold-"))) {
+  const directoryRoot = join(directory, "cold-entry");
+  const options = { rpc, boundaryRpcs: [{ identity: "synthetic-local-observation-a", rpc },
+    { identity: "synthetic-local-observation-b", rpc: otherRpc }] as const,
+    signer, currency: addresses.currency, recipient, directory: directoryRoot,
+    expectedGenesis: await rpc.getGenesisHash().send(), minerExecutable: resolve("../perp_miner/build/perp-miner"),
+    maximumPriorityMicroLamports: 0n, miningBudget, recoverRent: true, cleanupMode: "atomic-direct-v1" as const };
+  const noWork = async () => {
+    await assert.rejects(lstat(join(directoryRoot,"mining","values")), {code:"ENOENT"});
+    const selection=JSON.parse(await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8"));
+    assert.equal(selection.selected,undefined);
+  };
+  let result: unknown;
+  if (phase === "cold-setup") {
+    assert.equal((await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch,0n);
+    await assert.rejects(program.account.nativeEpoch.fetch(addresses.epoch));
+    for(const [label,policy,pattern] of [
+      ["fee",{...miningBudget,maximumFeeLamports:1n},/fee exceeds caller cap/],
+      ["funds",{...miningBudget,reserveLamports:10_000_000_000n},/cannot cover exact fee/],
+      ["rent",{...miningBudget,maximumRentLamports:0n},/rent is unavailable or exceeds/],
+    ] as const) {
+      let signatures=0;const before=broadcasts;
+      const counted={...signer,signTransactions:async(...args:Parameters<typeof signer.signTransactions>)=>{
+        signatures+=1;return signer.signTransactions(...args);
+      }};
+      const refused=join(directory,`cold-refused-${label}`);
+      await assert.rejects(stepNativeMiningV1({...options,signer:counted,directory:refused,miningBudget:policy}),pattern);
+      assert.equal(signatures,0);assert.equal(broadcasts,before);
+      await assert.rejects(lstat(join(refused,"mining")),{code:"ENOENT"});
+      const checkpoint=JSON.parse(await readFile(join(refused,"bootstrap","epoch-bootstrap-v1.json"),"utf8"));
+      assert.equal(checkpoint.pending,undefined);assert.deepEqual(checkpoint.completedActions,[]);
+    }
+    const unknownDirectory=join(directory,"cold-unknown-fee");
+    miningBudgetUnavailableMethod="getFeeForMessage";
+    const beforeUnknown=broadcasts;
+    try {
+      await assert.rejects(stepNativeMiningV1({...options,directory:unknownDirectory}),/observation unavailable/);
+    } finally { miningBudgetUnavailableMethod=undefined; }
+    assert.equal(broadcasts,beforeUnknown);
+    await assert.rejects(lstat(join(unknownDirectory,"mining")),{code:"ENOENT"});
+    const unsigned=JSON.parse(await readFile(join(unknownDirectory,"bootstrap","epoch-bootstrap-v1.json"),"utf8"));
+    assert.equal(unsigned.pending,undefined);assert.deepEqual(unsigned.completedActions,[]);
+    result={createdWithoutEpoch:true,noWorkOrTransactionSignatureOnBudgetRefusal:true};
+  } else if(phase === "uncertain-cold-start" || phase === "uncertain-cold-seed") {
+    if(phase === "uncertain-cold-seed") await request("testEpochHashes",["available"]);
+    await request("testDropNextSendResponse");
+    await stepNativeMiningV1(options);
+    assert.fail("actual committed bootstrap response must be lost after the fsynced wire");
+  } else if(phase === "cold-after-start") {
+    const before=broadcasts;
+    let next=await stepNativeMiningV1(options);assert.equal(next.phase,"bootstrap");
+    if(next.phase!=="bootstrap")assert.fail("no mining while pending bootstrap reconciles");
+    assert.equal(next.bootstrap.state,"pending");await noWork();
+    next=await stepNativeMiningV1(options);assert.equal(next.phase,"bootstrap");
+    if(next.phase!=="bootstrap")assert.fail("starting block has not advanced");
+    assert.equal(next.bootstrap.state,"waiting-starting-block");await noWork();
+    await request("testEpochHashes",["missing"]);
+    next=await stepNativeMiningV1(options);assert.equal(next.phase,"bootstrap");
+    if(next.phase!=="bootstrap")assert.fail("missing starting hash is not a seed");
+    assert.equal(next.bootstrap.state,"waiting-starting-hash");await noWork();
+    assert.equal(broadcasts,before);
+    const failedRoot=join(directory,"cold-retained-bootstrap-failure");
+    await mkdir(join(failedRoot,"bootstrap"),{recursive:true,mode:0o700});
+    const selectedText=await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8");
+    await writeFile(join(failedRoot,"active-epoch-v1.json"),selectedText,{mode:0o600});
+    const failed=JSON.parse(await readFile(join(directoryRoot,"bootstrap","epoch-bootstrap-v1.json"),"utf8"));
+    failed.failure="controlled retained bootstrap failure";
+    await writeFile(join(failedRoot,"bootstrap","epoch-bootstrap-v1.json"),JSON.stringify(failed),{mode:0o600});
+    await assert.rejects(stepNativeMiningV1({...options,directory:failedRoot}),/Retained epoch transaction failure/);
+    await assert.rejects(lstat(join(failedRoot,"mining")),{code:"ENOENT"});
+    assert.equal(broadcasts,before);result=next;
+  } else if(phase === "cold-seeded") {
+    const first=await stepNativeMiningV1(options);assert.equal(first.phase,"bootstrap");
+    await noWork();
+    const next=await stepNativeMiningV1(options);assert.equal(next.phase,"mining");
+    if(next.phase!=="mining")assert.fail("actual finalized seed must hand off");
+    assert.equal(next.epoch,addresses.epoch);assert.equal(next.state,"submitted");assert.equal(next.ready_to_mine,false);
+    const committed=await stepNativeMiningV1(options);assert.equal(committed.phase,"mining");
+    if(committed.phase!=="mining")assert.fail("selected commitment must remain on its old epoch");
+    assert.equal(committed.state,"committed");assert.equal(committed.epoch,addresses.epoch);
+    const selected=JSON.parse(await readFile(join(directoryRoot,"active-epoch-v1.json"),"utf8"));
+    const epoch=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+    assert.equal(selected.selected.epoch,addresses.epoch);assert.equal(selected.selected.number,"1");
+    assert.equal(selected.selected.seed,Buffer.from(epoch.seed).toString("hex"));
+    assert.ok(BigInt(selected.minimumContextSlot)>0n);
+    const journey=JSON.parse(await readFile(join(directoryRoot,"mining","journey.json"),"utf8"));
+    assert.equal(journey.completedActions.filter((action:string)=>action==="commit").length,1);
+    assert.ok(BigInt(journey.minimumContextSlot)>=BigInt(selected.minimumContextSlot));
+    const bootstrap=JSON.parse(await readFile(join(directoryRoot,"bootstrap","epoch-bootstrap-v1.json"),"utf8"));
+    assert.deepEqual(bootstrap.completedActions,["epoch-start:1","epoch-seed:1"]);
+    result=next;
+  } else assert.fail(`unknown cold bootstrap phase ${phase}`);
+  await request("testResult",[{phase,result}]);input.close();process.stdin.unref();
+} else if (epochBootstrapMode) {
   const bootstrapDirectory = join(directory, "epoch-bootstrap");
   const options = { rpc, signer, currency: addresses.currency,
     expectedGenesis: await rpc.getGenesisHash().send(), directory: bootstrapDirectory,
@@ -511,7 +609,7 @@ if (epochBootstrapMode) {
   await request("testResult",[{phase,result}]);
   input.close();process.stdin.unref();
 } else {
-const journeyDirectory = join(
+const journeyDirectory = coldMode ? join(directory,"cold-entry","mining") : join(
   directory,
   phase === "expired-new-worker" ? "expired-journey" : "journey",
 );
@@ -530,7 +628,7 @@ const pdaAuthorization=pdaMode?{controller,rootAdmissionInstruction:(accounts:Na
   controllerCall(buildNativePdaTipConsentCpiV1(program,recipient,tip,route,accounts),[1,0])}:undefined;
 const aggregatePlan:NativeAggregatePlanV1=aggregateMode==="leaves"?{kind:"leaves",position:1n,commitments:[new Uint8Array(32).fill(9),null,new Uint8Array(32).fill(9)]}:
   {kind:"root",position:(1n<<24n)-1n,siblings:Array.from({length:24},(_,index)=>new Uint8Array(32).fill(index+1))};
-const clientOptions={
+const clientOptions: NativeClientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
   minerExecutable:resolve("../perp_miner/build/perp-miner"),maximumPriorityMicroLamports:0n,recoverRent:true,
@@ -696,7 +794,14 @@ if(pdaMode && phase==="setup-commit") {
   assert.equal(signs,0);assert.equal(broadcasts,afterConsent);
   console.error(JSON.stringify({pda_prework_client_refusals:{count:4,signatures:signs,broadcasts:broadcasts-afterConsent,workerStarted:false}}));
 }
-const client = await NativeMiningClient.open({
+const client = coldMode ? { options: clientOptions, tick: async () => {
+  const {epoch: omittedEpoch,directory: omittedDirectory,...unselected}=clientOptions;
+  assert.equal(omittedEpoch,addresses.epoch);assert.equal(omittedDirectory,journeyDirectory);
+  const next=await stepNativeMiningV1({...unselected,miningBudget,directory:join(directory,"cold-entry"),
+    expectedGenesis:await rpc.getGenesisHash().send()});
+  if(next.phase!=="mining")throw new Error("A selected journey cannot return to bootstrap");
+  assert.equal(next.epoch,addresses.epoch);return next.state;
+} } : await NativeMiningClient.open({
   rpc,
   boundaryRpcs: [
     { identity: "synthetic-local-observation-a", rpc },
@@ -847,6 +952,35 @@ if(phase==="observed-route") {
   await request("testResult",[{phase,result:"exact-observed-terms"}]);
   input.close();process.stdin.unref();process.exit(0);
 }
+if(coldMode && phase === "selection-controls") {
+  const selectionFile=join(directory,"cold-entry","active-epoch-v1.json");
+  const selection=JSON.parse(await readFile(selectionFile,"utf8"));
+  const journalPath=join(journeyDirectory,checkpointFilename);
+  const journal=JSON.parse(await readFile(journalPath,"utf8"));
+  assert.ok(journal.pending,"the old full-proof wire must remain unresolved");
+  const latest=(await program.account.nativeCurrency.fetch(addresses.currency)).data;
+  assert.ok(latest.latestEpoch>1n,"actual advancement discovered a newer epoch while old proof is pending");
+  const {epoch: omittedEpoch,directory: omittedDirectory,...unselected}=clientOptions;
+  assert.equal(omittedEpoch,addresses.epoch);assert.equal(omittedDirectory,journeyDirectory);
+  const options={...unselected,miningBudget,directory:join(directory,"cold-entry"),expectedGenesis:await rpc.getGenesisHash().send()};
+  const before=broadcasts;
+  const override={...options,epoch:await pda("native-epoch",bytes(addresses.currency),
+    new Uint8Array(getU64Encoder().encode(latest.latestEpoch)))};
+  await assert.rejects(stepNativeMiningV1(override),/cannot override its selected epoch/);
+  assert.equal(broadcasts,before);
+  assert.deepEqual(JSON.parse(await readFile(journalPath,"utf8")),journal);
+  staleReadFence=BigInt(selection.minimumContextSlot);staleReadAddress=addresses.epoch;
+  await assert.rejects(stepNativeMiningV1(options),/Minimum context slot/);
+  assert.equal(staleReadFence,undefined);assert.equal(broadcasts,before);
+  assert.deepEqual(JSON.parse(await readFile(journalPath,"utf8")),journal);
+  const next=await stepNativeMiningV1(options);assert.equal(next.phase,"mining");
+  if(next.phase!=="mining")assert.fail("old wire cannot be replaced by newer bootstrap");
+  assert.equal(next.epoch,addresses.epoch);assert.equal(next.state,"submitted");
+  assert.equal(broadcasts,before,"finalized old pending retires without another send or new-epoch work");
+  assert.deepEqual(JSON.parse(await readFile(selectionFile,"utf8")).selected,selection.selected);
+  await request("testResult",[{phase,result:{keptOldEpoch:true,pendingReconciled:true}}]);
+  input.close();process.stdin.unref();process.exit(0);
+}
 let final = "";
 if (phase === "upload") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
@@ -901,7 +1035,7 @@ for (let ticks = 0; ticks < 400; ticks++) {
     break;
   }
   const checkpoint = JSON.parse(
-    await readFile(join(directory, "journey", checkpointFilename), "utf8"),
+    await readFile(join(directory,...(coldMode?["cold-entry","mining"]:["journey"]),checkpointFilename), "utf8"),
   ) as { completedActions: Array<string> };
   if (phase === "setup-commit" && final === "committed") break;
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
@@ -980,14 +1114,14 @@ if (phase === "collect" || phase === "closed-restart") {
   assert.equal(tokens.owner, recipient);
   assert.equal(tokens.mint, addresses.mint);
   const checkpoint = JSON.parse(
-    await readFile(join(directory, "journey", checkpointFilename), "utf8"),
+    await readFile(join(directory,...(coldMode?["cold-entry","mining"]:["journey"]),checkpointFilename), "utf8"),
   ) as { completedActions: Array<string> };
   for (const action of [
     "commit",
     "begin",
     "admit",
     "collect",
-    ...(cleanupMode === "atomic" || cleanupMode === "budget-atomic" ? ["close-direct-v1"] : ["close-progress","close-claim",
+    ...(cleanupMode === "atomic" || cleanupMode === "budget-atomic" || coldMode ? ["close-direct-v1"] : ["close-progress","close-claim",
       ...(aggregate?["close-root-path","close-root"]:["close-commitment"])]),
   ])
     assert.equal(
@@ -1003,8 +1137,8 @@ if (phase === "collect" || phase === "closed-restart") {
   // leave it live, so the worker must journal its one rent-refund transaction.
   const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
   assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
-  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic"?2:0));
-  if(cleanupMode === "atomic" || cleanupMode === "budget-atomic") {
+  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic" || coldMode?2:0));
+  if(cleanupMode === "atomic" || cleanupMode === "budget-atomic" || coldMode) {
     for(const action of ["close-progress","close-claim","close-commitment"])
       assert.equal(checkpoint.completedActions.includes(action),false,"one bundle is journaled without inventing per-item transactions");
   }

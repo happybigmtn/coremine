@@ -4,6 +4,7 @@ import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, bu
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { lstat } from "node:fs/promises";
 import { Program, type IdlAccounts } from "@anchor-lang/core";
 import {
   address,
@@ -243,10 +244,13 @@ export interface NativeEpochStepResultV1 {
   ready_to_mine: false;
   epoch?: Address;
   epochNumber?: string;
+  minimumContextSlot: string;
 }
 
 /** One finite, journaled start/seed step. Callers provide transports; no loop or miner is started. */
-export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Promise<NativeEpochStepResultV1> {
+export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minimumContextSlot: bigint = 0n): Promise<NativeEpochStepResultV1> {
+  if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
+    throw new Error("Initial epoch read fence must be native u64");
   options = Object.freeze({ ...options });
   assertNativeBudgetSigner(options.signer);
   for (const value of [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
@@ -262,7 +266,8 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Prom
   });
   const release = await store.lock();
   try {
-    const first = await program.account.nativeCurrency.fetchAndContext(options.currency, { commitment: "finalized" });
+    const first = await program.account.nativeCurrency.fetchAndContext(options.currency, { commitment: "finalized",
+      ...(minimumContextSlot > 0n ? { minContextSlot: minimumContextSlot } : {}) });
     const genesis = await options.rpc.getGenesisHash().send();
     if (genesis !== options.expectedGenesis
       || hex(new Uint8Array(getBase58Encoder().encode(genesis))) !== hex(new Uint8Array(first.account.data.genesis)))
@@ -279,12 +284,13 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Prom
       (_, value: unknown) => typeof value === "bigint" ? value.toString() : value)).digest("hex");
     const state = await store.load(binding);
     if (state.failure) throw new Error(`Retained epoch transaction failure: ${state.failure}`);
-    const floor = BigInt(state.minimumContextSlot ?? "0");
+    const previous = BigInt(state.minimumContextSlot ?? "0");
+    const floor = minimumContextSlot > previous ? minimumContextSlot : previous;
     state.minimumContextSlot = (first.context.slot > floor ? first.context.slot : floor).toString();
     await store.save(state);
     const result = (status: NativeEpochStepResultV1["state"], nextAction: NativeEpochStepResultV1["nextAction"],
       epoch?: Address, number?: bigint): NativeEpochStepResultV1 => ({ state: status, nextAction,
-      ready_to_mine: false, ...(epoch ? { epoch } : {}), ...(number === undefined ? {} : { epochNumber: number.toString() }) });
+      ready_to_mine: false, minimumContextSlot: state.minimumContextSlot ?? "0", ...(epoch ? { epoch } : {}), ...(number === undefined ? {} : { epochNumber: number.toString() }) });
     const budget = (rent: bigint) => ({ maximumFeeLamports: options.maximumTransactionFeeLamports,
       additionalDebitLamports: rent, reserveLamports: options.balanceReserveLamports });
     const epochRent = async (): Promise<bigint> => {
@@ -398,6 +404,147 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Prom
   }
 }
 
+export interface NativeMiningStepOptionsV1 extends Omit<NativeClientOptions, "epoch" | "miningBudget"> {
+  expectedGenesis: string;
+  miningBudget: NativeMiningBudgetV1;
+}
+export type NativeMiningStepResultV1 =
+  | { phase: "bootstrap"; bootstrap: NativeEpochStepResultV1; ready_to_mine: false }
+  | { phase: "mining"; epoch: Address; epochNumber: string; state: ClientState; ready_to_mine: false };
+interface NativeActiveEpochV1 {
+  epoch: Address;
+  number: string;
+  seed: string;
+}
+interface NativeSelectionCheckpointV1 extends JourneyCheckpoint {
+  kind: "native-active-epoch-v1";
+  selected?: NativeActiveEpochV1;
+}
+
+/** One bootstrap or mining step. Selection is permanent for this private directory. */
+export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): Promise<NativeMiningStepResultV1> {
+  if (!supplied.miningBudget) throw new Error("Combined native mining requires a mining budget");
+  if (Object.hasOwn(supplied, "epoch")) throw new Error("Combined mining cannot override its selected epoch");
+  const copied = immutableMiningBudgetOptions({ ...supplied, epoch: PROGRAM,
+    ...(supplied.paidTip ? { paidTip: { ...supplied.paidTip,
+      ...(supplied.paidTip.detachedConsent ? { detachedConsent: Uint8Array.from(supplied.paidTip.detachedConsent) } : {}) } } : {}),
+    ...(supplied.aggregate ? { aggregate: copyNativeAggregatePlanV1(supplied.aggregate) } : {}),
+  });
+  assertNativeBudgetSigner(copied.signer);
+  const policy = copied.miningBudget!;
+  const expectedGenesis = address(supplied.expectedGenesis);
+  const program = new Program<Solana>(idl, { rpc: copied.rpc });
+  const store = new CheckpointFile<NativeSelectionCheckpointV1>(copied.directory, {
+    filename: "active-epoch-v1.json",
+    initial: binding => ({ version: 1, binding, kind: "native-active-epoch-v1", completedActions: [] }),
+    decode: (text, binding) => {
+      const decoded = decodeCheckpoint(text, binding);
+      if (Reflect.get(decoded, "kind") !== "native-active-epoch-v1" || decoded.pending
+        || decoded.completedActions.length !== 0 || decoded.collected !== undefined || decoded.paused !== undefined)
+        throw new Error("Active epoch journal shape differs; no legacy adoption");
+      const selected: unknown = Reflect.get(decoded, "selected");
+      if (selected !== undefined) {
+        if (typeof selected !== "object" || selected === null || Array.isArray(selected)
+          || Object.keys(selected).sort().join(" ") !== "epoch number seed"
+          || !("epoch" in selected) || typeof selected.epoch !== "string"
+          || !("number" in selected) || typeof selected.number !== "string" || !/^[1-9][0-9]*$/.test(selected.number)
+          || BigInt(selected.number) > (1n << 64n) - 1n
+          || !("seed" in selected) || typeof selected.seed !== "string" || !/^[0-9a-f]{64}$/.test(selected.seed)
+          || /^0+$/.test(selected.seed))
+          throw new Error("Invalid active epoch identity");
+        address(selected.epoch);
+      }
+      return decoded as NativeSelectionCheckpointV1;
+    },
+  });
+  const release = await store.lock();
+  try {
+    const genesis = await copied.rpc.getGenesisHash().send();
+    const first = await program.account.nativeCurrency.fetchAndContext(copied.currency, { commitment: "finalized" });
+    if (genesis !== expectedGenesis || hex(new Uint8Array(getBase58Encoder().encode(genesis)))
+      !== hex(new Uint8Array(first.account.data.genesis)))
+      throw new Error("Combined native genesis differs from immutable currency domain");
+    const canonical = (await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [utf8("native-currency"), addrBytes(first.account.data.founder), new Uint8Array(first.account.data.identity)] }))[0];
+    if (canonical !== copied.currency) throw new Error("Currency is not its canonical Mine PDA");
+    const configuration = (currency: Currency) => Object.fromEntries(Object.entries(currency).filter(([key]) =>
+      !["minedTotal", "latestEpoch", "seededCount", "lastSeededEpoch"].includes(key)));
+    const serialize = (value: unknown) => JSON.stringify(value,
+      (_, item: unknown) => typeof item === "bigint" ? item.toString() : item);
+    const immutable = serialize(configuration(first.account.data));
+    const binding = createHash("sha256").update(serialize({ kind: "native-active-epoch-v1", program: PROGRAM,
+      tokenGate: TOKEN_GATE, genesis, currency: copied.currency, payer: copied.signer.address, recipient: copied.recipient,
+      configuration: immutable, miningBudget: policy, priorityCap: copied.maximumPriorityMicroLamports,
+      recoverRent: copied.recoverRent ?? false, cleanupMode: copied.cleanupMode ?? "independent",
+      aggregate: copied.aggregate ? nativeAggregateBindingV1(copied.aggregate) : null,
+      paidTip: copied.paidTip ? { amount: copied.paidTip.amount, payee: copied.paidTip.payee,
+        detachedConsent: copied.paidTip.detachedConsent ? hex(copied.paidTip.detachedConsent) : null } : null,
+    })).digest("hex");
+    const state = await store.load(binding);
+    if (state.failure) throw new Error(`Retained active epoch failure: ${state.failure}`);
+    let fence = BigInt(state.minimumContextSlot ?? "0");
+    if (first.context.slot > fence) fence = first.context.slot;
+    const retainFence = async (slot: bigint) => {
+      if (slot < fence) throw new Error("Combined native reader did not meet durable fence");
+      fence = slot; state.minimumContextSlot = fence.toString(); await store.save(state);
+    };
+    await retainFence(fence);
+    let selected = state.selected;
+    if (!selected) {
+      try {
+        await lstat(join(copied.directory, "mining"));
+        throw new Error("Mining directory exists without a selected epoch; no adoption or switch");
+      } catch (thrownObject) {
+        if (!(thrownObject instanceof Error) || !("code" in thrownObject) || thrownObject.code !== "ENOENT")
+          throw thrownObject instanceof Error ? thrownObject : new Error(String(thrownObject));
+      }
+      const bootstrap = await stepNativeEpochV1({ rpc: copied.rpc, signer: copied.signer, currency: copied.currency,
+        expectedGenesis, directory: join(copied.directory, "bootstrap"),
+        maximumPriorityMicroLamports: copied.maximumPriorityMicroLamports,
+        maximumTransactionFeeLamports: policy.maximumFeeLamports,
+        maximumEpochRentLamports: policy.maximumRentLamports, balanceReserveLamports: policy.reserveLamports }, fence);
+      const observedFence = BigInt(bootstrap.minimumContextSlot);
+      await retainFence(observedFence > fence ? observedFence : fence);
+      if (bootstrap.state !== "seeded-epoch") return { phase: "bootstrap", bootstrap, ready_to_mine: false };
+      if (!bootstrap.epoch || !bootstrap.epochNumber) throw new Error("Seeded epoch handoff is incomplete");
+      selected = { epoch: bootstrap.epoch, number: bootstrap.epochNumber, seed: "" };
+    }
+    const canonicalEpoch = (await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [utf8("native-epoch"), addrBytes(copied.currency), new Uint8Array(getU64Encoder().encode(BigInt(selected.number)))] }))[0];
+    if (selected.epoch !== canonicalEpoch) throw new Error("Selected epoch is not its canonical currency/number PDA");
+    const epoch = await program.account.nativeEpoch.fetchAndContext(selected.epoch,
+      { commitment: "finalized", minContextSlot: fence });
+    await retainFence(epoch.context.slot);
+    const seed = hex(new Uint8Array(epoch.account.data.seed));
+    if (epoch.account.data.currency !== copied.currency || epoch.account.data.number !== BigInt(selected.number)
+      || /^0+$/.test(seed) || (state.selected && seed !== state.selected.seed))
+      throw new Error("Finalized selected epoch domain or seed differs");
+    const currency = await program.account.nativeCurrency.fetchAndContext(copied.currency,
+      { commitment: "finalized", minContextSlot: fence });
+    await retainFence(currency.context.slot);
+    if (serialize(configuration(currency.account.data)) !== immutable)
+      throw new Error("Finalized currency configuration differs");
+    if (!state.selected) {
+      const clock = await fetchSysvarClock(copied.rpc, { commitment: "finalized", minContextSlot: fence });
+      await retainFence(clock.slot);
+      if (clock.unixTimestamp < 0n || clock.unixTimestamp >= epoch.account.data.commitDeadline
+        || currency.account.data.latestEpoch !== epoch.account.data.number)
+        return { phase: "bootstrap", bootstrap: { state: "pending", nextAction: "refresh", ready_to_mine: false,
+          minimumContextSlot: fence.toString() }, ready_to_mine: false };
+      // Persist before opening the miner. Even a failed consent/funds check cannot
+      // switch a later call to another epoch and abandon an existing journey.
+      state.selected = { ...selected, seed };
+      await store.save(state);
+    }
+    const client = await NativeMiningClient.open({ ...copied, directory: join(copied.directory, "mining"),
+      epoch: selected.epoch }, fence);
+    return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number,
+      state: await client.tick(), ready_to_mine: false };
+  } finally {
+    await release();
+  }
+}
+
 export class NativeMiningClient {
   readonly program: Program<Solana>;
   readonly store: CheckpointFile<JourneyCheckpoint>;
@@ -410,7 +557,7 @@ export class NativeMiningClient {
   private precomputeConsent?: Uint8Array;
   private preworkReceipt?:Address;
   readonly #miningBudget?: Readonly<NativeMiningBudgetV1>;
-  private constructor(readonly options: NativeClientOptions) {
+  private constructor(readonly options: NativeClientOptions, private readonly initialReadFence: bigint = 0n) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.cleanupMode = options.cleanupMode;
     this.#miningBudget = options.miningBudget;
@@ -443,7 +590,9 @@ export class NativeMiningClient {
       },
     }) : new CheckpointStore(options.directory);
   }
-  static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
+  static async open(options: NativeClientOptions, minimumContextSlot: bigint = 0n): Promise<NativeMiningClient> {
+    if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
+      throw new Error("Initial mining read fence must be native u64");
     options = immutableMiningBudgetOptions(options);
     if (options.cleanupMode !== undefined && options.cleanupMode !== "independent"
       && options.cleanupMode !== "atomic-direct-v1")
@@ -479,9 +628,20 @@ export class NativeMiningClient {
         throw new Error("PDA aggregate requires actual root admission controller before work");
       options=Object.freeze({...options,aggregate:copyNativeAggregatePlanV1(options.aggregate)});
     }
-    const client = new NativeMiningClient(options);
-    const config = await client.currency();
-    const epoch = await client.epoch();
+    const client = new NativeMiningClient(options, minimumContextSlot);
+    let config: Currency;
+    let epoch: Epoch;
+    if (minimumContextSlot > 0n) {
+      const currencyRead = await client.program.account.nativeCurrency.fetchAndContext(options.currency,
+        { commitment: "finalized", minContextSlot: minimumContextSlot });
+      if (currencyRead.context.slot < minimumContextSlot) throw new Error("Initial currency reader did not meet handed-off fence");
+      const epochRead = await client.program.account.nativeEpoch.fetchAndContext(options.epoch,
+        { commitment: "finalized", minContextSlot: currencyRead.context.slot });
+      if (epochRead.context.slot < currencyRead.context.slot) throw new Error("Initial epoch reader did not meet handed-off fence");
+      config = currencyRead.account.data; epoch = epochRead.account.data;
+    } else {
+      config = await client.currency(); epoch = await client.epoch();
+    }
     if (epoch.currency !== options.currency)
       throw new Error("Epoch belongs to another currency");
     const genesis = await options.rpc.getGenesisHash().send();
@@ -657,7 +817,8 @@ export class NativeMiningClient {
   private readOptions(commitment: "confirmed" | "finalized" = "confirmed") {
     return {
       commitment,
-      minContextSlot: BigInt(this.checkpoint?.minimumContextSlot ?? "0"),
+      minContextSlot: BigInt(this.checkpoint?.minimumContextSlot ?? "0") > this.initialReadFence
+        ? BigInt(this.checkpoint?.minimumContextSlot ?? "0") : this.initialReadFence,
     };
   }
   private async pda(
@@ -994,6 +1155,10 @@ export class NativeMiningClient {
     if (state.failure)
       throw new Error(`Retained transaction failure: ${state.failure}`);
     if (state.paused === true) return "paused";
+    if (this.initialReadFence > BigInt(state.minimumContextSlot ?? "0")) {
+      state.minimumContextSlot = this.initialReadFence.toString();
+      await this.store.save(state);
+    }
     if (state.pending) {
       const tx = await this.miningTransactions(state.pending.action);
       const epoch = await this.epoch();

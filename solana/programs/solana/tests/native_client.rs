@@ -271,12 +271,22 @@ fn budgeted_native_root_paid_classic_recovery() {
 fn budgeted_native_root_paid_extensions_recovery() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), true, true, false, Some("root"), "budget");
 }
+// SOURCE ONLY / UNRUN: one bank from no epoch through finite caller and full mining recovery.
+#[test]
+fn finite_cold_mining_classic_recovery() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "cold");
+}
+#[test]
+fn finite_cold_mining_extensions_recovery() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "cold");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
         .unwrap();
+    let cold = cleanup == "cold";
     let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
     let bootstrap = cleanup == "epoch-bootstrap" || replacement;
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
@@ -335,7 +345,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
     let mut epoch_start_hash = None;
-    let phases: &[&str] = if cleanup == "epoch-deadline" {
+    let phases: &[&str] = if cold {
+        &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
+          "upload", "uncertain-submit", "selection-controls", "verify-resume", "collect-only", "cleanup-controls",
+          "uncertain-cleanup", "collect", "closed-restart"]
+    } else if cleanup == "epoch-deadline" {
         &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
           "uncertain-epoch-first-seed", "epoch-first-seeded", "uncertain-epoch-replace", "epoch-after-replace",
           "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
@@ -476,7 +490,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     json!(true)
                 }
                 "testEpochHashes" => {
-                    assert!(bootstrap);
+                    assert!(bootstrap || cold);
                     let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
                     let epoch = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
                     let account = svm.get_account(&epoch).unwrap();
@@ -559,7 +573,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     };
                     let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
                     let bank_clock: Clock = bank.get_sysvar();
-                    if bootstrap && params[1].get("minContextSlot").and_then(Value::as_u64)
+                    if (bootstrap || cold) && params[1].get("minContextSlot").and_then(Value::as_u64)
                         .is_some_and(|minimum| bank_clock.slot < minimum) {
                         error = Some(json!({"code":-32016,"message":"Minimum context slot has not been reached",
                             "data":{"contextSlot":bank_clock.slot}}));
@@ -632,9 +646,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                             })
                             .collect();
                         let data = tx.message.instructions().last().unwrap().data.as_slice();
-                        let stage = if bootstrap && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR) {
+                        let stage = if (bootstrap || cold) && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR) {
                             "epoch-start"
-                        } else if bootstrap && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR) {
+                        } else if (bootstrap || cold) && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR) {
                             "epoch-seed"
                         } else if data
                             .starts_with(solana::instruction::AdmitNativeTip::DISCRIMINATOR)
@@ -674,13 +688,13 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                         if stage == "collect_native_tip" {
                             before_collection = Some(svm.clone());
                         }
-                        let started_epoch = if bootstrap && stage == "epoch-start" {
+                        let started_epoch = if (bootstrap || cold) && stage == "epoch-start" {
                             Some(tx.message.static_account_keys()[usize::from(tx.message.instructions().last().unwrap().accounts[2])])
                         } else { None };
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
-                                if bootstrap && stage == "epoch-start" {
+                                if (bootstrap || cold) && stage == "epoch-start" {
                                     epoch_start_hash = Some(svm.latest_blockhash());
                                 }
                                 let after_payer =
@@ -693,7 +707,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                 }).collect();
                                 assert_eq!(i128::from(before_payer)-i128::from(after_payer),i128::from(meta.fee)+other_delta,
                                     "actual payer debit equals fee plus net rent held by other writable accounts");
-                                if bootstrap && stage == "epoch-start" {
+                                if (bootstrap || cold) && stage == "epoch-start" {
                                     let epoch_address = started_epoch.unwrap();
                                     assert!(before_other.iter().any(|(address,lamports)| *address == epoch_address && *lamports == 0));
                                     let account = svm.get_account(&epoch_address).unwrap();
@@ -706,7 +720,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                         "rent_lamports":actual_rent,"fee_lamports":meta.fee,
                                         "payer_before":before_payer,"payer_after":after_payer}}));
                                 }
-                                if bootstrap && stage == "epoch-seed" {
+                                if (bootstrap || cold) && stage == "epoch-seed" {
                                     assert_eq!(other_delta,0);
                                     let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
                                     let epoch_address = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
@@ -775,7 +789,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         } else {
             assert!(status.success(), "client phase {phase} failed");
         }
-        if bootstrap && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
+        if (bootstrap || cold) && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
             before_collection = Some(svm.clone());
         }
     }
@@ -787,11 +801,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }
     assert_eq!(
         lost,
-        if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
+        if cold {4} else if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
     let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
-    let cleanup_saving = if cleanup == "atomic" || cleanup == "budget-atomic" {2} else {0};
+    let cleanup_saving = if cleanup == "atomic" || cleanup == "budget-atomic" || cold {2} else {0};
     assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving,"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }
