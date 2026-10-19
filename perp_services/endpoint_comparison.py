@@ -145,6 +145,11 @@ class EndpointComparison:
             raise NotSettled(f'block {number} is not settled on every endpoint')
         return read
 
+    def settled_through(self):
+        """The highest block settled on every endpoint by the settings file's rule, a count of blocks or a chain
+        tag; -1 while no block is settled on every endpoint. For accounting only."""
+        return min(self._settled())
+
     def deadline_passed(self, deadline):
         """Whether a settled block with a timestamp at or after `deadline` exists on every endpoint.
 

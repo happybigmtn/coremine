@@ -24,7 +24,8 @@ and separate sending key, which here pays for the proof and the collection.
   if the sending address holds enough of the gas token, records it itself. With no gas it says that it needs
   another relayer or gas, and how much.
 - **The tip.** `--tip` is offered out of the reward to `--payee`; without `--payee` a tip above zero names the
-  payee the first aggregator that answers publishes. The default is no tip. An aggregator is paid when a miner
+  payee the first aggregator that answers publishes, and is refused before computing when none does. The
+  default is no tip. An aggregator is paid when a miner
   names it; whether it requires that is in its terms, which the miner reports before it computes. The miner
   never reports that its commitment will be carried: an aggregator may refuse or fail. A positive tip needs
   `--recipient-key-file`, a private file with that recipient's key, to sign the terms before computing.
@@ -151,6 +152,11 @@ class Relayed(Run):
                 if self.payee is None and self.tip:
                     self.payee = to_checksum_address(self.address('payee', terms.get('payee') or ''))
             # Terms for another chain or another mine are no terms for this run: that aggregator is not used.
+        if self.tip and int(self.payee or ZERO_ADDRESS, 16) == 0:
+            # The zero address with a tip would pay whoever sends the proof: no aggregator was named or published
+            # a payee, so nobody would be paid for carrying the commitment. Refused before anything is computed.
+            raise Refused('invalid_field', 'a tip above zero needs a payee: give --payee, or an aggregator that '
+                          'publishes one in its terms', field='payee', tip=str(self.tip))
         self.payee = self.payee or ZERO_ADDRESS
         for url, terms in answers:
             say('relayer', kind='aggregator', url=url, used=url in self.aggregators, terms=stated.get(url),
@@ -318,8 +324,9 @@ class Relayed(Run):
             return None
         # A path counts as checked when the block that recorded its root is settled by the rule of the settings
         # file; when the fallback cutoff is too near to wait for that, when the root is first included.
+        # By either rule, a count of blocks or a chain tag, as every endpoint shows it.
         recorded_at = where.get('block_number')
-        settled = recorded_at is not None and block.block_number >= recorded_at + self.settings.settled.blocks - 1
+        settled = recorded_at is not None and recorded_at <= self.comparison.settled_through()
         if recorded_at is not None and not settled and max(block.block_timestamp, int(self.clock())) < self.cutoff:
             self.waiting('not_settled', 'next_block', 'the block that recorded the root is not settled yet')
             return None
