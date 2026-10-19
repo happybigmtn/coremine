@@ -1,0 +1,1 @@
+timeout 20 /home/r/Projects/coremine/.venv/bin/python -B /home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018/failure-control.py /home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018 

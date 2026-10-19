@@ -1,0 +1,409 @@
+{
+  "tested_source": "7567ca5b093263880ec22d5f16e0036c1d148dfc",
+  "implementation_source": "798a1c454d7c178188902e13f2e630353025d92c",
+  "checkout": "/home/r/Projects/coremine-journal-integration-7567-20261018",
+  "self_contained_local_clone": true,
+  "remote": null,
+  "phase_exit": 0,
+  "stages": [
+    {
+      "name": "prrp",
+      "exit": 0,
+      "wrapper_seconds": 15.007
+    },
+    {
+      "name": "copper",
+      "exit": 0,
+      "wrapper_seconds": 15.114
+    },
+    {
+      "name": "failed-creation",
+      "exit": 0,
+      "wrapper_seconds": 1.787
+    }
+  ],
+  "budget": {
+    "new_max_seconds": 600,
+    "child_seconds": 31.908,
+    "metadata_allowance_seconds": 2,
+    "charged_seconds": 33.908,
+    "unused_remaining_seconds": 566.092
+  },
+  "source_maps_equal": {
+    "prrp": true,
+    "copper": true,
+    "failed-creation": true
+  },
+  "whole_map_equal": true,
+  "native_work": {
+    "T": 65536,
+    "R": 64,
+    "RSA_bits": 2048,
+    "public_factors": true,
+    "work_window": 10,
+    "proof_window": 14
+  },
+  "journeys": [
+    {
+      "configuration": "prrp-local",
+      "chain_id": 31337,
+      "mode": "independent-native",
+      "total_supply": "83333333333333333333332",
+      "journal_records": 43,
+      "journal_mode": "0o600",
+      "transactions": [
+        {
+          "action": "deploy",
+          "cycle": null,
+          "epoch": null,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x420dedd1a63706bcb0be9c40fcc915a30a39fc607cd44999489a5bc4c0a8f398",
+          "gas_used": 5491107,
+          "fee_wei": "10982214000000000",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 0,
+          "epoch": null,
+          "latest_epoch_before": 0,
+          "transaction_hash": "0x161a227a2023746d8463f2a97a42c3e1923b125c3ad4240c82a9512bd82e7243",
+          "gas_used": 140654,
+          "fee_wei": "270162468033150",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 0,
+          "epoch": null,
+          "latest_epoch_before": 1,
+          "transaction_hash": "0x7f6166395b194b628966ec0270a9ba04369ee648955a583288b519103dbfd343",
+          "gas_used": 100282,
+          "fee_wei": "181183857683920",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "commit",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x04488e0432620bacab1b578cf8c8ace262fd9434a07a2a0551b707f6bc02b423",
+          "gas_used": 59265,
+          "fee_wei": "101140155403470",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "prove",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0xd7a01ce972252ab073b44d45d19fb55cadc7f36cbffb78421fd360037acac671",
+          "gas_used": 536730,
+          "fee_wei": "759158937186960",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "collect",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0xc73ec92a127d8cce5675e95e312a893107b50eb80331615ef8887d897c9916dd",
+          "gas_used": 241890,
+          "fee_wei": "319030734976140",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 1,
+          "epoch": null,
+          "latest_epoch_before": 3,
+          "transaction_hash": "0x1eb9bb457c9219700505b7e367b93ee1b9417b3cad2b94a0627806b5dc1f74ae",
+          "gas_used": 66082,
+          "fee_wei": "84564317635250",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "commit",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x2c8b02e7c58d03f9a3659640c84dd2566908f359dbd7ce1a410b791ad3360056",
+          "gas_used": 59265,
+          "fee_wei": "73777854211380",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "prove",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0xc1b1c413edd89a3b94236a0bfe4a922ce6932da57b26ea6c8dcf698b4736785e",
+          "gas_used": 540087,
+          "fee_wei": "617657312406069",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "collect",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x5a206b0e5cbc7dc8f2bfde14c94bd312e0447e01b5aed693a1f0478a8704d493",
+          "gas_used": 190590,
+          "fee_wei": "211655713914630",
+          "journal_receipt_raw_context_exact": true
+        }
+      ],
+      "total_successful_demo_gas": 7425952,
+      "total_successful_demo_fee_wei": "13600545351450969",
+      "cycles": [
+        {
+          "epoch": 1,
+          "reward": "41666666666666666666666",
+          "resume": {
+            "step": "resume",
+            "resumed": true,
+            "saved_value": 1,
+            "squarings_done": 64,
+            "discarded_saved_values": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "reward": "41666666666666666666666",
+          "resume": {
+            "step": "resume",
+            "resumed": false,
+            "saved_value": 0,
+            "squarings_done": 0,
+            "discarded_saved_values": 0
+          }
+        }
+      ],
+      "native_binary": {
+        "path": "/home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018/prrp-native.bin",
+        "bytes": 71568,
+        "sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+      }
+    },
+    {
+      "configuration": "copper-local",
+      "chain_id": 31338,
+      "mode": "independent-native",
+      "total_supply": "2469135780246913578002",
+      "journal_records": 43,
+      "journal_mode": "0o600",
+      "transactions": [
+        {
+          "action": "deploy",
+          "cycle": null,
+          "epoch": null,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x010926467f9c4b049a6e6e8b4014936faf7f3b110e6e59868f95c4f474c1b06c",
+          "gas_used": 5491143,
+          "fee_wei": "10982286000000000",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 0,
+          "epoch": null,
+          "latest_epoch_before": 0,
+          "transaction_hash": "0xbdda663f28c1f8c32b56f8796d95989e8cdb55094bef8f90f2b9abf8a340b943",
+          "gas_used": 140654,
+          "fee_wei": "270162510229350",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 0,
+          "epoch": null,
+          "latest_epoch_before": 1,
+          "transaction_hash": "0x76c69f0641b52b8ad8d84a9d0d52646f5e4161d36bea6d7dc4cb2c474233e051",
+          "gas_used": 100282,
+          "fee_wei": "181183883957804",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "commit",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x2e94654cca2caa1121212946609d2ad43165f28c00d0a42b7fa4cd3a40bb6068",
+          "gas_used": 59265,
+          "fee_wei": "101140168975155",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "prove",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x93ceaca4402b60ac6488d8a3e997e3c48962923b165825da2a805fe42708c95d",
+          "gas_used": 536902,
+          "fee_wei": "759402288503572",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "collect",
+          "cycle": 0,
+          "epoch": 1,
+          "latest_epoch_before": null,
+          "transaction_hash": "0xc69775286a4d80c5af1ff3bdb3fb4ca34f5cb93b5a25b946add5758aa6c65b72",
+          "gas_used": 241890,
+          "fee_wei": "319030885673610",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "advance",
+          "cycle": 1,
+          "epoch": null,
+          "latest_epoch_before": 3,
+          "transaction_hash": "0xa13a484240d75f7c35fee54491483bdaa858c30d053f31870ff4e941a5a6f478",
+          "gas_used": 66082,
+          "fee_wei": "84564353782104",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "commit",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x9a284cd4d269f7f1bd687d5b9f9e54ab7f4c91973e75db0ef0cd7313fcebad25",
+          "gas_used": 59265,
+          "fee_wei": "73777882599315",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "prove",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0xdd850bed1be07ed242271f890dbaa8ace079c6e731dc03c84fcc447366aab1f9",
+          "gas_used": 537740,
+          "fee_wei": "614973374796060",
+          "journal_receipt_raw_context_exact": true
+        },
+        {
+          "action": "collect",
+          "cycle": 1,
+          "epoch": 3,
+          "latest_epoch_before": null,
+          "transaction_hash": "0x3ccdfb00436a8b557556b7f9613eca767776d99c2ecccc3911de1feaebc73f14",
+          "gas_used": 190590,
+          "fee_wei": "211655286993030",
+          "journal_receipt_raw_context_exact": true
+        }
+      ],
+      "total_successful_demo_gas": 7423813,
+      "total_successful_demo_fee_wei": "13598176635510000",
+      "cycles": [
+        {
+          "epoch": 1,
+          "reward": "1234567890123456789001",
+          "resume": {
+            "step": "resume",
+            "resumed": true,
+            "saved_value": 1,
+            "squarings_done": 64,
+            "discarded_saved_values": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "reward": "1234567890123456789001",
+          "resume": {
+            "step": "resume",
+            "resumed": false,
+            "saved_value": 0,
+            "squarings_done": 0,
+            "discarded_saved_values": 0
+          }
+        }
+      ],
+      "native_binary": {
+        "path": "/home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018/copper-native.bin",
+        "bytes": 71568,
+        "sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736"
+      }
+    }
+  ],
+  "failed_control": {
+    "scope": "ONE generic owned-Anvil reverted creation; NOT proof-specific failure or lifecycle recovery",
+    "receipt_status": "0x0",
+    "gas_used": 53064,
+    "fee_wei": "106128000000000",
+    "nonce_before": 0,
+    "nonce_after": 1,
+    "payer_delta_wei": "106128000000000",
+    "RuntimeError_subclass": "LocalTransactionError",
+    "hash": "0xdfdbf3305c6a1228332f63a925135868941daac1a1999f95558ef67e7e71d185",
+    "journal_kinds": [
+      "run_started",
+      "intent",
+      "submitted",
+      "mined",
+      "transaction_details",
+      "run_aborted"
+    ],
+    "journal_records": 6,
+    "journal_mode": "0o600",
+    "automatic_retries": 0,
+    "deposit_refund_attribution": "unknown/null"
+  },
+  "compiled": [
+    {
+      "configuration": "prrp-local",
+      "contract": "CoreMine",
+      "artifact": {
+        "path": "evidence/evm/cost-journal-integration/compiled/prrp-local/CoreMine.json.gz",
+        "bytes": 77289,
+        "sha256": "943be5e0dbeb1ff248dc99e93cdcc86792b80ebc61f2cd3bf0e75a4eccc3d963"
+      },
+      "creation_bytes": 31028,
+      "creation_sha256": "9fd116516e27617b9bf547f5ccc8864e6faa41c21f78c8a916371c792b186965",
+      "compiled_runtime_template_sha256": "51ed33ce3dcbda2b6f1372c4642d4f1776a736bd613a73be82245fab88be308b",
+      "actual_deployed_immutable_patched_runtime_hash": "not captured by unchanged demo"
+    },
+    {
+      "configuration": "prrp-local",
+      "contract": "CoreToken",
+      "artifact": {
+        "path": "evidence/evm/cost-journal-integration/compiled/prrp-local/CoreToken.json.gz",
+        "bytes": 28479,
+        "sha256": "c1f50d207d6e6fc591b2023661d1df25e90efe110f8b87361ded69c2c2a70a76"
+      },
+      "creation_bytes": 9841,
+      "creation_sha256": "a53b97dbf360180a943f83581dc85edb4cce96d0a948ce3255b1cb10964ce0fe",
+      "compiled_runtime_template_sha256": "27842796b0484fd817e686d89b65ab8bb34dee9aea9bf4ee2bccaae72f881189",
+      "actual_deployed_immutable_patched_runtime_hash": "not captured by unchanged demo"
+    },
+    {
+      "configuration": "copper-local",
+      "contract": "CoreMine",
+      "artifact": {
+        "path": "evidence/evm/cost-journal-integration/compiled/copper-local/CoreMine.json.gz",
+        "bytes": 77304,
+        "sha256": "73de9ff6e5f78e9dec65c1e6605377a50032ef6d41dbe7d277ed9e1fc6faa363"
+      },
+      "creation_bytes": 31028,
+      "creation_sha256": "c2e530a2b6a0461019fca367f336d9b9877817ec873734fb2c3c501b9378cc37",
+      "compiled_runtime_template_sha256": "91eb3f2a7b230bf8593b64f602ce431bc41299dc9f7efe00c4f4caf759de775c",
+      "actual_deployed_immutable_patched_runtime_hash": "not captured by unchanged demo"
+    },
+    {
+      "configuration": "copper-local",
+      "contract": "CoreToken",
+      "artifact": {
+        "path": "evidence/evm/cost-journal-integration/compiled/copper-local/CoreToken.json.gz",
+        "bytes": 28479,
+        "sha256": "3292e3d1dce7908d99c2fcbba07a67ec0697d444bbc66323b01ef11b9f7ec00a"
+      },
+      "creation_bytes": 9841,
+      "creation_sha256": "539028a0f66871e7a3078f8a6475ccfc183e4adc20c1816f7281bf9bc8e265a9",
+      "compiled_runtime_template_sha256": "1ca7d1ab3b0dbb900c3b6f2a59d0cca7bcd96963ec6847a9d50bcc091b9715af",
+      "actual_deployed_immutable_patched_runtime_hash": "not captured by unchanged demo"
+    }
+  ],
+  "matched_cost_savings_accepted": false,
+  "crash_power_loss_durability_tested": false
+}

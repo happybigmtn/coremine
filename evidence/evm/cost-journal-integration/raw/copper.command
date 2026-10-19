@@ -1,0 +1,1 @@
+timeout 574 /home/r/Projects/coremine/.venv/bin/python -B -m coremine.local_demo configurations/copper-local.json --out /home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018/copper.json --cost-journal /home/r/.cache/prrp-tmp/coremine-journal-integration-7567-20261018/copper-cost.jsonl 
