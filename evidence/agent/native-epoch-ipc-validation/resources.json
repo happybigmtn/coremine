@@ -230,5 +230,16 @@
     }
   },
   "full_claim_cost_or_live_window_qualification": false,
-  "original_DATA_votes": "REQUIRED"
+  "original_DATA_votes": "REQUIRED",
+  "admitted_SBF_execution_scope": {
+    "actually_invoked": [
+      "solana.so: Mine createCurrencyV2/startEpoch/fixSeed",
+      "coremine_token_gate.so: currency mint/supply initialization CPI"
+    ],
+    "included_but_not_invoked": [
+      "coremine_advance_proxy.so"
+    ],
+    "SBF_rebuild": false,
+    "mining_commitment_proof_admission_or_collection_instructions_executed": false
+  }
 }
