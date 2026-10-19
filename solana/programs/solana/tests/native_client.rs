@@ -394,14 +394,15 @@ fn finite_cold_mining_extensions_recovery() {
 fn epoch_boundary_prefix_failure_retries_classic() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-boundary");
 }
-// One worker command takes a fresh state root from cold start to a collected epoch
-// over real-time HTTP JSON-RPC bridged to this owned bank; preflight refusals sign nothing.
+// One worker command takes a fresh state root from cold start through two collected epochs
+// over real-time HTTP JSON-RPC bridged to this owned bank, resuming after a SIGKILL in the
+// middle of the first; preflight refusals sign nothing.
 #[test]
-fn native_worker_classic_one_epoch_from_cold_start() {
+fn native_worker_classic_two_epochs_with_kill_and_resume() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "worker");
 }
 #[test]
-fn native_worker_extensions_one_epoch_from_cold_start() {
+fn native_worker_extensions_two_epochs_with_kill_and_resume() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker");
 }
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
@@ -484,6 +485,10 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let mut held: Option<(String, VersionedTransaction)> = None;
     let mut lost = 0;
     let mut committed = 0;
+    // Fees and net rent moved from the payer by every committed send, for exact reconciliation.
+    let mut fee_lamports: u64 = 0;
+    let mut rent_held_lamports: i128 = 0;
+    let mut worker_committed: Option<u64> = None;
     let mut before_collection: Option<LiteSVM> = None;
     let mut before_prework: Option<LiteSVM> = None;
     let mut finalized_before_prework = false;
@@ -628,6 +633,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                         .map(|value| anchor_lang::Address::from_str(value).unwrap());
                     assert!(before_collection.is_some());
                     json!(true)
+                }
+                "testLedger" => {
+                    json!({"committed":committed,"feeLamports":fee_lamports,"rentHeldLamports":rent_held_lamports as i64})
                 }
                 "testDropNextSendResponse" => {
                     lose_next = true;
@@ -904,6 +912,8 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                 }).collect();
                                 assert_eq!(i128::from(before_payer)-i128::from(after_payer),i128::from(meta.fee)+other_delta,
                                     "actual payer debit equals fee plus net rent held by other writable accounts");
+                                fee_lamports += meta.fee;
+                                rent_held_lamports += other_delta;
                                 if epochs && stage == "epoch-start" {
                                     let epoch_address = started_epoch.unwrap();
                                     assert!(before_other.iter().any(|(address,lamports)| *address == epoch_address && *lamports == 0));
@@ -930,7 +940,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                         &currency.genesis,solana::ID.as_ref(),currency_address.as_ref(),&number,
                                         &epoch.previous_seed,&epoch.previous_digest,&hash]).to_bytes();
                                     assert_eq!(epoch.seed,expected,"actual handler seed binds exact starting-bank hash and native domain");
-                                    assert_eq!(currency.seeded_count,if cleanup == "epoch-deadline" {epoch.number} else {1});
+                                    assert_eq!(currency.seeded_count,if cleanup == "epoch-deadline" || worker {epoch.number} else {1});
                                     assert_eq!(epoch.currency,currency_address);
                                     println!("{}",json!({"epoch_bootstrap_seed":{"token_program":token_program.to_string(),
                                         "epoch":epoch_address.to_string(),"actual_seed":epoch.seed,"starting_bank_hash":hash,
@@ -963,6 +973,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 }
                 "testResult" => {
                     assert_eq!(params[0]["phase"], phase);
+                    if worker && phase == "worker-run" {
+                        worker_committed = Some(params[0]["result"]["committed"].as_u64().unwrap());
+                    }
                     if admission { println!("{}",json!({"admission_result":params[0]})); }
                     json!(true)
                 }
@@ -998,9 +1011,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     if worker {
         assert_eq!(lost, 0);
         assert!(held.is_none());
-        // Currency creation, then the worker's start, seed, commitment, 96 proof-phase
-        // submissions, collection and one atomic cleanup; refused preflights add none.
-        assert_eq!(committed, 102, "the worker commits exactly one cold epoch journey");
+        // Currency creation, then exactly one transaction per worker journal action (the first
+        // epoch's start and seed, then per epoch its commitment, 96 proof-phase submissions,
+        // collection and one atomic cleanup); refused preflights, the kill and resume add none.
+        assert_eq!(committed, 1 + worker_committed.unwrap(),
+            "only currency creation and the worker's journal actions commit");
         std::fs::remove_dir_all(&directory).unwrap();
         return;
     }
