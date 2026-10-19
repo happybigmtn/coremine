@@ -1,0 +1,36 @@
+{
+  "utc": "2026-10-19T07:09:58.943128+00:00",
+  "phase": "PREPARATION_STOPPED_NO_TARGET_COMMANDS",
+  "intended_source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "intended_head": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "new_incomplete_clone": "/home/r/Projects/coremine-native-cold-epoch-runtime-20261019",
+  "commands": [
+    {
+      "argv": "git clone --shared --no-checkout /home/r/Projects/coremine-native-cold-epoch-typefix-20261019 /home/r/Projects/coremine-native-cold-epoch-runtime-20261019",
+      "exit": 0,
+      "output": "Cloning into /home/r/Projects/coremine-native-cold-epoch-runtime-20261019... done. error: /home/r/Projects/coremine-native-mining-budget-correction-20261019/.git/objects: ignoring alternate object stores, nesting too deep"
+    },
+    {
+      "argv": "git switch -c coremine/native-cold-epoch-runtime-20261019 0a207767e2d72f8bdd054489e55ea801770741b4",
+      "cwd": "/home/r/Projects/coremine-native-cold-epoch-runtime-20261019",
+      "exit": 128,
+      "output": "error: /home/r/Projects/coremine-native-mining-budget-correction-20261019/.git/objects: ignoring alternate object stores, nesting too deep\nfatal: unable to read tree (1f763797c9de1227bfe46168b44af1ccf1ebcad3)"
+    },
+    {
+      "argv": "cp -a --reflink=always /home/r/Projects/coremine-native-mining-budget-units-20261019/solana/target /home/r/Projects/coremine-native-cold-epoch-runtime-20261019/solana/target",
+      "exit": 1,
+      "output": "cp: cannot create directory /home/r/Projects/coremine-native-cold-epoch-runtime-20261019/solana/target: No such file or directory",
+      "note": "Preparation orchestrator attempted this dependent copy before inspecting checkout exit; no target compilation/execution or donor mutation occurred."
+    }
+  ],
+  "charged_child_execution_seconds": 0,
+  "assigned_envelope_seconds": 500,
+  "strict_reuse_observation": "NOT_COMPLETED; clone Source mapping blocked",
+  "units": "NOT_STARTED",
+  "host_compilation": "NOT_STARTED",
+  "miner_SVM": "NOT_STARTED",
+  "heavy_slot": "NOT_REQUESTED",
+  "Source_edits": "NONE",
+  "provider_refusal": "NONE; actual failure is local Git object-store depth, all original holds remain intact",
+  "minimal_next_preparation_decision": "Flatten only new clone alternates to existing local stores or use an independent history-preserving local object copy; no target retry was performed."
+}

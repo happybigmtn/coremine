@@ -1,0 +1,38 @@
+{
+  "utc": "2026-10-19T07:14:03.866381+00:00",
+  "child_exit": 0,
+  "integrity_exit": 0,
+  "seconds": 0.438,
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "todo": 0,
+  "harness_milliseconds": 408.719329,
+  "checks": {
+    "source_before": 351,
+    "source_after": 351,
+    "inputs_before": 43,
+    "inputs_after": 43,
+    "cache_before": 4155,
+    "cache_after": 4155
+  },
+  "scope": "Old default/refusal compatibility only, not positive new fence/handoff",
+  "raw_hashes": {
+    "before.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-before.check": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0",
+    "inputs-before.check": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7",
+    "cache-before.check": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db",
+    "command.txt": "4474546d97152f0c96054b63f28907e184c9f8cd55a7e6d09b201cfff015eb75",
+    "meta": "10b3cbfa90aaefbb0ef88b63a43cff437ec1f53cc43ad143b1347cdaabe2b9b8",
+    "stdout": "631eee6424c247eeeb76b0defffe1a7226f74ed046303643dc06fe241beced53",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-after.check": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0",
+    "inputs-after.check": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7",
+    "cache-after.check": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db",
+    "phase.exit": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+  },
+  "host_not_started_yet": true
+}

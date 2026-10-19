@@ -1,0 +1,138 @@
+{
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "tested_head": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "strict_reused": {
+    "historical_exit": 0,
+    "historical_seconds": 0.408,
+    "new_execution": false
+  },
+  "unit": {
+    "exit": 0,
+    "seconds": 0.438,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "host": {
+    "exit": 101,
+    "seconds": 11.682,
+    "host_compile_reported_seconds": 6.34,
+    "test_harness_seconds": 5.3,
+    "passed": 0,
+    "failed": 2,
+    "ignored": 0,
+    "filtered_out": 34,
+    "failure": "cold-seeded assertion actual pending vs expected submitted, actual node stack line400:53"
+  },
+  "current_charged_child_seconds": 12.12,
+  "current_bound": 500,
+  "unused_seconds_not_transferred": 487.88,
+  "partial_live_bank_transactions": 8,
+  "partial_fees_lamports": 40000,
+  "account_equations_verified": 8,
+  "cases": [
+    {
+      "payer": "8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG",
+      "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "transactions": 4,
+      "fees_lamports": 20000,
+      "net_nonpayer_lamports": 9641840,
+      "payer_initial": 10000000000,
+      "payer_final": 9990338160,
+      "compute_units": 42067,
+      "max_signed_packet_bytes": 836,
+      "selected_epoch": {
+        "epoch": "2Tc7XMEhHPct2TwuPVTkpCAfmrQok1DadZzVK5NAzGTa",
+        "number": "1",
+        "seed": "f7398489af70d2ffe687edba8d51d1920fb7bb9ed475ea0ab4a1cdfb00d5515f"
+      },
+      "selection_fence": "102",
+      "bootstrap_actions": [
+        "epoch-start:1",
+        "epoch-seed:1"
+      ],
+      "bootstrap_fence": "102",
+      "mining_pending_action": "commit",
+      "mining_pending_signature": "4GqVRDLg1avnkQCGneGavDHvHKJ19PXX5d9YHWHuUg2d2ygcqBMKzHkF6w8R76646vGFMKQNLHf9GmXf91PVNbR6",
+      "mining_pending_wire_sha256": "4991d87a6a82538501170598d245d1ae06212c7338846b7e00b5216bba9e002c",
+      "mining_fence": "102",
+      "mining_commitment_present": true,
+      "values_directory_exists": true,
+      "retained_original_path": "/home/r/.cache/prrp-tmp/cm-su/coremine-kit-client-469172-8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG",
+      "journal_files_copied": [
+        "addresses.json",
+        "cold-refused-fee/active-epoch-v1.json",
+        "cold-refused-funds/active-epoch-v1.json",
+        "cold-refused-rent/active-epoch-v1.json",
+        "cold-unknown-fee/active-epoch-v1.json",
+        "cold-entry/active-epoch-v1.json",
+        "cold-retained-bootstrap-failure/active-epoch-v1.json",
+        "cold-retained-bootstrap-failure/bootstrap/epoch-bootstrap-v1.json",
+        "cold-entry/bootstrap/epoch-bootstrap-v1.json",
+        "cold-entry/mining/journey.json",
+        "cold-unknown-fee/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-rent/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-funds/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-fee/bootstrap/epoch-bootstrap-v1.json"
+      ],
+      "values_contents_not_copied": true
+    },
+    {
+      "payer": "EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN",
+      "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "transactions": 4,
+      "fees_lamports": 20000,
+      "net_nonpayer_lamports": 9641840,
+      "payer_initial": 10000000000,
+      "payer_final": 9990338160,
+      "compute_units": 41440,
+      "max_signed_packet_bytes": 836,
+      "selected_epoch": {
+        "epoch": "GyRZfPoxfQUnUR94agisE1z9R4jNZ9PeyraNZNBqeTvP",
+        "number": "1",
+        "seed": "50996ebf1a9fa2f897568023861263938f72e9ab98d956d8c185b3f831782fe7"
+      },
+      "selection_fence": "102",
+      "bootstrap_actions": [
+        "epoch-start:1",
+        "epoch-seed:1"
+      ],
+      "bootstrap_fence": "102",
+      "mining_pending_action": "commit",
+      "mining_pending_signature": "3fVf4gUMpU5KjmdqqK2tYTwH1hnGeJoNukdZwpWne8Czws1sBt2cakz6M15fwc6CVMGD1cKnJoxA9Bf1k6jyD1tY",
+      "mining_pending_wire_sha256": "5fded0782b9ffe0851c2409f8ad0fac00fd929c38e5e08d488d58022377c4949",
+      "mining_fence": "102",
+      "mining_commitment_present": true,
+      "values_directory_exists": true,
+      "retained_original_path": "/home/r/.cache/prrp-tmp/cm-su/coremine-kit-client-469172-EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN",
+      "journal_files_copied": [
+        "addresses.json",
+        "cold-refused-fee/active-epoch-v1.json",
+        "cold-refused-funds/active-epoch-v1.json",
+        "cold-refused-rent/active-epoch-v1.json",
+        "cold-unknown-fee/active-epoch-v1.json",
+        "cold-entry/active-epoch-v1.json",
+        "cold-retained-bootstrap-failure/active-epoch-v1.json",
+        "cold-retained-bootstrap-failure/bootstrap/epoch-bootstrap-v1.json",
+        "cold-entry/bootstrap/epoch-bootstrap-v1.json",
+        "cold-entry/mining/journey.json",
+        "cold-unknown-fee/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-rent/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-funds/bootstrap/epoch-bootstrap-v1.json",
+        "cold-refused-fee/bootstrap/epoch-bootstrap-v1.json"
+      ],
+      "values_contents_not_copied": true
+    }
+  ],
+  "scope": "Partial create/start/seed/initial commit only; no proof/verification/admission/collection/cleanup acceptance",
+  "integrity": {
+    "source_images": 351,
+    "inputs": 43,
+    "node_cache": 4155,
+    "all_before_after_match": true,
+    "miner_hash_mtime_unchanged": true
+  },
+  "compiler_warning_headers": 32,
+  "production_or_test_source_changed": false,
+  "retry": "NONE"
+}

@@ -1,0 +1,44 @@
+{
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "head": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "reused_strict_child_exit": 0,
+  "historical_elapsed_seconds": 0.408,
+  "strict_not_rerun": true,
+  "mapped_source_images_match": 351,
+  "mapped_inputs_match": 43,
+  "cache_members_match": 4155,
+  "config_and_tool_bytes_unchanged": true,
+  "original_strict_raw": {
+    "before.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-before.check": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92",
+    "inputs-before.check": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a",
+    "cache-before.check": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db",
+    "command.txt": "2d716297b7af645030aa271e953d15ce664ffe4415843664e363c91d94f66d2b",
+    "meta": "2ea27f59606e46b306904d83d3f8cf7fbf8509d2ca043f3a17e9e2a7d35d5568",
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-after.check": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92",
+    "inputs-after.check": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a",
+    "cache-after.check": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db",
+    "phase.exit": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+  },
+  "reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-typefix-20261019/standards/source-static-review.json": {
+      "sha256": "de60ac9112bffb44c63a4491b8b407cf79e2dd14066daa76441dcc13e57b539e",
+      "votes": {
+        "source_verdict": "CLEAR_AFFECTED_CORRECTION",
+        "bounded_static_data_verdict": "CLEAR",
+        "runtime_data_verdict": "UNRUN"
+      }
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-cold-epoch-typefix-20261019/spec/source-static-review.json": {
+      "sha256": "446387b26fd7fa853d9e966fd200dfcabdf97742b2808c5f7cb324f4df18d9ad",
+      "votes": {
+        "source_verdict": "CLEAR_AFFECTED_TYPE_CORRECTION",
+        "static_data_verdict": "CLEAR_SCOPED_TYPESCRIPT",
+        "runtime_data_verdict": "NOT_RUN"
+      }
+    }
+  }
+}

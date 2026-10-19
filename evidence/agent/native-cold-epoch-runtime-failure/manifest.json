@@ -1,0 +1,384 @@
+{
+  "phase": "LOCAL_HOST_RUNTIME_FAILED_TWO_CONTROLS",
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "tested_head": "0a207767e2d72f8bdd054489e55ea801770741b4",
+  "checkout": "/home/r/Projects/coremine-native-cold-epoch-runtime-independent-20261019",
+  "source_unchanged": true,
+  "raw_artifacts": [
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/clone-observation.json",
+      "bytes": 363,
+      "sha256": "9fe9edff8066daf4a8006e200123831ae4da4729e27a846029398f0355bc7736"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/clone.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/clone.stderr",
+      "bytes": 91,
+      "sha256": "e4a267e7143661d116c3593f4bce99bb65bb42c7ea16ea937c8f00a0d601e2f0"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/clone.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/connectivity-observation.json",
+      "bytes": 544,
+      "sha256": "8e8d59b47bf2c2f8bc0d57f87cd3b70f066a9fa339b38b949a57111de0f05f1f"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/fsck.exit",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/fsck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/independent-prep/fsck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/inputs.expected.sha256",
+      "bytes": 6720,
+      "sha256": "8f7ca62a582d5fb8fc570fb31f3550ada27515229f9ab90d4d2b8f605b157444"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/miner.expected.mtime",
+      "bytes": 47,
+      "sha256": "97f6224da4862ee7e6c076b7da44e5f6f8941a2acfdf3a8b775dfd73119010aa"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/preparation-failure.json",
+      "bytes": 2377,
+      "sha256": "1dda840b67199429fe55ae74de66b1d9675044e13edf677eff725a02a31e476d"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/preparation.json",
+      "bytes": 649,
+      "sha256": "650089cc0a51f336edd37e97ffe348d4d4a264ec14b0f176a721b6094d080abf"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/resources.json",
+      "bytes": 5454,
+      "sha256": "7f3668f32d929580f010ca1ea9381278409797ad05e82f316bf9eb28cd140d65"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/addresses.json",
+      "bytes": 168,
+      "sha256": "543b6247c9c0ed801fcf80fc3b98c5a708b132e58c6ee35f5480e11d712d6b20"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-entry/active-epoch-v1.json",
+      "bytes": 326,
+      "sha256": "2f1de3aa7b45a6ed8bf379721d3f45ea9c9006395ff79f89383f49d5fff0b062"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-entry/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 169,
+      "sha256": "135564be0b05287f4225db84052b9e34f501c826e34141fbd1e7c02661de2c38"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-entry/mining/journey.json",
+      "bytes": 1107,
+      "sha256": "3a57898d79a23ad62c907f634ae05ce2134550806b0caee71a75e6f5f8d06a83"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-fee/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "93defb5d7aab067e4ad39743a814eecd87c9d74154164028a606082a73372adc"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-fee/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "12a06ba46ca192da05bccaccf93598a4826d99b0872b7d81ef806a18c502350e"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-funds/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "66ac82804d65a8bfbd2000736ff2522914f2b2938b5b861bf615011336708309"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-funds/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "2e3b8d58d4a9e5d70fb810596c6cf8bf29e81ddf18db68dcb831d3cf0c85ead1"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-rent/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "628bfa7768a253a8eeb4eecab4fd8784d26ea1fbd03689ae4341eb05ad4c57f8"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-refused-rent/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "f84e2c9b43a11d1eb129b8d1d8f2ef8c76fab1846e8d3ea0b0e6cc9196428303"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-retained-bootstrap-failure/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "4aae9c7d7367720688e2b76426444ec236278e86660625c75240569a13ab1d71"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-retained-bootstrap-failure/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 204,
+      "sha256": "2be52b658a45e16330a3347d586c3105d3a4ca78ee482fc5d72501ac90553817"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-unknown-fee/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "7df4f94d311acdbce84c6b859ec5f3478e2fcbfdc119da8a95b005b7b792efe6"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/8qUExuuMKVF87NNKUZ5851DasvDt9kVvqNaJkuHfkNyG/cold-unknown-fee/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "b62e83bddad9c8d63fab79fb4cd0f766f537bd3b980beaf5e477bd0a75a7603b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/addresses.json",
+      "bytes": 168,
+      "sha256": "1bad77403cf4c4c10472982113d11c0e5ab8ba4fbd195cc9d29b1c39adae7eeb"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-entry/active-epoch-v1.json",
+      "bytes": 326,
+      "sha256": "2483f5cbdcbd6cba5a94df66886deb5b5559c0d56f5dd7942ffc2915621a6a3c"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-entry/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 169,
+      "sha256": "9ac3289ed09287ee8eccc229c4b223d25b54265acf2c75b99d0a2f1331aa3fce"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-entry/mining/journey.json",
+      "bytes": 1107,
+      "sha256": "c9e72133d4211901839b21d666c63a5a5c00bf02f14a4de92f6f3c8795c210bb"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-fee/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "3fc88932ed86b1bab574a6382b551c448cd29c87e6fd8063a1dcbb8577d94d16"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-fee/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "354709927fb541d4d263a997f78ebf5e361e79b4d5c1d2d8d898185089be299a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-funds/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "2f3a2438fe5d71c2f5089f47542dd1ad84dfd604346688be496e9ff3d7298919"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-funds/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "fdef10ad93db9c4d15eb274f963034cd4d20f7b811f917e3a8ad5f4e7a30ad0d"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-rent/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "c97c72cdfb14e82f0ac942dfcd97e8b03311654d666294feff6e9eb674d631b4"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-refused-rent/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "e0935b0a2ea90dd1d1a391160f80c6007b22425afbcc7d9050ab2a1718a24bd5"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-retained-bootstrap-failure/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "6dbf36aaf7e79547c9d865b0c4a7a4ab4bd81940a28f59e1364f3bc4b914d8b3"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-retained-bootstrap-failure/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 204,
+      "sha256": "e89d2eb42970b42d713e98595c85931341bdf1e6beddfb8b88036b1ff246b448"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-unknown-fee/active-epoch-v1.json",
+      "bytes": 171,
+      "sha256": "57f0f6d7758a6751bcf9fdd260105d50e98f79cc2e2de241ee52ac66491a3b80"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/retained-journals/EmCFVPjRC3kbqEdaR5i3YEamtGC4hM641pAKBhyNH8tN/cold-unknown-fee/bootstrap/epoch-bootstrap-v1.json",
+      "bytes": 139,
+      "sha256": "f546534c5316be653614a61da334521747159e0562201363912018a86a203732"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/command.txt",
+      "bytes": 254,
+      "sha256": "ff54a77d399efaef845d33f8ea7145c59a12b540ef2b5c74ae5c46037df8ef59"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/inputs-after.check",
+      "bytes": 4054,
+      "sha256": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/inputs-before.check",
+      "bytes": 4054,
+      "sha256": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/meta",
+      "bytes": 32,
+      "sha256": "23b15c1d80120f795cd3038b8d4ab33d1fb37b1e44850c3f39e8639ef266b04b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/phase.exit",
+      "bytes": 41,
+      "sha256": "da90cae2750da43e63375b6d1f673e2bca91f0b5c336ae11bb2256291b4a829c"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/source-after.check",
+      "bytes": 43381,
+      "sha256": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/source-before.check",
+      "bytes": 43381,
+      "sha256": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/stderr",
+      "bytes": 13831,
+      "sha256": "5b8316c65b4ebee8603c89ed28f7b9c9ca55e0da9b54cfd23c916a0fd6a20806"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/runtime/stdout",
+      "bytes": 8764,
+      "sha256": "e1eb00385cc0b8d3e90a71a21e4f5b0cdf693cafcc6c83bf318e19adcf4770be"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/source.expected.sha256",
+      "bytes": 65143,
+      "sha256": "9771896192c9288f0bee27da67f0fc5cec6e6ce967d11749ac8d8389c0a63e0f"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/strict-reuse-observation.json",
+      "bytes": 2366,
+      "sha256": "5dd8effdb4769c19bfa30908b54b3fa947c6e3b89c3414af2a973f6fe47ecbeb"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/command.txt",
+      "bytes": 233,
+      "sha256": "4474546d97152f0c96054b63f28907e184c9f8cd55a7e6d09b201cfff015eb75"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/inputs-after.check",
+      "bytes": 4054,
+      "sha256": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/inputs-before.check",
+      "bytes": 4054,
+      "sha256": "8c2724cbbb50e2569936d06d6600f8a7e23b77939529ece33a83a92493e3b8e7"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/meta",
+      "bytes": 29,
+      "sha256": "10b3cbfa90aaefbb0ef88b63a43cff437ec1f53cc43ad143b1347cdaabe2b9b8"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/source-after.check",
+      "bytes": 43381,
+      "sha256": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/source-before.check",
+      "bytes": 43381,
+      "sha256": "75b7cfc3e1b9022c3b9f0ea3518da688c87125f1b5636300e802bd1bc6a2f9b0"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit/stdout",
+      "bytes": 407,
+      "sha256": "631eee6424c247eeeb76b0defffe1a7226f74ed046303643dc06fe241beced53"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/unit-observation.json",
+      "bytes": 1702,
+      "sha256": "e63143bd47b6faf9766e65173b6016a3a1e80cffbc613e7658ef6e109f9a292d"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-runtime-failure/raw/validate.sh",
+      "bytes": 3732,
+      "sha256": "b92d207469183b142f5c9c8eac9867901cbf56fca8f028d3c65145f70ecd216c"
+    }
+  ],
+  "resources": {
+    "path": "evidence/agent/native-cold-epoch-runtime-failure/resources.json",
+    "bytes": 5454,
+    "sha256": "7f3668f32d929580f010ca1ea9381278409797ad05e82f316bf9eb28cd140d65"
+  },
+  "outcome": {
+    "path": "evidence/agent/native-cold-epoch-runtime-failure/outcome.md",
+    "bytes": 2304,
+    "sha256": "fce14ee08d6a88a3a721b7612234cca6fa3c0c6f87b972576c72394d4e68611e"
+  },
+  "prior_source_manifest": {
+    "path": "evidence/agent/native-cold-epoch-typefix/manifest.json",
+    "sha256": "b4c5751b41c2f9e6fea74b5f81033b655faaecb29c9150f7645140fa52a1887b"
+  },
+  "independent_reviews": "PENDING; no self-clearance"
+}
