@@ -21,6 +21,7 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///   value known in advance. The built-in contract answers for the 256 blocks before the
 ///   executing one, about 41 seconds, and refuses every other number; a refusal, an empty reply
 ///   and a reply of another size are each read here as a zero hash, which is "cannot be read".
+///   The block number has no such reading: without a 32-byte answer the call fails.
 /// - Approved configurations: the mine's and the token's, from the release being built (the
 ///   directory `releases/testnet` beside this file, chosen by the import path `prrp-release/`).
 ///   A placeholder with the same values as HyperEVM's placeholder; the fingerprints of the
@@ -58,17 +59,21 @@ abstract contract PrrpChainLayer is PrrpChainRules {
         return bytes32(0);
     }
 
-    /// `arbBlockNumber()` of the built-in contract at `0x64`: Elysium's own block number. Zero
-    /// when the contract gives no 32-byte answer, which the chain itself never does; no call
-    /// that carries this read fails because of it.
+    /// `arbBlockNumber()` of the built-in contract at `0x64`: Elysium's own block number. When
+    /// the contract gives no 32-byte answer, which the chain itself never does, the read fails
+    /// with `BlockReferenceUnavailable` and so does the call that carries it: block 0 is never
+    /// made up, since an epoch started there would take its seed from no block of this chain.
     function _blockReference() internal view virtual override returns (uint256 blockReference) {
+        bool read;
         assembly ("memory-safe") {
             mstore(0, shl(224, 0xa3b1b31d)) // arbBlockNumber()
             // The call is made before the size of its reply is read: the arguments of one
             // expression are evaluated from the last to the first.
             let answered := staticcall(gas(), 0x64, 0, 4, 0, 0x20)
-            if and(answered, eq(returndatasize(), 0x20)) { blockReference := mload(0) }
+            read := and(answered, eq(returndatasize(), 0x20))
+            if read { blockReference := mload(0) }
         }
+        if (!read) revert BlockReferenceUnavailable();
     }
 
     /// `arbBlockHash(blockReference)` of the built-in contract at `0x64`: the hash of that
