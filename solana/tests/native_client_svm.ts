@@ -987,7 +987,7 @@ if (phase === "collect" || phase === "closed-restart") {
     "begin",
     "admit",
     "collect",
-    ...(cleanupMode === "atomic" ? ["close-direct-v1"] : ["close-progress","close-claim",
+    ...(cleanupMode === "atomic" || cleanupMode === "budget-atomic" ? ["close-direct-v1"] : ["close-progress","close-claim",
       ...(aggregate?["close-root-path","close-root"]:["close-commitment"])]),
   ])
     assert.equal(
@@ -1003,8 +1003,8 @@ if (phase === "collect" || phase === "closed-restart") {
   // leave it live, so the worker must journal its one rent-refund transaction.
   const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
   assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
-  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic"?2:0));
-  if(cleanupMode === "atomic") {
+  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic"?2:0));
+  if(cleanupMode === "atomic" || cleanupMode === "budget-atomic") {
     for(const action of ["close-progress","close-claim","close-commitment"])
       assert.equal(checkpoint.completedActions.includes(action),false,"one bundle is journaled without inventing per-item transactions");
   }
