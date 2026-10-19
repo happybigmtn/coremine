@@ -19,6 +19,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from eth_abi import decode, encode
 from eth_utils import keccak
@@ -142,6 +143,158 @@ class LocalChainCase(unittest.TestCase):
         (committed,) = miner.named('committed')
         self.assertTrue(world.chain.call(world.mine, 'commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
                                          [1, bytes.fromhex(committed['commitment'][2:])], ['bool'])[0])
+
+
+class CostJournalUnitTests(unittest.TestCase):
+    """Synthetic transport/files only; run via BaseTestSuite to omit module compiler setup."""
+    HASH = '0x' + 'ab' * 32
+
+    def chain(self, *, status='0x1', price='0x7', raw=True):
+        chain = LocalChain.__new__(LocalChain)
+        chain.accounts = ['0x' + '11' * 20]
+        receipt = {'status': status, 'transactionHash': self.HASH, 'gasUsed': '0x3'}
+        if price is not None:
+            receipt['effectiveGasPrice'] = price
+        calls = []
+        def rpc(method, args):
+            calls.append((method, args))
+            if method == 'eth_sendTransaction':
+                return self.HASH
+            if method == 'eth_getTransactionReceipt':
+                return receipt
+            if method == 'eth_getTransactionByHash':
+                if raw == 'error':
+                    raise OSError('synthetic raw reader unavailable')
+                return {'hash': self.HASH, 'input': '0x1234', 'value': '0x9'} if raw else None
+            raise AssertionError(f'Unexpected fake RPC method {method}')
+        chain.rpc = rpc
+        return chain, receipt, calls
+
+    def rows(self, path):
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+    def journal(self, path):
+        from coremine.local_demo import CostJournal
+        return CostJournal(path, 'synthetic-config.json')
+
+    def test_mined_refusal_keeps_runtimeerror_message_hash_and_actual_receipt(self):
+        chain, receipt, calls = self.chain(status='0x0')
+        request = {'to': '0x' + '22' * 20, 'data': '0x1234'}
+        with self.assertRaises(RuntimeError) as refused:
+            chain.send(request)
+        self.assertEqual(str(refused.exception), f'Local transaction was refused: {request}')
+        self.assertEqual(refused.exception.transaction_hash, self.HASH)
+        self.assertEqual(refused.exception.receipt, receipt)
+        self.assertEqual([method for method, _ in calls], ['eth_sendTransaction', 'eth_getTransactionReceipt'])
+
+    def test_default_success_keeps_original_receipt_and_no_extra_reads(self):
+        chain, receipt, calls = self.chain()
+        self.assertIs(chain.send({'data': '0x1234'}), receipt)
+        self.assertEqual([method for method, _ in calls], ['eth_sendTransaction', 'eth_getTransactionReceipt'])
+
+    def test_success_and_actual_fee_value_are_durable_before_later_abort(self):
+        chain, receipt, _ = self.chain()
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaisesRegex(ValueError, 'synthetic later abort'):
+                with self.journal(path) as journal:
+                    chain.transaction_observer = journal.observe
+                    journal.context('deploy', cycle=None, epoch=None)
+                    self.assertIs(chain.send({'data': '0x1234'}), receipt)
+                    self.assertEqual(self.rows(path)[-1]['kind'], 'transaction_details')
+                    raise ValueError('synthetic later abort')
+            rows = self.rows(path)
+            mined = next(row for row in rows if row['kind'] == 'mined')
+            self.assertEqual((mined['category'], mined['action'], mined['status'], mined['fee_wei']),
+                             ('setup', 'deploy', 'succeeded', '21'))
+            details = next(row for row in rows if row['kind'] == 'transaction_details')
+            self.assertEqual(details['native_value_wei'], '9')
+            self.assertIsNone(details['native_refund_wei'])
+            self.assertEqual(rows[-1]['kind'], 'run_aborted')
+            self.assertEqual([row['sequence'] for row in rows], list(range(len(rows))))
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
+    def test_mined_failed_receipt_persists_with_unknown_price_and_raw_transaction(self):
+        chain, receipt, calls = self.chain(status='0x0', price=None, raw=False)
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaises(RuntimeError) as refused:
+                with self.journal(path) as journal:
+                    chain.transaction_observer = journal.observe
+                    journal.context('prove', cycle=1, epoch=3)
+                    chain.send({'data': '0x1234'})
+            self.assertEqual(refused.exception.receipt, receipt)
+            rows = self.rows(path)
+            mined = next(row for row in rows if row['kind'] == 'mined')
+            self.assertEqual((mined['status'], mined['category'], mined['epoch']), ('failed', 'failure', 3))
+            self.assertIsNone(mined['fee_wei'])
+            details = next(row for row in rows if row['kind'] == 'transaction_details')
+            self.assertIsNone(details['transaction'])
+            self.assertIsNone(details['native_value_wei'])
+            self.assertEqual(rows[-1]['kind'], 'run_aborted')
+            self.assertEqual(sum(method == 'eth_sendTransaction' for method, _ in calls), 1)
+
+    def test_raw_reader_failure_cannot_replace_original_mined_refusal(self):
+        chain, receipt, _ = self.chain(status='0x0', raw='error')
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaises(RuntimeError) as refused:
+                with self.journal(path) as journal:
+                    chain.transaction_observer = journal.observe
+                    journal.context('collect', cycle=0, epoch=1)
+                    chain.send({'data': '0x1234'})
+            self.assertEqual(refused.exception.receipt, receipt)
+            details = next(row for row in self.rows(path) if row['kind'] == 'transaction_details')
+            self.assertIsNone(details['transaction'])
+            self.assertIn('synthetic raw reader unavailable', details['read_error'])
+
+    def test_capture_failure_does_not_hide_an_actual_mined_refusal(self):
+        chain, receipt, _ = self.chain(status='0x0')
+        def observer(_chain, kind, _data):
+            if kind == 'mined':
+                raise OSError('synthetic journal full')
+        chain.transaction_observer = observer
+        with self.assertRaises(RuntimeError) as refused:
+            chain.send({'data': '0x1234'})
+        self.assertEqual(refused.exception.receipt, receipt)
+        self.assertIn('synthetic journal full', str(refused.exception.observation_error))
+
+    def test_submitted_hash_survives_later_receipt_transport_failure_without_retry(self):
+        chain, _, calls = self.chain()
+        original = chain.rpc
+        def interrupted(method, args):
+            if method == 'eth_getTransactionReceipt':
+                raise OSError('synthetic receipt disconnect')
+            return original(method, args)
+        chain.rpc = interrupted
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaisesRegex(OSError, 'synthetic receipt disconnect'):
+                with self.journal(path) as journal:
+                    chain.transaction_observer = journal.observe
+                    journal.context('advance', cycle=0, latest_epoch_before=1)
+                    chain.send({'data': '0x1234'})
+            rows = self.rows(path)
+            submitted = next(row for row in rows if row['kind'] == 'submitted')
+            self.assertEqual(submitted['transaction_hash'], self.HASH)
+            self.assertFalse(any(row['kind'] == 'mined' for row in rows))
+            self.assertEqual(rows[-1]['kind'], 'run_aborted')
+            self.assertEqual(sum(method == 'eth_sendTransaction' for method, _ in calls), 1)
+
+    def test_intent_only_abort_is_unknown_and_existing_journal_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaisesRegex(OSError, 'synthetic submit disconnect'):
+                with self.journal(path) as journal:
+                    journal.context('commit', cycle=0, epoch=1)
+                    journal.observe(None, 'intent', {'request': {'data': '0x1234'}})
+                    raise OSError('synthetic submit disconnect')
+            original = path.read_bytes()
+            self.assertEqual([row['kind'] for row in self.rows(path)], ['run_started', 'intent', 'run_aborted'])
+            with self.assertRaises(FileExistsError):
+                with self.journal(path):
+                    self.fail('must refuse an existing journal')
+            self.assertEqual(path.read_bytes(), original)
 
 
 class ManyItemsReceiptTests(unittest.TestCase):
