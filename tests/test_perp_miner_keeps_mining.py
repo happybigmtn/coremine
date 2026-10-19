@@ -934,11 +934,12 @@ class ControlTests(WorkerCase):
 
 
 class NonLocalChainTests(unittest.TestCase):
-    """A chain that is not a local one is mined on only when the command names its chain number. Every run here
+    """A chain that is neither the local one nor one with a checked configuration (chain 998,
+    tests/test_perp_sending_chains.py) is mined on only when the command names its chain number. Every run here
     stops before a connection is opened: the sending key file does not exist."""
 
     SETTINGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                            'perp_services', 'chains', 'hyperevm-testnet.json')
+                            'perp_services', 'chains', 'elysium-testnet.json')
 
     def run_worker(self, *options):
         missing = os.path.join(tempfile.gettempdir(), f'no-such-key-{secrets.token_hex(8)}')
@@ -957,7 +958,7 @@ class NonLocalChainTests(unittest.TestCase):
         self.assertEqual((status, refused['code'], refused['field']), (2, 'not_a_local_chain', 'settings'))
 
     def test_naming_the_chain_number_of_the_settings_file_passes_the_local_chain_check(self):
-        status, refused = self.run_worker('--non-local-chain-id', '998')
+        status, refused = self.run_worker('--non-local-chain-id', '99801')
         self.assertEqual((status, refused['code'], refused['field']), (2, 'invalid_field', 'sending-key-file'))
 
 

@@ -35,8 +35,9 @@ separate sending key and no key of the recipient. What is new is decided here:
 
 A proof that misses its window earns nothing. Nothing here promises one transaction an epoch.
 
-LOCAL CHAINS BY DEFAULT, as `mine_epoch.py`: a settings file of any other chain is refused before the key file
-is read, unless `--non-local-chain-id` gives that settings file's chain number again: the explicit opt-in.
+The local chain or a chain with a checked configuration by default, as `mine_epoch.py`: a settings file of any
+other chain is refused before the key file is read, unless `--non-local-chain-id` gives that settings file's
+chain number again: the explicit opt-in.
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital, and the
 opt-in authorizes neither.
 """
@@ -277,8 +278,8 @@ class Pending:
 
 
 class Mining(Run):
-    def __init__(self, args):
-        super().__init__(args)
+    def __init__(self, args, **runtime):
+        super().__init__(args, **runtime)
         self.margin = self.settings.miner.proof_margin_seconds
         self.block_gas = min(kind.gas_limit for kind in self.settings.block_kinds)
         self.increase = self.settings.stuck_transaction_replacement['least_gas_price_increase_percent']

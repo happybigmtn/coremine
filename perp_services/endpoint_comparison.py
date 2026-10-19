@@ -107,6 +107,11 @@ class EndpointComparison:
         self.label = COMPARED if len(self._endpoints) > 1 else UNVERIFIED
         self._trusted = len(self._endpoints) > 1 or settings.endpoints[0].trusted
 
+    def independent(self):
+        """Start separate mutable views with the same policy and guarded transports."""
+        transports = {endpoint.url: endpoint.rpc for endpoint in self._endpoints}
+        return EndpointComparison(self.settings, transport=transports.__getitem__, clock=self._clock)
+
     def latest(self, reads):
         """Answer `(method, params)` reads from the latest block every endpoint has. Not for signing."""
         return self._read(reads, self._latest())[0]
