@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Upstream PRRP-only miner changes (scratch ticket 10), from PRRP main
+  `74f16eb36`: the miner drivers admit chain 998 through its checked
+  configuration (`perp_services/sending_chains.py`; Coremine's
+  `--non-local-chain-id` opt-in is kept), and the relayed driver may reach an
+  HTTPS aggregator there; `Run(allow_recipient_sender=True)` for a checked
+  package runtime; `Run.compute(observe=, check=)` with a live chain check and
+  a `compute_path_timing` step; `Mining(**runtime)`;
+  `EndpointComparison.independent()`; bounded, JSON-only `http_rpc` answers;
+  `chain_view.settled_height`; endpoint `requests_per_minute` caps with
+  provenance in chain settings. Tests: `test_perp_sending_chains`,
+  `test_perp_miner_runtime_seams`, `test_perp_rpc_transport_bounds`,
+  `test_perp_chain_tag_settled`, `test_perp_chain_settings_endpoint_caps`.
+
 - Start a Solana mining worker from one command (scratch ticket 02):
   `npm --silent --prefix solana run worker -- start --config <file>` reads two RPC URLs, a
   private keypair file, currency, recipient, deployment manifest, budget, miner
