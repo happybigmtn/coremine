@@ -1,0 +1,39 @@
+{
+  "scope": "ORDINARY_OFFLINE_CONFIGURED_TYPECHECK_AND_TWO_API_FILES",
+  "stages": {
+    "old": {
+      "exit": 1,
+      "elapsed_child_seconds": 0.462,
+      "integrity_exit": 0
+    },
+    "corrected-ts": {
+      "exit": 0,
+      "elapsed_child_seconds": 0.433,
+      "integrity_exit": 0
+    },
+    "corrected-node": {
+      "exit": 0,
+      "elapsed_child_seconds": 1.253,
+      "integrity_exit": 0
+    }
+  },
+  "charged_child_seconds": 2.148,
+  "child_ceiling_seconds": 150,
+  "child_limits_seconds": {
+    "old": 60,
+    "corrected-ts": 60,
+    "corrected-node": 30
+  },
+  "outer_grace_seconds_each": 15,
+  "node": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "skip": 0,
+    "runner_duration_ms": 1209.841169
+  },
+  "actual_program_SVM_epoch_fee_window_qualification": false,
+  "source_or_dependency_mutation": false,
+  "all_integrity_checks_zero": true,
+  "target_runtime_or_continuous_worker": "NOT_RUN"
+}

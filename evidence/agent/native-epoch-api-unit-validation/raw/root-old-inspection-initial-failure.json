@@ -1,0 +1,6 @@
+{
+  "phase": "BEFORE_CORRECTED_LAUNCH",
+  "error": "Root expected transactions TS diagnostic column7; retained actual diagnostic is column5. Source line480/code2322 and both original defects are correct",
+  "effect": "No dependent test launched or Source changed; no oldtypecheck replay",
+  "correction": "Validate actual path+line+TS code, retain compiler-reported column without guessing"
+}

@@ -1,0 +1,26 @@
+{
+  "phase": "ACTUAL_OLD_TYPED_STUB_REPRODUCED_AND_INTEGRITY_VERIFIED",
+  "source": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "actual_diagnostics": [
+    [
+      "solana/tests/native-epoch.test.ts",
+      "39",
+      "5",
+      "TS2322"
+    ],
+    [
+      "solana/tests/transactions.test.ts",
+      "480",
+      "5",
+      "TS2322"
+    ]
+  ],
+  "actual_child_seconds": 0.462,
+  "before_after_source_maps_equal": true,
+  "dependencies_checks": {
+    "dependencies-after.check": 18,
+    "dependencies-before.check": 18
+  },
+  "stdout_sha256": "3e4f5ffc47a15df85eb4ec7e203fbe73cc1eb1241722771183278f94809e6298",
+  "release": "Corrected configured tsc first; only after observed exit0+capture/integrity pass run scoped two-file offlineAPI; no SVM/native/public"
+}

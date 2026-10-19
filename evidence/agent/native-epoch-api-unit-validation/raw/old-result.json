@@ -1,0 +1,95 @@
+{
+  "phase": "OLD_CONFIGURED_TYPECHECK_ONLY",
+  "source": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "tool_handle": 92207,
+  "child_exit": 1,
+  "integrity_exit": 0,
+  "elapsed_child_seconds": 0.462,
+  "errors": [
+    {
+      "path": "solana/tests/native-epoch.test.ts",
+      "line": 39,
+      "code": "TS2322"
+    },
+    {
+      "path": "solana/tests/transactions.test.ts",
+      "line": 480,
+      "code": "TS2322"
+    }
+  ],
+  "diagnostic": "Modifying-signer stubs return input transactions lacking TransactionWithinSizeLimit (and declared lifetime/size output guarantee).",
+  "unexpected_import_or_runner_failure": false,
+  "corrected_typecheck_and_Node": "NOT_RUN_NOT_RELEASED",
+  "budget": {
+    "total_child_ceiling_seconds": 150,
+    "charged_child_seconds": 0.462,
+    "prospective_released_remaining_stages": "NONE",
+    "outer_grace_seconds": 15
+  },
+  "records": {
+    "dependencies.expected.sha256": {
+      "bytes": 2942,
+      "sha256": "ae2338e5149a80f0ec301b2d3fe94f3d1e51e099dff80d584b9a41d75bf6dc75"
+    },
+    "old/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old/after.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "old/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old/before.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "old/command.txt": {
+      "bytes": 247,
+      "sha256": "8873de173d2bbf707de8f5239db3f12c2dcf4edccf5537d27956f61b19a04fb9"
+    },
+    "old/dependencies-after.check": {
+      "bytes": 1826,
+      "sha256": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0"
+    },
+    "old/dependencies-before.check": {
+      "bytes": 1826,
+      "sha256": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0"
+    },
+    "old/meta": {
+      "bytes": 29,
+      "sha256": "16bb11f96e8e060f211f23af47b5003852dd92bcff74f1cd429232d3149881bc"
+    },
+    "old/phase.exit": {
+      "bytes": 39,
+      "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+    },
+    "old/prepared.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "old/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old/stdout": {
+      "bytes": 4481,
+      "sha256": "3e4f5ffc47a15df85eb4ec7e203fbe73cc1eb1241722771183278f94809e6298"
+    },
+    "old/validate.sh": {
+      "bytes": 2137,
+      "sha256": "b627135dbcb8a8e47f1dbc80f703d910bc400959346dac686c4d1f3f5bc43f0a"
+    },
+    "preparation.json": {
+      "bytes": 1113,
+      "sha256": "116ffb0e7224dc8c26084435fa34cea24150811d2e00db8c97c923be5b09a34b"
+    }
+  }
+}
