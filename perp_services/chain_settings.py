@@ -23,6 +23,8 @@ class Endpoint:
     url: str
     operator: str  # the party that runs it
     trusted: bool  # only the user marks an endpoint as trusted, as for a node the user runs
+    requests_per_minute: int | None = None  # absent means unknown, never unlimited
+    request_limit_provenance: str | None = None
 
 
 @dataclass(frozen=True)
@@ -131,6 +133,11 @@ def load_chain_settings(path):
         raise InvalidChainSettings(f'{path}: cannot be read as a settings file: {error}') from error
     problems = _problems(document, json.loads(SCHEMA.read_text()), 'settings')
     if not problems:
+        for endpoint in document['endpoints']:
+            provenance = endpoint.get('request_limit_provenance')
+            if endpoint.get('requests_per_minute') is not None and (
+                    not isinstance(provenance, str) or not provenance.strip()):
+                problems.append('settings.endpoints: a known request cap requires provenance')
         addresses = [endpoint['url'] for endpoint in document['endpoints']]
         kinds = [kind['name'] for kind in document['block_kinds']]
         wait = document['miner']['start_wait_seconds']

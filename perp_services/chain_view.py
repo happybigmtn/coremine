@@ -21,6 +21,8 @@ PINNED_METHODS = frozenset({'eth_call', 'eth_getBalance', 'eth_getCode', 'eth_ge
 # Creation code that returns the number of the block it is executed in (NUMBER, MSTORE, RETURN 32
 # bytes). Run beside a group of reads, it shows which block the endpoint really answered from.
 EXECUTING_BLOCK = {'data': '0x4360005260206000f3'}
+# The most an endpoint's answer to one request may hold. More is an endpoint failure, not read into memory.
+RESPONSE_LIMIT_BYTES = 64 * 1024 * 1024
 
 
 class ChainViewError(Exception):
@@ -74,8 +76,21 @@ class PinnedRead:
     depth_reached: bool
 
 
+def read_answer(response):
+    """The JSON an endpoint answered with. A body above RESPONSE_LIMIT_BYTES or one that is not JSON (a
+    proxy's error page) is an endpoint failure: OSError, which callers treat as no answer."""
+    body = response.read(RESPONSE_LIMIT_BYTES + 1)
+    if len(body) > RESPONSE_LIMIT_BYTES:
+        raise OSError(f'the endpoint answered with more than {RESPONSE_LIMIT_BYTES} bytes')
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise OSError('the endpoint answered with no JSON') from None
+
+
 def http_rpc(url, *, timeout=10):
-    """A JSON-RPC transport: `rpc(method, params)` returns the result or raises RpcError."""
+    """A JSON-RPC transport: `rpc(method, params)` returns the result or raises RpcError; an endpoint
+    that does not answer with JSON-RPC raises OSError."""
     opener = build_opener(ProxyHandler({}))
 
     def rpc(method, params):
@@ -83,11 +98,27 @@ def http_rpc(url, *, timeout=10):
         # Identify this application rather than urllib's generic client.
         request = Request(url, body, {'Content-Type': 'application/json', 'User-Agent': 'PRRP'})
         with opener.open(request, timeout=timeout) as response:
-            answer = json.loads(response.read())
+            answer = read_answer(response)
         if type(answer) is not dict or 'error' in answer or 'result' not in answer:
             raise RpcError(answer.get('error') if type(answer) is dict else answer)
         return answer['result']
     return rpc
+
+
+def settled_height(rpcs, settings, latest):
+    """The highest block settled by the rule of `settings`, as of the latest block number `latest`; -1 when
+    none is. `block_count`: latest - blocks + 1. `chain_tag`: the lowest block any of the endpoints `rpcs`
+    names by the tag, never above `latest`; an endpoint that names none settles nothing."""
+    settled = settings.settled
+    if settled.rule != 'chain_tag':
+        return latest - settled.blocks + 1
+    height = latest
+    for rpc in rpcs:
+        header = rpc('eth_getBlockByNumber', [settled.tag, False])
+        if header is None:
+            return -1
+        height = min(height, int(header['number'], 16))
+    return height
 
 
 class ChainView:

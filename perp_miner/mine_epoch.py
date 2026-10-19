@@ -14,25 +14,29 @@ of the settings file and every transaction is this program's own.
 The recipient is an address. This program takes no key of the recipient and has no option for one;
 the transactions are paid by the separate sending key in `--sending-key-file`.
 
-LOCAL CHAINS ONLY. The program refuses a settings file whose chain number is not a local one or
-whose endpoints are not on this machine, before it reads the key file or opens a connection.
+LOCAL CHAIN OR A CHECKED CONFIGURATION. The program refuses a settings file that names neither the local chain
+on this machine nor a chain with a checked configuration (`perp_services/sending_chains.py`: chain 998 with
+only its endpoints the user's), before it reads the key file or opens a connection. `keep_mining.py` alone has
+the explicit opt-in for any other chain, `--non-local-chain-id`.
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
 """
 import argparse
 import json
 import os
+import selectors
 import subprocess
 import sys
 import time
+from time import monotonic as observation_monotonic
 from pathlib import Path
-from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eth_abi import decode, encode
 from eth_account import Account
 from eth_utils import keccak
 from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
-from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, http_rpc
+from perp_services.chain_view import ChainViewError, RpcError, http_rpc
+from perp_services.sending_chains import NotAdmitted, admit
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
@@ -137,23 +141,25 @@ def as_hex(data):
 
 
 class Run:
-    def __init__(self, args, *, checked_runtime=None, send_transaction=None):
+    def __init__(self, args, *, checked_runtime=None, send_transaction=None, allow_recipient_sender=False):
         self.args = args
         self.send_transaction = send_transaction
         try:
             self.settings = load_chain_settings(args.settings)
         except InvalidChainSettings as error:
             raise Refused('invalid_field', str(error), field='settings')
-        hosts = {urlsplit(endpoint.url).hostname for endpoint in self.settings.endpoints}
         self.checked_runtime = checked_runtime
         if checked_runtime is not None:
             checked_runtime.verify(settings=self.settings, mine=args.mine)
-        elif ((self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS)
-              and getattr(args, 'non_local_chain_id', None) != self.settings.chain_id):
-            # `keep_mining.py --non-local-chain-id <the settings file's chain number>` is the one opt-in.
-            raise Refused('not_a_local_chain',
-                          f'chain {self.settings.chain_id} at {sorted(hosts)}: this program sends transactions '
-                          'on a local chain on this machine and on no other', field='settings')
+        else:
+            try:
+                admit(self.settings)
+            except NotAdmitted as refusal:
+                # `keep_mining.py --non-local-chain-id <the settings file's chain number>` is the one opt-in.
+                if getattr(args, 'non_local_chain_id', None) != self.settings.chain_id:
+                    raise Refused('not_a_local_chain', f'{refusal}: this program sends transactions on the local '
+                                  'chain on this machine or on a chain with a checked configuration',
+                                  field='settings')
         self.mine = self.address('mine', args.mine)
         self.recipient = self.address('recipient', args.recipient)
         # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
@@ -164,7 +170,10 @@ class Run:
         except ClientError as error:
             raise Refused('invalid_field', f'the sending key file cannot be used: {error}',
                           field='sending-key-file')
-        if int(self.account.address, 16) == int(self.recipient, 16):
+        if allow_recipient_sender and checked_runtime is None:
+            raise Refused('invalid_field', 'the first-run sender opt-in requires the checked package runtime',
+                          field='sending-key-file')
+        if int(self.account.address, 16) == int(self.recipient, 16) and not allow_recipient_sender:
             raise Refused('invalid_field', 'the sending key is the recipient\'s: use a separate key to pay for transactions',
                           field='sending-key-file')
         try:
@@ -288,7 +297,29 @@ class Run:
                 *(['--spacing', str(self.args.spacing)] if self.args.spacing else []),
                 *(['--digit-bits', str(self.args.digit_bits)] if self.args.digit_bits else [])]
 
-    def compute(self, number, seed):
+    def computation_lines(self, process, check):
+        """Keep a service's chain check live while its native worker prints nothing."""
+        if check is None:
+            yield from process.stdout
+            return
+        pending = b''
+        with selectors.DefaultSelector() as ready:
+            ready.register(process.stdout, selectors.EVENT_READ)
+            while True:
+                check()
+                if not ready.select(self.args.poll_seconds):
+                    continue
+                chunk = os.read(process.stdout.fileno(), 65536)
+                if not chunk:
+                    if pending:
+                        yield pending.decode()
+                    return
+                pending += chunk
+                while b'\n' in pending:
+                    line, pending = pending.split(b'\n', 1)
+                    yield line.decode()
+
+    def compute(self, number, seed, *, observe=None, check=None):
         """Compute and commit: the computing program's steps are printed as it prints them. Returns its `result`."""
         self.runtime_guard()
         self.tip_authorization = authorize_tip(self.settings.chain_id, self.mine, number, self.tip, self.payee,
@@ -297,13 +328,40 @@ class Run:
         process = subprocess.Popen([str(self.args.computer), 'run', *self.statement(number, seed)],
                                    stdout=subprocess.PIPE, text=True, umask=PRIVATE_UMASK)
         result = None
-        for line in process.stdout:
-            step = json.loads(line)
-            if step['step'] == 'result':
-                result = step
-            if step['step'] != 'done':
-                say(**step)
-        if process.wait() or result is None:
+        # Observe the existing callback sites; never sample a decision clock.
+        guard_calls, guard_seconds = 0, 0.0
+        def measured_check():
+            nonlocal guard_calls, guard_seconds
+            began = observation_monotonic()
+            try:
+                return check()
+            finally:
+                guard_calls += 1
+                guard_seconds += observation_monotonic() - began
+        try:
+            for line in self.computation_lines(process, measured_check if check is not None else None):
+                step = json.loads(line)
+                if observe is not None:
+                    observe(step)
+                if step['step'] == 'result':
+                    result = step
+                if step['step'] != 'done':
+                    say(**step)
+        except BaseException:
+            # A durable service record must not fail while its unrecorded worker
+            # keeps running. This process belongs to this computation alone.
+            if process.poll() is None:
+                process.kill()
+            process.wait()
+            raise
+        began = observation_monotonic()
+        status = process.wait()
+        wait_seconds = observation_monotonic() - began
+        say('compute_path_timing', native_pid=process.pid, native_status=status,
+            result_received=result is not None, guard_check_calls=guard_calls,
+            guard_check_seconds=guard_seconds, process_wait_seconds=wait_seconds,
+            timing_perturbation=True)
+        if status or result is None:
             raise SystemExit(process.returncode or 1)      # its `refused` or `failed` line is already printed
         return result
 
