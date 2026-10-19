@@ -209,6 +209,8 @@ const LEGACY_LOADERS: Array<Address> = [address("BPFLoader1111111111111111111111
   address("BPFLoader2111111111111111111111111111111111")];
 const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+/** Rounds of admission snapshots read before differing finalized slots are a disagreement. */
+const ADMISSION_SNAPSHOT_ATTEMPTS = 10;
 const accountHash = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
 export function nativeDeploymentCurrencyHashV1(currency: Currency): string {
   const immutable = Object.fromEntries(Object.entries(currency).filter(([key]) =>
@@ -295,12 +297,21 @@ async function readNativeDeploymentV1(options: {
       throw new Error("Deployment admission finalized account or context is missing/stale");
     return read;
   };
-  const first = await snapshot(options.rpc);
   const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
     typeof item === "bigint" ? item.toString() : item);
-  for (const provider of providers) {
-    const observed = await snapshot(provider.rpc);
-    if (observed.context.slot !== first.context.slot || compare(observed.value) !== compare(first.value))
+  // All three snapshots must come from one finalized slot. A live cluster finalizes new
+  // slots while they are read, so they are read together and reread (a bounded number of
+  // times) until their slots agree; identical slots with different accounts never pass.
+  let first: Awaited<ReturnType<typeof snapshot>>;
+  for (let attempt = 1; ; attempt++) {
+    const [primary, ...observed] = await Promise.all([options.rpc, ...providers.map(provider => provider.rpc)].map(snapshot));
+    first = primary!;
+    if (observed.every(item => item.context.slot === first.context.slot)) {
+      if (observed.some(item => compare(item.value) !== compare(first.value)))
+        throw new Error("Deployment admission finalized snapshots disagree");
+      break;
+    }
+    if (attempt >= ADMISSION_SNAPSHOT_ATTEMPTS)
       throw new Error("Deployment admission finalized snapshots disagree");
   }
   const bank = new Map(accounts.map((key, index) => [key, first.value[index]!]));

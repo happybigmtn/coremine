@@ -216,6 +216,85 @@ The local-input refusals, argument errors, `stop` with no worker and `status`
 without worker state are in `npm --prefix solana test` (`tests/worker.test.ts`). These local results use a public-factor modulus and
 short windows; they authorize no public deployment or signing.
 
+## Smoke-test the worker on a local validator
+
+The simulator plays the cluster clock. This smoke test runs the same worker command
+against a real `solana-test-validator` instead: real slots, SlotHashes, Clock and
+finality. One command does the whole run and tears the validator down:
+
+```sh
+make -C perp_miner                       # the native miner
+# solana/target/deploy/solana.so and coremine_token_gate.so must be built (see above)
+cd solana
+npm --silent run smoke:validator                # one epoch, about 17 minutes
+npm --silent run smoke:validator -- --epochs 2  # two epochs
+```
+
+Prerequisites: the Agave release's `solana-test-validator` on `PATH` or in
+`~/.local/share/solana/install/active_release/bin` (tested with 4.3.0), the two built
+programs, the built miner and `npm ci`. Missing ones refuse at once with exit 2 and
+`"status":"refused"` (`validator_unavailable`, `program_unavailable`,
+`miner_unavailable`, `invalid_arguments`), before anything starts.
+
+The command:
+
+1. creates a private work directory (default `solana/target/local-validator-smoke/<time>`,
+   or `--work-dir DIR`) with a fresh payer keypair (also the founder and the validator's
+   genesis mint account) and a fresh reward recipient;
+2. starts a validator bound to 127.0.0.1 on a free block of 40 ports, with `--ticks-per-slot 16`
+   (about 110 ms slots, so a finalized dependency takes about 4 s instead of 13 s;
+   `--ticks-per-slot 64` gives the default slot time) and the mining and Gate programs
+   installed at genesis from `target/deploy` with the validator's `none` upgrade authority
+   (which it stores as the system program address);
+3. prepares the currency offline with `prepareNativeDeployment` (the example profile with a
+   60 s work window, a 900 s proof window, T = 1000 squarings and declared window budgets
+   that fit them, including 8 s per finalized proof dependency), and the founder signs and sends that one `create_currency_v3`
+   instruction;
+4. writes the deployment manifest: the prepared `admission` block, the mining and Gate pins
+   rebuilt from the local `.so` files, and the token and associated-token program pins
+   recorded from the validator it just launched (the release's bundled programs);
+5. runs `worker.ts start` with two URLs for the one validator (`127.0.0.1` and `localhost`)
+   and `epochLimit` set to `--epochs`, then `worker.ts status`;
+6. reconciles against finalized chain state, stops the validator and deletes its ledger
+   (`--keep-ledger` keeps it).
+
+It prints one JSON document with `"status":"passed"` (exit 0) only when every check holds:
+the requested epochs are collected (each epoch's `collectedCount` equals its `count`); the
+recipient's token balance, the mint supply and `minedTotal` all equal the rewards
+(`budget / count` per collected epoch), which equal `status`'s `rewardTokens`; the fees of
+every transaction the payer signed after the deployment, read back with `getTransaction`,
+equal `status`'s `feeLamports`, and their number equals its `transactions`, with none
+failed (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
+so this history is read every 20 s while the worker runs, and once after); the payer's debit equals those fees plus the rent still held in the epoch accounts
+the run started and the recipient's token account; and `status`'s balance is the chain's.
+Otherwise it exits 1 with `"status":"failed"` and the reason (`worker_did_not_finish` with
+the worker's own document, `reconciliation_failed` with the `checks`, or `smoke_failed`).
+Progress goes to stderr as `smoke` lines; the work directory keeps `worker.log` (the
+worker's progress lines), `validator.out`, the deployment artifact, the manifest, the
+config and the state root. The keys are throwaway local keys.
+
+Runs on 2026-10-19 (Agave 4.3.0, 16 ticks per slot), with no retried step:
+
+| Run | Result | Transactions | Fees (lamports) | Epochs started | Rent held (lamports) |
+| --- | --- | --- | --- | --- | --- |
+| `--epochs 2`, 900 s proof window | passed in 1619 s | 203 | 1015000 | 22 | 63287280 |
+| 1 epoch, 600 s proof window (earlier setting) | passed in 684 s | 103 | 515000 | 9 | 27095280 |
+
+In the two-epoch run the second journey opened when the first one's proof was admitted
+and mined epoch 11, the epoch open at that moment (it seeded it itself). The 96 proof-phase
+submissions took about 9.7 minutes per epoch (about 6 s per finalized dependency), so the
+earlier 600 s proof window left about one minute of margin, and less under load; the
+default is now 900 s. Two observations from the real clock that the simulator does not
+show: the protocol's required advance made the worker's own proof transactions start a
+new epoch after each 60 s commitment deadline, so many more epochs were started than
+mined, each holding its rent; and the atomic `close-direct-v1` cleanup was refused in
+simulation in two of the three journeys, so the worker fell back to three separate
+closes, two transactions more than the 101 that the funds check budgets per epoch. An
+earlier two-epoch run collected both epochs but failed reconciliation because the
+validator had purged the first epoch's transactions before they were read; the history
+is now read while the worker runs. None of this qualifies any window or cost for a public
+network.
+
 ## Embedding
 
 `solana/client/native-client.ts` exports `NativeMiningClient.open(options)` and
@@ -711,9 +790,10 @@ counters omitted; use it only on trusted deployment configuration when preparing
 finalized `getMultipleAccounts` snapshot. The two existing boundary identities and
 transports must differ; that does not prove independent infrastructure. Snapshots
 must meet the durable minimum slot and agree in context slot and all account bytes
-and metadata. Missing, stale, replaced, unsupported or disagreeing observations refuse
-without signing or computation. Strict same-context agreement may require a later
-finite retry; this helper does not poll. It verifies executable/loader/ProgramData
+and metadata. The three snapshots are read together; while their context slots
+differ (a live cluster finalizes new slots during the reads) they are reread, up to
+10 rounds, and identical slots with different accounts refuse at once. Missing, stale,
+replaced, unsupported or disagreeing observations refuse without signing or computation. It verifies executable/loader/ProgramData
 links, hashes and authority, native state owners/discriminators/layouts and canonical
 currency/supply/selected-epoch PDAs, full pinned immutable currency configuration,
 Gate schedule, fixed82-byte initialized mint, selected token owner, decimals, Gate
