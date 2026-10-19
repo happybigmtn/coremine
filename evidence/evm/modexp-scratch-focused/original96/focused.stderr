@@ -1,0 +1,12 @@
+Error: Compiler run failed:
+Error (1080): True expression's type string memory does not match false expression's type bytes memory.
+  --> test/mining/PrrpMineModexpScratch.t.sol:88:41:
+   |
+88 |                 bytes memory exponent = j == 0 ? hex"02" : abi.encodePacked((uint256(1) << 255) | 65537);
+   |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9574): Type string memory is not implicitly convertible to expected type bytes memory.
+  --> test/mining/PrrpMineModexpScratch.t.sol:88:17:
+   |
+88 |                 bytes memory exponent = j == 0 ? hex"02" : abi.encodePacked((uint256(1) << 255) | 65537);
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

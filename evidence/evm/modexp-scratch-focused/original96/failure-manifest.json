@@ -1,0 +1,77 @@
+{
+  "tested_source": "96a59fed85340ce09039c77dbd6121b68d2b71ac",
+  "correction_source": "a6a6f1adcdf7c5cf1bae3e257d8843492f6516d5",
+  "result": "compiler type failure;0tests/precompile/proof runs",
+  "stage_seconds": 0.343,
+  "conservative_metadata_allowance_seconds": 1.0,
+  "charged_active_seconds": 1.343,
+  "active_limit_seconds": 300,
+  "remaining_seconds": 298.657,
+  "tracked_source_before_after_exact": true,
+  "correction": "test-only conditional type inference replaced by typed assignments; no production/helper change",
+  "correction_test_sha256": "9ec52348f059145cb59c70a8c41e75a552c1f688e9c9893b2aa092d4247cefe9",
+  "production_sha256": "05ebe0657db5bb13171cabaa9dfb026619a0f669a09ec48f37ee663ce78a74f7",
+  "corrected_runtime_or_compile": "UNRUN",
+  "artifacts": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/focused.meta",
+      "bytes": 29,
+      "sha256": "00bc1157c496c2c21d5da69acaad4f0f0856ab99bc2c34f3689d013971b45a17"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/focused.sh",
+      "bytes": 1544,
+      "sha256": "66639f00bbc5011d2d1e960918e9f3da81c14225cdd4e893645e96644a6f28a2"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/focused.stderr",
+      "bytes": 785,
+      "sha256": "20ba708e47cf386761e7e935543bb03ae95503fa83634d9a3aa2a5af1b495eea"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/focused.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/phase.exit",
+      "bytes": 7,
+      "sha256": "cf205dbb8cea84897b488abcc281bf96698d5e94b1096b16657b4caba9082a22"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/source-after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/source-after.sha256",
+      "bytes": 232815,
+      "sha256": "7d0fac10c32b36c62242067ac07dce4fb6327693f5c6bc3328b000a57af875c3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/source-before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/source-before.sha256",
+      "bytes": 232815,
+      "sha256": "7d0fac10c32b36c62242067ac07dce4fb6327693f5c6bc3328b000a57af875c3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/tool-settings-fixtures-after.stdout",
+      "bytes": 250,
+      "sha256": "e9adb21323e00a97c44f37d5702b27f49b5b3d384d73622e1cb1d275bf46ec7c"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/tool-settings-fixtures-before.sha256",
+      "bytes": 622,
+      "sha256": "f1c58a5976d76509a58d4f426811bf1ea807fc9011a7a5472eaf2835fa70252c"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/coremine-evm-modexp-focused-20261018/versions.stdout",
+      "bytes": 247,
+      "sha256": "36222bf736ee352e8db58d5a766c7975b2664929911d905c48fc7b3d4217914d"
+    }
+  ]
+}

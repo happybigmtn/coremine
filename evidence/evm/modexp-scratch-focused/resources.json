@@ -1,0 +1,56 @@
+{
+  "baseline": "5faedae0d944ab17ffaed4be66dfbb88d493dc46",
+  "tested_source": "a6a6f1adcdf7c5cf1bae3e257d8843492f6516d5",
+  "production_source": "96a59fed85340ce09039c77dbd6121b68d2b71ac",
+  "stages": [
+    {
+      "stage": "original96 compile",
+      "exit": 1,
+      "seconds": 0.343,
+      "tests_run": 0
+    },
+    {
+      "stage": "focused",
+      "exit": 0,
+      "seconds": 8.998,
+      "pass": 5,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "stage": "affected",
+      "exit": 1,
+      "seconds": 24.187,
+      "pass": 126,
+      "fail": 1,
+      "skip": 0,
+      "suites": 20,
+      "test_runtime_seconds": 5.22
+    }
+  ],
+  "affected_selector": "PrrpMine(Proof.*|Primality|AdversarialComposite|TipConsent|Collection.*|ManyItems.*|Entry.*)Test",
+  "failure": "PrrpMineManyItemsTest.testAProofStartedWithTooLittleGasRunsOutIsRecordedAndUndoesNoEarlierProof",
+  "assertion": "each item is reported in one event: done, or skipped (ManyItems.sol235)",
+  "retained_observation": "inner third proveItem emitsClaimVerified thenOutOfGas; outer emitsProofSkipped andreturnsStop; VMgetRecordedLogs returnsboth; final-state checks after_outcome were unreached",
+  "disposition": "FAIL retained; no production or fixture correction after runtime; original affected interpretation/review required before further execution",
+  "scope_limits": [
+    "Five actual scratch tests pass including realprecompile oracle and mockedreturnlengths",
+    "Existing full64round ProofVectors passes among126; some short-work composition fixtures use their original otherparameters",
+    "No matched beforeafter lifecyclegas/deploymentbreakeven",
+    "No PRRP/Copper nativejourney or fullPython run",
+    "No public/live/RPC/funds/key/SBF/C/nativeexperiment activity",
+    "Helper ABI production declarations unchanged; complete compiled baselineABI comparison unrun"
+  ],
+  "budget": {
+    "actual_stage_seconds": 33.528,
+    "metadata_allowance_seconds": 2,
+    "charged_active_seconds": 35.528,
+    "active_bound_seconds": 300,
+    "remaining_seconds": 264.472
+  },
+  "source_before_after": {
+    "corrective01-focused": true,
+    "corrective01-affected": true
+  },
+  "demo_omission": "local_demo.py61 discards receipt returned by LocalChain.advance at scripts/perp_miner_local_chain.py200-202; capture-only fix remains separateSource task"
+}
