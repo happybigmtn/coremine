@@ -27,6 +27,8 @@ import {
   getU64Encoder,
   getU64Decoder,
   getBase64Encoder,
+  getCompiledTransactionMessageDecoder,
+  getTransactionDecoder,
   getArrayDecoder,
   getStructDecoder,
   getBlockhashDecoder,
@@ -61,6 +63,7 @@ import {
   DurableTransactions,
   assertNativeBudgetSigner,
   SimulationRefused,
+  customInstructionFailure,
   type NativeRpc,
   type NativeSubmissionBudget,
 } from "./transactions.js";
@@ -75,6 +78,25 @@ const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
+/** Mining transactions carry a check/advance prefix built for one latest epoch.
+ * Signed bytes may land after another caller or a deadline moved that boundary;
+ * only this program's own prefix refusing for exactly that reason is retryable. */
+export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failure = customInstructionFailure(rpcError);
+  const codes = idl.errors.filter((entry) => entry.name === "WrongDomain" || entry.name === "EpochAdvanceRequired")
+    .map((entry) => entry.code);
+  if (!failure || codes.length !== 2 || !codes.includes(failure.code)) return false;
+  const message = getCompiledTransactionMessageDecoder().decode(
+    getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
+  // Mining transactions are compiled as version 0 messages without lookup tables.
+  const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
+  if (!instruction || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return false;
+  return ["check_epoch_advance", "advance_epoch"].some((name) => {
+    const expected = idl.instructions.find((entry) => entry.name === name)?.discriminator;
+    return expected !== undefined && instruction.data?.length === expected.length
+      && expected.every((value, index) => instruction.data?.[index] === value);
+  });
+}
 const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
 const raw = (a: string) =>
   new Uint8Array(Buffer.from(a.replace(/^0x/, ""), "hex"));
@@ -1184,7 +1206,8 @@ export class NativeMiningClient {
       if (!state.pending) Reflect.set(state, "miningReservationV1", { version: 1, action, advance });
     }
     return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
-      this.state(), this.options.maximumPriorityMicroLamports, budget);
+      this.state(), this.options.maximumPriorityMicroLamports, budget,
+      (pending, rpcError) => isStaleEpochPrefixFailureV1(pending.wireBase64, rpcError));
   }
   private async admitDeployment(): Promise<void> {
     if (!this.options.deploymentAdmission) return;

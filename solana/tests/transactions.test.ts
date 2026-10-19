@@ -23,7 +23,10 @@ import {
   DurableTransactions,
   SimulationRefused,
   type NativeSubmissionBudget,
+  type RetryableFailure,
 } from "../client/transactions.js";
+import { PROGRAM, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
+import idl from "../idl/coremine.json" with { type: "json" };
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-simulation-error-"));
@@ -100,7 +103,8 @@ const upload: Instruction = {
 };
 
 async function recoveryFixture(budget?: NativeSubmissionBudget,
-  decorateSigner?: (original: KeyPairSigner) => TransactionSigner) {
+  decorateSigner?: (original: KeyPairSigner) => TransactionSigner,
+  retryableFailure?: RetryableFailure) {
   const directory = await mkdtemp(join(tmpdir(), "coremine-recovery-"));
   const original = await generateKeyPairSigner();
   let signCalls = 0;
@@ -209,6 +213,7 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
     state,
     0n,
     budget,
+    retryableFailure,
   );
   return {
     control,
@@ -372,6 +377,57 @@ test("finalized failure remains journaled and cannot authorize a replacement", a
     assert.match(fixture.state.failure!, /6008/);
     assert.deepEqual(fixture.state.completedActions, []);
     assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("a finalized stale epoch prefix failure retires its wire for a reread; other finalized failures stay terminal", async () => {
+  const fixture = await recoveryFixture(undefined, undefined,
+    (pending, rpcError) => isStaleEpochPrefixFailureV1(pending.wireBase64, rpcError));
+  const discriminator = (name: string) => Uint8Array.from(idl.instructions.find((entry) => entry.name === name)!.discriminator);
+  const action: Instruction = { programAddress: PROGRAM, accounts: [], data: new Uint8Array([9]) };
+  try {
+    for (const prefix of ["check_epoch_advance", "advance_epoch"]) {
+      fixture.control.status = null;
+      fixture.state.minimumContextSlot = "200";
+      await fixture.transactions.submitInstructions("advance:0",
+        [{ programAddress: PROGRAM, accounts: [], data: discriminator(prefix) }, action]);
+      const wire = fixture.state.pending!.wireBase64;
+      for (const [rpcError, expected] of [
+        [{ InstructionError: [2, { Custom: 6017 }] }, true],
+        [{ InstructionError: [2n, { Custom: 6007n }] }, true],
+        [{ InstructionError: [3, { Custom: 6007 }] }, false],
+        [{ InstructionError: [1, { Custom: 6017 }] }, false],
+        [{ InstructionError: [2, { Custom: 6008 }] }, false],
+        [{ InstructionError: [2, "InvalidAccountData"] }, false],
+        ["InstructionError(2, Custom(6017))", false],
+      ] as const)
+        assert.equal(isStaleEpochPrefixFailureV1(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
+          typeof v === "bigint" ? v.toString() : v));
+      const sent = fixture.control.sent.length;
+      fixture.control.status = { slot: 250, confirmations: null,
+        err: { InstructionError: [2, { Custom: prefix === "advance_epoch" ? 6007 : 6017 }] }, confirmationStatus: "finalized" };
+      assert.equal(await fixture.transactions.reconcile(), "expired");
+      const saved = await fixture.store.load(fixture.state.binding);
+      for (const state of [fixture.state, saved]) {
+        assert.equal(state.pending, undefined);
+        assert.equal(state.failure, undefined);
+        assert.equal(state.minimumContextSlot, "250");
+        assert.deepEqual(state.completedActions, []);
+      }
+      assert.equal(fixture.control.sent.length, sent, "a failed signature is never rebroadcast");
+    }
+    // The same codes from another program, or from the action itself, stay terminal.
+    fixture.control.status = null;
+    await fixture.transactions.submitInstructions("advance:0", [{ ...upload, data: discriminator("check_epoch_advance") }, action]);
+    assert.equal(isStaleEpochPrefixFailureV1(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 6017 }] }), false);
+    fixture.control.status = { slot: 260, confirmations: null,
+      err: { InstructionError: [3, { Custom: 6007 }] }, confirmationStatus: "finalized" };
+    await assert.rejects(fixture.transactions.reconcile(), /6007/);
+    assert.ok(fixture.state.pending);
+    assert.match(fixture.state.failure!, /6007/);
+    assert.deepEqual(fixture.state.completedActions, []);
   } finally {
     await fixture.dispose();
   }

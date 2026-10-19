@@ -28,10 +28,26 @@ import {
   getSetComputeUnitLimitInstruction,
   getSetComputeUnitPriceInstruction,
 } from "@solana-program/compute-budget";
-import type { CheckpointFile, JourneyCheckpoint, TransactionJournal } from "./checkpoint.js";
+import type { CheckpointFile, JourneyCheckpoint, PendingTransaction, TransactionJournal } from "./checkpoint.js";
 
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
+/** `expired`: the journaled signature can no longer complete; reread state next. */
 export type SubmissionResult = "finalized" | "pending" | "expired";
+/** Identifies a finalized failure that changed no state the caller cannot reread. */
+export type RetryableFailure = (pending: PendingTransaction, rpcError: unknown) => boolean;
+/** The failing top-level instruction and its custom program error, from either
+ * plain JSON numbers or Kit's bigint RPC decoding. */
+export function customInstructionFailure(rpcError: unknown): { index: number; code: number } | undefined {
+  if (!rpcError || typeof rpcError !== "object" || !("InstructionError" in rpcError)) return undefined;
+  const failure = rpcError.InstructionError;
+  if (!Array.isArray(failure) || failure[1] === null || typeof failure[1] !== "object" || !("Custom" in failure[1]))
+    return undefined;
+  const [index, code] = [failure[0], failure[1].Custom];
+  if ((typeof index !== "number" && typeof index !== "bigint") || (typeof code !== "number" && typeof code !== "bigint"))
+    return undefined;
+  const result = { index: Number(index), code: Number(code) };
+  return Number.isSafeInteger(result.index) && Number.isSafeInteger(result.code) ? result : undefined;
+}
 export class SimulationRefused extends Error {
   constructor(
     action: string,
@@ -43,21 +59,8 @@ export class SimulationRefused extends Error {
     );
   }
   instructionCustomError(index: number, code: number): boolean {
-    if (
-      !this.rpcError ||
-      typeof this.rpcError !== "object" ||
-      !("InstructionError" in this.rpcError)
-    )
-      return false;
-    const failure = this.rpcError.InstructionError;
-    return (
-      Array.isArray(failure) &&
-      (failure[0] === index || failure[0] === BigInt(index)) &&
-      failure[1] !== null &&
-      typeof failure[1] === "object" &&
-      "Custom" in failure[1] &&
-      (failure[1].Custom === code || failure[1].Custom === BigInt(code))
-    );
+    const failure = customInstructionFailure(this.rpcError);
+    return failure?.index === index && failure.code === code;
   }
 }
 
@@ -82,6 +85,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     readonly state: State,
     readonly maximumPriorityMicroLamports: bigint,
     private readonly budget?: NativeSubmissionBudget,
+    private readonly retryableFailure?: RetryableFailure,
   ) {
     if (maximumPriorityMicroLamports < 0n)
       throw new Error("Priority fee cap must be nonnegative");
@@ -129,6 +133,15 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       })
       .send();
     const observed = statuses.value[0];
+    if (observed?.confirmationStatus === "finalized" && observed.err
+      && this.retryableFailure?.(pending, observed.err)) {
+      // A failed transaction is atomic: it debited only its fee, and its
+      // signature cannot land again. Reread state at its slot before replacing it.
+      this.retainReadFence(observed.slot);
+      delete this.state.pending;
+      await this.store.save(this.state);
+      return "expired";
+    }
     if (observed?.confirmationStatus === "finalized" && observed.err) {
       this.state.failure = JSON.stringify(observed.err, (_, v: unknown) =>
         typeof v === "bigint" ? v.toString() : v,
