@@ -1,0 +1,33 @@
+{
+  "base": "4360c1f4985f3247941ec8b47066788b4171f96a",
+  "source": "85e5e1d0c9d40cf0baf030016d9dfe998cc9f4e9",
+  "changed_sources": {
+    "coremine/configuration.py": {
+      "bytes": 11774,
+      "sha256": "3e480c86717e86545317dbb97ebbcdf8ad61c4d1f9c15725402648cb5670072f"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 60101,
+      "sha256": "5af18ab201a0c8762b6f4d08526c94bcedb7f75790541f517ca835eb724bcb7a"
+    },
+    "tests/test_coremine_configuration_units.py": {
+      "bytes": 10621,
+      "sha256": "3c7f115f6ff4362f445635c7b61d19d26047bad84622c436b42dc522504c8a5f"
+    }
+  },
+  "unchanged_test_source": {
+    "solana/tests/startup.test.ts": "05e0f437c621c6348cb8f464b70b26e42f2bd2b6b39557d4eb08b6837984368e"
+  },
+  "artifacts": {
+    "evidence/agent/startup-boundary-correction/handoff.md": {
+      "bytes": 2505,
+      "sha256": "901a61af639258347811e0a1f00ad9973ca06de55387de0c545c7e550192b47d"
+    },
+    "evidence/agent/startup-boundary-correction/source-inspection.json": {
+      "bytes": 441,
+      "sha256": "ef23ea9408930e8a4579f9255bda11eb376f38c74f187d66ea2a59d7a4496c4a"
+    }
+  },
+  "test_execution": "UNRUN",
+  "affected_source_reviews": "REQUIRED"
+}
