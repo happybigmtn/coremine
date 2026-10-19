@@ -1,0 +1,25 @@
+{
+  "phase": "SOURCE_PLUS_STATIC_TYPECHECK_ONLY",
+  "source": "5b72aae784cab2142ec378cecb5af97f0bada7fe",
+  "base": "05518c477fa44412897c7227c95eed9583232f64",
+  "strict": {
+    "child_exit": 0,
+    "outer_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 0.428,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "limit_seconds": 60,
+    "kill_grace": 5
+  },
+  "source_images": 351,
+  "inputs": 43,
+  "cache": 4155,
+  "all_before_after_match": true,
+  "new_runtime": "UNRUN",
+  "units_Cargo_C_SBF_miner_SVM": "UNRUN",
+  "failed_runtime_preserved": "e58375906a3ed33b391c326b826e8a906107cbb4",
+  "diagnosis_preserved": "05518c477fa44412897c7227c95eed9583232f64",
+  "cost_claim": "No new runtime cost or savings measurement",
+  "review_status": "Independent original affected Source/static DATA required"
+}
