@@ -467,7 +467,7 @@ const status = document(report.stdout);
 assert.equal(status.status, "stopped");
 assert.equal(status.currentEpoch, null); assert.deepEqual(status.active, []);
 assert.deepEqual(status.epochs, expectedEpochs);
-assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed,
+assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed, failedTransactions: 0,
   feeLamports: fees.toString(), rewardTokens: tokens.amount.toString() });
 assert.deepEqual(status.budget, { balanceLamports: balanceAfter.toString(), reserveLamports: "1000000",
   budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "111100000",
