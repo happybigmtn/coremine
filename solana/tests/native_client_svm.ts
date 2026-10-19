@@ -43,6 +43,8 @@ import { nativeTipAuthorizationHashV1, deriveNativeTipV1 } from "../client/tip-v
 import { deriveNativePdaWorkConsentV1, buildNativePdaWorkConsentCpiV1 } from "../client/pda-prework-v1.js";
 import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../client/pda-tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
+import { prepareNativeDeployment } from "../client/deployment.js";
+import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
 import {
   NativeMiningClient,
   stepNativeEpochV1,
@@ -181,7 +183,9 @@ const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
 const coldMode = cleanupMode === "cold";
-const admissionMode = cleanupMode === "admission";
+// Prepared admission deploys the offline-prepared v3 instruction instead of a hand-built v2 one.
+const preparedMode = cleanupMode === "prepared-admission";
+const admissionMode = cleanupMode === "admission" || preparedMode;
 const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic";
 const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
@@ -246,6 +250,16 @@ const trustedAdmission = admissionMode ? await trustedAdmissionFixture() : undef
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
 const signer = await createKeyPairSignerFromBytes(new Uint8Array(wallet.bytes));
 if(trustedAdmission) assert.equal(signer.address,trustedAdmission.payer);
+// The founder signs the prepared bytes separately; preparation itself holds no signer.
+const prepared = preparedMode ? await prepareNativeDeployment({ ...exampleProfile, founder: signer.address,
+  tokenProgram, genesis: getBase58Decoder().decode(new Uint8Array(32).fill(7)) }) : undefined;
+const admissionPins: NativeDeploymentAdmissionV1 | undefined = trustedAdmission && (prepared
+  ? { ...prepared.admission, programs: trustedAdmission.pins.programs } : trustedAdmission.pins);
+if (prepared && trustedAdmission) {
+  // Independently derived fixture identities must agree with the prepared domain.
+  for (const key of ["genesis","currency","mint","tokenProgram","decimals"] as const)
+    assert.equal(prepared.admission[key],trustedAdmission.pins[key]);
+}
 const recipientWallet=detached?(await request("testRecipientWallet")) as {bytes:Array<number>}:wallet;
 const recipientSigner=detached?await createKeyPairSignerFromBytes(new Uint8Array(recipientWallet.bytes)):signer;
 const recipient=pdaMode?(await getProgramDerivedAddress({programAddress:controller,seeds:[new TextEncoder().encode("tip-recipient")]}))[0]:recipientSigner.address;
@@ -312,7 +326,11 @@ if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup
     new Uint8Array(genesis),
     TOKEN_GATE,
   );
-  await submit(
+  if (prepared) {
+    assert.equal(prepared.currency,currency);assert.equal(prepared.mint,mint);
+    await submit({ programAddress: prepared.instruction.programAddress, accounts: prepared.instruction.accounts,
+      data: new Uint8Array(Buffer.from(prepared.instruction.dataBase64,"base64")) });
+  } else await submit(
     program.instruction.createCurrencyV2(
       {
         identity: new Array<number>(32).fill(42),
@@ -383,9 +401,9 @@ if (phase === "setup-commit" || phase === "epoch-setup" || phase === "cold-setup
     await readFile(addressFile, "utf8"),
   ) as typeof addresses;
 if(admissionMode) {
-  assert.ok(trustedAdmission);assert.equal(addresses.currency,trustedAdmission.pins.currency);assert.equal(addresses.mint,trustedAdmission.pins.mint);
+  assert.ok(trustedAdmission && admissionPins);assert.equal(addresses.currency,admissionPins.currency);assert.equal(addresses.mint,admissionPins.mint);
   if(phase === "admission-controls") {
-    const pins = trustedAdmission.pins;
+    const pins = admissionPins;
     const boundaryRpcs = [{identity:"owned-IPC-a",rpc},{identity:"owned-IPC-b",rpc:otherRpc}] as const;
     const floor = await rpc.getSlot({commitment:"finalized"}).send();
     const options = {rpc,boundaryRpcs,currency:addresses.currency,deploymentAdmission:pins};
@@ -395,6 +413,8 @@ if(admissionMode) {
     assert.equal(created.latestEpoch,0n);assert.equal(created.minedTotal,0n);
     assert.equal((await program.account.nativeEpoch.fetchNullable(addresses.epoch)).exists,false);
     assert.equal((await fetchMint(rpc,addresses.mint)).data.supply,0n);
+    if (prepared) assert.equal((await rpc.getAccountInfo(prepared.airdrop,{encoding:"base64"}).send()).value?.owner,TOKEN_GATE,
+      "the prepared v3 instruction also initialized its airdrop PDA");
     const missing = await pda("admission-missing",new Uint8Array(bytes(addresses.currency)));
     const batch = await rpc.getMultipleAccounts([addresses.currency,missing,addresses.currency],
       {commitment:"finalized",encoding:"base64",minContextSlot:floor}).send();
@@ -414,7 +434,7 @@ if(admissionMode) {
     await assert.rejects(lstat(join(directory,"cold-entry","mining","values")),{code:"ENOENT"});
   } else assert.equal(phase,"admission-setup");
   await request("testResult",[{phase,result:{kind:"real-owned-bank-admission-inputs-no-native-work",
-    trustedFileSha256:trustedAdmission.fileSha256,pins:trustedAdmission.pins}}]);
+    trustedFileSha256:trustedAdmission.fileSha256,pins:admissionPins}}]);
   input.close();process.stdin.unref();
 } else
 // SOURCE ONLY / UNRUN: the finite assembly owns the selection, not the test caller.
