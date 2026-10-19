@@ -79,8 +79,11 @@ def replacement_schedule(first, highest, sent_at, reach_at, least_increase_perce
     of them and is due at `reach_at`; the replacements are evenly spaced from `sent_at`. There are `steps`
     of them, or as many fewer as it takes for every one to be at least `least_increase_percent` above the
     price before it, which is what a node asks of a replacement. None when the highest price is not that far
-    above the first bid.
+    above the first bid, or when the first bid is nothing (an endpoint that reports a gas price of zero), from
+    which no factor rises.
     """
+    if first <= 0:
+        return []
     for count in range(steps, 0, -1):
         prices = [first] + [highest if step == count else int(first * (highest / first) ** (step / count))
                             for step in range(1, count + 1)]
@@ -683,10 +686,11 @@ class Mining(Run):
         pending = Pending(action, data, gas, nonce, parts)
         pending.highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
         first, now = min(pending.highest, seen), self.clock()
-        if not self.bid(pending, first):
-            return None
+        # Made before the hand-over: once an endpoint holds the transaction, nothing may stop it being tracked.
         pending.schedule = replacement_schedule(first, pending.highest, now, reach_at, self.increase,
                                                 self.args.replacement_steps)
+        if not self.bid(pending, first):
+            return None
         self.pending.append(pending)
         say('submitted', action=action, nonce=pending.nonce, gas=gas, gas_price=str(first),
             highest_gas_price=str(pending.highest), reach_highest_at=round(reach_at, 3),
