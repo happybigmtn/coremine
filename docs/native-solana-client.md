@@ -65,6 +65,8 @@ and endpoints and no coordinator or hosted service. From `solana/`:
 ```sh
 npm --silent run worker -- start --config /absolute/private/worker.json
 npm --silent run worker -- resume --config /absolute/private/worker.json
+npm --silent run worker -- status --config /absolute/private/worker.json
+npm --silent run worker -- stop --config /absolute/private/worker.json
 ```
 
 ```json
@@ -88,7 +90,7 @@ npm --silent run worker -- resume --config /absolute/private/worker.json
 `node --import tsx client/worker.ts start --config <file>` is equivalent.)
 Relative paths resolve against the config file's directory. Numbers are canonical
 unsigned decimal strings; `pollIntervalMs` and `epochLimit` (stop once this many
-epochs of the state root have finished; absent, mine until killed) are optional. The keypair is a Solana CLI
+epochs of the state root have finished; absent, mine until stopped) are optional. The keypair is a Solana CLI
 64-byte JSON array file that must be a regular file owned by the user with mode
 0600 or stricter. The deployment manifest is the `admission` object printed by
 `npm run prepare:deployment` plus the trusted executable `programs` pins
@@ -115,7 +117,16 @@ document `{"status":"refused","reason":...}`, each failed preflight check:
 | `insufficient_funds` | the payer holds `101 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's 101 transactions at the fee cap, the rent cap and the reserve |
 
 The per-transaction fee, rent and reserve checks of the mining budget still apply
-to every later submission. Each epoch is mined in its own journey directory,
+to every later submission, and the fee cap and funds checks above are repeated
+before each new epoch's journey opens. While they fail, the worker writes a
+`refusing` line on stderr, finishes its open journeys and opens no new one; it
+opens the next one as soon as the check passes again (for example after a top-up),
+and when no journey is left open it exits 2 with `"status":"refused"` and that
+reason. A journey transaction that the fee cap or the funds do not allow (an exact
+fee above `maximumFeeLamports`, or a balance below the fee, the refundable rent and
+the reserve) ends the run at once with exit 2, `"status":"refused"`,
+`fee_cap_exceeded` or `insufficient_funds` and the `journey`: nothing was signed,
+and `resume` continues that journey once the budget or the balance allows it. Each epoch is mined in its own journey directory,
 `<stateRoot>/journeys/0001`, `0002`, ..., whose journals make every step durable and
 idempotent. Journeys overlap: once the newest one has its proof admitted and only
 waits for the proof deadline to collect, the next epoch's journey opens, so the
@@ -135,8 +146,37 @@ list (`journey`, `epoch`, `epochNumber`, `outcome` of `collected` or `expired`);
 1 with `"status":"paused"` when journey control paused an open journey; or exit 1
 with `"status":"failed","reason":"mining_failed"` after ten consecutive failed steps
 of one journey (each step rereads chain state and its journal, so a transient
-observation is retried and a retained failure ends the run). `status` and `stop`
-are later work.
+observation is retried and a retained failure ends the run); exit 2 with a
+budget refusal as above; or exit 0 with `"status":"stopped","reason":"stop_requested"`
+after a stop. Every result after preflight also lists the open journeys (`active`).
+
+`stop` asks the worker holding the state root to stop and returns once it has
+exited: exit 0 with `"status":"stopped"` and `"reason":"stop_requested"`, or
+`"not_running"` when no worker holds it (nothing is created). It writes
+`<stateRoot>/stop-request-v1.json`, which the worker polls; SIGTERM or SIGINT to the
+worker has the same effect. The worker finishes the step in progress, terminates a
+running native miner (the miner leads its own process group, and the whole group
+is ended and waited for, so nothing holding a journey's lease outlives the worker),
+and exits; `start` or `resume` later continues every open journey. A new start
+clears a stop request left for an earlier worker. If the worker has not exited
+within two minutes, `stop` exits 1 with `"reason":"stop_timeout"` and leaves the
+request in place.
+
+`status` reports on the state root whether or not a worker runs (it reads, and never
+changes, the worker state and journals; it refuses `no_worker_state` before a first
+start). It needs the keypair and manifest to check the state root's binding. Exit 0
+with one JSON document: `status` (`running` while a worker holds the state root,
+otherwise `stopped`); `currentEpoch` (the newest open journey, or null) and `active`,
+each with `journey`, `epoch`, `epochNumber`, committed `transactions`, `feeLamports`
+and whether a transaction is `pending`; `epochs` as above; `totals` with
+`epochsCollected`, `epochsExpired`, committed `transactions` (journal actions),
+`feeLamports` (the exact quoted fee of every landed transaction, recorded in the
+journals) and `rewardTokens` (each collected epoch's finalized `budget / count`);
+and `budget` with the payer's finalized `balanceLamports`, `reserveLamports`,
+`budgetLeftLamports` (balance above the reserve), `epochRequirementLamports` and
+`newEpochFunded`. When the first RPC endpoint does not answer, `rewardTokens` and
+`budget` are replaced by `chainError`. While an idle state root is read, `status`
+holds its lock for a moment, so a `start` at that instant refuses `state_root_locked`.
 
 The simulator test runs the actual command as a separate process against two local
 HTTP JSON-RPC URLs served from the owned LiteSVM bank, after the founder deploys the
@@ -144,8 +184,17 @@ offline-prepared v3 instruction. The test plays the cluster clock only: it produ
 the starting block and moves time to each epoch's commitment and proof deadlines,
 from chain state and the worker's own records. It checks each chain-dependent
 refusal sends and simulates nothing and creates no state root. Then, with
-`epochLimit` 2, it SIGKILLs the worker in the middle of the first epoch's proof,
-restarts it with `resume`, and checks that epochs 1 and 2 are both collected (the
+`epochLimit` 2, it SIGKILLs the worker in the middle of the first epoch's proof and
+restarts it with `resume`; makes the HTTP endpoint quote a fee above the cap, so the
+worker refuses the journey's next transaction (`fee_cap_exceeded`) and exits, and
+resumes it; makes the endpoint report a payer balance enough for the open journey
+but not for a new epoch, and checks that the running worker refuses
+(`insufficient_funds`) and opens no second journey while `status` reports it running
+with `newEpochFunded` false, then restores the balance; holds the second epoch's
+native miner in a wrapper and stops the worker once with SIGTERM and once with the
+`stop` command, checking each time that the wrapper and its child have exited and
+every journey lease is free, then continues with `start`. It checks that epochs 1
+and 2 are both collected (the
 second epoch was started and seeded by the protocol's required advance in the first
 journey's first transaction after its commitment deadline). Every transaction the
 run committed is exactly one journal action, none repeats, and each epoch has
@@ -154,15 +203,17 @@ account, the mint supply and `minedTotal` all equal two epoch budgets; the fees
 equal 5000 lamports per committed transaction; and the payer's debit equals those
 fees plus the rent still held in the epoch accounts the run started and the
 recipient's token account (every commitment, proof and claim account was closed
-back to the payer). A further `resume` of the finished state root sends nothing.
+back to the payer). `status` then reports the same totals: the committed
+transactions, the ledger's fees, the minted rewards and the payer's balance. A
+further `resume` of the finished state root sends nothing.
 Both token programs:
 
 ```
 cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client native_worker_ -- --nocapture
 ```
 
-The local-input refusals and argument errors are in `npm --prefix solana test`
-(`tests/worker.test.ts`). These local results use a public-factor modulus and
+The local-input refusals, argument errors, `stop` with no worker and `status`
+without worker state are in `npm --prefix solana test` (`tests/worker.test.ts`). These local results use a public-factor modulus and
 short windows; they authorize no public deployment or signing.
 
 ## Embedding

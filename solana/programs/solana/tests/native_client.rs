@@ -396,7 +396,9 @@ fn epoch_boundary_prefix_failure_retries_classic() {
 }
 // One worker command takes a fresh state root from cold start through two collected epochs
 // over real-time HTTP JSON-RPC bridged to this owned bank, resuming after a SIGKILL in the
-// middle of the first; preflight refusals sign nothing.
+// middle of the first, a fee-cap refusal and a funds refusal, and continuing after a SIGTERM
+// and a stop command that end its held native miner; preflight refusals sign nothing, and
+// status totals match chain state.
 #[test]
 fn native_worker_classic_two_epochs_with_kill_and_resume() {
     run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "worker");
