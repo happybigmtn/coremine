@@ -680,6 +680,30 @@ class ForgottenValuesTests(StandIn):
         self.assertFalse(os.path.exists(path))
 
 
+class NoGasPriceTests(StandIn):
+    """An endpoint that reports a gas price of nothing."""
+
+    gas_price = 0
+
+    def test_there_is_no_replacement_schedule_from_a_first_bid_of_nothing(self):
+        for highest in (0, HIGHEST):
+            self.assertEqual(keep_mining.replacement_schedule(0, highest, 0, 60, 10, 6), [])
+
+    def test_a_transaction_bid_at_nothing_is_sent_and_held_as_pending(self):
+        pending, steps = printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3),
+                                                            self.now + 10))
+        self.assertEqual(len(self.handed), 1)
+        self.assertEqual(self.mining.pending, [pending])
+        self.assertEqual((pending.bids[0][0], pending.schedule), (0, []))
+        self.assertEqual((steps[-1]['step'], steps[-1]['replacements_planned']), ('submitted', 0))
+
+    def test_the_schedule_is_made_before_the_transaction_is_handed_over(self):
+        with mock.patch.object(keep_mining, 'replacement_schedule', side_effect=ArithmeticError):
+            with self.assertRaises(ArithmeticError):
+                printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3), self.now + 10))
+        self.assertEqual((self.handed, self.mining.pending), ([], []))
+
+
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases
 
 
