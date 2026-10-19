@@ -1,117 +1,171 @@
 # Coremine
 
-The additive [native root/published-leaf slice](docs/native-root-membership.md)
-preserves full24-level ordered membership through staged program verification.
-Its root/leaf program slice has bounded local results and affected reviews.
-The additive [finite aggregate client](docs/native-aggregate-client.md) composes
-real C work, staged membership and restart-safe collection; its corrected local
-client gate passes16 cases, with affected review pending for this new slice.
+Coremine is a kit for launching a coin whose supply is mined by sequential work.
+Each epoch has a public seed. A miner squares a number derived from that seed a
+fixed number of times (T) modulo an RSA-2048 modulus, records a commitment before
+the commitment deadline, then proves the result once that deadline has passed.
+The proof is verified on chain. After the proof deadline, every verified claim
+collects an equal share of the epoch's budget, minted to the claim's recipient.
 
-The [native airdrop v3 design](docs/native-airdrop-source-proposal.md) has actual
-cached Anchor v2 generation/compilation and owned-local SVM results. Both Token
-programs pass staged depth-32 proofs, exact PDA/program recipients, atomic ATA
-claims, duplicate prevention and conservation controls. The original affected
-Source/generation reviews are scoped CLEAR; at the `f66ed93` runtime seal, independent review of that
-local-runtime packet had not yet completed. See the [offline build](evidence/solana/airdrop-v3-offline-build/outcome.md)
-and [local validation](evidence/solana/airdrop-v3-local-validation/outcome.md).
+The same coin design runs on two chain families:
 
-The [mint initialization v2](docs/native-mint-pda-source-proposal.md) and independent
-[token supply gate](docs/native-token-gate.md) have scoped independent reviews and
-owned-local lifecycle/client results, including legacy stored-mint continuation.
-These bounded results establish neither live timing nor public deployability;
-full native and shared-supply requirements remain open.
+- **EVM**: the `CoreMine` and `CoreToken` contracts.
+- **Solana**: the mining program and the token supply gate.
 
-The [native reward tip/routing slice](docs/native-tip-routing.md) supports actual
-recipient co-signatures or verified Ed25519 consent, clipped reward splitting and
-both Token programs in owned local tests. Legacy zero-tip claims retain their
-wire/layout behavior. Published scoped results include real PDA post-proof
-authorization and finite paid key-worker recovery. The additive [PDA pre-work
-receipt and finite recovery](docs/native-pda-prework.md) is implemented locally;
-its affected Source/DATA reviews remain pending at this authoring phase. Full
-native/shared/public acceptance remains open. Finite v3
-airdrop recovery is a distinct bounded client slice described below.
+Each deployment is its own currency with its own supply. Miners run a worker
+with their own key and RPC endpoints. It mines epoch after epoch and pays its own
+fees. No coordinator, hosted API or aggregator is involved.
 
-Coremine extracts the core-time mining contracts, native miner, reference model
-and test vectors from PRRP. Mining rewards require a verifiable delay computation;
-a mined claim can be collected once its epoch is final.
+> **Trust warning: the modulus.** Mining is sound only with an RSA-2048 modulus
+> whose factors nobody knows. Anyone who knows the factors can skip the work and
+> take every epoch's reward. Every configuration in this repository uses a test
+> modulus whose factors are public, so it is suitable only for local use. A
+> deployed currency's modulus and parameters cannot be changed: the mining
+> contract and token have no owner, pause or repair path. A public deployment
+> needs a modulus with unknown factors, independent review and its own
+> authorization. Nothing in this repository authorizes signing or deploying
+> with real funds.
 
-Development is in progress. The current extraction builds independently of the
-exchange and retains its original mining semantics. The kit is generic: PRRP is one
-named configuration beside Copper, and both pass the local lifecycle on EVM
-(`configurations/<name>.json`) and on the Solana program (`solana/configs/<name>.json`);
-see [the native EVM guide](docs/native-evm.md#the-kit-and-its-named-configurations). A bounded native Solana Anchor v2 mining
-lifecycle is under development; full native support and shared-currency
-interoperability remain required work. Independent per-chain deployment supplies are separate currencies. A shared
-currency requires an authenticated conservation mechanism and is a later stage.
+## Install
 
-## Local build and verification
+You need:
 
-Install Python 3.11+, uv, a C compiler, make, GMP development headers, and Foundry
-with Solidity 0.8.30. Resolve the Python environment with `uv sync --frozen`.
+- Python 3.11+ and uv
+- a C compiler, make and the GMP development headers
+- Foundry (`forge`, `anvil`) with Solidity 0.8.30
 
-```
-forge build --root contracts/perp --offline
-uv run python -B -m unittest discover -s tests -p test_perp_mining_reference.py -v
-uv run python -B -m perp_reference check --vectors all
-uv run python -B -m coremine.configurations.prrp check --vectors all
+For Solana you also need:
+
+- Node 22.12+
+- Rust 1.97.1
+- the Agave 4.3 release (`cargo build-sbf`, `solana-test-validator`), with
+  rustup's `cargo` first on `PATH` so that `cargo build-sbf` can select its
+  own toolchain
+
+From a fresh clone:
+
+```sh
+make -C perp_miner        # the native miner, perp_miner/build/perp-miner
+npm --prefix solana ci --ignore-scripts
+cargo build-sbf --arch v2 --manifest-path solana/programs/token-gate/Cargo.toml --sbf-out-dir solana/target/deploy
+cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sbf-out-dir solana/target/deploy
 ```
 
-The reference test checks the published encodings and proof equations using an
-independent arithmetic oracle; the second check rebuilds PRRP's published vector files. The native C miner's 36 focused arithmetic, checkpoint/restart and file-access
-tests pass, with the existing opt-in 2**30 workload skipped. Seven local-chain
-tests exercise the real miner's mine/commit/prove/collect journey against Anvil:
+`uv run` installs the locked Python environment the first time it runs.
 
+## EVM: deploy a coin and mine it
+
+A coin is a named configuration, such as `configurations/copper-local.json`.
+It holds the token's name and symbol, the modulus, T, the windows, the budget
+and the chain number.
+
+```sh
+uv run python -B -m coremine.build configurations/copper-local.json --out build/copper-local
+uv run python -B -m coremine.local_demo configurations/copper-local.json --out build/copper-local/journey.json
 ```
-PYTHONPATH=tests uv run python -B -m unittest -v test_perp_miner_local_chain.OneEpochTests
+
+The first command compiles the coin and writes
+`build/copper-local/unsigned-deployment.json`. Its `unsigned_creation` field is
+the creation transaction, which you sign and send with your own wallet. The
+command itself signs nothing.
+
+The second command runs the whole journey locally. It starts a throwaway Anvil
+and deploys the coin. It then mines two epochs: it interrupts and resumes the
+miner, commits, proves and collects. `journey.json` keeps every receipt.
+
+To mine a deployed coin, run the worker against its mine address:
+
+```sh
+uv run python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> \
+    --recipient 0x<recipient> --sending-key-file <key file> --dir <private directory>
+uv run python -B perp_miner/keep_mining.py status --dir <private directory>
+uv run python -B perp_miner/keep_mining.py stop --dir <private directory>
 ```
 
-These results use the published test modulus and a short local workload; they do
-not qualify production parameters or a public deployment.
+For each epoch, the worker starts or seeds it when due, then computes, commits,
+proves and collects. Before it signs anything, it checks that the mine has code
+and that the key can pay for one epoch. It refuses with one JSON line if either
+check fails.
 
-## Security assumptions
+The worker saves its jobs in the directory. If it is stopped or killed and
+started again, it still proves and collects every epoch it had committed.
 
-A deployment needs an RSA2048 modulus whose factorization nobody knows. The
-published fixture's factors are public and are suitable only for local tests.
-The mining contract and token have no owner, pause or repair path. Invalid fixed
-parameters cannot be repaired after deployment. Real-chain deployment requires
-independent review and separate authorization; this repository's tests authorize
-neither signing nor capital deployment.
+The chain settings file names the chain and its endpoints, for example
+`perp_services/chains/local.json` for a node on `127.0.0.1:8545`. The worker
+mines only on a local chain or on a chain listed in
+`configurations/checked-chains.json`. To mine on any other chain, you must give
+`--non-local-chain-id` with the chain number as an explicit opt-in.
 
-Source extraction history and its exact mapping are described in
-[docs/provenance/README.md](docs/provenance/README.md).
+See [the EVM guide](docs/native-evm.md) and
+[the miner's guide](perp_miner/README.md).
 
-The [native EVM guide](docs/native-evm.md) documents generic configurations,
-unsigned builds and complete short local lifecycle commands for PRRP and Copper.
-The EVM mining worker is `perp_miner/keep_mining.py`: one command with preflight,
-persisted jobs, JSON `status` and `stop`, and the local chain or a chain with a
-checked configuration (`configurations/checked-chains.json`; PRRP lists chain 998)
-only, unless the chain number is given as an explicit opt-in.
-Their supplies are independent. The examples use a public-factor test modulus.
+## Solana: deploy a coin and mine it
 
-The [native Solana guide](docs/native-solana.md) describes the bounded local
-commitment, proof, delayed collection and account-rent lifecycle and its limits.
-The native mint and collection interfaces select either the Classic Token Program
-or Token Extensions Program. Collection checks the selected mint's program owner
-and verifies the exact supply and recipient balance increases after the mint CPI.
-The independent [token supply gate](docs/native-token-gate.md) now
-owns new native mint authority and snapshots the emission parameters separately
-from the mine. Its genuine local lifecycle/client integration passes affected
-controls with scoped independent Source/DATA reviews. Full native/release
-qualification remains separate.
-Native seed fixing is idempotent, including seeded older epochs. Unseeded epochs
-can be replaced early when the canonical retained block history has expired their
-starting hash; elapsed slots alone do not establish that condition.
-The standalone native `advance_epoch` instruction chooses one start/seed step and
-delegates to those same handlers. Every existing native proof, economic and rent
-closure action now requires an adjacent authenticated step in the same atomic
-transaction; read-only no-op checks avoid unnecessary global write locks. The
-[acceptance map](docs/native-advance-acceptance.md) records the accepted bounded transaction API
-and required native families.
+```sh
+npm --prefix solana --silent run prepare:deployment -- configs/copper-local.json
+npm --prefix solana --silent run smoke:validator
+```
 
-The [native Solana client guide](docs/native-solana-client.md) documents the
-checkpointed GMP/Kit client, actual process-crash recovery test and remaining
-native/shared acceptance matrix. Live-window qualification remains outstanding.
+The first command reads a public profile from `solana/configs/` and prints one
+unsigned `create_currency_v3` instruction. The founder signs and sends it. The
+command opens no wallet and makes no RPC call. Its `admission` block, plus the
+pins of the four programs, forms the deployment manifest the worker requires.
 
-Standalone advancement explicitly carries its executable program account for self-CPI, including the case where both latest and previous seeded epochs are present.
+The second command runs the whole journey on a real local `solana-test-validator`
+and takes about 17 minutes. It starts the validator and deploys a coin with the
+prepared instruction. It then runs the worker to a collected epoch, reconciles
+rewards, fees and rent against chain state, and stops the validator.
+`-- --epochs 2` mines two epochs.
 
-Finite v3 airdrop recovery is implemented in [the durable airdrop client](docs/native-airdrop-client.md), with a separate journal format and atomic ATA+claim submission. Local evidence and both affected independent reviews are required before publication; no live or full-native acceptance follows.
+To mine a deployed coin, write a config file and run the worker:
+
+```json
+{
+  "version": 1,
+  "rpcUrls": ["https://rpc-one.example", "https://rpc-two.example"],
+  "keypairPath": "id.json",
+  "currency": "<currency address>",
+  "recipient": "<reward recipient address>",
+  "deploymentManifest": "deployment.json",
+  "budget": { "maximumFeeLamports": "100000", "maximumRentLamports": "100000000",
+    "reserveLamports": "1000000", "maximumPriorityMicroLamports": "0" },
+  "minerExecutable": "../perp_miner/build/perp-miner",
+  "stateRoot": "state",
+  "epochLimit": "10"
+}
+```
+
+```sh
+npm --prefix solana --silent run worker -- start --config /absolute/path/worker.json
+npm --prefix solana --silent run worker -- resume --config /absolute/path/worker.json
+npm --prefix solana --silent run worker -- status --config /absolute/path/worker.json
+npm --prefix solana --silent run worker -- stop --config /absolute/path/worker.json
+```
+
+Before it signs anything, the worker checks the deployment, both RPC endpoints,
+the keypair (a 0600 file), the funds and the fee cap. If a check fails, it
+refuses with exit code 2 and one JSON document. Every step is saved in the state
+root, so a killed worker resumes without re-sending a transaction or losing a
+claim. Without `epochLimit`, the worker mines until it is stopped.
+
+See [the Solana client guide](docs/native-solana-client.md).
+
+## Tests
+
+```sh
+uv run python -B -m unittest discover -s tests -v
+forge test --root contracts/perp --offline
+npm --prefix solana run check
+npm --prefix solana test
+cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture
+```
+
+`tests/test_readme.py` checks that a test or the smoke script exercises every
+command in this README.
+
+## More
+
+- [Glossary](GLOSSARY.md) and [changelog](CHANGELOG.md)
+- [Native Solana program](docs/native-solana.md) and [token supply gate](docs/native-token-gate.md)
+- [Development status and history](docs/development-status.md), the narrative this README used to carry
+- [Source provenance](docs/provenance/README.md)

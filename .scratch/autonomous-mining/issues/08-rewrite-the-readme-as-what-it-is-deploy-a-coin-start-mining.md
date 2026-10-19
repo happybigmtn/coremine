@@ -8,5 +8,5 @@
 
 **Size:** S
 
-- [ ] Following the README from a fresh clone reaches a mined, collected epoch locally on each chain family
-- [ ] Every command in it is exercised by a test or the smoke script
+- [x] Following the README from a fresh clone reaches a mined, collected epoch locally on each chain family
+- [x] Every command in it is exercised by a test or the smoke script

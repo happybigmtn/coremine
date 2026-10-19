@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Rewrite the README as what Coremine is, deploying a coin and starting the
+  worker on EVM and Solana (scratch ticket 08). The modulus trust warning comes
+  before any command; the status narrative it carried moved unchanged to
+  `docs/development-status.md`. `tests/test_readme.py` maps every README command
+  to the test or smoke script that exercises it and runs the quick ones as
+  printed.
 - Make the kit generic with PRRP as one configuration (scratch ticket 11). Kit
   sources name no project (`tests/test_coremine_generic_kit.py`), except the
   protocol hash labels `PRRP-tip`, `PRRP-mine-tip`, `PRRP-airdrop`, the chain
