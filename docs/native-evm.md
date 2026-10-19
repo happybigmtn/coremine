@@ -58,6 +58,32 @@ work length, real network timing or capacity. The original direct/aggregator
 Python sending clients retain their local-only checks; this build does not turn
 them into general public-network workers.
 
+## Mine with the EVM worker
+
+`perp_miner/keep_mining.py` is the EVM mining entrypoint: one command that mines
+epoch after epoch (start or seed when due, compute, commit, prove, collect) with
+the user's own sending key and endpoints, and no coordinator or hosted service.
+
+```
+python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> \
+    --recipient 0x<address> --sending-key-file <file> --dir <private directory>
+python -B perp_miner/keep_mining.py status --dir <private directory>
+python -B perp_miner/keep_mining.py stop --dir <private directory>
+```
+
+Before signing anything it refuses, as one JSON line, a mine or token without
+code and a sending key that cannot pay for one epoch at its highest gas price.
+It saves its jobs in the directory, so a worker stopped or killed and started
+again proves and collects every epoch it had committed. `status` and `stop`
+answer in JSON. The worker speaks the PRRP mine's interface (version 2).
+
+It mines only on a local chain on this machine unless the command repeats the
+settings file's chain number with `--non-local-chain-id`, the explicit opt-in.
+That opt-in authorizes no deployment, signing or use of capital; a public run
+also needs a modulus with unknown factors and the chain's own measured margins.
+The full description is in [the miner's guide](../perp_miner/README.md), section
+"Left running".
+
 ## Vectors and tests
 
 ```

@@ -25,7 +25,9 @@ import contextlib
 import io
 import json
 import os
+import secrets
 import shutil
+import subprocess
 import tempfile
 import time
 import types
@@ -37,12 +39,14 @@ from eth_account import Account
 
 from perp_miner import keep_mining
 from scripts.perp_miner_keeps_mining import (
-    MARGIN, MINE, MINE_TYPES, REFUSING_TOKEN, STEADY, TIMING_RUNS, WINDOW, Scene, build_contracts, build_miner,
-    in_epoch, timing, timing_run, together)
+    HARDFORK, MARGIN, MINE, MINE_TYPES, PROGRAM, REFUSING_TOKEN, SQUARINGS as SCENE_SQUARINGS, STEADY, TIMING_RUNS,
+    WINDOW, PacedComputer, Scene, build_contracts, build_miner, in_epoch, timing, timing_run, together)
+from scripts.perp_miner_local_chain import PYTHON, SHORT, LocalChain, Miner, address_of, write_settings
 
 GWEI = 10 ** 9
 VOID, COLLECTED = 5, 2
 RECORDS = {}
+BUILT = {}                          # the mine's creation code and the computing program, built once
 
 
 def alone(code, computer):
@@ -143,7 +147,24 @@ def small_block(code, computer):
         return scene.finish()
 
 
-SCENES = dict(alone=alone, delayed=delayed, backlog=backlog, gas_replaced=gas_replaced, gas_unpaid=gas_unpaid,
+def restarted(code, computer):
+    """Nobody but the miner, as in `alone`, and the miner is stopped twice: by `stop` once its commitment for
+    epoch 1 is recorded, and by SIGKILL once the proof of epoch 2 is released and before it is sent, when the
+    work window of epoch 2 has closed. Each time it is started again with the same key and directory."""
+    with Scene('restarted', code, computer, work_window=12, proof_window=12, margin=3, wait=(2, 2),
+               epochs=4) as scene:
+        miner = scene.start()
+        miner.wait_for(lambda step: step['step'] == 'committed' and step['epoch'] == 1)
+        stopping = control('stop', miner.values)
+        miner.restart(graceful=True)
+        miner.wait_for(lambda step: step['step'] == 'released' and step['epoch'] == 2)
+        killed_at = int(scene.chain.block()['timestamp'], 16)
+        miner.restart()
+        return scene.finish() | dict(stopping=stopping, killed_at=killed_at, restarts=miner.restarts,
+                                     status=control('status', miner.values))
+
+
+SCENES = dict(alone=alone, restarted=restarted, delayed=delayed, backlog=backlog, gas_replaced=gas_replaced, gas_unpaid=gas_unpaid,
               seed_replaced=seed_replaced, small_block=small_block,
               **{name: (lambda code, computer, name=name, run=run: timing_run(name, code, computer, **run))
                  for name, run in TIMING_RUNS.items()})
@@ -154,6 +175,7 @@ def setUpModule():
     build = tempfile.mkdtemp(prefix='perp-miner-keeps-build-')
     unittest.addModuleCleanup(shutil.rmtree, build, ignore_errors=True)
     code, computer = build_contracts(), build_miner(build)
+    BUILT.update(code=code, computer=computer)
     wanted = os.environ.get('PERP_MINER_SCENES')
     scenes = {name: scene for name, scene in SCENES.items() if wanted is None or name in wanted.split(',')}
     RECORDS.update(together({name: (lambda scene=scene: scene(code, computer)) for name, scene in scenes.items()}))
@@ -220,6 +242,43 @@ class AloneTests(SceneCase):
     def test_collections_ride_with_a_proof_while_one_is_coming_and_go_alone_at_the_end(self):
         riding = [(sent['proof_epoch'], sent['collections']) for sent in self.sent if sent['collections']]
         self.assertEqual(riding, [(2, [1]), (3, [2]), (4, [3]), (5, [4]), (None, [5])])
+
+
+class RestartedTests(SceneCase):
+    """Four epochs by a miner that was stopped once and killed once in the middle of them."""
+    scene = 'restarted'
+
+    def runs(self):
+        bounds = [0, *self.record['restarts'], len(self.record['steps'])]
+        return [self.record['steps'][start:end] for start, end in zip(bounds, bounds[1:])]
+
+    def test_every_committed_epoch_is_proved_once_and_collected_and_the_last_run_ends_done(self):
+        self.assert_done()
+        committed = sorted({number for sent in self.sent for number in sent['committed']})
+        self.assertEqual(committed, [1, 2, 3, 4])
+        for number in committed:
+            self.assertEqual((self.epochs[number]['count'], self.epochs[number]['claim']), (1, COLLECTED), number)
+            self.assertLess(self.carrying_proof(number)['timestamp'], self.epochs[number]['proof_deadline'])
+        self.assertEqual(sorted(number for sent in self.sent for number in sent['collected']), [1, 2, 3, 4])
+        self.assertEqual(self.record['balance'], 4_000_000_000_000_000_000_004)
+
+    def test_the_stop_ended_the_first_run_and_each_later_run_took_up_the_committed_epoch(self):
+        first, second, third = self.runs()
+        status, stopping = self.record['stopping']
+        self.assertEqual((status, stopping['stopped'], first[-1]['step']), (0, True, 'stopped'))
+        self.assertEqual([(step['epoch'], step['phase']) for step in second if step['step'] == 'resumed'],
+                         [(1, 'committed')])
+        self.assertEqual([(step['epoch'], step['phase']) for step in third if step['step'] == 'resumed'],
+                         [(2, 'committed')])
+        # Epoch 2 was killed after its work window closed: only the saved state could take it up.
+        self.assertGreaterEqual(self.record['killed_at'], self.epochs[2]['commit_deadline'])
+        self.assertTrue(any(step['step'] == 'proved' and step['epoch'] == 2 for step in third))
+
+    def test_status_after_the_run_reports_the_totals_the_chain_shows(self):
+        status, said = self.record['status']
+        self.assertEqual((status, said['running'], said['finished'], said['outstanding']), (0, False, True, []))
+        self.assertEqual((said['totals']['proved'], said['totals']['collected']), (4, 4))
+        self.assertEqual(said['totals']['reward_collected'], str(self.record['balance']))
 
 
 class TimingCase(SceneCase):
@@ -702,6 +761,204 @@ class NoGasPriceTests(StandIn):
             with self.assertRaises(ArithmeticError):
                 printed(lambda: self.mining.submit('advance', b'\x01', 100_000, dict(start=3), self.now + 10))
         self.assertEqual((self.handed, self.mining.pending), ([], []))
+
+
+class InterruptedRestartTests(StandIn):
+    """Review finding (C07): a restart interrupted before it has taken up every saved epoch leaves the state
+    file as the earlier run saved it, so a later start still proves the committed epoch."""
+
+    def setUp(self):
+        super().setUp()
+        self.kept = self.values('0x' + 'cd' * 32)
+        latest = self.latest(3)
+        self.committed = dict(
+            epoch=3, phase='committed', identity=self.mining.identity(3), start=latest['start'],
+            commit_deadline=latest['commit_deadline'], proof_deadline=latest['proof_deadline'],
+            commitment='0x' + 'cd' * 32, values_file=self.kept, committed=True, over=False, dead=False)
+        self.earlier = dict(
+            version=keep_mining.STATE_VERSION, pid=1, chain_id=31337, mine=self.mining.mine,
+            recipient=self.mining.recipient, epochs=None, taken=1, latest_epoch=3, outstanding=[], totals={},
+            finished=False, stopped=True, computing=[], jobs=[self.committed])
+        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+            json.dump(self.earlier, file)
+        mining = self.mining
+        mining.args.collections_per_call = None
+        mining.state_text = mining.latest_number = None
+        mining.block_gas, mining.stopping = 30_000_000, False
+        mining.lease = mining.begin = mining.preflight = lambda: None
+        mining.deployed = lambda field, address: 1
+        mining.read = self.read
+
+    def read(self, calls, wait=True):
+        answers = {'itemGas()': (21_000, 0), 'itemReserveGas()': (5_000,), 'maxCollections()': (8,),
+                   'claim(uint256,address)': (0, 0, '0x' + '00' * 20), 'commitmentRecorded(uint256,bytes32)': (True,)}
+        return [[answers[call[0]] for call in calls]]
+
+    def restarted(self, interruption):
+        self.mining.latest = mock.Mock(side_effect=interruption)
+        with self.assertRaises(type(interruption)):
+            printed(self.mining.run)
+        return keep_mining.read_state(self.dir)
+
+    def test_an_interrupt_while_waiting_for_the_latest_epoch_keeps_the_committed_epoch_in_the_state(self):
+        state = self.restarted(KeyboardInterrupt())
+        self.assertEqual(state['jobs'], [self.committed])
+        self.assertEqual((state['taken'], state['latest_epoch']), (1, 3))
+        self.assertTrue(os.path.exists(self.kept))
+
+    def test_a_malformed_saved_epoch_after_the_committed_one_keeps_every_saved_epoch_in_the_state(self):
+        # The committed epoch is taken up, then the next saved one, written without its identity, stops the run.
+        older = {name: value for name, value in dict(self.committed, epoch=4).items() if name != 'identity'}
+        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+            json.dump(dict(self.earlier, jobs=[self.committed, older]), file)
+        self.mining.latest = lambda: self.latest(4)
+        with self.assertRaises(KeyError):
+            printed(self.mining.run)
+        state = keep_mining.read_state(self.dir)
+        self.assertEqual(state['jobs'], [self.committed, older])
+        self.assertEqual(state['taken'], 1)
+        self.assertTrue(os.path.exists(self.kept))
+
+
+class WorkerCase(unittest.TestCase):
+    """The worker run as a user runs it, one command at a time, against a disposable local chain of its own."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix='perp-miner-worker-')
+        self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
+        self.chain = LocalChain(hardfork=HARDFORK)
+        self.addCleanup(self.chain.close)
+        self.settings = write_settings(self.dir, [(self.chain.url, True)], wait=(2, 2), proof_margin=3)
+        key = secrets.token_bytes(32)
+        self.sender = Account.from_key(key).address
+        self.key_file = os.path.join(self.dir, 'sending-key')
+        with open(self.key_file, 'w') as file:
+            file.write('0x' + key.hex())
+        os.chmod(self.key_file, 0o600)
+        self.values = os.path.join(self.dir, 'values')
+        self.recipient = address_of(f'{self.id()}: a recipient nobody holds a key for')
+
+    def deploy(self):
+        mine, _ = self.chain.deploy_mine(BUILT['code'], squarings=SCENE_SQUARINGS, rounds=64, work_window=12,
+                                         proof_window=12, budget=10 ** 21 + 1)
+        return mine
+
+    def command(self, mine, *options):
+        return [PYTHON, '-B', str(PROGRAM), '--settings', str(self.settings), '--mine', mine,
+                '--recipient', self.recipient, '--sending-key-file', self.key_file, '--dir', self.values,
+                '--computer', str(BUILT['computer']), '--poll-seconds', '0.2', *SHORT, *options]
+
+    def run_worker(self, mine, *options):
+        """Run the worker to its end; its exit status and the steps it printed."""
+        done = subprocess.run(self.command(mine, *options), capture_output=True, text=True, timeout=60)
+        return done.returncode, [json.loads(line) for line in done.stdout.splitlines()]
+
+    def sent_by_sender(self):
+        return int(self.chain.rpc('eth_getTransactionCount', [self.sender, 'latest']), 16)
+
+
+class PreflightTests(WorkerCase):
+    """Before it signs anything the worker checks the deployment and the sending key's funds."""
+
+    def test_a_mine_address_with_no_code_is_refused_before_anything_is_signed(self):
+        self.chain.fund(self.sender, 10 ** 21)
+        status, steps = self.run_worker(address_of('no mine was ever deployed here'))
+        self.assertEqual(status, 2, steps)
+        refused = steps[-1]
+        self.assertEqual((refused['step'], refused['code'], refused['field'], refused['sent']),
+                         ('refused', 'no_code', 'mine', 'nothing_sent'))
+        self.assertEqual(self.sent_by_sender(), 0)
+
+    def test_a_sending_key_that_cannot_pay_for_one_epoch_at_the_highest_price_is_refused(self):
+        mine = self.deploy()
+        self.chain.fund(self.sender, 10 ** 15)
+        status, steps = self.run_worker(mine, '--highest-gas-price', str(100 * GWEI))
+        self.assertEqual(status, 2, steps)
+        refused = steps[-1]
+        self.assertEqual((refused['step'], refused['code'], refused['field'], refused['sent']),
+                         ('refused', 'insufficient_funds', 'sending-key-file', 'nothing_sent'))
+        # One epoch is a start, a seed fix and a `mine` carrying a proof, a commitment and collections: more
+        # than a million gas, which at 100 gwei is more than the 0.001 of the gas token the key holds.
+        self.assertEqual((refused['balance'], refused['highest_gas_price']), (str(10 ** 15), str(100 * GWEI)))
+        self.assertGreater(int(refused['gas']), 1_000_000)
+        self.assertEqual(int(refused['needed']), int(refused['gas']) * 100 * GWEI)
+        self.assertEqual(self.sent_by_sender(), 0)
+
+
+def control(command, directory, *options):
+    """`keep_mining.py status` or `stop` for the worker of `directory`: its exit status and its one JSON line."""
+    done = subprocess.run([PYTHON, '-B', str(PROGRAM), command, '--dir', str(directory), *options],
+                          capture_output=True, text=True, timeout=120)
+    lines = done.stdout.splitlines()
+    return done.returncode, json.loads(lines[-1]) if lines else done.stderr
+
+
+def processes_naming(text):
+    """The processes on this machine whose command line contains `text`."""
+    found = []
+    for entry in os.listdir('/proc'):
+        try:
+            with open(f'/proc/{entry}/cmdline', 'rb') as file:
+                if text.encode() in file.read():
+                    found.append(int(entry))
+        except (OSError, ValueError):
+            pass
+    return found
+
+
+class ControlTests(WorkerCase):
+    """`status` and `stop`, each one command that prints one JSON line, on a worker left running."""
+
+    def test_status_while_running_and_a_stop_that_leaves_no_computing_program_behind(self):
+        paced = PacedComputer(self.dir, BUILT['computer'], 60)      # computing for a minute
+        miner = Miner(self.chain, self.dir, settings=self.settings, mine=self.deploy(), recipient=self.recipient,
+                      computer=paced.path, program=PROGRAM, wei=10 ** 21)
+        self.addCleanup(miner.close)
+        miner.wait_for(lambda step: step['step'] == 'base')
+        self.assertTrue(processes_naming(str(miner.values)))
+        status, said = control('status', miner.values)
+        self.assertEqual((status, said['step'], said['running'], said['pid']), (0, 'status', True, miner.process.pid))
+        self.assertEqual(said['latest_epoch'], 1)
+        self.assertEqual([(job['epoch'], job['phase']) for job in said['jobs']], [(1, 'computing')])
+        status, said = control('stop', miner.values)
+        self.assertEqual((status, said['step'], said['was_running'], said['stopped']), (0, 'stop', True, True))
+        self.assertEqual(miner.finish(10), 0, miner.text)
+        self.assertEqual(miner.steps[-1]['step'], 'stopped', miner.text)
+        self.assertEqual(processes_naming(str(miner.values)), [])
+        status, said = control('status', miner.values)
+        self.assertEqual((status, said['running'], said['stopped']), (0, False, True))
+
+    def test_status_of_a_directory_no_worker_has_used(self):
+        status, said = control('status', self.values)
+        self.assertEqual((status, said['step'], said['running'], said['jobs']), (0, 'status', False, []))
+
+
+class NonLocalChainTests(unittest.TestCase):
+    """A chain that is not a local one is mined on only when the command names its chain number. Every run here
+    stops before a connection is opened: the sending key file does not exist."""
+
+    SETTINGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'perp_services', 'chains', 'hyperevm-testnet.json')
+
+    def run_worker(self, *options):
+        missing = os.path.join(tempfile.gettempdir(), f'no-such-key-{secrets.token_hex(8)}')
+        done = subprocess.run([PYTHON, '-B', str(PROGRAM), '--settings', self.SETTINGS, '--mine', '0x' + '11' * 20,
+                               '--recipient', '0x' + '22' * 20, '--sending-key-file', missing,
+                               '--dir', os.path.join(tempfile.gettempdir(), 'unused'), *options],
+                              capture_output=True, text=True, timeout=60)
+        return done.returncode, json.loads(done.stdout.splitlines()[-1])
+
+    def test_without_the_option_a_public_test_network_is_refused(self):
+        status, refused = self.run_worker()
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'not_a_local_chain', 'settings'))
+
+    def test_naming_another_chain_number_is_no_opt_in(self):
+        status, refused = self.run_worker('--non-local-chain-id', '31337')
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'not_a_local_chain', 'settings'))
+
+    def test_naming_the_chain_number_of_the_settings_file_passes_the_local_chain_check(self):
+        status, refused = self.run_worker('--non-local-chain-id', '998')
+        self.assertEqual((status, refused['code'], refused['field']), (2, 'invalid_field', 'sending-key-file'))
 
 
 del TimingCase, TwoTransactions     # the runs are their subclasses; the bases themselves are not test cases
