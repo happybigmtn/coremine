@@ -452,7 +452,7 @@ if (phase === "cleanup-controls") {
   const otherWallet=(await request("testRecipientWallet")) as {bytes:Array<number>};
   const other=await createKeyPairSignerFromBytes(new Uint8Array(otherWallet.bytes));
   assert.notEqual(other.address,originalClaim.rentRecipient);
-  const common={currency:addresses.currency,instructions:address("Sysvar1nstructions1111111111111111111")};
+  const common={currency:addresses.currency,instructions:address("Sysvar1nstructions1111111111111111111111111")};
   const closeProgress=program.instruction.closeNativeProof({accounts:{...common,verification,refund:signer.address}});
   const wrongCloseClaim=program.instruction.closeNativeClaim({accounts:{...common,claim,refund:other.address}});
   const registered=(await program.account.nativeCommitment.fetch(commitment)).data;
