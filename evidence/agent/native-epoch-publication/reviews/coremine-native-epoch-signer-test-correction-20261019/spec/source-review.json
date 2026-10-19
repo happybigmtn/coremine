@@ -1,0 +1,126 @@
+{
+  "review_kind": "Original Spec/funds affected Source-only signer and typed-test correction",
+  "source_verdict": "CLEAR_AFFECTED_SIGNER_AND_TEST_SOURCE_ONLY",
+  "data_verdict": "NOT_RUN",
+  "base_source": "82644c3b3ed6e1e5374b7504d46d8f57a4af269e",
+  "base_evidence": "5bf661be9c4972f0f3aa17ca155891f29242efad",
+  "production_correction": "fcb324c0411436c49265b456671d984987abbeb0",
+  "production_evidence": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "head": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "evidence": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+  "final_five_images": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 16308,
+      "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+    }
+  },
+  "pins": {
+    "/home/r/Projects/coremine-native-epoch-signer-source-20261019/evidence/agent/native-epoch-signer-correction/manifest.json": "02f8aa3c1ae47aa6818cf0e2e4187e4ade1eb364e661fc7b8c2f7776581fcee5",
+    "/home/r/Projects/coremine-native-epoch-signer-source-20261019/evidence/agent/native-epoch-signer-correction/handoff.md": "63c944acd4d3721cfeaf9c0adeb69fcdd65daba31c47f765d3f5a40674977bdc",
+    "/home/r/Projects/coremine-native-epoch-signer-test-correction-20261019/evidence/agent/native-epoch-signer-test-correction/manifest.json": "1f6a5ff7cb81d4ca2c7b3ad0f94dbdfa1523ce5b37c438921eac27fdf928b872",
+    "/home/r/Projects/coremine-native-epoch-signer-test-correction-20261019/evidence/agent/native-epoch-signer-test-correction/handoff.md": "c100c1d4b0731aecc519994795932a4bf1408ab101a388b0899f330f102f07bc",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/spec/source-review.md": "600ce58845df704f97c5b10946c165640c168772ee85cd19ef3c28419632182f",
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/spec/source-review.json": "df6caf944d2039f41f1a89b44dec6ae383c8e68377dec0c919197241628ed03d"
+  },
+  "verification": {
+    "fcb_manifest_all_source_5_unchanged_10_original_adverse_4_cached_sdk_6_artifact_1_verified": true,
+    "final_manifest_all_source_2_unchanged_6_original_reports_2_artifact_1_verified": true,
+    "ten_original_dependencies_exact_826_to_final": true,
+    "NativeMiningClient_class_exact_826_to_final": true,
+    "final_two_test_changes_only_counter_plus_throw_replacements": true,
+    "fcb_production_and_doc_exact_in_final": true,
+    "checkout_clean": true,
+    "no_target_execution": true
+  },
+  "cached_sdk": {
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-signer.d.ts": {
+      "bytes": 2755,
+      "sha256": "adc49de4c235fb0793675e447a02fdaad7a3bc5ed8e8c4dd102f867eefd003e7"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-partial-signer.d.ts": {
+      "bytes": 3728,
+      "sha256": "a4e4411f1ac502089a43677fa34c808469c0515e29e51763abda30140846dcc8"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-modifying-signer.d.ts": {
+      "bytes": 4479,
+      "sha256": "c33faff8e591be753deac2106351a83aaea33d725b468edd19820ffc362ef469"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/sign-transaction.d.ts": {
+      "bytes": 12193,
+      "sha256": "1a4d99441fbf874a524749b659649813af204c3fda9c05088e152933ddca742f"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/account-signer-meta.d.ts": {
+      "bytes": 8799,
+      "sha256": "aa8358816fa908e2dbd4272eb094bc74352bff15080cb1099857f19649b5ee7d"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/index.node.mjs": {
+      "bytes": 20117,
+      "sha256": "9b5ec6323323e551a3d7b7b921d2af45cecc37bca06d7e12496f3e0df3ebf89e"
+    }
+  },
+  "closed_findings": [
+    {
+      "id": "SPEC-COREMINE-NATIVE-EPOCH-001",
+      "status": "CLOSED_IN_FCB_PRODUCTION_SOURCE_RETAINED_IN_6D",
+      "requirement": "Owner42 and ticket254: safe deployment/RPC/signer/funds/fee-cap validation before work or transaction submission.",
+      "evidence": [
+        "solana/client/native-client.ts:190-214 requires TransactionPartialSigner and runtime assertion before directory/RPC effects.",
+        "solana/client/transactions.ts:65-68 rejects modifying and dual-interface signers; constructor applies only when budgeted.",
+        "transactions.ts:243,269-276 checks attached signers before simulation and before signing after fee/balance awaits.",
+        "transactions.ts:267-285 copies approval bytes, signs the same compiled transaction, and refuses returned byte mismatch before pending journal/save/send.",
+        "Actual cached SDK index.node.mjs:343-352,374-423 uses categorization followed by modifying and partial interfaces; guarded final path leaves no admitted modifying interface."
+      ]
+    },
+    {
+      "id": "STD-COREMINE-EPOCH-002",
+      "status": "INDEPENDENTLY_CONFIRMED_STATIC_IN_FCB_CLOSED_IN_6D_TEST_SOURCE",
+      "evidence": [
+        "Pinned modifying SDK accepts plain Transaction input but requires output lifetime and size guarantees; returning unchanged un-narrowed input in fcb cannot satisfy declared interface.",
+        "Exactly two 6d callbacks increment the original counters then throw; Promise<never> conforms without casts and retains zero-call/RPC/journal assertions.",
+        "No executed typecheck failure or pass is asserted."
+      ]
+    }
+  ],
+  "findings": [],
+  "financial_and_authority_assessment": [
+    "The signed transaction retained by the helper must equal the pre-sign fee-approved compiled message. Existing exact fee, payer balance, refundable rent, reserve, u64 and context checks remain unchanged.",
+    "Unbudgeted legacy helper retains prior signing helper; the complete existing NativeMiningClient class/open/tick and handlers/IDL/checkpoint dependencies remain exact.",
+    "Same-wire recovery keeps pending identity and rechecks budget; finalized outcomes precede resend and no replacement or failed-journal erasure was added.",
+    "Contract-violating partial signer buffer mutation is detected before helper journal/send; this does not constrain independent actions by a caller-provided signer.",
+    "No work, proof, emission, shared supply, native handler or financial arithmetic change."
+  ],
+  "proposed_controls_only": [
+    "Modifying and dual-interface helper refusal with zero signer/RPC/journal calls.",
+    "Epoch API bad-interface refusal before directory/RPC effects, including JavaScript bypass of declared type.",
+    "Contract-violating partial signer buffer mutation refuses before journal or broadcast.",
+    "Existing positive exact quote/wire identity, fee/rent/reserve refusal, finalized retirement and same-wire recovery controls retained."
+  ],
+  "required_not_run": [
+    "Configured TypeScript scope and both affected test files.",
+    "Actual owned-bank getFeeForMessage/getBalance/getMinimumBalanceForRentExemption support is absent from existing IPC fixture; no guessed fee/rent constants qualify it.",
+    "Handler-created currency/epoch and both token programs, finalized seed/domain windows, competing calls, lost-response/restart and payer/rent conservation."
+  ],
+  "limits": [
+    "All compilation/tests/SVM/runtime remain UNRUN. Source review grants no execution or publication permission.",
+    "Early expired-hash replacement, full worker/status/resume/stop, shared supply, live/external-RPC and full native/public qualification remain required.",
+    "Original826 adverse report and fcb Standards002 are preserved; this final clearance applies only to exact 6d lineage.",
+    "Separate Cargo/Rust/bank fixture draft excluded.",
+    "Original cyber/continuous/live/external-RPC/window/123/238/SERVER/211/provider/native/public holds remain unchanged; Root sole Main/remote."
+  ]
+}

@@ -21,6 +21,7 @@ import {
   type Address,
   type Instruction,
   type TransactionSigner,
+  type TransactionPartialSigner,
 } from "@solana/kit";
 import { fetchSysvarClock } from "@solana/sysvars";
 import { keccak_256 } from "@noble/hashes/sha3.js";
@@ -46,6 +47,7 @@ import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-t
 import { deriveNativePdaWorkConsentV1, type NativePdaWorkerAuthorizationV1 } from "./pda-prework-v1.js";
 import {
   DurableTransactions,
+  assertNativeBudgetSigner,
   SimulationRefused,
   type NativeRpc,
 } from "./transactions.js";
@@ -186,6 +188,146 @@ export interface NativeClientOptions {
   paidTip?: NativePaidTipPlanV1;
   aggregate?: NativeAggregatePlanV1;
 }
+export interface NativeEpochStepOptionsV1 {
+  rpc: NativeRpc;
+  signer: TransactionPartialSigner;
+  currency: Address;
+  expectedGenesis: string;
+  directory: string;
+  maximumPriorityMicroLamports: bigint;
+  maximumTransactionFeeLamports: bigint;
+  maximumEpochRentLamports: bigint;
+  balanceReserveLamports: bigint;
+}
+export interface NativeEpochStepResultV1 {
+  state: "pending" | "waiting-start" | "waiting-starting-block" | "waiting-starting-hash" | "seeded-epoch";
+  nextAction: "refresh" | "retry-later" | "open-single-epoch";
+  ready_to_mine: false;
+  epoch?: Address;
+  epochNumber?: string;
+}
+
+/** One finite, journaled start/seed step. Callers provide transports; no loop or miner is started. */
+export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Promise<NativeEpochStepResultV1> {
+  options = Object.freeze({ ...options });
+  assertNativeBudgetSigner(options.signer);
+  for (const value of [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
+      options.maximumEpochRentLamports, options.balanceReserveLamports])
+    if (typeof value !== "bigint" || value < 0n || value > (1n << 64n) - 1n)
+      throw new Error("Epoch fee/rent policy must contain native u64 lamports");
+  if (options.maximumTransactionFeeLamports === 0n) throw new Error("Epoch transaction fee cap must be positive");
+  address(options.currency); address(options.signer.address); address(options.expectedGenesis);
+  const program = new Program<Solana>(idl, { rpc: options.rpc });
+  const store = new CheckpointFile<JourneyCheckpoint>(options.directory, {
+    filename: "epoch-bootstrap-v1.json", decode: decodeCheckpoint,
+    initial: (binding) => ({ version: 1, binding, completedActions: [] }),
+  });
+  const release = await store.lock();
+  try {
+    const first = await program.account.nativeCurrency.fetchAndContext(options.currency, { commitment: "finalized" });
+    const genesis = await options.rpc.getGenesisHash().send();
+    if (genesis !== options.expectedGenesis
+      || hex(new Uint8Array(getBase58Encoder().encode(genesis))) !== hex(new Uint8Array(first.account.data.genesis)))
+      throw new Error("Epoch caller genesis differs from immutable currency domain");
+    const canonical = (await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [utf8("native-currency"), addrBytes(first.account.data.founder), new Uint8Array(first.account.data.identity)] }))[0];
+    if (canonical !== options.currency) throw new Error("Currency is not its canonical Mine PDA");
+    const immutable = Object.fromEntries(Object.entries(first.account.data).filter(([key]) =>
+      !["minedTotal", "latestEpoch", "seededCount", "lastSeededEpoch"].includes(key)));
+    const binding = createHash("sha256").update(JSON.stringify({ kind: "native-epoch-bootstrap-v1", program: PROGRAM,
+      currency: options.currency, genesis, payer: options.signer.address, immutable,
+      policy: [options.maximumPriorityMicroLamports, options.maximumTransactionFeeLamports,
+        options.maximumEpochRentLamports, options.balanceReserveLamports] },
+      (_, value: unknown) => typeof value === "bigint" ? value.toString() : value)).digest("hex");
+    const state = await store.load(binding);
+    if (state.failure) throw new Error(`Retained epoch transaction failure: ${state.failure}`);
+    const floor = BigInt(state.minimumContextSlot ?? "0");
+    state.minimumContextSlot = (first.context.slot > floor ? first.context.slot : floor).toString();
+    await store.save(state);
+    const result = (status: NativeEpochStepResultV1["state"], nextAction: NativeEpochStepResultV1["nextAction"],
+      epoch?: Address, number?: bigint): NativeEpochStepResultV1 => ({ state: status, nextAction,
+      ready_to_mine: false, ...(epoch ? { epoch } : {}), ...(number === undefined ? {} : { epochNumber: number.toString() }) });
+    const budget = (rent: bigint) => ({ maximumFeeLamports: options.maximumTransactionFeeLamports,
+      additionalDebitLamports: rent, reserveLamports: options.balanceReserveLamports });
+    const epochRent = async (): Promise<bigint> => {
+      const value = await options.rpc.getMinimumBalanceForRentExemption(BigInt(program.account.nativeEpoch.size)).send();
+      if (typeof value !== "bigint" || value < 0n || value > options.maximumEpochRentLamports)
+        throw new Error("Actual epoch rent is unavailable or exceeds caller cap");
+      return value;
+    };
+    if (state.pending) {
+      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
+      if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
+      const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
+      await new DurableTransactions(options.rpc, options.signer, store, state,
+        options.maximumPriorityMicroLamports, budget(rent)).reconcile();
+      return result("pending", "refresh");
+    }
+    const reads = { commitment: "finalized" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
+    const observed = await program.account.nativeCurrency.fetchAndContext(options.currency, reads);
+    const currency = observed.account.data;
+    if (observed.context.slot < reads.minContextSlot) throw new Error("Currency reader did not meet durable fence");
+    state.minimumContextSlot = observed.context.slot.toString();
+    let clock = await fetchSysvarClock(options.rpc,
+      { ...reads, minContextSlot: observed.context.slot });
+    if (clock.unixTimestamp < 0n || clock.slot < observed.context.slot)
+      throw new Error("Native Clock is outside supported time/fence domain");
+    state.minimumContextSlot = clock.slot.toString();
+    const deriveEpoch = async (number: bigint) => (await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [utf8("native-epoch"), addrBytes(options.currency), new Uint8Array(getU64Encoder().encode(number))] }))[0];
+    let latest: Address = PROGRAM;
+    let stored: Epoch | undefined;
+    if (currency.latestEpoch > 0n) {
+      latest = await deriveEpoch(currency.latestEpoch);
+      const epoch = await program.account.nativeEpoch.fetchAndContext(latest, { ...reads, minContextSlot: clock.slot });
+      if (epoch.context.slot < clock.slot) throw new Error("Epoch reader did not meet durable fence");
+      stored = epoch.account.data;
+      clock = await fetchSysvarClock(options.rpc, { ...reads, minContextSlot: epoch.context.slot });
+      if (clock.slot < epoch.context.slot || clock.unixTimestamp < 0n)
+        throw new Error("Final epoch Clock did not meet durable fence");
+      if (stored.currency !== options.currency || stored.number !== currency.latestEpoch)
+        throw new Error("Canonical latest epoch belongs to another currency/number");
+      state.minimumContextSlot = clock.slot.toString();
+      if (clock.unixTimestamp < stored.commitDeadline && new Uint8Array(stored.seed).some(Boolean)) {
+        await store.save(state);
+        return result("seeded-epoch", "open-single-epoch", latest, stored.number);
+      }
+      if (clock.unixTimestamp < stored.commitDeadline && clock.slot <= stored.startSlot) {
+        await store.save(state);
+        return result("waiting-starting-block", "retry-later", latest, stored.number);
+      }
+    } else if (clock.unixTimestamp < currency.earliestStart) {
+      await store.save(state);
+      return result("waiting-start", "retry-later");
+    }
+    await store.save(state);
+    const starting = !stored || clock.unixTimestamp >= stored.commitDeadline;
+    const number = starting ? currency.latestEpoch + 1n : currency.latestEpoch;
+    if (number > (1n << 64n) - 1n) throw new Error("Next epoch exceeds u64");
+    const epoch = starting ? await deriveEpoch(number) : latest;
+    const last = currency.lastSeededEpoch > 0n ? await deriveEpoch(currency.lastSeededEpoch) : PROGRAM;
+    const instruction = starting ? program.instruction.startEpoch(number, { accounts: {
+      payer: options.signer.address, currency: options.currency, epoch,
+      previousEpoch: latest, lastSeededEpoch: last, slotHashes: SLOT_HASHES, systemProgram: SYSTEM,
+    } }) : program.instruction.fixSeed({ accounts: { currency: options.currency, epoch, slotHashes: SLOT_HASHES } });
+    try {
+      await new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
+        budget(starting ? await epochRent() : 0n)).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
+    } catch (thrownObject) {
+      const error = thrownObject instanceof Error ? thrownObject : new Error(`Non-Error epoch refusal: ${String(thrownObject)}`);
+      const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
+      if (!starting && unavailable && error instanceof SimulationRefused && error.instructionCustomError(2, unavailable.code))
+        return result("waiting-starting-hash", "retry-later", epoch, number);
+      throw error;
+    }
+    // A successful/finalized start or seed call may race a competing caller or be
+    // an idempotent no-op. Only a later finalized account read hands an epoch off.
+    return result("pending", "refresh", epoch, number);
+  } finally {
+    await release();
+  }
+}
+
 export class NativeMiningClient {
   readonly program: Program<Solana>;
   readonly store: CheckpointFile<JourneyCheckpoint>;

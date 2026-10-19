@@ -1,0 +1,122 @@
+{
+  "baseline": "5bf661be9c4972f0f3aa17ca155891f29242efad",
+  "source": "fcb324c0411436c49265b456671d984987abbeb0",
+  "source_paths": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18796,
+      "sha256": "d32a0e4033ceb82c453254dd9178232b56b972548b104957b2f3dde6c1b85683"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3087,
+      "sha256": "e1d44fd5d49bc4aeb341fd89773c3d012335156d5ddbaa1236656e9b138006b1"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 16308,
+      "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+    }
+  },
+  "unchanged": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 36567,
+      "sha256": "c5355a5bdbcaba342d71bf2aca7ab8143accbe1434b0df468cc8aec598188f14"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    }
+  },
+  "old_NativeMiningClient_class_byte_identical": true,
+  "original_adverse_reports": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/standards/source-review.md": {
+      "bytes": 2918,
+      "sha256": "23f511d8500c9d431167a4e63257c2d087fbd341a87d22640783b3954424c602"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/standards/source-review.json": {
+      "bytes": 14233,
+      "sha256": "a258125d7b9528059fca05e1db0b61435e896e3045fcccc9d12c2d085f3435df"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/spec/source-review.md": {
+      "bytes": 2645,
+      "sha256": "600ce58845df704f97c5b10946c165640c168772ee85cd19ef3c28419632182f"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-source-20261019/spec/source-review.json": {
+      "bytes": 11213,
+      "sha256": "df6caf944d2039f41f1a89b44dec6ae383c8e68377dec0c919197241628ed03d"
+    }
+  },
+  "inspected_cached_signer_api": {
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-signer.d.ts": {
+      "bytes": 2755,
+      "sha256": "adc49de4c235fb0793675e447a02fdaad7a3bc5ed8e8c4dd102f867eefd003e7"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-partial-signer.d.ts": {
+      "bytes": 3728,
+      "sha256": "a4e4411f1ac502089a43677fa34c808469c0515e29e51763abda30140846dcc8"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-modifying-signer.d.ts": {
+      "bytes": 4479,
+      "sha256": "c33faff8e591be753deac2106351a83aaea33d725b468edd19820ffc362ef469"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/sign-transaction.d.ts": {
+      "bytes": 12193,
+      "sha256": "1a4d99441fbf874a524749b659649813af204c3fda9c05088e152933ddca742f"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/account-signer-meta.d.ts": {
+      "bytes": 8799,
+      "sha256": "aa8358816fa908e2dbd4272eb094bc74352bff15080cb1099857f19649b5ee7d"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/index.node.mjs": {
+      "bytes": 20117,
+      "sha256": "9b5ec6323323e551a3d7b7b921d2af45cecc37bca06d7e12496f3e0df3ebf89e"
+    }
+  },
+  "artifacts": {
+    "evidence/agent/native-epoch-signer-correction/handoff.md": {
+      "bytes": 2286,
+      "sha256": "63c944acd4d3721cfeaf9c0adeb69fcdd65daba31c47f765d3f5a40674977bdc"
+    }
+  },
+  "compilation_tests_runtime": "UNRUN",
+  "affected_source_votes": "REQUIRED",
+  "source_only": true
+}

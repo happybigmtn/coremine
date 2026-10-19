@@ -1,0 +1,462 @@
+{
+  "review_role": "original independent Standards retained DATA only",
+  "verdict": "CLEAR_OFFLINE_API_CONTROLS",
+  "new_source_vote": false,
+  "new_execution_performed": false,
+  "evidence_head": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+  "tested_baseline": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+  "implementation_source": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "old_source": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/manifest.json",
+    "bytes": 12237,
+    "sha256": "6c7826340f330ff8a1f61d82ba5dc49425566e3ffa96f366703ffe99ecbcd969"
+  },
+  "resources": {
+    "path": "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/resources.json",
+    "bytes": 922,
+    "sha256": "9221c8ffa33c68ac5686a55b4fcdcdbfa13a8675be99835dc79e655bbe1e8f52"
+  },
+  "outcome": {
+    "path": "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/outcome.md",
+    "bytes": 2210,
+    "sha256": "1d56b602f9655d3316ad296b4c7ffb43b7cb6aa3aea0c1bb03078f3557aa0d9d"
+  },
+  "source_images": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 16308,
+      "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2335,
+      "sha256": "58c2069596fa859dca346e8365fec71d4891e61ca168361a2d654a4a3d21e899"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+    }
+  },
+  "raw_pins": {
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-dependencies.expected.sha256": {
+      "bytes": 3097,
+      "sha256": "7387153a5e1c380499d4a1c0b1d2bcfe04298386019b185e089c368bc4943a04"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/after.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/before.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/command.txt": {
+      "bytes": 142,
+      "sha256": "6ee6d3e00a1af26d1d82eb618b4b8b87ed6f58a5502ad8c2aca0d65749ea9133"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/dependencies-after.check": {
+      "bytes": 1919,
+      "sha256": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/dependencies-before.check": {
+      "bytes": 1919,
+      "sha256": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/meta": {
+      "bytes": 29,
+      "sha256": "217fe3c609a69662be673e42119dd67a0771143ebc7b31f781d65b64798fadb7"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/prepared.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/stdout": {
+      "bytes": 1469,
+      "sha256": "b9e477c60c54c7f27afe7e64f8967d70b471263c25ab792c9ee3cebf36871f01"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/after.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/before.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/command.txt": {
+      "bytes": 253,
+      "sha256": "ac0e6ad4ea34298465362e82fcfcbfc56faeadc5b803acf7abd8b7a7cd2fb7df"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/dependencies-after.check": {
+      "bytes": 1919,
+      "sha256": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/dependencies-before.check": {
+      "bytes": 1919,
+      "sha256": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/meta": {
+      "bytes": 29,
+      "sha256": "ac2bad8e0d759f74b7d57376b62de644111569ccf492d4fd3e4de59e85091165"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/prepared.sha256": {
+      "bytes": 277458,
+      "sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/dependencies.expected.sha256": {
+      "bytes": 2942,
+      "sha256": "ae2338e5149a80f0ec301b2d3fe94f3d1e51e099dff80d584b9a41d75bf6dc75"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/after.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/before.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/command.txt": {
+      "bytes": 247,
+      "sha256": "8873de173d2bbf707de8f5239db3f12c2dcf4edccf5537d27956f61b19a04fb9"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/dependencies-after.check": {
+      "bytes": 1826,
+      "sha256": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/dependencies-before.check": {
+      "bytes": 1826,
+      "sha256": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/meta": {
+      "bytes": 29,
+      "sha256": "16bb11f96e8e060f211f23af47b5003852dd92bcff74f1cd429232d3149881bc"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/phase.exit": {
+      "bytes": 39,
+      "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/prepared.sha256": {
+      "bytes": 277199,
+      "sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/stdout": {
+      "bytes": 4481,
+      "sha256": "3e4f5ffc47a15df85eb4ec7e203fbe73cc1eb1241722771183278f94809e6298"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old/validate.sh": {
+      "bytes": 2137,
+      "sha256": "b627135dbcb8a8e47f1dbc80f703d910bc400959346dac686c4d1f3f5bc43f0a"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/old-result.json": {
+      "bytes": 3089,
+      "sha256": "f730fafbd91c27a7995c5d521761a98ebf0a3127fe67c4290aaca48fa9c2b3e7"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/preparation.json": {
+      "bytes": 1113,
+      "sha256": "116ffb0e7224dc8c26084435fa34cea24150811d2e00db8c97c923be5b09a34b"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/root-old-inspection-initial-failure.json": {
+      "bytes": 393,
+      "sha256": "539ebdc37d9ce1aef130bbe7b6c80cd76e1a61cdf39a023a7926ec1e2ea13490"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/root-old-verification.json": {
+      "bytes": 764,
+      "sha256": "0cfde9978177d24a5b5c7fbae42e1d8ad2bc4b679bd6041519c94d647226c923"
+    },
+    "evidence/agent/native-epoch-api-unit-validation/raw/validate-corrected.sh": {
+      "bytes": 2802,
+      "sha256": "88113b745091a68b7eafd2be879c7c65f0a592af25c5416a9c80826e22fd34c2"
+    }
+  },
+  "reused_source_receipts": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/standards/source-review.md": {
+      "bytes": 1830,
+      "sha256": "e96adce02eaefd6391b441068d1f2baea7932401185b5360986bce60015b391a"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/standards/source-review.json": {
+      "bytes": 5136,
+      "sha256": "3d809bc300de719017ef41240bd76d93cfd7210ef241f0fcabf794ecd1a1bafd"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/spec/source-review.md": {
+      "bytes": 2466,
+      "sha256": "2bc2c6c26449e65a400411e160b1d65ac132fa9f23c7d68893e37337235a9f19"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/spec/source-review.json": {
+      "bytes": 8577,
+      "sha256": "08ed21df55f283a2c1714ab61a8db92f5040738e386fef7558ab212716076140"
+    }
+  },
+  "integrity_verification": {
+    "nine_source_images_git_and_size_hash_exact": true,
+    "47_raw_records_evidence_git_size_hash_exact": true,
+    "two_summary_size_hash_exact": true,
+    "four_carried_review_receipts_size_hash_exact": true,
+    "old_maps": {
+      "files": 2240,
+      "git": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+      "prepared_before_after_equal": true,
+      "every_sha256_matches_git": true,
+      "dependencies_before_after_ok": 18,
+      "dependency_current_hashes_match": true
+    },
+    "corrected_typecheck_maps": {
+      "files": 2242,
+      "git": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+      "prepared_before_after_equal": true,
+      "every_sha256_matches_git": true,
+      "dependencies_before_after_ok": 19,
+      "dependency_current_hashes_match": true
+    },
+    "corrected_node_maps": {
+      "files": 2242,
+      "git": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+      "prepared_before_after_equal": true,
+      "every_sha256_matches_git": true,
+      "dependencies_before_after_ok": 19,
+      "dependency_current_hashes_match": true
+    },
+    "all_diff_and_source_comparison_records_empty": true,
+    "stage_stderr_empty": true,
+    "closure_limit": "Tracked Git inputs and selected dependency pins, not exhaustive operating-system/transitive-child closure"
+  },
+  "actual_outcomes": {
+    "old_typecheck": {
+      "child_exit": 1,
+      "integrity_exit": 0,
+      "child_seconds": 0.462,
+      "diagnostics": [
+        {
+          "path": "solana/tests/native-epoch.test.ts",
+          "line": 39,
+          "column": 5,
+          "code": "TS2322"
+        },
+        {
+          "path": "solana/tests/transactions.test.ts",
+          "line": 480,
+          "column": 5,
+          "code": "TS2322"
+        }
+      ],
+      "meaning": "Actual old modifying callback result lacks required TransactionWithinSizeLimit output guarantee; no old Node run, import failure or target-runtime RED claimed"
+    },
+    "corrected_typecheck": {
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "child_seconds": 0.433,
+      "compiler": "Pinned configured TypeScript 7.0.2",
+      "configured_strict": true,
+      "noEmit": true,
+      "skipLibCheck": true,
+      "includes": [
+        "client/**/*.ts",
+        "tests/**/*.ts",
+        "idl/coremine.ts"
+      ]
+    },
+    "corrected_node": {
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "child_seconds": 1.253,
+      "runner_ms": 1209.841169,
+      "test_files": [
+        "tests/native-epoch.test.ts",
+        "tests/transactions.test.ts"
+      ],
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancel": 0,
+      "skip": 0
+    },
+    "stage_sequence": "Old result inspected separately; corrected typecheck exit0/integrity0 is an explicit prerequisite checked by corrected-node wrapper; Root authoritative terminal messages agree",
+    "resource_bounds": {
+      "scope": "ORDINARY_OFFLINE_CONFIGURED_TYPECHECK_AND_TWO_API_FILES",
+      "stages": {
+        "old": {
+          "exit": 1,
+          "elapsed_child_seconds": 0.462,
+          "integrity_exit": 0
+        },
+        "corrected-ts": {
+          "exit": 0,
+          "elapsed_child_seconds": 0.433,
+          "integrity_exit": 0
+        },
+        "corrected-node": {
+          "exit": 0,
+          "elapsed_child_seconds": 1.253,
+          "integrity_exit": 0
+        }
+      },
+      "charged_child_seconds": 2.148,
+      "child_ceiling_seconds": 150,
+      "child_limits_seconds": {
+        "old": 60,
+        "corrected-ts": 60,
+        "corrected-node": 30
+      },
+      "outer_grace_seconds_each": 15,
+      "node": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skip": 0,
+        "runner_duration_ms": 1209.841169
+      },
+      "actual_program_SVM_epoch_fee_window_qualification": false,
+      "source_or_dependency_mutation": false,
+      "all_integrity_checks_zero": true,
+      "target_runtime_or_continuous_worker": "NOT_RUN"
+    },
+    "timing_limit": "2.148s is summed child timings; no exact whole-wrapper consumption or unused-budget-transfer claim"
+  },
+  "assertion_coverage": [
+    {
+      "area": "Epoch policy",
+      "actual_scope": "Seven malformed cap/domain variants reject before scripted transport or directory creation"
+    },
+    {
+      "area": "Finite caller signer",
+      "actual_scope": "Modifying and dual interfaces reject before any callback/RPC/journal access; both zero shared counter and absent directory asserted"
+    },
+    {
+      "area": "Budgeted signer",
+      "actual_scope": "Modifying and dual interfaces refused in constructor, zero signer/RPC/save/pending; legacy unbudgeted construction remains accepted"
+    },
+    {
+      "area": "Message identity",
+      "actual_scope": "Contract-violating partial signer mutates last compiled byte; real SDK signing helper runs once; private byte binding rejects before send/pending and journal readback confirms no pending"
+    },
+    {
+      "area": "Simulation",
+      "actual_scope": "Scripted refusal retains distinctive error/log text; unsigned decoded probes contain no usable signature and signer/send remain zero"
+    },
+    {
+      "area": "Recovery",
+      "actual_scope": "Scripted confirmed rollback/finalized receipts/expiry heights preserve exact fsynced wire and finality fencing, with actual CheckpointStore filesystem save/load assertions; no real bank or crash test"
+    },
+    {
+      "area": "Budget",
+      "actual_scope": "Mock exact quote null/over-cap/low reserve refuse before signer/send; exact compiled-message quote and same-wire resend reauthorization asserted; 5001 is synthetic fixture data, not measured bank fee"
+    },
+    {
+      "area": "Ordered bundle",
+      "actual_scope": "Decoded mock-approved wire retains ordered two-instruction bundle following two compute-budget instructions, one sign and one saved/sent wire"
+    },
+    {
+      "area": "Classifier",
+      "actual_scope": "Only exact instruction/custom error including bigint forms matches; wrong index/code/string variants refuse"
+    }
+  ],
+  "preserved_adverse_and_limits": {
+    "original_source_findings": "826 STD-COREMINE-EPOCH-001 and fcb STD-COREMINE-EPOCH-002 remain preserved; exact fcb/6d affected production/test closures reused, not recreated",
+    "root_inspection_failure": {
+      "path": "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/root-old-inspection-initial-failure.json",
+      "bytes": 393,
+      "sha256": "539ebdc37d9ce1aef130bbe7b6c80cd76e1a61cdf39a023a7926ec1e2ea13490"
+    },
+    "corrected_root_inspection": {
+      "path": "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/root-old-verification.json",
+      "bytes": 764,
+      "sha256": "0cfde9978177d24a5b5c7fbae42e1d8ad2bc4b679bd6041519c94d647226c923"
+    },
+    "old_new_test_identity": "Old and corrected whole test files differ by the reviewed throw-stub correction; do not claim identical whole-file RED/GREEN bytes",
+    "bank_source": "11a057809750ddc17ae285400106227dc011e6ac / 0ff8147e0cce102c4f2f7e4dee47015b9c51b2c4 EXCLUDED; old Rust/Cargo images retained exact",
+    "not_qualified": [
+      "Actual default SDK network transport/external RPC",
+      "Owned-bank fee/balance/rent observations",
+      "Successful finalized finite epoch start/fixSeed or both-token IPC",
+      "Real SVM/Rust/SBF/miner/C/program/proof/native lifecycle",
+      "NativeMiningClient open/tick worker behavior",
+      "Predeadline expired-hash replacement",
+      "Crash/power-loss durability",
+      "Full startup/worker/shared/native/live/public/PRRP acceptance"
+    ],
+    "authority": "No new execution, resolver/build, signing/funds/deployment, provider exception or public authority; Root sole Main/remote writer",
+    "specific_holds": "Original cyber/continuous/live/external RPC/window/123/238/SERVER/211/Core/native0/public holds preserved"
+  },
+  "findings": []
+}

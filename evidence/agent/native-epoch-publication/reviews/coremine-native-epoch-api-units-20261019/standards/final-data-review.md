@@ -1,0 +1,11 @@
+Bounded retained DATA verdict: **CLEAR_OFFLINE_API_CONTROLS**. No new Source vote or execution performed.
+
+Reviewed sealed evidence `bf2602b43cf1d503c20fd7a78e69c39ccf73d46c`, tested baseline `acf0710635d348467008eb0bdb9868ccd3b623ce` / implementation `6d46658f632264ff22289935d3c67457b75d68d3`. Manifest `6c7826340f330ff8a1f61d82ba5dc49425566e3ffa96f366703ffe99ecbcd969` independently matches nine Source images, 47 raw records, two summaries and four carried review receipts.
+
+Actual OLD configured TypeScript check on e65 failed with exactly two TS2322 diagnostics at native-epoch.test.ts(39,5) and transactions.test.ts(480,5), exit1/0.462s. Corrected configured strict/noEmit check passed exit0/0.433s; its successful child/integrity exits precede the scoped Node prerequisite. Two Node files then passed **14/14**, no failures/skips, exit0/1.253s child, 1209.841169ms runner. This is an actual typed-stub failure/fix, not an OLD Node/product-runtime RED. Root's initial column7 inspection failure and corrected column5 verification remain retained.
+
+All prepared/before/after tracked maps match Git: 2240 OLD images on e65; 2242 corrected images on acf for both stages. The 18/19 selected dependency checks and actual hashes agree. Limits were 60/60/30s; 2.148s is the sum of timed children, not whole-wrapper time or transferable unused allocation.
+
+The actual assertions cover malformed epoch policy and modifying/dual signer refusal before RPC/journal access; unsigned simulation/error preservation; pending same-wire/finalized-fence recovery; fee/cap/reserve refusal and resend checks; ordered bundles; and a contract-violating partial signer denied journal/send after altering the message. Zero-call assertions and private journal readback meaningfully exercise the reviewed API boundaries. No new discrepancy found.
+
+Coverage remains synthetic: SDK serialization/disposable local signing keys, scripted transport callbacks and filesystem journals. The two epoch tests reach refusal paths only. There is no actual SDK network transport, bank fee/rent observation, program execution, successful epoch start/seed, full worker or crash-durability acceptance. Bank 11a/0ff is excluded. Existing Source votes, original 826/fcb adverse records, PRRP/shared/native/live/public criteria and all specific provider holds remain unchanged.

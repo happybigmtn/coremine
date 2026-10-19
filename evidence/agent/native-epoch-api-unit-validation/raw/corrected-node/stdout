@@ -1,0 +1,22 @@
+✔ epoch policy refuses before chain reads, signing or journal creation (5.789433ms)
+✔ epoch caller refuses modifying and dual wallets before RPC or journal access (0.994845ms)
+✔ simulation refusal preserves its original error and returned program logs (21.296695ms)
+✔ simulation receives unsigned bytes and a refusal never invokes the signer (2.981752ms)
+✔ confirmed upload rollback retains the same journaled wire until finalized (162.09015ms)
+✔ provisional failure is not terminal and live signatures expire only beyond finalized lifetime (24.656656ms)
+✔ finalized read fences never regress on older receipts or expiry banks (42.956928ms)
+✔ finalized failure remains journaled and cannot authorize a replacement (9.835108ms)
+✔ prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding (0.446601ms)
+✔ an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire (18.209922ms)
+✔ unknown/capped exact fees and insufficient reserve refuse before signer/send (3.914006ms)
+✔ exact final message quote covers fee+rental reserve and is rechecked for same-wire resend (7.452511ms)
+✔ budgeted helper refuses modifying and dual signers before any method or journal (0.688392ms)
+✔ budgeted partial signer cannot journal a mutated message buffer (2.325694ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1209.841169

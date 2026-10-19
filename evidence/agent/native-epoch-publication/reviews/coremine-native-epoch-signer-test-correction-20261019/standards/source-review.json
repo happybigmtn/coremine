@@ -1,0 +1,99 @@
+{
+  "reviewer": "original Standards",
+  "review_type": "AFFECTED_SOURCE_ONLY",
+  "base": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "head": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "evidence_head": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+  "source_verdict": "CLEAR_AFFECTED_TEST_STUB_CLOSURE",
+  "data_verdict": "ALL_NOT_RUN",
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "STD-COREMINE-EPOCH-002",
+      "disposition": "CLOSED_IN_SOURCE_ON_6D",
+      "paths": [
+        "solana/tests/native-epoch.test.ts:39",
+        "solana/tests/transactions.test.ts:480"
+      ],
+      "reason": "Counter+throw callbacks infer Promise<never>, satisfying stricter output type while accepting the contextual SDK input contract; cannot return plain Transaction without lifetime. Ignoring unused parameters is compatible.",
+      "negative_control_fidelity": "Every invocation still increments existing counter and throws; all zero-call/RPC/journal/pending/directory and refusal-pattern assertions unchanged. No unsafe cast or replacement type."
+    }
+  ],
+  "packet": {
+    "manifest.json": {
+      "path": "/home/r/Projects/coremine-native-epoch-signer-test-correction-20261019/evidence/agent/native-epoch-signer-test-correction/manifest.json",
+      "bytes": 2190,
+      "sha256": "1f6a5ff7cb81d4ca2c7b3ad0f94dbdfa1523ce5b37c438921eac27fdf928b872"
+    },
+    "handoff.md": {
+      "path": "/home/r/Projects/coremine-native-epoch-signer-test-correction-20261019/evidence/agent/native-epoch-signer-test-correction/handoff.md",
+      "bytes": 1000,
+      "sha256": "c100c1d4b0731aecc519994795932a4bf1408ab101a388b0899f330f102f07bc"
+    }
+  },
+  "source_images": {
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    }
+  },
+  "verification": {
+    "two_source_images_git_exact": true,
+    "exact_two_line_replacements_all_other_test_bytes_identical": true,
+    "six_declared_unchanged_git_size_hash_pins_verified": {
+      "solana/client/transactions.ts": {
+        "bytes": 12518,
+        "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+      },
+      "solana/client/native-client.ts": {
+        "bytes": 69398,
+        "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+      },
+      "docs/native-solana-client.md": {
+        "bytes": 16308,
+        "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+      },
+      "solana/programs/solana/Cargo.toml": {
+        "bytes": 2335,
+        "sha256": "58c2069596fa859dca346e8365fec71d4891e61ca168361a2d654a4a3d21e899"
+      },
+      "solana/programs/solana/tests/native_client.rs": {
+        "bytes": 25988,
+        "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+      },
+      "solana/Cargo.lock": {
+        "bytes": 120676,
+        "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+      }
+    },
+    "two_original_adverse_reports_verified": {
+      "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-source-20261019/standards/source-review.md": {
+        "bytes": 2695,
+        "sha256": "685957fe6f19ecabe5d952bbf6ded242b698d7b1a87d5ab2c54524cd81de33a1"
+      },
+      "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-source-20261019/standards/source-review.json": {
+        "bytes": 12398,
+        "sha256": "355fb956385eece03ee8c427d667e2db9254abe4f5e5055435f9893368c7dbd7"
+      }
+    },
+    "cached_sdk_type": {
+      "path": "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/@solana/signers/dist/types/transaction-modifying-signer.d.ts",
+      "bytes": 4479,
+      "sha256": "c33faff8e591be753deac2106351a83aaea33d725b468edd19820ffc362ef469"
+    }
+  },
+  "prior_source_scope": "Reuse826 original assessment and fcb production001 closure only; original826/fcb adverse remain preserved, no global/recreated Source vote.",
+  "excluded": "Separate unreviewed bank continuation entirely uninspected; no Cargo/Rust/lock or production/module/open/tick change included.",
+  "standards": "Established canonical Standards and original12Fowler judgment baseline retained. No new documented breach/material advisory; no tooling nits.",
+  "limits": [
+    "All new tests/typechecking/API imports/SVM/signing/runtime are UNRUN; no executed failure/pass claimed.",
+    "No execution/compiler/native/RPC/transport/key/signing/funds/deployment/public operations by reviewer or authorization supplied.",
+    "Missing genuine bank fee/balance/rent and finite-start/seed/lostresponse/finality integration remain required; no fakefee or fullworker/shared/live/native/public acceptance.",
+    "All original provider/cyber/continuous/live/externalRPC/123/238/SERVER/211/Core/native0/public holds retained. RootsoleMain/remote."
+  ],
+  "markdown_sha256": "e96adce02eaefd6391b441068d1f2baea7932401185b5360986bce60015b391a"
+}

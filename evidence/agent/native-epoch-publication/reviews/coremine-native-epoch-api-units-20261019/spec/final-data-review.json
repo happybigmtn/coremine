@@ -1,0 +1,183 @@
+{
+  "review_kind": "Original Spec/funds final bounded API DATA only",
+  "bounded_data_verdict": "CLEAR_BOUNDED_CONFIGURED_TYPECHECK_AND_API_UNITS",
+  "source_verdict": "REUSED_EXACT_6D_AFFECTED_CLEAR_NO_NEW_SOURCE_VOTE",
+  "head": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+  "tested_execution_baseline": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+  "tested_source": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "old_tested_source": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "pins": {
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/manifest.json": "6c7826340f330ff8a1f61d82ba5dc49425566e3ffa96f366703ffe99ecbcd969",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/resources.json": "9221c8ffa33c68ac5686a55b4fcdcdbfa13a8675be99835dc79e655bbe1e8f52",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/outcome.md": "1d56b602f9655d3316ad296b4c7ffb43b7cb6aa3aea0c1bb03078f3557aa0d9d",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/preparation.json": "116ffb0e7224dc8c26084435fa34cea24150811d2e00db8c97c923be5b09a34b",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/root-old-inspection-initial-failure.json": "539ebdc37d9ce1aef130bbe7b6c80cd76e1a61cdf39a023a7926ec1e2ea13490",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/root-old-verification.json": "0cfde9978177d24a5b5c7fbae42e1d8ad2bc4b679bd6041519c94d647226c923",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/validate-corrected.sh": "88113b745091a68b7eafd2be879c7c65f0a592af25c5416a9c80826e22fd34c2",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-dependencies.expected.sha256": "7387153a5e1c380499d4a1c0b1d2bcfe04298386019b185e089c368bc4943a04",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/dependencies.expected.sha256": "ae2338e5149a80f0ec301b2d3fe94f3d1e51e099dff80d584b9a41d75bf6dc75",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/command.txt": "8873de173d2bbf707de8f5239db3f12c2dcf4edccf5537d27956f61b19a04fb9",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/meta": "16bb11f96e8e060f211f23af47b5003852dd92bcff74f1cd429232d3149881bc",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/phase.exit": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/stdout": "3e4f5ffc47a15df85eb4ec7e203fbe73cc1eb1241722771183278f94809e6298",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/before.sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/after.sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/prepared.sha256": "00bda6e5c7e106ae99557b404b37eef7c08790faaabebdde99daf6d27e09be1e",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/dependencies-before.check": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/old/dependencies-after.check": "0578e6000358612537e6f5533b60b5cce5ce5fb933fd0814968d0b205587b8e0",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/command.txt": "ac0e6ad4ea34298465362e82fcfcbfc56faeadc5b803acf7abd8b7a7cd2fb7df",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/meta": "ac2bad8e0d759f74b7d57376b62de644111569ccf492d4fd3e4de59e85091165",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/phase.exit": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/before.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/after.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/prepared.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/dependencies-before.check": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-ts/dependencies-after.check": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/command.txt": "6ee6d3e00a1af26d1d82eb618b4b8b87ed6f58a5502ad8c2aca0d65749ea9133",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/meta": "217fe3c609a69662be673e42119dd67a0771143ebc7b31f781d65b64798fadb7",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/phase.exit": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/stdout": "b9e477c60c54c7f27afe7e64f8967d70b471263c25ab792c9ee3cebf36871f01",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/before.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/after.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/prepared.sha256": "94137caa3ce37a9adfb9065f62e6b2ab8ab9395a62edc7ae47061ef6dc9cb040",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/dependencies-before.check": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165",
+    "/home/r/Projects/coremine-native-epoch-units-corrected-20261019/evidence/agent/native-epoch-api-unit-validation/raw/corrected-node/dependencies-after.check": "dc729528760539a749d7913191f7e33ef9a0c07fba56563703b3976ba4c60165"
+  },
+  "source_images": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 16308,
+      "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2335,
+      "sha256": "58c2069596fa859dca346e8365fec71d4891e61ca168361a2d654a4a3d21e899"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+    }
+  },
+  "reused_source_reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/standards/source-review.md": {
+      "bytes": 1830,
+      "sha256": "e96adce02eaefd6391b441068d1f2baea7932401185b5360986bce60015b391a"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/standards/source-review.json": {
+      "bytes": 5136,
+      "sha256": "3d809bc300de719017ef41240bd76d93cfd7210ef241f0fcabf794ecd1a1bafd"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/spec/source-review.md": {
+      "bytes": 2466,
+      "sha256": "2bc2c6c26449e65a400411e160b1d65ac132fa9f23c7d68893e37337235a9f19"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-test-correction-20261019/spec/source-review.json": {
+      "bytes": 8577,
+      "sha256": "08ed21df55f283a2c1714ab61a8db92f5040738e386fef7558ab212716076140"
+    }
+  },
+  "verification": {
+    "manifest_raw_members": 47,
+    "manifest_source_images": 9,
+    "all_raw_source_summary_git_and_hash_pins_verified": true,
+    "old_map_images": 2240,
+    "corrected_map_images": 2242,
+    "all_prepared_before_after_maps_exact_and_git_matched": true,
+    "old_dependency_pins": 18,
+    "corrected_dependency_pins": 19,
+    "all_dependency_checks_and_current_hashes_exact": true,
+    "each_integrity_exit": 0,
+    "no_source_or_dependency_change": true,
+    "bank_Cargo_and_fixture_draft_excluded_by_exact_old_source_images": true
+  },
+  "actual_results": {
+    "old_configured_typecheck": {
+      "exit": 1,
+      "child_seconds": 0.462,
+      "diagnostics": [
+        {
+          "path": "solana/tests/native-epoch.test.ts",
+          "line": 39,
+          "column": 5,
+          "code": "TS2322"
+        },
+        {
+          "path": "solana/tests/transactions.test.ts",
+          "line": 480,
+          "column": 5,
+          "code": "TS2322"
+        }
+      ],
+      "scope": "Actual return-type incompatibility in modifying stubs; not test execution/import failure."
+    },
+    "corrected_configured_typecheck": {
+      "exit": 0,
+      "child_seconds": 0.433,
+      "compiler": "TypeScript7.0.2",
+      "scope": "Configured noEmit strict client/tests/IDL with existing skipLibCheck:true"
+    },
+    "corrected_two_file_node": {
+      "exit": 0,
+      "tests": 14,
+      "pass": 14,
+      "skip": 0,
+      "fail": 0,
+      "cancelled": 0,
+      "child_seconds": 1.253,
+      "runner_ms": 1209.841169,
+      "runtime": "Node26.8.2/tsx4.23.15"
+    },
+    "summed_child_seconds": 2.148,
+    "ceiling_seconds": 150,
+    "sequence": "Corrected Node wrapper requires exact prior corrected-ts child0/integrity0; Root separately inspected prerequisite before release."
+  },
+  "financial_and_recovery_evidence": [
+    "Scripted callback feeQuote/balance values exercise unknown/capped fees and insufficient rent/reserve refusal before signer/send. They are not bank fees or balances.",
+    "Positive budget test decodes pending signed wire and compares its message to quoted message; checks exact same-wire resend, only one signing invocation, insufficient balance blocks resend, finalized receipt needs no new fee approval.",
+    "Mock send callback loads the real temporary checkpoint and asserts the broadcast wire was already saved. Recovery tests preserve original pending wire across provisional rollback, finalized expiry, finalized failure and nonregressing slot fences.",
+    "Modifying and dual-interface helper/epoch cases assert no signer method/RPC/journal access. Contract-violating partial mutation executes one synthetic SDK signing call but fails before journal/send.",
+    "Unsigned simulation, ordered instruction bundle and exact instruction/custom-code classifications pass within mock callback transport."
+  ],
+  "epoch_scope": "Both finite-epoch tests are negative/preflight policy or signer refusals; neither runs successful start/seed or NativeMiningClient.open/tick.",
+  "findings": [],
+  "preserved": [
+    "Original826/fcb Source adverse records remain unchanged.",
+    "Actual old two-TS2322 failure retained; no old Node run or product failure is fabricated.",
+    "Root guessed-column7 offline guard failure retained; actual column5 fixed inspection only, before corrected launch."
+  ],
+  "limits": [
+    "Only supplied synthetic RPC values, generated local synthetic SDK signers and private temporary journals were exercised.",
+    "No C/Rust/Cargo/bank/SVM/native mining, actual epoch fees/rent/window/domain execution, external RPC or real funds/public operation.",
+    "No genuine full recovery/crash, both-token start/seed, full worker/status/resume/stop, later epochs, shared supply, native/live/public qualification.",
+    "The unreviewed bank draft is entirely excluded; its independent feature/resolver/build/genuine prerequisites remain open.",
+    "All original provider/cyber/continuous/live/externalRPC/window/123/238/SERVER/211/native/public holds persist.",
+    "No new Source or execution authority granted; Root alone integrates/remotes."
+  ]
+}

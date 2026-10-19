@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-19T04:10:52.750455+00:00",
+  "base_private": "0f195d65856c19985d800e966a8e0692fd756107",
+  "reviewed_source": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "original_tested_head": "acf0710635d348467008eb0bdb9868ccd3b623ce",
+  "reviewed_evidence": "bf2602b43cf1d503c20fd7a78e69c39ccf73d46c",
+  "all_five_source_postimages_exact": [
+    "docs/native-solana-client.md",
+    "solana/client/native-client.ts",
+    "solana/client/transactions.ts",
+    "solana/tests/native-epoch.test.ts",
+    "solana/tests/transactions.test.ts"
+  ],
+  "all_non_evidence_tested_images_exact": 349,
+  "both_original_source_and_final_data_clear": true,
+  "runtime_results": "Carried exact testedacf identity, no merged-HEAD rerun",
+  "bank_source_and_Cargo_resolver": "EXCLUDED_11a_1220_0ff_87a",
+  "genuine_start_seed_bank_worker_native_shared_public_prrp_acceptance": false
+}

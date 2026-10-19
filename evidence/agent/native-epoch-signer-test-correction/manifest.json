@@ -1,0 +1,58 @@
+{
+  "baseline": "e65b119729ece8edb464fd8a7f13f99684e7e760",
+  "source": "6d46658f632264ff22289935d3c67457b75d68d3",
+  "source_paths": {
+    "solana/tests/native-epoch.test.ts": {
+      "bytes": 3112,
+      "sha256": "466b9c49fcb395d6f220d790aac7ab62b5aee091abeed2071edd373e9a7dfd61"
+    },
+    "solana/tests/transactions.test.ts": {
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    }
+  },
+  "unchanged": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 16308,
+      "sha256": "d6b310188d98aed0caadc60c6433c832b00ca5a05d04884fc2efb32f76541d0c"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2335,
+      "sha256": "58c2069596fa859dca346e8365fec71d4891e61ca168361a2d654a4a3d21e899"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 25988,
+      "sha256": "3b1ccc2a74b677be0464aa6a9920b71b00e7bd7b96a1e28e902c8bd9b7d2e7af"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    }
+  },
+  "original_finding_reports": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-source-20261019/standards/source-review.md": {
+      "bytes": 2695,
+      "sha256": "685957fe6f19ecabe5d952bbf6ded242b698d7b1a87d5ab2c54524cd81de33a1"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-signer-source-20261019/standards/source-review.json": {
+      "bytes": 12398,
+      "sha256": "355fb956385eece03ee8c427d667e2db9254abe4f5e5055435f9893368c7dbd7"
+    }
+  },
+  "artifacts": {
+    "evidence/agent/native-epoch-signer-test-correction/handoff.md": {
+      "bytes": 1000,
+      "sha256": "c100c1d4b0731aecc519994795932a4bf1408ab101a388b0899f330f102f07bc"
+    }
+  },
+  "compilation_tests_runtime": "UNRUN",
+  "affected_source_votes": "REQUIRED"
+}
