@@ -296,6 +296,48 @@ class CostJournalUnitTests(unittest.TestCase):
                     self.fail('must refuse an existing journal')
             self.assertEqual(path.read_bytes(), original)
 
+    def test_record_order_is_fsynced_before_transport_and_all_action_categories_are_retained(self):
+        chain, _, _ = self.chain()
+        original_rpc = chain.rpc
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            def ordered_rpc(method, args):
+                expected = {'eth_sendTransaction': 'intent', 'eth_getTransactionReceipt': 'submitted',
+                            'eth_getTransactionByHash': 'mined'}
+                self.assertEqual(self.rows(path)[-1]['kind'], expected[method])
+                return original_rpc(method, args)
+            chain.rpc = ordered_rpc
+            with patch('coremine.local_demo.os.fsync', wraps=os.fsync) as synced:
+                with self.journal(path) as journal:
+                    chain.transaction_observer = journal.observe
+                    for action in ('deploy', 'advance', 'commit', 'prove', 'collect'):
+                        journal.context(action, cycle=0, epoch=1)
+                        chain.send({'data': '0x1234'})
+                self.assertEqual(synced.call_count, 23)  # directory+header+5*(intent/hash/receipt/details)+complete
+            mined = [row for row in self.rows(path) if row['kind'] == 'mined']
+            self.assertEqual([row['action'] for row in mined], ['deploy', 'advance', 'commit', 'prove', 'collect'])
+            self.assertEqual([row['category'] for row in mined], ['setup'] + ['execution'] * 4)
+
+    def test_default_demo_dispatch_has_no_journal_or_new_output_contract(self):
+        from coremine import local_demo
+        expected = {'original-result': True}
+        with patch.object(local_demo, '_run', return_value=expected) as original, \
+             patch.object(local_demo, 'CostJournal', side_effect=AssertionError('journal must be opt-in')):
+            self.assertIs(local_demo.run('synthetic-config.json'), expected)
+            original.assert_called_once_with('synthetic-config.json')
+
+    def test_abort_record_failure_retains_original_exception(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'cost.jsonl'
+            with self.assertRaisesRegex(ValueError, 'original failure') as original:
+                with self.journal(path) as journal:
+                    broken = patch.object(journal, 'record', side_effect=OSError('synthetic disk full'))
+                    broken.start()
+                    self.addCleanup(broken.stop)
+                    raise ValueError('original failure')
+            self.assertEqual(str(original.exception), 'original failure')
+            self.assertIn('synthetic disk full', str(original.exception.__notes__))
+
 
 class ManyItemsReceiptTests(unittest.TestCase):
     """Committed logs from an owned node, separate from Foundry's reverted-frame debug logs.

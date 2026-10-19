@@ -82,11 +82,21 @@ def build_miner(directory):
     return Path(directory) / 'perp-miner'
 
 
+class LocalTransactionError(RuntimeError):
+    """Original local refusal/timeout semantics, retaining the actual returned evidence."""
+    def __init__(self, message, transaction_hash, receipt=None):
+        super().__init__(message)
+        self.transaction_hash = transaction_hash
+        self.receipt = receipt
+
+
 class LocalChain:
     """One disposable Anvil that produces a block every second, by this machine's clock or `seconds_ahead` of it.
     `hardfork` names the rules it prices by; without it the node uses its own default, the newest it knows."""
 
-    def __init__(self, *, seconds_ahead=0, anvil=ANVIL, hardfork=None, chain_id=LOCAL_CHAIN_ID):
+    def __init__(self, *, seconds_ahead=0, anvil=ANVIL, hardfork=None, chain_id=LOCAL_CHAIN_ID,
+                 transaction_observer=None):
+        self.transaction_observer = transaction_observer
         port = free_port()
         self.url = f'http://127.0.0.1:{port}'
         self.rpc = http_rpc(self.url)
@@ -169,15 +179,34 @@ class LocalChain:
 
     def send(self, transaction):
         """Send from the first unlocked test account and wait for the receipt."""
+        observer = getattr(self, 'transaction_observer', None)
+        if observer is not None:
+            observer(self, 'intent', {'request': dict(transaction, **{'from': self.accounts[0]})})
         sent = self.rpc('eth_sendTransaction', [dict(transaction, **{'from': self.accounts[0]})])
+        if observer is not None:
+            try:
+                observer(self, 'submitted', {'transaction_hash': sent})
+            except Exception as problem:
+                problem.transaction_hash = sent
+                raise
         for _ in range(400):
             receipt = self.rpc('eth_getTransactionReceipt', [sent])
             if receipt is not None:
+                failure = LocalTransactionError(f'Local transaction was refused: {transaction}', sent, receipt)
+                if observer is not None:
+                    try:
+                        observer(self, 'mined', {'transaction_hash': sent, 'receipt': receipt})
+                    except Exception as problem:
+                        problem.transaction_hash, problem.receipt = sent, receipt
+                        if receipt['status'] == '0x1':
+                            raise
+                        failure.observation_error = problem
+                        failure.add_note(f'Local transaction observation also failed: {problem}')
                 if receipt['status'] != '0x1':
-                    raise RuntimeError(f'Local transaction was refused: {transaction}')
+                    raise failure
                 return receipt
             time.sleep(.02)
-        raise RuntimeError('Local transaction was not included')
+        raise LocalTransactionError('Local transaction was not included', sent)
 
     def fund(self, address, wei=10 ** 18):
         self.rpc('anvil_setBalance', [address, hex(wei)])
