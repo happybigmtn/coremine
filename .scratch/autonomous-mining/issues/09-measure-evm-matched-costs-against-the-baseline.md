@@ -8,6 +8,6 @@
 
 **Size:** S–M
 
-- [ ] The fixture runs on main and its byte-equality checks pass after re-pinning
-- [ ] A dated cost report states gas per epoch for both and the break-even
+- [x] The fixture runs on main and its byte-equality checks pass after re-pinning
+- [x] A dated cost report states gas per epoch for both and the break-even
 - [ ] The two source branches are deleted after integration
