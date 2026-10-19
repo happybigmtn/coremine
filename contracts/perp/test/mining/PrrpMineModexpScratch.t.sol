@@ -85,7 +85,9 @@ contract PrrpMineModexpScratchTest {
         for (uint256 i; i < widths.length; ++i) {
             bytes memory base = _operand(widths[i]);
             for (uint256 j; j < 2; ++j) {
-                bytes memory exponent = j == 0 ? hex"02" : abi.encodePacked((uint256(1) << 255) | 65537);
+                bytes memory exponent;
+                if (j == 0) exponent = hex"02";
+                else exponent = abi.encodePacked((uint256(1) << 255) | 65537);
                 bytes memory expected = probe.allocatedReference(base, exponent, modulus);
                 (bytes memory result, uint256 allocated) = probe.scratchProbe(base, exponent, modulus);
                 require(result.length == 256 && keccak256(result) == keccak256(expected), "same full-width precompile answer");
