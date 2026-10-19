@@ -186,6 +186,70 @@ all four journal families, refusal without journal mutation, and the actual chil
 process command's single JSON line and exit codes. Typechecking and those four
 tests need separately eligible validation after independent source review.
 
+## Proposed per-transaction mining budget
+
+The source candidate adds optional `NativeClientOptions.miningBudget` with native
+u64 lamport fields `maximumFeeLamports`, `maximumRentLamports` and
+`reserveLamports`. The fee cap must be positive; the priority cap is separately
+checked as u64 micro-lamports. This prerequisite and its six proposed
+`budgeted_native_` owned-local controls are **SOURCE ONLY / UNRUN**. It is not the
+cold bootstrap-to-mining assembly or the complete owner42 entrypoint.
+
+The policy is copied/frozen before admission reads and enters the immutable
+journey binding. A budgeted journey cannot adopt an unbudgeted checkpoint or
+change policy while retaining its pending wire. Existing callers that omit this
+option keep their original binding and behavior. Budgeted signers must support
+immutable partial signing and expose no modifying interface; the existing helper
+checks exact final message bytes, actual fee quote and payer balance before
+signing/journaling/sending and before rebroadcasting retained wire.
+The allocation model assumes the current Mine/Gate/Token/ATA executables and
+layouts; it does not supply the final entrypoint's executable-code admission.
+
+For fixed native instructions, the client sums actual finalized rent quotes for
+the possible account allocations from generated account sizes. The estimate
+includes a native epoch only for an actual Advance fallback; that fallback gets
+a new budget instead of reusing the check-only reservation. Commitment, proof,
+root/path, claim/tip and associated token allocations are covered. Collection
+supports the current base-layout Gate mint under both Token programs; other mint
+layouts/owners refuse instead of assuming their account sizes. The extensions
+associated account includes its required ImmutableOwner header. Already existing
+accounts or simultaneous refunds are not credited, so this is a conservative
+potential deposit, **not rent charged or consumed fees**. Quotes, cap overflow,
+missing mint metadata and insufficient payer funds refuse without a new signed
+submission. No fixed fee or invented rent default is used.
+
+A `miningReservationV1` descriptor is saved in the same checkpoint update as the
+pending signed transaction. It retains action and Advance context for restart;
+resends re-query that allocation footprint and use the unchanged finalized
+journal/read-fence helper. Missing/mismatched context stops with pending bytes
+retained. Rent unavailability can therefore block reconciliation until that
+observation is available; it never retires a wire or declares it expired. The
+descriptor is private local journal state, not independent chain attestation.
+
+Before each C computation, a balance preflight reserves the caller's fee cap plus
+potential next-step account/epoch rent and reserve. The actual commitment/proof
+bytes do not yet exist, so this cap buffer is not presented as an exact-message
+fee quote. Each later submission is independently quoted. This policy does not
+guarantee all future proof fees, impose a cumulative lifecycle spending cap,
+qualify immutable windows, or extend them.
+
+Budgeted PDA-controller mode explicitly refuses before work: its user-supplied
+controller instruction may debit payer beyond these fixed allocations. Existing
+unbudgeted authentic PDA mode remains supported; budgeted PDA and its future
+transaction-debit bound remain required and open, with no trusted controller or
+signer substitute. The full native/shared-supply and user-paid cost goals remain.
+
+Proposed controls reuse unchanged programs/IDL/proof/miner, both Token programs,
+real bank quotes and existing independent/atomic/root-paid recovery journeys.
+They add pre-work rent/funds/signer/PDA refusal, immutable policy reuse and
+pending-context refusal controls, plus an actual collection-message fee-cap
+refusal before transaction signing. That fee control uses an already admitted
+claim and does not claim that an unknown future proof fee was quoted before work.
+Original balance/rent/supply/count/duplicate/rollback and lost-response assertions
+remain. Future configured TypeScript and the six `budgeted_native_` tests require
+separate eligible validation and independent affected reviews; none ran during
+source authoring. No lifecycle saving or worker-readiness result is established.
+
 ## Window and confirmation qualification
 
 The work window ends at `commitDeadline`: a commitment must be included before

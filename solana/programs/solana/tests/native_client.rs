@@ -246,6 +246,31 @@ fn finite_epoch_replacement_deadline_classic() {
 fn finite_epoch_replacement_deadline_extensions() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-deadline");
 }
+// SOURCE ONLY / UNRUN: optional mining budget on full existing work/recovery.
+#[test]
+fn budgeted_native_direct_classic_recovery() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "budget");
+}
+#[test]
+fn budgeted_native_direct_extensions_recovery() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "budget");
+}
+#[test]
+fn budgeted_native_atomic_classic_recovery() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "budget-atomic");
+}
+#[test]
+fn budgeted_native_atomic_extensions_recovery() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "budget-atomic");
+}
+#[test]
+fn budgeted_native_root_paid_classic_recovery() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), true, true, false, Some("root"), "budget");
+}
+#[test]
+fn budgeted_native_root_paid_extensions_recovery() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), true, true, false, Some("root"), "budget");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -320,7 +345,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     } else if bootstrap {
         &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
           "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
-    } else if cleanup != "independent" {
+    } else if cleanup != "independent" && cleanup != "budget" {
         &["setup-commit", "upload", "uncertain-submit", "verify-resume", "collect-only",
           "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart", "expired-new-worker"]
     } else if aggregate.is_some() {
@@ -762,11 +787,11 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }
     assert_eq!(
         lost,
-        if cleanup != "independent" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
+        if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
     let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
-    let cleanup_saving = if cleanup == "atomic" {2} else {0};
+    let cleanup_saving = if cleanup == "atomic" || cleanup == "budget-atomic" {2} else {0};
     assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving,"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }

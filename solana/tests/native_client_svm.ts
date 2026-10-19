@@ -2,7 +2,7 @@
 // transports Kit JSON-RPC payloads to actual transaction execution, without a server.
 import assert from "node:assert/strict";
 import { createInterface } from "node:readline";
-import { readFile, writeFile, lstat } from "node:fs/promises";
+import { readFile, writeFile, lstat, mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
   address,
@@ -47,6 +47,7 @@ import {
 const pending = new Map<string, (value: unknown) => void>();
 let staleReadFence: bigint | undefined;
 let epochHistoryFault: string | undefined;
+let miningBudgetUnavailableMethod: string | undefined;
 let broadcasts = 0;
 let refusedCleanupSimulation: unknown;
 let cleanupFallbackConsumed = false;
@@ -88,6 +89,8 @@ const transport: RpcTransport = async <TResponse>({
   payload,
 }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
   const p = payload as { method: string; params: Array<unknown>; id: string };
+  if (p.method === miningBudgetUnavailableMethod)
+    throw new Error("Controlled mining budget observation unavailable");
   if (p.method === "sendTransaction") broadcasts += 1;
   if (p.method === "sendTransaction" && phase === "uncertain-cleanup") {
     const journal=JSON.parse(await readFile(join(directory,"journey",checkpointFilename),"utf8"));
@@ -163,9 +166,11 @@ const tokenProgram = address(process.argv[4]);
 const aggregateMode=process.argv[6]??"direct";
 const aggregate=aggregateMode!=="direct";
 const cleanupMode = process.argv[7] ?? "independent";
+const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-atomic";
+const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
 const epochNumber = epochReplacement && ["uncertain-epoch-seed","epoch-finalized-read","epoch-idempotent"].includes(phase) ? 2n : 1n;
-const atomicCleanup = cleanupMode !== "independent";
+const atomicCleanup = cleanupMode !== "independent" && cleanupMode !== "budget";
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
 const pdaMode=process.argv[5]==="pda";
@@ -529,9 +534,63 @@ const clientOptions={
   rpc,boundaryRpcs:[{identity:"synthetic-local-observation-a",rpc},{identity:"synthetic-local-observation-b",rpc:otherRpc}] as const,
   signer,currency:addresses.currency,epoch:addresses.epoch,recipient,directory:journeyDirectory,
   minerExecutable:resolve("../perp_miner/build/perp-miner"),maximumPriorityMicroLamports:0n,recoverRent:true,
+  ...(miningBudgetMode ? {miningBudget} : {}),
   ...(atomicCleanup ? {cleanupMode:"atomic-direct-v1" as const} : {}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 };
+// SOURCE ONLY / UNRUN: actual bank quotes, no forged Mine/Token state.
+if (miningBudgetMode && phase === "setup-commit") {
+  for (const [label, policy, pattern] of [
+    ["rent", { ...miningBudget, maximumRentLamports: 0n }, /rent exceeds mining budget/],
+    ["funds", { ...miningBudget, reserveLamports: 10_000_000_000n }, /cannot cover mining fee\/rent\/reserve/],
+  ] as const) {
+    let signatures = 0;
+    const counted = { ...signer, signTransactions: async (...args: Parameters<typeof signer.signTransactions>) => {
+      signatures += 1; return signer.signTransactions(...args);
+    } };
+    const badDirectory = join(directory, `mining-budget-${label}`), before = broadcasts;
+    const invalid = await NativeMiningClient.open({ ...clientOptions, signer: counted,
+      directory: badDirectory, miningBudget: policy });
+    await assert.rejects(invalid.tick(), pattern);
+    assert.equal(signatures, 0); assert.equal(broadcasts, before);
+    await assert.rejects(lstat(join(badDirectory, "values")), { code: "ENOENT" });
+    await assert.rejects(lstat(join(badDirectory, checkpointFilename)), { code: "ENOENT" });
+    console.error(JSON.stringify({mining_budget_prework_refusal:{label,tokenProgram,signatures,broadcasts:broadcasts-before,valuesAbsent:true}}));
+  }
+  for (const method of ["getMinimumBalanceForRentExemption", "getBalance"]) {
+    let signatures = 0;
+    const counted = { ...signer, signTransactions: async (...args: Parameters<typeof signer.signTransactions>) => {
+      signatures += 1; return signer.signTransactions(...args);
+    } };
+    const badDirectory = join(directory, `mining-budget-unavailable-${method}`), before = broadcasts;
+    const invalid = await NativeMiningClient.open({ ...clientOptions, signer: counted, directory: badDirectory });
+    miningBudgetUnavailableMethod = method;
+    try { await assert.rejects(invalid.tick(), /budget observation unavailable/); }
+    finally { miningBudgetUnavailableMethod = undefined; }
+    assert.equal(signatures, 0); assert.equal(broadcasts, before);
+    await assert.rejects(lstat(join(badDirectory, "values")), { code: "ENOENT" });
+    await assert.rejects(lstat(join(badDirectory, checkpointFilename)), { code: "ENOENT" });
+  }
+  let signAttempts = 0;
+  const modifying = { ...signer, modifyAndSignTransactions: async () => {
+    signAttempts += 1; throw new Error("refused modifying signer must not run");
+  } };
+  const refusedDirectory = join(directory, "mining-budget-signer");
+  for (const policy of [
+    { ...miningBudget, maximumFeeLamports: 0n },
+    { ...miningBudget, maximumRentLamports: -1n },
+    { ...miningBudget, reserveLamports: 1n << 64n },
+  ]) await assert.rejects(NativeMiningClient.open({ ...clientOptions, miningBudget: policy,
+    directory: refusedDirectory }), /native u64 rent\/reserve limits/);
+  await assert.rejects(NativeMiningClient.open({ ...clientOptions, signer: modifying,
+    directory: refusedDirectory }), /immutable partial signer/);
+  const callback = () => { throw new Error("unbounded controller must not run"); };
+  await assert.rejects(NativeMiningClient.open({ ...clientOptions, directory: refusedDirectory,
+    paidTip: { amount: 1n, payee: null, pdaAuthorization: { controller: PROGRAM,
+      admissionInstruction: callback } } }), /PDA controller debit is unbounded/);
+  assert.equal(signAttempts, 0);
+  await assert.rejects(lstat(refusedDirectory), { code: "ENOENT" });
+}
 if(detached && phase==="setup-commit") {
   const digest=nativeTipAuthorizationHashV1(tipDomain,2n,payee);
   const wrongDomains=[{...tipDomain,genesis:new Uint8Array(32)}, {...tipDomain,miningProgram:address("11111111111111111111111111111111")},
@@ -650,11 +709,45 @@ const client = await NativeMiningClient.open({
   directory: journeyDirectory,
   minerExecutable: resolve("../perp_miner/build/perp-miner"),
   maximumPriorityMicroLamports: 0n,
+  ...(miningBudgetMode ? {miningBudget} : {}),
   recoverRent: true,
   ...(atomicCleanup ? {cleanupMode:"atomic-direct-v1" as const} : {}),
   ...(aggregate?{aggregate:aggregatePlan}:{}),
   ...(paid?{paidTip:{amount:2n,payee,...(detachedConsent?{detachedConsent}:{}),...(pdaAuthorization?{pdaAuthorization}:{})}}:{}),
 });
+if (miningBudgetMode) {
+  const oldCap = miningBudget.maximumFeeLamports;
+  miningBudget.maximumFeeLamports = 1n;
+  assert.equal(client.options.miningBudget?.maximumFeeLamports, oldCap, "caller mutation cannot rewrite budget approval");
+  miningBudget.maximumFeeLamports = oldCap;
+  if (phase === "verify-resume") {
+    const original: Record<string, unknown> = JSON.parse(await readFile(join(journeyDirectory, checkpointFilename), "utf8"));
+    assert.ok(original.pending, "real uncertain-submit wire must exist");
+    assert.ok(original.miningReservationV1, "reservation is journaled with the real wire");
+    const before = broadcasts;
+    for (const label of ["missing", "wrong-action"]) {
+      let signatures = 0;
+      const counted = { ...signer, signTransactions: async (...args: Parameters<typeof signer.signTransactions>) => {
+        signatures += 1; return signer.signTransactions(...args);
+      } };
+      const badDirectory = join(directory, `mining-budget-context-${label}`);
+      await mkdir(badDirectory, { mode: 0o700 });
+      const bad = { ...original };
+      if (label === "missing") delete bad.miningReservationV1;
+      else bad.miningReservationV1 = { version: 1, action: "commit", advance: false };
+      await writeFile(join(badDirectory, checkpointFilename), JSON.stringify(bad), { mode: 0o600 });
+      const invalid = await NativeMiningClient.open({ ...client.options, signer: counted, directory: badDirectory });
+      await assert.rejects(invalid.tick(), /budget reservation differs/);
+      const after: Record<string, unknown> = JSON.parse(await readFile(join(badDirectory, checkpointFilename), "utf8"));
+      assert.deepEqual(after.pending, original.pending);
+      assert.equal(signatures, 0);
+      await assert.rejects(lstat(join(badDirectory, "values")), { code: "ENOENT" });
+    }
+    assert.equal(broadcasts, before);
+    await assert.rejects(NativeMiningClient.open({ ...client.options,
+      miningBudget: { ...miningBudget, maximumFeeLamports: oldCap - 1n } }), /binding differs/);
+  }
+}
 if (aggregate && phase === "setup-commit") {
   const exposedPlan = client.options.aggregate;
   assert.ok(exposedPlan);
@@ -786,6 +879,20 @@ if (phase === "verify-resume") {
 if (phase === "collect" || phase === "uncertain-collect" || phase === "collect-only") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
   await request("testWarp", [epoch.proofDeadline+(pdaMode?1n:0n)]);
+}
+if (miningBudgetMode && phase === (atomicCleanup ? "collect-only" : (paid || aggregate) ? "uncertain-collect" : "collect")) {
+  let signatures = 0;
+  const counted = { ...signer, signTransactions: async (...args: Parameters<typeof signer.signTransactions>) => {
+    signatures += 1; return signer.signTransactions(...args);
+  } };
+  const before = broadcasts, badDirectory = join(directory, "mining-budget-fee");
+  const invalid = await NativeMiningClient.open({ ...client.options, signer: counted,
+    directory: badDirectory, miningBudget: { ...miningBudget, maximumFeeLamports: 1n }, recoverRent: false });
+  // A real admitted claim exists; the exact simulated collection message can be
+  // fee-quoted here without computing another proof or signing a transaction.
+  await assert.rejects(invalid.tick(), /fee exceeds caller cap/);
+  assert.equal(signatures, 0); assert.equal(broadcasts, before);
+  await assert.rejects(lstat(join(badDirectory, "values")), { code: "ENOENT" });
 }
 for (let ticks = 0; ticks < 400; ticks++) {
   final = await client.tick();

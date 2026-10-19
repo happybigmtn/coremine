@@ -45,7 +45,7 @@ import {
   type MiningStatement,
   type FinalizedBoundary,
 } from "./miner.js";
-import { getCreateAssociatedTokenIdempotentInstruction } from "@solana-program/token";
+import { getCreateAssociatedTokenIdempotentInstruction, getMintSize, getTokenSize } from "@solana-program/token";
 import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
 import { buildNativePdaRootTipHandoffV1, type NativePdaRootTipAccountsV1 } from "./pda-root-tip-v1.js";
 import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-tip-v1.js";
@@ -55,6 +55,7 @@ import {
   assertNativeBudgetSigner,
   SimulationRefused,
   type NativeRpc,
+  type NativeSubmissionBudget,
 } from "./transactions.js";
 
 export const PROGRAM = address(idl.address);
@@ -187,12 +188,43 @@ export interface NativeClientOptions {
   directory: string;
   minerExecutable: string;
   maximumPriorityMicroLamports: bigint;
+  /** Optional per-transaction policy; separate immutable journey binding. */
+  miningBudget?: NativeMiningBudgetV1;
   recoverRent?: boolean;
   /** Optional atomic cleanup of one direct zero-tip journey, after final collection.
    * Independent cleanup remains the default and the unsigned-refusal fallback. */
   cleanupMode?: "independent" | "atomic-direct-v1";
   paidTip?: NativePaidTipPlanV1;
   aggregate?: NativeAggregatePlanV1;
+}
+export interface NativeMiningBudgetV1 {
+  maximumFeeLamports: bigint;
+  maximumRentLamports: bigint;
+  reserveLamports: bigint;
+}
+function immutableMiningBudgetOptions(options: NativeClientOptions): NativeClientOptions {
+  const supplied = options.miningBudget;
+  if (supplied === undefined) return options;
+  options = { ...options, miningBudget: supplied };
+  if (typeof supplied !== "object" || supplied === null || Array.isArray(supplied)
+    || Object.keys(supplied).sort().join(" ") !== "maximumFeeLamports maximumRentLamports reserveLamports")
+    throw new Error("Mining budget fields differ");
+  const budget = { maximumFeeLamports: supplied.maximumFeeLamports,
+    maximumRentLamports: supplied.maximumRentLamports, reserveLamports: supplied.reserveLamports };
+  if (Object.values(budget).some((value) => typeof value !== "bigint" || value < 0n || value > (1n << 64n) - 1n)
+    || budget.maximumFeeLamports === 0n)
+    throw new Error("Mining budget must contain a positive fee cap and native u64 rent/reserve limits");
+  if (typeof options.maximumPriorityMicroLamports !== "bigint" || options.maximumPriorityMicroLamports < 0n
+    || options.maximumPriorityMicroLamports > (1n << 64n) - 1n)
+    throw new Error("Budgeted mining priority cap must be native u64 micro-lamports");
+  assertNativeBudgetSigner(options.signer);
+  if (options.paidTip?.pdaAuthorization)
+    throw new Error("Budgeted PDA controller debit is unbounded; no pre-work admission");
+  return Object.freeze({ ...options, miningBudget: Object.freeze({
+    maximumFeeLamports: budget.maximumFeeLamports,
+    maximumRentLamports: budget.maximumRentLamports,
+    reserveLamports: budget.reserveLamports,
+  }) });
 }
 export interface NativeEpochStepOptionsV1 {
   rpc: NativeRpc;
@@ -377,9 +409,11 @@ export class NativeMiningClient {
   readonly #aggregatePlan?: NativeAggregatePlanV1;
   private precomputeConsent?: Uint8Array;
   private preworkReceipt?:Address;
+  readonly #miningBudget?: Readonly<NativeMiningBudgetV1>;
   private constructor(readonly options: NativeClientOptions) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
     this.cleanupMode = options.cleanupMode;
+    this.#miningBudget = options.miningBudget;
     this.#aggregatePlan = options.aggregate ? copyNativeAggregatePlanV1(options.aggregate) : undefined;
     this.paidTip=options.paidTip?Object.freeze({...options.paidTip,
       ...(options.paidTip.pdaAuthorization?{pdaAuthorization:Object.freeze({...options.paidTip.pdaAuthorization})}:{}),
@@ -410,6 +444,7 @@ export class NativeMiningClient {
     }) : new CheckpointStore(options.directory);
   }
   static async open(options: NativeClientOptions): Promise<NativeMiningClient> {
+    options = immutableMiningBudgetOptions(options);
     if (options.cleanupMode !== undefined && options.cleanupMode !== "independent"
       && options.cleanupMode !== "atomic-direct-v1")
       throw new Error("Unknown native cleanup mode");
@@ -503,6 +538,7 @@ export class NativeMiningClient {
             epoch: options.epoch,
             recipient: options.recipient,
             payer: options.signer.address,
+            ...(client.#miningBudget ? { miningBudgetV1: client.#miningBudget } : {}),
             ...(client.#aggregatePlan?{aggregate:nativeAggregateBindingV1(client.#aggregatePlan)}:{}),
             genesis,
             ...(client.preworkReceipt?{pdaReceipt:client.preworkReceipt}:{}),
@@ -584,7 +620,7 @@ export class NativeMiningClient {
       currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient};
     const bundle=rootAccounts?buildNativePdaRootTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,rootAccounts,controller,check,latest)
       :buildNativePdaTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest);
-    const tx=new DurableTransactions(this.options.rpc,this.options.signer,this.store,this.state(),this.options.maximumPriorityMicroLamports);
+    const tx=await this.miningTransactions("admit");
     try { return await tx.submitInstructions("admit",bundle)==="finalized"?"submitted":"pending"; }
     catch(error) {
       if(!(error instanceof SimulationRefused) || !error.instructionCustomError(2,6017))throw error instanceof Error?error:new Error(String(error));
@@ -648,18 +684,104 @@ export class NativeMiningClient {
       ...(this.paidTip?{paidTip:{...this.paidTip,budget:config.epochBudget}}:{}),
     };
   }
+  /** Potential fixed-program allocations, not a claim of rent actually charged.
+   * Existing accounts/refunds are deliberately not credited before execution. */
+  private async miningRent(action: string, advance: boolean): Promise<bigint> {
+    const sizes: Array<number> = [];
+    if (advance) sizes.push(this.program.account.nativeEpoch.size);
+    if (action === "commit") sizes.push(this.#aggregatePlan
+      ? this.program.account.nativeRoot.size : this.program.account.nativeCommitment.size);
+    else if (action === "begin") sizes.push(this.program.account.nativeVerification.size);
+    else if (action === "root-path-begin") sizes.push(this.program.account.nativeRootPath.size);
+    else if (action === "admit") {
+      sizes.push(this.program.account.nativeClaim.size);
+      if (this.paidTip) sizes.push(this.program.account.nativeTip.size);
+    } else if (action === "collect") {
+      const config = await this.currency(), floor = BigInt(this.state().minimumContextSlot ?? "0");
+      const mint = await this.options.rpc.getAccountInfo(config.mint,
+        { encoding: "base64", commitment: "finalized", minContextSlot: floor }).send();
+      if (mint.context.slot < floor || !mint.value || mint.value.executable
+        || mint.value.space !== BigInt(getMintSize()) || mint.value.data[1] !== "base64"
+        || getBase64Encoder().encode(mint.value.data[0]).length !== getMintSize())
+        throw new Error("Budgeted collection requires a finalized fixed-layout Gate mint");
+      const classic = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+      const extensions = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+      if (mint.value.owner !== classic && mint.value.owner !== extensions)
+        throw new Error("Budgeted collection token program is unsupported");
+      // Pinned ATA8 requests ImmutableOwner. For a base-layout extensions mint:
+      // base token bytes + AccountType byte + u16 type/u16 length + empty payload.
+      const size = getTokenSize() + (mint.value.owner === extensions ? 1 + 2 + 2 : 0);
+      sizes.push(size);
+      if (this.paidTip && (this.paidTip.payee ?? this.options.signer.address) !== this.options.recipient)
+        sizes.push(size);
+      this.state().minimumContextSlot = mint.context.slot.toString();
+    } else if (!/^(upload|advance|root-path):(0|[1-9][0-9]*)$/.test(action)
+      && !["close-direct-v1", "close-progress", "close-claim", "close-commitment", "close-tip",
+        "close-root", "close-root-path"].includes(action))
+      throw new Error("Mining allocation budget is unavailable for this action");
+    let total = 0n;
+    for (const size of sizes) {
+      if (!Number.isSafeInteger(size) || size <= 0) throw new Error("Native allocation size is unavailable");
+      const rent = await this.options.rpc.getMinimumBalanceForRentExemption(BigInt(size),
+        { commitment: "finalized" }).send();
+      if (typeof rent !== "bigint" || rent < 0n || rent > (1n << 64n) - 1n)
+        throw new Error("Native allocation rent quote is unavailable");
+      total += rent;
+      if (total > (1n << 64n) - 1n) throw new Error("Native allocation rent exceeds u64");
+    }
+    if (this.#miningBudget && total > this.#miningBudget.maximumRentLamports)
+      throw new Error("Native allocation rent exceeds mining budget");
+    return total;
+  }
+  private async miningTransactions(action: string, advance = false): Promise<DurableTransactions> {
+    let budget: NativeSubmissionBudget | undefined;
+    if (this.#miningBudget) {
+      if (this.paidTip?.pdaAuthorization) throw new Error("Budgeted PDA controller debit is unbounded");
+      const state = this.state();
+      if (state.pending) {
+        const saved: unknown = Reflect.get(state, "miningReservationV1");
+        if (typeof saved !== "object" || saved === null || Array.isArray(saved)
+          || Object.keys(saved).sort().join(" ") !== "action advance version"
+          || !("version" in saved) || saved.version !== 1
+          || !("action" in saved) || saved.action !== state.pending.action || saved.action !== action
+          || !("advance" in saved) || typeof saved.advance !== "boolean")
+          throw new Error("Pending native mining budget reservation differs");
+        advance = saved.advance;
+      }
+      const rent = await this.miningRent(action, advance);
+      budget = { maximumFeeLamports: this.#miningBudget.maximumFeeLamports,
+        additionalDebitLamports: rent, reserveLamports: this.#miningBudget.reserveLamports };
+      // The unchanged helper saves this descriptor atomically WITH its pending
+      // signed wire. Unsigned refusal never makes it a durable new submission.
+      if (!state.pending) Reflect.set(state, "miningReservationV1", { version: 1, action, advance });
+    }
+    return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
+      this.state(), this.options.maximumPriorityMicroLamports, budget);
+  }
+  private async admitWorkBudget(action: "commit" | "begin"): Promise<void> {
+    const budget = this.#miningBudget;
+    if (!budget) return;
+    if (this.paidTip?.pdaAuthorization) throw new Error("Budgeted PDA controller debit is unbounded; no work");
+    // The commitment/proof bytes do not exist before C work. Reserve the caller's
+    // maximum permitted fee, not an invented exact-message quote, for this step.
+    const rent = await this.miningRent(action, true);
+    const needed = budget.maximumFeeLamports + rent + budget.reserveLamports;
+    if (needed > (1n << 64n) - 1n) throw new Error("Mining fee/rent/reserve exceeds u64");
+    const floor = BigInt(this.state().minimumContextSlot ?? "0");
+    const balance = await this.options.rpc.getBalance(this.options.signer.address,
+      { commitment: "finalized", minContextSlot: floor }).send();
+    if (balance.context.slot < floor || typeof balance.value !== "bigint"
+      || balance.value > (1n << 64n) - 1n || balance.value < needed)
+      throw new Error("Payer cannot cover mining fee/rent/reserve before work");
+    this.state().minimumContextSlot = balance.context.slot.toString();
+    await this.store.save(this.state());
+  }
   private async submit(
     action: string,
     instruction: Instruction,
     beforePrefix: readonly Instruction[] = [],
   ): Promise<ClientState> {
-    const tx = new DurableTransactions(
-      this.options.rpc,
-      this.options.signer,
-      this.store,
-      this.state(),
-      this.options.maximumPriorityMicroLamports,
-    );
+    const tx = await this.miningTransactions(action);
     const config = await this.currency();
     const latest =
       config.latestEpoch === 0n
@@ -724,7 +846,8 @@ export class NativeMiningClient {
           systemProgram: SYSTEM,
         },
       });
-      result = await tx.submitInstructions(action, [...beforePrefix,advance,instruction]);
+      const fallback = this.#miningBudget ? await this.miningTransactions(action, true) : tx;
+      result = await fallback.submitInstructions(action, [...beforePrefix,advance,instruction]);
     }
     return result === "finalized" ? "submitted" : "pending";
   }
@@ -788,8 +911,7 @@ export class NativeMiningClient {
     const closeCommitment = this.program.instruction.closeNativeCommitment({ accounts: {
       currency: this.options.currency, commitment, refund: registered.rentRecipient, instructions: INSTRUCTIONS,
     } });
-    const transactions = new DurableTransactions(this.options.rpc, this.options.signer, this.store, state,
-      this.options.maximumPriorityMicroLamports);
+    const transactions = await this.miningTransactions("close-direct-v1");
     try {
       // Each original top-level handler retains its own adjacent same-currency check.
       const result = await transactions.submitInstructions("close-direct-v1", [
@@ -873,13 +995,7 @@ export class NativeMiningClient {
       throw new Error(`Retained transaction failure: ${state.failure}`);
     if (state.paused === true) return "paused";
     if (state.pending) {
-      const tx = new DurableTransactions(
-        this.options.rpc,
-        this.options.signer,
-        this.store,
-        state,
-        this.options.maximumPriorityMicroLamports,
-      );
+      const tx = await this.miningTransactions(state.pending.action);
       const epoch = await this.epoch();
       const clock = await fetchSysvarClock(
         this.options.rpc,
@@ -1121,6 +1237,7 @@ export class NativeMiningClient {
     );
     if (!state.commitment) {
       if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
+      await this.admitWorkBudget("commit");
       const computed = await miner.run(this.statement(config, epoch));
       state.commitment = textField(computed.get("result"), "commitment");
       await this.store.save(state);
@@ -1179,6 +1296,7 @@ export class NativeMiningClient {
     if (!state.proofData) {
       const boundary = await this.finalizedBoundaries(epoch);
       if (!boundary) return "waiting-boundary";
+      await this.admitWorkBudget("begin");
       const rows = await miner.run(
         this.statement(config, epoch),
         boundary,
