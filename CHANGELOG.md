@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Retry, rather than retain, a finalized mining transaction whose own
+  check/advance epoch prefix refused with `WrongDomain` or `EpochAdvanceRequired`
+  after the latest epoch moved in flight. Other finalized failures stay terminal.
+
 - Add a finite native root/ordered-leaves worker with a separate plan-bound journal,
   private aggregate bytes, staged membership recovery and atomic collection.
   The corrected local16-client/29-TypeScript gate passes; affected review remains

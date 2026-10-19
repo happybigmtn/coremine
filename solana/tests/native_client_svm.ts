@@ -17,6 +17,7 @@ import {
   getBase64Encoder,
   getBase58Decoder,
   getTransactionDecoder,
+  getCompiledTransactionMessageDecoder,
   getSignatureFromTransaction,
   createTransactionMessage,
   setTransactionMessageFeePayerSigner,
@@ -185,7 +186,7 @@ const miningBudgetMode = cleanupMode === "budget" || cleanupMode === "budget-ato
 const miningBudget = { maximumFeeLamports: 100_000n, maximumRentLamports: 100_000_000n, reserveLamports: 1_000_000n };
 const epochReplacement = cleanupMode === "epoch-early-expiry" || cleanupMode === "epoch-deadline";
 const epochNumber = epochReplacement && ["uncertain-epoch-seed","epoch-finalized-read","epoch-idempotent"].includes(phase) ? 2n : 1n;
-const atomicCleanup = cleanupMode !== "independent" && cleanupMode !== "budget";
+const atomicCleanup = cleanupMode !== "independent" && cleanupMode !== "budget" && cleanupMode !== "epoch-boundary";
 const paid = process.argv[5] !== "direct";
 const detached = process.argv[5] === "detached";
 const pdaMode=process.argv[5]==="pda";
@@ -1105,6 +1106,57 @@ if(coldMode && phase === "selection-controls") {
   assert.equal(broadcasts,before,"finalized old pending retires without another send or new-epoch work");
   assert.deepEqual(JSON.parse(await readFile(selectionFile,"utf8")).selected,selection.selected);
   await request("testResult",[{phase,result:{keptOldEpoch:true,pendingReconciled:true}}]);
+  input.close();process.stdin.unref();process.exit(0);
+}
+if(phase === "boundary-retry") {
+  // Signed bytes may land up to one blockhash lifetime after their simulation.
+  // A finalized check/advance prefix refusal then changed nothing but the fee.
+  const journal=async()=>JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8")) as
+    {pending?:{action:string;wireBase64:string};failure?:string;completedActions:Array<string>;minimumContextSlot?:string};
+  const epochAddress=(number:bigint)=>pda("native-epoch",new Uint8Array(bytes(addresses.currency)),
+    new Uint8Array(getU64Encoder().encode(number)));
+  const latestEpoch=async()=>(await program.account.nativeCurrency.fetch(addresses.currency)).data.latestEpoch;
+  const own=(await program.account.nativeEpoch.fetch(addresses.epoch)).data;
+  assert.equal(await latestEpoch(),2n,"the upload boundary already advanced to the second epoch");
+  const second=(await program.account.nativeEpoch.fetch(await epochAddress(2n))).data;
+  assert.ok(second.commitDeadline<own.proofDeadline,"the journey's proof window spans the next boundary");
+  const completed=(await journal()).completedActions;
+  const landRetried=async(code:number,prefix:"checkEpochAdvance"|"advanceEpoch")=>{
+    const before=await journal();assert.ok(before.pending,"the signed wire is in flight");
+    const message=getCompiledTransactionMessageDecoder().decode(getTransactionDecoder().decode(
+      getBase64Encoder().encode(before.pending.wireBase64)).messageBytes);
+    assert.ok(message.version===0);
+    assert.deepEqual(Array.from(message.instructions[2].data??[]),
+      program.idl.instructions.find(instruction=>instruction.name===prefix)?.discriminator,`${prefix} prefix is in flight`);
+    assert.deepEqual(await request("testLandHeld"),{InstructionError:[2,{Custom:code}]},
+      "the held wire fails atomically at its epoch prefix");
+    await client.tick();
+    const after=await journal();
+    assert.equal(after.failure,undefined,"a stale epoch prefix is not a terminal journey failure");
+    assert.equal(after.pending,undefined,"the failed signature cannot land again");
+    assert.deepEqual(after.completedActions,completed,"the failed action is not completed");
+    assert.ok(BigInt(after.minimumContextSlot??"0")>=BigInt(before.minimumContextSlot??"0"));
+  };
+  // EpochAdvanceRequired: the latest commit deadline passes while the check is in flight.
+  await request("testHoldNextSend");
+  assert.equal(await client.tick(),"pending");
+  await request("testWarp",[second.commitDeadline]);
+  await landRetried(6017,"checkEpochAdvance");
+  // WrongDomain: a competing caller starts the third epoch before the held advancement.
+  await request("testHoldNextSend");
+  assert.equal(await client.tick(),"pending");
+  await submit(program.instruction.startEpoch(3n,{accounts:{payer:signer.address,currency:addresses.currency,
+    epoch:await epochAddress(3n),previousEpoch:await epochAddress(2n),lastSeededEpoch:addresses.epoch,
+    slotHashes:address("SysvarS1otHashes111111111111111111111111111"),systemProgram:address("11111111111111111111111111111111")}}));
+  assert.equal(await latestEpoch(),3n);
+  await landRetried(6007,"advanceEpoch");
+  // The next tick rereads the competitor's epoch and completes the same action once.
+  for(let ticks=0;ticks<4 && (await journal()).completedActions.length===completed.length;ticks++)await client.tick();
+  const resumed=await journal();
+  assert.equal(resumed.completedActions.length,completed.length+1);
+  assert.equal(resumed.failure,undefined);assert.equal(resumed.pending,undefined);
+  assert.equal(await latestEpoch(),3n,"the retry checks the competitor's epoch without starting another");
+  await request("testResult",[{phase,result:{retried:[6017,6007],action:resumed.completedActions.at(-1)}}]);
   input.close();process.stdin.unref();process.exit(0);
 }
 let final = "";

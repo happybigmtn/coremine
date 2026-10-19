@@ -378,6 +378,12 @@ fn finite_cold_mining_classic_recovery() {
 fn finite_cold_mining_extensions_recovery() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "cold");
 }
+// Signed proof bytes land in a finalized block only after the latest epoch's
+// boundary moved. Their atomic check/advance prefix failure must not end the journey.
+#[test]
+fn epoch_boundary_prefix_failure_retries_classic() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-boundary");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -449,6 +455,8 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }
     let mut statuses: HashMap<String, Value> = HashMap::new();
     let mut lose_next = false;
+    let mut hold_next = false;
+    let mut held: Option<(String, VersionedTransaction)> = None;
     let mut lost = 0;
     let mut committed = 0;
     let mut before_collection: Option<LiteSVM> = None;
@@ -473,6 +481,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     } else if bootstrap {
         &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
           "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
+    } else if cleanup == "epoch-boundary" {
+        &["setup-commit", "upload", "boundary-retry", "uncertain-submit", "verify-resume", "collect",
+          "closed-restart", "expired-new-worker"]
     } else if cleanup != "independent" && cleanup != "budget" {
         &["setup-commit", "upload", "uncertain-submit", "verify-resume", "collect-only",
           "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart", "expired-new-worker"]
@@ -594,6 +605,32 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 "testDropNextSendResponse" => {
                     lose_next = true;
                     json!(true)
+                }
+                "testHoldNextSend" => {
+                    // The next signed wire is acknowledged but stays in flight;
+                    // rebroadcasts of the same signature remain undelivered.
+                    assert!(held.is_none());
+                    hold_next = true;
+                    json!(true)
+                }
+                "testLandHeld" => {
+                    // Deliver the in-flight wire into a finalized block now.
+                    let (signature, transaction) = held.take().unwrap();
+                    let before_payer = svm.get_account(&payer.pubkey()).unwrap().lamports;
+                    match svm.send_transaction(transaction) {
+                        Ok(_) => {
+                            committed += 1;
+                            statuses.insert(signature,json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
+                            Value::Null
+                        }
+                        Err(failure) => {
+                            assert_eq!(before_payer - svm.get_account(&payer.pubkey()).unwrap().lamports, failure.meta.fee,
+                                "a finalized failure charges only its fee");
+                            let err = serde_json::to_value(&failure.err).unwrap();
+                            statuses.insert(signature,json!({"slot":clock.slot,"confirmations":null,"err":err,"status":{"Err":err},"confirmationStatus":"finalized"}));
+                            err
+                        }
+                    }
                 }
                 "testWarp" => {
                     clock.unix_timestamp = params[0].as_i64().unwrap();
@@ -739,7 +776,12 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                 json!({"context":{"slot":clock.slot},"value":{"err":failure.err,"logs":failure.meta.logs,"unitsConsumed":failure.meta.compute_units_consumed}})
                             }
                         }
-                    } else if statuses.contains_key(&signature) {
+                    } else if statuses.contains_key(&signature)
+                        || held.as_ref().is_some_and(|(pending, _)| *pending == signature) {
+                        json!(signature)
+                    } else if hold_next {
+                        hold_next = false;
+                        held = Some((signature.clone(), tx));
                         json!(signature)
                     } else {
                         assert!(tx
@@ -934,11 +976,14 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     }
     assert_eq!(
         lost,
-        if cold {4} else if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
+        if cold {4} else if cleanup == "epoch-boundary" {1} else if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
         "each uncertain submission actually committed before response loss"
     );
     let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
     let cleanup_saving = if cleanup == "atomic" || cleanup == "budget-atomic" || cold {2} else {0};
-    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving,"shared setup and the original full proof remain included; cleanup changes only its send count");
+    assert!(held.is_none(), "every in-flight wire was delivered");
+    // The boundary journey adds exactly one competing caller's epoch start.
+    let competitor = if cleanup == "epoch-boundary" {1} else {0};
+    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving+competitor,"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }

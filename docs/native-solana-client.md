@@ -80,7 +80,15 @@ the same wire. The journal remains pending through provisional confirmation and
 fork rollback; only finalized success completes an action. A replacement is not
 signed until the old lifetime has expired at finalized block height. The caller
 then rereads state before choosing the next checked sequence or action. Finalized
-failures are retained in the checkpoint.
+failures are retained in the checkpoint, with one exception for mining journeys.
+Each mining transaction carries a check/advance prefix built for one latest
+epoch, and its signed bytes may land after a deadline or another caller moved
+that epoch. When the failing top-level instruction is this program's
+`check_epoch_advance` or `advance_epoch` prefix with `WrongDomain` (6007) or
+`EpochAdvanceRequired` (6017), the atomic failure changed nothing but the fee.
+The journal then drops that signature like an expired one, retains the failure
+slot as its read fence, and the next tick rereads state before signing a
+replacement. Checkpoints that already retain such a failure are not rewritten.
 Both finalized-success receipts and finalized expiry observations persist a
 monotonic slot fence with the journal update. Account and Clock reads request
 `minContextSlot` at that durable fence, including after restart, so a lagging RPC
