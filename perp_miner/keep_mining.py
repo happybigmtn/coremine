@@ -303,8 +303,12 @@ class Mining(Run):
                 job.h = step['h']
             elif step['step'] == 'result':
                 job.result, job.ready_at = step, self.clock()
-                if step['squarings_this_run']:
-                    self.seconds_per_squaring = (job.ready_at - job.launched_at) / step['squarings_this_run']
+                # The speed is the computing time the program reports, and only from a run that made at least
+                # half of the squarings. A run resumed near the end of its computation is mostly starting, the
+                # base and the check of the saved values: measured on it, the speed would seem many times slower
+                # than it is, every later epoch would be skipped for want of time and none would measure it again.
+                if 2 * step['squarings_this_run'] >= self.fixed['squarings'] and step['compute_seconds'] > 0:
+                    self.seconds_per_squaring = step['compute_seconds'] / step['squarings_this_run']
             if step['step'] != 'done':
                 say(**step)
             if step['step'] == 'result' and step['squarings_this_run'] == self.fixed['squarings']:
