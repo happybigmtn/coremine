@@ -211,26 +211,40 @@ function runWorker(config: string, action: WorkerAction, logPath: string, runnin
   }));
 }
 
-/** Every transaction the payer signed after `afterSlot`, from the validator's own history. */
-async function payerTransactions(rpc: Rpc, payer: Address, afterSlot: bigint) {
-  const signatures: Array<{ signature: Signature; slot: bigint; err: unknown }> = [];
-  let before: Signature | undefined;
-  for (;;) {
-    const page = await rpc.getSignaturesForAddress(payer, { commitment: "finalized", limit: 1000,
-      ...(before ? { before } : {}) }).send();
-    for (const item of page) if (item.slot > afterSlot) signatures.push(item);
-    if (page.length < 1000 || page.at(-1)!.slot <= afterSlot) break;
-    before = page.at(-1)!.signature;
-  }
-  let feeLamports = 0n, succeeded = 0, failed = 0;
-  for (const { signature } of signatures) {
-    const transaction = await rpc.getTransaction(signature, { commitment: "finalized", encoding: "json",
-      maxSupportedTransactionVersion: 0 }).send();
-    if (!transaction?.meta) throw new Error(`transaction ${signature} has no finalized metadata`);
-    feeLamports += transaction.meta.fee;
-    if (transaction.meta.err === null) succeeded += 1; else failed += 1;
-  }
-  return { feeLamports, succeeded, failed };
+/** Every transaction the payer signed after `afterSlot`, from the validator's own history.
+ * The validator purges its oldest slots (it keeps 800000 shreds, about 20 minutes at 16
+ * ticks per slot), so `collect` runs repeatedly while the worker mines and once after. */
+function payerHistory(rpc: Rpc, payer: Address, afterSlot: bigint) {
+  const seen = new Map<Signature, { feeLamports: bigint; succeeded: boolean }>();
+  let running: Promise<void> | undefined;
+  const read = async () => {
+    const found: Array<Signature> = [];
+    let before: Signature | undefined;
+    for (;;) {
+      const page = await rpc.getSignaturesForAddress(payer, { commitment: "finalized", limit: 1000,
+        ...(before ? { before } : {}) }).send();
+      const fresh = page.filter((item) => item.slot > afterSlot && !seen.has(item.signature));
+      found.push(...fresh.map((item) => item.signature));
+      if (page.length < 1000 || fresh.length < page.length) break;
+      before = page.at(-1)!.signature;
+    }
+    for (const signature of found) {
+      const transaction = await rpc.getTransaction(signature, { commitment: "finalized", encoding: "json",
+        maxSupportedTransactionVersion: 0 }).send();
+      if (!transaction?.meta) throw new Error(`transaction ${signature} has no finalized metadata`);
+      seen.set(signature, { feeLamports: transaction.meta.fee, succeeded: transaction.meta.err === null });
+    }
+  };
+  return {
+    /** Reads the payer's new finalized transactions; concurrent calls share one read. */
+    collect: () => (running ??= read().finally(() => { running = undefined; })),
+    totals: () => {
+      const items = [...seen.values()];
+      return { feeLamports: items.reduce((total, item) => total + item.feeLamports, 0n),
+        succeeded: items.filter((item) => item.succeeded).length,
+        failed: items.filter((item) => !item.succeeded).length };
+    },
+  };
 }
 
 async function smoke(argv: ReadonlyArray<string>) {
@@ -266,9 +280,9 @@ async function smoke(argv: ReadonlyArray<string>) {
     // Short windows and a small T (squarings) sized for a fast local validator. The
     // declared budgets still have to fit the windows, as the preparer requires.
     const prepared = await prepareNativeDeployment({ ...exampleProfile, label: "Local validator smoke test",
-      founder: payer.address, tokenProgram: TOKEN, genesis, workWindow: "60", proofWindow: "600",
+      founder: payer.address, tokenProgram: TOKEN, genesis, workWindow: "60", proofWindow: "900",
       windowBudget: { sequentialWorkSeconds: "5", seedFinalitySeconds: "10", commitInclusionSeconds: "10",
-        boundaryFinalitySeconds: "10", proofGenerationSeconds: "10", finalizedStepSeconds: "5", retrySeconds: "30",
+        boundaryFinalitySeconds: "10", proofGenerationSeconds: "10", finalizedStepSeconds: "8", retrySeconds: "30",
         admissionInclusionSeconds: "10" } });
     await writeFile(join(directory, "deployment-artifact.json"), JSON.stringify(prepared, null, 2), { mode: 0o600 });
     log({ step: "deploy", currency: prepared.currency, genesis });
@@ -295,9 +309,14 @@ async function smoke(argv: ReadonlyArray<string>) {
 
     // Baseline: the payer's finalized balance once the deployment is final.
     const baseline = await rpc.getBalance(payer.address, { commitment: "finalized" }).send();
+    const history = payerHistory(rpc, payer.address, baseline.context.slot);
     log({ step: "worker", epochs: settings.epochs, log: join(directory, "worker.log") });
-    const mined = await runWorker(config, "start", join(directory, "worker.log"), (child) => { workerChild = child; });
-    workerChild = undefined;
+    const collector = setInterval(() => {
+      history.collect().catch((thrown: unknown) => log({ historyRetry: String(thrown).slice(0, 200) }));
+    }, 20_000);
+    let mined;
+    try { mined = await runWorker(config, "start", join(directory, "worker.log"), (child) => { workerChild = child; }); }
+    finally { clearInterval(collector); workerChild = undefined; }
     if (mined.code !== 0 || mined.output.reason !== "epoch_limit_reached")
       return { exitCode: 1, output: { status: "failed", reason: "worker_did_not_finish", worker: mined.output,
         workDirectory: directory } };
@@ -335,16 +354,17 @@ async function smoke(argv: ReadonlyArray<string>) {
       rentHeld += (await rpc.getBalance(epoch, finalized).send()).value;
     }
     const balance = (await rpc.getBalance(payer.address, finalized).send()).value;
-    const history = await payerTransactions(rpc, payer.address, baseline.context.slot);
+    await history.collect();
+    const transactions = history.totals();
     const checks = {
       epochsCollected: status.totals.epochsCollected === settings.epochs
         && epochs.every((item) => item.outcome === "collected" && item.collectedCount === item.count && item.count >= 1n),
       rewardsMatchStatus: rewards.toString() === status.totals.rewardTokens,
       recipientHoldsRewards: tokens.amount === rewards && tokens.owner === recipient,
       mintSupplyIsMinedTotal: supply === currency.minedTotal && supply === rewards,
-      feesMatchChain: history.feeLamports.toString() === status.totals.feeLamports,
-      transactionsMatchChain: history.succeeded === status.totals.transactions && history.failed === 0,
-      payerDebitIsFeesPlusRent: baseline.value - balance === history.feeLamports + rentHeld,
+      feesMatchChain: transactions.feeLamports.toString() === status.totals.feeLamports,
+      transactionsMatchChain: transactions.succeeded === status.totals.transactions && transactions.failed === 0,
+      payerDebitIsFeesPlusRent: baseline.value - balance === transactions.feeLamports + rentHeld,
       statusBalanceMatchesChain: status.budget?.balanceLamports === balance.toString(),
     };
     const passed = Object.values(checks).every(Boolean);
@@ -355,7 +375,7 @@ async function smoke(argv: ReadonlyArray<string>) {
       currency: prepared.currency, mint: prepared.mint, payer: payer.address, recipient,
       windows: { workSeconds: currency.workWindow, proofSeconds: currency.proofWindow, squarings: currency.squarings },
       epochs, startedEpochs: currency.latestEpoch, totals: status.totals,
-      chain: { feeLamports: history.feeLamports, transactions: history.succeeded, failedTransactions: history.failed,
+      chain: { feeLamports: transactions.feeLamports, transactions: transactions.succeeded, failedTransactions: transactions.failed,
         rewardTokens: rewards, recipientTokens: tokens.amount, mintSupply: supply, minedTotal: currency.minedTotal,
         payerDebitLamports: baseline.value - balance, rentHeldLamports: rentHeld } } };
   } finally {

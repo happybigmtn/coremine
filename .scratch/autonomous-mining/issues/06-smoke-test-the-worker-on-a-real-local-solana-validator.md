@@ -8,6 +8,6 @@
 
 **Size:** M
 
-- [ ] One script starts the validator, deploys, runs the worker and tears down
-- [ ] At least one epoch is collected and reconciled against chain state
-- [ ] The script is documented and runnable by a new agent
+- [x] One script starts the validator, deploys, runs the worker and tears down
+- [x] At least one epoch is collected and reconciled against chain state
+- [x] The script is documented and runnable by a new agent

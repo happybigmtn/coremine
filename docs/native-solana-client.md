@@ -226,7 +226,7 @@ finality. One command does the whole run and tears the validator down:
 make -C perp_miner                       # the native miner
 # solana/target/deploy/solana.so and coremine_token_gate.so must be built (see above)
 cd solana
-npm --silent run smoke:validator                # one epoch, about 12 minutes
+npm --silent run smoke:validator                # one epoch, about 17 minutes
 npm --silent run smoke:validator -- --epochs 2  # two epochs
 ```
 
@@ -247,8 +247,8 @@ The command:
    installed at genesis from `target/deploy` with the validator's `none` upgrade authority
    (which it stores as the system program address);
 3. prepares the currency offline with `prepareNativeDeployment` (the example profile with a
-   60 s work window, a 600 s proof window, T = 1000 squarings and declared window budgets
-   that fit them), and the founder signs and sends that one `create_currency_v3`
+   60 s work window, a 900 s proof window, T = 1000 squarings and declared window budgets
+   that fit them, including 8 s per finalized proof dependency), and the founder signs and sends that one `create_currency_v3`
    instruction;
 4. writes the deployment manifest: the prepared `admission` block, the mining and Gate pins
    rebuilt from the local `.so` files, and the token and associated-token program pins
@@ -264,7 +264,8 @@ recipient's token balance, the mint supply and `minedTotal` all equal the reward
 (`budget / count` per collected epoch), which equal `status`'s `rewardTokens`; the fees of
 every transaction the payer signed after the deployment, read back with `getTransaction`,
 equal `status`'s `feeLamports`, and their number equals its `transactions`, with none
-failed; the payer's debit equals those fees plus the rent still held in the epoch accounts
+failed (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
+so this history is read every 20 s while the worker runs, and once after); the payer's debit equals those fees plus the rent still held in the epoch accounts
 the run started and the recipient's token account; and `status`'s balance is the chain's.
 Otherwise it exits 1 with `"status":"failed"` and the reason (`worker_did_not_finish` with
 the worker's own document, `reconciliation_failed` with the `checks`, or `smoke_failed`).
@@ -272,15 +273,27 @@ Progress goes to stderr as `smoke` lines; the work directory keeps `worker.log` 
 worker's progress lines), `validator.out`, the deployment artifact, the manifest, the
 config and the state root. The keys are throwaway local keys.
 
-A one-epoch run on 2026-10-19 passed in 684 s: 103 committed transactions (start, seed,
-commitment, 96 proof-phase submissions, collection and three separate closes) and
-515000 lamports of fees, with no retries. Two observations from the real clock that the
-simulator does not show: the protocol's required advance made the worker's own proof
-transactions start a new epoch after each 60 s commitment deadline, so the one-epoch run
-started 9 epochs and held their rent (27.1 M lamports); and the atomic `close-direct-v1`
-cleanup was refused in simulation, so the worker fell back to three separate closes,
-two transactions more than the 101 that the funds check budgets per epoch. Neither
-qualifies any window or cost for a public network.
+Runs on 2026-10-19 (Agave 4.3.0, 16 ticks per slot), with no retried step:
+
+| Run | Result | Transactions | Fees (lamports) | Epochs started | Rent held (lamports) |
+| --- | --- | --- | --- | --- | --- |
+| `--epochs 2`, 900 s proof window | passed in 1619 s | 203 | 1015000 | 22 | 63287280 |
+| 1 epoch, 600 s proof window (earlier setting) | passed in 684 s | 103 | 515000 | 9 | 27095280 |
+
+In the two-epoch run the second journey opened when the first one's proof was admitted
+and mined epoch 11, the epoch open at that moment (it seeded it itself). The 96 proof-phase
+submissions took about 9.7 minutes per epoch (about 6 s per finalized dependency), so the
+earlier 600 s proof window left about one minute of margin, and less under load; the
+default is now 900 s. Two observations from the real clock that the simulator does not
+show: the protocol's required advance made the worker's own proof transactions start a
+new epoch after each 60 s commitment deadline, so many more epochs were started than
+mined, each holding its rent; and the atomic `close-direct-v1` cleanup was refused in
+simulation in two of the three journeys, so the worker fell back to three separate
+closes, two transactions more than the 101 that the funds check budgets per epoch. An
+earlier two-epoch run collected both epochs but failed reconciliation because the
+validator had purged the first epoch's transactions before they were read; the history
+is now read while the worker runs. None of this qualifies any window or cost for a public
+network.
 
 ## Embedding
 
