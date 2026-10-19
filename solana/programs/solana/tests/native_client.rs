@@ -886,6 +886,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                 }
                 "testResult" => {
                     assert_eq!(params[0]["phase"], phase);
+                    if admission { println!("{}",json!({"admission_result":params[0]})); }
                     json!(true)
                 }
                 _ => panic!("unsupported client method {method}"),

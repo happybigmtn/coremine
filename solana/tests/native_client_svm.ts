@@ -199,12 +199,13 @@ type TrustedAdmissionInputs = {
     programData?: { address: string; accountBase64: string; upgradeAuthority: null };
   }>;
 };
-async function trustedAdmissionFixture(): Promise<{ payer: string; pins: NativeDeploymentAdmissionV1 }> {
+async function trustedAdmissionFixture(): Promise<{ payer: string; fileSha256: string; pins: NativeDeploymentAdmissionV1 }> {
   const path = join(directory,"trusted-deployment-inputs.json");
   const stat = await lstat(path);
   assert.ok(stat.isFile() && !stat.isSymbolicLink() && stat.uid === process.getuid?.() && (stat.mode & 0o077) === 0);
   // Separate host-provisioned artifact/constructor inputs, never an RPC response.
-  const input = JSON.parse(await readFile(path,"utf8")) as TrustedAdmissionInputs;
+  const fileText = await readFile(path,"utf8");
+  const input = JSON.parse(fileText) as TrustedAdmissionInputs;
   assert.equal(input.version,1); address(input.payer);
   assert.equal(input.genesis,getBase58Decoder().decode(new Uint8Array(32).fill(7)));
   const sha = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
@@ -237,7 +238,7 @@ async function trustedAdmissionFixture(): Promise<{ payer: string; pins: NativeD
     workWindow:10n,proofWindow:14n,earliestStart:0n,airdropCeiling:0n,minedLifetime:16n,minedTotal:0n,
     latestEpoch:0n,seededCount:0n,lastSeededEpoch:0n,bump,decimals:6,padding:new Array<number>(6).fill(0),
   };
-  return {payer:input.payer,pins:{version:1,genesis:input.genesis,currency,mint,tokenProgram,decimals:6,
+  return {payer:input.payer,fileSha256:sha(Buffer.from(fileText,"utf8")),pins:{version:1,genesis:input.genesis,currency,mint,tokenProgram,decimals:6,
     immutableCurrencySha256:nativeDeploymentCurrencyHashV1(expected),programs}};
 }
 const trustedAdmission = admissionMode ? await trustedAdmissionFixture() : undefined;
@@ -411,7 +412,8 @@ if(admissionMode) {
     await assert.rejects(lstat(refused),{code:"ENOENT"});
     await assert.rejects(lstat(join(directory,"cold-entry","mining","values")),{code:"ENOENT"});
   } else assert.equal(phase,"admission-setup");
-  await request("testResult",[{phase,result:"real-owned-bank-admission-inputs-no-native-work"}]);
+  await request("testResult",[{phase,result:{kind:"real-owned-bank-admission-inputs-no-native-work",
+    trustedFileSha256:trustedAdmission.fileSha256,pins:trustedAdmission.pins}}]);
   input.close();process.stdin.unref();
 } else
 // SOURCE ONLY / UNRUN: the finite assembly owns the selection, not the test caller.
