@@ -209,6 +209,7 @@ class CostJournalUnitTests(unittest.TestCase):
                              ('setup', 'deploy', 'succeeded', '21'))
             details = next(row for row in rows if row['kind'] == 'transaction_details')
             self.assertEqual(details['native_value_wei'], '9')
+            self.assertIsNone(details['native_deposit_wei'])
             self.assertIsNone(details['native_refund_wei'])
             self.assertEqual(rows[-1]['kind'], 'run_aborted')
             self.assertEqual([row['sequence'] for row in rows], list(range(len(rows))))

@@ -34,7 +34,8 @@ class CostJournal:
             finally:
                 os.close(directory)
             self.record('run_started', {'version': 1, 'configuration_path': self.configuration,
-                'fee_unit': 'wei', 'token_unit': 'configured token base units', 'automatic_retry': False})
+                'fee_unit': 'wei', 'token_unit': 'configured token base units', 'automatic_retry': False,
+                'native_value_accounting': 'observed transfers are not assumed to be deposits or refunds'})
         except BaseException:
             self.file.close()
             raise
@@ -108,7 +109,7 @@ class CostJournal:
         value = self.quantity(transaction.get('value')) if isinstance(transaction, dict) else None
         self.record('transaction_details', {'transaction_hash': data['transaction_hash'], 'transaction': transaction,
             'read_error': read_error, 'native_value_wei': str(value) if value is not None else None,
-            'native_refund_wei': None})
+            'native_deposit_wei': None, 'native_refund_wei': None})
 
 
 def build(config_path, output):
