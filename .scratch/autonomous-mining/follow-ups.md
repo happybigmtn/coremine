@@ -28,7 +28,16 @@ own **Follow-ups** list still holds details beyond these lines.
 - tests/test_coremine_native.py `CounterfactualNativeCosts`: the opt-in matched-cost fixture pins a CoreMine.sol hash that main no longer has. Next: re-pin or retire it.
 - solana/tools/local-validator-smoke.ts: the smoke now counts failed landed transactions, but the 17-minute run was not repeated in this pass. Next: run `npm --prefix solana run smoke:validator` once on the merged head.
 
+## Spec axis (open, not blocking)
+
+- .scratch/autonomous-mining/issues/12-*.md: PRRP's switch to a pinned Coremine is not started; it waits on PRRP's first-playable (owner decision 2026-10-19). Next: start it once PRRP ticket 13 is done, using the path changes listed in ticket 11's follow-ups.
+- .scratch/autonomous-mining/issues/13-*.md: the shared cross-chain currency waits on the owner's bridge choice. Next: write the ADR from bridge-options.md once the owner answers its three questions.
+- .scratch/autonomous-mining/issues/05-*.md: criterion "WIP branch is deleted" is open on purpose (47a0049 is on no remote). Next: tag or push 47a0049, then delete `coremine/native-window-profile-20261017`.
+- solana/client/worker.ts: the spec's "worker state file with current epoch, totals and stop flag" is met differently. The stop flag is `stop-request-v1.json`, and status derives the totals from the journals. Next: amend spec.md's Worker shape line to match.
+
 ## Pre-existing failures and environment gaps (present at 5d70547)
+
+- solana/programs/solana/tests/native_lifecycle.rs and native_roots.rs: in a fresh worktree, 9 and 10 tests fail with NotFound until `uv sync --frozen` creates `.venv`, because they run `.venv/bin/python -m coremine.solana_reference`. Next: name `uv sync` in the README's test section.
 
 - solana/programs/solana/tests/native_lifecycle.rs: a fresh worktree cannot compile the cargo tests. They `include_bytes!` the untracked `solana/target/legacy-ba87/{solana.so,coremine_token_gate.so,coremine.json}`. Next: document how to produce them (or copy them from the main checkout) in the README test section.
 - README.md build block: `cargo build-sbf` fails with `no such command: +1.95.0-sbpf-solana-v1.57` when the rustup toolchain's bin directory comes before `~/.cargo/bin`, as in the PATH used for the Rust tests. Next: give the test and build PATHs separately in the README.
