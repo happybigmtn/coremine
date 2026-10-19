@@ -1,0 +1,9 @@
+# Mining budget atomic-control correction — SOURCE ONLY
+
+Source `a9bb77435191826053ccbcb0fd7da5382264a73d` descends from frozen evidence `1bb47e34c39812ef233b3199bebc5f8798e239f1` / Source `3f212512c67167b67c4b17dc81e1148cf1f43c21`. Original adverse review is preserved and pinned in manifest.json.
+
+Addresses SPEC-COREMINE-MINING-BUDGET-001 in the sole changed Source path, solana/tests/native_client_svm.ts: three final checkpoint conditions recognize both `atomic` and `budget-atomic`. Both require one `close-direct-v1`, two fewer completed actions, and absence of independent close actions. The independent/forced-fallback modes retain their existing conditions and assertions, including 89 proof advances and conservation checks. This uses the explicit successful-atomic modes rather than the broader atomicCleanup request flag, which also includes the forced-fallback fixture.
+
+Static byte comparison confirms exactly these three condition changes and no other tracked Source delta. Production client, Rust controls, program/IDL/artifacts, journal, proof and financial semantics are unchanged. git diff --check passed. No imports, typecheck, compilation, tests, native miner or SVM execution occurred; all six proposed journeys remain UNRUN. Both original affected independent reviews are required; no Source self-clearance is claimed.
+
+After affected Source review and a separately eligible finite validation assignment, the prior proposed configured strict TypeScript check and six `budgeted_native_` host controls remain the prospective commands. No invocation is authorized by this packet. Budgeted PDA support, pre-work deployment/layout admission, cold bootstrap→durable selected seeded epoch→mining, whole worker/full native/shared supply/full costs/live/public acceptance remain open. Original refusal and specific holds remain intact; Root alone integrates/remotes.

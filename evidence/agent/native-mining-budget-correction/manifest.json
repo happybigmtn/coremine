@@ -1,0 +1,42 @@
+{
+  "source_commit": "a9bb77435191826053ccbcb0fd7da5382264a73d",
+  "base_evidence_commit": "1bb47e34c39812ef233b3199bebc5f8798e239f1",
+  "original_source_commit": "3f212512c67167b67c4b17dc81e1148cf1f43c21",
+  "finding": "SPEC-COREMINE-MINING-BUDGET-001",
+  "original_review": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.md",
+    "sha256": "ca9d310f0afbd5c7340a381d0ff0cedc70b67d479978f542213fab409afa7d38"
+  },
+  "prior_manifest": {
+    "path": "evidence/agent/native-mining-budget-source/manifest.json",
+    "sha256": "64c26abb5bf00191e859b8afc28117404e65c79fce7d37320098ad640c4ad215"
+  },
+  "changed_source": [
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "before_sha256": "470a2c6f0b8eb96133ea25067a02edf60e2e65d75202654f5ccd0d280022bd28",
+      "after_sha256": "4f971bdfa5d6e5cae147726e88e7dbe6e837cf5e6984a2866390b21d6b88efa7",
+      "bytes": 59699
+    }
+  ],
+  "static_inspection": {
+    "only_three_literal_atomic_conditions_extended": true,
+    "all_other_tracked_source_images_unchanged": true,
+    "diff_check_exit": 0
+  },
+  "execution": {
+    "imports": "UNRUN",
+    "typecheck": "UNRUN",
+    "tests": "UNRUN",
+    "compiler": "UNRUN",
+    "miner": "UNRUN",
+    "SVM": "UNRUN"
+  },
+  "limitations": [
+    "Six proposed budgeted native journeys remain UNRUN.",
+    "No runtime acceptance, savings or source self-clearance.",
+    "Budgeted PDA mode and pre-work layout/deployment admission remain OPEN.",
+    "Cold bootstrap to durable selected seeded epoch to mining remains queued behind this prerequisite.",
+    "Original provider refusal and continuous/live/externalRPC/window/123/238/SERVER/211/public holds remain intact."
+  ]
+}
