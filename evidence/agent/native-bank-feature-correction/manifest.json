@@ -1,0 +1,64 @@
+{
+  "base": "0ff8147e0cce102c4f2f7e4dee47015b9c51b2c4",
+  "source": "1220e81d93fe472319c2c7a5171c3e2b559fd114",
+  "source_paths": {
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    }
+  },
+  "unchanged": {
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 34423,
+      "sha256": "0a4873efd88b78ea3fa7a225a95f3f20e5386b81d6542b68fe1c53d7beedad4d"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120676,
+      "sha256": "2b654b760e83796cc65145ab9e7e863247ce6204b1e42786e09fcc73cb4b72e3"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 69398,
+      "sha256": "b0fe1e81328dff0f97ba8453a633993470c37e20cca54db12c1325fa8b5fdc50"
+    }
+  },
+  "original_adverse_reviews": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.md": {
+      "bytes": 2281,
+      "sha256": "9c90ec34f9780a5d3f06a2e2e66db85816f9cdf5e6a1f43d1b6f14fc58324bf6"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/standards/source-review.json": {
+      "bytes": 10812,
+      "sha256": "3bbb48d783c3199dec03b7e16ae042faedc34016fdc13d4f323af8f0ee97c77b"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.md": {
+      "bytes": 2416,
+      "sha256": "18e0e537400339fe2cbc618fe1da664aa02e74663ccd630a3b83521b5c1dd91f"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-bank-observations-source-20261019/spec/source-review.json": {
+      "bytes": 9660,
+      "sha256": "9d2034ef941265a3a330b2a053b30716197f07fc00f057e007890f0320e25d7b"
+    }
+  },
+  "cached_feature_gate": {
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/src/lib.rs": {
+      "bytes": 89868,
+      "sha256": "541c1ca697cf6058103a064139b09f6afd358ca039dd81b849aa9ab14f5a3eed"
+    },
+    "/home/r/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/litesvm-0.18.0/Cargo.toml": {
+      "bytes": 8209,
+      "sha256": "633cd7ac493eed86d496813b04015214934fb896e969d857bde5ab9eca44060d"
+    }
+  },
+  "artifacts": {
+    "evidence/agent/native-bank-feature-correction/handoff.md": {
+      "bytes": 1331,
+      "sha256": "52396a24a47d7f592269d89732d0fb6133f6f487fcb0fcb2a64a2e6c4973f6af"
+    }
+  },
+  "resolver_compiler_tests_runtime": "UNRUN",
+  "affected_source_votes": "REQUIRED"
+}
