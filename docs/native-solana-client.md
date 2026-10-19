@@ -55,6 +55,88 @@ completion, so restart cannot race that child's saved-value writes.
 It does not rely on unsafe stale-PID-file deletion or a shared process-global lock.
 Original failed checks and corrected controls are retained with the client evidence.
 
+## Mine with the worker command
+
+`solana/client/worker.ts` is the Solana mining entrypoint: one command and one
+config file take a fresh state root from cold start (start or seed the epoch)
+through commitment, proof, collection and rent cleanup of one epoch, with the
+user's own keypair and endpoints and no coordinator or hosted service. From
+`solana/`:
+
+```sh
+npm --silent run worker -- start --config /absolute/private/worker.json
+```
+
+```json
+{
+  "version": 1,
+  "rpcUrls": ["https://rpc-one.example", "https://rpc-two.example"],
+  "keypairPath": "id.json",
+  "currency": "<currency address>",
+  "recipient": "<reward recipient address>",
+  "deploymentManifest": "deployment.json",
+  "budget": { "maximumFeeLamports": "100000", "maximumRentLamports": "100000000",
+    "reserveLamports": "1000000", "maximumPriorityMicroLamports": "0" },
+  "minerExecutable": "../perp_miner/build/perp-miner",
+  "stateRoot": "state",
+  "pollIntervalMs": "2000"
+}
+```
+
+(`--silent` keeps npm's banner off stdout, which carries only the JSON document;
+`node --import tsx client/worker.ts start --config <file>` is equivalent.)
+Relative paths resolve against the config file's directory. Numbers are canonical
+unsigned decimal strings; `pollIntervalMs` is optional. The keypair is a Solana CLI
+64-byte JSON array file that must be a regular file owned by the user with mode
+0600 or stricter. The deployment manifest is the `admission` object printed by
+`npm run prepare:deployment` plus the trusted executable `programs` pins
+(`NativeDeploymentAdmissionV1`); its currency must be the configured one. The two
+RPC URLs must be distinct: the first carries reads and submissions, both supply the
+finalized boundary and admission observations.
+
+Before anything is signed the worker refuses, with exit code 2 and one JSON
+document `{"status":"refused","reason":...}`, each failed preflight check:
+
+| `reason` | Check |
+| --- | --- |
+| `invalid_arguments`, `invalid_config` | the command line and config shape |
+| `keypair_permissions`, `invalid_keypair` | a private, readable 64-byte keypair file |
+| `signer_not_possessed` | the private key produces the file's public key |
+| `miner_unavailable`, `state_root_unsafe` | an executable miner; a private (0700) state root or a parent to create it in |
+| `invalid_deployment_manifest` | a version 1 manifest pinning the configured currency |
+| `rpc_unavailable`, `rpc_genesis_disagrees`, `genesis_mismatch` | both endpoints answer for the manifest's chain |
+| `deployment_not_admitted` | finalized program, Gate, mint and currency state match the manifest's pins on both endpoints |
+| `fee_cap_exceeded` | the chain's fee for a one-signer transaction at the full compute limit and the priority cap is within `maximumFeeLamports` |
+| `insufficient_funds` | the payer holds `101 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's 101 transactions at the fee cap, the rent cap and the reserve |
+
+The per-transaction fee, rent and reserve checks of the mining budget still apply
+to every later submission. Mining then reports progress as JSON lines on stderr and
+ends with one JSON document on stdout: exit 0 with `"status":"collected"`, the
+epoch, its number and `"state":"closed"`; or exit 1 with `"status":"expired"` when
+the selected epoch ended uncollected, or `"status":"failed","reason":"mining_failed"`
+after ten consecutive failed steps (each step rereads chain state and its journal,
+so a transient observation is retried and a retained failure ends the run). The
+journey lives in `<stateRoot>/journeys/0001` (one epoch per directory). Continuing
+across epochs, resume after a kill, `status` and `stop` are later work.
+
+The simulator test runs the actual command as a separate process against two local
+HTTP JSON-RPC URLs served from the owned LiteSVM bank, after the founder deploys the
+offline-prepared v3 instruction. The test plays the cluster clock only: it produces
+the starting block and moves time to the commitment and proof deadlines, from chain
+state and the worker's finalized commitment record. It checks each chain-dependent
+refusal sends and simulates nothing and creates no state root, then that the cold
+run collects the first era's full epoch budget to the recipient's token account and
+closes the journey with exactly 102 committed transactions (currency creation plus
+101). Both token programs:
+
+```
+cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client native_worker_ -- --nocapture
+```
+
+The local-input refusals and argument errors are in `npm --prefix solana test`
+(`tests/worker.test.ts`). These local results use a public-factor modulus and
+short windows; they authorize no public deployment or signing.
+
 ## Embedding
 
 `solana/client/native-client.ts` exports `NativeMiningClient.open(options)` and

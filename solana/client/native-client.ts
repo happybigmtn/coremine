@@ -695,6 +695,24 @@ interface NativeSelectionCheckpointV1 extends JourneyCheckpoint {
 
 /** One bootstrap or mining step. Selection is permanent for this private directory. */
 export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): Promise<NativeMiningStepResultV1> {
+  const selected = await selectNativeMiningV1(supplied, (client) => client.tick());
+  return selected.phase === "bootstrap" ? selected : { phase: "mining", epoch: selected.epoch,
+    epochNumber: selected.epochNumber, state: selected.value, ready_to_mine: false };
+}
+/** One bootstrap step, or, once this directory's epoch is selected, its opened single-epoch
+ * client. A long-running caller ticks that client instead of re-admitting the deployment
+ * and reselecting on every step. */
+export async function openNativeMiningV1(supplied: NativeMiningStepOptionsV1): Promise<
+  | { phase: "bootstrap"; bootstrap: NativeEpochStepResultV1; ready_to_mine: false }
+  | { phase: "mining"; epoch: Address; epochNumber: string; client: NativeMiningClient; ready_to_mine: false }> {
+  const selected = await selectNativeMiningV1(supplied, async (client) => client);
+  return selected.phase === "bootstrap" ? selected : { phase: "mining", epoch: selected.epoch,
+    epochNumber: selected.epochNumber, client: selected.value, ready_to_mine: false };
+}
+async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
+  use: (client: NativeMiningClient) => Promise<T>): Promise<
+  | { phase: "bootstrap"; bootstrap: NativeEpochStepResultV1; ready_to_mine: false }
+  | { phase: "mining"; epoch: Address; epochNumber: string; value: T }> {
   if (!supplied.miningBudget) throw new Error("Combined native mining requires a mining budget");
   if (Object.hasOwn(supplied, "epoch")) throw new Error("Combined mining cannot override its selected epoch");
   const copied = immutableNativeAdmissionOptions(immutableMiningBudgetOptions({ ...supplied, epoch: PROGRAM,
@@ -822,8 +840,7 @@ export async function stepNativeMiningV1(supplied: NativeMiningStepOptionsV1): P
     }
     const client = await NativeMiningClient.open({ ...copied, directory: join(copied.directory, "mining"),
       epoch: selected.epoch }, fence);
-    return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number,
-      state: await client.tick(), ready_to_mine: false };
+    return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number, value: await use(client) };
   } finally {
     await release();
   }

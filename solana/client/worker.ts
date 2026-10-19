@@ -24,9 +24,8 @@ import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } 
 import {
   admitNativeDeploymentV1,
   copyNativeDeploymentAdmissionV1,
-  stepNativeMiningV1,
+  openNativeMiningV1,
   type NativeDeploymentAdmissionV1,
-  type NativeMiningStepResultV1,
 } from "./native-client.js";
 import type { NativeRpc } from "./transactions.js";
 
@@ -37,6 +36,8 @@ const U64_MAX = (1n << 64n) - 1n;
 export const EPOCH_TRANSACTIONS = 101n;
 /** The largest compute budget one transaction may request. */
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
+/** Consecutive failed steps before the worker stops with `mining_failed`. */
+const RETRIES = 10;
 
 export interface NativeWorkerStatusV1 {
   version: 1;
@@ -250,11 +251,9 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
 
 const WAITING = new Set(["pending", "waiting-start", "waiting-starting-block", "waiting-starting-hash",
   "waiting-boundary", "waiting-finality"]);
+/** Per-transaction states; progress reports the others once each. */
+const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
-const progress = (step: NativeMiningStepResultV1) => step.phase === "bootstrap"
-  ? { phase: "bootstrap", state: step.bootstrap.state, ...(step.bootstrap.epochNumber ? { epochNumber: step.bootstrap.epochNumber } : {}) }
-  : { phase: "mining", state: step.state, epoch: step.epoch, epochNumber: step.epochNumber };
-
 async function start(configPath: string): Promise<NativeWorkerCommandResultV1> {
   const config = await loadConfig(configPath);
   const signer = await loadSigner(config.keypairPath);
@@ -275,21 +274,49 @@ async function start(configPath: string): Promise<NativeWorkerCommandResultV1> {
       miningBudget: { maximumFeeLamports: config.budget.maximumFeeLamports,
         maximumRentLamports: config.budget.maximumRentLamports, reserveLamports: config.budget.reserveLamports },
       deploymentAdmission: manifest, recoverRent: true, cleanupMode: "atomic-direct-v1" as const };
-    let previous = "";
-    for (;;) {
-      const step = await stepNativeMiningV1(options);
-      const observed = progress(step);
+    let previous = "", failures = 0;
+    const report = (observed: Record<string, string>) => {
       const line = JSON.stringify(observed);
-      if (line !== previous) process.stderr.write(`${JSON.stringify({ progress: observed })}\n`);
+      if (line !== previous && !QUIET.has(observed.state ?? "")) process.stderr.write(`${JSON.stringify({ progress: observed })}\n`);
       previous = line;
-      if (step.phase === "mining" && (step.state === "closed" || step.state === "expired" || step.state === "paused")) {
-        const finished = { ...identity, epoch: step.epoch, epochNumber: step.epochNumber, state: step.state };
-        return step.state === "closed"
+    };
+    // Every step rereads chain state and its journal, so a transient observation
+    // (a slot moving between two providers' reads, a lagging endpoint) is retried.
+    // A retained failure repeats on every attempt and ends the run.
+    const attempt = async <T>(step: () => Promise<T>): Promise<T | undefined> => {
+      try {
+        const value = await step();
+        failures = 0;
+        return value;
+      } catch (thrown) {
+        if (++failures >= RETRIES) throw thrown;
+        process.stderr.write(`${JSON.stringify({ retry: { attempt: failures, detail: message(thrown) } })}\n`);
+        await sleep(config.pollIntervalMs);
+        return undefined;
+      }
+    };
+    let selected: Extract<Awaited<ReturnType<typeof openNativeMiningV1>>, { phase: "mining" }> | undefined;
+    while (!selected) {
+      const step = await attempt(() => openNativeMiningV1(options));
+      if (!step) continue;
+      if (step.phase === "mining") { selected = step; break; }
+      report({ phase: "bootstrap", state: step.bootstrap.state,
+        ...(step.bootstrap.epochNumber ? { epochNumber: step.bootstrap.epochNumber } : {}) });
+      if (WAITING.has(step.bootstrap.state)) await sleep(config.pollIntervalMs);
+    }
+    const { client, epoch, epochNumber } = selected;
+    for (;;) {
+      const state = await attempt(() => client.tick());
+      if (!state) continue;
+      report({ phase: "mining", state, epoch, epochNumber });
+      if (state === "closed" || state === "expired" || state === "paused") {
+        const finished = { ...identity, epoch, epochNumber, state };
+        return state === "closed"
           ? { exitCode: 0, output: { version: 1, family: "solana", status: "collected", ...finished } }
-          : { exitCode: 1, output: { version: 1, family: "solana", status: "expired", reason: `epoch_${step.state}`,
+          : { exitCode: 1, output: { version: 1, family: "solana", status: "expired", reason: `epoch_${state}`,
             detail: "the selected epoch ended before its claim was collected", ...finished } };
       }
-      if (WAITING.has(observed.state)) await sleep(config.pollIntervalMs);
+      if (WAITING.has(state)) await sleep(config.pollIntervalMs);
     }
   } catch (thrown) {
     return { exitCode: 1, output: { version: 1, family: "solana", status: "failed", reason: "mining_failed",

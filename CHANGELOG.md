@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Start a Solana mining worker from one command (scratch ticket 02):
+  `npm --silent --prefix solana run worker -- start --config <file>` reads two RPC URLs, a
+  private keypair file, currency, recipient, deployment manifest, budget, miner
+  binary and state root; refuses before any signing with a distinct JSON reason
+  when a preflight check fails (local inputs, genesis, mandatory deployment
+  admission, signer possession, fee cap, balance against budget); then mines one
+  epoch from a cold state root to collection and rent cleanup and prints one JSON
+  status document. `openNativeMiningV1` returns the selected epoch's opened client
+  so a long-running caller need not reselect and re-admit on every step;
+  `stepNativeMiningV1` is unchanged. Simulator tests:
+  `cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client native_worker_`.
+
 - Fix the open low-severity review findings (scratch ticket 01):
   - `write_native_proof` takes an `expected_offset` that must equal the bytes
     already written, so a chunk retried after a lost reply is refused
