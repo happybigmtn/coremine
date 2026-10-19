@@ -24,7 +24,7 @@ The policy file, without which it does not start:
 
     {"payee": "0x...",                    the address a miner names to pay this aggregator its relay tip
      "named_payee_required": false,       whether a submission must declare that payee
-     "smallest_tip": "0",                 the smallest declared tip it accepts, in PRRP base units
+     "smallest_tip": "0",                 the smallest declared tip it accepts, in token base units
      "starts_epochs": true,               whether it sends advance() when a start is due and nothing has started
      "intake": {"max_total_bytes": ..., "max_total_count": ..., "max_per_source": ...},      for each epoch
      "schedule": {"posting_interval_seconds": ..., "intake_cutoff_seconds": ..., "fallback_cutoff_seconds": ...}}
@@ -134,7 +134,7 @@ def whole(field, value, least=0):
 
 
 def amount(field, text):
-    """PRRP base units, written as decimal digits in a string so that no reader rounds them."""
+    """Token base units, written as decimal digits in a string so that no reader rounds them."""
     if type(text) is not str or not text.isascii() or not text.isdigit() or len(text) > 78:
         raise Refused('invalid_field', 'an amount is a string of decimal digits', field=field)
     return int(text)

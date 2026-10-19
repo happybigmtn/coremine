@@ -14,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from eth_account import Account
-from perp_reference import mining, mining_tip, vectors, tip_vectors
+from perp_reference import mining, mining_tip, vectors
+from coremine.configurations.prrp import tip_vectors
 from scripts.perp_many_items_gas_test_proofs import prove_with_a_full_exponent
 from scripts import perp_mine_entry_test_proofs as entry
 

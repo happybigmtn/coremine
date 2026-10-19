@@ -15,8 +15,8 @@ The recipient is an address. This program takes no key of the recipient and has 
 the transactions are paid by the separate sending key in `--sending-key-file`.
 
 LOCAL CHAIN OR A CHECKED CONFIGURATION. The program refuses a settings file that names neither the local chain
-on this machine nor a chain with a checked configuration (`perp_services/sending_chains.py`: chain 998 with
-only its endpoints the user's), before it reads the key file or opens a connection. `keep_mining.py` alone has
+on this machine nor a chain with a checked configuration (`perp_services/sending_chains.py`: a chain listed in
+`configurations/checked-chains.json`, with only its endpoints the user's), before it reads the key file or opens a connection. `keep_mining.py` alone has
 the explicit opt-in for any other chain, `--non-local-chain-id`.
 Research code that nobody has reviewed; running it authorizes no deployment and no use of capital.
 """
@@ -679,7 +679,7 @@ def options(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--settings', required=True, help='the settings file of the chain')
     parser.add_argument('--mine', required=True, help='the address of the mine')
-    parser.add_argument('--recipient', required=True, help='the address the PRRP is mined for; no key of it is used')
+    parser.add_argument('--recipient', required=True, help='the address the coins are mined for; no key of it is used')
     parser.add_argument('--sending-key-file', required=True,
                         help='a file holding the key of the address that pays for the transactions')
     parser.add_argument('--dir', required=True, help='the directory for saved values')

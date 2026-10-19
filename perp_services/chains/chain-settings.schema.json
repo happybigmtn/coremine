@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "prrp-chain-settings/1",
-  "title": "PRRP client settings for one chain",
-  "description": "Everything about a chain that a PRRP client must know (docs/specs/prrp/deployment-and-gates.md, section 4.1, item 3). One file per chain; the user may replace it. Settings of clients and services only: nothing here is compiled into a contract or establishes finality.",
+  "title": "Client settings for one chain",
+  "description": "Everything about a chain that a client must know (docs/specs/prrp/deployment-and-gates.md, section 4.1, item 3). One file per chain; the user may replace it. Settings of clients and services only: nothing here is compiled into a contract or establishes finality.",
   "type": "object",
   "additionalProperties": false,
   "required": [

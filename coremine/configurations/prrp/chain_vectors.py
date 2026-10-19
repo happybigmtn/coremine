@@ -14,7 +14,9 @@ Nothing here was read from Elysium or sent to it: 99801 is a number put into a h
 prototype's throwaway test modulus, whose factors are public; a vector made on it says nothing about the real
 modulus or the setup assumption.
 """
-from . import tip_vectors, vectors
+from perp_reference import vectors
+
+from . import tip_vectors
 
 ELYSIUM_TESTNET = 99801
 DIRECTORY = vectors.DIRECTORY / f'chain-{ELYSIUM_TESTNET}'

@@ -49,8 +49,8 @@ from perp_miner import artifact_checks as checks  # noqa: E402
 from perp_miner import artifact_index as index_of  # noqa: E402
 
 SOURCE = HERE / 'src/miner.c'
-MARKER = '.prrp-miner-artifacts'
-DEFAULT_CACHE = pathlib.Path.home() / '.cache/prrp-miner-build'
+MARKER = '.coremine-miner-artifacts'
+DEFAULT_CACHE = pathlib.Path.home() / '.cache/coremine-miner-build'
 NOTICE = ('A manifest records what was built and what the checks did on one machine; it is not readiness to '
           'deploy and authorizes no signing or use of capital.')
 
@@ -185,8 +185,8 @@ class Build:
         (self.work / 'src').mkdir()
         shutil.copy(SOURCE, self.work / 'src/miner.c')
         zig = self.work / 'zig/zig'
-        tools = {'prrp-ar': 'ar', 'prrp-ranlib': 'ranlib'}
-        tools.update({f'prrp-cc-{target["target"]}': f'cc -target {target["target"]}' for target in TARGETS})
+        tools = {'coremine-ar': 'ar', 'coremine-ranlib': 'ranlib'}
+        tools.update({f'coremine-cc-{target["target"]}': f'cc -target {target["target"]}' for target in TARGETS})
         for name, arguments in tools.items():
             tool = self.work / 'bin' / name
             tool.write_text(f'#!/bin/sh\nexec "{zig}" {arguments} "$@"\n')
@@ -194,14 +194,14 @@ class Build:
 
     def program(self, target):
         """One target: GMP, the assembly, then the miner. Returns the artifact's path."""
-        compiler = f'prrp-cc-{target["target"]}'
+        compiler = f'coremine-cc-{target["target"]}'
         directory = self.work / target['platform']
         (directory / 'gmp').mkdir(parents=True)
         (directory / 'asm').mkdir()
         self.log(f'{target["platform"]}: GMP')
         self.run(['../../gmp/configure', '--build=x86_64-pc-linux-gnu', f'--host={target["gmp_host"]}',
                   '--disable-shared', '--enable-static', '--disable-cxx', *target['gmp_options'],
-                  f'CC={compiler}', 'AR=prrp-ar', 'RANLIB=prrp-ranlib', f'NM={nm_tool()}', 'CFLAGS=-O2'],
+                  f'CC={compiler}', 'AR=coremine-ar', 'RANLIB=coremine-ranlib', f'NM={nm_tool()}', 'CFLAGS=-O2'],
                  directory / 'gmp')
         self.run(['make', f'-j{self.jobs}'], directory / 'gmp')
         assembly = []
@@ -213,7 +213,7 @@ class Build:
             assembly.append(f'asm/{name}')
         self.log(f'{target["platform"]}: the miner')
         self.run([compiler, '-O2', '-Wall', '-Wextra', '-std=c11', '-pthread',
-                  '-DPRRP_MONTGOMERY_ASSEMBLY="3.5.9"', '-Igmp', '-I../openssl/crypto', '-o', 'perp-miner',
+                  '-DCOREMINE_MONTGOMERY_ASSEMBLY="3.5.9"', '-Igmp', '-I../openssl/crypto', '-o', 'perp-miner',
                   '../src/miner.c', *assembly, 'gmp/.libs/libgmp.a', '-s'], directory)
         artifact = self.out / 'artifacts' / f'perp-miner-{self.version}-{target["platform"]}'
         shutil.copy(directory / 'perp-miner', artifact)
@@ -452,7 +452,7 @@ def write_manifest(build, entries):
             limits.append(f'{entry["name"]} was started with bubblewrap from a pull made by this repository\'s own '
                           'client. It has not been pulled or started by Docker, and not on Windows.')
     manifest = {
-        'format': 'prrp-miner-artifacts-1',
+        'format': 'coremine-miner-artifacts-1',
         'notice': NOTICE,
         'program': 'perp-miner',
         'version': build.version,

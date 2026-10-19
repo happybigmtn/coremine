@@ -1,4 +1,4 @@
-"""The private-file signer shared by the legacy client and the installable PRRP client."""
+"""The private-file signer shared by the sending programs."""
 import os
 import re
 import stat

@@ -23,6 +23,7 @@ from fractions import Fraction
 from web3 import Web3
 
 from perp_reference import airdrop, schedule
+from coremine.configurations import prrp as configured
 from perp_reference.mining import Refused
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -60,8 +61,8 @@ def slot_by_slot(first_budget, era_length, slots):
 
 class BudgetTests(unittest.TestCase):
     def test_first_budget_is_a_million_prrp_a_day_spread_over_24_epochs_rounded_down(self):
-        self.assertEqual(schedule.FIRST_BUDGET, B)
-        self.assertEqual(schedule.FIRST_BUDGET, stated(r'= ([\d,.]+) PRRP \|\n\| Work window'))
+        self.assertEqual(configured.FIRST_BUDGET, B)
+        self.assertEqual(configured.FIRST_BUDGET, stated(r'= ([\d,.]+) PRRP \|\n\| Work window'))
         self.assertEqual((B * 24, (B + 1) * 24 > 10 ** 24), (10 ** 24 - 16, True))
 
     def test_budgets_of_the_first_five_eras_equal_the_specifications_table(self):
@@ -146,17 +147,17 @@ class CeilingTests(unittest.TestCase):
     def test_the_sum_over_all_eras_is_the_mined_ceiling_the_specification_states(self):
         mined = stated(r'\| Largest mined supply \| ([\d,.]+) PRRP \|')
         self.assertEqual(schedule.lifetime_mined(B, H), mined)
-        self.assertEqual(schedule.MINED_CEILING, mined)
+        self.assertEqual(configured.MINED_CEILING, mined)
         self.assertEqual(slot_by_slot(B, H, 300_000), mined)
         self.assertEqual(schedule.lifetime_mined(B, 72), slot_by_slot(B, 72, 6000))
 
     def test_the_airdrop_ceiling_is_a_nineteenth_of_the_mined_ceiling_and_five_percent_of_the_whole(self):
         airdrop = stated(r'\| Airdrop ceiling \| ([\d,.]+) PRRP \|')
         largest = stated(r'\| Largest possible supply \| ([\d,.]+) PRRP \|')
-        self.assertEqual(schedule.AIRDROP_CEILING, airdrop)
-        self.assertEqual(schedule.LARGEST_SUPPLY, largest)
-        self.assertEqual((airdrop * 19, airdrop * 20, airdrop + schedule.MINED_CEILING),
-                         (schedule.MINED_CEILING, largest, largest))
+        self.assertEqual(configured.AIRDROP_CEILING, airdrop)
+        self.assertEqual(configured.LARGEST_SUPPLY, largest)
+        self.assertEqual((airdrop * 19, airdrop * 20, airdrop + configured.MINED_CEILING),
+                         (configured.MINED_CEILING, largest, largest))
 
     def test_a_window_or_an_era_of_no_length_is_refused(self):
         for window, era_length in ((0, H), (W, 0)):
@@ -332,10 +333,10 @@ class EntitlementTests(unittest.TestCase):
     def test_they_sum_to_the_ceiling_exactly_and_no_one_is_more_than_a_unit_from_the_exact_share(self):
         holdings = {account(index): 10 ** 18 * (index * index + 1) + index for index in range(40)}
         total = sum(holdings.values())
-        result = airdrop.entitlements(holdings, schedule.AIRDROP_CEILING)
+        result = airdrop.entitlements(holdings, configured.AIRDROP_CEILING)
         self.assertEqual([who for who, _ in result], sorted(holdings))
-        self.assertEqual(sum(amount for _, amount in result), schedule.AIRDROP_CEILING)
-        exact = {who: Fraction(schedule.AIRDROP_CEILING * held, total) for who, held in holdings.items()}
+        self.assertEqual(sum(amount for _, amount in result), configured.AIRDROP_CEILING)
+        exact = {who: Fraction(configured.AIRDROP_CEILING * held, total) for who, held in holdings.items()}
         extra = {who: amount - exact[who].__floor__() for who, amount in result}
         self.assertLessEqual(set(extra.values()), {0, 1})
         lucky = [who for who in holdings if extra[who]]
@@ -344,8 +345,8 @@ class EntitlementTests(unittest.TestCase):
         self.assertGreater(len(lucky), 0)
 
     def test_a_single_holder_takes_the_whole_ceiling(self):
-        self.assertEqual(airdrop.entitlements({account(1): 12345}, schedule.AIRDROP_CEILING),
-                         [(account(1), schedule.AIRDROP_CEILING)])
+        self.assertEqual(airdrop.entitlements({account(1): 12345}, configured.AIRDROP_CEILING),
+                         [(account(1), configured.AIRDROP_CEILING)])
 
     def test_a_holding_of_nothing_or_no_holder_at_all_is_refused(self):
         for holdings in ({}, {account(1): 0}, {account(1): 5, account(2) + b'\x00': 5}):
@@ -354,7 +355,7 @@ class EntitlementTests(unittest.TestCase):
 
 
 def run_model(*args):
-    return subprocess.run([sys.executable, '-B', '-m', 'perp_reference', *args], cwd=ROOT, capture_output=True,
+    return subprocess.run([sys.executable, '-B', '-m', 'coremine.configurations.prrp', *args], cwd=ROOT, capture_output=True,
                           text=True)
 
 
