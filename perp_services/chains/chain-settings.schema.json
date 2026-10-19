@@ -106,7 +106,9 @@
         "properties": {
           "url": {"type": "string", "pattern": "^https?://[^\\s]+$"},
           "operator": {"type": "string", "minLength": 1, "description": "The party that runs the endpoint."},
-          "trusted": {"type": "boolean", "description": "True only when the user marks the endpoint as trusted, as for a node the user runs. Files shipped for a public chain say false."}
+          "trusted": {"type": "boolean", "description": "True only when the user marks the endpoint as trusted, as for a node the user runs. Files shipped for a public chain say false."},
+          "requests_per_minute": {"type": ["integer", "null"], "minimum": 1, "description": "Per-endpoint client request cap; absent or null means unknown, not unlimited."},
+          "request_limit_provenance": {"type": ["string", "null"], "minLength": 1, "description": "Whether the cap is measured, reported or an explicit client policy; not a provider guarantee."}
         }
       }
     },
