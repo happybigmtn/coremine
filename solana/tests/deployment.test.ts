@@ -77,3 +77,79 @@ test("unsigned v3 profile preserves exact native ABI, PDAs, supply units and fin
   assert.equal(sha256, createHash("sha256").update(JSON.stringify(body)).digest("hex"));
   assert.ok(!("signatures" in prepared));
 });
+
+test("different independent configuration changes native domain, ABI and supply without claiming shared supply", async () => {
+  const a = await prepareNativeDeployment(example);
+  const b = await prepareNativeDeployment({
+    ...example,
+    identity: "0x" + "43".repeat(32),
+    name: "Copper",
+    symbol: "COP",
+    tokenProgram: "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    epochBudget: "9",
+    eraLength: "3",
+    airdropCeiling: "7",
+  });
+  for (const key of ["currency", "mint", "supply", "airdrop", "sha256"] as const)
+    assert.notEqual(a[key], b[key]);
+  assert.notEqual(a.instruction.dataBase64, b.instruction.dataBase64);
+  // 9+4+2+1 per era over three eras, plus the reserved airdrop ceiling.
+  assert.equal(b.units.combinedCeiling, "55");
+  assert.equal(b.mode, "independent-native");
+  assert.equal(b.windows.liveQualification, "UNQUALIFIED");
+});
+
+test("profile rejects rounded/ambiguous integers, unsafe native domain, stale v2 fields and unsupported shared mode", async () => {
+  for (const bad of [1, 1.5, true, "01", "1.0", "1e3", "-1", " 1", (1n << 64n).toString()])
+    await assert.rejects(prepareNativeDeployment({ ...example, epochBudget: bad }));
+  for (const mutation of [
+    { mode: "shared" },
+    { globalSupply: true },
+    { format: "future-unknown" },
+    // v3 derives the mint PDA; a supplied mint key is a stale v2 profile.
+    { mint: "52YNWXcsD5vfg89jjhKZDQVv66NgaRWdQKumuefpGYLh" },
+    { decimals: "20" },
+    { epochBudget: "0" },
+    { workWindow: "0" },
+    { eraLength: "0" },
+    { squarings: (1n << 63n).toString() },
+    { earliestStart: ((1n << 63n) - 1n).toString() },
+    { epochBudget: (1n << 63n).toString(), eraLength: "1", airdropCeiling: "1" },
+    { modulus: "0x" + "ff".repeat(255) + "fe" },
+    { identity: "0x" + "aa".repeat(31) },
+    { airdropRoot: "0x" + "AA".repeat(32) },
+    { airdropRoot: undefined },
+    { airdropRoot: "0x" + "00".repeat(32) },
+    { name: "x".repeat(65) },
+    { name: "" },
+    { symbol: "aa\0bb" },
+    { founder: "11111111111111111111111111111111" },
+    { tokenProgram: "11111111111111111111111111111111" },
+  ])
+    await assert.rejects(prepareNativeDeployment({ ...example, ...mutation }), JSON.stringify(mutation));
+  // With nothing reserved, an all-zero root is a valid "no airdrop" deployment.
+  const none = await prepareNativeDeployment({ ...example, airdropCeiling: "0", airdropRoot: "0x" + "00".repeat(32) });
+  assert.equal(none.units.airdropCeiling, "0");
+});
+
+test("toy windows cannot pass declared finalized scheduling budget and larger numbers never grant qualification", async () => {
+  await assert.rejects(
+    prepareNativeDeployment({ ...example, workWindow: "10", proofWindow: "14" }),
+    /95 finalized dependencies/,
+  );
+  await assert.rejects(
+    prepareNativeDeployment({ ...example, windowBudget: { ...example.windowBudget, finalizedStepSeconds: "0" } }),
+    /must be positive/,
+  );
+  const exact = await prepareNativeDeployment({ ...example, workWindow: "421", proofWindow: "1966" });
+  assert.equal(exact.windows.liveQualification, "UNQUALIFIED");
+  assert.ok(exact.remainingAdmission.some((x) => x.includes("live work/proof")));
+  await assert.rejects(
+    prepareNativeDeployment({ ...example, proofWindow: "1965" }),
+    /must exceed declared design budgets/,
+  );
+  await assert.rejects(
+    prepareNativeDeployment({ ...example, workWindow: "420" }),
+    /must exceed declared design budgets/,
+  );
+});
