@@ -1001,6 +1001,7 @@ if (phase === "verify-resume") {
   ) as { minimumContextSlot?: string };
   assert.ok(BigInt(saved.minimumContextSlot ?? "0") > 0n);
   staleReadFence = BigInt(saved.minimumContextSlot!);
+  if (coldMode) staleReadAddress = addresses.epoch;
   const before = broadcasts;
   await assert.rejects(client.tick(), /Minimum context slot/);
   assert.equal(staleReadFence, undefined);
