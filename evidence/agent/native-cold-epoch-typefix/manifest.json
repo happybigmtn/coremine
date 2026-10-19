@@ -1,0 +1,124 @@
+{
+  "phase": "SOURCE_CORRECTION_PLUS_ACTUAL_STATIC_DATA",
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "base_failed_evidence": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+  "changed_source": {
+    "path": "solana/tests/native_client_svm.ts",
+    "before_sha256": "0e8d069a5c3d70a3e5b8a671bc9f421dad3466fbc18cc70e209eeefd9da13db8",
+    "after_sha256": "6f4649f43a42837804b943e633a81078eb142bc9f49dd63d0531e108eb65a963",
+    "bytes": 69893
+  },
+  "all_other_source_images_unchanged": true,
+  "original_failed_manifest": {
+    "path": "evidence/agent/native-cold-epoch-validation-failure/manifest.json",
+    "sha256": "7cb9f1c0203dab838bf301e68f425c878c1019084c5c9eed0b013eb8c54b131f"
+  },
+  "raw_artifacts": [
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/inputs.expected.sha256",
+      "bytes": 6412,
+      "sha256": "f9186a8da8d71065e2c4b55e1c4a287d2becedbdedf8d677adc7a64155b0ea06"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/preparation.json",
+      "bytes": 576,
+      "sha256": "fd9a0178ce7171fa429ebf2135605a024bda61a72333142a212250cd6cfdf57a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/resources.json",
+      "bytes": 876,
+      "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/source.expected.sha256",
+      "bytes": 60931,
+      "sha256": "a407919137d7413029551c64edcfeffb60760a528c722cfd71272ded5ccfe55b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/command.txt",
+      "bytes": 265,
+      "sha256": "2d716297b7af645030aa271e953d15ce664ffe4415843664e363c91d94f66d2b"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-after.check",
+      "bytes": 3746,
+      "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/inputs-before.check",
+      "bytes": 3746,
+      "sha256": "dc3cc7fa788d78694c5d786c908c066710afbc032d4bfb50c832a4693cdf044a"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/meta",
+      "bytes": 29,
+      "sha256": "2ea27f59606e46b306904d83d3f8cf7fbf8509d2ca043f3a17e9e2a7d35d5568"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/source-after.check",
+      "bytes": 39169,
+      "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/source-before.check",
+      "bytes": 39169,
+      "sha256": "b524d4f2cd6c1069abef8e26df34dad0cd250c262fd96956fd101cd98ec0bf92"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/strict/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-cold-epoch-typefix/raw/validate.sh",
+      "bytes": 2815,
+      "sha256": "e615b6a9aa8501e9d33906a29fad3bf6d1a7edb48950da0ff3b48f7c9ba3f2de"
+    }
+  ],
+  "resources": {
+    "path": "evidence/agent/native-cold-epoch-typefix/resources.json",
+    "bytes": 876,
+    "sha256": "3b10b79d1a447d0eece84d17dcab1e8d707bfa12671d30cda29268b597b9558d"
+  },
+  "handoff": {
+    "path": "evidence/agent/native-cold-epoch-typefix/handoff.md",
+    "bytes": 1871,
+    "sha256": "8bd732403dd280f720106a3dd2a856d003f44ab3896821e85334e28eefdf4b4e"
+  },
+  "final_independent_reviews": "PENDING; units/host/SVM UNRUN"
+}

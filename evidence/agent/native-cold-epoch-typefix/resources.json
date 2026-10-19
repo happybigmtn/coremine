@@ -1,0 +1,26 @@
+{
+  "phase": "ELIGIBLE_SOURCE_STATIC_PREFLIGHT_ONLY",
+  "source": "bd088c9b4b40e1a776f412258f8018b968e9960f",
+  "base_failed_evidence": "2af248177c5b558004a0a3f52952036f58ae4cb5",
+  "strict": {
+    "child_exit": 0,
+    "outer_exit": 0,
+    "integrity_exit": 0,
+    "seconds": 0.408,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "limit_seconds": 60,
+    "kill_grace_seconds": 5
+  },
+  "source_images_fixed": 351,
+  "input_images_fixed": 43,
+  "node_cache_fixed": 4155,
+  "source_change": "one explicit mutable byte copy at test PDA seed",
+  "units": "UNRUN",
+  "Cargo_host": "UNRUN",
+  "C_or_SBF_build": "UNRUN",
+  "miner_or_SVM": "UNRUN",
+  "transaction_fee_rent_CU": "UNKNOWN; no target runtime",
+  "budget_relationship": "Distinct assigned static preflight; no transfer of prior unused599.568 seconds",
+  "independent_affected_source_static_data_reviews": "REQUIRED"
+}
