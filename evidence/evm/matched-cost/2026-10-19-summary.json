@@ -1,0 +1,68 @@
+{
+  "baseline": "5faedae0d944ab17ffaed4be66dfbb88d493dc46",
+  "candidate_head": "15325e8d37351ffc87a024ec26b8f030a3e45bae",
+  "gas_price_wei": 2000000000,
+  "native_binary_sha256": "d762ee22f277b84baec0ea721ca695c52075ba23c1409b100af34e4f5497f736",
+  "currencies": [
+    {
+      "configuration": "prrp-local",
+      "symbol": "PRRP",
+      "chain_id": 31337,
+      "deployment_gas": {
+        "baseline": 5497165,
+        "candidate": 5491095
+      },
+      "shared_advance_gas_on_baseline_runtime": {
+        "advance-start": 140654,
+        "advance-seed": 100282
+      },
+      "epoch_claim_gas": {
+        "baseline": {
+          "commit": 59265,
+          "prove": 540843,
+          "collect": 241890,
+          "total": 841998
+        },
+        "candidate": {
+          "commit": 59265,
+          "prove": 539019,
+          "collect": 241890,
+          "total": 840174
+        }
+      },
+      "matched_claim_gas_delta": 1824,
+      "additional_deployment_gas": -6070,
+      "gas_break_even_claims_if_positive_gain": 0
+    },
+    {
+      "configuration": "copper-local",
+      "symbol": "COPR",
+      "chain_id": 31338,
+      "deployment_gas": {
+        "baseline": 5497201,
+        "candidate": 5491143
+      },
+      "shared_advance_gas_on_baseline_runtime": {
+        "advance-start": 140654,
+        "advance-seed": 100282
+      },
+      "epoch_claim_gas": {
+        "baseline": {
+          "commit": 59265,
+          "prove": 540445,
+          "collect": 241890,
+          "total": 841600
+        },
+        "candidate": {
+          "commit": 59265,
+          "prove": 538659,
+          "collect": 241890,
+          "total": 839814
+        }
+      },
+      "matched_claim_gas_delta": 1786,
+      "additional_deployment_gas": -6058,
+      "gas_break_even_claims_if_positive_gain": 0
+    }
+  ]
+}
