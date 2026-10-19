@@ -1,12 +1,18 @@
-# PERP contract workspace. A nested Foundry project: the repository's root
+# Contract workspace. A nested Foundry project: the repository's root
 # foundry.toml does not see it and it does not see contracts/src or contracts/test.
-# Settings are explained in README.md. Run from the repository root:
+# Run from the repository root:
 #   forge test --root contracts/perp --offline
 #
-# One build profile for each chain. A profile differs from the others in the directory that the
-# import path `prrp-chain/` names, which holds that chain's PrrpChainLayer, and in the directory
-# that `prrp-release/` names, which holds the approved configuration of the release being built.
-# The default profile is the HyperEVM build, so the command above and
+# The core contracts (src/core/) inherit `ChainLayer` through the import path `chain-layer/`.
+# A named independent configuration (configurations/<name>.json) is built by
+# `python -m coremine.build`, which maps `chain-layer/` to the generic EVM layer in chains/evm/
+# and `chain-configuration/` to the directory it writes for that configuration.
+#
+# The profiles below are the PRRP configuration's builds (configurations/prrp/), one for each of
+# its chains. A profile differs from the others in the directory that `chain-layer/` names, which
+# holds that chain's PRRP layer, and in the directory that `prrp-release/` names, which holds the
+# approved configuration of the PRRP release being built. The default profile is PRRP's HyperEVM
+# build, which the test suite under test/ runs over, so the command above and
 #   FOUNDRY_PROFILE=hyperevm forge test --root contracts/perp --offline
 # build the same thing. Every other setting is inherited from the default profile.
 #
@@ -29,8 +35,8 @@ optimizer_runs = 200
 via_ir = false
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=src/chains/hyperevm/",
-    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "chain-layer/=configurations/prrp/chains/hyperevm/",
+    "prrp-release/=configurations/prrp/chains/hyperevm/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 no_match_path = "test/chains/elysium/*"
@@ -45,8 +51,8 @@ fs_permissions = [
 [profile.hyperevm]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=src/chains/hyperevm/",
-    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "chain-layer/=configurations/prrp/chains/hyperevm/",
+    "prrp-release/=configurations/prrp/chains/hyperevm/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 
@@ -56,8 +62,8 @@ remappings = [
 [profile.hyperevm-rehearsal]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=src/chains/hyperevm/",
-    "prrp-release/=src/chains/hyperevm/releases/rehearsal/",
+    "chain-layer/=configurations/prrp/chains/hyperevm/",
+    "prrp-release/=configurations/prrp/chains/hyperevm/releases/rehearsal/",
     "prrp-chain-facts/=test/chains/facts/hyperevm/",
 ]
 
@@ -69,8 +75,8 @@ remappings = [
 [profile.elysium]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=src/chains/elysium/",
-    "prrp-release/=src/chains/elysium/releases/testnet/",
+    "chain-layer/=configurations/prrp/chains/elysium/",
+    "prrp-release/=configurations/prrp/chains/elysium/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
 match_path = "test/chains/elysium/*"
@@ -95,8 +101,8 @@ no_match_path = "test/chains/HyperEvmChainLayer.t.sol"
 [profile.elysium-test-values]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=test/chains/elysium-test-values/",
-    "prrp-release/=src/chains/elysium/releases/testnet/",
+    "chain-layer/=test/chains/elysium-test-values/",
+    "prrp-release/=configurations/prrp/chains/elysium/releases/testnet/",
     "prrp-chain-facts/=test/chains/facts/elysium/",
 ]
 no_match_path = "test/{chains/HyperEvmChainLayer.t.sol,chains/hyperevm/*,chains/elysium/ElysiumLayerAsBuilt.t.sol,mining/PrrpMineEntryGas.t.sol}"
@@ -109,8 +115,8 @@ gas_limit = "18446744073709551615"
 [profile.checklist-standin]
 remappings = [
     "@openzeppelin/contracts/=../../tutorial/contracts/lib/openzeppelin-contracts/contracts/",
-    "prrp-chain/=test/chains/checklist-standin/",
-    "prrp-release/=src/chains/hyperevm/releases/testnet/",
+    "chain-layer/=test/chains/checklist-standin/",
+    "prrp-release/=configurations/prrp/chains/hyperevm/releases/testnet/",
 ]
 
 [fuzz]

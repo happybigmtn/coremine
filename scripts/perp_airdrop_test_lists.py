@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from perp_reference import airdrop, mining, schedule  # noqa: E402
+from coremine.configurations import prrp  # noqa: E402
 
 FIXTURE = ROOT / 'contracts' / 'perp' / 'test' / 'fixtures' / 'prrp_airdrop_test_lists.json'
 FORMAT = 'prrp-airdrop-test-lists-v1'
@@ -57,7 +58,7 @@ def _path_of_33() -> dict:
 
 
 def build() -> dict:
-    ceiling = schedule.AIRDROP_CEILING
+    ceiling = prrp.AIRDROP_CEILING
     return {
         'claims': {'path_of_33_reaching_its_root': _path_of_33()},
         'format': FORMAT,

@@ -27,6 +27,7 @@ TIP_VECTORS = DIRECTORY / 'tip-vectors.json'
 
 from perp_reference import mining, schedule  # noqa: E402
 from perp_reference.mining import Mine, Refused  # noqa: E402
+from coremine.configurations import prrp as configured  # noqa: E402
 
 N = int(json.loads((DIRECTORY / 'test_modulus.json').read_text())['n'], 16)
 HALF = (N - 1) // 2
@@ -37,7 +38,8 @@ SENDER = bytes(range(0x71, 0x85))
 NOBODY = bytes(20)
 B = 41_666_666666666666666666           # the first era's budget: 41,666.666666666666666666 PRRP in base units
 PRRP = 10 ** 18
-MINE = Mine(chain_id=31337, address=ADDRESS, modulus=N, squarings=1000, rounds=64)
+MINE = Mine(chain_id=31337, address=ADDRESS, modulus=N, squarings=1000, rounds=64,
+            first_budget=configured.FIRST_BUDGET)
 EPOCH = 2
 SEED = bytes(range(0x60, 0x80))
 
@@ -149,12 +151,19 @@ class ProofWithTipTermsTests(unittest.TestCase):
         self.assertEqual(refusal(self, submit, MINE, self.proof, recorded(), B, PAYEE,
                                  y=big(self.proof.result)[1:]), 'result_length')
 
-    def test_the_default_first_era_budget_is_one_million_prrp_a_day(self):
-        self.assertEqual(MINE.first_budget, B)
+    def test_the_prrp_configuration_first_era_budget_is_one_million_prrp_a_day(self):
+        self.assertEqual(configured.FIRST_BUDGET, B)
         self.assertEqual(B, 1_000_000 * PRRP // 24)
         for budget in (0, 1 << 88):
             with self.assertRaises(ValueError):
                 Mine(31337, ADDRESS, N, 1000, 64, first_budget=budget)
+
+    def test_a_model_given_no_first_budget_checks_an_untipped_proof_and_cannot_check_a_tip(self):
+        unconfigured = Mine(31337, ADDRESS, N, 1000, 64)
+        proof = mining.prove(unconfigured, EPOCH, SEED, RECIPIENT)
+        submit(unconfigured, proof, recorded(with_terms(self.w, 0, NOBODY)), 0, NOBODY)
+        with self.assertRaises(ValueError):
+            submit(unconfigured, proof, recorded(with_terms(self.w, 1, PAYEE)), 1, PAYEE)
 
     def test_a_proof_resubmitted_with_other_terms_finds_no_recorded_commitment(self):
         records = recorded(with_terms(self.w, 20 * PRRP, PAYEE))
@@ -354,7 +363,7 @@ def raw(text):
 
 
 def run_model(*args):
-    return subprocess.run([sys.executable, '-B', '-m', 'perp_reference', *args], cwd=ROOT, capture_output=True,
+    return subprocess.run([sys.executable, '-B', '-m', 'coremine.configurations.prrp', *args], cwd=ROOT, capture_output=True,
                           text=True)
 
 

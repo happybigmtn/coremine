@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpChainLayer} from "prrp-chain/PrrpChainLayer.sol";
-import {PrrpChainRules} from "../../../src/chains/common/PrrpChainRules.sol";
+import {ChainLayer} from "chain-layer/ChainLayer.sol";
+import {ChainRules} from "../../../src/chains/common/ChainRules.sol";
 import {vm} from "../../Vm.sol";
 
 /// Test only: the chain layer of this build with its block reference read made public.
-contract LayerReading is PrrpChainLayer {
+contract LayerReading is ChainLayer {
     function blockReference() external view returns (uint256) {
         return _blockReference();
     }
@@ -59,25 +59,25 @@ contract ElysiumBlockReferenceTest {
 
     function testARefusalFailsTheReadInsteadOfGivingBlockZero() public {
         _place(address(new BuiltInRefusing()));
-        vm.expectRevert(PrrpChainRules.BlockReferenceUnavailable.selector);
+        vm.expectRevert(ChainRules.BlockReferenceUnavailable.selector);
         layer.blockReference();
     }
 
     function testAnEmptyAnswerFailsTheReadInsteadOfGivingBlockZero() public {
         _place(address(new BuiltInSilent()));
-        vm.expectRevert(PrrpChainRules.BlockReferenceUnavailable.selector);
+        vm.expectRevert(ChainRules.BlockReferenceUnavailable.selector);
         layer.blockReference();
     }
 
     function testAnAnswerOfAnotherSizeFailsTheReadInsteadOfGivingBlockZero() public {
         _place(address(new BuiltInShort()));
-        vm.expectRevert(PrrpChainRules.BlockReferenceUnavailable.selector);
+        vm.expectRevert(ChainRules.BlockReferenceUnavailable.selector);
         layer.blockReference();
     }
 
     function testNoContractAtAllFailsTheReadInsteadOfGivingBlockZero() public {
         vm.etch(address(0x64), "");
-        vm.expectRevert(PrrpChainRules.BlockReferenceUnavailable.selector);
+        vm.expectRevert(ChainRules.BlockReferenceUnavailable.selector);
         layer.blockReference();
     }
 }

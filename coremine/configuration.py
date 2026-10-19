@@ -164,23 +164,16 @@ def validate_startup_data(manifest, observations):
 
 
 def generate(path, output):
+    """Write the build directory of a named configuration: its `ChainConfiguration` library, which the
+    generic EVM chain layer (`contracts/perp/chains/evm/ChainLayer.sol`) reads through the import path
+    `chain-configuration/`, and the validated configuration with its approval fingerprints."""
     config = load(path)
     hashes = fingerprints(config)
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    # Retain the established EVM block/hash and per-item controls; change only the
-    # explicitly configured chain identity and exact constructor approval hashes.
-    layer = (ROOT / 'contracts/perp/src/chains/hyperevm/PrrpChainLayer.sol').read_text()
-    layer = layer.replace('"../common/PrrpChainRules.sol"', '"core-chain-rules/PrrpChainRules.sol"')
-    layer = layer.replace('"prrp-release/PrrpApprovedRelease.sol"', '"./ApprovedConfiguration.sol"')
-    layer = layer.replace('PrrpApprovedRelease', 'ApprovedConfiguration')
-    layer = layer.replace('if (chainNumber == LOCAL_CHAIN) return ChainKind.Local;', '')
-    layer = layer.replace('if (chainNumber == HYPEREVM_TESTNET)', f'if (chainNumber == {config["chain_id"]})')
-    layer = layer.replace('contractName == "PrrpMine"', 'contractName == "CoreMine"')
-    layer = layer.replace('contractName == "PrrpToken"', 'contractName == "CoreToken"')
-    (output / 'PrrpChainLayer.sol').write_text(layer)
-    (output / 'ApprovedConfiguration.sol').write_text('// SPDX-License-Identifier: MIT\npragma solidity ^0.8.30;\n'
-        f'library ApprovedConfiguration {{ bytes32 internal constant MINE = {hashes["mine"]}; '
+    (output / 'ChainConfiguration.sol').write_text('// SPDX-License-Identifier: MIT\npragma solidity ^0.8.30;\n'
+        f'library ChainConfiguration {{ uint256 internal constant CHAIN_ID = {config["chain_id"]}; '
+        f'bytes32 internal constant MINE = {hashes["mine"]}; '
         f'bytes32 internal constant TOKEN = {hashes["token"]}; }}\n')
     (output / 'configuration.json').write_text(json.dumps(config | {'fingerprints': hashes}, indent=2) + '\n')
     return output

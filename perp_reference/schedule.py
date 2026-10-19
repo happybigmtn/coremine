@@ -4,11 +4,10 @@ Source: docs/specs/prrp/token-and-mining.md, sections 1.2, 1.3, 3.3, 3.7 and 6. 
 file is docs/specs/prrp-emission-vectors/README.md; where the two differ the description is the claim and this file
 is the bug.
 
-Every amount is a whole number of base units (one PRRP is 10^18). Times are seconds. Nothing here reads a chain.
+Every amount is a whole number of the configured token's base units, and every figure of a schedule (the first
+budget, the window, the era length) is an argument: a named configuration supplies them
+(`coremine/configurations/`). Times are seconds. Nothing here reads a chain.
 """
-
-from coremine.configurations.prrp import (BASE_UNITS, FIRST_BUDGET, WINDOW,
-                                        ERA_LENGTH, REHEARSAL_ERA_LENGTH, AIRDROP_CEILING)
 
 LAST_ERA = 76                                    # the last era whose epochs have a budget
 
@@ -43,7 +42,7 @@ def lifetime_mined(first_budget: int, era_length: int) -> int:
 
 
 def mined_ceiling(first_budget: int, window: int, era_length: int, t0: int, t: int) -> int:
-    """The token's own bound on mined PRRP at time t: the budgets of the slots of the whole windows elapsed since
+    """The token's own bound on mined coins at time t: the budgets of the slots of the whole windows elapsed since
     t0, as whole eras plus a remainder. The loop runs over eras, at most seventy-six times, never over slots."""
     if window < 1 or era_length < 1:
         raise ValueError('the window and the era each have a length of at least one')
@@ -99,7 +98,3 @@ def break_even_count(epoch_budget: int, tip: int):
     if tip == 0:
         return None
     return epoch_budget // (tip + 1) + 1
-
-
-MINED_CEILING = lifetime_mined(FIRST_BUDGET, ERA_LENGTH)
-LARGEST_SUPPLY = MINED_CEILING + AIRDROP_CEILING

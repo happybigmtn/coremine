@@ -3,8 +3,8 @@ pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 import {CoreToken} from "../../src/core/CoreToken.sol";
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 import {settingsVm} from "./PrrpMineManyItemsGas.t.sol";
 
@@ -77,7 +77,7 @@ contract PrrpMineDeploymentRouteTest {
     uint256 constant DEPLOYED_CODE_LIMIT = 24_576;
 
     // token-and-mining.md, section 6, and the placeholders of the test-network release
-    // (`src/chains/hyperevm/releases/testnet/mining-configuration.json`).
+    // (`configurations/prrp/chains/hyperevm/releases/testnet/mining-configuration.json`).
     uint256 constant T_PLACEHOLDER = 1_840_000_000;
     uint256 constant W = 3600;
     uint256 constant P = 3600;

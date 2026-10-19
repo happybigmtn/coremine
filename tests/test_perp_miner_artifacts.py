@@ -5,8 +5,8 @@ more from nothing into another directory, and the tests read the index directory
 Hashes are taken again here from the files; the kind of each program is read from its own header; what this
 processor has is read from /proc/cpuinfo.
 
-The build needs its three pinned input archives in the cache (`~/.cache/prrp-miner-build`, or the directory named
-by PRRP_MINER_BUILD_CACHE). It fetches nothing from a test: without them the build tests are skipped, and
+The build needs its three pinned input archives in the cache (`~/.cache/coremine-miner-build`, or the directory named
+by COREMINE_MINER_BUILD_CACHE). It fetches nothing from a test: without them the build tests are skipped, and
 `python -B perp_miner/build_artifacts.py --out perp_miner/build/artifacts --fetch` puts them there. The two builds
 and the checks take about three minutes.
 
@@ -38,7 +38,7 @@ from perp_miner import artifact_checks as checks  # noqa: E402
 from perp_miner import artifact_index as index_of  # noqa: E402
 from perp_miner import build_artifacts as building  # noqa: E402
 
-CACHE = pathlib.Path(os.environ.get('PRRP_MINER_BUILD_CACHE', building.DEFAULT_CACHE))
+CACHE = pathlib.Path(os.environ.get('COREMINE_MINER_BUILD_CACHE', building.DEFAULT_CACHE))
 SCRIPT = ROOT / 'perp_miner/build_artifacts.py'
 README = (ROOT / 'perp_miner/README.md').read_text()
 RECORDED = ROOT / 'docs/research/perp-expansion/miner-artifacts/manifest.json'

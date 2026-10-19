@@ -2,8 +2,8 @@
 pragma solidity ^0.8.30;
 import {CoreToken} from "../../src/core/CoreToken.sol";
 
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
 import {vm} from "../Vm.sol";
 import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
 
@@ -350,10 +350,10 @@ contract PrrpTokenTest {
 
     function testNoConfigurationIsApprovedForAPublicChainYet() public {
         vm.chainId(PUBLIC_CHAIN);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(address(this), B, W, H, T0, bytes32(0));
         vm.chainId(999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, 999));
         new PrrpToken(address(this), B, W, H, T0, bytes32(0));
     }
 }

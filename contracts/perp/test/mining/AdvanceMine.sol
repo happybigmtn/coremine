@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 
 /// @notice Test only: the mine built over a chain layer whose block reference the test sets and
 /// whose answer for a block's hash the test chooses: a hash, a zero hash, no answer at all (the

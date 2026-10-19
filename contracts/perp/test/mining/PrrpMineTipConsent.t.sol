@@ -2,7 +2,7 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {CollectionMine} from "./CollectionMine.sol";
 import {vm} from "../Vm.sol";
 import {proofVm} from "./ProofVectors.sol";

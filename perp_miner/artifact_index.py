@@ -10,8 +10,8 @@ Nothing here publishes anything. The index is a directory on this machine, and `
 
     python -B perp_miner/artifact_index.py serve <index directory> [--port <port>]
 
-serves the files, and the image by the read half of the registry protocol (`/v2/prrp/miner/manifests/<tag or
-digest>`, `/v2/prrp/miner/blobs/<digest>`), which is what `docker pull localhost:<port>/prrp/miner:<version>` asks.
+serves the files, and the image by the read half of the registry protocol (`/v2/coremine/miner/manifests/<tag or
+digest>`, `/v2/coremine/miner/blobs/<digest>`), which is what `docker pull localhost:<port>/coremine/miner:<version>` asks.
 
 For the package of ticket 117: `artifact_for(index, platform)` gives the file of the miner for a platform after
 comparing its hash with the manifest's, and refuses a file whose hash is another. The package builds no miner of
@@ -38,7 +38,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from perp_miner.artifact_checks import Program  # noqa: E402
 
 MANIFEST_FILE = 'manifest.json'
-IMAGE_NAME = 'prrp/miner'
+IMAGE_NAME = 'coremine/miner'
 BUILT_NOT_RUN = 'built, not run'
 PLATFORMS = ('linux-x86_64', 'linux-aarch64', 'macos-arm64', 'container-linux-amd64')
 OCI_MANIFEST = 'application/vnd.oci.image.manifest.v1+json'

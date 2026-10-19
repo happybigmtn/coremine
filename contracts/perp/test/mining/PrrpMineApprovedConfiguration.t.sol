@@ -2,9 +2,9 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
 import {vm} from "../Vm.sol";
 import {miningVm} from "./MiningVm.sol";
 
@@ -112,7 +112,7 @@ contract MineWhoseTokenHasAnotherStart is MineThatHandsItsTokenOtherValues {
 /// - `default` and `hyperevm`: the test-network release of the HyperEVM layer, public chain 998;
 /// - `hyperevm-rehearsal`: the throwaway rehearsal's release of the same layer, which differs in
 ///   the era length alone, 72 for 3,500;
-/// - `elysium-test-values`: the Elysium layer (`src/chains/elysium/`, ticket 193) with five of
+/// - `elysium-test-values`: the Elysium layer (`configurations/prrp/chains/elysium/`, ticket 193) with five of
 ///   the mine's gas constants set to test values, public chain 99801. Its release is a
 ///   placeholder with the values of the HyperEVM test-network release.
 ///
@@ -258,9 +258,9 @@ contract PrrpMineApprovedConfigurationTest {
     /// whose refusal does not depend on the leaves limit: the configuration is checked first.
     function testTheMineAsBuiltRefusesAnotherConfigurationWithTheFingerprintItOffered() public {
         vm.chainId(publicChain);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpMine(rsa2048, 1, W, P, B, era, R, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, 0, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
     }
 
@@ -278,7 +278,7 @@ contract PrrpMineApprovedConfigurationTest {
         }
         vm.expectRevert(
             abi.encodeWithSelector(
-                PrrpChainRules.ChainConstantNotSet.selector, publicChain, bytes32("recordLeaves maximum leaves")
+                ChainRules.ChainConstantNotSet.selector, publicChain, bytes32("recordLeaves maximum leaves")
             )
         );
         new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, R, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
@@ -303,13 +303,13 @@ contract PrrpMineApprovedConfigurationTest {
         vm.chainId(publicChain);
         uint256[7] memory values = _approved();
 
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new MineWhoseTokenHasAnotherBudget(rsa2048, values, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new MineWhoseTokenHasAnotherWindow(rsa2048, values, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new MineWhoseTokenHasAnotherEraLength(rsa2048, values, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new MineWhoseTokenHasAnotherStart(rsa2048, values, ROOT_PLACEHOLDER);
 
         // The same stand-ins deploy where nothing is checked, so the refusals above are the
@@ -326,15 +326,15 @@ contract PrrpMineApprovedConfigurationTest {
         PrrpToken token = new PrrpToken(ANYONE, B, W, era, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
         require(token.eraLength() == era, "the approved schedule deploys");
 
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(ANYONE, B + 1, W, era, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(ANYONE, B, W + 1, era, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(ANYONE, B, W, otherReleasesEra, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(ANYONE, B, W, era, T0_PLACEHOLDER + 1, ROOT_PLACEHOLDER);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpToken(ANYONE, B, W, era, T0_PLACEHOLDER, bytes32(0));
     }
 
@@ -365,16 +365,16 @@ contract PrrpMineApprovedConfigurationTest {
     /// chain's public number and refuses the other chain's, even with its approved values.
     function testThisBuildRefusesThePublicChainNumberOfTheOtherChainsLayer() public {
         vm.chainId(anotherLayersChain);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, anotherLayersChain));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, anotherLayersChain));
         new ApprovedMineWithALeavesLimit(rsa2048, _approved(), ROOT_PLACEHOLDER);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, anotherLayersChain));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, anotherLayersChain));
         new PrrpMine(rsa2048, T_PLACEHOLDER, W, P, B, era, R, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, anotherLayersChain));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, anotherLayersChain));
         new PrrpToken(ANYONE, B, W, era, T0_PLACEHOLDER, ROOT_PLACEHOLDER);
 
         // HyperEVM mainnet is listed by neither.
         vm.chainId(999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, 999));
         new ApprovedMineWithALeavesLimit(rsa2048, _approved(), ROOT_PLACEHOLDER);
     }
 
@@ -495,7 +495,7 @@ contract PrrpMineApprovedConfigurationTest {
             revert(string.concat("deployed with ", what));
         } catch (bytes memory reason) {
             require(
-                reason.length >= 4 && bytes4(reason) == PrrpChainRules.ConfigurationNotApproved.selector,
+                reason.length >= 4 && bytes4(reason) == ChainRules.ConfigurationNotApproved.selector,
                 string.concat("refused as a configuration that is not approved: ", what)
             );
         }

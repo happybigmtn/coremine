@@ -2,7 +2,7 @@
 // Written for this project. Not taken from, and not built on, a library or another project's contracts.
 pragma solidity ^0.8.30;
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 
 /// @notice TEST ONLY, never part of a release: the mine, with its own constructor arguments in
 /// their own order, over a chain layer that declares a largest number of leaves in one

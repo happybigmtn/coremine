@@ -33,9 +33,9 @@ Both files state the chain number and the contract address they were made for.
 
 From the repository root; `$PY` is `~/.local/share/papertrade-tooling/venv/bin/python`.
 
-    $PY -B -m perp_reference check --vectors mining-99801      # this directory's vectors.json reproduces
-    $PY -B -m perp_reference check --vectors tip-99801         # and its tip-vectors.json
-    $PY -B -m perp_reference write --vectors all               # every vector file of the model, these two included
+    $PY -B -m coremine.configurations.prrp check --vectors mining-99801     # this directory's vectors.json reproduces
+    $PY -B -m coremine.configurations.prrp check --vectors tip-99801     # and its tip-vectors.json
+    $PY -B -m coremine.configurations.prrp write --vectors all     # every vector file of the model, these two included
     $PY -B -m unittest discover -s tests -p 'test_perp_chain_vectors.py'        # a second computation, apart from the model
     $PY -B -m unittest discover -s tests -p 'test_perp_miner_chain_99801.py'    # the reference miner against the set
 

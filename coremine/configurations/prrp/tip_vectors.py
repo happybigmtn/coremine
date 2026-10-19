@@ -12,15 +12,17 @@ nothing about the real modulus or the setup assumption. Every address is artific
 import hashlib
 import json
 
-from . import mining, schedule, vectors
-from .mining import Mine, Records, Refused
-from .vectors import hx, val
+from perp_reference import mining, schedule, vectors
+from perp_reference.mining import Mine, Records, Refused
+from perp_reference.vectors import hx, val
+
+from coremine.configurations import prrp
 
 FORMAT = 'prrp-tip-vectors-v1'
 VECTOR_FILE = vectors.DIRECTORY / 'tip-vectors.json'
 
-B, H = schedule.FIRST_BUDGET, schedule.ERA_LENGTH
-PRRP = schedule.BASE_UNITS
+B, H = prrp.FIRST_BUDGET, prrp.ERA_LENGTH
+PRRP = prrp.BASE_UNITS
 NOBODY = bytes(20)
 PAYEE = mining.keccak(b'prrp-tip-vectors payee')[:20]            # a relayer the miner names
 OTHER = mining.keccak(b'prrp-tip-vectors another payee')[:20]    # an address the miner did not name

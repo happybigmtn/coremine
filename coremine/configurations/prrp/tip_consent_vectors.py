@@ -2,7 +2,7 @@
 import json
 from eth_account import Account
 from eth_keys.constants import SECPK1_N
-from . import mining, mining_tip, vectors
+from perp_reference import mining, mining_tip, vectors
 
 FILE = vectors.DIRECTORY / 'tip-consent-v2.json'
 

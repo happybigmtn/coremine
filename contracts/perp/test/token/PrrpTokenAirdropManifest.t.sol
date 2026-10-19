@@ -2,8 +2,8 @@
 pragma solidity ^0.8.30;
 import {CoreToken} from "../../src/core/CoreToken.sol";
 
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {airdropVm} from "./AirdropLists.sol";
 

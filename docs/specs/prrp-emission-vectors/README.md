@@ -11,7 +11,8 @@ Where this file and the specification differ, the specification wins and this fi
 |---|---|
 | `README.md` | this description |
 | `vectors.json` | the vectors, format `prrp-emission-vectors-v1`, written by the reference model |
-| `perp_reference/` (repository root) | the reference model: `schedule.py` (eras, budgets, ceiling, reward), `airdrop.py` (leaf, path, tree builder, entitlements), `emission_vectors.py` (this vector file), `__main__.py` (command line) |
+| `perp_reference/` (repository root) | the reference model: `schedule.py` (eras, budgets, ceiling, reward), `airdrop.py` (leaf, path, tree builder, entitlements), `__main__.py` (command line) |
+| `coremine/configurations/prrp/` | PRRP's configuration: its constants (`__init__.py`), `emission_vectors.py` (this vector file) and its command line (`__main__.py`) |
 | `tests/test_perp_emission_reference.py` | the checks |
 
 **The first part is unchanged.** Ticket 02 published `docs/specs/perp-mining-vectors/` (description, `vectors.json`
@@ -36,9 +37,9 @@ have separate format names and are versioned separately.
 From the repository root, with the tooling interpreter (`~/.local/share/papertrade-tooling/venv/bin/python`, which
 has `pycryptodome` for Keccak-256 and `web3` for the tests):
 
-    python -B -m perp_reference check --vectors emission          # rebuild in memory, compare byte for byte; exit 1 if different
-    python -B -m perp_reference write --vectors emission          # rewrite vectors.json
-    python -B -m perp_reference write --vectors emission --out F  # write somewhere else
+    python -B -m coremine.configurations.prrp check --vectors emission          # rebuild in memory, compare byte for byte; exit 1 if different
+    python -B -m coremine.configurations.prrp write --vectors emission          # rewrite vectors.json
+    python -B -m coremine.configurations.prrp write --vectors emission --out F  # write somewhere else
     python -B -m perp_reference check                             # the first file, exactly as before
     python -B -m unittest discover -s tests -p 'test_perp_emission_reference.py'
 

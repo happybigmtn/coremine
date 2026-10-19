@@ -36,8 +36,10 @@ and test vectors from PRRP. Mining rewards require a verifiable delay computatio
 a mined claim can be collected once its epoch is final.
 
 Development is in progress. The current extraction builds independently of the
-exchange and retains its original mining semantics. Generic native EVM deployments
-pass two named local configurations. A bounded native Solana Anchor v2 mining
+exchange and retains its original mining semantics. The kit is generic: PRRP is one
+named configuration beside Copper, and both pass the local lifecycle on EVM
+(`configurations/<name>.json`) and on the Solana program (`solana/configs/<name>.json`);
+see [the native EVM guide](docs/native-evm.md#the-kit-and-its-named-configurations). A bounded native Solana Anchor v2 mining
 lifecycle is under development; full native support and shared-currency
 interoperability remain required work. Independent per-chain deployment supplies are separate currencies. A shared
 currency requires an authenticated conservation mechanism and is a later stage.
@@ -51,10 +53,11 @@ with Solidity 0.8.30. Resolve the Python environment with `uv sync --frozen`.
 forge build --root contracts/perp --offline
 uv run python -B -m unittest discover -s tests -p test_perp_mining_reference.py -v
 uv run python -B -m perp_reference check --vectors all
+uv run python -B -m coremine.configurations.prrp check --vectors all
 ```
 
 The reference test checks the published encodings and proof equations using an
-independent arithmetic oracle. The native C miner's 36 focused arithmetic, checkpoint/restart and file-access
+independent arithmetic oracle; the second check rebuilds PRRP's published vector files. The native C miner's 36 focused arithmetic, checkpoint/restart and file-access
 tests pass, with the existing opt-in 2**30 workload skipped. Seven local-chain
 tests exercise the real miner's mine/commit/prove/collect journey against Anvil:
 
@@ -80,9 +83,9 @@ Source extraction history and its exact mapping are described in
 The [native EVM guide](docs/native-evm.md) documents generic configurations,
 unsigned builds and complete short local lifecycle commands for PRRP and Copper.
 The EVM mining worker is `perp_miner/keep_mining.py`: one command with preflight,
-persisted jobs, JSON `status` and `stop`, and the local chain or chain 998
-through its checked configuration only, unless the chain number is given as an
-explicit opt-in.
+persisted jobs, JSON `status` and `stop`, and the local chain or a chain with a
+checked configuration (`configurations/checked-chains.json`; PRRP lists chain 998)
+only, unless the chain number is given as an explicit opt-in.
 Their supplies are independent. The examples use a public-factor test modulus.
 
 The [native Solana guide](docs/native-solana.md) describes the bounded local

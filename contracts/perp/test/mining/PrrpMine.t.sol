@@ -2,8 +2,8 @@
 pragma solidity ^0.8.30;
 import {CoreMine} from "../../src/core/CoreMine.sol";
 
-import {PrrpChainRules} from "../../src/chains/common/PrrpChainRules.sol";
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
+import {ChainRules} from "../../src/chains/common/ChainRules.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
 import {vm} from "../Vm.sol";
 import {miningVm, MiningVm} from "./MiningVm.sol";
 import {PUBLIC_CHAIN} from "prrp-chain-facts/ChainFacts.sol";
@@ -88,10 +88,10 @@ contract PrrpMineTest {
 
     function testAPublicChainRefusesTheMineWhileNoConfigurationIsApproved() public {
         vm.chainId(PUBLIC_CHAIN);
-        vm.expectPartialRevert(PrrpChainRules.ConfigurationNotApproved.selector);
+        vm.expectPartialRevert(ChainRules.ConfigurationNotApproved.selector);
         new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
         vm.chainId(999);
-        vm.expectRevert(abi.encodeWithSelector(PrrpChainRules.ChainNotListed.selector, 999));
+        vm.expectRevert(abi.encodeWithSelector(ChainRules.ChainNotListed.selector, 999));
         new PrrpMine(modulus, T, W, P, B, H, R, T0, bytes32(0));
     }
 

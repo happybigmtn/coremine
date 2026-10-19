@@ -114,16 +114,17 @@ transaction; authorization belongs to the client that calls it. The direct comma
     python -B perp_miner/mine_epoch.py --settings <chain settings file> --mine 0x<mine> --recipient 0x<address> \
         --sending-key-file <file> --dir <directory for saved values>
 
-`mine_epoch.py` mines one epoch and ends with the collected PRRP at the recipient, using no service. It joins three
+`mine_epoch.py` mines one epoch and ends with the collected coins at the recipient, using no service. It joins three
 things and decides nothing of its own about them: `perp-miner` (which computes, forms the commitment, and holds the
 wait rule and the release rule), the chain's settings file and the comparison of the user's endpoints
 (`perp_services/`). Until a release, the result exists only inside `perp-miner` and its file of saved values.
 
-- **The local chain, or chain 998 through its checked configuration.** It refuses, with `not_a_local_chain` and
+- **The local chain, or a chain through its checked configuration.** It refuses, with `not_a_local_chain` and
   before it reads the key file or opens a connection, a settings file that names neither the local chain with
-  endpoints on this machine nor chain 998 with every fact of the shipped `perp_services/chains/hyperevm-testnet.json`
-  (only the endpoints are the user's: an anvil fork of 998 on loopback, or HTTPS). See
-  `perp_services/sending_chains.py`. Admission is no authorization to spend anything.
+  endpoints on this machine nor a chain that a named configuration lists in `configurations/checked-chains.json`,
+  with every fact of the shipped settings file listed there (only the endpoints are the user's: an anvil fork of
+  the chain on loopback, or HTTPS). The PRRP configuration lists chain 998 with
+  `perp_services/chains/hyperevm-testnet.json`. See `perp_services/sending_chains.py`. Admission is no authorization to spend anything.
 - **Keys.** The recipient is an address; the program has no option that takes a key of the recipient and refuses a
   sending key whose address is the recipient's. `--sending-key-file` holds the key of the separate address that
   pays for the transactions. It is read once, never printed, and on a local chain it is a throwaway key. The
@@ -240,7 +241,7 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   not known until the chain shows it.
 - **The proof and the collection** are the sending key's own transactions, as in `mine_epoch.py`. Carrying proofs
   is the open relayer of ticket 187.
-- **The chains of `mine_epoch.py`**, and an aggregator is spoken to on this machine, or over HTTPS on chain 998:
+- **The chains of `mine_epoch.py`**, and an aggregator is spoken to on this machine, or over HTTPS on a checked chain:
   the call goes to the address its URL names, through no proxy from the environment (`http_proxy` and the like are
   not used), and a redirect is not followed.
 
@@ -341,7 +342,7 @@ by the next start; the mine skips the second one (`already_verified`), at the co
 
 ### Not a local chain
 
-Without more, the worker sends transactions only on the local chain on this machine or on chain 998 through its
+Without more, the worker sends transactions only on the local chain on this machine or on a chain through its
 checked configuration (as `mine_epoch.py`): a settings file of any other chain number, or with an endpoint off this
 machine, is refused (`not_a_local_chain`) before the key file is read.
 `--non-local-chain-id <chain number>` is the explicit opt-in: it must give the chain number of the settings file
@@ -579,7 +580,7 @@ and `artifact_index.py serve` answers for it on 127.0.0.1 only.
 
 **The inputs are pinned by hash**, and the script compares each before it unpacks anything: the Zig toolchain
 0.15.2 (its C compiler and linker, and the C library of each target), GMP 6.3.0 and OpenSSL 3.5.9 (of which only
-`crypto/bn/asm` is used). They are looked for in `--cache` (`~/.cache/prrp-miner-build`) and fetched from their
+`crypto/bn/asm` is used). They are looked for in `--cache` (`~/.cache/coremine-miner-build`) and fetched from their
 publishers only with `--fetch`. The build runs on Linux on a 64-bit Intel or AMD processor, takes about a minute,
 and starts from an empty work directory every time. It also uses the `make`, `m4`, `perl` and `nm` of the machine,
 which are not pinned; the manifest records their versions.
@@ -677,10 +678,10 @@ computation that takes less than half. Building the proof with the same assembly
 ### On Windows: one command
 
 Windows is served by the container image, which Docker Desktop runs as a Linux container. With the image in a
-registry, one command in PowerShell computes and commits, keeping the saved values in the folder `prrp-miner`
+registry, one command in PowerShell computes and commits, keeping the saved values in the folder `coremine-miner`
 beside where it is typed:
 
-    docker run --rm -v "${PWD}\prrp-miner:/data" <registry>/prrp/miner:0.3.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
+    docker run --rm -v "${PWD}\coremine-miner:/data" <registry>/coremine/miner:0.3.0 run --dir /data/values --chain-id <id> --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes>
 
 Everything after the image's name is an argument of `perp-miner` as described under "Running `perp-miner`". The
 image holds the Intel and AMD program and nothing else; `/data` is where it expects a folder of the machine, and
@@ -850,7 +851,7 @@ and why. Verdicts are against `T` = 1,900,000,000, a planning figure, which make
     perp-miner run --chain-id 31337 --mine 0x<20 bytes> --modulus 0x<256 bytes> --squarings <T> --rounds <R> \
                    --epoch <n> --seed 0x<32 bytes> --recipient 0x<20 bytes> --dir <directory for saved values>
 
-Tip terms, both optional: `--tip <base units>` (the relay tip in PRRP base units, a whole number in decimal,
+Tip terms, both optional: `--tip <base units>` (the relay tip in token base units, a whole number in decimal,
 default 0) and `--payee 0x<20 bytes>` (the address the tip is paid to, default the zero address). A tip of zero
 with the zero address offers nothing; a tip above zero with the zero address is paid to whoever submits the proof.
 `--budget <base units>` (the budget of the epoch) makes the `terms` step report the break-even count. The mine
@@ -966,8 +967,8 @@ amounts as decimal strings.
 
 - **The default largest tip** is `floor(budget(n) / (2 × max(1,000, m)))` base units, `m` being the largest count
   of verified claims in any of the last 24 final epochs and zero when there are none. One division, on base units,
-  rounding down. In the first era with no history: 20,833,333,333,333,333,333 base units, 20.833333333333333333
-  PRRP. The caller supplies the budget and `m`; this program reads no chain.
+  rounding down. In the first era with no history, at the PRRP configuration's budget: 20,833,333,333,333,333,333
+  base units, 20.833333333333333333 PRRP. The caller supplies the budget and `m`; this program reads no chain.
 - **The break-even count** is `floor(budget(n) / (tip + 1)) + 1`, for `--tip` or, without it, for the default: the
   smallest count of verified claims at which the tip takes the whole reward and the recipient receives nothing. At
   the default with no history it is 2,000. A tip of zero has none (`null`).

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Make the kit generic with PRRP as one configuration (scratch ticket 11). Kit
+  sources name no project (`tests/test_coremine_generic_kit.py`), except the
+  protocol hash labels `PRRP-tip`, `PRRP-mine-tip`, `PRRP-airdrop`, the chain
+  settings schema identifier and citations of the inherited specification.
+  EVM: core contracts inherit `ChainLayer` through `chain-layer/`; the kit's
+  `ChainRules` asks only what the mine and token use; named configurations
+  build over the generic layer `contracts/perp/chains/evm/` with a generated
+  `ChainConfiguration` library; PRRP's HyperEVM and Elysium layers, release
+  approvals and exchange constants moved to `contracts/perp/configurations/prrp/`
+  and the `src/mining`/`src/token` shims are gone. Executable code of PRRP's
+  three Foundry profiles and of both named configurations is byte-identical
+  (`scripts/coremine_configured_artifacts.py`); only metadata trailers differ.
+  Python: PRRP's constants and published-vector builders are in
+  `coremine/configurations/prrp/` (`python -B -m coremine.configurations.prrp
+  check --vectors all`); `Mine.first_budget` comes from a configuration;
+  checked public chains come from `configurations/checked-chains.json`, where
+  PRRP lists 998. The miner's release identifiers are Coremine's
+  (`coremine/miner`, `coremine-miner-artifacts-1`, `~/.cache/coremine-miner-build`).
+  Solana: named profiles `solana/configs/prrp-local.json` and
+  `copper-local.json` prepare deployments and run the worker lifecycle
+  (`native_worker_named_*`).
+
 - Upstream PRRP-only miner changes (scratch ticket 10), from PRRP main
   `74f16eb36`: the miner drivers admit chain 998 through its checked
   configuration (`perp_services/sending_chains.py`; Coremine's

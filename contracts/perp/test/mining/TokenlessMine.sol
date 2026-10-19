@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {PrrpMine} from "../../src/mining/PrrpMine.sol";
-import {PrrpToken} from "../../src/token/PrrpToken.sol";
+import {PrrpMine} from "../../configurations/prrp/PrrpMine.sol";
+import {PrrpToken} from "../../configurations/prrp/PrrpToken.sol";
 
 /// @notice Test only: the mine built without its token, for tests of the mine's own arithmetic
 /// at values the token's schedule refuses (a first budget or an era length too large to sum).
