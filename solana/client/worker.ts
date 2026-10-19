@@ -636,25 +636,34 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
   const active = journeys.filter((journey) => state.active.includes(journey.journey))
     .map(({ feeLamports, ...journey }) => ({ ...journey, feeLamports: feeLamports.toString() }));
   // Rewards and the balance come from finalized chain state: each collected claim minted its
-  // epoch's budget divided by that epoch's claim count.
-  let chain: Record<string, unknown>;
+  // epoch's budget divided by that epoch's claim count. Anyone may close a fully collected
+  // epoch's account, so an epoch whose account is gone is named instead of summed, and the
+  // budget is reported whatever the reward reads give.
+  let chain: Record<string, unknown> = {};
+  const rpc = createSolanaRpc(config.rpcUrls[0]);
+  const program = new Program<Solana>(idl as Solana, { rpc });
+  let rewards = 0n;
+  const unavailable: Array<string> = [];
+  const errors: Array<string> = [];
+  for (const epoch of state.epochs.filter((item) => item.outcome === "collected")) {
+    let read;
+    try { read = await program.account.nativeEpoch.fetchNullable(epoch.epoch, { commitment: "finalized" }); }
+    catch (thrown) { errors.push(message(thrown)); break; }
+    if (read.exists) rewards += read.data.budget / read.data.count;
+    else unavailable.push(epoch.epochNumber);
+  }
+  if (errors.length === 0) {
+    if (unavailable.length === 0) totals.rewardTokens = rewards.toString();
+    else totals.rewardsUnavailable = unavailable;
+  }
   try {
-    const rpc = createSolanaRpc(config.rpcUrls[0]);
-    const program = new Program<Solana>(idl as Solana, { rpc });
-    let rewards = 0n;
-    for (const epoch of state.epochs.filter((item) => item.outcome === "collected")) {
-      const data = (await program.account.nativeEpoch.fetch(epoch.epoch, { commitment: "finalized" })).data;
-      rewards += data.budget / data.count;
-    }
     const balance = (await rpc.getBalance(signer.address, { commitment: "finalized" }).send()).value;
     const required = epochRequirement(config);
-    totals.rewardTokens = rewards.toString();
-    chain = { budget: { balanceLamports: balance.toString(), reserveLamports: config.budget.reserveLamports.toString(),
+    chain.budget = { balanceLamports: balance.toString(), reserveLamports: config.budget.reserveLamports.toString(),
       budgetLeftLamports: (balance > config.budget.reserveLamports ? balance - config.budget.reserveLamports : 0n).toString(),
-      epochRequirementLamports: required.toString(), newEpochFunded: balance >= required } };
-  } catch (thrown) {
-    chain = { chainError: message(thrown) };
-  }
+      epochRequirementLamports: required.toString(), newEpochFunded: balance >= required };
+  } catch (thrown) { errors.push(message(thrown)); }
+  if (errors.length > 0) chain = { ...chain, chainError: errors[0] };
   return { exitCode: 0, output: { version: 1, family: "solana", status: release ? "stopped" : "running",
     currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot,
     currentEpoch: active.at(-1) ?? null, active, epochs: state.epochs, totals, ...chain } };

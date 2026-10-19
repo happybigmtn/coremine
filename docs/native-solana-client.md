@@ -167,15 +167,19 @@ changes, the worker state and journals; it refuses `no_worker_state` before a fi
 start). It needs the keypair and manifest to check the state root's binding. Exit 0
 with one JSON document: `status` (`running` while a worker holds the state root,
 otherwise `stopped`); `currentEpoch` (the newest open journey, or null) and `active`,
-each with `journey`, `epoch`, `epochNumber`, committed `transactions`, `feeLamports`
-and whether a transaction is `pending`; `epochs` as above; `totals` with
-`epochsCollected`, `epochsExpired`, committed `transactions` (journal actions),
-`feeLamports` (the exact quoted fee of every landed transaction, recorded in the
-journals) and `rewardTokens` (each collected epoch's finalized `budget / count`);
+each with `journey`, `epoch`, `epochNumber`, committed `transactions`,
+`failedTransactions`, `feeLamports` and whether a transaction is `pending`; `epochs` as
+above; `totals` with `epochsCollected`, `epochsExpired`, committed `transactions`
+(journal actions), `failedTransactions` (transactions that landed and failed, for example
+just after an epoch boundary, and were retried), `feeLamports` (the exact quoted fee of
+every landed transaction, failed ones included, recorded in the journals) and
+`rewardTokens` (each collected epoch's finalized `budget / count`). Anyone may close a
+fully collected epoch's account; when one is gone `rewardTokens` is left out and
+`rewardsUnavailable` lists those epoch numbers instead;
 and `budget` with the payer's finalized `balanceLamports`, `reserveLamports`,
 `budgetLeftLamports` (balance above the reserve), `epochRequirementLamports` and
-`newEpochFunded`. When the first RPC endpoint does not answer, `rewardTokens` and
-`budget` are replaced by `chainError`. While an idle state root is read, `status`
+`newEpochFunded`. When the first RPC endpoint does not answer, whichever of
+`rewardTokens` and `budget` it could not give is left out and `chainError` says why. While an idle state root is read, `status`
 holds its lock for a moment, so a `start` at that instant refuses `state_root_locked`.
 
 The simulator test runs the actual command as a separate process against two local
@@ -263,8 +267,8 @@ the requested epochs are collected (each epoch's `collectedCount` equals its `co
 recipient's token balance, the mint supply and `minedTotal` all equal the rewards
 (`budget / count` per collected epoch), which equal `status`'s `rewardTokens`; the fees of
 every transaction the payer signed after the deployment, read back with `getTransaction`,
-equal `status`'s `feeLamports`, and their number equals its `transactions`, with none
-failed (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
+equal `status`'s `feeLamports`, and the numbers that succeeded and failed equal its
+`transactions` and `failedTransactions` (the validator purges its oldest slots after about 20 minutes at 16 ticks per slot,
 so this history is read every 20 s while the worker runs, and once after); the payer's debit equals those fees plus the rent still held in the epoch accounts
 the run started and the recipient's token account; and `status`'s balance is the chain's.
 Otherwise it exits 1 with `"status":"failed"` and the reason (`worker_did_not_finish` with
