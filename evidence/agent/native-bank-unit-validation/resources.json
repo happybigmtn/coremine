@@ -1,0 +1,27 @@
+{
+  "source": "fa309611d364242c5669595b5f3784c3248e3413",
+  "child_exit": 0,
+  "integrity_exit": 0,
+  "elapsed_child_seconds": 6.255,
+  "cargo_reported_build_seconds": 5.98,
+  "test_harness_seconds": 0.24,
+  "tests": 2,
+  "pass": 2,
+  "fail": 0,
+  "ignored": 0,
+  "filtered_out": 20,
+  "child_limit_seconds": 600,
+  "jobs": 2,
+  "selected_test_functions": [
+    "native_bank_observations_match_real_fee_balance_and_rent",
+    "native_bank_observations_refuse_invalid_and_unavailable_inputs"
+  ],
+  "host_artifact": {
+    "/home/r/Projects/coremine-native-bank-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+      "bytes": 167751488,
+      "sha256": "c6692e8d5d1359e158cf239786214b73b40e9eac80a8b082d241d265a733b341"
+    }
+  },
+  "exact_fee_amounts_printed": false,
+  "genuine_epoch_start_seed_proof_miner_execution": "NOT_RUN"
+}
