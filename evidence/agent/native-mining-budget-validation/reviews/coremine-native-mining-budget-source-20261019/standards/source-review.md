@@ -1,0 +1,13 @@
+Standards Source: **CLEAR** for `3f212512c67167b67c4b17dc81e1148cf1f43c21` against `dcbe5c74af79ee26b0e14a80989c9a5fc01aa4ad`. **DATA NOT_RUN.** No documented-standard breach or actionable heuristic finding.
+
+I verified the four postimages, nineteen unchanged pins, cached layout references and evidence-only seal `1bb47e34c39812ef233b3199bebc5f8798e239f1`. The finite epoch function and twenty-eight old Rust test bodies remain byte-exact; existing transaction/checkpoint helpers, programs, IDL, miner and locks are unchanged.
+
+The optional policy is copied/frozen before reads, strictly validates u64 fee/rent/reserve limits and enters the journey binding. Omitted policy preserves existing bindings. All supported mining submissions, actual Advance fallback, atomic cleanup and retained-wire reconciliation use the unchanged exact-message fee/balance/partial-signer guard. The new private action/Advance reservation is saved with pending signed bytes; missing/mismatched context refuses without replacing them. Unavailable rent may block reconciliation, as documented.
+
+Allocation footprints match the fixed native handlers. Real finalized rent quotes are summed conservatively without crediting existing accounts or refunds. The base mint/Classic/Token Extensions collection model includes165/170-byte associated accounts; unknown layouts refuse at collection. Arbitrary PDA-controller budgeting refuses during open before work. **Mint-layout refusal is collection-time, not pre-C deployment admission**; Root clarified the earlier dispatch grouping. Full cold-start executable/layout admission remains open.
+
+Pre-C affordability reserves the caller fee cap plus potential next-step/epoch rent and reserve. Each later message is independently quoted; no future-proof fee, cumulative lifecycle cap or window guarantee is inferred.
+
+Six proposed both-token direct/atomic/root-paid recovery controls preserve original full-proof, conservation, duplicate, rollback and lost-response assertions. Added controls cover pre-work refusal, immutable policy, pending-context corruption and actual collection-message fee refusal. They and configured TypeScript remain UNRUN. Generated sizes/cached-source agreement are static evidence, not bank measurements or savings.
+
+Full budgeted PDA support, cold bootstrap-to-mining, complete worker/fullstop, both-chain lifecycle/shared supply and live/public/PRRP qualification remain required. Original failures/refusals and all provider/Gate/window/continuous/native/public holds remain. Source clearance supplies no execution, compiler budget, integration or publication authority. Exact pins accompany this report.

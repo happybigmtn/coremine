@@ -1,1 +1,0 @@
-timeout --kill-after=15 500 /home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client budgeted_native_ -- --test-threads=1 --nocapture 
