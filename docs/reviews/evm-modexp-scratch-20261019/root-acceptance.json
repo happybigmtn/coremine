@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-19T02:00:34.304338+00:00",
+  "private_parent": "5faedae0d944ab17ffaed4be66dfbb88d493dc46",
+  "tested_source": "01c230fd0a8aef55dfac0f424ab119e68882609a",
+  "evidence": "bc918fac119a451ee07f628651049eca3a7d3057",
+  "final_data_reports": {
+    "standards": {
+      "bytes": 24742,
+      "sha256": "42bc15aef5e96c80e8d66757add80726bcc6152125ad7ccd8d8c1c03b773e1c5"
+    },
+    "spec": {
+      "bytes": 18299,
+      "sha256": "d4b0bc9a369b34ed7ac6809d91346b186066b8f587c5d482b115a77a5e7a5051"
+    }
+  },
+  "results": {
+    "focused_unchanged_helper": 5,
+    "affected_foundry": 127,
+    "many_items_subset_of_127": 18,
+    "separate_real_receipt_test": 1,
+    "receipt_trials": 98,
+    "child_seconds": 48.725,
+    "capture_accounting_seconds": 2,
+    "phase_limit_seconds": 600
+  },
+  "source_change_after_tests": false,
+  "raw_artifact_entries": 31,
+  "raw_files": 27,
+  "compiled_artifacts": 4,
+  "metadata_files": 3,
+  "cost_savings": "UNMEASURED",
+  "native_and_shared_supply_acceptance": "NOT_GRANTED",
+  "original_failures": "PRESERVED",
+  "scope": "private bounded development source/evidence; all remaining full native/cost/suite criteria remain required"
+}
