@@ -38,6 +38,7 @@ class ScriptedEndpoint:
     def __init__(self, *, tip=103, chain_id=998):
         self.chain_id = chain_id
         self.blocks = []
+        self.tags = {}              # a chain tag such as 'safe' and the block number it names, or None
         self.answers = {}
         for number in range(100, tip + 1):
             self.add_block(GENESIS_TIME + 2 * (number - 100))
@@ -55,6 +56,8 @@ class ScriptedEndpoint:
         return self
 
     def _numbered(self, tag):
+        if tag in self.tags:
+            return self._numbered(hex(self.tags[tag])) if self.tags[tag] is not None else None
         number = len(self.blocks) + 99 if tag == 'latest' else int(tag, 16)
         return self.blocks[number - 100] if 100 <= number < 100 + len(self.blocks) else None
 
@@ -87,8 +90,12 @@ def honest(**how):
 class Comparing:
     """A comparison over scripted endpoints, started from a settings file written for the test."""
 
-    def __init__(self, *endpoints, trusted=False, settled_blocks=2, base='hyperevm-testnet.json', clock=GENESIS_TIME + 6):
+    def __init__(self, *endpoints, trusted=False, settled_blocks=2, base='hyperevm-testnet.json', clock=GENESIS_TIME + 6,
+                 settled_tag=None):
         document = json.loads((CHAINS / base).read_text())
+        if settled_tag is not None:
+            document['settled'] = dict(rule='chain_tag', tag=settled_tag, used_for='accounting_only')
+            settled_blocks = None
         self.transports = {f'http://endpoint-{index}.test/': endpoint for index, endpoint in enumerate(endpoints)}
         document['endpoints'] = [dict(url=url, operator=f'party {index}', trusted=trusted)
                                  for index, url in enumerate(self.transports)]
@@ -265,6 +272,25 @@ class SettledTest(unittest.TestCase):
     def test_values_to_sign_on_come_from_the_latest_block_and_say_that_it_is_not_settled(self):
         read = comparison(honest(), honest(), settled_blocks=2).signing_inputs(BALANCE)
         self.assertEqual((read.block_number, read.settled), (103, False))
+
+
+class SettledThroughTest(unittest.TestCase):
+    """The highest block settled on every endpoint, by either rule of the settings file."""
+
+    def test_by_a_count_of_blocks_it_is_the_lowest_endpoints_latest_less_the_count_plus_one(self):
+        self.assertEqual(comparison(honest(), honest(), settled_blocks=2).settled_through(), 102)
+        self.assertEqual(comparison(honest(), honest(tip=102), settled_blocks=2).settled_through(), 101)
+        self.assertEqual(comparison(honest(), honest(), settled_blocks=4).settled_through(), 100)
+
+    def test_by_a_chain_tag_it_is_the_lowest_block_the_endpoints_name_by_that_tag(self):
+        first, second = honest(), honest()
+        first.tags['safe'], second.tags['safe'] = 102, 101
+        self.assertEqual(comparison(first, second, settled_tag='safe').settled_through(), 101)
+
+    def test_by_a_chain_tag_that_names_no_block_yet_nothing_is_settled(self):
+        first, second = honest(), honest()
+        first.tags['safe'], second.tags['safe'] = 102, None
+        self.assertEqual(comparison(first, second, settled_tag='safe').settled_through(), -1)
 
 
 def past_the_deadline(endpoint):

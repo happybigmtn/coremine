@@ -230,7 +230,7 @@ step. It cannot approve or reject work. It can fail to deliver, so nothing it an
   `--recipient-key-file`, read with the same private-file checks as the sending key, and a key matching
   the recipient. The miner signs the chain number, mine, epoch, tip and payee before starting computation.
   A missing or different recipient key refuses with `tip_not_authorized`; a zero tip needs no key. Without `--payee`, a tip above zero
-  names the payee the first aggregator that answers publishes. An aggregator is paid only when a miner names it,
+  names the payee the first aggregator that answers publishes, and is refused (`invalid_field`, field `payee`) before computing when none does. An aggregator is paid only when a miner names it,
   and its terms say whether it requires that. The tip is paid at collection, up to the whole reward.
 - **Before it computes** the miner prints one `relayer` step for each aggregator: its address, its terms as the
   aggregator states them, the tip and the payee. `carried` is always `null`: whether a commitment is carried is

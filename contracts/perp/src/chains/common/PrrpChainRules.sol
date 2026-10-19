@@ -24,6 +24,8 @@ abstract contract PrrpChainRules {
     error ConfigurationNotApproved(uint256 chainNumber, bytes32 offered);
     /// A contract was deployed on a public chain number while a constant it uses is not set.
     error ChainConstantNotSet(uint256 chainNumber, bytes32 name);
+    /// The chain gave no reference number for the executing block.
+    error BlockReferenceUnavailable();
 
     /// @notice The value of a chain constant that has not been measured yet. No measured gas
     /// amount or count is zero, so zero marks "not set".

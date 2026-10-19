@@ -2683,6 +2683,10 @@
       ],
       "args": [
         {
+          "name": "expected_offset",
+          "type": "u64"
+        },
+        {
           "name": "chunk",
           "type": {
             "vec": "u8"

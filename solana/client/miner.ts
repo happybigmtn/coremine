@@ -98,10 +98,31 @@ export class NativeMiner {
     errorStream.on("data", (chunk: string) => {
       errors += chunk;
     });
-    const exit = await new Promise<number | null>((resolve, reject) => {
+    const [exit, signal] = await new Promise<
+      [number | null, NodeJS.Signals | null]
+    >((resolve, reject) => {
       child.on("error", reject);
-      child.on("close", resolve);
+      child.on("close", (code, signal) => resolve([code, signal]));
     });
+    if (exit !== 0) {
+      // A crashed miner may leave a torn last line: report the exit cause and
+      // any structured refusal it managed to write, never a JSON parse error.
+      const rows = new Map<string, Record<string, unknown>>();
+      for (const line of output.split("\n")) {
+        try {
+          const row: unknown = JSON.parse(line);
+          if (typeof row === "object" && row !== null && "step" in row && typeof row.step === "string")
+            rows.set(row.step, row as Record<string, unknown>);
+        } catch {}
+      }
+      const reason = rows.get("refused")?.code ?? rows.get("failed")?.what;
+      const cause = signal === null ? `exit code ${String(exit)}` : `signal ${signal}`;
+      throw new Error(
+        reason === undefined
+          ? `Native miner failed with ${cause}: ${errors.trim()}`
+          : `Native miner refused or failed: ${String(reason)} (${cause})`,
+      );
+    }
     const records = new Map<string, Record<string, unknown>>();
     for (const line of output.trim().split("\n")) {
       const row: unknown = JSON.parse(line);
@@ -114,10 +135,6 @@ export class NativeMiner {
         throw new Error("Invalid native miner output");
       records.set(row.step, row as Record<string, unknown>);
     }
-    if (exit !== 0)
-      throw new Error(
-        `Native miner refused or failed: ${String(records.get("refused")?.code ?? records.get("failed")?.what ?? errors)}`,
-      );
     return records;
   }
 }

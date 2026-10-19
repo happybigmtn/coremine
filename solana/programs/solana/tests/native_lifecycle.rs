@@ -648,13 +648,14 @@ fn upload(svm: &mut LiteSVM, payer: &Keypair, currency: Address, epoch: Address,
         "{}",
         json!({"native_progress_account":{"address":p.address.to_string(),"bytes":account.data.len(),"rent_lamports":account.lamports}})
     );
-    for chunk in p.data.chunks(256) {
+    for (index, chunk) in p.data.chunks(256).enumerate() {
         send(
             svm,
             payer,
             None,
             ix(
                 solana::instruction::WriteNativeProof {
+                    expected_offset: 256 * index as u64,
                     chunk: chunk.to_vec(),
                 },
                 solana::accounts::WriteNativeProofAccountConstraints {
@@ -1610,6 +1611,54 @@ fn native_configuration_refuses_invalid_time_work_decimal_and_integer_domains_at
     }
 }
 
+fn write_chunk(
+    payer: &Keypair,
+    currency: Address,
+    p: &Proof,
+    expected_offset: u64,
+    chunk: &[u8],
+) -> Instruction {
+    ix(
+        solana::instruction::WriteNativeProof {
+            expected_offset,
+            chunk: chunk.to_vec(),
+        },
+        solana::accounts::WriteNativeProofAccountConstraints {
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+            currency,
+            authority: payer.pubkey(),
+            verification: p.address,
+        },
+    )
+}
+#[test]
+fn native_proof_upload_retried_chunk_cannot_append_twice() {
+    // A chunk whose reply was lost is sent again in a new transaction. The
+    // retry must not append the same bytes a second time.
+    let (mut svm, payer, currency) = epoch_fixture([57; 32]);
+    let epoch = start(&mut svm, &payer, currency, 1, None, None);
+    seed(&mut svm, &payer, currency, epoch);
+    let p = proof(&svm, &payer, currency, epoch, payer.pubkey());
+    commitment(&mut svm, &payer, currency, epoch, &p);
+    let e: solana::NativeEpoch = state(&svm, epoch);
+    time(&mut svm, e.commit_deadline as i64, 12);
+    send(&mut svm, &payer, None, begin(&payer, currency, epoch, &p));
+    send(&mut svm, &payer, None, write_chunk(&payer, currency, &p, 0, &p.data[..256]));
+    refuses(&mut svm, &payer, write_chunk(&payer, currency, &p, 0, &p.data[..256]), 6000);
+    let stored: solana::NativeVerification = state(&svm, p.address);
+    assert_eq!(stored.core.length, 256, "a retried chunk is not appended twice");
+    assert_eq!(&stored.core.data[..256], &p.data[..256]);
+    // A chunk for a later offset than the bytes written so far is refused too.
+    refuses(&mut svm, &payer, write_chunk(&payer, currency, &p, 512, &p.data[512..768]), 6000);
+    // The upload continues at the stored offset and completes exactly once.
+    for offset in (256..p.data.len()).step_by(256) {
+        let end = (offset + 256).min(p.data.len());
+        send(&mut svm, &payer, None, write_chunk(&payer, currency, &p, offset as u64, &p.data[offset..end]));
+    }
+    let stored: solana::NativeVerification = state(&svm, p.address);
+    assert_eq!(stored.core.length as usize, p.data.len());
+    assert_eq!(&stored.core.data[..], &p.data[..]);
+}
 fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
     let mut svm = LiteSVM::new();
     let payer = Keypair::new();
