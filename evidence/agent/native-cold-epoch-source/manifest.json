@@ -1,0 +1,207 @@
+{
+  "phase": "SOURCE_ONLY_VALIDATION_UNRUN",
+  "base": "700df68ace1d1e96d4ef9667be4f7e3654c4c8ef",
+  "initial_source": "778b5ef71e1a8202725c3eafeb64d0815fdf7e4b",
+  "source": "5c3675c187680a2dbec908e512ed7fee9bf0b0de",
+  "checkout": "/home/r/Projects/coremine-native-cold-epoch-source-20261019",
+  "changed_source": [
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 35508,
+      "sha256": "a8aeeef98f6bdf58e7044f619214c9db4b53c2bd5862aeb9c60b4fe919be4c0d"
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 90823,
+      "sha256": "599556e2bb79546fdc450967cc85b9f974873f57cbcbff6294857183cd1d860e"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 45839,
+      "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+    },
+    {
+      "path": "solana/tests/native_client_svm.ts",
+      "bytes": 69825,
+      "sha256": "747d66d213e1efc408989054dac0f685ab69147ec24067dcd2270a4431466ec2"
+    }
+  ],
+  "unchanged_images": [
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    {
+      "path": "solana/client/journey-control.ts",
+      "bytes": 2895,
+      "sha256": "6900cc844d070becc1ef55fcc6c589ca2b509519427fdd53c6333f8ce881a82b"
+    },
+    {
+      "path": "solana/client/tip-v1.ts",
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+    },
+    {
+      "path": "solana/client/pda-prework-v1.ts",
+      "bytes": 1514,
+      "sha256": "2518cbe5a19960178ee96a30b2d438581a333940854d164c0e62b62801147f85"
+    },
+    {
+      "path": "solana/client/root-v1.ts",
+      "bytes": 4099,
+      "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+    },
+    {
+      "path": "solana/tests/checkpoint.test.ts",
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    {
+      "path": "solana/tests/transactions.test.ts",
+      "bytes": 18821,
+      "sha256": "2ea2d1f123c9a7209c08641590b8bff2a089ea820d4052512adf787948560d1f"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/package.json",
+      "bytes": 700,
+      "sha256": "34185f98ff96f411f3cd9322c1c28ace3f14a1272f2ce4677b47a08a9480c82f"
+    },
+    {
+      "path": "solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "solana/idl/coremine.ts",
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/native.rs",
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    {
+      "path": "solana/programs/solana/src/instructions/advance.rs",
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    {
+      "path": "solana/programs/solana/src/state/native.rs",
+      "bytes": 4697,
+      "sha256": "c46039a844f972fb28016f2d75a60123aa59934dce8ded28201b40e6bed8d6c6"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  ],
+  "old_rust_test_bodies": {
+    "count": 34,
+    "byte_exact": true,
+    "new_tests": [
+      "finite_cold_mining_classic_recovery",
+      "finite_cold_mining_extensions_recovery"
+    ]
+  },
+  "prior_budget_reviews": [
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/source-review.md",
+      "sha256": "569252ca99ad177eaff060de2b750cd66b31e5102c5149d49eab26efec1643b3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/source-review.json",
+      "sha256": "e79b6db5ce32660631ab7137356f0d72b6588aed3f48941286085b9a30d4f93f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/correction-review.md",
+      "sha256": "b3d5e81961cbfb911f7508df3a7daec3fce4776e1af0746af9be779f728cc2f0"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/standards/correction-review.json",
+      "sha256": "65fa43a03aa7d433f50e791cb59137fb5de7a720ae687af65ed6098b79f6eed3"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-units-20261019/standards/final-data-review.md",
+      "sha256": "3e4f5ba7687f9548e939aaf459762bbf79f8a33d80969d83c0930c6eb935593c"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-units-20261019/standards/final-data-review.json",
+      "sha256": "84a57e16fec196d689c498ca0b83c739633169dcf0a50a5cc1a5c078ece73e4a"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.md",
+      "sha256": "ca9d310f0afbd5c7340a381d0ff0cedc70b67d479978f542213fab409afa7d38"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/source-review.json",
+      "sha256": "2cf5d22484c9b9e8a139fb78b5d730151b8141ac45910142282a1f3bbc79ac66"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/correction-review.md",
+      "sha256": "13eb2e4b2ce818a192aa39cead5fd4f31d1618fa3c966c68c913fca9dddca472"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-source-20261019/spec/correction-review.json",
+      "sha256": "81a889b09e6c754eb48c00e6ad89484bf281753fc6249f395ae2ca11a2b0365f"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-units-20261019/spec/final-data-review.md",
+      "sha256": "57d39d157458e5e5ef0e5b4f3c05305c081107cce71946988a8bdfe61ad381b2"
+    },
+    {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-mining-budget-units-20261019/spec/final-data-review.json",
+      "sha256": "9c57ac98c8129d38e7e47a8a4a17fe9e45212295d2ec8010ae9c479d435c939a"
+    }
+  ],
+  "prior_budget_data_manifest": {
+    "path": "evidence/agent/native-mining-budget-validation/manifest.json",
+    "bytes": 10211,
+    "sha256": "4a6c65cca0bf9a8beb06b556c0154d2425bbb2a4d045bb03617d6eed371c85ca"
+  },
+  "original_stop": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+    "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef"
+  },
+  "static_checks": {
+    "git_diff_check": 0,
+    "only_four_leased_source_paths": true,
+    "imports_typecheck_compile_runtime_tests": "UNRUN"
+  },
+  "handoff": {
+    "path": "evidence/agent/native-cold-epoch-source/handoff.md",
+    "bytes": 3193,
+    "sha256": "a380207952e2648339027a43738eb37ebd7ae9cefe20b9fbfdc4cac53af6c8ff"
+  },
+  "notes": [
+    "One optional-path rg read reported src/native.rs missing; actual handlers remain untouched. No target invocation.",
+    "Initial778 source preserved; one static-only fixture classification descendant5c3675c preserved; no executed RED/GREEN claimed."
+  ]
+}
