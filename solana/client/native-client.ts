@@ -182,7 +182,7 @@ export interface NativeDeploymentAdmissionV1 {
     token: NativeExecutablePinV1; associated: NativeExecutablePinV1 };
 }
 const UPGRADEABLE_LOADER = address("BPFLoaderUpgradeab1e11111111111111111111111");
-const LEGACY_LOADERS = [address("BPFLoader1111111111111111111111111111111111"),
+const LEGACY_LOADERS: Array<Address> = [address("BPFLoader1111111111111111111111111111111111"),
   address("BPFLoader2111111111111111111111111111111111")];
 const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
