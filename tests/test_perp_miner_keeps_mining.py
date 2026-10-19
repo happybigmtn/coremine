@@ -763,6 +763,63 @@ class NoGasPriceTests(StandIn):
         self.assertEqual((self.handed, self.mining.pending), ([], []))
 
 
+class InterruptedRestartTests(StandIn):
+    """Review finding (C07): a restart interrupted before it has taken up every saved epoch leaves the state
+    file as the earlier run saved it, so a later start still proves the committed epoch."""
+
+    def setUp(self):
+        super().setUp()
+        self.kept = self.values('0x' + 'cd' * 32)
+        latest = self.latest(3)
+        self.committed = dict(
+            epoch=3, phase='committed', identity=self.mining.identity(3), start=latest['start'],
+            commit_deadline=latest['commit_deadline'], proof_deadline=latest['proof_deadline'],
+            commitment='0x' + 'cd' * 32, values_file=self.kept, committed=True, over=False, dead=False)
+        self.earlier = dict(
+            version=keep_mining.STATE_VERSION, pid=1, chain_id=31337, mine=self.mining.mine,
+            recipient=self.mining.recipient, epochs=None, taken=1, latest_epoch=3, outstanding=[], totals={},
+            finished=False, stopped=True, computing=[], jobs=[self.committed])
+        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+            json.dump(self.earlier, file)
+        mining = self.mining
+        mining.args.collections_per_call = None
+        mining.state_text = mining.latest_number = None
+        mining.block_gas, mining.stopping = 30_000_000, False
+        mining.lease = mining.begin = mining.preflight = lambda: None
+        mining.deployed = lambda field, address: 1
+        mining.read = self.read
+
+    def read(self, calls, wait=True):
+        answers = {'itemGas()': (21_000, 0), 'itemReserveGas()': (5_000,), 'maxCollections()': (8,),
+                   'claim(uint256,address)': (0, 0, '0x' + '00' * 20), 'commitmentRecorded(uint256,bytes32)': (True,)}
+        return [[answers[call[0]] for call in calls]]
+
+    def restarted(self, interruption):
+        self.mining.latest = mock.Mock(side_effect=interruption)
+        with self.assertRaises(type(interruption)):
+            printed(self.mining.run)
+        return keep_mining.read_state(self.dir)
+
+    def test_an_interrupt_while_waiting_for_the_latest_epoch_keeps_the_committed_epoch_in_the_state(self):
+        state = self.restarted(KeyboardInterrupt())
+        self.assertEqual(state['jobs'], [self.committed])
+        self.assertEqual((state['taken'], state['latest_epoch']), (1, 3))
+        self.assertTrue(os.path.exists(self.kept))
+
+    def test_a_malformed_saved_epoch_after_the_committed_one_keeps_every_saved_epoch_in_the_state(self):
+        # The committed epoch is taken up, then the next saved one, written without its identity, stops the run.
+        older = {name: value for name, value in dict(self.committed, epoch=4).items() if name != 'identity'}
+        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+            json.dump(dict(self.earlier, jobs=[self.committed, older]), file)
+        self.mining.latest = lambda: self.latest(4)
+        with self.assertRaises(KeyError):
+            printed(self.mining.run)
+        state = keep_mining.read_state(self.dir)
+        self.assertEqual(state['jobs'], [self.committed, older])
+        self.assertEqual(state['taken'], 1)
+        self.assertTrue(os.path.exists(self.kept))
+
+
 class WorkerCase(unittest.TestCase):
     """The worker run as a user runs it, one command at a time, against a disposable local chain of its own."""
 

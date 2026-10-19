@@ -314,11 +314,12 @@ class Mining(Run):
             highest_gas_price=self.args.highest_gas_price and str(self.args.highest_gas_price),
             seconds_per_squaring=self.seconds_per_squaring,
             least_margin_percent=self.args.least_margin_percent)
-        ended = None
+        ended, resumed = None, False
         try:
             latest = self.latest()
             self.latest_number = latest['number']
             self.resume(state, latest)
+            resumed = True
             self.look_back(latest['number'])
             while True:
                 self.transactions()
@@ -340,7 +341,8 @@ class Mining(Run):
         finally:
             for job in self.jobs.values():
                 self.stop(job)
-            self.save(finished=ended == 'finished', stopped=ended == 'stopped')
+            if resumed:     # until every saved epoch is taken up, the earlier run's state is the only record of them
+                self.save(finished=ended == 'finished', stopped=ended == 'stopped')
         if ended == 'stopped':
             say('stopped', epoch=self.latest_number, taken=self.taken,
                 jobs=[dict(epoch=job.number, phase=self.phase(job)) for _, job in sorted(self.jobs.items())],
