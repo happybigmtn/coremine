@@ -18,6 +18,11 @@ import {
   getBase58Encoder,
   getProgramDerivedAddress,
   getU64Encoder,
+  getU64Decoder,
+  getBase64Encoder,
+  getArrayDecoder,
+  getStructDecoder,
+  getBlockhashDecoder,
   type Address,
   type Instruction,
   type TransactionSigner,
@@ -300,8 +305,40 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1): Prom
       await store.save(state);
       return result("waiting-start", "retry-later");
     }
+    let expiredStartingHash = false;
+    if (stored && clock.unixTimestamp < stored.commitDeadline && clock.slot > stored.startSlot
+      && !new Uint8Array(stored.seed).some(Boolean)) {
+      const history = await options.rpc.getAccountInfo(SLOT_HASHES,
+        { commitment: "finalized", encoding: "base64", minContextSlot: clock.slot }).send();
+      const account = history.value;
+      if (history.context.slot < clock.slot || !account || account.executable
+        || account.owner !== address("Sysvar1111111111111111111111111111111111111")
+        || account.data[1] !== "base64")
+        throw new Error("Finalized canonical SlotHashes context or metadata differs");
+      const data = getBase64Encoder().encode(account.data[0]);
+      if (data.length < 8 || data.length > 20488 || account.space !== BigInt(data.length))
+        throw new Error("Finalized SlotHashes size differs");
+      // Solana's retained-history length is u64. The pinned sysvars convenience
+      // decoder uses a u32 array prefix, so compose the real wire format explicitly.
+      const count = getU64Decoder().decode(data);
+      if (count > 512n || data.length < 8 + Number(count) * 40)
+        throw new Error("Finalized SlotHashes count or entries differ");
+      const entries = getArrayDecoder(getStructDecoder([
+        ["slot", getU64Decoder()], ["hash", getBlockhashDecoder()],
+      ]), { size: getU64Decoder() }).decode(data);
+      if (entries.length !== Number(count) || entries.some((entry, index) =>
+        entry.slot >= history.context.slot || (index > 0 && entries[index - 1].slot <= entry.slot)))
+        throw new Error("Finalized SlotHashes contains future, duplicate or unordered entries");
+      expiredStartingHash = entries.length > 0
+        && !entries.some((entry) => entry.slot === stored.startSlot)
+        && entries[entries.length - 1].slot > stored.startSlot;
+      clock = await fetchSysvarClock(options.rpc, { ...reads, minContextSlot: history.context.slot });
+      if (clock.slot < history.context.slot || clock.unixTimestamp < 0n)
+        throw new Error("Finalized history Clock did not meet durable fence");
+      state.minimumContextSlot = clock.slot.toString();
+    }
     await store.save(state);
-    const starting = !stored || clock.unixTimestamp >= stored.commitDeadline;
+    const starting = !stored || clock.unixTimestamp >= stored.commitDeadline || expiredStartingHash;
     const number = starting ? currency.latestEpoch + 1n : currency.latestEpoch;
     if (number > (1n << 64n) - 1n) throw new Error("Next epoch exceeds u64");
     const epoch = starting ? await deriveEpoch(number) : latest;

@@ -1,0 +1,781 @@
+{
+  "review_axis": "Standards",
+  "review_kind": "FINAL_BOUNDED_DATA_ONLY",
+  "data_verdict": "CLEAR_BOUNDED_FINITE_EPOCH_BOOTSTRAP_AND_REPLACEMENT_DATA",
+  "source_verdict": "REUSE_EXACT_A8_CLEAR_NO_NEW_SOURCE_VOTE",
+  "findings": [],
+  "implementation_source": "a8ac1d620790d8579c88298d8a263ef56ae0cf21",
+  "actual_tested_checkout": "800d5ca47e0733441f6c2685c51083d76f3545ff",
+  "evidence_commit": "13a9bbd5f6536e247245064a5014b7483748298a",
+  "checkout": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019",
+  "packet": {
+    "manifest.json": {
+      "path": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/evidence/agent/native-epoch-expiry-validation/manifest.json",
+      "bytes": 12510,
+      "sha256": "519d5dbeada0065e44117e693fe00369dc16823aae9e90b4172abfeef344e455"
+    },
+    "resources.json": {
+      "path": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/evidence/agent/native-epoch-expiry-validation/resources.json",
+      "bytes": 35234,
+      "sha256": "e28e82a8638830a2c729b3e25504e8ee73a522d0e17baefc123e29decbeb0b5b"
+    },
+    "outcome.md": {
+      "path": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/evidence/agent/native-epoch-expiry-validation/outcome.md",
+      "bytes": 2971,
+      "sha256": "1bd6d7021ba909612c7ac5a2d09114140fdec0d8db038ea5e4dc423f0271ed46"
+    }
+  },
+  "source_review_reuse": {
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-expiry-source-20261019/standards/source-review.md": {
+      "bytes": 2728,
+      "sha256": "23c22e0ed220b72ba3d46328c8b91272826919bca0bc6c66baabb0c5ac3261f4"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-expiry-source-20261019/standards/source-review.json": {
+      "bytes": 13738,
+      "sha256": "44c7e6f26113e56564d2c90d2a9e2675ce60c45ea3888de2414a0b8b36ea8700"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-expiry-source-20261019/spec/source-review.md": {
+      "bytes": 2784,
+      "sha256": "54f5ad60e155893765c302265db072e0eded1d8445a8650a850a230fb3385d12"
+    },
+    "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-expiry-source-20261019/spec/source-review.json": {
+      "bytes": 11382,
+      "sha256": "93d4eb652e5398af45732b3f8b0028ad903e20c8ef841e03e89758b8517d7bf7"
+    }
+  },
+  "source_images": {
+    "solana/client/native-client.ts": {
+      "bytes": 71713,
+      "sha256": "458085a7ccc4b813780a52b17f9605947a8d5e5322f39ab74e4a1e7bfd3d8b51"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 43816,
+      "sha256": "3f474194d3162be5d5ec7554893c9b5259717a45f225da41bba0745c5fcd0733"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 52652,
+      "sha256": "2d42a69d6d38459d8befac3069dc8a529eddc7ba5f4bf002b106f1c053b065da"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 21375,
+      "sha256": "a69c80c67ede01e2c5a3a0c30299933a953d5c73de846aae746149a1224d8b1f"
+    },
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/checkpoint.ts": {
+      "bytes": 7009,
+      "sha256": "c34927d1c0614bd93f37f047c45613c44635d8d8d3ca0a080e10680109d5ae40"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/programs/solana/Cargo.toml": {
+      "bytes": 2664,
+      "sha256": "ab388d4ac74dca3066b004ea6c48769fc11a89150462b7ff6b52df0640ae7d60"
+    },
+    "docs/specs/perp-mining-vectors/vectors.json": {
+      "bytes": 207089,
+      "sha256": "9400c4cbd5c57c1fbac830c92fb625f25e17cf48b49b31b1a427da2f891fdadc"
+    }
+  },
+  "raw_artifacts": {
+    "evidence/agent/native-epoch-expiry-validation/raw/cache.expected.sha256": {
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/inputs.expected.sha256": {
+      "bytes": 2917,
+      "sha256": "e50d60c3b09fb7ea339f946a7f5c7d6cc9f53086199ee0f1e1fedd4db659d673"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/preparation-source.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/preparation.exit": {
+      "bytes": 29,
+      "sha256": "9b3e44ef8077b40c8a4f251b17e941258d339c24ada62520331c8fbd2dcf8fbe"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/preparation.json": {
+      "bytes": 2559,
+      "sha256": "4410ac77bf9c2cde04a83edfb678162dc607a5264c3999198e0b26d66ec8c6b4"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/prepared-source.sha256": {
+      "bytes": 295602,
+      "sha256": "420f125cf6368f12983287dfaba5a701cef48e820a24e140ee912d436a711f7c"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/primary-cache-references.json": {
+      "bytes": 1327,
+      "sha256": "19dd2663a39eacd925196ba984415e2763c415d638618f0de828148d542fa9e1"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/root-strict-observation.json": {
+      "bytes": 413,
+      "sha256": "81dec5366766ff33bcc037ac5a37b76816b9722a4018e4e605417cc248c00772"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/after-source.sha256": {
+      "bytes": 295602,
+      "sha256": "420f125cf6368f12983287dfaba5a701cef48e820a24e140ee912d436a711f7c"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/before-source.sha256": {
+      "bytes": 295602,
+      "sha256": "420f125cf6368f12983287dfaba5a701cef48e820a24e140ee912d436a711f7c"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/cache-after.check": {
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/cache-before.check": {
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/command.txt": {
+      "bytes": 248,
+      "sha256": "e5ced66d4d00171af1af35379d29b704950da19239b09867515a932930ee3a7d"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/inputs-after.check": {
+      "bytes": 1739,
+      "sha256": "6ba96c7e56b73e3d7d23324c91920220d03613625fd36c7388d02eab2dc9b54f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/inputs-before.check": {
+      "bytes": 1739,
+      "sha256": "6ba96c7e56b73e3d7d23324c91920220d03613625fd36c7388d02eab2dc9b54f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/meta": {
+      "bytes": 30,
+      "sha256": "1603f26c17f7be5005f0292b5b85c913f9e1b4d4bff26d0b57a4b54b79da0606"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/primary-references-after.json": {
+      "bytes": 1327,
+      "sha256": "19dd2663a39eacd925196ba984415e2763c415d638618f0de828148d542fa9e1"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/release-input-observation.json": {
+      "bytes": 1633,
+      "sha256": "87a0bd8d14bcc575fc89a16fababdaa3393ecae7b8fd78be65fb0823bdbaba9f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/stderr": {
+      "bytes": 31345,
+      "sha256": "675df10cddc3632eed569c82f811618d94672a68a07b0bc002e77fc87f4db03f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/stdout": {
+      "bytes": 28099,
+      "sha256": "736be315fb8e4d38367edd46da12dae077f38728373b227f5c62d8de734b67e6"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/runtime/validate.sh": {
+      "bytes": 2855,
+      "sha256": "3268e72e585f0e9a1208ecd5369db29291c5efc94e30d441cc6b1fc8f5ab8861"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/after-source.sha256": {
+      "bytes": 295602,
+      "sha256": "420f125cf6368f12983287dfaba5a701cef48e820a24e140ee912d436a711f7c"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/after.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/before-source.sha256": {
+      "bytes": 295602,
+      "sha256": "420f125cf6368f12983287dfaba5a701cef48e820a24e140ee912d436a711f7c"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/before.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/cache-after.check": {
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/cache-before.check": {
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/command.txt": {
+      "bytes": 250,
+      "sha256": "32555772347643fe96fa9af8c42bcc3fb614be347738666b8f1d0ce1f793446d"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/inputs-after.check": {
+      "bytes": 1739,
+      "sha256": "6ba96c7e56b73e3d7d23324c91920220d03613625fd36c7388d02eab2dc9b54f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/inputs-before.check": {
+      "bytes": 1739,
+      "sha256": "6ba96c7e56b73e3d7d23324c91920220d03613625fd36c7388d02eab2dc9b54f"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/meta": {
+      "bytes": 29,
+      "sha256": "1ac45df56ab1ce4573cc3f7bd2b7179c0243e1871fd35e12dade52b101677332"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/phase.exit": {
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/release-input-observation.json": {
+      "bytes": 2591,
+      "sha256": "43384b9eadfe66b69fbcc835ddaecc9b336b64ff6e104f6db125b2b37f4706e9"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/source-comparison.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict/validate.sh": {
+      "bytes": 2351,
+      "sha256": "2134f6b26e4911ad4ba83a0df5830dd05d133f65eef03cd003e767bebd477ffb"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/strict-result.json": {
+      "bytes": 4024,
+      "sha256": "def9ebcfb89da2267c4a821151f1da428f3c7585357a83af8d0dc5c8de1cfb5d"
+    },
+    "evidence/agent/native-epoch-expiry-validation/raw/transitive-application-inputs.json": {
+      "bytes": 2245,
+      "sha256": "602346ca07debdd37959b5d54cf13289c031f74910fcb73c040c9044ef74f9e9"
+    }
+  },
+  "final_host_test_artifact": {
+    "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/solana/target/debug/deps/native_client-ebf7359294e06fe7": {
+      "bytes": 167974688,
+      "sha256": "472e4f5c9f059e700c99f5bb0163cf70b73d83c7a1d27a68d8963ffdb9ec9b5f"
+    }
+  },
+  "identity_verification": {
+    "all16_source_sizes_sha_verified": true,
+    "all43_raw_sizes_sha_verified": true,
+    "original4_review_pins_verified": true,
+    "all16_images_git_exact_in_tested_checkout": true,
+    "tracked_Git_source_images": 2377,
+    "prepared_plus_four_stage_maps_identical_and_git_exact": true,
+    "tracked_diff_and_comparison_files_empty": true,
+    "mapped_inputs": 19,
+    "mapped_inputs_current_hashes_and_four_receipts_exact": true,
+    "cached_module_files": 4155,
+    "cached_current_hashes_and_four_receipts_exact": true,
+    "primary_references": 6,
+    "primary_current_and_preparation_strict_release_runtime_release_after_maps_exact": true,
+    "host_artifact_final_hash_verified": true,
+    "host_artifact_before_build_identity_claimed": false,
+    "evidence_commit_changes_only_own_evidence": true,
+    "guard_scope": "named Source/Git/input/cache/primary images, not full OS/process/network closure"
+  },
+  "stages": {
+    "strict": {
+      "command": "timeout 60 /home/r/.local/share/mise/installs/node/26.8.2/bin/node /home/r/Projects/coremine-native-client-20261016/solana/node_modules/typescript/bin/tsc --noEmit -p /home/r/Projects/coremine-native-epoch-expiry-units-20261019/solana/tsconfig.json",
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 0.398,
+      "bound_seconds": 60,
+      "stdout_stderr_empty": true
+    },
+    "runtime": {
+      "command": "timeout --kill-after=15 180 /home/r/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/cargo test --offline --locked --jobs 2 --manifest-path solana/programs/solana/Cargo.toml --test native_client finite_epoch_ -- --test-threads=1 --nocapture",
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "elapsed_child_seconds": 35.033,
+      "bound_seconds": 180,
+      "kill_grace_seconds": 15,
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 22,
+      "harness_seconds": 29.12
+    },
+    "timing_scope": "35.431 is sum of timed children, not whole orchestration wall time or unused budget"
+  },
+  "prerequisites": {
+    "preparation_exit": 0,
+    "strict_release_binds_original_source_reviews_and_primary_refs": true,
+    "root_strict_observation": {
+      "path": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/evidence/agent/native-epoch-expiry-validation/raw/root-strict-observation.json",
+      "bytes": 413,
+      "sha256": "81dec5366766ff33bcc037ac5a37b76816b9722a4018e4e605417cc248c00772"
+    },
+    "runtime_release": {
+      "path": "/home/r/Projects/coremine-native-epoch-expiry-units-20261019/evidence/agent/native-epoch-expiry-validation/raw/runtime/release-input-observation.json",
+      "bytes": 1633,
+      "sha256": "87a0bd8d14bcc575fc89a16fababdaa3393ecae7b8fd78be65fb0823bdbaba9f"
+    },
+    "strict_result_hash_bound_by_root_observation": true,
+    "runtime_release_binds_exact_root_observation": true,
+    "runtime_script_requires_exact_strict_success_and_matches_source_maps": true,
+    "child_exit_retained_before_summary": true
+  },
+  "actual_tests": [
+    "finite_epoch_bootstrap_classic_caller_recovery",
+    "finite_epoch_bootstrap_extensions_caller_recovery",
+    "finite_epoch_replacement_deadline_classic",
+    "finite_epoch_replacement_deadline_extensions",
+    "finite_epoch_replacement_early_classic",
+    "finite_epoch_replacement_early_extensions"
+  ],
+  "actual_record_counts": {
+    "kit_transaction": 24,
+    "epoch_bootstrap_rent": 10,
+    "epoch_bootstrap_seed": 8,
+    "epoch_budget_refusal": 18,
+    "epoch_history_refusal": 18,
+    "epoch_history_observation_refusal": 48,
+    "replacement_budget_refusal": 12
+  },
+  "recovery_and_state_assessment": {
+    "eight_ten_twelve_fixed_phase_paths": "bootstrap8,early10,deadline12 per variant; all selected controls actually passed at800d",
+    "asserted_committed_reply_loss_SIGKILLs": 18,
+    "basis": "Rust requires lost=2/3/4 and committed=3/4/5 for bootstrap/early/deadline respectively, each uncertain phase signal9; TypeScript pending journal identities and later completed inventory checked on fresh Node processes",
+    "initial_budget_refusals": 18,
+    "replacement_budget_refusals": 12,
+    "bad_observation_refusals": 48,
+    "raw_budget_and_bad_observation_signature_broadcast_counts_all_zero": true,
+    "ambiguous_history_cases": 18,
+    "ambiguous_history_basis": "missing older history, zero/equality and empty return waiting-starting-hash; passing code asserts0signatures/broadcasts/latestEpoch1; null getBlock comparison does not select expiry",
+    "early_replacement": "actual native start2 before old commitDeadline, unseeded old epoch unchanged, seededCount0 before replacement seed; native budget place derives seededCount+1",
+    "deadline_replacement": "actual epoch1 seed first; start2 at old commitDeadline<old proofDeadline; prior seed and all decoded old epoch fields unchanged; seededCount1 before second seed",
+    "seed": "Rust native domain/previous seed/digest/epoch number and actual captured starting-bank hash recomputed against each actual handler seed; epoch/currency association and seeded counters asserted",
+    "finality_and_idempotence": "lagging saved bank refuses durable context floor; subsequent fresh read returns seeded epoch and ready_to_mine=false; same/distinct sequential journals cannot duplicate bank mutations; minedTotal/count/collectedCount/mint supply remain0",
+    "observation_limits": [
+      "temporary journal files and standalone old-epoch before/after preimages not retained beyond Source and passing assertions",
+      "no independent replay of unprinted state claimed",
+      "distinct-journal observations sequential, not a simultaneous race",
+      "finalized statuses, Clock/SlotHashes and saved bank controlled by owned LiteSVM fixture"
+    ]
+  },
+  "financial_verification": {
+    "raw_transactions": 24,
+    "independent_banks": 6,
+    "all24_payer_debit_equals_fee_plus_net_writable_rent": true,
+    "all24_writable_account_delta_sums_recomputed": true,
+    "per_bank_payer_chain_continuity_checked": true,
+    "raw_rows_exact_resources_cases": true,
+    "fees_total": 120000,
+    "net_rent_held_total": 57200800,
+    "rent_refunded": false,
+    "one_public_wallet_lifecycle": false,
+    "cases": [
+      {
+        "mode": "epoch-bootstrap",
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "independent_payer": "GmioZRyJPnn2CPd7fNuWozQjxeNNihG5MAKSJC1vx9eh",
+        "transactions": 3,
+        "fees": 15000,
+        "net_rent_held": 8178800,
+        "payer_before": 10000000000,
+        "payer_final": 9991806200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 20528,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 910392
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 6385,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9991811200,
+            "payer_after": 9991806200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      },
+      {
+        "mode": "epoch-bootstrap",
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "independent_payer": "CdENv3z8RysTsUCfDLgejbJeg7JmH3ZJ96yhaMsghSHu",
+        "transactions": 3,
+        "fees": 15000,
+        "net_rent_held": 8178800,
+        "payer_before": 10000000000,
+        "payer_final": 9991806200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 21917,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 1426016
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 6385,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9991811200,
+            "payer_after": 9991806200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      },
+      {
+        "mode": "epoch-deadline",
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "independent_payer": "GYXnj3otKaCT44XvnfPKd6nSQyfCZTurwwMGgD3NsijN",
+        "transactions": 5,
+        "fees": 25000,
+        "net_rent_held": 10210800,
+        "payer_before": 10000000000,
+        "payer_final": 9989764200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 21488,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 910392
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 7387,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9991811200,
+            "payer_after": 9991806200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          },
+          {
+            "index": 4,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9991806200,
+            "payer_after": 9989769200,
+            "compute_units": 6118,
+            "packet_bytes": 406,
+            "loaded_account_bytes": 704044
+          },
+          {
+            "index": 5,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9989769200,
+            "payer_after": 9989764200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      },
+      {
+        "mode": "epoch-deadline",
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "independent_payer": "JBgbApN7GFjgsyYQyepceUatzvjTxaxfmkGAojKGuC6K",
+        "transactions": 5,
+        "fees": 25000,
+        "net_rent_held": 10210800,
+        "payer_before": 10000000000,
+        "payer_final": 9989764200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 20247,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 1426016
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 6385,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9991811200,
+            "payer_after": 9991806200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          },
+          {
+            "index": 4,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9991806200,
+            "payer_after": 9989769200,
+            "compute_units": 6118,
+            "packet_bytes": 406,
+            "loaded_account_bytes": 704044
+          },
+          {
+            "index": 5,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9989769200,
+            "payer_after": 9989764200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      },
+      {
+        "mode": "epoch-early-expiry",
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "independent_payer": "EqJtLJeHPce7ZUGViAajNi7FqmR8dH2dNfrXExCggcnc",
+        "transactions": 4,
+        "fees": 20000,
+        "net_rent_held": 10210800,
+        "payer_before": 10000000000,
+        "payer_final": 9989769200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 20853,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 910392
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 6385,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9991811200,
+            "payer_after": 9989774200,
+            "compute_units": 6603,
+            "packet_bytes": 406,
+            "loaded_account_bytes": 704044
+          },
+          {
+            "index": 4,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9989774200,
+            "payer_after": 9989769200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      },
+      {
+        "mode": "epoch-early-expiry",
+        "token_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "independent_payer": "A1wMk5gwfKtGhqAkdkPUJqGbCWbfk1j1wZmNimTisiLZ",
+        "transactions": 4,
+        "fees": 20000,
+        "net_rent_held": 10210800,
+        "payer_before": 10000000000,
+        "payer_final": 9989769200,
+        "transactions_in_order": [
+          {
+            "index": 1,
+            "stage": "other",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 6146800,
+            "payer_before": 10000000000,
+            "payer_after": 9993848200,
+            "compute_units": 23247,
+            "packet_bytes": 836,
+            "loaded_account_bytes": 1426016
+          },
+          {
+            "index": 2,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9993848200,
+            "payer_after": 9991811200,
+            "compute_units": 6385,
+            "packet_bytes": 374,
+            "loaded_account_bytes": 703708
+          },
+          {
+            "index": 3,
+            "stage": "epoch-start",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 2032000,
+            "payer_before": 9991811200,
+            "payer_after": 9989774200,
+            "compute_units": 6937,
+            "packet_bytes": 406,
+            "loaded_account_bytes": 704044
+          },
+          {
+            "index": 4,
+            "stage": "epoch-seed",
+            "fee_lamports": 5000,
+            "other_lamports_delta": 0,
+            "payer_before": 9989774200,
+            "payer_after": 9989769200,
+            "compute_units": 4598,
+            "packet_bytes": 330,
+            "loaded_account_bytes": 703959
+          }
+        ]
+      }
+    ],
+    "packet_scopes": {
+      "setup": 836,
+      "first_start": 374,
+      "replacement": 406,
+      "seed": 330
+    },
+    "epoch_account_bytes": 272,
+    "rent_per_new_epoch": 2032000,
+    "CU_scope": "per actual bank/stage retained; variation is not a matched cost/savings comparison"
+  },
+  "admitted_execution_scope": {
+    "actually_invoked": [
+      "Mine solana.so createCurrencyV2/startEpoch/fixSeed",
+      "Token Gate coremine_token_gate.so initialization CPI"
+    ],
+    "included_not_loaded_or_invoked": [
+      "coremine_advance_proxy.so"
+    ],
+    "SBF_rebuild": false,
+    "make_or_miner": false,
+    "mining_commitment_proof_admission_collection": false,
+    "filtered22_old_journeys_executed": false
+  },
+  "historical_preservation": {
+    "old_source": "3a7642ba712d40f71a8d59dd3fd2163d505f1222",
+    "old_evidence": "d29f6f11e479ecc51fc17505033e160c3d96c06f",
+    "clarification": "8b5f84f55688d72ded9b27803c86377b42bc7a35",
+    "expired_WAIT_remains_old_result": true,
+    "old_two_PASS_relabelled_to_candidate": false,
+    "all_original_adverse_and_provider_stops": "PRESERVED"
+  },
+  "remaining_unaccepted": [
+    "full mining/proof/claim lifecycle cost or savings",
+    "continuous/full durable agent worker and general later epochs/status/resume/stop",
+    "simultaneous stale-plan race",
+    "consensus block production/live14-second work or proof windows/independent public finality",
+    "shared/global supply and PRRP pinning",
+    "public/native/hosted/full product qualification"
+  ],
+  "authority_limits": "No new Source/runtime/compiler/SVM/RPC/signing/funds/public grant; original continuous/live/externalRPC/cyber/123/238/SERVER/211/Core/native0/production-key/remote holds unchanged; Root sole Main/remotes",
+  "review_actions": "read-only local Git/source/raw/JSON/stdlib hash and arithmetic inspection; only reviewer report files written; no product imports/tests/typecheck/compiler/SVM/RPC/native/signing or public execution"
+}

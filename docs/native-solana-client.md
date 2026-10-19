@@ -219,11 +219,16 @@ Every signer attached to a budgeted message is checked. The quoted compiled
 message is privately copied; budgeted signing uses that exact compiled transaction,
 and signed message bytes must match the copy before a journal entry or broadcast.
 Legacy unbudgeted helper callers retain their existing signer compatibility.
-This is a source-only correction; its interface/refusal/byte-identity controls
-are UNRUN and do not grant worker or runtime acceptance.
+The initial signer correction was authored source-only. Its later retained
+configured-typecheck and14API-test result is in
+`evidence/agent/native-epoch-api-unit-validation/`; that bounded offline result
+does not grant worker or program-runtime acceptance.
 
 
-The proposed finite-bootstrap IPC controls are SOURCE ONLY and UNRUN. The two
+The original finite-bootstrap IPC controls were authored SOURCE ONLY, then
+passed in the bounded owned-bank result at
+`evidence/agent/native-epoch-ipc-validation/` (d29, clarified8b). That result
+belongs to its frozen3a Source, not to later source changes. The two
 `finite_epoch_bootstrap_` Rust tests select eight fixed phases in the existing
 Node IPC fixture, with both token programs. New-mode setup creates a currency
 through `createCurrencyV2` and leaves it without an epoch. Only
@@ -245,10 +250,10 @@ LiteSVM does not produce consensus blocks. The fixture retains the actual
 starting-bank hash, rotates its blockhash cache, and controls Clock/SlotHashes to
 represent later-block availability, absent starting hash and genuinely expired
 retained history. Real handlers derive the seed; no program-account or seed bytes
-are fabricated. Current finite caller behavior returns waiting-starting-hash for
-both unavailable and predeadline-expired history. The tests distinguish those
-input conditions and preserve the missing early-replacement caller behavior as
-an OPEN residual. Controlled snapshot finality is not independent-provider or
+are fabricated. The original3a caller returned waiting-starting-hash for both
+unavailable and predeadline-expired history; its original expired-input WAIT
+trace remains immutable evidence. The early-replacement candidate below changes
+that behavior and is UNRUN. Controlled snapshot finality is not independent-provider or
 public consensus finality. A seeded-epoch response still has ready_to_mine=false;
 the full durable worker, later epochs/status/resume/stop, live work/proof windows
 and shared/public acceptance remain separate.
@@ -260,3 +265,36 @@ solana/programs/solana/Cargo.toml --test native_client finite_epoch_bootstrap_
 cached Node/Kit dependencies. A separately eligible bounded local phase and both
 original affected Source/DATA votes are required. All original refusal and
 external/continuous/live/RPC/public-operation holds remain intact.
+
+
+The finite caller candidate now selects early `startEpoch` only for an unseeded
+latest epoch while finalized canonical SlotHashes contains no starting-slot
+entry and its nonempty oldest retained slot is strictly newer. The read verifies
+owner/executable/size/count/order/context and refuses future entries. Empty,
+missing or zero hash and null block lookup do not authorize expiry; malformed or
+unavailable metadata refuses before signing. Because the pinned sysvars helper
+uses a u32 array prefix, this candidate composes existing Kit codecs with the
+actual u64 SlotHashes length prefix. No program, proof, work or supply rule is
+changed. The existing commit-deadline path still starts the next epoch regardless
+of history availability; it does not wait until the previous proof deadline.
+
+New `finite_epoch_replacement_` tests propose both-token early-void and
+seeded-at-deadline cases, with ten/twelve fixed phases respectively. They check
+old epoch bytes and proof deadlines, unchanged seeded emission place on void,
+new account fee/rent and no-sign cap refusals, response-loss/restart/fences,
+canonical new seed and no mint/count duplication. The older eight-phase test
+source/result remains pinned in3a/8b; its expired WAIT case is moved to the new
+positive replacement case rather than claimed unchanged or reused as a pass.
+New missing/zero/equality/empty and bad/future/stale metadata controls remain
+negative; synthetic null block observations are not an expiry oracle.
+
+All early-replacement source/typecheck/runtime controls are UNRUN. Prospective
+eligible commands: configured offline `tsc --noEmit`, followed by the pinned host
+`cargo test --offline --locked --jobs 2 --manifest-path
+solana/programs/solana/Cargo.toml --test native_client finite_epoch_
+-- --test-threads=1 --nocapture` (two existing bootstrap and four replacement
+controls). No runtime allocation is supplied by this proposal. Real full proof
+and old proof-window mining remain unchanged and are not rerun by these caller
+controls. Simultaneous stale-plan races, full durable worker/later general
+lifecycle/status/resume/stop, live windows, shared-supply/public and PRRP pin
+remain separate unaccepted criteria. Original held scopes persist.

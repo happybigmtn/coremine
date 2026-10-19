@@ -229,13 +229,31 @@ fn finite_epoch_bootstrap_classic_caller_recovery() {
 fn finite_epoch_bootstrap_extensions_caller_recovery() {
     run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-bootstrap");
 }
+// SOURCE ONLY: replacement acceptance; the previous eight-phase results remain historical.
+#[test]
+fn finite_epoch_replacement_early_classic() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-early-expiry");
+}
+#[test]
+fn finite_epoch_replacement_early_extensions() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-early-expiry");
+}
+#[test]
+fn finite_epoch_replacement_deadline_classic() {
+    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-deadline");
+}
+#[test]
+fn finite_epoch_replacement_deadline_extensions() {
+    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-deadline");
+}
 fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
     aggregate:Option<&str>, cleanup:&str) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
         .unwrap();
-    let bootstrap = cleanup == "epoch-bootstrap";
+    let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
+    let bootstrap = cleanup == "epoch-bootstrap" || replacement;
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
     if !bootstrap { MINER_BUILD.call_once(|| {
         assert!(Command::new("make")
@@ -292,7 +310,14 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
     let mut epoch_start_hash = None;
-    let phases: &[&str] = if bootstrap {
+    let phases: &[&str] = if cleanup == "epoch-deadline" {
+        &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
+          "uncertain-epoch-first-seed", "epoch-first-seeded", "uncertain-epoch-replace", "epoch-after-replace",
+          "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
+    } else if replacement {
+        &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
+          "uncertain-epoch-replace", "epoch-after-replace", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
+    } else if bootstrap {
         &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
           "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
     } else if cleanup != "independent" {
@@ -432,22 +457,27 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                     let account = svm.get_account(&epoch).unwrap();
                     let epoch = bytemuck::pod_read_unaligned::<solana::NativeEpoch>(&account.data[8..]);
                     clock.slot += 1;
-                    clock.unix_timestamp = i64::try_from(epoch.start_time + 1).unwrap();
+                    clock.unix_timestamp = i64::try_from(if params[0] == "deadline" {
+                        epoch.commit_deadline
+                    } else { epoch.start_time + 1 }).unwrap();
                     svm.set_sysvar(&clock);
                     // LiteSVM has no consensus block producer. Retain its actual
                     // starting-bank hash and rotate its real blockhash cache;
                     // only canonical block-history sysvar conditions are controlled.
                     let hash = epoch_start_hash.unwrap();
                     svm.expire_blockhash();
-                    let retained_slot = match params[0].as_str().unwrap() {
-                        "missing" => epoch.start_slot.checked_sub(1).unwrap(),
-                        "expired" => clock.slot - 1,
-                        "available" => epoch.start_slot,
+                    let entries = match params[0].as_str().unwrap() {
+                        "missing" => vec![(epoch.start_slot.checked_sub(1).unwrap(), hash)],
+                        "zero-equality" => vec![(epoch.start_slot, [0u8;32].into())],
+                        "empty" | "deadline" => vec![],
+                        "expired" => vec![(clock.slot - 1, hash)],
+                        "available" => vec![(epoch.start_slot, hash)],
                         other => panic!("unsupported epoch hash mode {other}"),
                     };
-                    svm.set_sysvar(&SlotHashes::new(&[(retained_slot, hash)]));
-                    json!({"startSlot":epoch.start_slot,"currentSlot":clock.slot,
-                        "oldestRetainedSlot":retained_slot,"startingBankHash":hash.to_string()})
+                    svm.set_sysvar(&SlotHashes::new(&entries));
+                    json!({"startSlot":epoch.start_slot,"currentSlot":clock.slot,"timestamp":clock.unix_timestamp,
+                        "oldestRetainedSlot":entries.iter().map(|(slot,_)|*slot).min(),
+                        "startingBankHash":hash.to_string()})
                 }
                 "getGenesisHash" => {
                     json!(solana_keccak_hasher::Hash::new_from_array([7; 32]).to_string())
@@ -619,6 +649,9 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                         if stage == "collect_native_tip" {
                             before_collection = Some(svm.clone());
                         }
+                        let started_epoch = if bootstrap && stage == "epoch-start" {
+                            Some(tx.message.static_account_keys()[usize::from(tx.message.instructions().last().unwrap().accounts[2])])
+                        } else { None };
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
@@ -636,8 +669,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                 assert_eq!(i128::from(before_payer)-i128::from(after_payer),i128::from(meta.fee)+other_delta,
                                     "actual payer debit equals fee plus net rent held by other writable accounts");
                                 if bootstrap && stage == "epoch-start" {
-                                    let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
-                                    let epoch_address = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
+                                    let epoch_address = started_epoch.unwrap();
                                     assert!(before_other.iter().any(|(address,lamports)| *address == epoch_address && *lamports == 0));
                                     let account = svm.get_account(&epoch_address).unwrap();
                                     let actual_rent = svm.minimum_balance_for_rent_exemption(account.data.len());
@@ -662,7 +694,7 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
                                         &currency.genesis,solana::ID.as_ref(),currency_address.as_ref(),&number,
                                         &epoch.previous_seed,&epoch.previous_digest,&hash]).to_bytes();
                                     assert_eq!(epoch.seed,expected,"actual handler seed binds exact starting-bank hash and native domain");
-                                    assert_eq!(currency.seeded_count,1);
+                                    assert_eq!(currency.seeded_count,if cleanup == "epoch-deadline" {epoch.number} else {1});
                                     assert_eq!(epoch.currency,currency_address);
                                     println!("{}",json!({"epoch_bootstrap_seed":{"token_program":token_program.to_string(),
                                         "epoch":epoch_address.to_string(),"actual_seed":epoch.seed,"starting_bank_hash":hash,
@@ -718,13 +750,13 @@ fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detach
         } else {
             assert!(status.success(), "client phase {phase} failed");
         }
-        if bootstrap && phase == "epoch-after-start" {
+        if bootstrap && (phase == "epoch-after-start" || phase == "epoch-after-replace") {
             before_collection = Some(svm.clone());
         }
     }
     if bootstrap {
-        assert_eq!(lost, 2, "actual start and seed committed before killed lost responses");
-        assert_eq!(committed, 3, "only currency setup, finite API start and finite API seed commit");
+        assert_eq!(lost, if cleanup == "epoch-deadline" {4} else if replacement {3} else {2}, "actual finite caller operations committed before killed lost responses");
+        assert_eq!(committed, if cleanup == "epoch-deadline" {5} else if replacement {4} else {3}, "only currency setup and finite API start/seed operations commit");
         std::fs::remove_dir_all(&directory).unwrap();
         return;
     }
