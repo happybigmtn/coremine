@@ -1,0 +1,11 @@
+Affected Standards Source and retained mock DATA: **CLEAR** for `8489766a36ae207dbb728120100ef71582361c32` on original evidence `3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef` (original Source `82d34bee`). Evidence head: `96723375827dbfd6ed763b4935d2464c8649ac11`. The three-path correction closes **STD-COREMINE-ADMISSION-001/002**; the original CHANGES_REQUIRED reports remain unchanged.
+
+The opened immutable epoch hash is captured once as a primitive. Refreshed batches must match it before saving a floor or reconciling pending work; subsequent single-account reads compare against that same anchor. The both-token regression changes agreeing batch and single observations from S1 to S2 and checks journal/pending bytes, work-read barrier, absent values and zero signer/send/status-reconciliation activity.
+
+Outstanding mint supply is bounded by cumulative mined issuance plus the immutable airdrop ceiling. Removing its invalid lower bound accepts holder burns. Exact Mine/Gate cumulative equality, lifetime ceiling, authority, layout and unit checks remain. Both-token controls accept outstanding 4/0 at cumulative 5 and reject excess 6 and inconsistent cumulative counters. No real burn is claimed.
+
+Retained RED uses the exact original product: 9 PASS/4 FAIL, exit 1, 1.609s. Corrected configured strict checking exits 0 in .470s; the dependent mock API run records 13 PASS, no failures/skips, exit 0 in 1.739s. Assertion code matches RED after two comment-only replacements; whole test-file hashes differ. All stages retain matching 351 Source/47 input/4,155 cache checks. I independently verified the manifest references, Source Git images, current corrected inputs/cache and raw footers. No new documented breach or heuristic advisory was found.
+
+This closes the two specific consistency defects with mock/static evidence. Unseeded-to-initial-seed admission, actual bank integration, full admitted cold lifecycle/worker, budgeted PDA, shared supply, live/public operation and full native qualification remain unaccepted. Opaque pending markers are unit data. Existing provider and execution holds remain; this review supplies no runtime or publication authority. Unchanged original Source assessments carry by exact reference.
+
+Exact file, raw, command and prior-report pins are in the companion JSON.

@@ -1,0 +1,11 @@
+Source CLEAR for the affected admission correction; retained static/mock DATA CLEAR within its stated scope. SPEC-COREMINE-DEPLOYMENT-ADMISSION-001 is closed on this successor. No new affected finding.
+
+Source `8489766a36ae207dbb728120100ef71582361c32`, based on `3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef`, changes only the client, startup controls and existing guide. The immutable opened epoch hash is captured once and checked before a refreshed context floor or journal is saved. A matching replacement seed across all refreshed observations cannot replace that anchor. The outstanding-supply bound now permits burns while retaining Mine/Gate cumulative equality, lifetime limits, authority, units and canonical account checks; the upper bound is cumulative mined issuance plus the configured airdrop ceiling. Burns do not restore mining allowance.
+
+The retained old-production run has 13 methods: 9 PASS/4 FAIL, exit 1, 1.609 seconds. Corrected strict checking exits 0 in 0.470 seconds, then the startup module has 13 PASS/no skips, exit 0, 1.739 seconds. RED/GREEN assertion code is identical; two status comments change the whole-file hash. Both token fixtures reject refreshed S2 before work, signing, sending, signature reconciliation or journal mutation; they accept outstanding 4/0 at cumulative 5 and reject excess 6 and mismatched cumulative counters. These are synthetic observations, opaque pending markers and a deliberate pre-work barrier, not executed burns or valid signed-wire recovery.
+
+I verified all 72 manifest records against bytes and evidence Git, both 351-source maps against their actual tested commits, and every stage’s 351/47/4155 before/after OK records. Original adverse receipts and failed runs remain intact. Prior unaffected Source analysis carries by exact identity.
+
+Initial bootstrap-to-seed admission, real-bank snapshots with independently pinned deployed bytes, actual mining/fees, full worker, later autonomy, shared supply, live/public qualification and existing provider holds remain unresolved or unchanged. This review ran no target operation and grants none.
+
+Manifest SHA-256: `3597ebdf401b78872f7120cea3af2a72630e011d59afc2d26a0f595ba35aaad2`. Detailed source, raw and original-review pins are in the adjacent JSON; evidence commit is `96723375827dbfd6ed763b4935d2464c8649ac11`.

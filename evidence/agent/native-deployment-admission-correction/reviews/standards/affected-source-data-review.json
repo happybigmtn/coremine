@@ -1,0 +1,736 @@
+{
+  "review_role": "Original independent Standards; affected Source plus retained mock/static DATA only",
+  "created_utc": "2026-10-19T08:28:08.341609+00:00",
+  "base": "3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef",
+  "original_source": "82d34bee9b0ec2347fb92560211e0228e2d10bcd",
+  "head": "8489766a36ae207dbb728120100ef71582361c32",
+  "red_source": "732e0b1a1da819ce84c3550cbfd7d1bb28b8198c",
+  "evidence_head": "96723375827dbfd6ed763b4935d2464c8649ac11",
+  "checkout": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019",
+  "source_verdict": "CLEAR_AFFECTED_CORRECTIONS_ONLY",
+  "static_data_verdict": "CLEAR_CONFIGURED_STRICT_ONLY",
+  "bounded_data_verdict": "CLEAR_MOCK_API_ONLY",
+  "actual_bank_admission_verdict": "NOT_RUN_UNACCEPTED",
+  "findings": [],
+  "documented_standards_breaches": [],
+  "heuristic_advisories": [],
+  "closures": [
+    {
+      "id": "STD-COREMINE-ADMISSION-001",
+      "priority": "P2",
+      "status": "CLOSED_AFFECTED_SOURCE_AND_MOCK_CONTROL",
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        820,
+        901,
+        1075,
+        1193
+      ],
+      "source_reason": "Opened immutableEpochHash is captured once as a primitive and never refreshed. admitDeployment compares a refreshed decoded epoch to it before state.minimumContextSlot/save; epoch() uses the same original hash. Existing mutable count/collectedCount/digest exclusions remain unchanged.",
+      "control": "For each token program the public client opens S1, reaches an explicit pre-native-work Clock barrier once, keeps its actual bound journal, receives an opaque unit pending marker, then receives matching S2 from all three batch readers and the single-account reader. The next tick rejects the opened-anchor mismatch before the barrier, pending reconciliation/signature-status lookup, signer/send, values or journal byte mutation.",
+      "qualification": "Opaque pending bytes are not a valid signed transaction. No C/native work or genuine finalized bank was used."
+    },
+    {
+      "id": "STD-COREMINE-ADMISSION-002",
+      "priority": "P2",
+      "status": "CLOSED_AFFECTED_SOURCE_AND_MOCK_CONTROL",
+      "path": "solana/client/native-client.ts",
+      "line": 337,
+      "source_reason": "No lower bound confuses outstanding supply with cumulative issuance. Outstanding <= minedTotal + airdropCeiling; Mine/Gate mined totals must still match and cumulative minedTotal <= minedLifetime. Mint authority/layout/decimals/freeze checks remain unchanged. Burns cannot decrement either cumulative counter or reopen issuance allowance.",
+      "control": "Both token programs admit mocked outstanding4 and0 with cumulative5, reject outstanding6 with zero airdrop allowance, and reject Mine/Gate cumulative disagreement.",
+      "qualification": "Valid burned-state observations only; no real holder burn executed."
+    }
+  ],
+  "postimages": [
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 111533,
+      "sha256": "2591280f73b7fceb954eccc5091fdc6eed0766e583b2567be11f3ded4051f7d4",
+      "git_blob": "d644f7f5342fd936a4d1b965232dde8c5c4d4bbc"
+    },
+    {
+      "path": "solana/tests/startup.test.ts",
+      "bytes": 27581,
+      "sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e",
+      "git_blob": "7651b416001a14e438bc38f8dc521ff9c379e608"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 41361,
+      "sha256": "ec252cde89e1678352d60260a79b96fff75b0ffc249efaed2d1aa105770c0d43",
+      "git_blob": "4bd34d323f1ddee247d12299ccea4a2914d13cce"
+    }
+  ],
+  "exact_diff_command": "git diff 82d34bee9b0ec2347fb92560211e0228e2d10bcd 8489766a36ae207dbb728120100ef71582361c32 -- solana/client/native-client.ts solana/tests/startup.test.ts docs/native-solana-client.md",
+  "source_delta": {
+    "paths": 3,
+    "insertions": 101,
+    "deletions": 9,
+    "production_delta": "Six additions/five deletions in the existing TypeScript client; other changes are controls and documentation."
+  },
+  "manifest": {
+    "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/manifest.json",
+    "bytes": 15581,
+    "sha256": "3597ebdf401b78872f7120cea3af2a72630e011d59afc2d26a0f595ba35aaad2"
+  },
+  "handoff": {
+    "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/handoff.md",
+    "bytes": 4649,
+    "sha256": "7605500b61f61cda292e5bd65f293f2823ae35b732ca1e63666df99c3d188810"
+  },
+  "resources": {
+    "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/resources.json",
+    "bytes": 2430,
+    "sha256": "ba427c5c30645fde7d4b19e314177b9af4d61829b642f3953197ccfb8f74b4ef"
+  },
+  "original_adverse_review": {
+    "markdown": {
+      "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.md",
+      "bytes": 2215,
+      "sha256": "638490d786481d9bb610b46f20e1462d800aeaa067b20b857b4623dad4e1d9df"
+    },
+    "json": {
+      "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.json",
+      "bytes": 37329,
+      "sha256": "de6ab31715154e713253c283d64e842579bc2590a5b7db293332933d1cac9bba"
+    },
+    "original_verdict_preserved": "CHANGES_REQUIRED; both original findings were reachable static counterexamples then, not runtime failures at that earlier phase."
+  },
+  "unchanged_inheritance": {
+    "basis": {
+      "canonical_current_policy": [
+        "/home/r/Projects/papertrade-sim/AGENTS.md",
+        "/home/r/Projects/papertrade-sim/docs/agents/prrp-goal.md",
+        "/home/r/Projects/papertrade-sim/docs/agents/prrp-acceleration.md"
+      ],
+      "inherited_skills": [
+        "/home/r/.codex/skills/code-review/SKILL.md",
+        "/home/r/.agents/skills/solana/SKILL.md"
+      ],
+      "application": "Keep authentic work/domain/financial identity and original failures; guard supplied observations without relabelling journal/pending work. Both Source and actual DATA are judged independently."
+    },
+    "scope": "All unaffected typed admission, loader/code/domain/endpoint/finality/policy/journal/budget/default compatibility assessment is reused from the pinned original report; this receipt does not recreate a full Source vote.",
+    "unchanged_source_dependencies": [
+      {
+        "path": "solana/client/transactions.ts",
+        "bytes": 12518,
+        "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+      },
+      {
+        "path": "solana/client/checkpoint.ts",
+        "bytes": 10604,
+        "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+      },
+      {
+        "path": "solana/programs/solana/tests/token_gate.rs",
+        "bytes": 18389,
+        "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72"
+      },
+      {
+        "path": "solana/programs/solana/tests/native_client.rs",
+        "bytes": 45839,
+        "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+      },
+      {
+        "path": "solana/idl/coremine.json",
+        "bytes": 89991,
+        "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+      },
+      {
+        "path": "solana/idl/token-gate.json",
+        "bytes": 24541,
+        "sha256": "58f98ebd435aa7ad11d993f27a86926da29f4e1be297237e274705bf1f0f7d1d"
+      },
+      {
+        "path": "solana/package-lock.json",
+        "bytes": 70268,
+        "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+      },
+      {
+        "path": "solana/tsconfig.json",
+        "bytes": 395,
+        "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+      },
+      {
+        "path": "solana/Cargo.lock",
+        "bytes": 120741,
+        "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+      },
+      {
+        "path": "perp_miner/src/miner.c",
+        "bytes": 81207,
+        "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+      }
+    ],
+    "no_new_heuristic_advisory": true,
+    "heuristic_policy": "The inherited twelve Fowler heuristics remain judgment calls subordinate to repository rules; tooling-only issues are omitted."
+  },
+  "manifest_verification": {
+    "listed_references_verified": 72,
+    "unique_paths_verified": 68,
+    "mismatches": [],
+    "source_and_evidence_Git_matches": true,
+    "worktree_status_at_review": "clean",
+    "verification_method": "Read-only stdlib SHA/size checks, Git object reads, raw-text comparison and source inspection; no product imports/target execution."
+  },
+  "source_pins_verified": [
+    {
+      "path": "solana/client/native-client.ts",
+      "bytes": 111533,
+      "sha256": "2591280f73b7fceb954eccc5091fdc6eed0766e583b2567be11f3ded4051f7d4"
+    },
+    {
+      "path": "solana/tests/startup.test.ts",
+      "bytes": 27581,
+      "sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e"
+    },
+    {
+      "path": "docs/native-solana-client.md",
+      "bytes": 41361,
+      "sha256": "ec252cde89e1678352d60260a79b96fff75b0ffc249efaed2d1aa105770c0d43"
+    },
+    {
+      "path": "solana/client/transactions.ts",
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    {
+      "path": "solana/programs/solana/tests/token_gate.rs",
+      "bytes": 18389,
+      "sha256": "513298faa78342efe38d4951e16638a8565d882768d3d7e771ee140589fdff72"
+    },
+    {
+      "path": "solana/programs/solana/tests/native_client.rs",
+      "bytes": 45839,
+      "sha256": "ec4f691fb8f2b5ed7c7dad816dbf148803fe061ccda7270220311d701b236e23"
+    },
+    {
+      "path": "solana/idl/coremine.json",
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    {
+      "path": "solana/idl/token-gate.json",
+      "bytes": 24541,
+      "sha256": "58f98ebd435aa7ad11d993f27a86926da29f4e1be297237e274705bf1f0f7d1d"
+    },
+    {
+      "path": "solana/package-lock.json",
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    {
+      "path": "solana/tsconfig.json",
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    {
+      "path": "solana/Cargo.lock",
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    {
+      "path": "perp_miner/src/miner.c",
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  ],
+  "raw_artifacts_verified": [
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/cache.expected.sha256",
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/command.txt",
+      "bytes": 126,
+      "sha256": "67f300a6b1ebb5b8b632144a4ccb4682e58dc2ffa9dec49b1498631645c7d5ee"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/inputs-after.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/inputs-before.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/meta",
+      "bytes": 29,
+      "sha256": "6b6784a294ec0bfad2505d1fa025bf3e8a5d8e66c98b6d8ee3f970f6dd05e286"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/source-after.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/source-before.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/green/stdout",
+      "bytes": 1663,
+      "sha256": "fef40d853a600224a9333e30121021513c53b3591fcedd951cf023089461efe9"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/inputs.expected.sha256",
+      "bytes": 7267,
+      "sha256": "3fc1e610b59a305b571a5504b839d458ca0b129d3673d7ac47bc9819e56ee1e4"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/preparation.json",
+      "bytes": 562,
+      "sha256": "033257b97c7ad526a809c72c63602f6ca001a255967180fd150509333fc1a223"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/source.expected.sha256",
+      "bytes": 65494,
+      "sha256": "88c08b42bfe9574b9f8f699d8f6fabf042fcd882185753878725d8e719a8a4af"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/command.txt",
+      "bytes": 279,
+      "sha256": "84d2d1745bb8a63e445fa243bbafcd68b83d81353ded72d3f57f4cf5e32d0b0e"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/inputs-after.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/inputs-before.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/meta",
+      "bytes": 29,
+      "sha256": "96d83731fdfb9824981a4523d873000a69ef0625640a0bbcb394b6d00468724e"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/phase.exit",
+      "bytes": 39,
+      "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/source-after.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/source-before.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/strict/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/corrected/validate.sh",
+      "bytes": 3048,
+      "sha256": "831f4f357d3e0bce7646df358700ede87629da8c791e08ba080da7a8a0df8a43"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/inputs.expected.sha256",
+      "bytes": 7267,
+      "sha256": "38e8c4f0a954c013110c66cd2ea2577ffbb0a2bff619676f4bad2fc6b7c581fa"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/spec/source-static-review.json",
+      "bytes": 13942,
+      "sha256": "efdcf92aced3b63d3d0dd923364aea91820c51b87011f846592c65b197c0e206"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/spec/source-static-review.md",
+      "bytes": 2683,
+      "sha256": "9dbda130eebee25bf04e1e22c2ce7ac27cd22bb8a7763782d237940b0b643890"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.json",
+      "bytes": 37329,
+      "sha256": "de6ab31715154e713253c283d64e842579bc2590a5b7db293332933d1cac9bba"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.md",
+      "bytes": 2215,
+      "sha256": "638490d786481d9bb610b46f20e1462d800aeaa067b20b857b4623dad4e1d9df"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/preparation.json",
+      "bytes": 499,
+      "sha256": "d5b25d8d7b29a598bb654bb9a4b22b8a3a65527b10ff17b3e3068c1d754f42c1"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/after.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/before.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/cache-after.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/cache-before.check",
+      "bytes": 509049,
+      "sha256": "bcf3adc1b7d49817b4a30b43db14ea1429dfeba43521dae72f1c94d13ea2a9db"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/command.txt",
+      "bytes": 126,
+      "sha256": "67f300a6b1ebb5b8b632144a4ccb4682e58dc2ffa9dec49b1498631645c7d5ee"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/inputs-after.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/inputs-before.check",
+      "bytes": 4353,
+      "sha256": "a6000373a8ce56af4ee52369638ec51ea17bd68352a1d60f5d4a4dec7692dfd3"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/meta",
+      "bytes": 29,
+      "sha256": "babf6f8caa8a336ccc7be16e26d6d14cb8d79243ad7133fe7a53d1c2a2de67cc"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/phase.exit",
+      "bytes": 39,
+      "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/source-after.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/source-before.check",
+      "bytes": 43732,
+      "sha256": "21bc43c5cad05874ee3bfc3ebc119427db8f6aea6511b5652fb7274f2b1fbf65"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/red/stdout",
+      "bytes": 7699,
+      "sha256": "b7515e11606cffbeccf492a6818bb2932b75602b41c56e52077a6c7202954846"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/source.expected.sha256",
+      "bytes": 65494,
+      "sha256": "8371239b72772f17a202ebca407a22aa5fc8b22c6fe1bd1453ddf591654956e5"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/validate.sh",
+      "bytes": 2781,
+      "sha256": "170a3b789ea9ccf8e2e92ac3328edc873b24b517fc7cc25a17a923fd683eb6f2"
+    }
+  ],
+  "original_adverse_review_pins_verified": [
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.md",
+      "bytes": 2215,
+      "sha256": "638490d786481d9bb610b46f20e1462d800aeaa067b20b857b4623dad4e1d9df"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/standards/source-static-review.json",
+      "bytes": 37329,
+      "sha256": "de6ab31715154e713253c283d64e842579bc2590a5b7db293332933d1cac9bba"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/spec/source-static-review.md",
+      "bytes": 2683,
+      "sha256": "9dbda130eebee25bf04e1e22c2ce7ac27cd22bb8a7763782d237940b0b643890"
+    },
+    {
+      "path": "evidence/agent/native-deployment-admission-correction/raw/original-reviews/spec/source-static-review.json",
+      "bytes": 13942,
+      "sha256": "efdcf92aced3b63d3d0dd923364aea91820c51b87011f846592c65b197c0e206"
+    }
+  ],
+  "retained_results": {
+    "source": "8489766a36ae207dbb728120100ef71582361c32",
+    "red_source": "732e0b1a1da819ce84c3550cbfd7d1bb28b8198c",
+    "frozen_original_evidence": "3bd6387b6c74b14f6c3e48d7e1172d49e9fce9ef",
+    "phase": "MOCKED_NODE_API_AND_STATIC_ONLY",
+    "red": {
+      "child_exit": 1,
+      "integrity_exit": 0,
+      "seconds": 1.609,
+      "passed": 9,
+      "failed": 4,
+      "skipped": 0,
+      "cause": "both token programs: refreshed S2 reached mock work-read barrier instead of original opened-anchor refusal; outstanding4/cumulative5 rejected"
+    },
+    "strict": {
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.47,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "green": {
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 1.739,
+      "harness_milliseconds": 1703.674029,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "total_child_seconds": 3.818,
+    "each_child_limit": 60,
+    "each_kill_grace": 15,
+    "source_members": 351,
+    "input_members": 47,
+    "cache_members": 4155,
+    "all_before_after_match_each_stage": true,
+    "test_assertion_code_identical_red_green": true,
+    "literal_test_status_comment_delta": "Two comments updated from UNRUN/proposed after real RED; no test code/assertion change",
+    "observed_green_guards": [
+      "S2 in all3 refreshed batches plus single read rejected before work-read barrier, signature-status reconciliation or journal/pending mutation",
+      "Opened S1 journal binding and opaque unit pending bytes unchanged; values absent; signer callback0/send0",
+      "Both token programs accept outstanding4 and0 with cumulative5, refuse outstanding6 without airdrop allowance and refuse mismatched Mine/Gate cumulative counters"
+    ],
+    "scope_limits": [
+      "Synthetic account observations and opaque unit pending markers; no claimed valid signed pending transaction or real burn execution",
+      "No miner/SVM/program/host/C/SBF build/actual chain RPC/network/key loading/signing/funds/public operation",
+      "Existing bootstrap unseeded-to-initial-seed path unchanged, not newly executed with admission in these mock units",
+      "Actual owned-bank admission getMultipleAccounts/trusted-deployed-pin integration, fullworker/cold-admitted lifecycle/later epochs/fullcost/shared/live/public still unaccepted"
+    ],
+    "findings_addressed_pending_original_review": [
+      "STD-COREMINE-ADMISSION-001",
+      "STD-COREMINE-ADMISSION-002",
+      "SPEC-COREMINE-DEPLOYMENT-ADMISSION-001"
+    ]
+  },
+  "independent_result_checks": {
+    "red": {
+      "product_sha256": "9aab1f1410733386fdcbf9db5140f726398cee2fe6c5db0eee31a81f436e85c3",
+      "product_exact_original_82d": true,
+      "test_sha256": "204e3a31cba5b40e86428c810be1b210cec6a77233c45ea7be9e535bf90088fb",
+      "pass": 9,
+      "fail": 4,
+      "skip": 0,
+      "cancel": 0,
+      "todo": 0,
+      "child_exit": 1,
+      "integrity_exit": 0,
+      "seconds": 1.609,
+      "runner_ms": 1577.611525,
+      "cause": "Two token programs each reach the mock pre-native-work Clock barrier after agreeing S2 refresh instead of immutable-anchor refusal, and each refuses valid outstanding4/cumulative5."
+    },
+    "strict": {
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 0.47,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "scope": "Actual configured TypeScript noEmit only."
+    },
+    "green": {
+      "test_sha256": "66f994c3a338cc4719acea288c51418e49c23d4e40e16429f06cb0f42759d92e",
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "cancel": 0,
+      "todo": 0,
+      "child_exit": 0,
+      "integrity_exit": 0,
+      "seconds": 1.739,
+      "runner_ms": 1703.674029,
+      "scope": "Original nine startup/supplied/mock tests plus four distinguishing both-token regression registrations."
+    },
+    "test_identity": "The RED/GREEN assertion and executable test code are exact after replacing only the two identified UNRUN/proposed comments; literal whole-file hashes differ.",
+    "stage_order": "Retained corrected validate.sh requires the separate strict phase.exit to be exactly child0/integrity0 before Node green launch. No additional execution was performed by this reviewer.",
+    "all_three_stages": {
+      "source_entries": 351,
+      "source_Git_images_each_ref_verified": 351,
+      "input_entries": 47,
+      "Git_input_entries_each_ref": 24,
+      "external_input_entries_rehashed": 23,
+      "cache_entries_rehashed": 4155,
+      "before_after_check_text_exact_expected_paths": true,
+      "empty_before_after_Git_diff": true,
+      "stderr_empty": true,
+      "bounds_each_child_seconds": 60,
+      "kill_grace_seconds": 15,
+      "sum_recorded_child_seconds": 3.818
+    },
+    "map_pins": [
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/source.expected.sha256",
+        "bytes": 65494,
+        "sha256": "8371239b72772f17a202ebca407a22aa5fc8b22c6fe1bd1453ddf591654956e5"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/inputs.expected.sha256",
+        "bytes": 7267,
+        "sha256": "38e8c4f0a954c013110c66cd2ea2577ffbb0a2bff619676f4bad2fc6b7c581fa"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/source.expected.sha256",
+        "bytes": 65494,
+        "sha256": "88c08b42bfe9574b9f8f699d8f6fabf042fcd882185753878725d8e719a8a4af"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/inputs.expected.sha256",
+        "bytes": 7267,
+        "sha256": "3fc1e610b59a305b571a5504b839d458ca0b129d3673d7ac47bc9819e56ee1e4"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/cache.expected.sha256",
+        "bytes": 766659,
+        "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+      }
+    ],
+    "commands_and_exits": [
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/red/command.txt",
+        "bytes": 126,
+        "sha256": "67f300a6b1ebb5b8b632144a4ccb4682e58dc2ffa9dec49b1498631645c7d5ee"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/red/phase.exit",
+        "bytes": 39,
+        "sha256": "fcb506e05e251fe6e39aa5f710d0b66b5553a7a19d1afbabd991d6f607d190b0"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/red/meta",
+        "bytes": 29,
+        "sha256": "babf6f8caa8a336ccc7be16e26d6d14cb8d79243ad7133fe7a53d1c2a2de67cc"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/strict/command.txt",
+        "bytes": 279,
+        "sha256": "84d2d1745bb8a63e445fa243bbafcd68b83d81353ded72d3f57f4cf5e32d0b0e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/strict/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/strict/meta",
+        "bytes": 29,
+        "sha256": "96d83731fdfb9824981a4523d873000a69ef0625640a0bbcb394b6d00468724e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/green/command.txt",
+        "bytes": 126,
+        "sha256": "67f300a6b1ebb5b8b632144a4ccb4682e58dc2ffa9dec49b1498631645c7d5ee"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/green/phase.exit",
+        "bytes": 39,
+        "sha256": "2aa25385f4564d3c90fd3f744986483715e76615e47a0b0e9064db79d39b864e"
+      },
+      {
+        "path": "/home/r/Projects/coremine-native-deployment-admission-correction-20261019/evidence/agent/native-deployment-admission-correction/raw/corrected/green/meta",
+        "bytes": 29,
+        "sha256": "6b6784a294ec0bfad2505d1fa025bf3e8a5d8e66c98b6d8ee3f970f6dd05e286"
+      }
+    ]
+  },
+  "limitations": [
+    "No new review execution: no product imports, typecheck/compiler/test, C/Rust/SBF/miner/SVM, real SDK transport/RPC/network, keys/signing/funds/public actions.",
+    "Actual retained work was pure configured strict and synthetic account/mock RPC functions with private unit journal/flock controls. ready_to_mine remains false; this is no admission attestation.",
+    "Bootstrap unseeded-to-initial-seed path is unchanged, not newly qualified by these controls.",
+    "Actual bank getMultipleAccounts extension and caller-trusted deployed loader/code/ProgramData inputs remain separate prerequisites; no expected hashes may be learned from the tested RPC.",
+    "Point-in-time code/upgrader/RPC trust, repeated RPC cost, budgeted arbitrary-PDA, complete admitted cold lifecycle, later autonomous epochs/full worker and whole user-paid costs remain open.",
+    "No native full-security/shared-supply/live14/PRRP/full-product/public qualification follows. Original failures and adverse reports, original provider/continuous/live/externalRPC/Gate/window/123/238/SERVER/211 holds are preserved.",
+    "Different isolated IPC successor is excluded. Root alone integrates/Main/remotes; this review supplies no run, signing, public or publication permission."
+  ],
+  "review_actions": [
+    "Read immutable Git Source and original affected report",
+    "Inspect raw mock RED, strict and GREEN commands/exits/footers",
+    "Independently hash manifest/source/input/cache pins and validate matching guard logs",
+    "Write only requested Standards review files"
+  ]
+}
