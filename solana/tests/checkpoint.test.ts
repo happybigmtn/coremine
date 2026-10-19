@@ -15,6 +15,7 @@ import {
   CheckpointStore,
   controlNativeJourneyV1,
   decodeCheckpoint,
+  JourneyLockedError,
 } from "../client/checkpoint.js";
 import { createNoopSigner, createSolanaRpcFromTransport } from "@solana/kit";
 import {
@@ -109,9 +110,11 @@ test("kernel lock excludes another worker and permits a subsequent acquisition",
     const store = new CheckpointStore(directory);
     const release = await store.lock();
     try {
+      // A held lease is its own error type, so a caller can wait for it (an orphaned
+      // miner holds its journey until it exits) instead of counting it as a failure.
       await assert.rejects(
         new CheckpointStore(directory).lock(),
-        /live worker|flock failed/,
+        (error: unknown) => error instanceof JourneyLockedError && /live worker/.test(error.message),
       );
     } finally {
       await release();

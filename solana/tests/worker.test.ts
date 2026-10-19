@@ -2,7 +2,7 @@
 // These controls need no chain; the simulator journey is in native_worker_svm.ts.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { mkdtemp, writeFile, readFile, rm, chmod, lstat, mkdir, rename, symlink } from "node:fs/promises";
@@ -132,5 +132,55 @@ test("worker refuses unsafe local inputs with distinct reasons before any RPC", 
     // Every local input is valid: the first RPC call fails on the closed port.
     assert.equal(await reason(async () => {}), "rpc_unavailable");
     await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("worker resumes only its own state root, one worker at a time, before any RPC", async () => {
+  const directory = await privateDirectory();
+  const refused = async (...argv: Array<string>) => {
+    const { code, output } = await worker(...argv);
+    assert.equal(code, 2, JSON.stringify(output));
+    assert.equal(output.status, "refused");
+    return output.reason;
+  };
+  try {
+    const path = await configured(directory);
+    // resume needs a worker state left by an earlier start; it never creates one.
+    assert.equal(await refused("resume", "--config", path), "no_worker_state");
+    await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    assert.equal(await refused("resume", "--config", path), "no_worker_state");
+    // A state root kept by another currency, payer, recipient, deployment or budget is not adopted.
+    await writeFile(join(directory, "state", "worker-state-v1.json"), JSON.stringify({ version: 1,
+      binding: "00".repeat(32), kind: "native-worker-v1", completedActions: [], next: 1, active: [], epochs: [] }), { mode: 0o600 });
+    assert.equal(await refused("start", "--config", path), "state_root_mismatch");
+    assert.equal(await refused("resume", "--config", path), "state_root_mismatch");
+    await rm(join(directory, "state", "worker-state-v1.json"));
+    // A live worker holds the state root; a second one refuses.
+    await writeFile(join(directory, "state", "worker.lock"), "", { mode: 0o600 });
+    const holder = spawn("flock", ["--exclusive", join(directory, "state", "worker.lock"), "sleep", "30"],
+      { stdio: "ignore", detached: true });
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      assert.equal(await refused("start", "--config", path), "state_root_locked");
+    } finally { process.kill(-holder.pid!, "SIGKILL"); }
+    // With the lock free (flock and its sleep both gone), every local input is valid:
+    // the first RPC call fails on the closed port.
+    await new Promise((resolve) => holder.once("close", resolve));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    assert.equal(await refused("start", "--config", path), "rpc_unavailable");
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("worker refuses an epoch limit that is not a positive canonical decimal", async () => {
+  const directory = await privateDirectory();
+  try {
+    for (const epochLimit of ["0", "01", 2, "-1", "x"]) {
+      const { code, output } = await worker("start", "--config", await configured(directory, (config) => {
+        config.epochLimit = epochLimit;
+      }));
+      assert.equal(code, 2);
+      assert.equal(output.reason, "invalid_config", JSON.stringify(output));
+    }
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
