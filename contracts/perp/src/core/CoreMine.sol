@@ -404,6 +404,8 @@ contract CoreMine is PrrpChainLayer {
     error PathTooLong(uint256 length);
     /// A nonzero tip needs the recipient's signature, or the recipient as transaction sender.
     error TipNotAuthorized();
+    /// A proof names the zero address as its recipient, which the token cannot pay.
+    error ZeroRecipient();
 
     /// @notice EIP-191 digest signed by the recipient for these exact tip terms. The fixed
     /// label separates this authorization from every other signature made by that key.
@@ -994,6 +996,7 @@ contract CoreMine is PrrpChainLayer {
         uint256 number = proof.number;
         State state = stateOf(number);
         if (state != State.ProofWindow) revert NotInProofWindow(number, state);
+        if (proof.recipient == address(0)) revert ZeroRecipient();
         // Tested here, before the tip is stored in 88 bits: `maximum` fits them.
         uint256 tip = proof.tip;
         uint256 maximum = maxTip();

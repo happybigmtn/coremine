@@ -143,6 +143,16 @@ contract PrrpMineProofTest is ProofVectors {
         _refusedWithNothingRecorded(proof, CoreMine.NotInProofWindow.selector, "epoch 7 has not started");
     }
 
+    function testAProofForTheZeroAddressIsRefused() public {
+        CoreMine.Proof memory proof = _published(NO_TIP);
+        mine.recordCommitment(EPOCH, _commitment(NO_TIP));
+        vm.warp(PROOFS_OPEN);
+        // A claim of the zero address could never be collected (the token creates nothing for
+        // it) yet would count in the epoch's divisor, so every other claim would be paid less.
+        proof.recipient = address(0);
+        _refusedWithNothingRecorded(proof, CoreMine.ZeroRecipient.selector, "the zero address is no recipient");
+    }
+
     // ------------------------------------------------------------------ the tip and the address to pay
 
     function testANamedPayeeIsStoredWhoeverSubmits() public {
