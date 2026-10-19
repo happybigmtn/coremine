@@ -964,7 +964,7 @@ if(coldMode && phase === "selection-controls") {
   assert.equal(omittedEpoch,addresses.epoch);assert.equal(omittedDirectory,journeyDirectory);
   const options={...unselected,miningBudget,directory:join(directory,"cold-entry"),expectedGenesis:await rpc.getGenesisHash().send()};
   const before=broadcasts;
-  const override={...options,epoch:await pda("native-epoch",bytes(addresses.currency),
+  const override={...options,epoch:await pda("native-epoch",new Uint8Array(bytes(addresses.currency)),
     new Uint8Array(getU64Encoder().encode(latest.latestEpoch)))};
   await assert.rejects(stepNativeMiningV1(override),/cannot override its selected epoch/);
   assert.equal(broadcasts,before);
