@@ -1,0 +1,7 @@
+{
+  "phase": "PREPARATION_ONLY",
+  "exit": 1,
+  "exact_exception": "AssertionError: ('spec', 'CLEAR_AFFECTED_LOCAL_JOURNEY_CONTROL_SOURCE_ONLY')",
+  "cause": "Preparation metadata guard expected bare CLEAR instead of actual scoped CLEAR. No target import/typecheck/test command was launched.",
+  "correction": "Read actual report and accept only its exact scoped source-clear string with source/evidence identity."
+}

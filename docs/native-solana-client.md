@@ -103,6 +103,55 @@ repairs advisories in Anchor's transitive parser; a focused test checks the actu
 Anchor configuration parse API. The original audit reported two high findings;
 the corrected lock audit reports zero. This does not constitute independent review.
 
+## Local journey pause, resume and status
+
+`solana/client/checkpoint.ts` exports the source candidate
+`controlNativeJourneyV1({ directory, binding, kind, action })`. Its proposed
+filesystem/API controls are **UNRUN**. This is a finite local checkpoint operation;
+the complete durable agent entrypoint remains unaccepted.
+
+The caller supplies an existing private journey directory, the exact lowercase
+64-hex immutable checkpoint binding, and one of `direct`, `paid-tip`,
+`pda-paid-tip` or `aggregate`. The operation checks the corresponding existing
+filename/version/kind and takes the same kernel lease used by `tick()` and C
+computation. It refuses unsafe ownership, permissions, links, missing checkpoints,
+wrong bindings and a busy journey. It does not create a bootstrap journey, select
+an epoch or verify deployment admission. Paid authorization fields remain intact;
+the ordinary `open()` validation still applies when embedding the client.
+
+`action: "pause"` durably stores an optional boolean marker. An otherwise valid
+`tick()` returns `"paused"` before pending reconciliation, chain reads, computation,
+transaction signing or submission. Retained transaction failures still throw.
+The operation cannot interrupt a running tick or a surviving C child: wait for the
+lease to become available and explicitly retry the local control operation at a
+safe boundary. This pause is not cancellation or a full process-stop facility.
+
+A previously signed pending transaction **may still land while paused**. Pause
+retains its exact wire, signature, lifetime, failure and finalized read fence;
+it neither cancels the transaction nor declares it expired or complete. Resume
+deletes only the pause marker and lets the existing reconciliation, window and
+consent rules choose the next action. Missing markers keep existing behavior.
+Pausing can miss immutable work/proof deadlines; resume does not extend them.
+
+`action: "status"` leaves checkpoint bytes unchanged. The fixed JSON object labels
+its evidence `"local-checkpoint-only"`; it exposes pause/pending/failure/collected
+booleans, completed-action count and the stored minimum context slot. It excludes
+wire bytes, signatures, proof/consent contents, failure text and action strings.
+`pendingMayStillLand` remains true whenever pending bytes exist; this is a
+conservative warning, not a lifetime observation. `locallyCollected` describes
+only the stored marker, and `ready_to_mine` is always false. Status acquires the
+lease and may create its private lock file; it performs no chain observation.
+
+Source controls cover all four journal formats, legacy optional-marker decoding,
+redaction, lock exclusion, exact pending/failure/fence preservation, unsafe paths
+and the paused public `tick()` boundary using a locally constructed test instance.
+That last control intentionally bypasses `open()` solely to isolate the local
+guard; it is not seeded-epoch or onchain admission evidence. Configured TypeScript
+checking and the focused `tests/checkpoint.test.ts` API controls require separately
+eligible validation after independent source review. No runtime result, fee saving,
+continuous worker, transport, key loader or full stop/resume orchestration is
+established by this source candidate.
+
 ## Window and confirmation qualification
 
 The work window ends at `commitDeadline`: a commitment must be included before

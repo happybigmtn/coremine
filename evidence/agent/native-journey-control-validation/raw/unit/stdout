@@ -1,0 +1,19 @@
+✔ checkpoint survives reload with private modes and rejects another binding (9.949803ms)
+✔ checkpoint refuses a symlink without reading or altering its target (1.280627ms)
+✔ durable read fence accepts canonical u64 slots and rejects lossy values (0.307619ms)
+✔ kernel lock excludes another worker and permits a subsequent acquisition (8.901672ms)
+✔ independent journeys do not contend on one process-global lock (4.463046ms)
+✔ patched transitive TOML parser retains the pinned Anchor configuration API (3.941816ms)
+✔ pause marker is optional for old checkpoints and refuses nonbooleans (0.381863ms)
+✔ local status is redacted and pause/resume retain exact recovery data in every mining format (50.371095ms)
+✔ control refuses missing, wrong-domain, wrong-kind and unsafe existing journals without rewriting them (14.116602ms)
+✔ control shares the existing worker lease and refuses a busy journey without clearing pending bytes (10.150932ms)
+✔ paused tick refuses local work and RPC before pending reconciliation, while retaining failures (21.72603ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 520.012698

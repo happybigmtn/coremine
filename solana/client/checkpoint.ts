@@ -28,6 +28,7 @@ export interface JourneyCheckpoint extends TransactionJournal {
   hint?: number;
   transcript?: string;
   collected?: boolean;
+  paused?: boolean;
 }
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -73,6 +74,8 @@ export function decodeCheckpoint(
   }
   if (parsed.collected !== undefined && typeof parsed.collected !== "boolean")
     throw new Error("Invalid collected marker");
+  if (parsed.paused !== undefined && typeof parsed.paused !== "boolean")
+    throw new Error("Invalid paused marker");
   if (
     parsed.minimumContextSlot !== undefined &&
     (typeof parsed.minimumContextSlot !== "string" ||
@@ -216,5 +219,98 @@ export class CheckpointStore extends CheckpointFile<JourneyCheckpoint> {
       decode: decodeCheckpoint,
       initial: (binding) => ({ version: 1, binding, completedActions: [] }),
     });
+  }
+}
+
+export type NativeJourneyKindV1 =
+  | "direct"
+  | "paid-tip"
+  | "pda-paid-tip"
+  | "aggregate";
+export interface NativeJourneyControlOptionsV1 {
+  directory: string;
+  binding: string;
+  kind: NativeJourneyKindV1;
+  action: "status" | "pause" | "resume";
+}
+export interface NativeJourneyControlStatusV1 {
+  version: 1;
+  kind: NativeJourneyKindV1;
+  evidence: "local-checkpoint-only";
+  paused: boolean;
+  hasPendingTransaction: boolean;
+  pendingMayStillLand: boolean;
+  hasRetainedFailure: boolean;
+  locallyCollected: boolean;
+  completedActionCount: number;
+  minimumContextSlot: string | null;
+  ready_to_mine: false;
+}
+
+/** One local control operation at a kernel-locked boundary; no worker or RPC is started. */
+export async function controlNativeJourneyV1(
+  options: NativeJourneyControlOptionsV1,
+): Promise<NativeJourneyControlStatusV1> {
+  options = Object.freeze({ ...options });
+  const formats = {
+    direct: { filename: "journey.json", kind: undefined },
+    "paid-tip": { filename: "paid-tip-v1.json", kind: "native-paid-tip-v1" },
+    "pda-paid-tip": { filename: "pda-paid-tip-v1.json", kind: "native-pda-paid-tip-v1" },
+    aggregate: { filename: "aggregate-v1.json", kind: "native-aggregate-v1" },
+  } as const;
+  if (
+    !Object.hasOwn(formats, options.kind) ||
+    !["status", "pause", "resume"].includes(options.action) ||
+    typeof options.directory !== "string" || options.directory.length === 0 ||
+    typeof options.binding !== "string" || !/^[0-9a-f]{64}$/.test(options.binding)
+  )
+    throw new Error("Invalid local journey control kind, action or exact binding");
+  // A status request never invents a missing journey. The existing loader checks
+  // private ownership/modes and O_NOFOLLOW again while the shared lease is held.
+  const format = formats[options.kind];
+  const directory = await lstat(options.directory);
+  if (
+    !directory.isDirectory() || directory.isSymbolicLink() ||
+    directory.uid !== process.getuid?.() || (directory.mode & 0o077) !== 0
+  )
+    throw new Error("Unsafe local journey control directory");
+  await lstat(join(options.directory, format.filename));
+  const store = new CheckpointFile<JourneyCheckpoint>(options.directory, {
+    filename: format.filename,
+    initial: () => {
+      throw new Error("Existing local journey checkpoint is required");
+    },
+    decode: (text, binding) => {
+      const decoded = decodeCheckpoint(text, binding);
+      const kind: unknown = Reflect.get(decoded, "kind");
+      if (kind !== format.kind) throw new Error("Local journey checkpoint kind differs");
+      return decoded;
+    },
+  });
+  const release = await store.lock();
+  try {
+    const state = await store.load(options.binding);
+    if (options.action === "pause") {
+      state.paused = true;
+      await store.save(state);
+    } else if (options.action === "resume") {
+      delete state.paused;
+      await store.save(state);
+    }
+    return {
+      version: 1,
+      kind: options.kind,
+      evidence: "local-checkpoint-only",
+      paused: state.paused === true,
+      hasPendingTransaction: state.pending !== undefined,
+      pendingMayStillLand: state.pending !== undefined,
+      hasRetainedFailure: state.failure !== undefined,
+      locallyCollected: state.collected === true,
+      completedActionCount: state.completedActions.length,
+      minimumContextSlot: state.minimumContextSlot ?? null,
+      ready_to_mine: false,
+    };
+  } finally {
+    await release();
   }
 }

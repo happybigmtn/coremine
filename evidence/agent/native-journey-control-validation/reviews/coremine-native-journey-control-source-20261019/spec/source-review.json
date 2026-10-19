@@ -1,0 +1,224 @@
+{
+  "axis": "Spec/funds",
+  "base": "13a9bbd5f6536e247245064a5014b7483748298a",
+  "source": "123228b3407f3207052da8a7177ea7e45434e410",
+  "head": "7e36e79d06ebdca61ff8320e8a9e07c5818b5482",
+  "source_verdict": "CLEAR_AFFECTED_LOCAL_JOURNEY_CONTROL_SOURCE_ONLY",
+  "data_verdict": "NOT_RUN",
+  "findings": [],
+  "scope": "Finite local private checkpoint pause/resume and redacted successful status; not full worker, deployment admission, transport, cancellation or readiness.",
+  "evidence": {
+    "manifest": "/home/r/Projects/coremine-native-journey-control-source-20261019/evidence/agent/native-journey-control-source/manifest.json",
+    "manifest_sha256": "dddb28931cdd5f3c841e2f55ce0d670a9bd456a9f6bdaaeb52f8bdd06d905adc",
+    "handoff_sha256": "5a02e3b41ae92bb90ca674d5767d7cee84d073701f444b0b2c2139e4c06efe92",
+    "evidence_commit": "7e36e79d06ebdca61ff8320e8a9e07c5818b5482",
+    "evidence_only_paths": [
+      "evidence/agent/native-journey-control-source/handoff.md",
+      "evidence/agent/native-journey-control-source/manifest.json"
+    ]
+  },
+  "source_files": {
+    "solana/client/checkpoint.ts": {
+      "bytes": 10604,
+      "sha256": "1516c391ef917fe8c64da423ac4311babe9afb14ced55bd54c069e09673afd96"
+    },
+    "solana/client/native-client.ts": {
+      "bytes": 71774,
+      "sha256": "374cd5413e6e07430925966c132bdad063991557d684913966f8133f099920c8"
+    },
+    "solana/tests/checkpoint.test.ts": {
+      "bytes": 13242,
+      "sha256": "0afdd10249944fd5f64cb8f964f6822f1992caf66451331ec8de29b11030b121"
+    },
+    "docs/native-solana-client.md": {
+      "bytes": 24618,
+      "sha256": "3168f846dc214be553a91fc8c1c2f60a30b1f936e0c5d755c68faf1ed51d11d4"
+    }
+  },
+  "unchanged_files": {
+    "solana/client/transactions.ts": {
+      "bytes": 12518,
+      "sha256": "c48076523494134805674f30af9ae10e8ae88339f579910adf1fdd9458d6ec8d"
+    },
+    "solana/client/miner.ts": {
+      "bytes": 4084,
+      "sha256": "f93913d3b5f6238a836690d0001543467b183e9c1a7736c0c59235ae8837cc09"
+    },
+    "solana/client/tip-v1.ts": {
+      "bytes": 5945,
+      "sha256": "9c228d4d8c0d0e141807c4dd61532bf2352acdd29b464c537d4a12f2ccd1b84d"
+    },
+    "solana/client/pda-tip-v1.ts": {
+      "bytes": 3427,
+      "sha256": "d6f2d403e641875e7100e21d1194f6ff52bed8605e0c40eb2e6a570e3700026f"
+    },
+    "solana/client/root-v1.ts": {
+      "bytes": 4099,
+      "sha256": "c0358f2eb374d847268352e41f30ef7b13ab32adc3818e60a0742fef0ff7b084"
+    },
+    "solana/programs/solana/src/instructions/native.rs": {
+      "bytes": 39966,
+      "sha256": "ef71c6e5ad9d03159ee61aeee5ce3e0317b23c0db976f67f25347a914e25caba"
+    },
+    "solana/programs/solana/src/instructions/advance.rs": {
+      "bytes": 9193,
+      "sha256": "290032791a5de9bc2d21ddae8522381eb82dcf5121bf9c016a55f4e85c24c5f7"
+    },
+    "solana/programs/solana/src/instructions/epoch_hash.rs": {
+      "bytes": 1745,
+      "sha256": "85f615327231d413e03a5f33dc5ac21b47ea82763c9c38916435462e8c90d2e8"
+    },
+    "solana/programs/solana/tests/native_client.rs": {
+      "bytes": 43816,
+      "sha256": "3f474194d3162be5d5ec7554893c9b5259717a45f225da41bba0745c5fcd0733"
+    },
+    "solana/tests/native_client_svm.ts": {
+      "bytes": 52652,
+      "sha256": "2d42a69d6d38459d8befac3069dc8a529eddc7ba5f4bf002b106f1c053b065da"
+    },
+    "solana/idl/coremine.json": {
+      "bytes": 89991,
+      "sha256": "8a15e2eac7bd99fb16ef6dc083155b32a23b17bc3ccbd19c266abc1502fc1ccf"
+    },
+    "solana/idl/coremine.ts": {
+      "bytes": 90002,
+      "sha256": "21743a76de04cca83abbbad289aa648f46d8deb8cb30c718b734f2669d2b6cb6"
+    },
+    "solana/package-lock.json": {
+      "bytes": 70268,
+      "sha256": "4f2a0dc1d1089a9f808d119fb39ca8c940e4c344232ad543c3c73a2ec8d80ae6"
+    },
+    "solana/tsconfig.json": {
+      "bytes": 395,
+      "sha256": "ae2be49aa644e7cefb7c545c78a6937b0b9ac9fafb111026db90dc66b8219a54"
+    },
+    "solana/Cargo.lock": {
+      "bytes": 120741,
+      "sha256": "9376f5bc8e8fbdeb7aba7007b47266993cca690553294d93245cd5703f5c8aa5"
+    },
+    "perp_miner/src/miner.c": {
+      "bytes": 81207,
+      "sha256": "132dfcc4b2bfdcd84da8b6ebc0becdc9345ff4ffe608801b4be717295472996e"
+    }
+  },
+  "verification": {
+    "source_git_disk_manifest_equal": 4,
+    "unchanged_git_base_disk_manifest_equal": 16,
+    "clean_head": true,
+    "old_six_test_bodies_byte_exact": true,
+    "new_test_definitions": 5,
+    "new_tests_executed": false,
+    "typescript_executed": false,
+    "author_diff_check_only": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "requirements": [
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md",
+      "line": 175,
+      "quote": "provides JSON status, resume and stop without a continuing chat-model dependency",
+      "applicability": "This local boundary primitive addresses only part of owner42; full durable direct worker remains required."
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/tickets/perp/254-split-the-mining-kit-into-its-own-repository.md",
+      "line": 49,
+      "quote": "without exposing keys, private proof material or broadcastable pending authority"
+    },
+    {
+      "path": "/home/r/Projects/papertrade-sim/docs/research/perp-expansion/owner-brief.md",
+      "line": 171,
+      "quote": "retain full proof verification, work, conservation, consent, domain/replay protection and restart/finality guarantees"
+    }
+  ],
+  "assessment": [
+    {
+      "path": "solana/client/checkpoint.ts",
+      "lines": [
+        250,
+        292
+      ],
+      "conclusion": "Options copied/frozen before awaits; kind/action/exact lower-case64hex binding validated. Only four known journal basenames/kinds allowed; bootstrap and airdrop excluded. Existing private directory/file checks, O_NOFOLLOW, current-user modes and shared nonblocking kernel lease precede locked loading. Missing existing journal cannot be created by the control initial callback."
+    },
+    {
+      "path": "solana/client/checkpoint.ts",
+      "lines": [
+        293,
+        314
+      ],
+      "conclusion": "Pause adds only boolean paused; resume deletes only that marker. Both use existing temp0600/write/fsync/rename/directory-fsync save, releasing lease in finally. Pending signed wire/signature/action/lifetime, failure, finalized fence, proof, consent and unknown extension values are preserved. Returned status is a fixed JSON-safe whitelist; no raw action, wire, signature, binding, private proof/consent or failure text, and ready_to_mine is always false. Status does not save journal bytes, though it can create the private lock."
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        857,
+        884
+      ],
+      "conclusion": "tick takes the same lease, reloads exact checkpoint under lock and retains the failure-first path. paused=true returns before pending reconciliation, reads, work, signing and resend. Missing/false marker preserves existing behavior; resume restores the original finality/window/consent path without extending deadlines or replacing signed bytes."
+    },
+    {
+      "path": "solana/client/native-client.ts",
+      "lines": [
+        387,
+        530
+      ],
+      "conclusion": "Control validates supplied immutable binding and kind, not chain/deployment validity. Existing open derives domain/epoch/recipient/payer/configuration and paid-consent binding and retains its additional consent/receipt checks; unchanged onchain handlers, durable transactions and native proof workloads supply no new authority from the local flag."
+    },
+    {
+      "path": "solana/client/miner.ts",
+      "line": 82,
+      "conclusion": "Existing C child inherits the same lease descriptor. Control refuses active lease rather than interrupting work. Active-child behavior is inherited Source scope only; no new live-C observation."
+    }
+  ],
+  "proposed_controls": [
+    "Optional old marker plus actual boolean true/false accepted; null/number/string/array/object markers refused.",
+    "Four journal formats: fixed redacted status; no status rewrite; pause/resume preserve exact recovery data, extensions and0600 modes.",
+    "Missing/wrong binding/wrong kind/unsafe file or directory/symlink refusal without rewriting victim.",
+    "Shared busy worker lease rejects control; subsequent boundary pause retains pending bytes.",
+    "Constructed local public tick fixture: paused and retained-failure paths make zero RPC and zero transaction-sign calls and create no values directory; resume reaches the original pending-read path and retains pending state."
+  ],
+  "validation_dependencies": {
+    "status": "ALL_UNRUN",
+    "configured_typescript": {
+      "cwd": "solana",
+      "argv": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "proposed_seconds": 60
+    },
+    "focused_API": {
+      "cwd": "solana",
+      "argv": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/checkpoint.test.ts"
+      ],
+      "proposed_seconds": 30,
+      "expected_tests": 11,
+      "requires_observed_typescript_success": true
+    },
+    "conditions": "Exact source/cached dependencies and separately eligible Root-owned finite phase; stop on failure. No execution permission supplied by this review."
+  },
+  "limits": [
+    "Successful status is redacted local evidence, not onchain attestation, current finality, completed transaction proof or runtime admission.",
+    "Pause requires a free journey boundary. Already broadcast pending bytes may still land; no cancellation, active-C interruption or full process stop.",
+    "Paused journals are not reconciled; immutable work/proof deadlines may be missed. Resume supplies no deadline extension or fee/rent/supply claim.",
+    "Paused-tick proposed test deliberately constructs the local instance and bypasses open; it cannot establish seeded-epoch/program/deployment/signer admission.",
+    "Five new and six retained tests, TypeScript, C, SVM, native program, RPC and transaction execution all remain unrun for this candidate.",
+    "Owner42 complete worker/entrypoint/later epochs/admission/lifecycle costs/full stop, both-chain native/shared supply/live windows/PRRP/public acceptance remain required.",
+    "All prior exact failures, Gate/window/continuous/live/externalRPC and123/238/SERVER/211/native/public boundaries preserved."
+  ],
+  "provider_stop": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/owner-directed-unblock-20261016/coremine-owner-provider-stop-20261017.json",
+    "sha256": "266b11576f6fa04b7efa02b12399d50976d9bc2fa22e26175aa45cbc968f80ef",
+    "scope_uncertainty": "Original provider did not identify the narrower offending step; specific refused scope is not resumed or cleared.",
+    "exact_response": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying."
+  },
+  "review_method": "Read-only immutable Git/source/local metadata/hash inspection. Solana skill and TypeScript guidance applied within Source-only assignment. No imports, tests, target execution, Source edit, compiler, signing, funds, network or public operation."
+}

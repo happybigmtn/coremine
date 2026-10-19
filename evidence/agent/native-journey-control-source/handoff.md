@@ -1,0 +1,17 @@
+# Local journey control source handoff
+
+Source candidate only; no independent clearance or runtime acceptance.
+
+Base: `13a9bbd5f6536e247245064a5014b7483748298a` (same reviewed source carried by Root's private `e34b6e34ced53577e5ee23972c3188fa2b1ab648`). Source: `123228b3407f3207052da8a7177ea7e45434e410`.
+
+Exactly four leased paths add a filesystem control operation for an existing exact-bound mining checkpoint and an optional pause guard in `NativeMiningClient.tick()`. Existing private-directory/file checks, inherited kernel lease and fsync/rename save are reused. Status leaves journal bytes unchanged, may create the private worker lock, and returns only a fixed local-evidence JSON shape. Pause/resume preserve pending bytes/signature/lifetime, failure, proof/consent extensions and finalized fence. Resume removes only the flag. No marker keeps normal behavior; failures still throw before the pause guard.
+
+This is boundary pause, not cancellation/full stop: a busy tick or C child keeps its existing lease and cannot be interrupted here. Signed pending transactions may still land while paused. No reconciliation or observation occurs during pause; immutable deadlines can be missed. The caller supplies family and exact binding. This helper cannot establish onchain domain validity, finality, deployment admission or mining readiness. Ordinary open/authorization checks remain required. Epoch-bootstrap and airdrop journals are excluded.
+
+Five new proposed Node API tests plus six retained tests are UNRUN. New controls cover all four mining formats, old-format boolean decoding, status redaction/no journal rewrite, exact pending/failure/fence/extension preservation, binding/kind/private-mode/symlink/missing refusals, lease contention and the public paused tick boundary. The latter locally constructs an instance to isolate tick, bypassing open only in the test; no program accounts or onchain admission are fabricated. Its zero-RPC/zero-tx-sign assertions and absent values directory are proposed observations, not executed evidence. Active-C parent-death exclusion carries only from prior unchanged lease/miner results; no new live-C test is claimed.
+
+Static-only verification: `git diff --check BASE SOURCE` exit0, exact four changed paths, sixteen selected unchanged source/dependency images equal base. No target imports, typecheck, tests, build, compiler, Node, SVM, miner, transport, RPC, signing or network executed. No savings/fee/state/rent result is claimed.
+
+Future bounded validation (NOT RUN; requires eligible phase): use frozen source, pinned cached Node26.8.2/TS7.0.2/tsx4.23.15/Anchor2.0.0-rc.2/Kit8.3.0, short private TMPDIR, source/dependency checks. From solana: `node node_modules/typescript/bin/tsc --noEmit` (60s), then only `node --import tsx --test tests/checkpoint.test.ts` (30s). Stop on first failure; this tests local filesystem/API behavior only. No current grant to execute these commands.
+
+Owner42 full direct durable entrypoint, later epochs, status/resume/full stop orchestration, both-chain user-paid lifecycle, native-first/shared supply and security requirements remain incomplete. Original provider refusal and 123/238/SERVER/211, Gate/window/continuous/live/external-RPC/native120/public/real credentials/funds/deployment holds remain preserved. This narrower source component supplies no exception or permission to resume them. Root alone integrates or writes remotes; both original affected Standards and funds reviews remain required.

@@ -1,0 +1,43 @@
+{
+  "phase": "FINITE_OFFLINE_LOCAL_JOURNEY_API_UNITS",
+  "execution_source": "7e36e79d06ebdca61ff8320e8a9e07c5818b5482",
+  "production_source": "123228b3407f3207052da8a7177ea7e45434e410",
+  "configured_tsc": {
+    "exit": 0,
+    "elapsed_seconds": 0.419,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "integrity_exit": 0
+  },
+  "checkpoint_api": {
+    "exit": 0,
+    "elapsed_seconds": 0.548,
+    "harness_milliseconds": 520.012698,
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "new_methods": 5,
+    "retained_methods": 6,
+    "integrity_exit": 0
+  },
+  "charged_child_elapsed_seconds": 0.967,
+  "child_limits_seconds": [
+    60,
+    30
+  ],
+  "kill_grace_each_seconds": 5,
+  "input_checks_each_stage_before_and_after": {
+    "relevant_source": 36,
+    "primary_tools": 11,
+    "cached_dependencies": 4155
+  },
+  "actual_svm_transactions": 0,
+  "actual_signature_or_send_calls_in_new_tick_control": 0,
+  "no_external_rpc_or_transport": true,
+  "new_tick_mock_rpc": "Paused and retained failure branches assert0; resume intentionally reaches one throwing mock RPC, then retains pending bytes. No actual network endpoint exists.",
+  "account_fee_rent_or_saving_measurement": "NOT_APPLICABLE: local filesystem/API controls only",
+  "new_active_C_or_restart_crash_test": "NOT_RUN: busy lease uses existing real flock; active-C lease behavior is inherited source identity only."
+}

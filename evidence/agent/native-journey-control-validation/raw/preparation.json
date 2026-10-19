@@ -1,0 +1,101 @@
+{
+  "status": "PREPARED_NOT_RUN",
+  "source": "7e36e79d06ebdca61ff8320e8a9e07c5818b5482",
+  "repo": "/home/r/Projects/coremine-native-journey-control-units-20261019",
+  "log": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-units-20261019",
+  "script": {
+    "bytes": 2860,
+    "sha256": "be4f2a6776237ce10a286e11608709e6c7dde415ee3440ec5edc23c6adbe15e0"
+  },
+  "reviews": {
+    "standards": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-source-20261019/standards/source-review.json",
+      "bytes": 11672,
+      "sha256": "27a15a75e7b8a7c7679a0ddc9ef3a1cd0105234cca96dd8f485448572216cc59",
+      "source_verdict": "CLEAR"
+    },
+    "spec": {
+      "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-source-20261019/spec/source-review.json",
+      "bytes": 11368,
+      "sha256": "a3279d15b870ecdada4478753663d824de27e9a16b3d6c623ea7be793b60d6c2",
+      "source_verdict": "CLEAR_AFFECTED_LOCAL_JOURNEY_CONTROL_SOURCE_ONLY"
+    }
+  },
+  "checks": {
+    "source": {
+      "exit": 0,
+      "entries": 36
+    },
+    "inputs": {
+      "exit": 0,
+      "entries": 11
+    },
+    "cache": {
+      "exit": 0,
+      "entries": 4155
+    }
+  },
+  "source_paths": 36,
+  "tests": {
+    "whole_file": 11,
+    "new": 5,
+    "retained": 6
+  },
+  "cache_reused_from": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-epoch-expiry-units-20261019/cache.expected.sha256",
+  "versions_from_cached_package_json": {
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "@anchor-lang/core": "2.0.0-rc.2",
+    "@solana/kit": "8.3.0"
+  },
+  "node": {
+    "path": "/home/r/.local/share/mise/installs/node/26.8.2/bin/node",
+    "bytes": 150434304,
+    "sha256": "8a22a371fd85aecf5411636574309f6380fbc42694aaf0651a089a8ef9c44e52"
+  },
+  "maps": {
+    "source.expected.sha256": {
+      "bytes": 3409,
+      "sha256": "cc8d61e4d900dcffae4bbe6fecd8466303c7aac20f46b226481a578d21684b8b"
+    },
+    "inputs.expected.sha256": {
+      "bytes": 1617,
+      "sha256": "ee6b63cdc10a9757642c3b1d72f3934fc5048f5550fbf8ffcc0281c489d315f3"
+    },
+    "cache.expected.sha256": {
+      "bytes": 766659,
+      "sha256": "7c5c69d9195f9c226fefc74618bf7f30a60e0560d764ea5ae63702a4497ae8ef"
+    }
+  },
+  "short_tmpdir": "/home/r/.cache/prrp-tmp/cm-su",
+  "tsx_socket_path_envelope_bytes": 56,
+  "limits": {
+    "strict_child_seconds": 60,
+    "unit_child_seconds": 30,
+    "kill_grace_each_seconds": 5,
+    "prospective_target_child_total_seconds": 90
+  },
+  "stages_separate": true,
+  "conditions": "Root releases strict; actual strict exit0+integrity0 must be observed before separate unit release. No automatic retries. Stop on any failure.",
+  "future_outer_commands": [
+    "python3 /home/r/Projects/papertrade-sim/scripts/prrp_codex_fleet.py test-slot /home/r/.cache/prrp-tmp/prrp-build-fleet-20261014 -- timeout 75 bash /home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-units-20261019/validate.sh strict",
+    "python3 /home/r/Projects/papertrade-sim/scripts/prrp_codex_fleet.py test-slot /home/r/.cache/prrp-tmp/prrp-build-fleet-20261014 -- timeout 45 bash /home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-units-20261019/validate.sh unit"
+  ],
+  "scope": "Configured compile-only TS then only eleven checkpoint API/filesystem tests. Mock throwing RPC deliberately reached only after resume; no actual SDK network/send/key/miner/SVM/program execution. No ELF input needed. Full worker and original held scopes unchanged.",
+  "preserved_preparation_failure": {
+    "path": "/home/r/.cache/prrp-tmp/prrp-build-fleet-20261014/coremine-native-journey-control-units-20261019/preparation-initial-failure.json",
+    "bytes": 417,
+    "sha256": "1acfe0078f69dbe2121c1715d7d9738237b021d99d352277b1686143d46a8ac5"
+  },
+  "tsx_socket_path_envelope": "/home/r/.cache/prrp-tmp/cm-su/tsx-1000/999999999999.pipe",
+  "cached_tsx_path_source": {
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/tsx/dist/client-XItNFmsq.cjs": {
+      "bytes": 834,
+      "sha256": "cc72bed2d57324f12318efdc804772a2de18a3deb836ab1d63bdc493ad542113"
+    },
+    "/home/r/Projects/coremine-native-client-20261016/solana/node_modules/tsx/dist/temporary-directory-Du7LpLp9.mjs": {
+      "bytes": 782,
+      "sha256": "cb94c0a5d95542df12c0393e2bb5221ab0977bb80df2d031498cda3dbfdfcef7"
+    }
+  }
+}
