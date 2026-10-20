@@ -1,14 +1,10 @@
 use super::{
-    advance::require_advance,
-    native::{now, verified_work},
-    pda_tip::{binding, previous_advance, PDA_TIP_CONSENT_SEED},
-    tip::{complete_tip_admission, TipAdmission, TipCommitmentEvidence, TIP_SEED},
+    admission::{admit, authorize_handoff, Admission, Authority, Evidence, Handoff, Tip, Work},
+    pda_tip::PDA_TIP_CONSENT_SEED,
+    tip::TIP_SEED,
 };
-use crate::{state::native::*, MiningError};
-use anchor_lang::{
-    address, pinocchio::sysvars::instructions::Instructions, prelude::*, Discriminator,
-    InstructionData,
-};
+use crate::state::native::*;
+use anchor_lang::{address, prelude::*};
 /// Genuine recipient invoke_signed consent is valid for exactly the matching
 /// top-level admission two positions later, with the canonical Check in between.
 pub fn authorize_native_pda_root_tip(
@@ -17,113 +13,25 @@ pub fn authorize_native_pda_root_tip(
     payee: Option<Address>,
 ) -> Result<()> {
     let accounts = &mut context.accounts;
-    let history = Instructions::try_from(accounts.instructions.as_ref())?;
-    let current = history.get_instruction_relative(0)?;
-    require!(
-        current.get_program_id() != &crate::ID,
-        MiningError::InvalidPdaTipConsent
-    );
-    // An off-curve Signer cannot be supplied by an outer transaction key. The
-    // runtime must have authenticated it through a caller's real invoke_signed.
-    require!(
-        !accounts.recipient.address().is_on_curve()
-            && *accounts.recipient.address() == accounts.verification.recipient,
-        MiningError::TipNotAuthorized
-    );
-    previous_advance(&history, accounts.currency.address())?;
-    require!(
-        tip > 0 && tip <= accounts.currency.epoch_budget,
-        MiningError::TipAboveMaximum
-    );
-    verified_work(
-        &accounts.currency,
-        &accounts.epoch,
-        &accounts.verification,
-        accounts.currency.address(),
-        accounts.epoch.address(),
-    )?;
-    let next = history
-        .get_instruction_relative(1)
-        .map_err(|_| MiningError::InvalidPdaTipConsent)?;
-    require!(
-        next.get_program_id() == &crate::ID
-            && next.get_instruction_data() == crate::instruction::CheckEpochAdvance::DISCRIMINATOR
-            && next.num_account_metas() == 3
-            && next.get_instruction_account_at(0)?.key == *accounts.currency.address()
-            && next.get_instruction_account_at(2)?.key
-                == address!("SysvarS1otHashes111111111111111111111111111"),
-        MiningError::InvalidPdaTipConsent
-    );
-    let latest = if accounts.currency.latest_epoch == 0 {
-        crate::ID
-    } else {
-        Address::find_program_address(
-            &[
-                b"native-epoch",
-                accounts.currency.address().as_ref(),
-                &accounts.currency.latest_epoch.to_le_bytes(),
-            ],
-            &crate::ID,
-        )
-        .0
-    };
-    require!(
-        next.get_instruction_account_at(1)?.key == latest,
-        MiningError::WrongDomain
-    );
-    let admission = history
-        .get_instruction_relative(2)
-        .map_err(|_| MiningError::InvalidPdaTipConsent)?;
-    require!(
-        admission.get_program_id() == &crate::ID
-            && admission.get_instruction_data()
-                == crate::instruction::AdmitNativePdaRootTip { tip, payee }.data()
-            && admission.num_account_metas() == 10,
-        MiningError::InvalidPdaTipConsent
-    );
-    let expected = [
-        *accounts.payer.address(),
-        *accounts.currency.address(),
-        *accounts.epoch.address(),
-        *accounts.verification.address(),
-        *accounts.membership.address(),
-        *accounts.claim.address(),
-        *accounts.tip_terms.address(),
-        *accounts.consent.address(),
-        *accounts.system_program.address(),
-        *accounts.instructions.address(),
-    ];
-    for (index, expected) in expected.iter().enumerate() {
-        require!(
-            admission.get_instruction_account_at(index)?.key == *expected,
-            MiningError::InvalidPdaTipConsent
-        );
-    }
-    require!(
-        admission.get_instruction_account_at(0)?.is_signer(),
-        MiningError::InvalidPdaTipConsent
-    );
-    let consent = &mut accounts.consent;
-    consent.binding = binding(
-        &accounts.currency,
-        &accounts.epoch,
-        &accounts.verification,
-        accounts.membership.address(),
-        accounts.claim.address(),
-        accounts.tip_terms.address(),
-        accounts.payer.address(),
-        current.get_program_id(),
+    authorize_handoff(
+        Handoff {
+            payer: &accounts.payer,
+            currency: &accounts.currency,
+            epoch: &accounts.epoch,
+            verification: &accounts.verification,
+            evidence: *accounts.membership.address(),
+            claim: *accounts.claim.address(),
+            terms: *accounts.tip_terms.address(),
+            consent: &mut accounts.consent,
+            consent_bump: context.bumps.consent,
+            recipient: &accounts.recipient,
+            system_program: *accounts.system_program.address(),
+            instructions: &accounts.instructions,
+        },
+        Admission::Root,
         tip,
         payee,
-    );
-    consent.recipient = *accounts.recipient.address();
-    consent.rent_recipient = *accounts.payer.address();
-    consent.controller = *current.get_program_id();
-    consent.slot = Clock::get()?.slot;
-    consent.timestamp = now()?;
-    consent.instruction_index = history.load_current_index();
-    consent.bump = context.bumps.consent;
-    Ok(())
+    )
 }
 
 /// Preserve the existing top-level/adjacent-advance guard; the authenticated
@@ -134,48 +42,26 @@ pub fn admit_native_pda_root_tip(
     payee: Option<Address>,
 ) -> Result<()> {
     let accounts = &mut context.accounts;
-    require_advance(accounts.currency.address(), &accounts.instructions)?;
-    let history = Instructions::try_from(accounts.instructions.as_ref())?;
-    let consent = &accounts.consent;
-    require!(
-        consent.recipient == accounts.verification.recipient
-            && consent.rent_recipient == *accounts.payer.address()
-            && consent.slot == Clock::get()?.slot
-            && consent.timestamp == now()?
-            && consent.instruction_index.checked_add(2) == Some(history.load_current_index())
-            && history.get_instruction_relative(-2)?.get_program_id() == &consent.controller
-            && history.get_instruction_relative(-1)?.get_instruction_data()
-                == crate::instruction::CheckEpochAdvance::DISCRIMINATOR
-            && consent.binding
-                == binding(
-                    &accounts.currency,
-                    &accounts.epoch,
-                    &accounts.verification,
-                    accounts.membership.address(),
-                    accounts.claim.address(),
-                    accounts.tip_terms.address(),
-                    accounts.payer.address(),
-                    &consent.controller,
-                    tip,
-                    payee
-                ),
-        MiningError::InvalidPdaTipConsent
-    );
-    complete_tip_admission(
-        TipAdmission {
+    admit(
+        Work {
+            payer: &accounts.payer,
             currency: &accounts.currency,
             epoch: &mut accounts.epoch,
             verification: &accounts.verification,
-            commitment: TipCommitmentEvidence::Root(&accounts.membership),
             claim: &mut accounts.claim,
-            terms: &mut accounts.tip_terms,
-            payer: &accounts.payer,
             claim_bump: context.bumps.claim,
-            terms_bump: context.bumps.tip_terms,
+            instructions: &accounts.instructions,
         },
-        tip,
-        payee,
-        consent.recipient,
+        Evidence::Root(&accounts.membership),
+        Authority::Pda {
+            consent: &accounts.consent,
+            tip: Tip {
+                terms: &mut accounts.tip_terms,
+                terms_bump: context.bumps.tip_terms,
+                tip,
+                payee,
+            },
+        },
     )
 }
 

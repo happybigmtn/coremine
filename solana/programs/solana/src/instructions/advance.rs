@@ -214,40 +214,7 @@ pub struct CheckEpochAdvanceAccountConstraints {
     pub slot_hashes: UncheckedAccount,
 }
 
-/// Prefix and action execute atomically against one Clock. Require the immediately
-/// preceding authenticated instruction, not arbitrary earlier advance presence.
-pub fn require_advance(currency: &Address, instructions: &UncheckedAccount) -> Result<()> {
-    use anchor_lang::{pinocchio::sysvars::instructions::Instructions, Discriminator};
-    let history = Instructions::try_from(instructions.as_ref())?;
-    let current = history.get_instruction_relative(0)?;
-    require!(
-        current.get_program_id() == &crate::ID,
-        MiningError::EpochAdvanceRequired
-    );
-    let previous = history
-        .get_instruction_relative(-1)
-        .map_err(|_| MiningError::EpochAdvanceRequired)?;
-    require!(
-        previous.get_program_id() == &crate::ID,
-        MiningError::EpochAdvanceRequired
-    );
-    // Positions match the generated account layouts of the two prefix APIs.
-    let position =
-        if previous.get_instruction_data() == crate::instruction::AdvanceEpoch::DISCRIMINATOR {
-            1
-        } else if previous.get_instruction_data()
-            == crate::instruction::CheckEpochAdvance::DISCRIMINATOR
-        {
-            0
-        } else {
-            return Err(MiningError::EpochAdvanceRequired.into());
-        };
-    require!(
-        previous.get_instruction_account_at(position)?.key == *currency,
-        MiningError::WrongDomain
-    );
-    Ok(())
-}
+pub use super::prefix::require_advance;
 
 /// The Anchor v2 program wrapper validates this fixed self-CPI target.
 pub struct NativeMiningProgram;
