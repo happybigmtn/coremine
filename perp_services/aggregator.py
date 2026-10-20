@@ -60,19 +60,18 @@ import sys
 import threading
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eth_abi import decode, encode
 from eth_account import Account
 from eth_utils import keccak, to_checksum_address
 from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
-from perp_services.chain_view import LOCAL_CHAIN_IDS, ChainViewError, RpcError, http_rpc
+from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison
 from perp_services.request_deadline import DeadlineHandler
+from perp_services.sending_chains import LISTEN, LOCAL, NotAdmitted, admit, allowed
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
-LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 LISTEN_ON = '127.0.0.1'
 LARGEST_BODY = 1_024       # bytes of one submission; a longer one is not read
 REQUEST_SECONDS = 10       # how long one connection may take to send its request
@@ -216,11 +215,13 @@ class Aggregator:
             self.settings = load_chain_settings(args.settings)
         except InvalidChainSettings as error:
             raise Refused('invalid_field', str(error), field='settings')
-        hosts = {urlsplit(endpoint.url).hostname for endpoint in self.settings.endpoints}
-        if self.settings.chain_id not in LOCAL_CHAIN_IDS or not hosts <= LOCAL_HOSTS:
-            raise Refused('not_a_local_chain',
-                          f'chain {self.settings.chain_id} at {sorted(hosts)}: this program sends transactions '
-                          'on a local chain on this machine and on no other', field='settings')
+        try:
+            refusal = None if admit(self.settings) == LOCAL else f'chain {self.settings.chain_id} is not a local chain'
+        except NotAdmitted as refused:
+            refusal = str(refused)
+        if refusal is not None:
+            raise Refused('not_a_local_chain', f'{refusal}: this program sends transactions on a local chain on '
+                          'this machine and on no other', field='settings')
         self.args = args
         self.mine = address('mine', args.mine)
         self.policy = load_policy(args.policy)
@@ -589,11 +590,8 @@ class Aggregator:
                 """Refuse a request a miner on this machine would not make: one that names another host (a
                 name made to resolve to this machine), or one sent by a page in a browser, which carries an
                 `Origin`."""
-                try:
-                    host = urlsplit('//' + (self.headers.get('Host') or '')).hostname
-                except ValueError:
-                    host = None
-                field = 'origin' if self.headers.get('Origin') is not None else None if host in LOCAL_HOSTS else 'host'
+                field = ('origin' if self.headers.get('Origin') is not None
+                         else None if allowed(self.headers.get('Host'), LISTEN) else 'host')
                 if field is None:
                     return True
                 self.answer(dict(code='invalid_field', sent=NOTHING_SENT, field=field,

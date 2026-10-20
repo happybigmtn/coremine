@@ -16,7 +16,8 @@ import unittest
 from pathlib import Path
 
 from perp_services.chain_settings import CHAINS, load_chain_settings
-from perp_services.sending_chains import CHECKED_CHAINS, NotAdmitted, admit, checked_chains
+from perp_services.sending_chains import (AGGREGATOR, CHECKED_CHAINS, CONFIGURED, LISTEN, LOCAL, OPTED_IN, RPC,
+                                          NotAdmitted, admit, allowed, checked_chains)
 
 CHECKED_998 = CHAINS / 'hyperevm-testnet.json'
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +100,111 @@ class UnconfiguredChainTests(unittest.TestCase):
                 with self.assertRaises(NotAdmitted):
                     admit(settings_like(CHECKED_998, lambda document: (on_a_fork(document),
                                                                       document.update(chain_id=chain_id))))
+
+
+class LocalityRuleTests(unittest.TestCase):
+    """The one rule for which addresses a program uses, by role: an endpoint of the settings file (`rpc`), an
+    aggregator the relayed miner speaks to (`aggregator`), and an address a service listens on or answers to as
+    its own (`listen`). "On this machine" has one meaning everywhere: `localhost` or an IP literal in the
+    loopback range, 127.0.0.0/8 and ::1 (an IPv4-mapped loopback address included). A name or shorthand that a
+    resolver might send to loopback is not on this machine by its spelling, and is refused."""
+
+    TABLE = [
+        # address, role, admission of the chain, allowed
+        ('http://127.0.0.1:8545', RPC, LOCAL, True),
+        ('http://127.0.0.2:8545', RPC, LOCAL, True),              # the whole loopback range is this machine
+        ('http://localhost:8545/evm', RPC, LOCAL, True),
+        ('http://LOCALHOST:8545', RPC, LOCAL, True),
+        ('http://[::1]:8545', RPC, LOCAL, True),
+        ('http://[::ffff:127.0.0.1]:8545', RPC, LOCAL, True),
+        ('https://127.0.0.1:8545', RPC, LOCAL, True),
+        ('http://127.1:8545', RPC, LOCAL, False),                 # shorthand: loopback only through a resolver
+        ('http://0x7f000001:8545', RPC, LOCAL, False),
+        ('http://0.0.0.0:8545', RPC, LOCAL, False),               # unspecified, not loopback
+        ('http://localhost.:8545', RPC, LOCAL, False),
+        ('http://localhost.example.org:8545', RPC, LOCAL, False),
+        ('http://127.0.0.1.nip.io:8545', RPC, LOCAL, False),
+        ('http://user@127.0.0.1:8545', RPC, LOCAL, False),
+        ('http://[::1%25lo]:8545', RPC, LOCAL, False),
+        ('http://127.0.0.1:8545/?key=1', RPC, LOCAL, False),
+        ('ftp://127.0.0.1/', RPC, LOCAL, False),
+        ('https://rpc.example.org', RPC, LOCAL, False),           # the local chain number is used here only
+        ('https://rpc.example.org/998', RPC, CONFIGURED, True),
+        ('http://rpc.example.org', RPC, CONFIGURED, False),
+        ('http://127.0.0.2:8545', RPC, CONFIGURED, True),         # a fork of the chain on this machine
+        ('https://user:secret@rpc.example.org', RPC, CONFIGURED, False),
+        ('https://rpc.example.org/#x', RPC, CONFIGURED, False),
+        ('https://rpc.example.org', RPC, OPTED_IN, True),
+        ('http://rpc.example.org', RPC, OPTED_IN, False),
+        ('http://127.0.0.1:9', AGGREGATOR, LOCAL, True),
+        ('http://127.0.0.3:9', AGGREGATOR, LOCAL, True),
+        ('https://aggregator.example.org', AGGREGATOR, LOCAL, False),
+        ('https://aggregator.example.org', AGGREGATOR, CONFIGURED, True),
+        ('http://aggregator.example.org', AGGREGATOR, CONFIGURED, False),
+        ('https://aggregator.example.org', AGGREGATOR, OPTED_IN, False),   # remote aggregators: checked chains only
+        ('127.0.0.1:9000', LISTEN, None, True),
+        ('127.0.0.2', LISTEN, None, True),
+        ('localhost:9000', LISTEN, None, True),
+        ('[::1]:9000', LISTEN, None, True),
+        ('aggregator.example.org:9000', LISTEN, None, False),     # a name made to resolve here: DNS rebinding
+        ('127.0.0.1.evil.example', LISTEN, None, False),
+        ('', LISTEN, None, False),
+        (None, LISTEN, None, False),
+    ]
+
+    def test_the_table_of_ambiguous_addresses(self):
+        for address, role, chain, expected in self.TABLE:
+            with self.subTest(address=address, role=role, chain=chain):
+                self.assertIs(allowed(address, role, chain), expected)
+
+    def test_an_unknown_role_is_an_error_not_a_refusal(self):
+        with self.assertRaises(ValueError):
+            allowed('http://127.0.0.1:8545', 'relayer', LOCAL)
+
+    def test_a_local_endpoint_refused_for_its_form_is_not_said_to_be_elsewhere(self):
+        settings = settings_like(CHAINS / 'local.json', lambda document: document['endpoints'][0].update(
+            url='http://user:secret@127.0.0.1:8545'))
+        with self.assertRaises(NotAdmitted) as refused:
+            admit(settings)
+        self.assertIn('no credentials in the address', str(refused.exception))
+        self.assertNotIn('on this machine only', str(refused.exception))
+
+    def test_the_local_chain_at_any_loopback_address_is_admitted(self):
+        settings = settings_like(CHAINS / 'local.json', lambda document: document['endpoints'][0].update(
+            url='http://127.0.0.2:8545'))
+        self.assertEqual(admit(settings), LOCAL)
+
+
+class OptInTests(unittest.TestCase):
+    """`--non-local-chain-id` is decided here too: it names the settings file's chain number again, and admits only
+    a chain number that is neither the local one nor one with a checked configuration."""
+
+    ELYSIUM = CHAINS / 'elysium-testnet.json'
+
+    def test_the_opt_in_admits_an_unlisted_chain_whose_number_it_repeats(self):
+        self.assertEqual(admit(load_chain_settings(self.ELYSIUM), opt_in=99801), OPTED_IN)
+
+    def test_an_opt_in_of_another_number_is_no_opt_in(self):
+        with self.assertRaises(NotAdmitted):
+            admit(load_chain_settings(self.ELYSIUM), opt_in=31337)
+
+    def test_the_opt_in_keeps_the_endpoint_rule(self):
+        settings = settings_like(self.ELYSIUM, lambda document: document['endpoints'][0].update(
+            url='http://rpc.example.org'))
+        with self.assertRaises(NotAdmitted):
+            admit(settings, opt_in=99801)
+
+    def test_the_opt_in_does_not_take_the_local_chain_number_elsewhere(self):
+        settings = settings_like(CHAINS / 'local.json', lambda document: document['endpoints'][0].update(
+            url='https://node.example.org'))
+        with self.assertRaises(NotAdmitted):
+            admit(settings, opt_in=31337)
+
+    def test_the_opt_in_does_not_pass_over_a_checked_configuration(self):
+        settings = settings_like(CHECKED_998, lambda document: document['settled'].update(blocks=1))
+        with self.assertRaises(NotAdmitted) as refused:
+            admit(settings, opt_in=998)
+        self.assertIn('settled', str(refused.exception))
 
 
 class CheckedChainRegistryTests(unittest.TestCase):
