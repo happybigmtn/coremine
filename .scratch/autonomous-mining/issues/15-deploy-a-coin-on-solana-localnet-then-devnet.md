@@ -22,7 +22,7 @@
 
 **Resolution (2026-10-20):** Branch `rehearsal/solana-devnet-20261020` holds the tools, fixes, docs and evidence. Branch `deploy/solana-devnet-20261020` is that branch plus one commit that sets the devnet program IDs; it is what runs on devnet and on the hosts.
 
-- **Localnet.** The rehearsal (`localnet-rehearsal.sh` + `localnet-scenarios.sh`, run rehearsal-5) passed all 14 scripted scenarios. Evidence: `evidence/solana/localnet-rehearsal-20261020/`.
+- **Localnet.** The rehearsal (`localnet-rehearsal.sh` + `localnet-scenarios.sh`) passed all 14 scripted scenarios on the final code (rehearsal-7, deploy branch d7e6d91). Evidence: `evidence/solana/localnet-rehearsal-20261020/`.
 - **Devnet.** The programs, currency and nine VPS workers mined epochs 1, 3 and 5 with nine claims each, and reconciled exactly. Evidence: `evidence/solana/devnet-20261020/`.
 - **Docs.** Runbook in `docs/solana-devnet-runbook.md`, production gaps in `docs/solana-production-gaps.md`.
 - **Unchanged.** Criterion 3's "consecutive" holds on localnet (epochs 1, 2, 3). On devnet with public RPC the workers mine every other epoch, because the proof upload outlasts the 15-minute work window.
@@ -45,7 +45,7 @@
 - `npm --prefix solana --silent run smoke:validator -- --epochs 3` passed: 1913 s, 301 transactions, 1,505,000 lamports in fees, all 8 checks true. The epochs mined were 1, 8 and 16, not consecutive: the smoke's 60 s work window is shorter than the proof upload, so each next journey finds a later epoch. 26 epochs were started and their rent stays locked.
 - The Rust `native_client` test also needs the untracked `solana/target/deploy/coremine_advance_proxy.so` and `coremine_faulty_mine.so`. The README does not say so. They were copied from the main checkout.
 
-**Localnet production rehearsal (first complete run, rehearsal-2; the committed evidence is from rehearsal-5, rerun on the final code with every verdict scripted):**
+**Localnet production rehearsal (first complete run, rehearsal-2; the committed evidence is from rehearsal-7, rerun on the final code with every verdict scripted):**
 
 - Validator: `solana-test-validator` 4.3.0 with `--clone-feature-set` from devnet (no feature differs from devnet, Alpenglow included). Devnet's token, Token-2022 and associated-token programs were cloned. The deployer was funded with 9.9 SOL, as on devnet.
 - `localnet-rehearsal.sh deploy`:
@@ -94,3 +94,19 @@
 - Currency `DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF`, mint `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn`.
 - Costs: mining 3.4720 SOL, Gate 0.6489, currency 0.0078, as predicted. Nine miners were funded with 0.15 SOL each.
 - Workers on miner-01..08 and miner-10, one each, under systemd as `coremine`. Results are in the runbook's section 7.
+
+**Verification on the final head (rehearsal branch 7120428 and later; deploy branch d7e6d91):**
+
+| Check | Result |
+| --- | --- |
+| `npm --prefix solana run check` | clean |
+| `npm --prefix solana test` | 100/100 (`miner-exit.test.ts` failed once under load in an earlier run; known flake) |
+| `cargo +1.97.1 test --test native_client` | 45/45 |
+| `npm --prefix solana run smoke:validator` | passed, 981 s |
+| `tools/localnet-rehearsal.sh` + `tools/localnet-scenarios.sh` | 14/14 |
+| `tools/localnet-expiry-check.sh` | passed: expired journey, proof and commitment refunded |
+| `uv run python -m unittest tests.test_readme` | README command and Solana tests OK |
+
+The devnet hosts run deploy branch d7e6d91. Commits after it touch only tools and docs.
+
+**Owner inputs and decisions still open:** see `docs/solana-production-gaps.md`. They are the production modulus (RSA-2048 or a ceremony), an external audit, the mainnet program and deployer key custody, two keyed RPC providers, and whether the devnet miners keep running.
