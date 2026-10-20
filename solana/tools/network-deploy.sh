@@ -57,7 +57,7 @@ rpc_result() { # <method> <params JSON>: the JSON-RPC result, retried while the 
   for attempt in 1 2 3 4 5 6; do
     reply=$(curl -s -m 20 -X POST -H 'content-type: application/json' \
       -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"$1\",\"params\":$2}" "$COREMINE_URL" || true)
-    if jq -e 'has("result")' <<<"$reply" >/dev/null 2>&1; then jq -c .result <<<"$reply"; return; fi
+    if jq -e '.result != null' <<<"$reply" >/dev/null 2>&1; then jq -c .result <<<"$reply"; return; fi
     sleep $((attempt * 3))
   done
   echo null
@@ -184,12 +184,17 @@ case "${1:-}" in
     run solana program write-buffer "$GATE_SO" --buffer "$buffer" "${cli[@]}" >/dev/null
     rc=0; out=$(run solana program upgrade "$buffer_address" "$gate" --upgrade-authority "$COREMINE_DEPLOYER" \
       "${cli[@]}" --skip-preflight 2>&1) || rc=$?
-    # The landed attempt is the newest transaction that names the buffer; read its error back.
-    signature=$(rpc_result getSignaturesForAddress "[\"$buffer_address\",{\"limit\":1,\"commitment\":\"finalized\"}]" \
-      | jq -r '.[0].signature // ""' 2>/dev/null || true)
-    landed='{"err":null,"logs":[]}'
-    [[ -n "$signature" ]] && landed=$(rpc_result getTransaction "[\"$signature\",{\"encoding\":\"json\",\"commitment\":\"finalized\",\"maxSupportedTransactionVersion\":0}]" \
-      | jq -c '{err:.meta.err, logs:(.meta.logMessages // [] | .[-2:])}' 2>/dev/null || echo '{"err":null,"logs":[]}')
+    # The landed attempt is the newest transaction that names the buffer; read its error back
+    # (at confirmed, and again while the newest one is still the last write).
+    landed='{"err":null,"logs":[]}'; signature=""
+    for _ in 1 2 3 4 5 6; do
+      signature=$(rpc_result getSignaturesForAddress "[\"$buffer_address\",{\"limit\":1,\"commitment\":\"confirmed\"}]" \
+        | jq -r '.[0].signature // ""' 2>/dev/null || true)
+      [[ -n "$signature" ]] && landed=$(rpc_result getTransaction "[\"$signature\",{\"encoding\":\"json\",\"commitment\":\"confirmed\",\"maxSupportedTransactionVersion\":0}]" \
+        | jq -c '{err:.meta.err, logs:(.meta.logMessages // [] | .[-2:])}' 2>/dev/null || echo '{"err":null,"logs":[]}')
+      [[ "$(jq -c .err <<<"$landed")" != null ]] && break
+      sleep 5
+    done
     verdict=false
     # The loader's own refusal, at whatever index the CLI put the Upgrade instruction.
     [[ $rc != 0 && "$(jq -r '.err.InstructionError[1] // ""' <<<"$landed")" == Immutable ]] && { verdict=true; refused=$((refused + 1)); }

@@ -13,6 +13,8 @@ S="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$S"
 : "${COREMINE_MINING_KEYPAIR:?}" "${COREMINE_GATE_KEYPAIR:?}"
 tools/localnet-rehearsal.sh start $R > $R.start.out
+# Whatever happens, no worker or validator outlives the check.
+trap 'pkill -f "client/worker.ts (start|resume) --config $R/" 2>/dev/null; tools/localnet-rehearsal.sh stop $R > /dev/null' EXIT
 source $R/env
 tools/network-deploy.sh programs > /dev/null 2>&1
 tools/network-deploy.sh currency configs/localnet-expiry-check.json > /dev/null 2>&1
@@ -39,8 +41,8 @@ jq -c '{status, reason, epochs}' $W/run.json
 node --import tsx client/worker.ts status --config $W/worker.json > $W/status.json
 node --import tsx tools/reconcile.ts --url $COREMINE_URL --currency $(jq -r .currency $COREMINE_DEPLOY_DIR/prepared.json) --since-slot $slot \
   --worker "$(solana-keygen pubkey $W/id.json),$(solana-keygen pubkey $W/recipient.json),$W/status.json,500000000" > $W/reconcile.json 2>/dev/null || true
-tools/localnet-rehearsal.sh stop $R > /dev/null
-jq -c --slurpfile run $W/run.json '{passed: (.status == "passed" and $run[0].epochs[0].outcome == "expired"
+jq -e -c --slurpfile run $W/run.json '{passed: (.status == "passed" and $run[0].epochs[0].outcome == "expired"
     and ((.workers[0].chain.lockedRent | keys) - ["NativeEpoch"] | length) == 0),
   outcome: $run[0].epochs[0].outcome, lockedRent: .workers[0].chain.lockedRent,
-  refundedRentLamports: .workers[0].chain.refundedRentLamports, checks: .workers[0].checks}' $W/reconcile.json
+  refundedRentLamports: .workers[0].chain.refundedRentLamports, checks: .workers[0].checks}
+  | ., (if .passed then empty else error("expiry check failed") end)' $W/reconcile.json

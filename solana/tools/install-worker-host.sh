@@ -4,7 +4,8 @@
 # the native miner built from source, `npm ci`, a fresh miner keypair and a reward recipient
 # generated on the host (0600, never printed), the deployment manifest, the worker config and
 # the systemd unit. A first install does not start the service: fund the printed payer first.
-# An update stops a running service while it replaces the code and starts it again.
+# An update stops a running service while it replaces the code, and starts it again only when
+# the whole update succeeded.
 #
 #   install-worker-host.sh <git bundle> <branch> <worker template JSON> <deployment manifest>
 #
@@ -29,8 +30,9 @@ was_active=false
 if systemctl is-active --quiet coremine-worker 2>/dev/null; then
   was_active=true
   systemctl stop coremine-worker
-  # A failed update (download, build, npm) must not leave the miner down: start it again on any exit.
-  trap 'systemctl start coremine-worker' EXIT
+  # It is started again only when the whole update succeeded: a half-updated tree (Node, code,
+  # miner or node_modules) is never run. A failure is printed and the service stays stopped.
+  trap 'echo "the update failed; coremine-worker stays stopped until it is rerun or started" >&2' EXIT
 fi
 if [[ "$(as node --version 2>/dev/null)" != "$NODE_VERSION" ]]; then
   tarball="node-$NODE_VERSION-linux-x64.tar.xz"
@@ -69,5 +71,7 @@ if [[ ! -f "$W/worker.json" ]]; then
 fi
 install -m 644 "$HOME_DIR/coremine/solana/deploy/coremine-worker.service" /etc/systemd/system/coremine-worker.service
 systemctl daemon-reload
+trap - EXIT
+if $was_active; then systemctl start coremine-worker; fi
 printf '{"host":"%s","payer":"%s","recipient":"%s","commit":"%s"}\n' "$(hostname)" "$payer" "$recipient" \
   "$(as git -C "$HOME_DIR/coremine" rev-parse HEAD)"
