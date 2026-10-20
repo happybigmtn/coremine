@@ -26,7 +26,7 @@ import {
   type NativeSubmissionBudget,
   type RetryableFailure,
 } from "../client/transactions.js";
-import { PROGRAM, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
+import { PROGRAM, epochRaceWonByAnotherV1, isLostEpochRaceFailureV1, isLostEpochRaceV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
 import idl from "../idl/coremine.json" with { type: "json" };
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
@@ -608,4 +608,79 @@ test("budgeted partial signer cannot journal a mutated message buffer", async ()
     assert.equal(fixture.state.pending, undefined);
     assert.equal((await fixture.store.load(fixture.state.binding)).pending, undefined);
   } finally { await fixture.dispose(); }
+});
+
+test("a start or seed that lost a race to another miner retires its wire for a reread; other failures stay terminal", async () => {
+  // Two miners start (or seed) the same epoch at once: the one that lands second fails with the
+  // system program's AccountAlreadyInUse (0) from the epoch account's creation, or with the
+  // program's WrongDomain, WrongWindow or SeedUnavailable once the epoch moved on. The chain
+  // state it would have made exists, so the caller rereads it instead of halting.
+  const fixture = await recoveryFixture(undefined, undefined,
+    (pending, rpcError) => isLostEpochRaceFailureV1(pending.wireBase64, rpcError));
+  const discriminator = (name: string) => Uint8Array.from(idl.instructions.find((entry) => entry.name === name)!.discriminator);
+  try {
+    for (const [name, codes] of [["start_epoch", [0, 6007, 6008]], ["fix_seed", [6007, 6008, 6009]]] as const) {
+      fixture.control.status = null;
+      fixture.state.minimumContextSlot = "200";
+      await fixture.transactions.submitInstructions(`${name === "start_epoch" ? "epoch-start" : "epoch-seed"}:1`,
+        [{ programAddress: PROGRAM, accounts: [], data: discriminator(name) }]);
+      const wire = fixture.state.pending!.wireBase64;
+      // The compute budget takes the first two instructions; the epoch step is the third.
+      for (const code of codes) assert.equal(isLostEpochRaceFailureV1(wire, { InstructionError: [2, { Custom: code }] }), true);
+      for (const [rpcError, expected] of [
+        [{ InstructionError: [2n, { Custom: 6007n }] }, true],
+        [{ InstructionError: [1, { Custom: 6007 }] }, false],
+        [{ InstructionError: [2, { Custom: 6010 }] }, false],
+        [{ InstructionError: [2, { Custom: name === "fix_seed" ? 0 : 6009 }] }, false],
+        [{ InstructionError: [2, "InvalidAccountData"] }, false],
+      ] as const)
+        assert.equal(isLostEpochRaceFailureV1(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
+          typeof v === "bigint" ? v.toString() : v));
+      const sent = fixture.control.sent.length;
+      fixture.control.status = { slot: 250, confirmations: null, err: { InstructionError: [2, { Custom: codes[0] }] },
+        confirmationStatus: "finalized" };
+      assert.equal(await fixture.transactions.reconcile(), "expired");
+      const saved = await fixture.store.load(fixture.state.binding);
+      for (const state of [fixture.state, saved]) {
+        assert.equal(state.pending, undefined);
+        assert.equal(state.failure, undefined);
+        assert.equal(state.minimumContextSlot, "250");
+      }
+      assert.ok(fixture.state.failedActions?.includes(`${name === "start_epoch" ? "epoch-start" : "epoch-seed"}:1`),
+        "the landed failure paid its fee and is counted");
+      assert.equal(fixture.control.sent.length, sent, "a failed signature is never rebroadcast");
+    }
+    // The same codes from another program's instruction stay terminal.
+    fixture.control.status = null;
+    await fixture.transactions.submitInstructions("epoch-start:2", [{ ...upload, data: discriminator("start_epoch") }]);
+    assert.equal(isLostEpochRaceFailureV1(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 0 }] }), false);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("a start or seed refused in simulation for a lost race is the same race, by instruction and code", () => {
+  // Before the winner's epoch is visible at the finalized reads, the loser's own simulation
+  // (at confirmed) already fails with the codes a landed loser would have: that is a reread, not
+  // a failed step.
+  const codes = (name: string) => idl.errors.find((entry) => entry.name === name)!.code;
+  for (const [name, code, expected] of [
+    ["start_epoch", 0, true], ["start_epoch", codes("WrongDomain"), true], ["start_epoch", codes("WrongWindow"), true],
+    ["start_epoch", codes("SeedUnavailable"), false], ["start_epoch", codes("IntegerOverflow"), false],
+    ["fix_seed", codes("WrongDomain"), true], ["fix_seed", codes("WrongWindow"), true], ["fix_seed", codes("SeedUnavailable"), true],
+    ["fix_seed", 0, false], ["advance_epoch", codes("WrongDomain"), false],
+  ] as const) assert.equal(isLostEpochRaceV1(name, code), expected, `${name} ${code}`);
+});
+
+test("a simulated lost race counts only when the confirmed chain shows the other miner's step", () => {
+  // The same codes come from wrong accounts too; that must stay a visible error, not a quiet wait.
+  for (const [step, confirmed, expected] of [
+    [{ starting: true, number: 5n }, { latestEpoch: 5n }, true],
+    [{ starting: true, number: 5n }, { latestEpoch: 6n }, true],
+    [{ starting: true, number: 5n }, { latestEpoch: 4n }, false],
+    [{ starting: false, number: 5n }, { latestEpoch: 5n, seeded: true }, true],
+    [{ starting: false, number: 5n }, { latestEpoch: 6n, seeded: false }, true],
+    [{ starting: false, number: 5n }, { latestEpoch: 5n, seeded: false }, false],
+  ] as const) assert.equal(epochRaceWonByAnotherV1(step, confirmed), expected, JSON.stringify({ ...step, ...confirmed },
+    (_, v: unknown) => typeof v === "bigint" ? v.toString() : v));
 });

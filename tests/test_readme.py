@@ -62,6 +62,12 @@ EXERCISED = {
         (WORKER_SVM, 'run(config, "status")'),
     'npm --prefix solana --silent run worker -- stop --config /absolute/path/worker.json':
         (WORKER_SVM, 'run(config, "stop")'),
+    # Solana: deploy to a network (each is a subcommand of the rehearsal scripts themselves)
+    'solana/tools/localnet-rehearsal.sh start <work dir>': ('solana/tools/localnet-rehearsal.sh', '  start)'),
+    'solana/tools/localnet-rehearsal.sh deploy <work dir> solana/configs/localnet-rehearsal.json':
+        ('solana/tools/localnet-rehearsal.sh', '"$deploy" upgrade-check'),
+    'solana/tools/localnet-scenarios.sh <work dir>': ('solana/tools/localnet-scenarios.sh', 'tools/reconcile.ts'),
+    'solana/tools/localnet-rehearsal.sh stop <work dir>': ('solana/tools/localnet-rehearsal.sh', '  stop)'),
     # Tests
     'uv run python -B -m unittest discover -s tests -v': (HERE, 'class ReadmeCommandTests'),
     'forge test --root contracts/perp --offline': ('contracts/perp/foundry.toml', '[profile.default]'),

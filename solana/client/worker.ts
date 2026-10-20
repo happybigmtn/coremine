@@ -16,7 +16,6 @@ import {
   appendTransactionMessageInstructions,
   compileTransaction,
   createKeyPairSignerFromBytes,
-  createSolanaRpc,
   createTransactionMessage,
   getBase64Decoder,
   setTransactionMessageFeePayer,
@@ -36,6 +35,7 @@ import {
   type NativeDeploymentAdmissionV1,
 } from "./native-client.js";
 import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
+import { createWorkerRpc } from "./rpc.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
 
 const U64_MAX = (1n << 64n) - 1n;
@@ -171,7 +171,7 @@ const privateToUser = (stat: Awaited<ReturnType<typeof lstat>>) =>
   stat.uid === process.getuid?.() && (Number(stat.mode) & 0o077) === 0;
 
 /** Reads a Solana CLI keypair file (64-byte JSON array) only when it is private to this user. */
-async function loadSigner(path: string): Promise<KeyPairSigner> {
+export async function loadSigner(path: string): Promise<KeyPairSigner> {
   let stat;
   try { stat = await lstat(path); } catch { throw new Refused("invalid_keypair", "the keypair file is missing"); }
   if (stat.isSymbolicLink() || !stat.isFile() || !privateToUser(stat))
@@ -229,7 +229,7 @@ interface Preflight {
 
 async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigner,
   manifest: NativeDeploymentAdmissionV1): Promise<Preflight> {
-  const rpcs = config.rpcUrls.map((url) => createSolanaRpc(url));
+  const rpcs = config.rpcUrls.map((url) => createWorkerRpc(url));
   const [rpc, other] = [rpcs[0]!, rpcs[1]!];
   let genesis: Array<string>;
   try { genesis = await Promise.all(rpcs.map((item) => item.getGenesisHash().send())); }
@@ -571,7 +571,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
 }
 
 interface JournalRead { completedActions: Array<string>; failedActions?: Array<string>; feeLamports?: string;
-  pending?: unknown }
+  pending?: { signature?: unknown } }
 /** A journal's committed and landed failed actions and fees, read as is (journals are replaced by
  * atomic rename). */
 async function readJournal(path: string): Promise<JournalRead | undefined> {
@@ -593,17 +593,20 @@ async function readJourney(stateRoot: string, name: string) {
   const directory = join(stateRoot, "journeys", name);
   const selection = await readFile(join(directory, "active-epoch-v1.json"), "utf8")
     .then((text) => (JSON.parse(text) as { selected?: { epoch: string; number: string } }).selected, () => undefined);
-  let transactions = 0, failedTransactions = 0, feeLamports = 0n, pending = false;
+  let transactions = 0, failedTransactions = 0, feeLamports = 0n;
+  // Sent but not yet journaled: such a transaction may have landed, and its fee is not counted yet.
+  const pendingSignatures: Array<string> = [];
   for (const journal of await Promise.all([join(directory, "bootstrap", "epoch-bootstrap-v1.json"),
     join(directory, "mining", "journey.json")].map(readJournal))) {
     if (!journal) continue;
     transactions += journal.completedActions.length;
     failedTransactions += journal.failedActions?.length ?? 0;
     feeLamports += BigInt(journal.feeLamports ?? "0");
-    pending ||= journal.pending !== undefined;
+    if (journal.pending !== undefined && typeof journal.pending.signature === "string")
+      pendingSignatures.push(journal.pending.signature);
   }
   return { journey: name, ...(selection ? { epoch: selection.epoch, epochNumber: selection.number } : {}),
-    transactions, failedTransactions, feeLamports, pending };
+    transactions, failedTransactions, feeLamports, pending: pendingSignatures.length > 0, pendingSignatures };
 }
 
 /** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */
@@ -642,7 +645,7 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
   // epoch's account, so an epoch whose account is gone is named instead of summed, and the
   // budget is reported whatever the reward reads give.
   let chain: Record<string, unknown> = {};
-  const rpc = createSolanaRpc(config.rpcUrls[0]);
+  const rpc = createWorkerRpc(config.rpcUrls[0]);
   const program = new Program<Solana>(idl as Solana, { rpc });
   let rewards = 0n;
   const unavailable: Array<string> = [];

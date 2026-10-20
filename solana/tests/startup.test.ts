@@ -89,7 +89,7 @@ type MockAdmissionAccount = { data: readonly [string, "base64"]; owner: Address;
   lamports: bigint; space: bigint };
 const admissionHash = (bytes: Uint8Array) => `0x${createHash("sha256").update(bytes).digest("hex")}`;
 const addressBytes = (value: Address) => new Uint8Array(getAddressEncoder().encode(value));
-async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
+async function admissionFixture(tokenProgram: Address, upgradeable: boolean, codePadding = 0) {
   const loader = address(upgradeable ? "BPFLoaderUpgradeab1e11111111111111111111111" : "BPFLoader2111111111111111111111111111111111");
   const associated = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
   const bank = new Map<Address, MockAdmissionAccount>();
@@ -97,6 +97,9 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   const requests: Array<string> = [];
   let workBarrierCalls = 0;
   let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false, moves = 0, differing = false;
+  // A real endpoint honours dataSlice; this mock does only when asked to, and counts the bytes.
+  let honourSlices = false, accountBytes = 0;
+  const slices: Array<unknown> = [];
   let mutatePins: (() => void) | undefined;
   const transport = (provider = "a"): RpcTransport => async <TResponse>({ payload }: Parameters<RpcTransport>[0]): Promise<TResponse> => {
     const request = payload as { method: string; id: string; params: Array<unknown> };
@@ -106,7 +109,9 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
       mutatePins?.(); mutatePins = undefined;
       result = wrongGenesis ? TOKEN_GATE : PROGRAM;
     } else if (request.method === "getMultipleAccounts") {
-      const [accounts, config] = request.params as [Array<Address>, { encoding: string; commitment?: string; minContextSlot: number }];
+      const [accounts, config] = request.params as [Array<Address>, { encoding: string; commitment?: string; minContextSlot: number;
+        dataSlice?: { offset: number; length: number } }];
+      slices.push(config.dataSlice);
       assert.equal(config.encoding, "base64");
       // Kit omits finalized when serializing its default. Both forms mean finalized.
       assert.ok(config.commitment === undefined || config.commitment === "finalized");
@@ -114,7 +119,13 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
       responses += 1;
       result = { context: { slot: stale ? 1 : disagree && responses % 3 === 2 ? slot + 1 : slot },
         value: accounts.map(account => {
-          const item = bank.get(account);
+          let item = bank.get(account);
+          if (item && honourSlices && config.dataSlice) {
+            const bytes = Buffer.from(item.data[0], "base64")
+              .subarray(config.dataSlice.offset, config.dataSlice.offset + config.dataSlice.length);
+            item = { ...item, data: [bytes.toString("base64"), "base64"] };
+          }
+          if (item) accountBytes += Buffer.from(item.data[0], "base64").length;
           return item && differing && provider === "b" && account === mint ? { ...item, lamports: item.lamports + 1n } : item ?? null;
         }) };
       // A live cluster finalizes new slots between the snapshots of one admission.
@@ -147,7 +158,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
   };
   const pinProgram = async (key: Address): Promise<NativeExecutablePinV1> => {
     // Deliberately tiny synthetic bytes: this only tests observation parsing/hash binding.
-    const code = Uint8Array.from([0x7f,0x45,0x4c,0x46,1,2,3,4]);
+    const code = Uint8Array.from([0x7f,0x45,0x4c,0x46,1,2,3,4, ...new Array<number>(codePadding).fill(9)]);
     let data = code;
     let programData: NativeExecutablePinV1["programData"];
     if (upgradeable) {
@@ -192,6 +203,7 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean) {
     stale: () => { stale = true; }, disagree: () => { disagree = true; },
     moving: (count: number) => { moves = count; }, differing: () => { differing = true; },
     workBarrierCalls: () => workBarrierCalls,
+    honourSlices: () => { honourSlices = true; }, accountBytes: () => accountBytes, slices,
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
   };
 }
@@ -398,3 +410,50 @@ for (const token of tokenPrograms) {
     assert.ok(fixture.requests.every(method => ["getGenesisHash", "getMultipleAccounts"].includes(method)));
   });
 }
+
+test("deployment admission reads verified program code once per run, then only its unchanged metadata", async () => {
+  // Real programs are hundreds of KB, read on every tick from three endpoints; public endpoints
+  // rate-limit that. Once the code is verified against the pins, later reads slice each code
+  // account to its metadata and require it unchanged: an upgrade rewrites ProgramData's slot.
+  for (const upgradeable of [true, false]) {
+    const fixture = await admissionFixture(address(tokenPrograms[0]), upgradeable, upgradeable ? 20_000 : 20_001);
+    fixture.honourSlices();
+    assert.deepEqual(await admitNativeDeploymentV1(fixture.options, 64n), { minimumContextSlot: 64n, ready_to_mine: false });
+    const first = fixture.accountBytes();
+    assert.ok(first > 3 * 4 * 20_000, `the first admission reads all code: ${first}`);
+    assert.deepEqual(await admitNativeDeploymentV1(fixture.options, 64n), { minimumContextSlot: 64n, ready_to_mine: false });
+    const second = fixture.accountBytes() - first;
+    assert.ok(second < first / 4, `later admissions read metadata only: ${second} of ${first}`);
+    assert.ok(fixture.slices.at(-1) !== undefined, "the later read is sliced");
+  }
+});
+
+test("deployment admission refuses code changed after it was verified, even when reads are sliced", async () => {
+  type Fixture = Awaited<ReturnType<typeof admissionFixture>>;
+  const programData = (f: Fixture) => f.pins.programs.mining.programData!.address;
+  const changes: Array<[string, (f: Fixture) => void]> = [
+    ["an upgrade (new slot and code)", f => {
+      const data = Buffer.from(f.bank.get(programData(f))!.data[0], "base64");
+      data[4] = 13; data[data.length - 1] = 7;
+      f.setAccount(programData(f), f.pins.programs.mining.owner, false, data);
+    }],
+    ["the authority removed", f => {
+      const data = Buffer.from(f.bank.get(programData(f))!.data[0], "base64");
+      data[12] = 0;
+      f.setAccount(programData(f), f.pins.programs.mining.owner, false, data);
+    }],
+    ["an extended ProgramData", f => {
+      const data = Buffer.from(f.bank.get(programData(f))!.data[0], "base64");
+      f.setAccount(programData(f), f.pins.programs.mining.owner, false, Buffer.concat([data, Buffer.alloc(8)]));
+    }],
+  ];
+  // Distinct code sizes give each fixture its own pins, so no case starts from an earlier
+  // case's verified code (the verified code is kept per process, by pins).
+  for (const [index, [name, change]] of changes.entries()) {
+    const fixture = await admissionFixture(address(tokenPrograms[0]), true, 30_000 + index);
+    fixture.honourSlices();
+    await admitNativeDeploymentV1(fixture.options, 64n);
+    change(fixture);
+    await assert.rejects(admitNativeDeploymentV1(fixture.options, 64n), /Deployment admission/, name);
+  }
+});

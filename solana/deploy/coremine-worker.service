@@ -1,0 +1,37 @@
+# The Coremine Solana worker as a systemd service, run by an unprivileged `coremine` user.
+# Installed by tools/install-worker-host.sh. `systemctl stop coremine-worker` stops it
+# gracefully: SIGTERM reaches the worker only (KillMode=mixed), which finishes its step, ends
+# its native miner and exits; the next start resumes every open journey.
+[Unit]
+Description=Coremine Solana mining worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=coremine
+Group=coremine
+WorkingDirectory=/home/coremine/coremine/solana
+Environment=HOME=/home/coremine
+Environment=TMPDIR=/home/coremine/tmp
+Environment=PATH=/home/coremine/node/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=150
+# Exit 1 (a failed step after ten retries) restarts and resumes; exit 2 (a refusal such as
+# insufficient_funds) stays stopped until someone looks; exit 0 is a requested stop.
+Restart=on-failure
+RestartSec=60
+RestartPreventExitStatus=2
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/coremine
+ProtectHome=tmpfs
+BindPaths=/home/coremine
+
+[Install]
+WantedBy=multi-user.target

@@ -71,32 +71,70 @@ import {
 
 export const PROGRAM = address(idl.address);
 // Independent token-side authority; must match the admitted gate executable.
-export const TOKEN_GATE = address(
-  "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs",
-);
+export const TOKEN_GATE = address(gateIdl.address);
 const INSTRUCTIONS = address("Sysvar1nstructions1111111111111111111111111");
 const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
-/** Mining transactions carry a check/advance prefix built for one latest epoch.
- * Signed bytes may land after another caller or a deadline moved that boundary;
- * only this program's own prefix refusing for exactly that reason is retryable. */
-export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
+/** The mining-program instruction a finalized failure names: its IDL name and custom error
+ * code. Undefined when the failing instruction is not this program's, or not a custom error. */
+function failedMiningInstruction(wireBase64: string, rpcError: unknown): { name: string; code: number } | undefined {
   const failure = customInstructionFailure(rpcError);
-  const codes = idl.errors.filter((entry) => entry.name === "WrongDomain" || entry.name === "EpochAdvanceRequired")
-    .map((entry) => entry.code);
-  if (!failure || codes.length !== 2 || !codes.includes(failure.code)) return false;
+  if (!failure) return undefined;
   const message = getCompiledTransactionMessageDecoder().decode(
     getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
   // Mining transactions are compiled as version 0 messages without lookup tables.
   const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
-  if (!instruction || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return false;
-  return ["check_epoch_advance", "advance_epoch"].some((name) => {
-    const expected = idl.instructions.find((entry) => entry.name === name)?.discriminator;
-    return expected !== undefined && instruction.data?.length === expected.length
-      && expected.every((value, index) => instruction.data?.[index] === value);
-  });
+  if (!instruction?.data || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return undefined;
+  const data = instruction.data;
+  const match = idl.instructions.find((entry) => data.length >= entry.discriminator.length
+    && entry.discriminator.every((value, index) => data[index] === value));
+  return match ? { name: match.name, code: failure.code } : undefined;
+}
+const errorCode = (name: string) => {
+  const code = idl.errors.find((entry) => entry.name === name)?.code;
+  if (code === undefined) throw new Error(`The IDL has no ${name} error`);
+  return code;
+};
+const WRONG_DOMAIN = errorCode("WrongDomain");
+const WRONG_WINDOW = errorCode("WrongWindow");
+const SEED_UNAVAILABLE = errorCode("SeedUnavailable");
+const EPOCH_ADVANCE_REQUIRED = errorCode("EpochAdvanceRequired");
+/** Mining transactions carry a check/advance prefix built for one latest epoch.
+ * Signed bytes may land after another caller or a deadline moved that boundary;
+ * only this program's own prefix refusing for exactly that reason is retryable. */
+export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failed = failedMiningInstruction(wireBase64, rpcError);
+  return failed !== undefined && ["check_epoch_advance", "advance_epoch"].includes(failed.name)
+    && [WRONG_DOMAIN, EPOCH_ADVANCE_REQUIRED].includes(failed.code);
+}
+/** System program AccountAlreadyInUse, from creating an epoch account that already exists. */
+const ACCOUNT_ALREADY_IN_USE = 0;
+/** Epoch start and seed transactions race every other miner of the currency. When two are sent
+ * at once, the second fails because the first already made the state it would have made: its
+ * epoch account exists (start_epoch: AccountAlreadyInUse), or the epoch moved on (WrongDomain,
+ * WrongWindow, or SeedUnavailable for fix_seed). The loser rereads the chain and continues. */
+const LOST_EPOCH_RACES: Readonly<Record<string, ReadonlyArray<number>>> = {
+  start_epoch: [ACCOUNT_ALREADY_IN_USE, WRONG_DOMAIN, WRONG_WINDOW],
+  fix_seed: [WRONG_DOMAIN, WRONG_WINDOW, SEED_UNAVAILABLE],
+};
+export function isLostEpochRaceV1(instruction: string, code: number): boolean {
+  return LOST_EPOCH_RACES[instruction]?.includes(code) ?? false;
+}
+/** A start or seed refused in simulation with a lost-race code (the same codes also come from
+ * wrong accounts) counts as lost only when the chain, read at confirmed, shows the other miner's
+ * step: the epoch exists (start), or it was seeded or superseded (seed). */
+export function epochRaceWonByAnotherV1(step: { starting: boolean; number: bigint },
+  confirmed: { latestEpoch: bigint; seeded?: boolean }): boolean {
+  return step.starting ? confirmed.latestEpoch >= step.number
+    : confirmed.latestEpoch > step.number || confirmed.seeded === true;
+}
+/** A start or seed that landed and failed because it lost the race (see isLostEpochRaceV1).
+ * Only the step instruction itself failing for exactly those reasons is retryable. */
+export function isLostEpochRaceFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failed = failedMiningInstruction(wireBase64, rpcError);
+  return failed !== undefined && isLostEpochRaceV1(failed.name, failed.code);
 }
 const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
 const raw = (a: string) =>
@@ -211,6 +249,18 @@ const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 /** Rounds of admission snapshots read before differing finalized slots are a disagreement. */
 const ADMISSION_SNAPSHOT_ATTEMPTS = 10;
+/** Program code accounts (ProgramData of an upgradeable program, the program account of a
+ * legacy loader) are hundreds of KB. Once a full read has matched them to the pins, this
+ * process reads them sliced to their first bytes and requires those bytes, the owner, the
+ * executable flag and the size unchanged; the verified bytes stand in for the rest. Loader v3
+ * changes code only by Upgrade, which rewrites ProgramData's deployment slot (and refuses a
+ * second deployment in one slot), or by ExtendProgram, which changes the size; a legacy-loader
+ * program cannot change. A full read is repeated at least every VERIFIED_CODE_MS, and at once
+ * when a sliced read differs. */
+const VERIFIED_CODE_MS = 10 * 60_000;
+const CODE_SLICE_BYTES = 4096;
+const verifiedCode = new Map<string, { at: number; accounts: Map<Address, NonNullable<AdmissionRead["value"][number]>> }>();
+type AdmissionRead = Awaited<ReturnType<ReturnType<NativeRpc["getMultipleAccounts"]>["send"]>>;
 const accountHash = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
 export function nativeDeploymentCurrencyHashV1(currency: Currency): string {
   const immutable = Object.fromEntries(Object.entries(currency).filter(([key]) =>
@@ -288,17 +338,42 @@ async function readNativeDeploymentV1(options: {
   const accounts = [...programs.flatMap(([program, pin]) => [program, ...(pin.programData ? [pin.programData.address] : [])]),
     pins.currency, pins.mint, supply, ...(options.epoch ? [options.epoch] : [])];
   if (new Set(accounts).size !== accounts.length) throw new Error("Deployment admission account identities alias");
-  const snapshot = async (rpc: NativeRpc) => {
+  const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
+    typeof item === "bigint" ? item.toString() : item);
+  const codeAccounts = new Set(programs.map(([program, pin]) => pin.programData ? pin.programData.address : program));
+  const codeKey = compare([pins.genesis, pins.programs]);
+  const known = verifiedCode.get(codeKey);
+  let sliced = known !== undefined && Date.now() - known.at < VERIFIED_CODE_MS;
+  /** One endpoint's finalized accounts; sliced code accounts are replaced by their verified
+   * bytes when everything the slice shows is unchanged, and otherwise read again in full. */
+  const snapshot = async (rpc: NativeRpc): Promise<AdmissionRead> => {
     if (await rpc.getGenesisHash().send() !== pins.genesis) throw new Error("Deployment admission RPC genesis differs");
+    const slice = sliced && known ? { dataSlice: { offset: 0, length: CODE_SLICE_BYTES } } : {};
     const read = await rpc.getMultipleAccounts(accounts,
-      { commitment: "finalized", encoding: "base64", minContextSlot: minimumContextSlot }).send();
+      { commitment: "finalized", encoding: "base64", minContextSlot: minimumContextSlot, ...slice }).send();
     if (typeof read.context.slot !== "bigint" || read.context.slot < minimumContextSlot || read.context.slot > (1n << 64n) - 1n
       || read.value.length !== accounts.length || read.value.some(item => item === null))
       throw new Error("Deployment admission finalized account or context is missing/stale");
-    return read;
+    if (!("dataSlice" in slice) || !known) return read;
+    const value = read.value.map((item, index) => {
+      const shown = Buffer.from(item!.data[0], "base64");
+      if (BigInt(shown.length) === item!.space) return item;
+      const verified = known.accounts.get(accounts[index]!);
+      if (!verified || !codeAccounts.has(accounts[index]!) || verified.owner !== item!.owner
+        || verified.executable !== item!.executable || verified.space !== item!.space
+        || !Buffer.from(verified.data[0], "base64").subarray(0, shown.length).equals(shown))
+        return undefined;
+      return { ...item!, data: verified.data };
+    });
+    if (value.some(item => item === undefined)) {
+      // Something the slice shows changed (or a state account outgrew it): read it all again,
+      // and let the full comparison against the pins decide.
+      verifiedCode.delete(codeKey);
+      sliced = false;
+      return snapshot(rpc);
+    }
+    return { ...read, value } as AdmissionRead;
   };
-  const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
-    typeof item === "bigint" ? item.toString() : item);
   // All three snapshots must come from one finalized slot. A live cluster finalizes new
   // slots while they are read, so they are read together and reread (a bounded number of
   // times) until their slots agree; identical slots with different accounts never pass.
@@ -345,6 +420,9 @@ async function readNativeDeploymentV1(options: {
     if (code.length < 4 || code[0] !== 0x7f || code[1] !== 0x45 || code[2] !== 0x4c || code[3] !== 0x46
       || accountHash(code) !== pin.codeSha256) throw new Error("Deployment admission program code hash differs");
   }
+  // Every code account now matches its pin: later reads of this run may slice it.
+  if (!sliced) verifiedCode.set(codeKey, { at: Date.now(),
+    accounts: new Map([...codeAccounts].map((key) => [key, bank.get(key)!])) });
   const program = new Program<Solana>(idl, { rpc: options.rpc });
   const gate = new Program<CoremineTokenGate>(gateIdl, { rpc: options.rpc });
   const currencyBytes = bytes(pins.currency, PROGRAM, false), supplyBytes = bytes(supply, TOKEN_GATE, false);
@@ -571,13 +649,17 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
         throw new Error("Actual epoch rent is unavailable or exceeds caller cap");
       return value;
     };
+    // A start or seed another miner landed first is rewound to a reread, not retained.
+    const lostRace = (pending: { wireBase64: string }, rpcError: unknown) =>
+      isLostEpochRaceFailureV1(pending.wireBase64, rpcError);
     if (state.pending) {
-      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
+      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
+        undefined, lostRace);
       if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
       const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
       await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state,
-        options.maximumPriorityMicroLamports, budget(rent)).reconcile();
+        options.maximumPriorityMicroLamports, budget(rent), lostRace).reconcile();
       return result("pending", "refresh");
     }
     const reads = { commitment: "finalized" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
@@ -675,12 +757,25 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     try {
       await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
-        budget(starting ? await epochRent() : 0n)).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
+        budget(starting ? await epochRent() : 0n), lostRace).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
     } catch (thrownObject) {
       const error = thrownObject instanceof Error ? thrownObject : new Error(`Non-Error epoch refusal: ${String(thrownObject)}`);
       const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
       if (!starting && unavailable && error instanceof SimulationRefused && error.instructionCustomError(2, unavailable.code))
         return result("waiting-starting-hash", "retry-later", epoch, number);
+      // Another miner's start or seed can be ahead of the finalized reads, so this one already
+      // fails in simulation (the step is the third instruction, after the compute budget). Wait
+      // and reread, but only when the confirmed chain shows that step; otherwise the refusal stands.
+      const refused = error instanceof SimulationRefused ? customInstructionFailure(error.rpcError) : undefined;
+      if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code)) {
+        // At least as new as the reads the simulation followed (an RPC pool may lag).
+        const confirmed = { commitment: "confirmed" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
+        const now = await program.account.nativeCurrency.fetch(options.currency, confirmed);
+        const seeded = starting ? undefined : await program.account.nativeEpoch.fetchNullable(epoch, confirmed)
+          .then((read) => read.exists && new Uint8Array(read.data.seed).some(Boolean));
+        if (epochRaceWonByAnotherV1({ starting, number }, { latestEpoch: now.data.latestEpoch, seeded }))
+          return result("pending", "retry-later", epoch, number);
+      }
       throw error;
     }
     // A successful/finalized start or seed call may race a competing caller or be
@@ -1480,6 +1575,23 @@ export class NativeMiningClient {
       await release();
     }
   }
+  /** Closes this journey's proof progress account when it is still open (its payer may close
+   * it at any time); undefined when there is none. */
+  private async closeProofIfOpen(verification: Address): Promise<ClientState | undefined> {
+    const progress = await this.program.account.nativeVerification.fetchNullable(verification, this.readOptions());
+    if (!progress.exists) return undefined;
+    return this.submit("close-progress", this.program.instruction.closeNativeProof({ accounts: {
+      instructions: INSTRUCTIONS, currency: this.options.currency, verification, refund: this.options.signer.address } }));
+  }
+  /** Closes this journey's commitment when it is still open (closable once it expires at the
+   * proof deadline); undefined when there is none. */
+  private async closeCommitmentIfOpen(commitmentHash: string): Promise<ClientState | undefined> {
+    const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(commitmentHash));
+    const registered = await this.program.account.nativeCommitment.fetchNullable(commitment, this.readOptions());
+    if (!registered.exists) return undefined;
+    return this.submit("close-commitment", this.program.instruction.closeNativeCommitment({ accounts: {
+      instructions: INSTRUCTIONS, currency: this.options.currency, commitment, refund: registered.data.rentRecipient } }));
+  }
   private async tickLocked(): Promise<ClientState> {
     // Reload under the process lock: a restarted or concurrent caller cannot
     // overwrite the last durable transaction prepared by its predecessor.
@@ -1580,23 +1692,8 @@ export class NativeMiningClient {
           currency:this.options.currency,membership:path.membership,refund:membership.data.authority,instructions:INSTRUCTIONS,
         }}));
       }
-      const progress =
-        await this.program.account.nativeVerification.fetchNullable(
-          verification,
-          this.readOptions(),
-        );
-      if (progress.exists)
-        return this.submit(
-          "close-progress",
-          this.program.instruction.closeNativeProof({
-            accounts: {
-              instructions: INSTRUCTIONS,
-              currency: this.options.currency,
-              verification,
-              refund: this.options.signer.address,
-            },
-          }),
-        );
+      const closedProof = await this.closeProofIfOpen(verification);
+      if (closedProof) return closedProof;
       if (this.paidTip) {
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=await this.program.account.nativeTip.fetchNullable(tipTerms,this.readOptions());
@@ -1624,27 +1721,8 @@ export class NativeMiningClient {
           currency:this.options.currency,root,refund:registered.data.rentRecipient,instructions:INSTRUCTIONS,
         }}));
       } else {
-      const commitment = await this.pda(
-        "native-commit",
-        addrBytes(this.options.epoch),
-        raw(state.commitment),
-      );
-      const registered =
-        await this.program.account.nativeCommitment.fetchNullable(commitment, {
-          ...this.readOptions(),
-        });
-      if (registered.exists)
-        return this.submit(
-          "close-commitment",
-          this.program.instruction.closeNativeCommitment({
-            accounts: {
-              instructions: INSTRUCTIONS,
-              currency: this.options.currency,
-              commitment,
-              refund: registered.data.rentRecipient,
-            },
-          }),
-        );
+      const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
+      if (closedCommitment) return closedCommitment;
       }
       if(this.paidTip?.pdaAuthorization) {
         const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
@@ -1723,7 +1801,23 @@ export class NativeMiningClient {
         }),
       );
     }
-    if (clock.unixTimestamp >= epoch.proofDeadline) return "expired";
+    if (clock.unixTimestamp >= epoch.proofDeadline) {
+      // The epoch ended before this claim was collected (for example while the worker was
+      // stopped): its proof and commitment can never complete, so recover their rent first.
+      // Aggregate and paid-tip journeys hold other accounts and keep their own cleanup.
+      if (this.options.recoverRent && !this.#aggregatePlan && !this.paidTip) {
+        if (state.transcript) {
+          const closedProof = await this.closeProofIfOpen(await this.pda("native-proof", addrBytes(this.options.currency),
+            addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)));
+          if (closedProof) return closedProof;
+        }
+        if (state.commitment) {
+          const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
+          if (closedCommitment) return closedCommitment;
+        }
+      }
+      return "expired";
+    }
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");
     if(this.paidTip?.pdaAuthorization) await this.requirePdaWorkConsent(config,epoch);

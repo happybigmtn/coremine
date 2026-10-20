@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "genesis": "DNcCmSkvYjWBGZy3RsfR17cFAmFk7PX5bndAYFovSRfV",
+  "currency": "DYtBaHzB4xWFJ6etjbMPquZEnCRXuPuoWqjD9i7Z3hXQ",
+  "mint": "6GYvxqKz76jMexvqxx54Vo2kdY7zKiW3nn1a1WvpQgmz",
+  "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "decimals": 6,
+  "immutableCurrencySha256": "0xd9036b00e90e51f9db07501f5d984e3b0d94b1bd23c2878dc399f894d78ef7e2",
+  "programs": {
+    "mining": {
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "accountSha256": "0xbde83eb4df2db4ef9ba46d6de804badf518de7fc63c9cbd8df9a373a4d7d7a92",
+      "codeSha256": "0xf8107a72aaec0a220d1dca7eb42cbe9245d5af809abc0e6877233c1fe17c8243",
+      "programData": {
+        "address": "4PVePNTJRcXrE38pghsgo8cfqtYug89BLxqNUr7EUHwF",
+        "accountSha256": "0x68a085195abb6e7a1d985be18f9977488d4f8c78bd74de520564b496d57bcc86",
+        "upgradeAuthority": "G5gTsr28fcAdDM8mNuwewhsvVXQp7UeX9xcfE7bSWZUy"
+      }
+    },
+    "gate": {
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "accountSha256": "0xae74564a71ed9763b8a17d08a81f027ca985f357d6caf24f8ca7a472129a9ddf",
+      "codeSha256": "0x474cdff0b119f80f709b80b365b72698d80588731b4ce1236f1fd4365862e70c",
+      "programData": {
+        "address": "BAvqsJzcZVTdDtt8ZbvWzFNzdwJo8nS25x8bgjApRcQY",
+        "accountSha256": "0xd45a99cc1f1e568ab3858f15743e3a3e9a10d8c8b4b98c4e5f6f1a93e438e45a",
+        "upgradeAuthority": "G5gTsr28fcAdDM8mNuwewhsvVXQp7UeX9xcfE7bSWZUy"
+      }
+    },
+    "token": {
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "accountSha256": "0x5b31219b7bc4060b1638b933be5f50df3400109acfef12408a196d57ad119748",
+      "codeSha256": "0x8190d3f7ceb6cb7a7a8d8924bff89f9f611e15ce1f806f2b6237f3311a98f697",
+      "programData": {
+        "address": "3gvYRKWyXRR9xKWe1ZjPhLY5ZJRN7KDB4rFZFGoJfFk2",
+        "accountSha256": "0xbec142da2bd706958e6fa70c4aac3ec25bd01295883df0b432f414fe956378bf",
+        "upgradeAuthority": null
+      }
+    },
+    "associated": {
+      "owner": "BPFLoader2111111111111111111111111111111111",
+      "accountSha256": "0x6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d",
+      "codeSha256": "0x6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"
+    }
+  }
+}

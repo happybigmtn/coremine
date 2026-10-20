@@ -23,6 +23,15 @@ async function worker(...argv: Array<string>): Promise<{ code: number; output: R
   });
 }
 
+async function workerWithStderr(...argv: Array<string>) {
+  return new Promise<{ code: number; output: Record<string, unknown>; stderr: string }>((resolve, reject) => {
+    execFile(process.execPath, ["--import", "tsx", "client/worker.ts", ...argv], { cwd: solana }, (error, stdout, stderr) => {
+      if (error && typeof error.code !== "number") return reject(error);
+      resolve({ code: error ? Number(error.code) : 0, output: JSON.parse(stdout) as Record<string, unknown>, stderr });
+    });
+  });
+}
+
 test("worker refuses unsupported arguments with one JSON document", async () => {
   for (const argv of [[], ["mine"], ["start"], ["start", "--config"], ["start", "--config", "a", "--config", "b"],
     ["start", "--config", "a", "extra"], ["start", "--config", "a", "--rpc", "b"]]) {
@@ -232,8 +241,12 @@ test("worker status counts landed failed transactions apart from completed ones,
     await mkdir(join(journey, "mining"), { recursive: true, mode: 0o700 });
     await writeFile(join(journey, "bootstrap", "epoch-bootstrap-v1.json"), JSON.stringify({
       completedActions: ["epoch-start:1"], feeLamports: "5000" }), { mode: 0o600 });
+    // A transaction sent but not yet journaled (a stop during the proof upload): status names it,
+    // so a reconciliation can count it apart from the journaled totals.
+    const sent = "5j4NAXPQKuZHF1aGmFJiiHxH2SnGbSCCYcE2fPYiD19bF7GEYLTDWUj29yjy1AmiBhEkYqe7owXhLaBTU4xaBHsv";
     await writeFile(join(journey, "mining", "journey.json"), JSON.stringify({
-      completedActions: ["commit", "advance:0"], failedActions: ["advance:0"], feeLamports: "15000" }), { mode: 0o600 });
+      completedActions: ["commit", "advance:0"], failedActions: ["advance:0"], feeLamports: "15000",
+      pending: { action: "advance:1", signature: sent, wireBase64: "AA==", lastValidBlockHeight: "9" } }), { mode: 0o600 });
     const { code, output } = await worker("status", "--config", path);
     assert.equal(code, 0, JSON.stringify(output));
     const totals = output.totals as Record<string, unknown>;
@@ -242,17 +255,28 @@ test("worker status counts landed failed transactions apart from completed ones,
     assert.equal(totals.feeLamports, "20000");
     const [active] = output.active as Array<Record<string, unknown>>;
     assert.equal(active?.failedTransactions, 1);
+    assert.equal(active?.pending, true);
+    assert.deepEqual(active?.pendingSignatures, [sent]);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
 /** A JSON-RPC endpoint that knows only getBalance (a fixed balance) and getAccountInfo (no
  * account): every epoch account is gone, as after anyone's permissionless close_native_epoch. */
 async function closedEpochRpc(balance: number) {
+  let rateLimited = 0;
   const { createServer } = await import("node:http");
+  let requests = 0;
   const server = createServer((request, response) => {
     let body = "";
     request.on("data", (chunk: string) => { body += chunk; });
     request.on("end", () => {
+      // A public endpoint's rate limit: the first requests are refused with HTTP 429.
+      if (++requests <= rateLimited) {
+        response.statusCode = 429;
+        response.setHeader("retry-after", "1");
+        response.end(JSON.stringify({ jsonrpc: "2.0", error: { code: 429, message: "Too many requests" } }));
+        return;
+      }
       const { id, method } = JSON.parse(body) as { id: unknown; method: string };
       const answer = method === "getBalance" ? { result: { context: { slot: 9 }, value: balance } }
         : method === "getAccountInfo" ? { result: { context: { slot: 9 }, value: null } }
@@ -264,6 +288,8 @@ async function closedEpochRpc(balance: number) {
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = (server.address() as { port: number }).port;
   return { urls: [`http://127.0.0.1:${port}/a`, `http://127.0.0.1:${port}/b`],
+    /** Refuses the next `count` requests with HTTP 429. */
+    limit: (count: number) => { rateLimited = requests + count; },
     close: () => new Promise((resolve) => server.close(resolve)) };
 }
 
@@ -291,6 +317,34 @@ test("worker status keeps the budget when a collected epoch's account is closed,
     // No reward is made up for an epoch whose account is gone.
     assert.equal(totals.rewardTokens, undefined);
     assert.deepEqual(totals.rewardsUnavailable, ["7"]);
+  } finally {
+    await rpc.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("worker waits out a public endpoint's rate limit (HTTP 429) instead of failing", async () => {
+  const directory = await privateDirectory();
+  const rpc = await closedEpochRpc(250_000_000);
+  try {
+    const path = await configured(directory, (config) => { config.rpcUrls = rpc.urls; });
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    const statePath = join(directory, "state", "worker-state-v1.json");
+    // A worker state for this config, as a first start writes it before preflight.
+    assert.equal((await worker("start", "--config", path)).output.reason, "rpc_unavailable");
+    const state = JSON.parse(await readFile(statePath, "utf8")) as Record<string, unknown>;
+    await writeFile(statePath, JSON.stringify({ ...state, next: 2, active: [],
+      epochs: [{ journey: "0001", epoch: ADDRESS, epochNumber: "7", outcome: "collected" }] }), { mode: 0o600 });
+    rpc.limit(3);
+    const { code, output, stderr } = await workerWithStderr("status", "--config", path);
+    assert.equal(code, 0, JSON.stringify(output));
+    assert.equal(output.chainError, undefined, JSON.stringify(output));
+    assert.equal((output.budget as Record<string, unknown>).balanceLamports, "250000000");
+    // Each busy answer is reported on stderr, so an operator can see the endpoint's rate limit.
+    const retries = stderr.split("\n").filter(Boolean).map((line) => JSON.parse(line) as Record<string, any>)
+      .filter((line) => line.rpcRetry);
+    assert.equal(retries.length, 3);
+    assert.deepEqual(retries.map((line) => line.rpcRetry.status), [429, 429, 429]);
   } finally {
     await rpc.close();
     await rm(directory, { recursive: true, force: true });
