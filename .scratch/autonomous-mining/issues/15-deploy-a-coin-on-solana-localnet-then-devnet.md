@@ -35,3 +35,41 @@
 - Gap: the smoke installs the programs at genesis. A real `solana program deploy` of the README's `--arch v2` build fails on a default 4.3 `solana-test-validator`, because SIMD-0500 (no new v0/v1/v2 deployments) is active there: "Detected sbpf_version required by the executable which are not enabled". It works on devnet, where SIMD-0500 is inactive, and locally with `--clone-feature-set` from devnet. The same sources build with `--arch v3`; the Gate's v3 build deploys to a default validator.
 - Gap: local rent is 6,960 lamports per byte, even with devnet's feature set cloned. Devnet's is 5,080 (SIMD-0437-2). Local costs therefore overstate devnet's by about 1.37 times.
 - Known (follow-ups): the cargo test line needs rustup's `cargo` first on PATH (`cargo +1.97.1`), the untracked `solana/target/legacy-ba87` artifacts and `uv sync`.
+- `npm --prefix solana --silent run smoke:validator -- --epochs 3` passed: 1913 s, 301 transactions, 1,505,000 lamports in fees, all 8 checks true. The epochs mined were 1, 8 and 16, not consecutive: the smoke's 60 s work window is shorter than the proof upload, so each next journey finds a later epoch. 26 epochs were started and their rent stays locked.
+- The Rust `native_client` test also needs the untracked `solana/target/deploy/coremine_advance_proxy.so` and `coremine_faulty_mine.so`. The README does not say so. They were copied from the main checkout.
+
+**Localnet production rehearsal (rehearsal-2, evidence in `evidence/solana/localnet-rehearsal-20261020/`):**
+
+- Validator: `solana-test-validator` 4.3.0 with `--clone-feature-set` from devnet (no feature differs from devnet, Alpenglow included). Devnet's token, Token-2022 and associated-token programs were cloned. The deployer was funded with 9.9 SOL, as on devnet.
+- `localnet-rehearsal.sh deploy`:
+  - `solana program deploy` of both programs (mining cost 4,755,634,280 and Gate 888,752,960 lamports at local rent), then the currency (10,653,800).
+  - The manifest with the deployer as upgrade authority was admitted.
+  - `set-upgrade-authority --final` on both; the final manifest was admitted.
+  - Both CLI upgrade attempts were refused ("no longer upgradeable"). An Upgrade instruction sent without preflight landed and failed on chain with `Immutable` ("Program not upgradeable"), signature `5d1ENCHhQQ...`. The buffer was closed and its rent returned.
+- Refusals, each exit 2 with the payer's signature count unchanged and no state root: `keypair_permissions`, `genesis_mismatch` (manifest for devnet's genesis), `deployment_not_admitted` (the pre-final manifest after finalization), `fee_cap_exceeded` (cap 4,999), and `insufficient_funds` (a worker with 0.05 SOL).
+- Two workers, A and B, with their own keys and recipients, both collected epochs 1, 2 and 3. Each epoch had count 2 and collectedCount 2.
+  - A was SIGKILLed during its native computation. The miner survived and held the lease, and the resumed worker waited for it (`waiting-journey-lease`), then committed.
+  - A was SIGKILLed again after the first proof upload and resumed.
+  - B gave `status` "running", was stopped with `stop` (exit `stop_requested`, no miner left), gave `status` "stopped", then `start` continued.
+  - Every journal action is unique and there is one collect per journey.
+- Reconciliation (`tools/reconcile.ts`) passed every check: for each payer, fees, succeeded and failed transactions against status; rewards against chain; the debit equals fees plus locked rent; the balance equals the baseline minus the debit. Mint supply = minedTotal = 3,000,000,000 = the sum of the rewards.
+  - A: 298 + 3 failed transactions, 1,505,000 fees, 7,607,280 locked (2 epoch accounts + ATA), 62,472,960 refunded.
+  - B: 301 + 1, 1,510,000 fees, 13,175,280 locked (4 epoch accounts + ATA).
+- Per collected epoch: about 100 transactions and about 502,000 lamports in fees. Locked rent is 2,784,000 lamports per epoch account this worker started (local rent; 2,032,000 on devnet) plus the ATA once. The commitment, proof (2,280 bytes) and claim rent is refunded within the epoch.
+- Compute units (max per transaction, against the 1.4 M per-transaction limit):
+
+  | Transaction | Max units | Share of 1.4 M |
+  | --- | --- | --- |
+  | `check_epoch_advance+advance_native_proof` (89 verifier steps) | 1,242,160 | 0.887 |
+  | `check_epoch_advance+collect_native_claim` | 49,805 | 0.036 |
+  | `advance_epoch+collect_native_claim` | 35,306 | 0.025 |
+  | `advance_epoch+begin_native_proof` | 23,461 | 0.017 |
+  | atomic cleanup (three closes in one transaction) | 19,622 | 0.014 |
+  | `admit_native_proof` | 13,165 | 0.009 |
+  | `record_commitment` | 11,286 | 0.008 |
+  | `write_native_proof` | 6,947 to 14,966 | 0.011 |
+  | `fix_seed` | 3,675 | 0.003 |
+  | `start_epoch` | 2,573 | 0.002 |
+
+  The heaviest verifier step leaves only 11 % headroom under the 1.4 M limit. A runtime cost increase, or a different SBPF version, could push it over, and then no proof could complete.
+- Defects found and fixed test-first: two workers racing `start_epoch` poisoned the loser's bootstrap journal (fixed in native-client); a final program's ProgramData pin was wrong (fixed in network-deployment); public-endpoint HTTP 429 ended the worker (fixed in rpc.ts). See the commits on the branch.
