@@ -47,6 +47,7 @@ from eth_abi import decode, encode
 from eth_utils import keccak, to_checksum_address
 from perp_services.chain_view import RpcError
 from perp_services.sending_chains import AGGREGATOR, allowed
+from perp_services.transaction_sender import NotSent
 
 LEAVES_RECORDED = as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))
 ROOT_RECORDED = as_hex(keccak(text='RootRecorded(uint256,bytes32,bytes32)'))
@@ -220,17 +221,16 @@ class Relayed(Run):
         return holding
 
     def balance(self):
-        return int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
+        return self.sender.balance()
 
     def gas_token_needed(self, number, commitment):
-        """What the sending address must hold for `send` to record the commitment itself; None when the mine
-        would refuse the recording anyway."""
-        data = as_hex(selector('recordCommitment(uint256,bytes32)')
-                      + encode(['uint256', 'bytes32'], [number, bytes.fromhex(commitment[2:])]))
+        """What the sending address must hold for `send` to record the commitment itself, as the sender that
+        would send it answers; None when the mine would refuse the recording anyway or the node does not say."""
+        data = selector('recordCommitment(uint256,bytes32)') + encode(['uint256', 'bytes32'],
+                                                                      [number, bytes.fromhex(commitment[2:])])
         try:
-            gas = int(self.rpcs[0]('eth_estimateGas', [{'to': self.mine, 'data': data}, 'latest']), 16)
-            return (2 * gas + 200_000) * 2 * int(self.rpcs[0]('eth_gasPrice', []), 16)
-        except (RpcError, OSError):
+            return self.sender.max_cost(to=self.mine, data=data)
+        except NotSent:
             return None
 
     def needs(self, number, commitment, needed, detail):

@@ -42,6 +42,10 @@ def chain_endpoint(chain_id):
     def rpc(method, params):
         if method == 'eth_chainId':
             return hex(chain_id)
+        if method == 'eth_estimateGas':
+            return hex(50_000)
+        if method == 'eth_gasPrice':
+            return hex(7)
         if method == 'eth_getBlockByNumber':
             return dict(number='0x10', timestamp='0x1000', hash='0x' + '10' * 32, parentHash='0x' + '0f' * 32)
         raise AssertionError(f'no read is expected here: {method}')
@@ -115,6 +119,29 @@ class RecipientSenderTests(Fixture):
                                     checked_runtime=runtime, allow_recipient_sender=True)
         self.assertIs(mining.checked_runtime, runtime)
         self.assertEqual(mining.account.address, self.address)
+
+
+class SendTransactionTests(Fixture):
+    """`send_transaction=` replaces the sender's hand-over and wait with the installed client's own replacement
+    policy; the limit and the first bid are still the sender's."""
+
+    def test_the_installed_client_is_given_the_senders_limit_and_first_bid_and_its_answer_is_the_outcome(self):
+        handed = []
+
+        def send_transaction(account, action, to, data, gas, gas_price, until):
+            handed.append((account.address, action, to, data[:10], gas, gas_price, until))
+            return '0x' + 'ab' * 32, None
+        run = mine_epoch.Run(self.args('0x' + '22' * 20), checked_runtime=CheckedRuntime(31337),
+                             send_transaction=send_transaction)
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            receipt = run.send('advance', 'advance()', until=1234)
+        self.assertIsNone(receipt)
+        self.assertEqual(handed, [(self.address, 'advance', MINE, '0x' + mine_epoch.selector('advance()').hex(),
+                                   2 * 50_000 + 200_000, 2 * 7, 1234)])
+        self.assertEqual(run.unconfirmed, '0x' + 'ab' * 32)
+        said = json.loads(printed.getvalue())
+        self.assertEqual((said['step'], said['code'], said['sent']), ('sent', 'sent_unconfirmed', 'sent_unknown'))
 
 
 class ComputeTests(Fixture):

@@ -70,6 +70,7 @@ from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison
 from perp_services.request_deadline import DeadlineHandler
 from perp_services.sending_chains import LISTEN, LOCAL, NotAdmitted, admit, allowed
+from perp_services.transaction_sender import NotSent, Sender
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 LISTEN_ON = '127.0.0.1'
@@ -177,13 +178,6 @@ class Batch:
         self.root = self.transaction = self.block_number = None
 
 
-class Sent:
-    """A transaction that was handed to the node, or may have been: its hash, and its receipt once there is one."""
-
-    def __init__(self, transaction, receipt=None):
-        self.transaction, self.receipt = transaction, receipt
-
-
 class Intake:
     """What is held for one epoch: the commitments in the order they were accepted, and the counts the bounds
     are tested against."""
@@ -237,7 +231,8 @@ class Aggregator:
             self.comparison = EndpointComparison(self.settings)
         except (ComparisonError, ChainViewError, OSError) as error:
             raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
-        self.rpc = http_rpc(self.settings.endpoints[0].url)
+        self.sender = Sender(self.account, self.settings, [http_rpc(endpoint.url) for endpoint in self.settings.endpoints],
+                             refusals=REFUSALS)
         version, self.max_leaves = self.read([('INTERFACE_VERSION()', [], [], ['uint256']),
                                               ('maxLeaves()', [], [], ['uint256'])])[0]
         if version[0] != INTERFACE_VERSION:
@@ -486,10 +481,10 @@ class Aggregator:
     def outcome(self, transaction):
         """What the chain shows of a transaction sent earlier: its receipt; 'pending' while the node shows the
         transaction and no receipt; None when it shows neither, so that nothing stands in the way of another."""
-        receipt = self.rpc('eth_getTransactionReceipt', [transaction])
+        receipt, _ = self.sender.receipt([transaction])
         if receipt is not None:
             return receipt
-        return 'pending' if self.rpc('eth_getTransactionByHash', [transaction]) is not None else None
+        return 'pending' if self.sender.held([transaction]) else None
 
     def settle(self, intake):
         """Read what became of every list that was sent and not yet seen on the chain."""
@@ -530,52 +525,28 @@ class Aggregator:
         say('posted', epoch=intake.number, root=root, commitments=len(batch.commitments),
             transaction=batch.transaction, block_number=batch.block_number)
 
-    def not_sent(self, action, error, said):
-        reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-        reason = reason if type(reason) is str else '0x'
-        code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'unavailable')
-        if self.once(action, said.get('epoch'), code):
-            say('not_sent', action=action, code=code, sent=NOTHING_SENT, detail=str(error)[:200], **said)
+    def not_sent(self, action, refusal, said):
+        if self.once(action, said.get('epoch'), refusal.code):
+            say('not_sent', action=action, code=refusal.code, sent=NOTHING_SENT, detail=str(refusal)[:200], **said)
 
     def send(self, action, data, **said):
-        """Send one transaction to the mine and wait for it. Returns None when nothing was sent: a call the chain
-        would refuse is not sent. Otherwise a `Sent` with the transaction's hash, and its receipt if the chain
-        showed one in time. From the moment the bytes are handed to the node the answer is never "nothing sent":
-        a hand-over that fails on the way, or a receipt that cannot be read, leaves the outcome unknown."""
-        sender, rpc = self.account.address, self.rpc
+        """Send one transaction to the mine and wait for it, through the sender (perp_services/
+        transaction_sender.py). Returns None when nothing was sent: a call the chain would refuse is not sent.
+        Otherwise a `Sent` with the transaction's hash, and its receipt if the chain showed one in time. From the
+        moment the bytes are handed to the node the answer is never "nothing sent": a hand-over that fails on
+        the way, or a receipt that cannot be read, leaves the outcome unknown."""
         try:
-            gas = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': as_hex(data)}, 'pending']), 16)
-            signed = self.account.sign_transaction(dict(
-                to=bytes.fromhex(self.mine[2:]), data=as_hex(data), value=0, chainId=self.settings.chain_id,
-                nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
-                gas=gas * 5 // 4 + 100_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
-        except (RpcError, OSError) as error:
-            self.not_sent(action, error, said)
+            sent = self.sender.send(self.mine, data, receipt_seconds=self.args.receipt_seconds,
+                                    pause=lambda: time.sleep(self.args.poll_seconds))
+        except NotSent as refusal:
+            self.not_sent(action, refusal, said)
             return None
-        transaction = as_hex(signed.hash)        # known here, whatever becomes of the node's answer
-        try:
-            rpc('eth_sendRawTransaction', [as_hex(signed.raw_transaction)])
-        except RpcError as error:
-            self.not_sent(action, error, said)   # the node answered, and refused the transaction
-            return None
-        except OSError as error:
-            say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
-                sent=SENT_UNKNOWN, detail=f'no answer to the hand-over: {error}'[:200], **said)
-            return Sent(transaction)
-        end = time.time() + self.args.receipt_seconds
-        while time.time() < end:
-            try:
-                receipt = rpc('eth_getTransactionReceipt', [transaction])
-            except (RpcError, OSError):
-                receipt = None
-            if receipt is not None:
-                say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
-                    code='executed' if receipt['status'] == '0x1' else 'refused_on_chain', sent=SENT_KNOWN, **said)
-                return Sent(transaction, receipt)
-            time.sleep(self.args.poll_seconds)
-        say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
-            sent=SENT_UNKNOWN, **said)
-        return Sent(transaction)
+        receipt = sent.receipt
+        say('sent', action=action, transaction=sent.transaction,
+            block_number=int(receipt['blockNumber'], 16) if receipt else None,
+            code=('executed' if receipt['status'] == '0x1' else 'refused_on_chain') if receipt else 'sent_unconfirmed',
+            sent=SENT_KNOWN if receipt else SENT_UNKNOWN, **said)
+        return sent
 
     # ------------------------------------------------------------------ serving
 
