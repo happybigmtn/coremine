@@ -14,7 +14,8 @@ Group=coremine
 WorkingDirectory=/home/coremine/coremine/solana
 Environment=HOME=/home/coremine
 Environment=TMPDIR=/home/coremine/tmp
-ExecStart=/usr/bin/node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json
 KillMode=mixed
 KillSignal=SIGTERM
 TimeoutStopSec=150
