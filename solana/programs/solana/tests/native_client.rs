@@ -215,184 +215,414 @@ fn native_bank_observations_refuse_invalid_and_unavailable_inputs() {
     assert!(native_bank_observation(&bank,"getFeeForMessage",&json!([STANDARD.encode(bytes)])).unwrap()["value"].is_null());
 }
 
+/// The Token program a scenario's currency mints through.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Token {
+    Classic,
+    Extensions,
+}
+impl Token {
+    fn program(self) -> anchor_lang::Address {
+        match self {
+            Token::Classic => anchor_spl::token::Token::id(),
+            Token::Extensions => anchor_spl::token_2022::Token2022::id(),
+        }
+    }
+}
+
+/// Who authorizes the reward's tip route (the client's mode argument).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Authority {
+    /// An untipped gift: the reward recipient receives the whole reward.
+    Gift,
+    /// A paid tip the recipient key signs in the admission transaction.
+    Key,
+    /// A paid tip authorized by the recipient key's detached Ed25519 signature.
+    Detached,
+    /// A program-derived recipient: pre-work receipt, then the PDA handoff.
+    Pda,
+}
+impl Authority {
+    fn mode(self) -> &'static str {
+        match self {
+            Authority::Gift => "direct",
+            Authority::Key => "paid",
+            Authority::Detached => "detached",
+            Authority::Pda => "pda",
+        }
+    }
+}
+
+/// How admission proves the commitment was recorded.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Evidence {
+    /// A direct commitment record.
+    Direct,
+    /// A recorded aggregate root with a staged full-depth path.
+    Root,
+    /// Published leaves whose root is recorded, with a staged path.
+    Leaves,
+}
+impl Evidence {
+    /// The client's aggregate argument; `None` for direct commitments.
+    fn aggregate(self) -> Option<&'static str> {
+        match self {
+            Evidence::Direct => None,
+            Evidence::Root => Some("root"),
+            Evidence::Leaves => Some("leaves"),
+        }
+    }
+}
+
+/// The client journey the scenario drives (the client's cleanup argument).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Journey {
+    /// Mine one epoch and close each account with its own transaction.
+    Independent,
+    /// Close the direct journey's accounts in one atomic transaction.
+    Atomic,
+    /// The atomic close is refused unsigned; fall back to independent closes.
+    Fallback,
+    /// The finite caller starts and seeds the first epoch.
+    EpochBootstrap,
+    /// Replace an epoch whose starting hash expired early.
+    EpochEarlyExpiry,
+    /// Replace an epoch whose commit deadline passed unseeded.
+    EpochDeadline,
+    /// Independent cleanup under a mining budget.
+    Budget,
+    /// Atomic cleanup under a mining budget.
+    BudgetAtomic,
+    /// Deployment admission from trusted inputs, with no mining.
+    Admission,
+    /// Deployment admission of the offline-prepared creation instruction.
+    PreparedAdmission,
+    /// Mining from a deployment with no epoch yet.
+    Cold,
+    /// Proof steps land after the latest epoch's boundary moved.
+    EpochBoundary,
+    /// The worker command over two epochs, killed and resumed.
+    Worker,
+}
+impl Journey {
+    fn cleanup(self) -> &'static str {
+        match self {
+            Journey::Independent => "independent",
+            Journey::Atomic => "atomic",
+            Journey::Fallback => "fallback",
+            Journey::EpochBootstrap => "epoch-bootstrap",
+            Journey::EpochEarlyExpiry => "epoch-early-expiry",
+            Journey::EpochDeadline => "epoch-deadline",
+            Journey::Budget => "budget",
+            Journey::BudgetAtomic => "budget-atomic",
+            Journey::Admission => "admission",
+            Journey::PreparedAdmission => "prepared-admission",
+            Journey::Cold => "cold",
+            Journey::EpochBoundary => "epoch-boundary",
+            Journey::Worker => "worker",
+        }
+    }
+    fn admission(self) -> bool {
+        matches!(self, Journey::Admission | Journey::PreparedAdmission)
+    }
+    fn replacement(self) -> bool {
+        matches!(self, Journey::EpochEarlyExpiry | Journey::EpochDeadline)
+    }
+    /// Journeys that only start and seed epochs through the finite caller.
+    fn bootstrap(self) -> bool {
+        self == Journey::EpochBootstrap || self.replacement()
+    }
+    /// Journeys whose bank starts with the pinned default installation.
+    fn installed(self) -> bool {
+        self.admission() || self == Journey::Worker
+    }
+    /// Journeys that start their own epochs.
+    fn epochs(self) -> bool {
+        self.bootstrap() || self == Journey::Cold || self == Journey::Worker
+    }
+}
+
+/// One Kit client scenario against an owned bank: named values, not positional flags.
+#[derive(Clone, Copy, Debug)]
+struct Scenario {
+    token: Token,
+    authority: Authority,
+    evidence: Evidence,
+    journey: Journey,
+    profile: &'static str,
+}
+impl Scenario {
+    /// An untipped direct-commitment epoch with independent cleanup.
+    fn new(token: Token) -> Self {
+        Scenario {
+            token,
+            authority: Authority::Gift,
+            evidence: Evidence::Direct,
+            journey: Journey::Independent,
+            profile: "example-local-profile",
+        }
+    }
+    fn authority(self, authority: Authority) -> Self {
+        Scenario { authority, ..self }
+    }
+    fn evidence(self, evidence: Evidence) -> Self {
+        Scenario { evidence, ..self }
+    }
+    fn journey(self, journey: Journey) -> Self {
+        Scenario { journey, ..self }
+    }
+    fn profile(self, profile: &'static str) -> Self {
+        Scenario { profile, ..self }
+    }
+    fn paid(&self) -> bool {
+        self.authority != Authority::Gift
+    }
+    fn run(self) {
+        run_native_client_scenario(self);
+    }
+    /// The client phases, each run as its own process against the same bank.
+    fn phases(&self) -> &'static [&'static str] {
+        match self.journey {
+            Journey::Worker => &["worker-setup", "worker-run"],
+            Journey::Admission | Journey::PreparedAdmission => &["admission-setup","admission-controls"],
+            Journey::Cold => &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
+                "upload", "uncertain-submit", "selection-controls", "verify-resume", "collect-only", "cleanup-controls",
+                "uncertain-cleanup", "collect", "closed-restart"],
+            Journey::EpochDeadline => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
+                "uncertain-epoch-first-seed", "epoch-first-seeded", "uncertain-epoch-replace", "epoch-after-replace",
+                "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
+            Journey::EpochEarlyExpiry => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
+                "uncertain-epoch-replace", "epoch-after-replace", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
+            Journey::EpochBootstrap => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
+                "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
+            Journey::EpochBoundary => &["setup-commit", "upload", "boundary-retry", "uncertain-submit", "verify-resume", "collect",
+                "closed-restart", "expired-new-worker"],
+            Journey::Atomic | Journey::Fallback | Journey::BudgetAtomic => &["setup-commit", "upload", "uncertain-submit",
+                "verify-resume", "collect-only", "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart",
+                "expired-new-worker"],
+            Journey::Independent | Journey::Budget => match (self.evidence, self.authority) {
+                (Evidence::Root | Evidence::Leaves, _) => &["setup-commit","upload","uncertain-submit","verify-resume",
+                    "uncertain-membership","membership-resume","uncertain-admit","admit-resume","uncertain-collect","collect",
+                    "closed-restart","expired-new-worker"],
+                (Evidence::Direct, Authority::Pda) => &["setup-commit", "upload", "uncertain-submit", "verify-resume",
+                    "uncertain-admit", "admit-resume", "retire-prework", "uncertain-collect", "observed-route", "collect",
+                    "closed-restart", "expired-new-worker"],
+                (Evidence::Direct, Authority::Key | Authority::Detached) => &["setup-commit", "upload", "uncertain-submit",
+                    "verify-resume", "uncertain-admit", "admit-resume", "uncertain-collect", "observed-route", "collect",
+                    "closed-restart", "expired-new-worker"],
+                (Evidence::Direct, Authority::Gift) => &["setup-commit", "upload", "uncertain-submit", "verify-resume",
+                    "collect", "closed-restart", "expired-new-worker"],
+            },
+        }
+    }
+    /// Uncertain submissions that committed before their response was lost.
+    fn lost_responses(&self) -> u64 {
+        match self.journey {
+            Journey::EpochDeadline => 4,
+            Journey::EpochEarlyExpiry => 3,
+            Journey::EpochBootstrap => 2,
+            Journey::Cold => 4,
+            Journey::EpochBoundary => 1,
+            Journey::Atomic | Journey::Fallback | Journey::BudgetAtomic => 2,
+            Journey::Admission | Journey::PreparedAdmission | Journey::Worker => 0,
+            Journey::Independent | Journey::Budget => {
+                if self.evidence != Evidence::Direct { 4 } else if self.paid() { 3 } else { 1 }
+            }
+        }
+    }
+    /// Transactions a mining journey commits: shared setup and the full proof,
+    /// plus staged membership, minus atomic cleanup's saving, plus a competitor's start.
+    fn mining_transactions(&self) -> u64 {
+        let base = match self.authority {
+            Authority::Pda => 107,
+            Authority::Key | Authority::Detached => 105,
+            Authority::Gift => 104,
+        };
+        let membership = match self.evidence {
+            Evidence::Direct => 0,
+            Evidence::Root => 5,
+            Evidence::Leaves => 3,
+        };
+        let cleanup_saving = match self.journey {
+            Journey::Atomic | Journey::BudgetAtomic | Journey::Cold => 2,
+            _ => 0,
+        };
+        let competitor = u64::from(self.journey == Journey::EpochBoundary);
+        base + membership - cleanup_saving + competitor
+    }
+    /// Transactions a bootstrap journey commits: currency setup and its starts and seeds.
+    fn bootstrap_transactions(&self) -> u64 {
+        match self.journey {
+            Journey::EpochDeadline => 5,
+            Journey::EpochEarlyExpiry => 4,
+            _ => 3,
+        }
+    }
+}
+
 #[test]
 fn real_kit_client_restarts_after_upload_and_uncertain_committed_submission() {
-    run_native_client(anchor_spl::token::Token::id(), false, false);
+    Scenario::new(Token::Classic).run();
 }
 #[test]
 fn real_kit_client_collects_token_extensions_rewards_after_restart() {
-    run_native_client(anchor_spl::token_2022::Token2022::id(), false, false);
+    Scenario::new(Token::Extensions).run();
 }
 #[test]
 fn finite_paid_tip_classic_resumes_actual_admission_and_atomic_collection() {
-    run_native_client(anchor_spl::token::Token::id(), true, false);
+    Scenario::new(Token::Classic).authority(Authority::Key).run();
 }
 #[test]
 fn finite_paid_tip_extensions_resumes_actual_admission_and_atomic_collection() {
-    run_native_client(anchor_spl::token_2022::Token2022::id(), true, false);
+    Scenario::new(Token::Extensions).authority(Authority::Key).run();
 }
 #[test]
 fn finite_paid_tip_classic_detached_real_signature_recovery() {
-    run_native_client(anchor_spl::token::Token::id(), true, true);
+    Scenario::new(Token::Classic).authority(Authority::Detached).run();
 }
 #[test]
 fn finite_paid_tip_extensions_detached_real_signature_recovery() {
-    run_native_client(anchor_spl::token_2022::Token2022::id(), true, true);
+    Scenario::new(Token::Extensions).authority(Authority::Detached).run();
 }
 #[test]
 fn finite_pda_worker_classic_prework_and_paid_recovery() {
-    run_native_client_mode(anchor_spl::token::Token::id(), true, false, true);
+    Scenario::new(Token::Classic).authority(Authority::Pda).run();
 }
 #[test]
 fn finite_pda_worker_extensions_prework_and_paid_recovery() {
-    run_native_client_mode(anchor_spl::token_2022::Token2022::id(), true, false, true);
-}
-fn run_native_client(token_program: anchor_lang::Address, paid: bool, detached: bool) {
-    run_native_client_mode(token_program, paid, detached, false);
-}
-fn run_native_client_mode(
-    token_program: anchor_lang::Address,
-    paid: bool,
-    detached: bool,
-    pda: bool,
-) {
-    run_native_client_aggregate(token_program,paid,detached,pda,None);
+    Scenario::new(Token::Extensions).authority(Authority::Pda).run();
 }
 #[test]
 fn aggregate_root_classic_full_depth_recovery() {
-    run_native_client_aggregate(anchor_spl::token::Token::id(),false,false,false,Some("root"));
+    Scenario::new(Token::Classic).evidence(Evidence::Root).run();
 }
 #[test]
 fn aggregate_root_extensions_full_depth_recovery() {
-    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),false,false,false,Some("root"));
+    Scenario::new(Token::Extensions).evidence(Evidence::Root).run();
 }
 #[test]
 fn aggregate_leaves_classic_paid_self_recovery() {
-    run_native_client_aggregate(anchor_spl::token::Token::id(),true,false,false,Some("leaves"));
+    Scenario::new(Token::Classic).evidence(Evidence::Leaves).authority(Authority::Key).run();
 }
 #[test]
 fn aggregate_leaves_extensions_paid_self_recovery() {
-    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,false,false,Some("leaves"));
+    Scenario::new(Token::Extensions).evidence(Evidence::Leaves).authority(Authority::Key).run();
 }
 #[test]
 fn aggregate_root_classic_paid_detached_recovery() {
-    run_native_client_aggregate(anchor_spl::token::Token::id(),true,true,false,Some("root"));
+    Scenario::new(Token::Classic).evidence(Evidence::Root).authority(Authority::Detached).run();
 }
 #[test]
 fn aggregate_root_extensions_paid_detached_recovery() {
-    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,true,false,Some("root"));
+    Scenario::new(Token::Extensions).evidence(Evidence::Root).authority(Authority::Detached).run();
 }
 #[test]
 fn aggregate_leaves_classic_paid_pda_recovery() {
-    run_native_client_aggregate(anchor_spl::token::Token::id(),true,false,true,Some("leaves"));
+    Scenario::new(Token::Classic).evidence(Evidence::Leaves).authority(Authority::Pda).run();
 }
 #[test]
 fn aggregate_leaves_extensions_paid_pda_recovery() {
-    run_native_client_aggregate(anchor_spl::token_2022::Token2022::id(),true,false,true,Some("leaves"));
+    Scenario::new(Token::Extensions).evidence(Evidence::Leaves).authority(Authority::Pda).run();
 }
-fn run_native_client_aggregate(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,aggregate:Option<&str>) {
-    run_native_client_cleanup(token_program, paid, detached, pda, aggregate, "independent");
-}
-// SOURCE-ONLY candidate: these four new equivalent-workload controls are UNRUN.
 #[test]
 fn direct_cleanup_classic_atomic_lost_reply_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "atomic");
+    Scenario::new(Token::Classic).journey(Journey::Atomic).run();
 }
 #[test]
 fn direct_cleanup_extensions_atomic_lost_reply_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "atomic");
+    Scenario::new(Token::Extensions).journey(Journey::Atomic).run();
 }
 #[test]
 fn direct_cleanup_classic_unsigned_refusal_keeps_independent_route() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "fallback");
+    Scenario::new(Token::Classic).journey(Journey::Fallback).run();
 }
 #[test]
 fn direct_cleanup_extensions_unsigned_refusal_keeps_independent_route() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "fallback");
+    Scenario::new(Token::Extensions).journey(Journey::Fallback).run();
 }
-// SOURCE ONLY: finite caller controls, independent of all mining journeys.
+// Finite caller controls, independent of all mining journeys.
 #[test]
 fn finite_epoch_bootstrap_classic_caller_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-bootstrap");
+    Scenario::new(Token::Classic).journey(Journey::EpochBootstrap).run();
 }
 #[test]
 fn finite_epoch_bootstrap_extensions_caller_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-bootstrap");
+    Scenario::new(Token::Extensions).journey(Journey::EpochBootstrap).run();
 }
-// SOURCE ONLY: replacement acceptance; the previous eight-phase results remain historical.
+// Replacement acceptance; the previous eight-phase results remain historical.
 #[test]
 fn finite_epoch_replacement_early_classic() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-early-expiry");
+    Scenario::new(Token::Classic).journey(Journey::EpochEarlyExpiry).run();
 }
 #[test]
 fn finite_epoch_replacement_early_extensions() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-early-expiry");
+    Scenario::new(Token::Extensions).journey(Journey::EpochEarlyExpiry).run();
 }
 #[test]
 fn finite_epoch_replacement_deadline_classic() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-deadline");
+    Scenario::new(Token::Classic).journey(Journey::EpochDeadline).run();
 }
 #[test]
 fn finite_epoch_replacement_deadline_extensions() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "epoch-deadline");
+    Scenario::new(Token::Extensions).journey(Journey::EpochDeadline).run();
 }
-// SOURCE ONLY / UNRUN: optional mining budget on full existing work/recovery.
+// Optional mining budget on full existing work/recovery.
 #[test]
 fn budgeted_native_direct_classic_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "budget");
+    Scenario::new(Token::Classic).journey(Journey::Budget).run();
 }
 #[test]
 fn budgeted_native_direct_extensions_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "budget");
+    Scenario::new(Token::Extensions).journey(Journey::Budget).run();
 }
 #[test]
 fn budgeted_native_atomic_classic_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "budget-atomic");
+    Scenario::new(Token::Classic).journey(Journey::BudgetAtomic).run();
 }
 #[test]
 fn budgeted_native_atomic_extensions_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "budget-atomic");
+    Scenario::new(Token::Extensions).journey(Journey::BudgetAtomic).run();
 }
 #[test]
 fn budgeted_native_root_paid_classic_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), true, true, false, Some("root"), "budget");
+    Scenario::new(Token::Classic).evidence(Evidence::Root).authority(Authority::Detached).journey(Journey::Budget).run();
 }
 #[test]
 fn budgeted_native_root_paid_extensions_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), true, true, false, Some("root"), "budget");
+    Scenario::new(Token::Extensions).evidence(Evidence::Root).authority(Authority::Detached).journey(Journey::Budget).run();
 }
-// SOURCE ONLY / UNRUN: one bank from no epoch through finite caller and full mining recovery.
+// One bank from no epoch through finite caller and full mining recovery.
 #[test]
 fn finite_deployment_admission_classic_inputs() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(),false,false,false,None,"admission");
+    Scenario::new(Token::Classic).journey(Journey::Admission).run();
 }
 #[test]
 fn finite_deployment_admission_extensions_inputs() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(),false,false,false,None,"admission");
+    Scenario::new(Token::Extensions).journey(Journey::Admission).run();
 }
 // The offline-prepared unsigned v3 instruction, signed only by the founder here,
 // creates a currency that the unchanged deployment admission check accepts.
 #[test]
 fn prepared_deployment_admission_classic_inputs() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(),false,false,false,None,"prepared-admission");
+    Scenario::new(Token::Classic).journey(Journey::PreparedAdmission).run();
 }
 #[test]
 fn prepared_deployment_admission_extensions_inputs() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(),false,false,false,None,"prepared-admission");
+    Scenario::new(Token::Extensions).journey(Journey::PreparedAdmission).run();
 }
 #[test]
 fn finite_cold_mining_classic_recovery() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "cold");
+    Scenario::new(Token::Classic).journey(Journey::Cold).run();
 }
 #[test]
 fn finite_cold_mining_extensions_recovery() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "cold");
+    Scenario::new(Token::Extensions).journey(Journey::Cold).run();
 }
 // Signed proof bytes land in a finalized block only after the latest epoch's
 // boundary moved. Their atomic check/advance prefix failure must not end the journey.
 #[test]
 fn epoch_boundary_prefix_failure_retries_classic() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "epoch-boundary");
+    Scenario::new(Token::Classic).journey(Journey::EpochBoundary).run();
 }
 // One worker command takes a fresh state root from cold start through two collected epochs
 // over real-time HTTP JSON-RPC bridged to this owned bank, resuming after a SIGKILL in the
@@ -401,40 +631,35 @@ fn epoch_boundary_prefix_failure_retries_classic() {
 // status totals match chain state.
 #[test]
 fn native_worker_classic_two_epochs_with_kill_and_resume() {
-    run_native_client_cleanup(anchor_spl::token::Token::id(), false, false, false, None, "worker");
+    Scenario::new(Token::Classic).journey(Journey::Worker).run();
 }
 #[test]
 fn native_worker_extensions_two_epochs_with_kill_and_resume() {
-    run_native_client_cleanup(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker");
+    Scenario::new(Token::Extensions).journey(Journey::Worker).run();
 }
 // The worker run over each named configuration profile (configs/<name>.json), so both named
 // configurations create a currency and mine, kill, resume and collect on the program.
 #[test]
 fn native_worker_named_prrp_profile_two_epochs_with_kill_and_resume() {
-    run_native_client_profile(anchor_spl::token::Token::id(), false, false, false, None, "worker", "prrp-local");
+    Scenario::new(Token::Classic).journey(Journey::Worker).profile("prrp-local").run();
 }
 #[test]
 fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume() {
-    run_native_client_profile(anchor_spl::token_2022::Token2022::id(), false, false, false, None, "worker", "copper-local");
+    Scenario::new(Token::Extensions).journey(Journey::Worker).profile("copper-local").run();
 }
-fn run_native_client_cleanup(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
-    aggregate:Option<&str>, cleanup:&str) {
-    run_native_client_profile(token_program, paid, detached, pda, aggregate, cleanup, "example-local-profile");
-}
-fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detached:bool,pda:bool,
-    aggregate:Option<&str>, cleanup:&str, profile:&str) {
+fn run_native_client_scenario(scenario: Scenario) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
         .unwrap();
-    let cold = cleanup == "cold";
-    let admission = cleanup == "admission" || cleanup == "prepared-admission";
-    let replacement = cleanup == "epoch-early-expiry" || cleanup == "epoch-deadline";
-    let bootstrap = cleanup == "epoch-bootstrap" || replacement;
+    let token_program = scenario.token.program();
+    let journey = scenario.journey;
+    let admission = journey.admission();
+    let bootstrap = journey.bootstrap();
     // The worker command starts from a cold, admitted deployment and drives its own epoch.
-    let worker = cleanup == "worker";
-    let installed = admission || worker;
-    let epochs = bootstrap || cold || worker;
+    let worker = journey == Journey::Worker;
+    let installed = journey.installed();
+    let epochs = journey.epochs();
     let script = if worker { "tests/native_worker_svm.ts" } else { "tests/native_client_svm.ts" };
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
     if !bootstrap && !admission { MINER_BUILD.call_once(|| {
@@ -465,7 +690,7 @@ fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detach
         include_bytes!("../../../target/deploy/solana.so"),
     )
     .unwrap();
-    if pda {
+    if scenario.authority == Authority::Pda {
         svm.add_program(
             anchor_lang::Address::new_from_array([37; 32]),
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -511,90 +736,16 @@ fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detach
     let mut finalized_before_collection = false;
     let mut finalized_filter: Option<anchor_lang::Address> = None;
     let mut epoch_start_hash = None;
-    let phases: &[&str] = if worker {
-        &["worker-setup", "worker-run"]
-    } else if admission {
-        &["admission-setup","admission-controls"]
-    } else if cold {
-        &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
-          "upload", "uncertain-submit", "selection-controls", "verify-resume", "collect-only", "cleanup-controls",
-          "uncertain-cleanup", "collect", "closed-restart"]
-    } else if cleanup == "epoch-deadline" {
-        &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
-          "uncertain-epoch-first-seed", "epoch-first-seeded", "uncertain-epoch-replace", "epoch-after-replace",
-          "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
-    } else if replacement {
-        &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
-          "uncertain-epoch-replace", "epoch-after-replace", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
-    } else if bootstrap {
-        &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
-          "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"]
-    } else if cleanup == "epoch-boundary" {
-        &["setup-commit", "upload", "boundary-retry", "uncertain-submit", "verify-resume", "collect",
-          "closed-restart", "expired-new-worker"]
-    } else if cleanup != "independent" && cleanup != "budget" {
-        &["setup-commit", "upload", "uncertain-submit", "verify-resume", "collect-only",
-          "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart", "expired-new-worker"]
-    } else if aggregate.is_some() {
-        &["setup-commit","upload","uncertain-submit","verify-resume","uncertain-membership","membership-resume",
-          "uncertain-admit","admit-resume","uncertain-collect","collect","closed-restart","expired-new-worker"]
-    } else if pda {
-        &[
-            "setup-commit",
-            "upload",
-            "uncertain-submit",
-            "verify-resume",
-            "uncertain-admit",
-            "admit-resume",
-            "retire-prework",
-            "uncertain-collect",
-            "observed-route",
-            "collect",
-            "closed-restart",
-            "expired-new-worker",
-        ]
-    } else if paid {
-        &[
-            "setup-commit",
-            "upload",
-            "uncertain-submit",
-            "verify-resume",
-            "uncertain-admit",
-            "admit-resume",
-            "uncertain-collect",
-            "observed-route",
-            "collect",
-            "closed-restart",
-            "expired-new-worker",
-        ]
-    } else {
-        &[
-            "setup-commit",
-            "upload",
-            "uncertain-submit",
-            "verify-resume",
-            "collect",
-            "closed-restart",
-            "expired-new-worker",
-        ]
-    };
+    let phases = scenario.phases();
     for &phase in phases {
         let mut child = Command::new("node")
-            .env("COREMINE_SOLANA_PROFILE", profile)
+            .env("COREMINE_SOLANA_PROFILE", scenario.profile)
             .args(["--import", "tsx", script, phase])
             .arg(&directory)
             .arg(token_program.to_string())
-            .arg(if pda {
-                "pda"
-            } else if detached {
-                "detached"
-            } else if paid {
-                "paid"
-            } else {
-                "direct"
-            })
-            .arg(aggregate.unwrap_or("direct"))
-            .arg(cleanup)
+            .arg(scenario.authority.mode())
+            .arg(scenario.evidence.aggregate().unwrap_or("direct"))
+            .arg(journey.cleanup())
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -957,7 +1108,7 @@ fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detach
                                         &currency.genesis,solana::ID.as_ref(),currency_address.as_ref(),&number,
                                         &epoch.previous_seed,&epoch.previous_digest,&hash]).to_bytes();
                                     assert_eq!(epoch.seed,expected,"actual handler seed binds exact starting-bank hash and native domain");
-                                    assert_eq!(currency.seeded_count,if cleanup == "epoch-deadline" || worker {epoch.number} else {1});
+                                    assert_eq!(currency.seeded_count,if journey == Journey::EpochDeadline || worker {epoch.number} else {1});
                                     assert_eq!(epoch.currency,currency_address);
                                     println!("{}",json!({"epoch_bootstrap_seed":{"token_program":token_program.to_string(),
                                         "epoch":epoch_address.to_string(),"actual_seed":epoch.seed,"starting_bank_hash":hash,
@@ -966,8 +1117,8 @@ fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detach
                                 statuses.insert(signature.clone(),json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
                                 println!(
                                     "{}",
-                                    json!({"kit_transaction":{"index":committed,"paid_client":paid,"detached":detached,"token_program":token_program.to_string(),
-                                        "stage":stage,"pda_worker":pda,"aggregate_mode":aggregate,"cleanup_mode":cleanup,"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
+                                    json!({"kit_transaction":{"index":committed,"paid_client":scenario.paid(),"detached":scenario.authority == Authority::Detached,"token_program":token_program.to_string(),
+                                        "stage":stage,"pda_worker":scenario.authority == Authority::Pda,"aggregate_mode":scenario.evidence.aggregate(),"cleanup_mode":journey.cleanup(),"payer":payer.pubkey().to_string(),"payer_before":before_payer,"payer_after":after_payer,
                                         "other_lamports_delta":other_delta,"account_lamport_deltas":account_deltas,"compute_units":meta.compute_units_consumed,"fee_lamports":meta.fee,"packet_bytes":bytes.len(),"loaded_account_bytes":meta.loaded_accounts_data_size,"writable_accounts":writes,"instruction_count":instruction_count}})
                                 );
                                 if lose_next {
@@ -1037,21 +1188,17 @@ fn run_native_client_profile(token_program:anchor_lang::Address,paid:bool,detach
         return;
     }
     if bootstrap {
-        assert_eq!(lost, if cleanup == "epoch-deadline" {4} else if replacement {3} else {2}, "actual finite caller operations committed before killed lost responses");
-        assert_eq!(committed, if cleanup == "epoch-deadline" {5} else if replacement {4} else {3}, "only currency setup and finite API start/seed operations commit");
+        assert_eq!(lost, scenario.lost_responses(), "actual finite caller operations committed before killed lost responses");
+        assert_eq!(committed, scenario.bootstrap_transactions(), "only currency setup and finite API start/seed operations commit");
         std::fs::remove_dir_all(&directory).unwrap();
         return;
     }
     assert_eq!(
         lost,
-        if cold {4} else if cleanup == "epoch-boundary" {1} else if cleanup != "independent" && cleanup != "budget" {2} else if aggregate.is_some(){4}else if paid { 3 } else { 1 },
+        scenario.lost_responses(),
         "each uncertain submission actually committed before response loss"
     );
-    let extra=aggregate.map(|kind|2+if kind=="root"{3}else{1}).unwrap_or(0);
-    let cleanup_saving = if cleanup == "atomic" || cleanup == "budget-atomic" || cold {2} else {0};
     assert!(held.is_none(), "every in-flight wire was delivered");
-    // The boundary journey adds exactly one competing caller's epoch start.
-    let competitor = if cleanup == "epoch-boundary" {1} else {0};
-    assert_eq!(committed,(if pda {107} else if paid {105} else {104})+extra-cleanup_saving+competitor,"shared setup and the original full proof remain included; cleanup changes only its send count");
+    assert_eq!(committed,scenario.mining_transactions(),"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }
