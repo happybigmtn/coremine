@@ -1,0 +1,93 @@
+{
+  "format": "coremine-solana-unsigned-deployment-v1",
+  "label": "Localnet production rehearsal (RSA-2048 challenge modulus; founder and genesis are filled in by network-deploy.sh)",
+  "mode": "independent-native",
+  "program": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+  "tokenGateProgram": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+  "founder": "5JUjPwxcVh3RhKwn82kU78GJCQMypPa4LwZG9E2yPbkp",
+  "mint": "2dYFAeGfVk28LfgSqodAhcNaY2L5UsVdgCPoS8gWyhjS",
+  "currency": "H29htN6QDbakrmmcqQxhP6pqYBG2aWp7XpzLbChSSjkF",
+  "supply": "41dzZ9g4GFpEJFQWBd3NFMmcFk9SBbFfMrtAtNquqr9x",
+  "airdrop": "9js6mupqBroiAUcPRSsqxuH5z5V8ux5xUzPnREZJ4vxa",
+  "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "airdropRoot": "0x5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+  "units": {
+    "decimals": 6,
+    "minedLifetime": "6999999954500",
+    "airdropCeiling": "0",
+    "combinedCeiling": "6999999954500"
+  },
+  "windows": {
+    "workSeconds": "240",
+    "proofSeconds": "600",
+    "declaredWorkBudgetSeconds": "80",
+    "declaredProofBudgetSeconds": "490",
+    "proofInclusions": 96,
+    "interveningFinalizedDependencies": 95,
+    "declaredFinalizedStepSeconds": "4",
+    "latestDeploymentTimestamp": "2000000000",
+    "finalityPolicy": "finalized-with-durable-same-bank-read-fences",
+    "liveQualification": "UNQUALIFIED",
+    "collectionExpiry": null
+  },
+  "admission": {
+    "version": 1,
+    "genesis": "HQoL7Sd8TFpMRty8hPfpxxLsUwxMWJKwwxMogHSHX1En",
+    "currency": "H29htN6QDbakrmmcqQxhP6pqYBG2aWp7XpzLbChSSjkF",
+    "mint": "2dYFAeGfVk28LfgSqodAhcNaY2L5UsVdgCPoS8gWyhjS",
+    "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "immutableCurrencySha256": "0xe88b92cd73e94be537fc485e4b33048cfe308b3b104e191c6b7096d3a714d481"
+  },
+  "instruction": {
+    "programAddress": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+    "accounts": [
+      {
+        "address": "5JUjPwxcVh3RhKwn82kU78GJCQMypPa4LwZG9E2yPbkp",
+        "role": 3
+      },
+      {
+        "address": "H29htN6QDbakrmmcqQxhP6pqYBG2aWp7XpzLbChSSjkF",
+        "role": 1
+      },
+      {
+        "address": "2dYFAeGfVk28LfgSqodAhcNaY2L5UsVdgCPoS8gWyhjS",
+        "role": 1
+      },
+      {
+        "address": "41dzZ9g4GFpEJFQWBd3NFMmcFk9SBbFfMrtAtNquqr9x",
+        "role": 1
+      },
+      {
+        "address": "9js6mupqBroiAUcPRSsqxuH5z5V8ux5xUzPnREZJ4vxa",
+        "role": 1
+      },
+      {
+        "address": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+        "role": 0
+      },
+      {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "role": 0
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "role": 0
+      },
+      {
+        "address": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+        "role": 0
+      }
+    ],
+    "dataBase64": "lNzTesWg1ORjb3JlbWluZS1sb2NhbG5ldC1yZWhlYXJzYWwtMDAwMvPTu/9MSjdO43raTCBmRgqmYaw/nEuNz6QDHNSMTUDvQ29yZW1pbmUgTG9jYWxuZXQgUmVoZWFyc2FsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAENNTE9DAAAAAAAAAAAAAADHlwzu3MOwdUSQIBp6phPNc5EQgceQ9fGocm9GNVC7W3/w244eoRiexy+T0WUAEb1yGu6swqzeMqBBB/BkjCgTox9bC3dl/4tEtLb/yTOEtkbrCcfPXoWS1A6jPIADnzW08UoEtR97/Xgb5NFnMWS6jrmRwsTXMLu+NfWSve9SSvfo2u/SbGb8AsR5r4nWTTc/RCcJQ53mbOuVXz6jfVFZ9hNYCfhTNLXLGBOt3IDNBWCfEKxqla1lhyyQlSW9rTK8cpWSZCkg8kxh3Fs8O3kj5WsWpNnTc9hyHySj/A8bMTH1VhUXKGa8zDD5UFTIJOczpetoF/e8FjmdSMY2HMflBgDKmjsAAAAArA0AAAAAAAAALTEBAAAAAPAAAAAAAAAAWAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlo="
+  },
+  "remainingAdmission": [
+    "actual chain genesis and deployment Clock",
+    "production modulus ceremony and work-length qualification",
+    "owned program/mint identities and exact ELF/loader admission",
+    "program immutability/code-version admission",
+    "live work/proof scheduling and finality qualification",
+    "required independent reviews and separate public-operation authority"
+  ],
+  "sha256": "9dab7df97fce65dedbfe1380eb9c556f4cc6427710eb586950493d4493966ac5"
+}
