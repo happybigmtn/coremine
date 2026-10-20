@@ -29,39 +29,29 @@ import {
   getSetComputeUnitPriceInstruction,
 } from "@solana-program/compute-budget";
 import type { CheckpointFile, JourneyCheckpoint, PendingTransaction, TransactionJournal } from "./checkpoint.js";
+import { landedRefusalV1, nativeRefusalV1, refusalReactionV1, type NativeRefusalReactionV1,
+  type NativeRefusalV1 } from "./refusals.js";
 
 export type NativeRpc = ReturnType<typeof createSolanaRpc>;
 /** `expired`: the journaled signature can no longer complete; reread state next. */
 export type SubmissionResult = "finalized" | "pending" | "expired";
-/** Identifies a finalized failure that changed no state the caller cannot reread. */
-export type RetryableFailure = (pending: PendingTransaction, rpcError: unknown) => boolean;
-/** The failing top-level instruction and its custom program error, from either
- * plain JSON numbers or Kit's bigint RPC decoding. */
-export function customInstructionFailure(rpcError: unknown): { index: number; code: number } | undefined {
-  if (!rpcError || typeof rpcError !== "object" || !("InstructionError" in rpcError)) return undefined;
-  const failure = rpcError.InstructionError;
-  if (!Array.isArray(failure) || failure[1] === null || typeof failure[1] !== "object" || !("Custom" in failure[1]))
-    return undefined;
-  const [index, code] = [failure[0], failure[1].Custom];
-  if ((typeof index !== "number" && typeof index !== "bigint") || (typeof code !== "number" && typeof code !== "bigint"))
-    return undefined;
-  const result = { index: Number(index), code: Number(code) };
-  return Number.isSafeInteger(result.index) && Number.isSafeInteger(result.code) ? result : undefined;
-}
+/** A simulation's refusal: nothing was signed. `refusal` names the failing instruction and
+ * its error from the instruction list the transaction compiled; `reaction` is what the caller
+ * does about it. */
 export class SimulationRefused extends Error {
+  readonly refusal?: NativeRefusalV1;
   constructor(
     action: string,
     readonly rpcError: unknown,
     logs: unknown,
+    refusal?: NativeRefusalV1,
   ) {
     super(
-      `Simulation refused ${action}: ${JSON.stringify({ err: rpcError, logs }, (_, value: unknown) => (typeof value === "bigint" ? value.toString() : value))}`,
+      `Simulation refused ${action}: ${JSON.stringify({ err: rpcError, ...(refusal ? { refusal } : {}), logs }, (_, value: unknown) => (typeof value === "bigint" ? value.toString() : value))}`,
     );
+    if (refusal) this.refusal = refusal;
   }
-  instructionCustomError(index: number, code: number): boolean {
-    const failure = customInstructionFailure(this.rpcError);
-    return failure?.index === index && failure.code === code;
-  }
+  get reaction(): NativeRefusalReactionV1 { return refusalReactionV1(this.refusal, "simulated"); }
 }
 
 /** Budgeted calls cannot approve a wallet that may rewrite the message before signing. */
@@ -95,7 +85,6 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     readonly state: State,
     readonly maximumPriorityMicroLamports: bigint,
     private readonly budget?: NativeSubmissionBudget,
-    private readonly retryableFailure?: RetryableFailure,
     /** Runs before a new transaction is signed and before a journaled one is sent again (the
      * caller's deployment admission); a refusal there signs and sends nothing. */
     private readonly beforeSend?: () => Promise<void>,
@@ -162,9 +151,9 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       .send();
     const observed = statuses.value[0];
     if (observed?.confirmationStatus === "finalized" && observed.err
-      && this.retryableFailure?.(pending, observed.err)) {
-      // A failed transaction is atomic: it debited only its fee, and its
-      // signature cannot land again. Reread state at its slot before replacing it.
+      && refusalReactionV1(landedRefusalV1(pending.wireBase64, observed.err), "landed") === "reread") {
+      // A lost race or a stale epoch prefix: the transaction is atomic, it debited only its fee,
+      // and its signature cannot land again. Reread state at its slot before replacing it.
       this.retainReadFence(observed.slot);
       this.landedFailed(pending);
       delete this.state.pending;
@@ -305,6 +294,8 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
         action,
         simulation.value.err,
         simulation.value.logs,
+        // Named against the probe's own instructions: the compute budget comes first.
+        nativeRefusalV1([...probeMessage.instructions], simulation.value.err),
       );
     const measured = Number(simulation.value.unitsConsumed);
     const limit = Math.ceil(measured * 1.1);

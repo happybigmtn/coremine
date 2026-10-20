@@ -24,6 +24,7 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { PROGRAM } from "../client/native-client.js";
 import { createWorkerRpc } from "../client/rpc.js";
+import { miningInstructionNameV1 } from "../client/refusals.js";
 
 const COMPUTE_BUDGET = address("ComputeBudget111111111111111111111111111111");
 const MAXIMUM_COMPUTE_UNITS = 1_400_000n;
@@ -40,9 +41,7 @@ function label(programs: Array<Address>, instructions: Array<{ programIdIndex: n
     const program = programs[instruction.programIdIndex]!;
     if (program === COMPUTE_BUDGET) continue;
     if (program !== PROGRAM) { names.push(program.slice(0, 8)); continue; }
-    const data = getBase58Encoder().encode(instruction.data);
-    const match = idl.instructions.find((entry) => entry.discriminator.every((value, index) => data[index] === value));
-    names.push(match?.name ?? "unknown");
+    names.push(miningInstructionNameV1(program, getBase58Encoder().encode(instruction.data)) ?? "unknown");
   }
   return names.join("+");
 }

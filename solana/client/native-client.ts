@@ -3,6 +3,7 @@ import { copyNativeAggregatePlanV1, nativeAggregateBindingV1, prepareNativeAggre
 import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, buildNativeRootPathWritesV1 } from "./root-v1.js";
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
+import { epochRaceWonByAnotherV1 } from "./refusals.js";
 import { PROGRAM, TOKEN_GATE, NativeAdmittedDeploymentV1, immutableCurrencyConfigurationV1, immutableEpochHashV1,
   nativeDeploymentCurrencyHashV1,
   decodeMiningAccountV1, readNativeSnapshotV1, type NativeDeploymentAdmissionV1, type NativeSnapshotV1,
@@ -64,7 +65,6 @@ import {
   NativeBudgetRefusal,
   assertNativeBudgetSigner,
   SimulationRefused,
-  customInstructionFailure,
   type NativeRpc,
   type NativeSubmissionBudget,
 } from "./transactions.js";
@@ -76,65 +76,8 @@ const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
-/** The mining-program instruction a finalized failure names: its IDL name and custom error
- * code. Undefined when the failing instruction is not this program's, or not a custom error. */
-function failedMiningInstruction(wireBase64: string, rpcError: unknown): { name: string; code: number } | undefined {
-  const failure = customInstructionFailure(rpcError);
-  if (!failure) return undefined;
-  const message = getCompiledTransactionMessageDecoder().decode(
-    getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
-  // Mining transactions are compiled as version 0 messages without lookup tables.
-  const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
-  if (!instruction?.data || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return undefined;
-  const data = instruction.data;
-  const match = idl.instructions.find((entry) => data.length >= entry.discriminator.length
-    && entry.discriminator.every((value, index) => data[index] === value));
-  return match ? { name: match.name, code: failure.code } : undefined;
-}
-const errorCode = (name: string) => {
-  const code = idl.errors.find((entry) => entry.name === name)?.code;
-  if (code === undefined) throw new Error(`The IDL has no ${name} error`);
-  return code;
-};
-const WRONG_DOMAIN = errorCode("WrongDomain");
-const WRONG_WINDOW = errorCode("WrongWindow");
-const SEED_UNAVAILABLE = errorCode("SeedUnavailable");
-const EPOCH_ADVANCE_REQUIRED = errorCode("EpochAdvanceRequired");
-/** Mining transactions carry a check/advance prefix built for one latest epoch.
- * Signed bytes may land after another caller or a deadline moved that boundary;
- * only this program's own prefix refusing for exactly that reason is retryable. */
-export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
-  const failed = failedMiningInstruction(wireBase64, rpcError);
-  return failed !== undefined && ["check_epoch_advance", "advance_epoch"].includes(failed.name)
-    && [WRONG_DOMAIN, EPOCH_ADVANCE_REQUIRED].includes(failed.code);
-}
-/** System program AccountAlreadyInUse, from creating an epoch account that already exists. */
-const ACCOUNT_ALREADY_IN_USE = 0;
-/** Epoch start and seed transactions race every other miner of the currency. When two are sent
- * at once, the second fails because the first already made the state it would have made: its
- * epoch account exists (start_epoch: AccountAlreadyInUse), or the epoch moved on (WrongDomain,
- * WrongWindow, or SeedUnavailable for fix_seed). The loser rereads the chain and continues. */
-const LOST_EPOCH_RACES: Readonly<Record<string, ReadonlyArray<number>>> = {
-  start_epoch: [ACCOUNT_ALREADY_IN_USE, WRONG_DOMAIN, WRONG_WINDOW],
-  fix_seed: [WRONG_DOMAIN, WRONG_WINDOW, SEED_UNAVAILABLE],
-};
-export function isLostEpochRaceV1(instruction: string, code: number): boolean {
-  return LOST_EPOCH_RACES[instruction]?.includes(code) ?? false;
-}
-/** A start or seed refused in simulation with a lost-race code (the same codes also come from
- * wrong accounts) counts as lost only when the chain, read at confirmed, shows the other miner's
- * step: the epoch exists (start), or it was seeded or superseded (seed). */
-export function epochRaceWonByAnotherV1(step: { starting: boolean; number: bigint },
-  confirmed: { latestEpoch: bigint; seeded?: boolean }): boolean {
-  return step.starting ? confirmed.latestEpoch >= step.number
-    : confirmed.latestEpoch > step.number || confirmed.seeded === true;
-}
-/** A start or seed that landed and failed because it lost the race (see isLostEpochRaceV1).
- * Only the step instruction itself failing for exactly those reasons is retryable. */
-export function isLostEpochRaceFailureV1(wireBase64: string, rpcError: unknown): boolean {
-  const failed = failedMiningInstruction(wireBase64, rpcError);
-  return failed !== undefined && isLostEpochRaceV1(failed.name, failed.code);
-}
+export { epochRaceWonByAnotherV1, landedRefusalV1, nativeRefusalV1, refusalReactionV1,
+  type NativeRefusalReactionV1, type NativeRefusalV1 } from "./refusals.js";
 const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
 const raw = (a: string) =>
   new Uint8Array(Buffer.from(a.replace(/^0x/, ""), "hex"));
@@ -424,16 +367,13 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
         throw new Error("Actual epoch rent is unavailable or exceeds caller cap");
       return value;
     };
-    // A start or seed another miner landed first is rewound to a reread, not retained.
-    const lostRace = (pending: { wireBase64: string }, rpcError: unknown) =>
-      isLostEpochRaceFailureV1(pending.wireBase64, rpcError);
     if (state.pending) {
-      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
-        undefined, lostRace);
+      // A start or seed another miner landed first is retired for a reread, not retained.
+      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
       if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
       const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
       await new DurableTransactions(options.rpc, options.signer, store, state,
-        options.maximumPriorityMicroLamports, budget(rent), lostRace, beforeSend).reconcile();
+        options.maximumPriorityMicroLamports, budget(rent), beforeSend).reconcile();
       return result("pending", "refresh");
     }
     const reads = { commitment: "finalized" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
@@ -528,17 +468,15 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     } }) : program.instruction.fixSeed({ accounts: { currency: options.currency, epoch, slotHashes: SLOT_HASHES } });
     try {
       await new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
-        budget(starting ? await epochRent() : 0n), lostRace, beforeSend).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
+        budget(starting ? await epochRent() : 0n), beforeSend).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
     } catch (thrownObject) {
       const error = thrownObject instanceof Error ? thrownObject : new Error(`Non-Error epoch refusal: ${String(thrownObject)}`);
-      const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
-      if (!starting && unavailable && error instanceof SimulationRefused && error.instructionCustomError(2, unavailable.code))
-        return result("waiting-starting-hash", "retry-later", epoch, number);
+      const reaction = error instanceof SimulationRefused ? error.reaction : "keep";
+      if (reaction === "wait-starting-hash") return result("waiting-starting-hash", "retry-later", epoch, number);
       // Another miner's start or seed can be ahead of the finalized reads, so this one already
-      // fails in simulation (the step is the third instruction, after the compute budget). Wait
-      // and reread, but only when the confirmed chain shows that step; otherwise the refusal stands.
-      const refused = error instanceof SimulationRefused ? customInstructionFailure(error.rpcError) : undefined;
-      if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code)) {
+      // fails in simulation. Wait and reread, but only when the confirmed chain shows that step;
+      // otherwise the refusal stands.
+      if (reaction === "lost-race") {
         // At least as new as the reads the simulation followed (an RPC pool may lag).
         const confirmed = { commitment: "confirmed" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
         const now = await program.account.nativeCurrency.fetch(options.currency, confirmed);
@@ -958,8 +896,6 @@ export class NativeMiningClient {
   private async submitPdaAdmission(config:Currency,accounts:import("./pda-tip-v1.js").NativePdaTipAccountsV1,rootAccounts?:NativePdaRootTipAccountsV1):Promise<ClientState> {
     const plan=this.paidTip;
     if(!plan?.pdaAuthorization)throw new Error("Missing actual PDA controller");
-    const latest=config.latestEpoch===0n?PROGRAM:await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.latestEpoch)));
-    const check=this.program.instruction.checkEpochAdvance({accounts:{currency:this.options.currency,latestEpoch:latest,slotHashes:SLOT_HASHES}});
     const adapter=rootAccounts?plan.pdaAuthorization.rootAdmissionInstruction:undefined;
     if(rootAccounts && !adapter)throw new Error("PDA aggregate requires its actual root admission controller adapter");
     const controller=rootAccounts?adapter!(rootAccounts,plan.amount,plan.payee):plan.pdaAuthorization.admissionInstruction(accounts,plan.amount,plan.payee);
@@ -967,21 +903,13 @@ export class NativeMiningClient {
     const epoch=await this.epoch();
     const domain={genesis:new Uint8Array(config.genesis),miningProgram:PROGRAM,
       currency:this.options.currency,epoch:this.options.epoch,number:epoch.number,recipient:this.options.recipient};
-    const bundle=rootAccounts?buildNativePdaRootTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,rootAccounts,controller,check,latest)
-      :buildNativePdaTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest);
-    const tx=await this.miningTransactions("admit");
-    try { return await tx.submitInstructions("admit",bundle)==="finalized"?"submitted":"pending"; }
-    catch(error) {
-      if(!(error instanceof SimulationRefused) || !error.instructionCustomError(2,6017))throw error instanceof Error?error:new Error(String(error));
-      // Standalone advancement is independently valid. Finalize it before
-      // rebuilding the controller's exact future-admission account bindings.
-      const last=config.lastSeededEpoch===0n || config.lastSeededEpoch===config.latestEpoch?PROGRAM:
-        await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.lastSeededEpoch)));
-      const next=await this.pda("native-epoch",addrBytes(this.options.currency),new Uint8Array(getU64Encoder().encode(config.latestEpoch+1n)));
-      const advance=this.program.instruction.advanceEpoch({accounts:{payer:this.options.signer.address,currency:this.options.currency,
-        latestEpoch:latest,nextEpoch:next,lastSeededEpoch:last,slotHashes:SLOT_HASHES,miningProgram:PROGRAM,systemProgram:SYSTEM}});
-      return await tx.submitInstructions("pda-admit-advance",[advance])==="finalized"?"submitted":"pending";
-    }
+    // Standalone advancement is independently valid: when the check finds the latest epoch over,
+    // the advance is sent alone and finalized before the controller's exact future-admission
+    // account bindings are rebuilt.
+    return this.submitPrefixed("admit",async()=>config,(check,latest)=>rootAccounts
+      ?buildNativePdaRootTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,rootAccounts,controller,check,latest)
+      :buildNativePdaTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest),
+    "pda-admit-advance");
   }
   /** This tick's snapshot while it still meets the journal's fence (an admission, a balance
    * read or native work may have raised it since). */
@@ -1112,8 +1040,7 @@ export class NativeMiningClient {
       if (!state.pending) Reflect.set(state, "miningReservationV1", { version: 1, action, advance });
     }
     return new DurableTransactions(this.options.rpc, this.options.signer, this.store,
-      this.state(), this.options.maximumPriorityMicroLamports, budget,
-      (pending, rpcError) => isStaleEpochPrefixFailureV1(pending.wireBase64, rpcError), () => this.admitForAction());
+      this.state(), this.options.maximumPriorityMicroLamports, budget, () => this.admitForAction());
   }
   /** Admits the deployment (with this journey's epoch) unless that already happened in this
    * tick: every signature and every native computation follows an admission in its tick. */
@@ -1160,73 +1087,47 @@ export class NativeMiningClient {
     instruction: Instruction,
     beforePrefix: readonly Instruction[] = [],
   ): Promise<ClientState> {
+    return this.submitPrefixed(action, () => this.currency(), (prefix) => [...beforePrefix, prefix, instruction]);
+  }
+  /** The epoch prefix of a mining transaction for `config`'s latest epoch: its address,
+   * check_epoch_advance, and the advance_epoch that replaces the check once that epoch is over. */
+  private async epochPrefix(config: Currency) {
+    const epochAddress = (number: bigint) => this.pda("native-epoch", addrBytes(this.options.currency),
+      new Uint8Array(getU64Encoder().encode(number)));
+    const latest = config.latestEpoch === 0n ? PROGRAM : await epochAddress(config.latestEpoch);
+    const check = this.program.instruction.checkEpochAdvance({ accounts: {
+      currency: this.options.currency, slotHashes: SLOT_HASHES, latestEpoch: latest } });
+    const advance = async () => this.program.instruction.advanceEpoch({ accounts: {
+      payer: this.options.signer.address, currency: this.options.currency, slotHashes: SLOT_HASHES,
+      latestEpoch: latest, nextEpoch: await epochAddress(config.latestEpoch + 1n),
+      lastSeededEpoch: config.lastSeededEpoch === 0n || config.lastSeededEpoch === config.latestEpoch
+        ? PROGRAM : await epochAddress(config.lastSeededEpoch),
+      miningProgram: PROGRAM, systemProgram: SYSTEM } });
+    return { latest, check, advance };
+  }
+  /** Submits the instructions `build` makes around an epoch prefix. When the check refuses in
+   * simulation because the latest epoch is over (reaction `advance`), the same instructions are
+   * built again around advance_epoch, or, with `advanceAlone`, the advance is sent by itself
+   * under that action and the caller rebuilds on a later tick. Any other refusal stands. */
+  private async submitPrefixed(action: string, currency: () => Promise<Currency>,
+    build: (prefix: Instruction, latest: Address) => ReadonlyArray<Instruction>, advanceAlone?: string): Promise<ClientState> {
+    // The budget reservation (which may raise the read fence) comes before the currency read.
     const tx = await this.miningTransactions(action);
-    const config = await this.currency();
-    const latest =
-      config.latestEpoch === 0n
-        ? PROGRAM
-        : await this.pda(
-            "native-epoch",
-            addrBytes(this.options.currency),
-            new Uint8Array(getU64Encoder().encode(config.latestEpoch)),
-          );
-    const next = await this.pda(
-      "native-epoch",
-      addrBytes(this.options.currency),
-      new Uint8Array(getU64Encoder().encode(config.latestEpoch + 1n)),
-    );
-    const check = this.program.instruction.checkEpochAdvance({
-      accounts: {
-        currency: this.options.currency,
-        slotHashes: SLOT_HASHES,
-        latestEpoch: latest,
-      },
-    });
+    const prefix = await this.epochPrefix(await currency());
     let result;
     try {
-      result = await tx.submitInstructions(action, [...beforePrefix,check,instruction]);
+      result = await tx.submitInstructions(action, build(prefix.check, prefix.latest));
     } catch (thrownObject) {
       // In JS it is possible to throw anything. Preserve actual Errors and
       // normalize programmer/RPC mistakes before exposing this API refusal.
-      const error =
-        thrownObject instanceof Error
-          ? thrownObject
-          : new Error(`Non-Error thrown: ${String(thrownObject)}`);
-      const advanceError = idl.errors.find(
-        (entry) => entry.name === "EpochAdvanceRequired",
-      );
-      // Two compute-budget instructions and optional consent/ATA preparation
-      // precede the check; only that exact index can permit a retry.
-      // Only that exact unsigned-check refusal permits rebuilding a new probe.
-      if (
-        !(error instanceof SimulationRefused) ||
-        !advanceError ||
-        !error.instructionCustomError(2+beforePrefix.length, advanceError.code)
-      )
-        throw error;
-      const last =
-        config.lastSeededEpoch === 0n ||
-        config.lastSeededEpoch === config.latestEpoch
-          ? PROGRAM
-          : await this.pda(
-              "native-epoch",
-              addrBytes(this.options.currency),
-              new Uint8Array(getU64Encoder().encode(config.lastSeededEpoch)),
-            );
-      const advance = this.program.instruction.advanceEpoch({
-        accounts: {
-          payer: this.options.signer.address,
-          currency: this.options.currency,
-          slotHashes: SLOT_HASHES,
-          latestEpoch: latest,
-          nextEpoch: next,
-          lastSeededEpoch: last,
-          miningProgram: PROGRAM,
-          systemProgram: SYSTEM,
-        },
-      });
-      const fallback = this.#miningBudget ? await this.miningTransactions(action, true) : tx;
-      result = await fallback.submitInstructions(action, [...beforePrefix,advance,instruction]);
+      const error = thrownObject instanceof Error ? thrownObject : new Error(`Non-Error thrown: ${String(thrownObject)}`);
+      if (!(error instanceof SimulationRefused) || error.reaction !== "advance") throw error;
+      const advance = await prefix.advance();
+      if (advanceAlone) result = await tx.submitInstructions(advanceAlone, [advance]);
+      else {
+        const fallback = this.#miningBudget ? await this.miningTransactions(action, true) : tx;
+        result = await fallback.submitInstructions(action, build(advance, prefix.latest));
+      }
     }
     return result === "finalized" ? "submitted" : "pending";
   }
@@ -1275,12 +1176,7 @@ export class NativeMiningClient {
     state.minimumContextSlot = fence.toString();
     await this.store.save(state);
     const config = await this.currency();
-    const latest = config.latestEpoch === 0n ? PROGRAM : await this.pda(
-      "native-epoch", addrBytes(this.options.currency), new Uint8Array(getU64Encoder().encode(config.latestEpoch)),
-    );
-    const check = this.program.instruction.checkEpochAdvance({ accounts: {
-      currency: this.options.currency, latestEpoch: latest, slotHashes: SLOT_HASHES,
-    } });
+    const { check } = await this.epochPrefix(config);
     const closeProgress = this.program.instruction.closeNativeProof({ accounts: {
       currency: this.options.currency, verification, refund: progress.rentRecipient, instructions: INSTRUCTIONS,
     } });
