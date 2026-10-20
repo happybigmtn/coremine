@@ -1,6 +1,7 @@
 use anchor_lang::prelude::*;
 pub mod emission;
 pub mod instructions;
+pub mod lifecycle;
 #[cfg(feature = "modexp-probe")]
 mod modexp_probe;
 pub mod software;

@@ -3,7 +3,7 @@
 //! clock-bound and lifetime mining ceilings, updates the counters, mints
 //! through the Token Gate and proves token conservation afterwards.
 use super::{native::now, tip::TIPPED_CLAIM};
-use crate::{emission::Schedule, state::native::*, MiningError};
+use crate::{emission::Schedule, lifecycle, state::native::*, MiningError};
 use anchor_lang::{prelude::*, CpiContext, InstructionData};
 use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
 use coremine_token_gate as gate;
@@ -105,7 +105,7 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
     );
     let time = now()?;
     require!(
-        time >= epoch.proof_deadline && epoch.seed != [0; 32],
+        lifecycle::is_final(epoch, time),
         MiningError::NotFinal
     );
     require!(

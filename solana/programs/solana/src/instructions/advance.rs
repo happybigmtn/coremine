@@ -44,7 +44,7 @@ fn plan(
         latest.currency == *currency.address() && latest.number == currency.latest_epoch,
         MiningError::WrongDomain
     );
-    if time >= latest.commit_deadline {
+    if crate::lifecycle::commit_window_over(latest.commit_deadline, time) {
         return Ok(Step::StartEpoch);
     }
     if latest.seed != [0; 32] {

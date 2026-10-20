@@ -4,7 +4,7 @@ use super::{
     native::{now, word},
     settlement::{settle, Route, Settlement},
 };
-use crate::{state::native::*, MiningError};
+use crate::{lifecycle, state::native::*, MiningError};
 use anchor_lang::{address, prelude::*};
 use anchor_spl::{
     mint, token,
@@ -115,7 +115,8 @@ pub fn close_native_tip(context: &mut Context<CloseNativeTipAccountConstraints>)
         &context.accounts.instructions,
     )?;
     require!(
-        context.accounts.tip_terms.settled == 1 && now()? >= context.accounts.tip_terms.expires,
+        context.accounts.tip_terms.settled == 1
+            && lifecycle::retired(context.accounts.tip_terms.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
