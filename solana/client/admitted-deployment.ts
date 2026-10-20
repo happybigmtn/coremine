@@ -141,14 +141,15 @@ export function epochClosedV1(latestEpoch: bigint, number: bigint, epoch: Native
 /** A closed epoch must be older than the latest: close_native_epoch never closes the latest
  * epoch, so an absent latest epoch is an inconsistent chain, not a closed epoch. */
 function requireConsistentClosure(latestEpoch: bigint, number: bigint): void {
-  if (number === latestEpoch) throw new Error("The latest native epoch account is absent: inconsistent chain state");
+  if (number === latestEpoch)
+    throw new Error("The latest native epoch account is absent: an inconsistent or lagging read, not a closed epoch");
 }
-/** The Mine's NativeEpoch in `account`, or undefined when the account is absent, not the
- * Mine's, or not a NativeEpoch. */
+/** The Mine's NativeEpoch in `account`, or undefined when there is no Mine-owned account (no
+ * account, or another owner's, as lamports sent to an emptied address leave). A Mine-owned
+ * account that is not a NativeEpoch refuses: the Mine never puts one at an epoch's address. */
 function nativeEpochAt(account: ReadAccount | null | undefined): NativeEpochV1 | undefined {
-  if (!account || account.owner !== PROGRAM || account.data[1] !== "base64") return undefined;
-  try { return miningCoder.accounts.decode<NativeEpochV1>("nativeEpoch", Buffer.from(account.data[0], "base64")); }
-  catch { return undefined; }
+  if (!account || account.owner !== PROGRAM) return undefined;
+  return decodeMiningAccountV1<NativeEpochV1>("nativeEpoch", account);
 }
 
 /** One read of the chain at a fence: the currency, optionally an epoch, the Clock and any

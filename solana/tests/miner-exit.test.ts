@@ -73,7 +73,8 @@ test("a successful miner's records are returned by step", async () => {
   assert.ok(records.has("done"));
 });
 
-test("an aborted miner run ends its whole process group and releases the journey lease", async () => {
+// The timeout only guards against a hang; the test waits on events, not on it.
+test("an aborted miner run ends its whole process group and releases the journey lease", { timeout: 120_000 }, async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-miner-abort-"));
   const executable = join(directory, "fake-miner");
   // A wrapper whose own child inherits the lease: stopping only the wrapper would orphan it.

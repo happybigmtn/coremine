@@ -144,7 +144,7 @@ test("an absent latest epoch is an inconsistent chain, never a closed epoch", as
   // close_native_epoch never closes the latest epoch.
   const item = await resume("work", "latest-absent");
   try {
-    await assert.rejects(item.restart(), /latest native epoch account is absent/);
+    await assert.rejects(item.restart(), /latest native epoch account is absent: an inconsistent or lagging read/);
     assert.deepEqual(item.closes, []);
   } finally { await item.dispose(); }
 });

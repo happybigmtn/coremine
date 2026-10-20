@@ -792,6 +792,9 @@ export class NativeMiningClient {
     /** The epoch's identity: from its account, or for a closed epoch from the selection. */
     let epoch: Pick<Epoch, "currency" | "number" | "seed">;
     if (closed) {
+      const canonicalEpoch = await client.pda("native-epoch", addrBytes(options.currency),
+        new Uint8Array(getU64Encoder().encode(closedEpoch!.number)));
+      if (options.epoch !== canonicalEpoch) throw new Error("Closed epoch is not its canonical currency/number PDA");
       config = (admitted ?? legacyClosed)!.currency;
       epoch = { currency: options.currency, number: closedEpoch!.number, seed: Array.from(closedEpoch!.seed) };
       client.#epochClosed = true;
@@ -1431,7 +1434,16 @@ export class NativeMiningClient {
       addrBytes(this.options.recipient),
     );
     const view = await this.observe([claim]);
-    if (view.epochClosed) this.#epochClosed = true;
+    // A close seen at confirmed counts once a finalized read shows it too.
+    if (view.epochClosed && !this.#epochClosed) {
+      const request = { epoch: this.options.epoch, epochNumber: this.#epochNumber, clock: false as const };
+      const settled = this.options.deployment
+        ? await this.options.deployment.snapshot(this.readOptions("finalized").minContextSlot, request)
+        : await readNativeSnapshotV1(this.options.rpc, this.options.currency, this.readOptions("finalized").minContextSlot,
+          { ...request, commitment: "finalized" });
+      if (!settled.epochClosed) return "pending";
+      this.#epochClosed = true;
+    }
     if (this.#epochClosed) return this.finishClosedEpoch(view, claim);
     if (state.pending) {
       const tx = await this.miningTransactions(state.pending.action);

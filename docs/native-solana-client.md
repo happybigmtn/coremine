@@ -347,7 +347,7 @@ positive and at most the currency's latest epoch and its canonical PDA holds no 
 selection then opens the journey from its recorded epoch number and seed; the journey
 reconciles a pending transaction without resending it, climbs the cleanup ladder (the proof
 deadline coming from the accounts it holds) and ends `closed` once collected or `expired`. An
-absent latest epoch, or an uncollected claim under a closed epoch, refuses as an inconsistent
+absent latest epoch (an inconsistent or lagging read), or an uncollected claim under a closed epoch, refuses as an inconsistent
 chain.
 
 The journal is fsynced before a prepared signed transaction is sent. A lost response
