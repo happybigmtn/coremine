@@ -1,15 +1,15 @@
 use super::{
     advance::require_advance,
-    native::{mined_ceiling, now, register_claim, verified_work, word},
+    native::{now, register_claim, verified_work, word},
+    settlement::{settle, Route, Settlement},
 };
 use crate::{state::native::*, MiningError};
-use anchor_lang::{address, prelude::*, CpiContext, InstructionData};
+use anchor_lang::{address, prelude::*};
 use anchor_spl::{
     mint, token,
     token_interface::{Mint, TokenAccount, TokenInterface},
 };
 use coremine_token_gate as gate;
-use gate::instructions::__cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi;
 
 pub const TIP_SEED: &[u8] = b"native-tip-v1";
 pub const TIPPED_CLAIM: u64 = 2;
@@ -224,177 +224,35 @@ pub(crate) fn complete_tip_admission(
     Ok(())
 }
 
-fn mint_piece(
-    currency: &Account<NativeCurrency>,
-    supply: &mut Account<gate::NativeSupply>,
-    mint: &mut InterfaceAccount<Mint>,
-    destination: &mut InterfaceAccount<TokenAccount>,
-    token_program: &Interface<'static, TokenInterface>,
-    amount: u64,
-) -> Result<()> {
-    if amount == 0 {
-        return Ok(());
-    }
-    let bump = [currency.bump];
-    let seeds = [
-        b"native-currency".as_ref(),
-        currency.founder.as_ref(),
-        currency.identity.as_ref(),
-        bump.as_ref(),
-    ];
-    CpiContext::new_with_signer(
-        &gate::ID,
-        MintMinedCpi {
-            currency: currency.to_cpi_handle(),
-            supply: supply.try_to_cpi_handle_mut()?,
-            mint: mint.try_to_cpi_handle_mut()?,
-            destination: destination.try_to_cpi_handle_mut()?,
-            token_program: token_program.to_cpi_handle(),
-        },
-        &[&seeds[..]],
-    )
-    .invoke(&gate::instruction::MintMined { amount }.data())?;
-    supply.revalidate_after_cpi()?;
-    mint.revalidate_after_cpi()?;
-    destination.revalidate_after_cpi()?;
-    Ok(())
-}
 pub fn collect_native_tip(context: &mut Context<CollectNativeTipAccountConstraints>) -> Result<()> {
     require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
-    let config = &mut context.accounts.currency;
-    let epoch = &mut context.accounts.epoch;
-    let claim = &mut context.accounts.claim;
-    let terms = &mut context.accounts.tip_terms;
-    require!(
-        epoch.currency == *config.address()
-            && claim.currency == *config.address()
-            && claim.epoch == *epoch.address()
-            && claim.admitted == TIPPED_CLAIM
-            && terms.currency == *config.address()
-            && terms.epoch == *epoch.address()
-            && terms.recipient == claim.recipient
-            && terms.claim == *claim.address(),
-        MiningError::WrongDomain
-    );
-    require!(
-        now()? >= epoch.proof_deadline && epoch.seed != [0; 32],
-        MiningError::NotFinal
-    );
-    require!(
-        claim.collected == 0 && terms.settled == 0,
-        MiningError::DuplicateClaim
-    );
-    let reward = epoch
-        .budget
-        .checked_div(epoch.count)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let paid = terms.tip.min(reward);
-    let principal = reward
-        .checked_sub(paid)
-        .ok_or(MiningError::IntegerOverflow)?;
-    let same = terms.paid_to == claim.recipient;
-    require!(
-        *context.accounts.destination.owner() == claim.recipient,
-        MiningError::InvalidTipRoute
-    );
-    if same {
-        require!(
-            context.accounts.payee_destination.is_none(),
-            MiningError::InvalidTipRoute
-        );
-    } else {
-        let destination = context
-            .accounts
-            .payee_destination
-            .as_ref()
-            .ok_or(MiningError::InvalidTipRoute)?;
-        require!(
-            *destination.owner() == terms.paid_to
-                && *destination.address()
-                    == anchor_spl::associated_token::get_associated_token_address_with_program_id(
-                        &terms.paid_to,
-                        context.accounts.mint.address(),
-                        context.accounts.token_program.address()
-                    ),
-            MiningError::InvalidTipRoute
-        );
-    }
-    let before = context.accounts.mint.supply();
-    let recipient_before = context.accounts.destination.amount();
-    let payee_before = context
-        .accounts
-        .payee_destination
-        .as_ref()
-        .map(|account| account.amount())
-        .unwrap_or(0);
-    let after = config
-        .mined_total
-        .checked_add(reward)
-        .ok_or(MiningError::SupplyExceeded)?;
-    require!(
-        after <= mined_ceiling(config, now()?)? && after <= config.mined_lifetime,
-        MiningError::SupplyExceeded
-    );
-    config.mined_total = after;
-    claim.collected = 1;
-    terms.settled = 1;
-    epoch.collected_count = epoch
-        .collected_count
-        .checked_add(1)
-        .ok_or(MiningError::IntegerOverflow)?;
-    mint_piece(
-        config,
-        &mut context.accounts.supply,
-        &mut context.accounts.mint,
-        &mut context.accounts.destination,
-        &context.accounts.token_program,
-        if same { reward } else { principal },
+    let accounts = &mut context.accounts;
+    let settled = settle(
+        Settlement {
+            currency: &mut accounts.currency,
+            epoch: &mut accounts.epoch,
+            claim: &mut accounts.claim,
+            supply: &mut accounts.supply,
+            mint: &mut accounts.mint,
+            destination: &mut accounts.destination,
+            token_program: &accounts.token_program,
+        },
+        Route::Tipped {
+            terms: &mut accounts.tip_terms,
+            payee: accounts.payee_destination.as_mut(),
+        },
     )?;
-    if !same {
-        mint_piece(
-            config,
-            &mut context.accounts.supply,
-            &mut context.accounts.mint,
-            context
-                .accounts
-                .payee_destination
-                .as_mut()
-                .ok_or(MiningError::InvalidTipRoute)?,
-            &context.accounts.token_program,
-            paid,
-        )?;
-    }
-    require!(
-        context.accounts.supply.mined_total == config.mined_total
-            && context.accounts.mint.supply().checked_sub(before) == Some(reward)
-            && context
-                .accounts
-                .destination
-                .amount()
-                .checked_sub(recipient_before)
-                == Some(if same { reward } else { principal })
-            && (same
-                || context
-                    .accounts
-                    .payee_destination
-                    .as_ref()
-                    .unwrap()
-                    .amount()
-                    .checked_sub(payee_before)
-                    == Some(paid)),
-        MiningError::TokenConservation
-    );
     emit!(NativeTipCollected {
-        currency: *config.address(),
-        epoch: *epoch.address(),
-        recipient: claim.recipient,
-        recipient_paid: principal,
-        tip_paid: paid,
-        paid_to: terms.paid_to,
-        collector: *context.accounts.payer.address()
+        currency: *accounts.currency.address(),
+        epoch: *accounts.epoch.address(),
+        recipient: accounts.claim.recipient,
+        recipient_paid: settled.principal,
+        tip_paid: settled.tip_paid,
+        paid_to: accounts.tip_terms.paid_to,
+        collector: *accounts.payer.address()
     });
     Ok(())
 }

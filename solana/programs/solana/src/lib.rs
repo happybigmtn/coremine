@@ -1,4 +1,5 @@
 use anchor_lang::prelude::*;
+pub mod emission;
 pub mod instructions;
 #[cfg(feature = "modexp-probe")]
 mod modexp_probe;

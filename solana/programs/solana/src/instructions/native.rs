@@ -1,5 +1,9 @@
-use super::epoch_hash::{starting_hash, StartingHash};
+use super::{
+    epoch_hash::{starting_hash, StartingHash},
+    settlement::{settle, CurrencySigner, Route, Settlement},
+};
 use crate::{
+    emission::Schedule,
     state::native::*,
     verifier::{self, layout},
     MiningError,
@@ -11,12 +15,8 @@ use anchor_spl::{
 };
 use coremine_token_gate as gate;
 use crypto_bigint::U2048;
-use gate::instructions::{
-    __cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi,
-    __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
-};
+use gate::instructions::__cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi;
 
-const LAST_ERA: u64 = 76;
 const NATIVE_MAX: u64 = i64::MAX as u64;
 
 pub(crate) fn now() -> Result<u64> {
@@ -81,19 +81,13 @@ fn lifetime(parameters: &CurrencyParameters) -> Result<u64> {
         parameters.work_window,
         parameters.proof_window,
     )?;
-    let mut sum = 0u128;
-    for era in 0..LAST_ERA {
-        let budget = parameters
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        sum = sum
-            .checked_add(u128::from(budget))
-            .ok_or(MiningError::IntegerOverflow)?;
+    let mined = Schedule {
+        epoch_budget: parameters.epoch_budget,
+        era_length: parameters.era_length,
+        work_window: parameters.work_window,
+        earliest_start: parameters.earliest_start,
     }
-    let mined = sum
-        .checked_mul(u128::from(parameters.era_length))
-        .ok_or(MiningError::IntegerOverflow)?;
+    .lifetime()?;
     let combined = mined
         .checked_add(u128::from(parameters.airdrop_ceiling))
         .ok_or(MiningError::IntegerOverflow)?;
@@ -130,13 +124,8 @@ pub fn create_currency_v2(
     currency.decimals = parameters.decimals;
     let founder = currency.founder;
     let identity = currency.identity;
-    let bump = [currency.bump];
-    let authority_seeds = [
-        b"native-currency".as_ref(),
-        founder.as_ref(),
-        identity.as_ref(),
-        bump.as_ref(),
-    ];
+    let signer = CurrencySigner::of(currency);
+    let authority_seeds = signer.seeds();
     CpiContext::new_with_signer(
         &gate::ID,
         InitializeSupplyCpi {
@@ -305,19 +294,7 @@ pub fn start_epoch(context: &mut Context<StartEpochAccountConstraints>, number: 
         .seeded_count
         .checked_add(1)
         .ok_or(MiningError::IntegerOverflow)?;
-    let era = place
-        .checked_sub(1)
-        .ok_or(MiningError::IntegerOverflow)?
-        .checked_div(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let budget = if era < LAST_ERA {
-        currency
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0)
-    } else {
-        0
-    };
+    let budget = Schedule::of(currency).budget(place)?;
     let epoch = &mut context.accounts.epoch;
     epoch.currency = currency_address;
     epoch.number = number;
@@ -740,50 +717,6 @@ pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstrain
     )
 }
 
-pub(crate) fn mined_ceiling(currency: &NativeCurrency, time: u64) -> Result<u64> {
-    if time < currency.earliest_start {
-        return Ok(0);
-    }
-    let windows = time
-        .checked_sub(currency.earliest_start)
-        .ok_or(MiningError::IntegerOverflow)?
-        .checked_div(currency.work_window)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let eras = windows
-        .checked_div(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let remainder = windows
-        .checked_rem(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let mut total = 0u128;
-    for era in 0..eras.min(LAST_ERA) {
-        let budget = currency
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        total = total
-            .checked_add(
-                u128::from(budget)
-                    .checked_mul(u128::from(currency.era_length))
-                    .ok_or(MiningError::IntegerOverflow)?,
-            )
-            .ok_or(MiningError::IntegerOverflow)?;
-    }
-    if eras < LAST_ERA {
-        let budget = currency
-            .epoch_budget
-            .checked_shr(u32::try_from(eras).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        total = total
-            .checked_add(
-                u128::from(budget)
-                    .checked_mul(u128::from(remainder))
-                    .ok_or(MiningError::IntegerOverflow)?,
-            )
-            .ok_or(MiningError::IntegerOverflow)?;
-    }
-    u64::try_from(total).map_err(|_| MiningError::SupplyExceeded.into())
-}
 pub fn collect_native_claim(
     context: &mut Context<CollectNativeClaimAccountConstraints>,
 ) -> Result<()> {
@@ -791,78 +724,19 @@ pub fn collect_native_claim(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
-    let currency = &mut context.accounts.currency;
-    let epoch = &mut context.accounts.epoch;
-    let claim = &mut context.accounts.claim;
-    require!(
-        epoch.currency == *currency.address()
-            && claim.currency == *currency.address()
-            && claim.epoch == *epoch.address()
-            && claim.admitted == 1,
-        MiningError::WrongDomain
-    );
-    require!(
-        now()? >= epoch.proof_deadline && epoch.seed != [0; 32],
-        MiningError::NotFinal
-    );
-    require!(claim.collected == 0, MiningError::DuplicateClaim);
-    let reward = epoch
-        .budget
-        .checked_div(epoch.count)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let supply_before = context.accounts.mint.supply();
-    let recipient_before = context.accounts.destination.amount();
-    let after = currency
-        .mined_total
-        .checked_add(reward)
-        .ok_or(MiningError::SupplyExceeded)?;
-    require!(
-        after <= mined_ceiling(currency, now()?)? && after <= currency.mined_lifetime,
-        MiningError::SupplyExceeded
-    );
-    currency.mined_total = after;
-    claim.collected = 1;
-    epoch.collected_count = epoch
-        .collected_count
-        .checked_add(1)
-        .ok_or(MiningError::IntegerOverflow)?;
-    if reward > 0 {
-        let founder = currency.founder;
-        let identity = currency.identity;
-        let bump = [currency.bump];
-        let authority_seeds = [
-            b"native-currency".as_ref(),
-            founder.as_ref(),
-            identity.as_ref(),
-            bump.as_ref(),
-        ];
-        CpiContext::new_with_signer(
-            &gate::ID,
-            MintMinedCpi {
-                currency: currency.to_cpi_handle(),
-                supply: context.accounts.supply.try_to_cpi_handle_mut()?,
-                mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-                destination: context.accounts.destination.try_to_cpi_handle_mut()?,
-                token_program: context.accounts.token_program.to_cpi_handle(),
-            },
-            &[&authority_seeds[..]],
-        )
-        .invoke(&gate::instruction::MintMined { amount: reward }.data())?;
-        context.accounts.supply.revalidate_after_cpi()?;
-    }
-    context.accounts.mint.revalidate_after_cpi()?;
-    context.accounts.destination.revalidate_after_cpi()?;
-    require!(
-        context.accounts.supply.mined_total == currency.mined_total
-            && context.accounts.mint.supply().checked_sub(supply_before) == Some(reward)
-            && context
-                .accounts
-                .destination
-                .amount()
-                .checked_sub(recipient_before)
-                == Some(reward),
-        MiningError::TokenConservation
-    );
+    let accounts = &mut context.accounts;
+    settle(
+        Settlement {
+            currency: &mut accounts.currency,
+            epoch: &mut accounts.epoch,
+            claim: &mut accounts.claim,
+            supply: &mut accounts.supply,
+            mint: &mut accounts.mint,
+            destination: &mut accounts.destination,
+            token_program: &accounts.token_program,
+        },
+        Route::Whole,
+    )?;
     Ok(())
 }
 
