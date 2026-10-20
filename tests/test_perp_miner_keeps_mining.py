@@ -38,6 +38,7 @@ from eth_abi import decode
 from eth_account import Account
 
 from perp_miner import keep_mining
+from perp_services.transaction_sender import Sender
 from scripts.perp_miner_keeps_mining import (
     HARDFORK, MARGIN, MINE, MINE_TYPES, PROGRAM, REFUSING_TOKEN, SQUARINGS as SCENE_SQUARINGS, STEADY, TIMING_RUNS,
     WINDOW, PacedComputer, Scene, build_contracts, build_miner, in_epoch, timing, timing_run, together)
@@ -606,7 +607,8 @@ class StandIn(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
         self.now, self.handed = 1_000_000.0, []
         mining = self.mining = object.__new__(keep_mining.Mining)
-        mining.settings = types.SimpleNamespace(chain_id=31337)
+        mining.settings = types.SimpleNamespace(chain_id=31337,
+                                                block_kinds=[types.SimpleNamespace(gas_limit=30_000_000)])
         mining.args = types.SimpleNamespace(
             dir=self.dir, computer='perp-miner', epochs=None, highest_gas_price=None, highest_gas_price_multiple=8,
             replacement_steps=6, least_margin_percent=10, seconds_per_squaring=None)
@@ -618,6 +620,8 @@ class StandIn(unittest.TestCase):
         mining.seconds_per_squaring = None
         mining.clock = lambda: self.now
         mining.rpcs = [self.endpoint]
+        mining.sender = Sender(mining.account, mining.settings, mining.rpcs, refusals=keep_mining.REFUSALS,
+                               pricing=mining.pricing())
         mining.identity = lambda number: dict(start_block=number, start_block_hash='0x00', seed=SEED)
         mining.statement = lambda number, seed: []
 

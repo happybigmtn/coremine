@@ -38,6 +38,7 @@ from perp_services.chain_settings import InvalidChainSettings, load_chain_settin
 from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.sending_chains import NotAdmitted, admit
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
+from perp_services.transaction_sender import ONE_SHOT, NotSent, Sender, Sent
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
@@ -140,6 +141,14 @@ def as_hex(data):
 
 
 class Run:
+    """One epoch mined by this program's own transactions.
+
+    Two seams let an installed package run this miner inside its own checked runtime (PRRP's
+    `perp_services/direct_client.py` is that adapter; the tests' stand-ins are the other): `checked_runtime=`
+    verifies the settings and the mine in place of `sending_chains.admit` and gives the guarded transports, and
+    `send_transaction=` replaces the sender's hand-over and wait with the package's own replacement policy (see
+    `send`). Without them the run admits the chain itself and sends through `perp_services.transaction_sender`."""
+
     def __init__(self, args, *, checked_runtime=None, send_transaction=None, allow_recipient_sender=False):
         self.args = args
         self.send_transaction = send_transaction
@@ -182,6 +191,7 @@ class Run:
         except (ComparisonError, ChainViewError, OSError) as error:
             raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
         self.rpcs = [transport(endpoint.url) for endpoint in self.settings.endpoints]
+        self.sender = Sender(self.account, self.settings, self.rpcs, refusals=REFUSALS, pricing=self.pricing())
         self.tip, self.payee = 0, ZERO_ADDRESS     # the terms inside the commitment: no relayer, so no tip
         self.started = None       # the epoch this program started itself, whose seed it then fixes
         self.seed_sent = None     # the epoch for which it has sent that second advance
@@ -190,6 +200,10 @@ class Run:
     def before_keys(self):
         """Refuse, after the chain is admitted and before any key file is read, what a driver of this run refuses
         of its own options. Nothing here."""
+
+    def pricing(self):
+        """How this program bids for its transactions: once, at twice the price the node reports."""
+        return ONE_SHOT
 
     def runtime_guard(self):
         context = getattr(self, 'checked_runtime', None)
@@ -415,69 +429,36 @@ class Run:
         The receipt is waited for `--receipt-seconds`; when none has come the program says so, as sent with an
         unknown outcome, and goes on waiting until the clock reaches `until`, the deadline after which the
         transaction is of no use. A hand-over to which no answer came is not "nothing sent": the endpoint may
-        hold the transaction, which is then waited for by the hash computed here."""
+        hold the transaction, which is then waited for by the hash computed here. The limit, the bid and the
+        rules are the sender's (`perp_services/transaction_sender.py`).
+
+        `send_transaction=` (given to `Run`) replaces the sender's hand-over and wait, and nothing else: an
+        installed client with its own replacement policy (PRRP's checked package) is given this run's sending
+        account and the call with the sender's limit and first bid, and answers (transaction, receipt or None)."""
         self.runtime_guard()
-        data = as_hex(selector(signature) + encode(list(types), list(values)))
-        sender, rpc = self.account.address, self.rpcs[0]
+        data = selector(signature) + encode(list(types), list(values))
         try:
-            gas = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': data}, 'pending']), 16)
-        except RpcError as error:
-            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-            reason = reason if type(reason) is str else '0x'
-            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
-            raise Refused(code, f'the mine would refuse {action}', action=action, reason=reason[:10])
-        if getattr(self, 'send_transaction', None) is not None:
-            # The admitted installed client owns its explicit replacement
-            # policy. Pass this run's sending account and unchanged call; its
-            # sender checks funding, deadlines and all uncertain bid hashes.
-            transaction, receipt = self.send_transaction(self.account, action, self.mine, data,
-                2 * gas + 200_000, 2 * int(rpc('eth_gasPrice', []), 16), until)
-            self.unconfirmed = transaction if receipt is None else None
-            say('sent', action=action, transaction=transaction,
+            if getattr(self, 'send_transaction', None) is not None:
+                gas, (first, _) = self.sender.gas_limit(self.mine, data), self.sender.bids()
+                sent = Sent(*self.send_transaction(self.account, action, self.mine, as_hex(data), gas, first, until))
+            else:
+                sent = self.sender.send(
+                    self.mine, data, receipt_seconds=self.args.receipt_seconds, until=until, clock=self.clock,
+                    pause=self.pause, told=lambda transaction: say(
+                        'sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
+                        sent='sent_unknown', waited_for_until=until))
+        except NotSent as refusal:
+            if refusal.simulated:
+                raise Refused(refusal.code, f'the mine would refuse {action}', action=action, reason=refusal.reason)
+            raise Refused(refusal.code, str(refusal), action=action)
+        self.unconfirmed = sent.transaction if sent.receipt is None else None
+        receipt = sent.receipt
+        if receipt is not None or getattr(self, 'send_transaction', None) is not None:
+            say('sent', action=action, transaction=sent.transaction,
                 block_number=int(receipt['blockNumber'], 16) if receipt else None,
                 code=('executed' if receipt['status'] == '0x1' else 'refused_on_chain') if receipt else 'sent_unconfirmed',
-                sent='sent_known' if receipt else 'sent_unknown', waited_for_until=until)
-            return receipt
-        signed = self.account.sign_transaction(dict(
-            to=bytes.fromhex(self.mine[2:]), data=data, value=0, chainId=self.settings.chain_id,
-            nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
-            gas=2 * gas + 200_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
-        raw, transaction, problems, no_answer = as_hex(signed.raw_transaction), None, [], False
-        for endpoint in self.rpcs:      # the first endpoint that takes it
-            try:
-                transaction = endpoint('eth_sendRawTransaction', [raw])
-                break
-            except RpcError as error:   # the endpoint answered, and refused it
-                problems.append(str(error))
-            except OSError as error:    # no answer: the endpoint may hold it
-                no_answer = True
-                problems.append(str(error))
-        if transaction is None:
-            if not no_answer:
-                raise Refused('unavailable', f'no endpoint took the transaction: {problems}', action=action)
-            transaction = as_hex(signed.hash)
-        self.unconfirmed = None
-        end, told = self.clock() + self.args.receipt_seconds, False
-        while True:
-            try:
-                receipt = rpc('eth_getTransactionReceipt', [transaction])
-            except (RpcError, OSError):
-                receipt = None
-            if receipt is not None:
-                executed = receipt['status'] == '0x1'
-                say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
-                    code='executed' if executed else 'refused_on_chain', sent='sent_known')
-                return receipt
-            now = self.clock()
-            if now >= end and not told:
-                told = True
-                say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
-                    sent='sent_unknown', waited_for_until=until)
-            if now >= max(end, until or 0):
-                break
-            self.pause()
-        self.unconfirmed = transaction
-        return None
+                sent=sent.sent, **({'waited_for_until': until} if getattr(self, 'send_transaction', None) else {}))
+        return receipt
 
     def unknown(self, what):
         """The refusal that ends a run whose last transaction the chain has not shown: sent, outcome unknown."""
