@@ -5,6 +5,7 @@ use super::{
 };
 use crate::{
     emission::Schedule,
+    lifecycle,
     state::native::*,
     verifier::{self, layout},
     MiningError,
@@ -212,9 +213,8 @@ fn initial_digest(currency: &NativeCurrency, address: &Address, number: u64) -> 
     )
 }
 pub(crate) fn proof_window(epoch: &NativeEpoch) -> Result<()> {
-    let time = now()?;
     require!(
-        epoch.seed != [0; 32] && time >= epoch.commit_deadline && time < epoch.proof_deadline,
+        lifecycle::in_proof_window(epoch, now()?),
         MiningError::WrongWindow
     );
     Ok(())
@@ -254,7 +254,7 @@ pub fn start_epoch(context: &mut Context<StartEpochAccountConstraints>, number: 
                 StartingHash::Expired
             );
         require!(
-            time >= previous.commit_deadline || hash_expired,
+            lifecycle::commit_window_over(previous.commit_deadline, time) || hash_expired,
             MiningError::WrongWindow
         );
     } else {
@@ -320,7 +320,8 @@ pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> 
         MiningError::WrongDomain
     );
     require!(
-        now()? < epoch.commit_deadline && Clock::get()?.slot > epoch.start_slot,
+        !lifecycle::commit_window_over(epoch.commit_deadline, now()?)
+            && Clock::get()?.slot > epoch.start_slot,
         MiningError::WrongWindow
     );
     let hash = match starting_hash(
@@ -365,7 +366,7 @@ pub fn record_commitment(
         MiningError::WrongDomain
     );
     require!(
-        epoch.seed != [0; 32] && now()? < epoch.commit_deadline,
+        lifecycle::in_commit_window(epoch, now()?),
         MiningError::WrongWindow
     );
     let commitment = &mut context.accounts.commitment;
@@ -571,7 +572,7 @@ pub fn write_native_proof(
         &context.accounts.instructions,
     )?;
     let state = &mut context.accounts.verification;
-    require!(now()? < state.expires, MiningError::WrongWindow);
+    require!(lifecycle::live(state.expires, now()?), MiningError::WrongWindow);
     require!(
         state.core.phase == verifier::phase::BIND && state.core.verified == 0,
         MiningError::AlreadyVerified
@@ -823,7 +824,7 @@ pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstrain
     require!(
         (context.accounts.claim.admitted == 1 || context.accounts.claim.admitted == 2)
             && context.accounts.claim.collected == 1
-            && now()? >= context.accounts.claim.expires,
+            && lifecycle::retired(context.accounts.claim.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
@@ -837,7 +838,7 @@ pub fn close_native_commitment(
     )?;
     require!(
         context.accounts.commitment.registered == 1
-            && now()? >= context.accounts.commitment.expires,
+            && lifecycle::retired(context.accounts.commitment.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
@@ -851,10 +852,12 @@ pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstrain
     let currency = &context.accounts.currency;
     require!(
         epoch.currency == *currency.address()
-            && epoch.number != currency.latest_epoch
-            && epoch.number != currency.last_seeded_epoch
-            && now()? >= epoch.proof_deadline
-            && epoch.collected_count == epoch.count,
+            && lifecycle::epoch_retirable(
+                epoch,
+                currency.latest_epoch,
+                currency.last_seeded_epoch,
+                now()?
+            ),
         MiningError::NotFinal
     );
     Ok(())

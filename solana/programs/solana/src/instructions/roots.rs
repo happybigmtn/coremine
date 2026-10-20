@@ -61,7 +61,7 @@ use super::{
     native::{now, verified_work},
     tip::{tip_authorization_hash, tip_commitment},
 };
-use crate::state::native::*;
+use crate::{lifecycle, state::native::*};
 use anchor_lang::address;
 pub fn root_work_commitment(fingerprint: &[u8; 32], tip: u64, payee: Option<Address>) -> [u8; 32] {
     if tip == 0 {
@@ -101,7 +101,7 @@ pub fn record_native_root(
         MiningError::WrongDomain
     );
     require!(
-        a.epoch.seed != [0; 32] && now()? < a.epoch.commit_deadline,
+        lifecycle::in_commit_window(&a.epoch, now()?),
         MiningError::WrongWindow
     );
     if a.root.registered == 1 {
@@ -282,7 +282,7 @@ pub fn write_native_root_path(
         p.currency == *a.currency.address(),
         MiningError::WrongDomain
     );
-    require!(now()? < p.expires && p.ready == 0, MiningError::WrongWindow);
+    require!(lifecycle::live(p.expires, now()?) && p.ready == 0, MiningError::WrongWindow);
     require!(
         expected_cursor == p.cursor && !siblings.is_empty() && siblings.len() <= 8,
         MiningError::InvalidLength
@@ -330,7 +330,7 @@ pub(crate) fn checked_root_membership(
             && p.ready == 1
             && p.cursor == p.length
             && p.commitment == *value
-            && now()? < p.expires,
+            && lifecycle::live(p.expires, now()?),
         MiningError::CommitmentMissing
     );
     Ok(())
@@ -348,7 +348,7 @@ pub fn close_native_root_path(
         MiningError::WrongDomain
     );
     require!(
-        now()? >= context.accounts.membership.expires,
+        lifecycle::retired(context.accounts.membership.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
@@ -363,7 +363,7 @@ pub fn close_native_root(context: &mut Context<CloseNativeRootAccountConstraints
         MiningError::WrongDomain
     );
     require!(
-        now()? >= context.accounts.root.expires,
+        lifecycle::retired(context.accounts.root.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
