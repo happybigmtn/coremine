@@ -1817,7 +1817,27 @@ export class NativeMiningClient {
         }),
       );
     }
-    if (clock.unixTimestamp >= epoch.proofDeadline) return "expired";
+    if (clock.unixTimestamp >= epoch.proofDeadline) {
+      // The epoch ended before this claim was collected (for example while the worker was
+      // stopped): its proof and commitment can never complete, so recover their rent first.
+      if (this.options.recoverRent && state.transcript) {
+        const verification = await this.pda("native-proof", addrBytes(this.options.currency),
+          addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript));
+        if ((await this.program.account.nativeVerification.fetchNullable(verification, this.readOptions())).exists)
+          return this.submit("close-progress", this.program.instruction.closeNativeProof({ accounts: {
+            instructions: INSTRUCTIONS, currency: this.options.currency, verification,
+            refund: this.options.signer.address } }));
+      }
+      if (this.options.recoverRent && state.commitment) {
+        const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment));
+        const registered = await this.program.account.nativeCommitment.fetchNullable(commitment, this.readOptions());
+        if (registered.exists)
+          return this.submit("close-commitment", this.program.instruction.closeNativeCommitment({ accounts: {
+            instructions: INSTRUCTIONS, currency: this.options.currency, commitment,
+            refund: registered.data.rentRecipient } }));
+      }
+      return "expired";
+    }
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");
     if(this.paidTip?.pdaAuthorization) await this.requirePdaWorkConsent(config,epoch);
