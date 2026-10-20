@@ -140,8 +140,8 @@ def as_hex(data):
 class Run:
     """One epoch mined by this program's own transactions.
 
-    Two seams let an installed package run this miner inside its own checked runtime (PRRP's
-    `perp_services/direct_client.py` is that adapter; the tests' stand-ins are the other): `checked_runtime=`
+    Two seams let an installed package run this miner inside its own checked runtime (a configuration's
+    installed client is that adapter; the tests' stand-ins are the other): `checked_runtime=`
     verifies the settings and the mine in place of `sending_chains.admit` and gives the guarded transports, and
     `send_transaction=` replaces the sender's hand-over and wait with the package's own replacement policy (see
     `send`). Without them the run admits the chain itself and sends through `perp_services.transaction_sender`."""
@@ -414,7 +414,7 @@ class Run:
         rules are the sender's (`perp_services/transaction_sender.py`).
 
         `send_transaction=` (given to `Run`) replaces the sender's hand-over and wait, and nothing else: an
-        installed client with its own replacement policy (PRRP's checked package) is given this run's sending
+        installed client with its own replacement policy (a configuration's checked package) is given this run's sending
         account and the call with the sender's limit and first bid, and answers (transaction, receipt or None)."""
         self.runtime_guard()
         data = selector(signature) + encode(list(types), list(values))
