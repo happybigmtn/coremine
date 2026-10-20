@@ -77,49 +77,52 @@ const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const addrBytes = (a: Address) => new Uint8Array(getAddressEncoder().encode(a));
-/** Mining transactions carry a check/advance prefix built for one latest epoch.
- * Signed bytes may land after another caller or a deadline moved that boundary;
- * only this program's own prefix refusing for exactly that reason is retryable. */
-export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
+/** The mining-program instruction a finalized failure names: its IDL name and custom error
+ * code. Undefined when the failing instruction is not this program's, or not a custom error. */
+function failedMiningInstruction(wireBase64: string, rpcError: unknown): { name: string; code: number } | undefined {
   const failure = customInstructionFailure(rpcError);
-  const codes = idl.errors.filter((entry) => entry.name === "WrongDomain" || entry.name === "EpochAdvanceRequired")
-    .map((entry) => entry.code);
-  if (!failure || codes.length !== 2 || !codes.includes(failure.code)) return false;
+  if (!failure) return undefined;
   const message = getCompiledTransactionMessageDecoder().decode(
     getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
   // Mining transactions are compiled as version 0 messages without lookup tables.
   const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
-  if (!instruction || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return false;
-  return ["check_epoch_advance", "advance_epoch"].some((name) => {
-    const expected = idl.instructions.find((entry) => entry.name === name)?.discriminator;
-    return expected !== undefined && instruction.data?.length === expected.length
-      && expected.every((value, index) => instruction.data?.[index] === value);
-  });
+  if (!instruction?.data || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return undefined;
+  const data = instruction.data;
+  const match = idl.instructions.find((entry) => data.length >= entry.discriminator.length
+    && entry.discriminator.every((value, index) => data[index] === value));
+  return match ? { name: match.name, code: failure.code } : undefined;
+}
+const errorCode = (name: string) => {
+  const code = idl.errors.find((entry) => entry.name === name)?.code;
+  if (code === undefined) throw new Error(`The IDL has no ${name} error`);
+  return code;
+};
+/** Mining transactions carry a check/advance prefix built for one latest epoch.
+ * Signed bytes may land after another caller or a deadline moved that boundary;
+ * only this program's own prefix refusing for exactly that reason is retryable. */
+export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failed = failedMiningInstruction(wireBase64, rpcError);
+  return failed !== undefined && ["check_epoch_advance", "advance_epoch"].includes(failed.name)
+    && [errorCode("WrongDomain"), errorCode("EpochAdvanceRequired")].includes(failed.code);
 }
 /** System program AccountAlreadyInUse, from creating an epoch account that already exists. */
 const ACCOUNT_ALREADY_IN_USE = 0;
-/** Epoch start and seed transactions race every other miner of the currency. When two land at
- * once, the second fails because the first already made the state it would have made: its
+/** Epoch start and seed transactions race every other miner of the currency. When two are sent
+ * at once, the second fails because the first already made the state it would have made: its
  * epoch account exists (start_epoch: AccountAlreadyInUse), or the epoch moved on (WrongDomain,
- * WrongWindow, or SeedUnavailable for fix_seed). Only the step instruction itself failing for
- * exactly those reasons is retryable; the caller rereads the chain and continues. */
-export function isLostEpochRaceFailureV1(wireBase64: string, rpcError: unknown): boolean {
-  const failure = customInstructionFailure(rpcError);
-  if (!failure) return false;
-  const code = (name: string) => idl.errors.find((entry) => entry.name === name)?.code;
-  const races: Record<string, Array<number | undefined>> = {
-    start_epoch: [ACCOUNT_ALREADY_IN_USE, code("WrongDomain"), code("WrongWindow")],
-    fix_seed: [code("WrongDomain"), code("WrongWindow"), code("SeedUnavailable")],
+ * WrongWindow, or SeedUnavailable for fix_seed). The loser rereads the chain and continues. */
+export function isLostEpochRaceV1(instruction: string, code: number): boolean {
+  const races: Record<string, ReadonlyArray<number>> = {
+    start_epoch: [ACCOUNT_ALREADY_IN_USE, errorCode("WrongDomain"), errorCode("WrongWindow")],
+    fix_seed: [errorCode("WrongDomain"), errorCode("WrongWindow"), errorCode("SeedUnavailable")],
   };
-  const message = getCompiledTransactionMessageDecoder().decode(
-    getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
-  const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
-  if (!instruction || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return false;
-  return Object.entries(races).some(([name, codes]) => {
-    const expected = idl.instructions.find((entry) => entry.name === name)?.discriminator;
-    return expected !== undefined && codes.includes(failure.code) && instruction.data?.length !== undefined
-      && instruction.data.length >= expected.length && expected.every((value, index) => instruction.data?.[index] === value);
-  });
+  return races[instruction]?.includes(code) ?? false;
+}
+/** A start or seed that landed and failed because it lost the race (see isLostEpochRaceV1).
+ * Only the step instruction itself failing for exactly those reasons is retryable. */
+export function isLostEpochRaceFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failed = failedMiningInstruction(wireBase64, rpcError);
+  return failed !== undefined && isLostEpochRaceV1(failed.name, failed.code);
 }
 const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
 const raw = (a: string) =>
@@ -708,6 +711,11 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
       if (!starting && unavailable && error instanceof SimulationRefused && error.instructionCustomError(2, unavailable.code))
         return result("waiting-starting-hash", "retry-later", epoch, number);
+      // Another miner's start or seed is ahead of the finalized reads: this one already fails in
+      // simulation (the step is the third instruction, after the compute budget). Reread later.
+      const refused = error instanceof SimulationRefused ? customInstructionFailure(error.rpcError) : undefined;
+      if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code))
+        return result("pending", "refresh", epoch, number);
       throw error;
     }
     // A successful/finalized start or seed call may race a competing caller or be

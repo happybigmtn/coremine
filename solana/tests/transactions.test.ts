@@ -26,7 +26,7 @@ import {
   type NativeSubmissionBudget,
   type RetryableFailure,
 } from "../client/transactions.js";
-import { PROGRAM, isLostEpochRaceFailureV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
+import { PROGRAM, isLostEpochRaceFailureV1, isLostEpochRaceV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
 import idl from "../idl/coremine.json" with { type: "json" };
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
@@ -657,4 +657,17 @@ test("a start or seed that lost a race to another miner retires its wire for a r
   } finally {
     await fixture.dispose();
   }
+});
+
+test("a start or seed refused in simulation for a lost race is the same race, by instruction and code", () => {
+  // Before the winner's epoch is visible at the finalized reads, the loser's own simulation
+  // (at confirmed) already fails with the codes a landed loser would have: that is a reread, not
+  // a failed step.
+  const codes = (name: string) => idl.errors.find((entry) => entry.name === name)!.code;
+  for (const [name, code, expected] of [
+    ["start_epoch", 0, true], ["start_epoch", codes("WrongDomain"), true], ["start_epoch", codes("WrongWindow"), true],
+    ["start_epoch", codes("SeedUnavailable"), false], ["start_epoch", codes("IntegerOverflow"), false],
+    ["fix_seed", codes("WrongDomain"), true], ["fix_seed", codes("WrongWindow"), true], ["fix_seed", codes("SeedUnavailable"), true],
+    ["fix_seed", 0, false], ["advance_epoch", codes("WrongDomain"), false],
+  ] as const) assert.equal(isLostEpochRaceV1(name, code), expected, `${name} ${code}`);
 });
