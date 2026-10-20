@@ -64,35 +64,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eth_abi import decode, encode
 from eth_account import Account
-from eth_utils import keccak, to_checksum_address
+from eth_utils import to_checksum_address
 from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
 from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison
 from perp_services.request_deadline import DeadlineHandler
 from perp_services.sending_chains import LISTEN, LOCAL, NotAdmitted, admit, allowed
 from perp_services.transaction_sender import NotSent, Sender
+from perp_services import mine_interface as mine_reads
+# The mine's interface, declared once in perp_services/mine_interface.py.
+from perp_services.mine_interface import (INTERFACE_VERSION, LEAVES_RECORDED, REFUSALS, SEED_PENDING, START_EPOCH,
+                                          STATES, WORK_WINDOW, selector)
 
-INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 LISTEN_ON = '127.0.0.1'
 LARGEST_BODY = 1_024       # bytes of one submission; a longer one is not read
 REQUEST_SECONDS = 10       # how long one connection may take to send its request
 MOST_CONNECTIONS = 64      # connections served at one time; one more is closed unanswered
 NOTHING_SENT, SENT_KNOWN, SENT_UNKNOWN = 'nothing_sent', 'sent_known', 'sent_unknown'
-
-# The mine's states and the steps of advance, as `latest()` reports them.
-NOT_STARTED, SEED_PENDING, WORK_WINDOW, PROOF_WINDOW, FINAL, VOID = range(6)
-STATES = ('not_started', 'seed_pending', 'work_window', 'proof_window', 'final', 'void')
-NOTHING, FIX_SEED, START_EPOCH = range(3)
-LATEST = ['uint256', 'bytes32', 'uint256', 'uint256', 'uint256', 'uint8', 'uint8']
-
-# The mine's refusals of a recording by the code of docs/specs/prrp/interfaces.md, section 4.
-REFUSALS = {keccak(text=signature)[:4]: code for signature, code in {
-    'WorkWindowClosed(uint256,uint256)': 'work_window_closed',
-    'SeedNotAvailable(uint256)': 'seed_not_available',
-    'EpochNotStarted(uint256)': 'seed_not_available',
-    'EpochVoid(uint256)': 'epoch_void',
-}.items()}
-
 
 class Refused(Exception):
     """The program does not start, or a submission is not taken. `sent` is the field of interfaces.md, section 4."""
@@ -108,10 +96,6 @@ PRINTING = threading.Lock()
 def say(step, **fields):
     with PRINTING:
         print(json.dumps(dict(step=step, **fields)), flush=True)
-
-
-def selector(signature):
-    return keccak(text=signature)[:4]
 
 
 def as_hex(data):
@@ -260,12 +244,10 @@ class Aggregator:
 
     def look(self):
         """The latest epoch as the mine reports it, with the block the answer is from."""
-        (answer,), block = self.read([('latest()', [], [], LATEST)])
-        number, seed, start, commit_deadline, _, state, due = answer
-        start_block = number and self.read([('epoch(uint256)', ['uint256'], [number],
-                                             ['uint64'] + ['uint256'] * 9)])[0][0][0]
-        return dict(number=number, seed=seed, start=start, commit_deadline=commit_deadline, state=state, due=due,
-                    start_block=start_block, block_number=block.block_number,
+        (answer,), block = self.read([mine_reads.latest()])
+        fields = mine_reads.latest_fields(answer)
+        start_block = fields['number'] and self.read([mine_reads.epoch(fields['number'])])[0][0][0]
+        return dict(fields, start_block=start_block, block_number=block.block_number,
                     block_timestamp=block.block_timestamp)
 
     def now(self, view):
@@ -402,7 +384,7 @@ class Aggregator:
                                 sent=SENT_KNOWN if batch.block_number is not None else SENT_UNKNOWN, **said,
                                 transaction=batch.transaction, block_number=batch.block_number,
                                 root=batch.root and as_hex(batch.root), position=position,
-                                path=[as_hex(node) for node in path_in(batch.commitments, position)])
+                                path=[as_hex(node) for node in mine_reads.leaf_path(batch.commitments, position)])
             return dict(code='accepted', sent=NOTHING_SENT, **said)
 
     # ------------------------------------------------------------------ the loop
@@ -518,7 +500,7 @@ class Aggregator:
 
     def posted(self, intake, batch, receipt):
         root = next((log['topics'][2] for log in receipt['logs']
-                     if log['topics'][0] == as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))), None)
+                     if log['topics'][0] == as_hex(LEAVES_RECORDED)), None)
         with self.lock:
             batch.root, batch.transaction = root and bytes.fromhex(root[2:]), receipt['transactionHash']
             batch.block_number = int(receipt['blockNumber'], 16)
@@ -682,23 +664,6 @@ def replaced(held, shown):
     if held is None:
         return False
     return held[:2] != shown[:2] or (held[2] not in (None, bytes(32)) and held[2] != shown[2])
-
-
-def path_in(commitments, position):
-    """The path of the commitment at `position` in the tree `recordLeaves` computes: leaf i is
-    hash(0x00 ‖ commitment i), the row is extended with 32 zero bytes up to the next power of two, and
-    neighbours are paired left to right with hash(0x01 ‖ left ‖ right)."""
-    row = [keccak(b'\x00' + commitment) for commitment in commitments]
-    width = 1
-    while width < len(row):
-        width *= 2
-    row += [bytes(32)] * (width - len(row))
-    path = []
-    while len(row) > 1:
-        path.append(row[position ^ 1])
-        row = [keccak(b'\x01' + left + right) for left, right in zip(row[::2], row[1::2])]
-        position >>= 1
-    return path
 
 
 def main(argv=None):

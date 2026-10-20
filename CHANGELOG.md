@@ -20,6 +20,20 @@
   import it, and use `EndpointComparison.settled_through()` instead when they
   move onto Coremine's `perp_services`. `sending_chains.endpoint_allowed` is
   `allowed(url, RPC, CONFIGURED)`.
+- EVM worker state, chain-layer seam and mine interface (same review,
+  candidates 12 and 14, and the mine-client adapter). `perp_miner/worker_state.py`
+  owns the worker directory (lock, stop request, the versioned state file
+  defined once, `Totals` as instance state) and the pure restart decision;
+  `keep_mining.Mining` keeps the loop and `keep_mining.parser()` the command line,
+  and `mine_epoch.SAID` and `keep_mining.TOTALS` are gone. The chain layers inherit
+  `contracts/perp/src/chains/common/OrdinaryEvm.sol` (executable code of every
+  PRRP profile and named configuration unchanged); the forge profile `evm` runs
+  `test/chains/evm/` over the generic layer, and the broken
+  `elysium-test-values` and `checklist-standin` profiles are removed.
+  `perp_services/mine_interface.py` declares the mine's version, states, events,
+  refusals, typed reads and `recordLeaves` tree once for the miners and the
+  aggregator, and `tests/test_perp_mine_interface.py` holds the declarations
+  against the contract source.
 - Rewrite the README as what Coremine is, deploying a coin and starting the
   worker on EVM and Solana (scratch ticket 08). The modulus trust warning comes
   before any command; the status narrative it carried moved unchanged to
