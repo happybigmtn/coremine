@@ -25,7 +25,11 @@ function delay(policy: RpcRetryPolicyV1, attempt: number, retryAfter: string | n
   return Math.min(policy.maximumDelayMs, backoff) + Math.floor(Math.random() * 250);
 }
 
-export function retryingTransport(transport: RpcTransport, policy: RpcRetryPolicyV1 = DEFAULT_RPC_RETRY): RpcTransport {
+/** Called before each resend: the HTTP status, the attempt that was refused and the delay. */
+export type RpcRetryObserver = (retry: { status: number; attempt: number; delayMs: number }) => void;
+
+export function retryingTransport(transport: RpcTransport, policy: RpcRetryPolicyV1 = DEFAULT_RPC_RETRY,
+  observe?: RpcRetryObserver): RpcTransport {
   return (async (config: Parameters<RpcTransport>[0]) => {
     for (let attempt = 1; ; attempt++) {
       try { return await transport(config); }
@@ -33,13 +37,17 @@ export function retryingTransport(transport: RpcTransport, policy: RpcRetryPolic
         if (!isSolanaError(thrown, SOLANA_ERROR__RPC__TRANSPORT_HTTP_ERROR) || !BUSY.has(thrown.context.statusCode)
           || attempt >= policy.attempts) throw thrown;
         const headers = thrown.context.headers as { get?: (name: string) => string | null } | undefined;
-        await new Promise((done) => setTimeout(done, delay(policy, attempt, headers?.get?.("retry-after"))));
+        const delayMs = delay(policy, attempt, headers?.get?.("retry-after"));
+        observe?.({ status: thrown.context.statusCode, attempt, delayMs });
+        await new Promise((done) => setTimeout(done, delayMs));
       }
     }
   }) as RpcTransport;
 }
 
-/** createSolanaRpc, with busy answers retried. */
+/** createSolanaRpc, with busy answers retried and each retry reported as a JSON line on stderr. */
 export function createWorkerRpc(url: string, policy: RpcRetryPolicyV1 = DEFAULT_RPC_RETRY) {
-  return createSolanaRpcFromTransport(retryingTransport(createDefaultRpcTransport({ url }), policy));
+  const host = new URL(url).host;
+  return createSolanaRpcFromTransport(retryingTransport(createDefaultRpcTransport({ url }), policy,
+    (retry) => process.stderr.write(`${JSON.stringify({ rpcRetry: { endpoint: host, ...retry } })}\n`)));
 }

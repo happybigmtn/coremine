@@ -23,6 +23,15 @@ async function worker(...argv: Array<string>): Promise<{ code: number; output: R
   });
 }
 
+async function workerWithStderr(...argv: Array<string>) {
+  return new Promise<{ code: number; output: Record<string, unknown>; stderr: string }>((resolve, reject) => {
+    execFile(process.execPath, ["--import", "tsx", "client/worker.ts", ...argv], { cwd: solana }, (error, stdout, stderr) => {
+      if (error && typeof error.code !== "number") return reject(error);
+      resolve({ code: error ? Number(error.code) : 0, output: JSON.parse(stdout) as Record<string, unknown>, stderr });
+    });
+  });
+}
+
 test("worker refuses unsupported arguments with one JSON document", async () => {
   for (const argv of [[], ["mine"], ["start"], ["start", "--config"], ["start", "--config", "a", "--config", "b"],
     ["start", "--config", "a", "extra"], ["start", "--config", "a", "--rpc", "b"]]) {
@@ -321,10 +330,15 @@ test("worker waits out a public endpoint's rate limit (HTTP 429) instead of fail
     await writeFile(statePath, JSON.stringify({ ...state, next: 2, active: [],
       epochs: [{ journey: "0001", epoch: ADDRESS, epochNumber: "7", outcome: "collected" }] }), { mode: 0o600 });
     rpc.limit(3);
-    const { code, output } = await worker("status", "--config", path);
+    const { code, output, stderr } = await workerWithStderr("status", "--config", path);
     assert.equal(code, 0, JSON.stringify(output));
     assert.equal(output.chainError, undefined, JSON.stringify(output));
     assert.equal((output.budget as Record<string, unknown>).balanceLamports, "250000000");
+    // Each busy answer is reported on stderr, so an operator can see the endpoint's rate limit.
+    const retries = stderr.split("\n").filter(Boolean).map((line) => JSON.parse(line) as Record<string, any>)
+      .filter((line) => line.rpcRetry);
+    assert.equal(retries.length, 3);
+    assert.deepEqual(retries.map((line) => line.rpcRetry.status), [429, 429, 429]);
   } finally {
     await rpc.close();
     await rm(directory, { recursive: true, force: true });
