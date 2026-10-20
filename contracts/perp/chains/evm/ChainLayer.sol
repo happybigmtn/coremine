@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {ChainRules, ChainKind} from "../../src/chains/common/ChainRules.sol";
+import {ChainKind} from "../../src/chains/common/ChainRules.sol";
+import {OrdinaryEvm} from "../../src/chains/common/OrdinaryEvm.sol";
 import {ChainConfiguration} from "chain-configuration/ChainConfiguration.sol";
 
 /// @notice The generic EVM chain layer of a named independent configuration
@@ -14,18 +15,12 @@ import {ChainConfiguration} from "chain-configuration/ChainConfiguration.sol";
 ///   other chain number.
 /// - Approved configurations: `MINE` for `CoreMine` and `TOKEN` for `CoreToken`, the
 ///   fingerprints of the configuration's constructor values.
-/// - Block reference and hash: the ordinary block number and block hash. A hash stays readable
+/// - Block reference and hash, and the call rule: the ordinary EVM's (`OrdinaryEvm`). A hash stays readable
 ///   for 256 blocks.
 /// - The mine's gas figures are those measured for the built mine on a local node priced as
 ///   Ethereum at Cancun (2,048-bit modulus, 64 primality rounds). They are not a measurement on
 ///   any public chain; a release measures its own chain before any public deployment.
-abstract contract ChainLayer is ChainRules {
-    /// @notice For how many blocks after a block its hash can still be read.
-    uint256 internal constant READABLE_BLOCK_HASHES = 256;
-
-    /// What `_callGasHandedOn` takes off beside the chain's own share.
-    uint256 private constant CALL_SETUP_GAS = 1_000;
-
+abstract contract ChainLayer is OrdinaryEvm {
     // The constant is written first so that the compiled comparison is the one the layer generated
     // before this file existed, and a named configuration's code stays byte for byte the same.
     function _chainKind(uint256 chainNumber) internal pure override returns (ChainKind) {
@@ -37,14 +32,6 @@ abstract contract ChainLayer is ChainRules {
         if (contractName == "CoreMine") return ChainConfiguration.MINE;
         if (contractName == "CoreToken") return ChainConfiguration.TOKEN;
         return bytes32(0);
-    }
-
-    function _blockReference() internal view virtual override returns (uint256) {
-        return block.number;
-    }
-
-    function _blockHashAt(uint256 blockReference) internal view virtual override returns (bytes32) {
-        return blockhash(blockReference);
     }
 
     /// An item is started only if this much gas can be given to it. The dearest item, a proof
@@ -85,13 +72,5 @@ abstract contract ChainLayer is ChainRules {
     /// more than a tenth of a 3,000,000-gas block unused.
     function _mineMaxCollections() internal pure virtual override returns (uint256) {
         return 24;
-    }
-
-    /// A call hands on at most 63 of every 64 units of the gas left when it is made, as on
-    /// Ethereum. The gas left is read some steps before the call, and the call is charged 100
-    /// gas for an address already in use, so 1,000 more is taken off: several times those steps.
-    function _callGasHandedOn(uint256 gasLeft) internal pure virtual override returns (uint256) {
-        uint256 held = gasLeft / 64 + CALL_SETUP_GAS;
-        return gasLeft > held ? gasLeft - held : 0;
     }
 }

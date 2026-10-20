@@ -14,6 +14,23 @@ A named independent configuration (`configurations/<name>.json`) is built over t
 generic EVM layer in `contracts/perp/chains/evm/`, which reads the configuration's
 generated `ChainConfiguration` library (chain number and approval fingerprints).
 
+The chain layer is the seam between the core contracts and a chain. Its shared
+answers for an ordinary EVM chain (block number and block hash, a hash readable
+for 256 blocks, a call that hands on 63/64 of the gas) are one base,
+`contracts/perp/src/chains/common/OrdinaryEvm.sol`; each layer inherits it and
+states only how its chain differs (its chain numbers, approvals and gas figures;
+Elysium also its block reference and hash, read from the contract at `0x64`).
+The base left the executable code of every PRRP profile and of both named
+configurations byte for byte as it was (`scripts/coremine_configured_artifacts.py`,
+metadata off, against main 84edb30). The core is tested through two adapters: the
+suite under `contracts/perp/test/` runs over PRRP's HyperEVM layer, and
+`FOUNDRY_PROFILE=evm forge test --root contracts/perp --offline` runs
+`test/chains/evm/` over the generic layer with `copper-local`'s generated
+configuration (its admitted deployments, the figures it sets, and the block an
+epoch starts and is seeded from). The generic layer lists no local chain number and
+approves only its configuration's values, so the rest of the suite, which deploys
+test values on 31337, cannot run over it.
+
 PRRP is one configuration, kept apart from the kit:
 
 - `contracts/perp/configurations/prrp/`: the `PrrpMine` and `PrrpToken` adapters
@@ -129,6 +146,7 @@ The full description is in [the miner's guide](../perp_miner/README.md), section
 uv run python -B -m coremine.vectors configurations/prrp-local.json --out build/prrp-vectors.json
 uv run python -B -m coremine.vectors configurations/copper-local.json --out build/copper-vectors.json
 forge test --root contracts/perp --offline
+FOUNDRY_PROFILE=evm forge test --root contracts/perp --offline
 uv run python -B -m unittest discover -s tests -v
 ```
 
