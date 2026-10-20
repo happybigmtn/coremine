@@ -3,6 +3,7 @@ import { copyNativeAggregatePlanV1, nativeAggregateBindingV1, prepareNativeAggre
 import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, buildNativeRootPathWritesV1 } from "./root-v1.js";
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
+import { LEGACY_LOADERS, UPGRADEABLE_LOADER, verifyExecutablePinV1, type NativeExecutablePinV1 } from "./executable-pin.js";
 import { join } from "node:path";
 import { lstat } from "node:fs/promises";
 import gateIdl from "../idl/token-gate.json" with { type: "json" };
@@ -17,9 +18,6 @@ import {
   createSignableMessage,
   isMessagePartialSigner,
   getAddressEncoder,
-  getAddressDecoder,
-  getU32Decoder,
-  getU8Decoder,
   isSome,
   getBase58Decoder,
   getBase58Encoder,
@@ -223,14 +221,7 @@ export function validateNativeStartupDataV1(manifest: unknown, observations: unk
   return { ...result, supplied_data: "consistent", refusals };
 }
 
-/** Pins come from a trusted deployment manifest, never from the RPC being admitted.
- * Hashes include the exact allocated account bytes (and padding), not a build template. */
-export interface NativeExecutablePinV1 {
-  owner: Address;
-  accountSha256: string;
-  codeSha256: string;
-  programData?: { address: Address; accountSha256: string; upgradeAuthority: Address | null };
-}
+export type { NativeExecutablePinV1 } from "./executable-pin.js";
 export interface NativeDeploymentAdmissionV1 {
   version: 1;
   genesis: string;
@@ -242,9 +233,6 @@ export interface NativeDeploymentAdmissionV1 {
   programs: { mining: NativeExecutablePinV1; gate: NativeExecutablePinV1;
     token: NativeExecutablePinV1; associated: NativeExecutablePinV1 };
 }
-const UPGRADEABLE_LOADER = address("BPFLoaderUpgradeab1e11111111111111111111111");
-const LEGACY_LOADERS: Array<Address> = [address("BPFLoader1111111111111111111111111111111111"),
-  address("BPFLoader2111111111111111111111111111111111")];
 const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 /** Rounds of admission snapshots read before differing finalized slots are a disagreement. */
@@ -398,28 +386,19 @@ async function readNativeDeploymentV1(options: {
     if (account.space !== BigInt(data.length)) throw new Error("Deployment admission account layout differs");
     return data;
   };
-  for (const [program, pin] of programs) {
-    const encoded = bytes(program, pin.owner, true);
-    if (accountHash(encoded) !== pin.accountSha256) throw new Error("Deployment admission executable account hash differs");
-    let code = encoded;
-    if (pin.programData) {
-      const canonical = (await getProgramDerivedAddress({ programAddress: UPGRADEABLE_LOADER, seeds: [addrBytes(program)] }))[0];
-      const linked = getStructDecoder([["kind", getU32Decoder()], ["address", getAddressDecoder()]]).decode(encoded);
-      if (encoded.length !== 36 || linked.kind !== 2 || linked.address !== pin.programData.address || linked.address !== canonical)
-        throw new Error("Deployment admission ProgramData link differs");
-      const data = bytes(linked.address, UPGRADEABLE_LOADER, false);
-      // Pinned loader-v3 UpgradeableLoaderState: Program=36B; ProgramData metadata=45B.
-      const metadata = getStructDecoder([["kind", getU32Decoder()], ["slot", getU64Decoder()],
-        ["hasAuthority", getU8Decoder()], ["authority", getAddressDecoder()]]).decode(data);
-      if (data.length <= 45 || metadata.kind !== 3 || metadata.slot > first.context.slot
-        || metadata.hasAuthority > 1 || (metadata.hasAuthority === 0 ? null : metadata.authority) !== pin.programData.upgradeAuthority
-        || accountHash(data) !== pin.programData.accountSha256)
-        throw new Error("Deployment admission ProgramData metadata/hash/upgrade authority differs");
-      code = data.slice(45);
-    }
-    if (code.length < 4 || code[0] !== 0x7f || code[1] !== 0x45 || code[2] !== 0x4c || code[3] !== 0x46
-      || accountHash(code) !== pin.codeSha256) throw new Error("Deployment admission program code hash differs");
-  }
+  /** An account as the chain holds it; the pin module checks its owner and flags. */
+  const chainAccount = (key: Address) => {
+    const account: AdmissionAccount | undefined = bank.get(key);
+    if (!account || account.data[1] !== "base64")
+      throw new Error("Deployment admission account owner/executable/encoding differs");
+    const data = new Uint8Array(getBase64Encoder().encode(account.data[0]));
+    if (account.space !== BigInt(data.length)) throw new Error("Deployment admission account layout differs");
+    return { owner: account.owner, executable: account.executable, bytes: data };
+  };
+  for (const [program, pin] of programs)
+    await verifyExecutablePinV1(program, pin, { program: chainAccount(program), ...(pin.programData
+      ? { programData: { address: pin.programData.address, ...chainAccount(pin.programData.address) } } : {}) },
+    first.context.slot);
   // Every code account now matches its pin: later reads of this run may slice it.
   if (!sliced) verifiedCode.set(codeKey, { at: Date.now(),
     accounts: new Map([...codeAccounts].map((key) => [key, bank.get(key)!])) });

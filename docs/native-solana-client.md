@@ -788,7 +788,15 @@ ProgramData metadata, including trailing padding. A build-template/raw-file hash
 not match a deployed allocated account. Only the two legacy BPF loaders and the
 upgradeable loader are supported; other loaders fail closed. Pins must come from a
 trusted deployment decision, never be populated as expected values from the RPC
-being checked. `nativeDeploymentCurrencyHashV1` canonically hashes decoded native
+being checked. One module, `client/executable-pin.ts`, owns these loader layouts:
+`executablePinFromChainV1` computes a pin from the account bytes a chain holds (with the
+local build and intended upgrade authority for a program the deployer built: the chain
+must hold exactly that code, zero padded), `verifyExecutablePinV1` checks account bytes
+against a pin, and `loaderV3AccountsV1` writes the accounts loader v3 holds for a build.
+The deployment-manifest and smoke tools compute pins with it and admission verifies with
+it, so a written pin is one admission accepts. A program made `--final` keeps its former
+authority's 32 bytes after the None tag; its pin hashes them as the chain holds them.
+`nativeDeploymentCurrencyHashV1` canonically hashes decoded native
 currency configuration with bigint values in decimal strings and the four operational
 counters omitted; use it only on trusted deployment configuration when preparing pins.
 
