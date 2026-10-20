@@ -13,8 +13,16 @@ S="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$S"
 : "${COREMINE_MINING_KEYPAIR:?}" "${COREMINE_GATE_KEYPAIR:?}"
 tools/localnet-rehearsal.sh start $R > $R.start.out
-# Whatever happens, no worker or validator outlives the check.
-trap 'pkill -f "client/worker.ts (start|resume) --config $R/" 2>/dev/null; tools/localnet-rehearsal.sh stop $R > /dev/null' EXIT
+# Whatever happens, no worker or validator outlives the check, and the check's own exit
+# status is kept.
+worker_pid=""
+cleanup() {
+  local status=$?
+  if [[ -n "$worker_pid" ]]; then kill "$worker_pid" 2>/dev/null || true; fi
+  tools/localnet-rehearsal.sh stop "$R" > /dev/null || true
+  exit "$status"
+}
+trap cleanup EXIT
 source $R/env
 tools/network-deploy.sh programs > /dev/null 2>&1
 tools/network-deploy.sh currency configs/localnet-expiry-check.json > /dev/null 2>&1
@@ -32,9 +40,11 @@ tools/network-deploy.sh fund $(solana-keygen pubkey $W/id.json) 0.5 > /dev/null 
 slot=$(curl -s -X POST -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"getSlot","params":[{"commitment":"finalized"}]}' $COREMINE_URL | jq .result)
 # Start, stop once the proof upload has begun, stay stopped past the proof deadline, start again.
 node --import tsx client/worker.ts start --config $W/worker.json > $W/run-1.json 2> $W/worker.log &
+worker_pid=$!
 for _ in $(seq 1 600); do grep -q '"upload:0"' $W/state/journeys/0001/mining/journey.json 2>/dev/null && break; sleep 1; done
 node --import tsx client/worker.ts stop --config $W/worker.json > $W/stop.json
 wait || true
+worker_pid=""
 sleep 150
 node --import tsx client/worker.ts start --config $W/worker.json > $W/run.json 2>> $W/worker.log || true
 jq -c '{status, reason, epochs}' $W/run.json
