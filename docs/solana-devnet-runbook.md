@@ -210,9 +210,9 @@ It also reports compute units per instruction and the rent locked and refunded. 
 `status` output.
 
 A worker stopped during its proof upload holds one sent transaction that it has not yet
-journaled. Pass that transaction with `--in-flight <signature>` (the `pending.signature` in
-the host's `journeys/*/mining/journey.json`): the debit then includes it, and the comparison
-with the worker's totals leaves it out.
+journaled. Its `status` names it (`active[].pendingSignatures`), and reconcile reads that from
+the status file (or from `--in-flight <signature>`). The debit then includes the transaction,
+and the comparison with the worker's totals leaves it out.
 
 Public devnet allows about 100 requests per 10 s per IP, and reading roughly 300 transactions
 per worker hits that limit. Run the reconciliation for each worker on its own host, which

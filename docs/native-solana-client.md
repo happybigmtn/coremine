@@ -168,7 +168,8 @@ start). It needs the keypair and manifest to check the state root's binding. Exi
 with one JSON document: `status` (`running` while a worker holds the state root,
 otherwise `stopped`); `currentEpoch` (the newest open journey, or null) and `active`,
 each with `journey`, `epoch`, `epochNumber`, committed `transactions`,
-`failedTransactions`, `feeLamports` and whether a transaction is `pending`; `epochs` as
+`failedTransactions`, `feeLamports`, whether a transaction is `pending` and its
+`pendingSignatures` (sent, not yet journaled; it may have landed); `epochs` as
 above; `totals` with `epochsCollected`, `epochsExpired`, committed `transactions`
 (journal actions), `failedTransactions` (transactions that landed and failed, for example
 just after an epoch boundary, and were retried), `feeLamports` (the exact quoted fee of
