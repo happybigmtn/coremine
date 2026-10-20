@@ -13,7 +13,7 @@ own **Follow-ups** list still holds details beyond these lines.
 - solana/client/worker.ts `status`: the reward of a collected epoch whose account was closed is now listed in `rewardsUnavailable`, not summed. Next: record each epoch's `budget / count` in the worker state when its journey closes, so `rewardTokens` survives a close.
 - solana/client/worker.ts `chainPreflight`: every admission error, including an RPC outage, is reported as `deployment_not_admitted`. Next: map transport failures to `rpc_unavailable`.
 - solana/client/worker.ts `attempt`: a `JourneyLockedError` (a miner orphaned by a killed worker) is waited on with no bound. Retries are counted without a sleep while other journeys progress. Next: bound the lease wait and sleep between retries of one journey.
-- solana/client/native-client.ts `readNativeDeploymentV1`: every tick rereads about 1.6 MB of program accounts on three endpoints. Next: pin the program accounts once per run and recheck only mutable state.
+- ~~solana/client/native-client.ts `readNativeDeploymentV1`: every tick rereads about 1.6 MB of program accounts on three endpoints.~~ Done in ticket 15 (f1018b8): code accounts are read in full once per run and every 10 minutes, and sliced to 4 KB otherwise.
 - solana/client/miner.ts `run`: the miner's JSON lines are parsed in two loops (lenient on failure, strict on success). Next: one helper with a strict flag.
 - solana/client/deployment.ts `prepareNativeDeployment`: `created` hand-copies the state that create_currency_v3 writes, and only the cargo SVM tests catch a drift. Next: add an `npm test` check against the IDL account layout, or derive the copy from it.
 - perp_miner/keep_mining.py `main`/`Run.__init__`: `--non-local-chain-id` also skips the checked-configuration fact comparison for a chain that has one (998). Next: require `admit` to pass for listed chains even under the opt-in.
@@ -26,7 +26,7 @@ own **Follow-ups** list still holds details beyond these lines.
 - contracts/perp/foundry.toml: the `elysium-test-values` and `checklist-standin` profiles point at test directories Coremine does not have. Next: remove the profiles or add the directories.
 - tests/test_readme.py: several README commands count as exercised when a string merely exists in a file. Next: run them, or say in the test which commands are only located.
 - tests/test_coremine_native.py `CounterfactualNativeCosts`: the opt-in matched-cost fixture pins a CoreMine.sol hash that main no longer has. Next: re-pin or retire it.
-- solana/tools/local-validator-smoke.ts: the smoke now counts failed landed transactions, but the 17-minute run was not repeated in this pass. Next: run `npm --prefix solana run smoke:validator` once on the merged head.
+- ~~solana/tools/local-validator-smoke.ts: the 17-minute run was not repeated.~~ Done in ticket 15: the one-epoch and three-epoch runs passed on 2026-10-20.
 
 ## Spec axis (open, not blocking)
 
@@ -42,3 +42,12 @@ own **Follow-ups** list still holds details beyond these lines.
 - solana/programs/solana/tests/native_lifecycle.rs: a fresh worktree cannot compile the cargo tests. They `include_bytes!` the untracked `solana/target/legacy-ba87/{solana.so,coremine_token_gate.so,coremine.json}`. Next: document how to produce them (or copy them from the main checkout) in the README test section.
 - README.md build block: `cargo build-sbf` fails with `no such command: +1.95.0-sbpf-solana-v1.57` when the rustup toolchain's bin directory comes before `~/.cargo/bin`, as in the PATH used for the Rust tests. Next: give the test and build PATHs separately in the README.
 - solana/tests/miner-exit.test.ts: "an aborted miner run ends its whole process group" failed once in four runs under CPU load (ticket 11). Next: wait on the process group's exit, not a fixed delay.
+
+## Opened by ticket 15 (Solana localnet rehearsal and devnet, 2026-10-20)
+
+- solana/client/worker.ts: the worker never closes the epoch accounts it started, so each one locks 2.03 M lamports on devnet. `close_native_epoch` is permissionless and refunds the starter. Next: close finished epochs the worker started, or ship a sweeper.
+- solana/client/native-client.ts tick: a proof step makes about 20 RPC calls; public devnet rate-limits nine workers to about one step every 12 to 15 s. Next: fewer reads per step, and a longer `pollIntervalMs` while waiting.
+- Proof verifier: `advance_native_proof` uses up to 1,242,160 compute units (88.7 % of the 1.4 M limit). Next: a CI ceiling at the measured value, and qualify the `--arch v3` build.
+- SIMD-0500 (no new deployments of SBPF v0, v1 or v2) is inactive on devnet and active on a default 4.3 test validator. Next: move releases to `--arch v3` before it activates on devnet or mainnet.
+- solana/tests/miner-exit.test.ts: failed again once under load (passed 3 times alone). Unchanged pre-existing flake.
+- solana/programs/solana/tests (cargo native_client): needs the untracked `target/deploy/coremine_advance_proxy.so` and `coremine_faulty_mine.so`. Next: name them in the README test section.
