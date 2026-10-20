@@ -150,6 +150,43 @@ claim. Without `epochLimit`, the worker mines until it is stopped.
 
 See [the Solana client guide](docs/native-solana-client.md).
 
+### Deploy to a network
+
+The smoke test installs the programs at genesis. A real network needs three things:
+
+1. `solana program deploy`, from a funded deployer, with the keypairs of the program IDs. Nobody holds the keypairs of the IDs in this repository, so set your own with `solana/tools/program-ids.ts`.
+2. The founder's `create_currency_v3`.
+3. A deployment manifest whose pins are rebuilt from your builds.
+
+`solana/tools/network-deploy.sh` runs these steps and records every signature. The
+[devnet runbook](docs/solana-devnet-runbook.md) has the exact commands, the SOL they need and
+the worker hosts. The same steps can be rehearsed locally on a validator that copies devnet's
+feature set:
+
+```sh
+solana/tools/localnet-rehearsal.sh start <work dir>
+solana/tools/localnet-rehearsal.sh deploy <work dir> solana/configs/localnet-rehearsal.json
+solana/tools/localnet-scenarios.sh <work dir>
+solana/tools/localnet-rehearsal.sh stop <work dir>
+```
+
+The `deploy` step deploys both programs, creates the currency and makes the programs final. It
+then checks that the worker admits the final deployment, and that both the CLI and the chain
+refuse an upgrade. The scenarios check five refusals before signing:
+- keypair permissions
+- wrong genesis
+- stale program pins
+- the fee cap
+- insufficient funds
+
+They also run two competing workers. One is killed during its computation and again during
+its proof upload, and the other is stopped and restarted. Everything is then reconciled
+against the chain (`solana/tools/reconcile.ts`).
+
+The deploy step needs `COREMINE_MINING_KEYPAIR` and `COREMINE_GATE_KEYPAIR`: the program
+keypairs whose addresses are the tree's program IDs. What remains before mainnet is in
+[the production gaps](docs/solana-production-gaps.md).
+
 ## Tests
 
 ```sh
