@@ -26,8 +26,18 @@ impl Mine {
         token: Address,
         configure: impl FnOnce(&mut solana::CurrencyParameters),
     ) -> Self {
+        Self::currency_founded_by(Keypair::new(), identity, token, configure)
+    }
+
+    /// [`Mine::currency`] founded by `payer`. A fixed payer makes the currency
+    /// address, and so every proof in it, the same on every run.
+    pub fn currency_founded_by(
+        payer: Keypair,
+        identity: [u8; 32],
+        token: Address,
+        configure: impl FnOnce(&mut solana::CurrencyParameters),
+    ) -> Self {
         let mut svm = LiteSVM::new();
-        let payer = Keypair::new();
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
         svm.add_program(
             coremine_token_gate::ID,
@@ -100,6 +110,24 @@ impl Mine {
         );
         seed(&mut self.svm, &self.payer, self.currency, epoch);
         epoch
+    }
+
+    /// Sends the epoch-advance prefix alone and returns its transaction's
+    /// compute units; it starts or seeds an epoch when one is due.
+    pub fn advance_epoch(&mut self) -> u64 {
+        let config: solana::NativeCurrency = self.state(self.currency);
+        let latest =
+            (config.latest_epoch > 0).then(|| epoch_address(self.currency, config.latest_epoch));
+        let last = (config.last_seeded_epoch > 0)
+            .then(|| epoch_address(self.currency, config.last_seeded_epoch));
+        let call = advance_epoch_instruction(
+            &self.payer,
+            self.currency,
+            latest,
+            config.latest_epoch + 1,
+            last,
+        );
+        send(&mut self.svm, &self.payer, None, call)
     }
 
     /// The reference miner's untipped proof for `recipient` in this seeded epoch.

@@ -4520,5 +4520,22 @@ export type Solana = {
         ]
       }
     }
+  ],
+  "constants": [
+    {
+      "name": "nativeProofBytes",
+      "type": "u64",
+      "value": "1168"
+    },
+    {
+      "name": "nativeProofSteps",
+      "type": "u64",
+      "value": "89"
+    },
+    {
+      "name": "nativeProofStepComputeUnits",
+      "type": "u64",
+      "value": "1300000"
+    }
   ]
 };

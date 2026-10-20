@@ -4,6 +4,7 @@ pub mod instructions;
 mod modexp_probe;
 pub mod software;
 pub mod state;
+pub mod verifier;
 pub use instructions::advance::*;
 pub use instructions::airdrop::*;
 pub use instructions::native::*;
@@ -15,6 +16,16 @@ pub use instructions::tip::*;
 pub use state::native::*;
 
 declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
+
+/// Total bytes of one native proof payload, uploaded in `write_native_proof` chunks.
+#[constant]
+pub const NATIVE_PROOF_BYTES: u64 = verifier::layout::PAYLOAD_BYTES as u64;
+/// `advance_native_proof` steps that verify one uploaded proof.
+#[constant]
+pub const NATIVE_PROOF_STEPS: u64 = verifier::STEPS;
+/// Compute units one `advance_native_proof` transaction stays within.
+#[constant]
+pub const NATIVE_PROOF_STEP_COMPUTE_UNITS: u64 = verifier::STEP_COMPUTE_UNITS;
 
 /// Native currency instructions and the retained published-vector verifier diagnostics.
 /// Diagnostic arithmetic acceptance is separate from native claim admission.
@@ -201,7 +212,7 @@ pub mod solana {
     pub fn write_verification(ctx: &mut Context<WriteVerification>, chunk: Vec<u8>) -> Result<()> {
         let state = &mut ctx.accounts.verification;
         require!(
-            state.verified == 0 && state.phase == 0,
+            state.verified == 0 && state.phase == verifier::phase::BIND,
             MiningError::AlreadyVerified
         );
         let start = usize::try_from(state.length).map_err(|_| MiningError::InvalidLength)?;
@@ -235,10 +246,10 @@ pub mod solana {
             state.data[255] & 128 != 0 && state.data[0] & 1 == 1,
             MiningError::InvalidOperand
         );
-        let n = U2048::from_le_slice(&state.data[..256]);
+        let n = U2048::from_le_slice(&state.data[verifier::layout::MODULUS]);
         let odd = Odd::new(n).expect("validated odd modulus");
         let params = FixedMontyParams::new_vartime(odd);
-        let value = U2048::from_le_slice(&state.data[256..512]);
+        let value = U2048::from_le_slice(&state.data[verifier::layout::BASE]);
         let value = FixedMontyForm::new(&value, &params);
         state.software_result.copy_from_slice(
             &value
@@ -255,7 +266,7 @@ pub mod solana {
             state.length == state.data.len() as u64,
             MiningError::InvalidLength
         );
-        software::primality_slice(&state.data[1024..1056], 0, rounds)?;
+        software::primality_slice(&state.data[verifier::layout::PRIME], 0, rounds)?;
         state.software_result[..8].copy_from_slice(&rounds.to_le_bytes());
         Ok(())
     }
@@ -278,7 +289,7 @@ pub mod solana {
                 state.length == state.data.len() as u64,
                 MiningError::InvalidLength
             );
-            modexp_probe::verify_equation(state.data[..1072].try_into().unwrap())?;
+            modexp_probe::verify_equation(state.data[..verifier::layout::CONTEXT.start].try_into().unwrap())?;
             // Arithmetic-only conditional feature probe cannot set the full
             // predicate acceptance flag used by the software verifier.
             state.software_result[..8].copy_from_slice(&1u64.to_le_bytes());

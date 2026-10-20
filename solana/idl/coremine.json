@@ -4514,5 +4514,22 @@
         ]
       }
     }
+  ],
+  "constants": [
+    {
+      "name": "NATIVE_PROOF_BYTES",
+      "type": "u64",
+      "value": "1168"
+    },
+    {
+      "name": "NATIVE_PROOF_STEPS",
+      "type": "u64",
+      "value": "89"
+    },
+    {
+      "name": "NATIVE_PROOF_STEP_COMPUTE_UNITS",
+      "type": "u64",
+      "value": "1300000"
+    }
   ]
 }
