@@ -21,8 +21,9 @@ export interface RpcRetryPolicyV1 {
   maximumDelayMs: number;
 }
 /** Six attempts: without Retry-After the five waits back off 0.5, 1, 2, 4 and 8 s (15.5 s in all),
- * longer than a public endpoint's 10 s rate window; a Retry-After of up to 60 s is honoured. */
-export const DEFAULT_RPC_RETRY: RpcRetryPolicyV1 = { attempts: 6, firstDelayMs: 500, maximumDelayMs: 60_000 };
+ * longer than a public endpoint's 10 s rate window. A Retry-After is honoured up to 20 s, so one
+ * request waits at most about 100 s in all; a proof step must not stall longer than that. */
+export const DEFAULT_RPC_RETRY: RpcRetryPolicyV1 = { attempts: 6, firstDelayMs: 500, maximumDelayMs: 20_000 };
 
 /** The delay before attempt `attempt + 1`: the endpoint's Retry-After when it gives one. */
 function delay(policy: RpcRetryPolicyV1, attempt: number, retryAfter: string | null | undefined) {

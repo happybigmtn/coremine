@@ -46,13 +46,21 @@ run() { # echoes the command (paths only), runs it, returns its stdout
   printf '+ %s\n' "$*" >&3
   "$@"
 }
-as_json() { # <text>: the text when it is one JSON value, else {"output": the text's tail}
-  jq -ce . <<<"$1" 2>/dev/null || jq -cn --arg out "$1" '{output:($out|.[-600:])}'
-}
-fail_recorded() { # <step> <exit code> <output>: records a failed step, then exits with its code
-  record "$1" "$(jq -c --argjson code "$2" '. + {exitCode:$code}' <<<"$(as_json "$3")")" >/dev/null
+fail_recorded() { # <step> <exit code> <stdout>: records a failed step with its stderr, then exits with its code
+  record "$1" "$(jq -cn --arg out "$3" --arg err "$(cat "$ERRORS" 2>/dev/null)" --argjson code "$2" \
+    '{exitCode:$code, output:($out|.[-600:]), stderr:($err|.[-600:])}')" >/dev/null
   echo "$1 failed (exit $2); see $RECORD" >&2
   exit "$2"
+}
+rpc_result() { # <method> <params JSON>: the JSON-RPC result, retried while the endpoint is busy
+  local reply
+  for attempt in 1 2 3 4 5 6; do
+    reply=$(curl -s -m 20 -X POST -H 'content-type: application/json' \
+      -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"$1\",\"params\":$2}" "$COREMINE_URL" || true)
+    if jq -e 'has("result")' <<<"$reply" >/dev/null 2>&1; then jq -c .result <<<"$reply"; return; fi
+    sleep $((attempt * 3))
+  done
+  echo null
 }
 check_ids() {
   local idl_mining idl_gate
@@ -88,7 +96,7 @@ deploy_program() { # <name> <program keypair> <so>
   rc=0; out=$(run solana program deploy "${cli[@]}" --program-id "$2" --upgrade-authority "$COREMINE_DEPLOYER" \
     --buffer "$buffer" "${price[@]}" --output json "$3" 2>"$ERRORS") || rc=$?
   # A failed deploy keeps its buffer (and the rent in it); rerunning this step resumes into it.
-  [[ $rc == 0 ]] || fail_recorded "deploy-$1" "$rc" "$out$(cat "$ERRORS")"
+  [[ $rc == 0 ]] || fail_recorded "deploy-$1" "$rc" "$out"
   after=$(balance)
   record "deploy-$1" "$(jq -c --arg so "$(sha256sum "$3" | cut -d' ' -f1)" --argjson before "$before" --argjson after "$after" \
     '. + {soSha256:$so, deployerBalanceBefore:$before, deployerBalanceAfter:$after, costLamports:($before-$after)}' <<<"$out")"
@@ -125,7 +133,7 @@ case "${1:-}" in
       > "$COREMINE_DEPLOY_DIR/prepared.json"
     before=$(balance)
     rc=0; out=$(cd "$SOLANA_DIR" && run node --import tsx tools/create-currency.ts --artifact "$COREMINE_DEPLOY_DIR/prepared.json" \
-      --keypair "$COREMINE_DEPLOYER" --url "$COREMINE_URL") || rc=$?
+      --keypair "$COREMINE_DEPLOYER" --url "$COREMINE_URL" 2>"$ERRORS") || rc=$?
     # A failure after sending still names the signature; rerunning refuses currency_exists if it landed.
     [[ $rc == 0 ]] || fail_recorded create-currency "$rc" "$out"
     record create-currency "$(jq -c --argjson before "$before" --argjson after "$(balance)" \
@@ -137,7 +145,7 @@ case "${1:-}" in
       *) echo "usage: network-deploy.sh manifest deployer|none" >&2; exit 2 ;; esac
     rc=0; out=$(cd "$SOLANA_DIR" && run node --import tsx tools/deployment-manifest.ts --artifact "$COREMINE_DEPLOY_DIR/prepared.json" \
       --url "$COREMINE_URL" --second-url "$COREMINE_SECOND_URL" --mining-so "$MINING_SO" --gate-so "$GATE_SO" \
-      --upgrade-authority "$authority" --out "$COREMINE_DEPLOY_DIR/manifest.json") || rc=$?
+      --upgrade-authority "$authority" --out "$COREMINE_DEPLOY_DIR/manifest.json" 2>"$ERRORS") || rc=$?
     [[ $rc == 0 ]] || fail_recorded "manifest-$2" "$rc" "$out"
     record "manifest-$2" "$out"
     [[ "$(jq -r .status <<<"$out")" == admitted ]]
@@ -146,7 +154,7 @@ case "${1:-}" in
     for program in "$mining" "$gate"; do
       rc=0; out=$(run solana program set-upgrade-authority "$program" --final --upgrade-authority "$COREMINE_DEPLOYER" \
         "${cli[@]}" --output json 2>"$ERRORS") || rc=$?
-      [[ $rc == 0 ]] || fail_recorded "finalize-$program" "$rc" "$out$(cat "$ERRORS")"
+      [[ $rc == 0 ]] || fail_recorded "finalize-$program" "$rc" "$out"
       record "finalize-$program" "$out"
       record "show-$program" "$(show_program "$program")"
     done
@@ -171,18 +179,20 @@ case "${1:-}" in
     [[ -f "$buffer" ]] || solana-keygen new --no-bip39-passphrase --silent -o "$buffer" >/dev/null
     chmod 600 "$buffer"
     buffer_address=$(solana-keygen pubkey "$buffer")
+    # Whatever happens next, the buffer's rent goes back to the deployer.
+    trap 'solana program close --buffers --authority "$COREMINE_DEPLOYER" --recipient "$deployer" "${cli[@]}" >/dev/null 2>&1 || true' EXIT
     run solana program write-buffer "$GATE_SO" --buffer "$buffer" "${cli[@]}" >/dev/null
     rc=0; out=$(run solana program upgrade "$buffer_address" "$gate" --upgrade-authority "$COREMINE_DEPLOYER" \
       "${cli[@]}" --skip-preflight 2>&1) || rc=$?
     # The landed attempt is the newest transaction that names the buffer; read its error back.
-    signature=$(curl -s -m 20 -X POST -H 'content-type: application/json' -d "{\"jsonrpc\":\"2.0\",\"id\":1,
-      \"method\":\"getSignaturesForAddress\",\"params\":[\"$buffer_address\",{\"limit\":1,\"commitment\":\"finalized\"}]}" \
-      "$COREMINE_URL" | jq -r '.result[0].signature // ""')
-    landed=$(curl -s -m 20 -X POST -H 'content-type: application/json' -d "{\"jsonrpc\":\"2.0\",\"id\":1,
-      \"method\":\"getTransaction\",\"params\":[\"$signature\",{\"encoding\":\"json\",\"commitment\":\"finalized\",
-      \"maxSupportedTransactionVersion\":0}]}" "$COREMINE_URL" | jq -c '{err:.result.meta.err, logs:(.result.meta.logMessages // [] | .[-2:])}')
+    signature=$(rpc_result getSignaturesForAddress "[\"$buffer_address\",{\"limit\":1,\"commitment\":\"finalized\"}]" \
+      | jq -r '.[0].signature // ""' 2>/dev/null || true)
+    landed='{"err":null,"logs":[]}'
+    [[ -n "$signature" ]] && landed=$(rpc_result getTransaction "[\"$signature\",{\"encoding\":\"json\",\"commitment\":\"finalized\",\"maxSupportedTransactionVersion\":0}]" \
+      | jq -c '{err:.meta.err, logs:(.meta.logMessages // [] | .[-2:])}' 2>/dev/null || echo '{"err":null,"logs":[]}')
     verdict=false
-    [[ $rc != 0 && "$(jq -c .err <<<"$landed")" == '{"InstructionError":[0,"Immutable"]}' ]] && { verdict=true; refused=$((refused + 1)); }
+    # The loader's own refusal, at whatever index the CLI put the Upgrade instruction.
+    [[ $rc != 0 && "$(jq -r '.err.InstructionError[1] // ""' <<<"$landed")" == Immutable ]] && { verdict=true; refused=$((refused + 1)); }
     record "upgrade-onchain-$gate" "$(jq -cn --arg out "$out" --arg signature "$signature" --argjson landed "$landed" \
       --argjson refused "$verdict" '{refused:$refused, signature:$signature, landed:$landed, output:($out|.[-300:])}')"
     # A refused upgrade leaves a funded buffer behind; closing it returns its rent.
@@ -193,7 +203,7 @@ case "${1:-}" in
   fund)
     to="${2:?usage: network-deploy.sh fund <address> <SOL>}"; amount="${3:?}"
     rc=0; out=$(run solana transfer "$to" "$amount" --allow-unfunded-recipient "${cli[@]}" --output json 2>"$ERRORS") || rc=$?
-    [[ $rc == 0 ]] || fail_recorded "fund-$to" "$rc" "$out$(cat "$ERRORS")"
+    [[ $rc == 0 ]] || fail_recorded "fund-$to" "$rc" "$out"
     record "fund-$to" "$(jq -c --arg amount "$amount" '. + {sol:$amount}' <<<"$out")"
     ;;
   *)

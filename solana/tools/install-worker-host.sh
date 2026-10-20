@@ -26,7 +26,12 @@ install -d -o coremine -g coremine -m 700 "$HOME_DIR" "$HOME_DIR/worker" "$HOME_
 # An update replaces node_modules and the miner binary under a running worker, so stop it first
 # (gracefully: it resumes every open journey) and start it again at the end.
 was_active=false
-if systemctl is-active --quiet coremine-worker 2>/dev/null; then was_active=true; systemctl stop coremine-worker; fi
+if systemctl is-active --quiet coremine-worker 2>/dev/null; then
+  was_active=true
+  systemctl stop coremine-worker
+  # A failed update (download, build, npm) must not leave the miner down: start it again on any exit.
+  trap 'systemctl start coremine-worker' EXIT
+fi
 if [[ "$(as node --version 2>/dev/null)" != "$NODE_VERSION" ]]; then
   tarball="node-$NODE_VERSION-linux-x64.tar.xz"
   as curl -fsSL -o "$HOME_DIR/tmp/$tarball" "https://nodejs.org/dist/$NODE_VERSION/$tarball"
@@ -64,6 +69,5 @@ if [[ ! -f "$W/worker.json" ]]; then
 fi
 install -m 644 "$HOME_DIR/coremine/solana/deploy/coremine-worker.service" /etc/systemd/system/coremine-worker.service
 systemctl daemon-reload
-if $was_active; then systemctl start coremine-worker; fi
 printf '{"host":"%s","payer":"%s","recipient":"%s","commit":"%s"}\n' "$(hostname)" "$payer" "$recipient" \
   "$(as git -C "$HOME_DIR/coremine" rev-parse HEAD)"
