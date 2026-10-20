@@ -244,12 +244,14 @@ const ledgerBefore = await ledger();
 const balanceBefore = (await rpc.getBalance(signer.address).send()).value;
 // The wrapper holds the miner while `hold-miner` exists, recording its own and its child's
 // process ids; both inherit the journey lease, so a stop that orphaned either would leave it held.
+// held-miner.pid is the "held" signal: it is published last, by rename, once the child's pid is
+// on disk, so a stop that follows it always finds both complete files.
 const heldMiner = join(worker, "held-miner");
 await writeFile(heldMiner, `#!/bin/sh
 if [ -e "${worker}/hold-miner" ]; then
-  echo $$ > "${worker}/held-miner.pid"
   sleep 600 &
-  echo $! > "${worker}/held-sleep.pid"
+  echo $! > "${worker}/held-sleep.pid.tmp" && mv "${worker}/held-sleep.pid.tmp" "${worker}/held-sleep.pid"
+  echo $$ > "${worker}/held-miner.pid.tmp" && mv "${worker}/held-miner.pid.tmp" "${worker}/held-miner.pid"
   wait
 fi
 exec "${join(process.cwd(), "../perp_miner/build/perp-miner")}" "$@"

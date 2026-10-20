@@ -325,6 +325,20 @@ Each tick rereads onchain state instead of assuming that a local receipt remains
 canonical. Collection is observed at finalized commitment before its durable
 completion marker permits rent cleanup.
 
+Rent cleanup (`recoverRent`) climbs one ladder, `client/cleanup.ts`, for every journey kind
+(direct, paid tip, PDA paid tip, aggregate, and aggregate with either tip). It answers the
+next close from the journey's kind, the accounts it still holds (read together at the
+journal's fence) and the Clock, one close per transaction, in the order root path, proof
+progress, tip terms, claim, root or commitment, PDA pre-work receipt. Proof progress closes
+at any time; root path, root and commitment once the proof window is over (ADR 0002); tip
+terms and claim once collected and the window is over; the pre-work receipt only strictly
+after the proof deadline (ADR 0001), the journey reporting `waiting-finality` until then. A
+collected journey ends `closed`; an expired one (no claim admitted in its windows, including
+one that missed its commit window) climbs the same ladder, holding no claim or tip terms, and
+ends `expired`, so expired paid-tip, PDA and aggregate journeys no longer leave their rent
+locked. The atomic direct cleanup (`atomic-direct-v1`) takes the ladder's eligibility and
+order for its one transaction.
+
 The journal is fsynced before a prepared signed transaction is sent. A lost response
 keeps its exact signature and bytes. Restart queries that signature and may resend
 the same wire. The journal remains pending through provisional confirmation and
