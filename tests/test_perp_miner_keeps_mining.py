@@ -38,7 +38,7 @@ from eth_abi import decode
 from eth_account import Account
 
 from perp_miner import keep_mining
-from perp_services.transaction_sender import Sender
+import worker_state  # noqa: E402  (as keep_mining imports it, from perp_miner/ on the path)
 from scripts.perp_miner_keeps_mining import (
     HARDFORK, MARGIN, MINE, MINE_TYPES, PROGRAM, REFUSING_TOKEN, SQUARINGS as SCENE_SQUARINGS, STEADY, TIMING_RUNS,
     WINDOW, PacedComputer, Scene, build_contracts, build_miner, in_epoch, timing, timing_run, together)
@@ -596,6 +596,19 @@ def printed(call):
     return value, [json.loads(line) for line in out.getvalue().splitlines()]
 
 
+class StandInRuntime:
+    """The checked-runtime seam of `Mining`: every endpoint is the test's stand-in, and nothing is verified."""
+
+    def __init__(self, endpoint):
+        self.endpoint = endpoint
+
+    def verify(self, *, settings, mine):
+        pass
+
+    def transport(self, url, guard=None):
+        return self.endpoint
+
+
 class StandIn(unittest.TestCase):
     """The miner left running with what its constructor would have read: no chain, an endpoint that answers
     here, a clock the test moves, and a directory of saved values of its own."""
@@ -606,26 +619,26 @@ class StandIn(unittest.TestCase):
         self.dir = tempfile.mkdtemp(prefix='perp-miner-keeps-standin-')
         self.addCleanup(shutil.rmtree, self.dir, ignore_errors=True)
         self.now, self.handed = 1_000_000.0, []
-        mining = self.mining = object.__new__(keep_mining.Mining)
-        mining.settings = types.SimpleNamespace(chain_id=31337,
-                                                block_kinds=[types.SimpleNamespace(gas_limit=30_000_000)])
-        mining.args = types.SimpleNamespace(
-            dir=self.dir, computer='perp-miner', epochs=None, highest_gas_price=None, highest_gas_price_multiple=8,
-            replacement_steps=6, least_margin_percent=10, seconds_per_squaring=None)
-        mining.mine, mining.recipient, mining.account = '0x' + '11' * 20, '0x' + '33' * 20, Account.create()
-        mining.fixed = dict(squarings=SQUARINGS)
-        mining.jobs, mining.pending, mining.told, mining.outstanding = {}, [], set(), set()
-        mining.starting, mining.seeding = set(), set()
-        mining.taken, mining.margin_said, mining.increase, mining.margin = 0, False, 10, 10
-        mining.seconds_per_squaring = None
+        settings = write_settings(self.dir, [('http://127.0.0.1:1', True)], proof_margin=10)
+        key_file = os.path.join(self.dir, 'sending-key')
+        with open(key_file, 'w') as file:
+            file.write('0x' + secrets.token_bytes(32).hex())
+        os.chmod(key_file, 0o600)
+        args = keep_mining.parser().parse_args([
+            '--settings', str(settings), '--mine', '0x' + '11' * 20, '--recipient', '0x' + '33' * 20,
+            '--sending-key-file', key_file, '--dir', self.dir, '--computer', 'perp-miner'])
+        # The real worker, built through the seam an installed package uses: its endpoints are this stand-in.
+        mining = self.mining = keep_mining.Mining(args, checked_runtime=StandInRuntime(self.endpoint))
         mining.clock = lambda: self.now
-        mining.rpcs = [self.endpoint]
-        mining.sender = Sender(mining.account, mining.settings, mining.rpcs, refusals=keep_mining.REFUSALS,
-                               pricing=mining.pricing())
+        mining.fixed = dict(squarings=SQUARINGS)
         mining.identity = lambda number: dict(start_block=number, start_block_hash='0x00', seed=SEED)
         mining.statement = lambda number, seed: []
 
     def endpoint(self, method, params):
+        if method == 'eth_chainId':
+            return hex(31337)
+        if method == 'eth_getBlockByNumber':
+            return dict(number='0x10', timestamp='0x1000', hash='0x' + '10' * 32, parentHash='0x' + '0f' * 32)
         if method == 'eth_estimateGas':
             return hex(100_000)
         if method == 'eth_gasPrice':
@@ -780,16 +793,13 @@ class InterruptedRestartTests(StandIn):
             commit_deadline=latest['commit_deadline'], proof_deadline=latest['proof_deadline'],
             commitment='0x' + 'cd' * 32, values_file=self.kept, committed=True, over=False, dead=False)
         self.earlier = dict(
-            version=keep_mining.STATE_VERSION, pid=1, chain_id=31337, mine=self.mining.mine,
+            version=worker_state.STATE_VERSION, pid=1, chain_id=31337, mine=self.mining.mine,
             recipient=self.mining.recipient, epochs=None, taken=1, latest_epoch=3, outstanding=[], totals={},
             finished=False, stopped=True, computing=[], jobs=[self.committed])
-        with open(os.path.join(self.dir, keep_mining.STATE_FILE), 'w') as file:
+        with open(os.path.join(self.dir, worker_state.STATE_FILE), 'w') as file:
             json.dump(self.earlier, file)
         mining = self.mining
-        mining.args.collections_per_call = None
-        mining.state_text = mining.latest_number = None
-        mining.block_gas, mining.stopping = 30_000_000, False
-        mining.lease = mining.begin = mining.preflight = lambda: None
+        mining.begin = mining.preflight = lambda: None
         mining.deployed = lambda field, address: 1
         mining.read = self.read
 
@@ -802,7 +812,7 @@ class InterruptedRestartTests(StandIn):
         self.mining.latest = mock.Mock(side_effect=interruption)
         with self.assertRaises(type(interruption)):
             printed(self.mining.run)
-        return keep_mining.read_state(self.dir)
+        return worker_state.WorkerDirectory(self.dir).read()
 
     def test_an_interrupt_while_waiting_for_the_latest_epoch_keeps_the_committed_epoch_in_the_state(self):
         state = self.restarted(KeyboardInterrupt())
@@ -814,7 +824,7 @@ class InterruptedRestartTests(StandIn):
         # A saved epoch written without its identity is refused before any epoch is taken up, and the state
         # file is left exactly as the earlier run wrote it.
         older = {name: value for name, value in dict(self.committed, epoch=4).items() if name != 'identity'}
-        path = os.path.join(self.dir, keep_mining.STATE_FILE)
+        path = os.path.join(self.dir, worker_state.STATE_FILE)
         with open(path, 'w') as file:
             json.dump(dict(self.earlier, jobs=[self.committed, older]), file)
         with open(path) as file:
