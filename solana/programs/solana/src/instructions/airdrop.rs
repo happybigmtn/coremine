@@ -2,7 +2,7 @@ use crate::{CurrencyParameters, NativeCurrency, MiningError};
 use anchor_lang::{prelude::*, AnchorAccount, CpiContext, InstructionData};
 use anchor_spl::{mint, token_interface::{Mint, TokenInterface}};
 use coremine_token_gate as gate;
-use super::advance::NativeMiningProgram;
+use super::{advance::NativeMiningProgram, settlement::CurrencySigner};
 use super::native::__cpi_accounts_createcurrencyv2accountconstraints::CreateCurrencyV2AccountConstraints as CreateCurrencyV2Cpi;
 use gate::airdrop::{
     __cpi_accounts_initializeairdropv3accountconstraints::InitializeAirdropV3AccountConstraints as InitializeAirdropCpi,
@@ -25,8 +25,8 @@ pub fn create_currency_v3(
         system_program: context.accounts.system_program.to_cpi_handle(),
     }).invoke(&crate::instruction::CreateCurrencyV2 { parameters }.data())?;
     let currency = Account::<NativeCurrency>::load(*context.accounts.currency.account())?;
-    let bump = [currency.bump];
-    let seeds = [b"native-currency".as_ref(), currency.founder.as_ref(), currency.identity.as_ref(), bump.as_ref()];
+    let signer = CurrencySigner::of(&currency);
+    let seeds = signer.seeds();
     CpiContext::new_with_signer(&gate::ID, InitializeAirdropCpi {
         payer: context.accounts.payer.try_to_cpi_handle_mut()?,
         currency: currency.to_cpi_handle(),
@@ -61,8 +61,8 @@ pub fn claim_native_airdrop(
         && context.accounts.airdrop.ceiling == currency.airdrop_ceiling
         && context.accounts.airdrop.decimals == currency.decimals,
         MiningError::WrongDomain);
-    let bump = [currency.bump];
-    let seeds = [b"native-currency".as_ref(), currency.founder.as_ref(), currency.identity.as_ref(), bump.as_ref()];
+    let signer = CurrencySigner::of(&currency);
+    let seeds = signer.seeds();
     CpiContext::new_with_signer(&gate::ID, ClaimAirdropCpi {
         payer: context.accounts.payer.try_to_cpi_handle_mut()?,
         currency: currency.to_cpi_handle(), supply: context.accounts.supply.to_cpi_handle(),
@@ -145,8 +145,8 @@ pub fn claim_native_airdrop_staged(
     require!(context.accounts.airdrop.genesis==currency.genesis
         && context.accounts.airdrop.ceiling==currency.airdrop_ceiling
         && context.accounts.airdrop.decimals==currency.decimals,MiningError::WrongDomain);
-    let bump=[currency.bump];
-    let seeds=[b"native-currency".as_ref(),currency.founder.as_ref(),currency.identity.as_ref(),bump.as_ref()];
+    let signer=CurrencySigner::of(currency);
+    let seeds=signer.seeds();
     CpiContext::new_with_signer(&gate::ID,StagedClaimCpi {
         payer:context.accounts.payer.try_to_cpi_handle_mut()?,currency:currency.to_cpi_handle(),
         supply:context.accounts.supply.to_cpi_handle(),airdrop:context.accounts.airdrop.try_to_cpi_handle_mut()?,
