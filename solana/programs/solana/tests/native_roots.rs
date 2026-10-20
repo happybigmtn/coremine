@@ -1,29 +1,17 @@
-// Reuse the actual handler-backed native fixture without synthetic Mine state.
-include!("native_lifecycle.rs");
+// Root records and staged membership through the shared handler-backed Mine fixture.
+mod common;
+use common::*;
 
 #[test]
 fn native_root_missing_path_and_actual_signed_transport_baseline() {
-    let mut svm = LiteSVM::new();
-    let payer = Keypair::new();
-    svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
-    svm.add_program(
-        coremine_token_gate::ID,
-        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
-    )
-    .unwrap();
-    svm.add_program(
-        solana::id(),
-        include_bytes!("../../../target/deploy/solana.so"),
-    )
-    .unwrap();
-    time(&mut svm, 100, 10);
-    let mut params = parameters([105; 32]);
-    params.earliest_start = 100;
-    let currency = currency_address(&payer, &params);
-    let mint = mint_address(currency, &params.genesis);
-    send(&mut svm, &payer, None, create(&payer, &mint, params));
-    let epoch = start(&mut svm, &payer, currency, 1, None, None);
-    seed(&mut svm, &payer, currency, epoch);
+    let mut mine = Mine::currency([105; 32], anchor_spl::token::Token::id(), |_| {});
+    let epoch = mine.seeded_epoch();
+    let Mine {
+        mut svm,
+        payer,
+        currency,
+        ..
+    } = mine;
     let value = [21; 32];
     let root =
         Address::find_program_address(&[b"native-root", epoch.as_ref(), &value], &solana::id()).0;
@@ -203,12 +191,23 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
         anchor_spl::token_2022::Token2022::id(),
     ] {
         for mode in 0..6 {
-            let mut svm = LiteSVM::new().with_precompiles();
-            let payer = Keypair::new();
+            let mut mine = Mine::currency([106 + mode; 32], token, |parameters| {
+                parameters.epoch_budget = 5;
+                parameters.era_length = 2;
+            })
+            .with_precompiles()
+            .with_advance_proxy();
+            let epoch = mine.seeded_epoch();
+            let Mine {
+                mut svm,
+                payer,
+                currency,
+                mint,
+                ..
+            } = mine;
             let other = Keypair::new();
-            svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
             svm.airdrop(&other.pubkey(), 1_000_000).unwrap();
-            let controller = Address::new_from_array([37; 32]);
+            let controller = ADVANCE_PROXY;
             let recipient = if mode == 3 || mode == 4 {
                 Address::find_program_address(&[b"tip-recipient"], &controller).0
             } else if mode == 2 || mode == 0 || mode == 5 {
@@ -219,36 +218,6 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
             if svm.get_account(&recipient).is_none() {
                 svm.airdrop(&recipient, 1_000_000).unwrap();
             }
-            svm.add_program(
-                controller,
-                include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
-            )
-            .unwrap();
-            svm.add_program(
-                coremine_token_gate::ID,
-                include_bytes!("../../../target/deploy/coremine_token_gate.so"),
-            )
-            .unwrap();
-            svm.add_program(
-                solana::id(),
-                include_bytes!("../../../target/deploy/solana.so"),
-            )
-            .unwrap();
-            time(&mut svm, 100, 10);
-            let mut parameters = parameters([106 + mode; 32]);
-            parameters.epoch_budget = 5;
-            parameters.era_length = 2;
-            parameters.earliest_start = 100;
-            let currency = currency_address(&payer, &parameters);
-            let mint = mint_address(currency, &parameters.genesis);
-            send(
-                &mut svm,
-                &payer,
-                None,
-                create_for_token(&payer, &mint, parameters, token),
-            );
-            let epoch = start(&mut svm, &payer, currency, 1, None, None);
-            seed(&mut svm, &payer, currency, epoch);
             let mut p = proof(&svm, &payer, currency, epoch, recipient);
             let tip = if mode == 0 || mode == 5 { 0 } else { 2 };
             let payee = if mode == 1 {
@@ -929,14 +898,10 @@ fn native_root_staged_controls(
 #[test]
 fn native_root_record_lifetime_refunds_original_payer_without_recreation() {
     for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
-        let mut svm=LiteSVM::new();let payer=Keypair::new();let stranger=Keypair::new();
-        svm.airdrop(&payer.pubkey(),5_000_000_000).unwrap();svm.airdrop(&stranger.pubkey(),1_000_000).unwrap();
-        svm.add_program(coremine_token_gate::ID,include_bytes!("../../../target/deploy/coremine_token_gate.so")).unwrap();
-        svm.add_program(solana::id(),include_bytes!("../../../target/deploy/solana.so")).unwrap();
-        time(&mut svm,100,10);let mut params=parameters([112;32]);params.earliest_start=100;
-        let currency=currency_address(&payer,&params);let mint=mint_address(currency,&params.genesis);
-        send(&mut svm,&payer,None,create_for_token(&payer,&mint,params,token));
-        let epoch=start(&mut svm,&payer,currency,1,None,None);seed(&mut svm,&payer,currency,epoch);
+        let mut mine=Mine::currency([112;32],token,|_|{});
+        let epoch=mine.seeded_epoch();
+        let Mine{mut svm,payer,currency,..}=mine;
+        let stranger=Keypair::new();svm.airdrop(&stranger.pubkey(),1_000_000).unwrap();
         let value=[51;32];let root=native_root_address(epoch,&value);
         root_send(&mut svm,&payer,currency,root_record(&payer,currency,epoch,value,None));
         let original=svm.get_account(&root).unwrap();let e:solana::NativeEpoch=state(&svm,epoch);
