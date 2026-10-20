@@ -101,7 +101,7 @@ pub fn record_native_root(
         MiningError::WrongDomain
     );
     require!(
-        lifecycle::in_commit_window(&a.epoch, now()?),
+        lifecycle::in_commit_window(&a.epoch, now)?,
         MiningError::WrongWindow
     );
     if a.root.registered == 1 {

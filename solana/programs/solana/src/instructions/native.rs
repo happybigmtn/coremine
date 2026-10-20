@@ -366,7 +366,7 @@ pub fn record_commitment(
         MiningError::WrongDomain
     );
     require!(
-        lifecycle::in_commit_window(epoch, now()?),
+        lifecycle::in_commit_window(epoch, now)?,
         MiningError::WrongWindow
     );
     let commitment = &mut context.accounts.commitment;
@@ -856,8 +856,8 @@ pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstrain
                 epoch,
                 currency.latest_epoch,
                 currency.last_seeded_epoch,
-                now()?
-            ),
+                now
+            )?,
         MiningError::NotFinal
     );
     Ok(())

@@ -94,13 +94,18 @@ impl Mine {
 
     /// Starts the epoch after the currency's latest one and fixes its seed.
     /// The caller has already moved the clock past the previous commit window.
-    /// When an epoch-advance prefix already started that epoch, only seeds it.
+    /// When an epoch-advance prefix already started that epoch and its commit
+    /// window is still open, only seeds it.
     pub fn seeded_epoch(&mut self) -> Address {
         let config: solana::NativeCurrency = self.state(self.currency);
         if config.latest_epoch > 0 && config.last_seeded_epoch != config.latest_epoch {
             let latest = epoch_address(self.currency, config.latest_epoch);
-            seed(&mut self.svm, &self.payer, self.currency, latest);
-            return latest;
+            let started: solana::NativeEpoch = self.state(latest);
+            let clock: solana_clock::Clock = self.svm.get_sysvar();
+            if (clock.unix_timestamp as u64) < started.commit_deadline {
+                seed(&mut self.svm, &self.payer, self.currency, latest);
+                return latest;
+            }
         }
         let previous =
             (config.latest_epoch > 0).then(|| epoch_address(self.currency, config.latest_epoch));

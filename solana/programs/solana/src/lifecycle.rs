@@ -11,9 +11,9 @@
 //! | proof  | `commit_deadline <= now < proof_deadline` | proof upload and steps, root paths, admission |
 //! | final  | `proof_deadline <= now`                | collection and retirement                 |
 //!
-//! Every epoch-scoped account copies the epoch's `proof_deadline` as its
-//! `expires` (or `proof_deadline`) and retires, refunding its original payer
-//! only, after the proof window:
+//! Epoch-scoped accounts copy the epoch's `proof_deadline` as their `expires`
+//! (or `proof_deadline`). Each closes only to its original payer, at the time
+//! below; most retire once the proof window is over:
 //!
 //! | account                                   | retires when                                   |
 //! |-------------------------------------------|------------------------------------------------|
@@ -23,12 +23,13 @@
 //! | PDA pre-work receipt (ADR 0001)           | `now > proof_deadline`, strictly               |
 //! | PDA tip consent                           | consumed by its admission, never standalone    |
 //! | proof (verification)                      | any time, by its original payer only           |
-//! | epoch                                     | final, every claim collected, and neither the latest nor the last seeded epoch |
+//! | epoch                                     | past its proof deadline (seeded or void), every claim collected, neither the latest nor the last seeded epoch |
 //!
 //! Neither an epoch account nor any of these can be recreated afterwards: an
 //! epoch is created only as `latest_epoch + 1`, and every commit- or proof-phase
 //! instruction needs the live epoch account.
 use crate::NativeEpoch;
+use anchor_lang::prelude::*;
 
 /// An epoch's phase at a time.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -56,9 +57,10 @@ pub fn phase(epoch: &NativeEpoch, now: u64) -> Phase {
     }
 }
 
-/// The epoch accepts commitments, roots and PDA pre-work receipts.
-pub fn in_commit_window(epoch: &NativeEpoch, now: u64) -> bool {
-    phase(epoch, now) == Phase::Commit
+/// The epoch accepts commitments, roots and PDA pre-work receipts: it is
+/// seeded and in its commit phase. `now` is read only for a seeded epoch.
+pub fn in_commit_window(epoch: &NativeEpoch, now: impl FnOnce() -> Result<u64>) -> Result<bool> {
+    Ok(epoch.seed != [0; 32] && phase(epoch, now()?) == Phase::Commit)
 }
 
 /// The epoch accepts proofs, root paths and admissions.
@@ -71,7 +73,9 @@ pub fn is_final(epoch: &NativeEpoch, now: u64) -> bool {
     phase(epoch, now) == Phase::Final
 }
 
-/// The commit window has ended: the next epoch may start.
+/// The commit window has ended, seeded or not. The next epoch may start then,
+/// or earlier when this one is unseeded and its starting hash has expired
+/// (`start_epoch`); an unseeded epoch's seed may be fixed only before it.
 pub fn commit_window_over(commit_deadline: u64, now: u64) -> bool {
     now >= commit_deadline
 }
@@ -94,28 +98,32 @@ pub fn receipt_retired(proof_deadline: u64, now: u64) -> bool {
     now > proof_deadline
 }
 
-/// The epoch account itself may retire: it is final, every admitted claim
-/// was collected, and it is neither the currency's latest nor its last
-/// seeded epoch (the next epoch's start reads both).
+/// The epoch account itself may retire: it is past its proof deadline, seeded
+/// or void, every admitted claim was collected, and it is neither the
+/// currency's latest nor its last seeded epoch (the next epoch's start reads
+/// both). `now` is read only once the numbers allow it.
 pub fn epoch_retirable(
     epoch: &NativeEpoch,
     latest_epoch: u64,
     last_seeded_epoch: u64,
-    now: u64,
-) -> bool {
-    epoch.number != latest_epoch
+    now: impl FnOnce() -> Result<u64>,
+) -> Result<bool> {
+    Ok(epoch.number != latest_epoch
         && epoch.number != last_seeded_epoch
-        && now >= epoch.proof_deadline
-        && epoch.collected_count == epoch.count
+        && retired(epoch.proof_deadline, now()?)
+        && epoch.collected_count == epoch.count)
 }
 
 /// The closed-epoch predicate. Epoch `number` of a currency is closed if and
 /// only if `0 < number <= latest_epoch` and its canonical PDA
 /// (`native-epoch`, currency, number) holds no Mine-owned `NativeEpoch`
 /// (`account` is `None`). Every such number was created, and only
-/// `close_native_epoch` removes one, so a closed epoch was final with every
-/// claim collected; it is never the latest or last seeded epoch. A lamport
-/// transfer to the empty address does not reopen it.
+/// `close_native_epoch` removes one, so a closed epoch is past its proof
+/// deadline with every admitted claim collected (a void, never-seeded epoch
+/// had none). It was never the latest or last seeded epoch when it closed, so
+/// through the program `number == latest_epoch` with no account cannot occur;
+/// a client should treat that read as inconsistent. A lamport transfer to the
+/// empty address does not reopen an epoch.
 pub fn epoch_closed(latest_epoch: u64, number: u64, account: Option<&NativeEpoch>) -> bool {
     number > 0 && number <= latest_epoch && account.is_none()
 }
@@ -165,15 +173,29 @@ mod tests {
         assert!(!receipt_retired(124, 124) && receipt_retired(124, 125));
     }
 
+    fn at(time: u64) -> impl FnOnce() -> Result<u64> {
+        move || Ok(time)
+    }
+
     #[test]
-    fn an_epoch_retires_only_when_final_collected_and_superseded() {
+    fn commit_window_needs_a_seed_and_reads_the_clock_only_then() {
+        assert!(in_commit_window(&epoch(1, true), at(109)).unwrap());
+        assert!(!in_commit_window(&epoch(1, true), at(110)).unwrap());
+        let unread = || -> Result<u64> { panic!("the clock is not read for an unseeded epoch") };
+        assert!(!in_commit_window(&epoch(1, false), unread).unwrap());
+    }
+
+    #[test]
+    fn an_epoch_retires_only_past_its_deadline_collected_and_superseded() {
         let mut closing = epoch(1, true);
-        assert!(epoch_retirable(&closing, 3, 2, 124));
-        assert!(!epoch_retirable(&closing, 3, 2, 123));
-        assert!(!epoch_retirable(&closing, 1, 0, 124));
-        assert!(!epoch_retirable(&closing, 3, 1, 124));
+        assert!(epoch_retirable(&closing, 3, 2, at(124)).unwrap());
+        assert!(!epoch_retirable(&closing, 3, 2, at(123)).unwrap());
+        assert!(!epoch_retirable(&closing, 1, 0, at(124)).unwrap());
+        assert!(!epoch_retirable(&closing, 3, 1, at(124)).unwrap());
+        // A void epoch, never seeded and with no claims, retires too.
+        assert!(epoch_retirable(&epoch(1, false), 3, 2, at(124)).unwrap());
         closing.collected_count = 1;
-        assert!(!epoch_retirable(&closing, 3, 2, 124));
+        assert!(!epoch_retirable(&closing, 3, 2, at(124)).unwrap());
     }
 
     #[test]

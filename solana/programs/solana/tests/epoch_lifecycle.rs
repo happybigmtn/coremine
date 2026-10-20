@@ -49,7 +49,11 @@ fn an_epoch_closed_by_a_third_party_before_resume_stays_closed_and_its_journey_s
             refund: mine.payer.pubkey(),
         },
     );
-    // While it is the latest (and last seeded) epoch, nobody can close it.
+    // While it is the last seeded epoch, nobody can close it. (The collection's
+    // own advance prefix already started the next epoch, still unseeded.)
+    let config: solana::NativeCurrency = mine.state(currency);
+    assert_eq!(config.last_seeded_epoch, 1);
+    assert!(config.latest_epoch > 1);
     refuses(&mut mine.svm, &stranger, close.clone(), 6012);
     let config: solana::NativeCurrency = mine.state(currency);
     assert!(!epoch_closed(config.latest_epoch, 1, mine_epoch(&mine.svm, first).as_ref()));
@@ -83,30 +87,58 @@ fn an_epoch_closed_by_a_third_party_before_resume_stays_closed_and_its_journey_s
     assert!(mine.svm.get_account(&first).is_some());
     assert!(epoch_closed(config.latest_epoch, 1, mine_epoch(&mine.svm, first).as_ref()));
 
-    // Nothing reopens it: it cannot be started again, and a close or a new
-    // commitment that needs the epoch account fails.
-    mine.svm.expire_blockhash();
+    // Nothing reopens it: it cannot be started again, a new commitment cannot
+    // target it, and it cannot be closed twice.
+    let config: solana::NativeCurrency = mine.state(currency);
+    let latest = epoch_address(currency, config.latest_epoch);
+    let refusal = |mine: &mut Mine, call: Instruction| {
+        mine.svm.expire_blockhash();
+        let failure = mine
+            .svm
+            .send_transaction(transaction(&mine.svm, &stranger, None, call))
+            .unwrap_err();
+        format!("{:?}", failure.err)
+    };
     let restart = ix(
         solana::instruction::StartEpoch { number: 1 },
         solana::accounts::StartEpochAccountConstraints {
             payer: stranger.pubkey(),
             currency,
             epoch: first,
-            previous_epoch: None,
-            last_seeded_epoch: None,
+            previous_epoch: Some(latest),
+            last_seeded_epoch: Some(latest),
             slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
             system_program: System::id(),
         },
     );
-    assert!(mine
-        .svm
-        .send_transaction(transaction(&mine.svm, &stranger, None, restart))
-        .is_err());
-    mine.svm.expire_blockhash();
-    assert!(mine
-        .svm
-        .send_transaction(transaction(&mine.svm, &stranger, None, close))
-        .is_err());
+    let restarted = refusal(&mut mine, restart);
+    let value = [77; 32];
+    let late = ix(
+        solana::instruction::RecordCommitment { value },
+        solana::accounts::RecordCommitmentAccountConstraints {
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+            payer: stranger.pubkey(),
+            currency,
+            epoch: first,
+            commitment: Address::find_program_address(
+                &[b"native-commit", first.as_ref(), &value],
+                &solana::id(),
+            )
+            .0,
+            system_program: System::id(),
+        },
+    );
+    let committed = refusal(&mut mine, late);
+    let reclosed = refusal(&mut mine, close);
+    println!(
+        "{}",
+        json!({"closed_epoch_refusals":{"restart":restarted,"commitment":committed,"close":reclosed}})
+    );
+    // start_epoch accepts only latest_epoch + 1 (WrongDomain); the others find
+    // no NativeEpoch data in the lamport-only account.
+    assert_eq!(restarted, "InstructionError(1, Custom(6007))");
+    assert_eq!(committed, "InstructionError(2, AccountDataTooSmall)");
+    assert_eq!(reclosed, "InstructionError(2, AccountDataTooSmall)");
     assert!(mine_epoch(&mine.svm, first).is_none());
 
     // The resumed journey still retires every account it holds without the

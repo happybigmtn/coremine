@@ -25,7 +25,7 @@ pub fn authorize_native_pda_work(
         MiningError::WrongDomain
     );
     require!(
-        lifecycle::in_commit_window(&accounts.epoch, now()?),
+        lifecycle::in_commit_window(&accounts.epoch, now)?,
         MiningError::WrongWindow
     );
     require!(
