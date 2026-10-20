@@ -29,13 +29,13 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { getSetComputeUnitLimitInstruction, getSetComputeUnitPriceInstruction } from "@solana-program/compute-budget";
 import {
-  admitNativeDeploymentV1,
   copyNativeDeploymentAdmissionV1,
+  NativeAdmittedDeploymentV1,
   openNativeMiningV1,
   type NativeDeploymentAdmissionV1,
 } from "./native-client.js";
 import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
-import { createWorkerRpc } from "./rpc.js";
+import { createWorkerRpc, WORKER_RPC_RETRY } from "./rpc.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
 
 const U64_MAX = (1n << 64n) - 1n;
@@ -47,7 +47,9 @@ const U64_MAX = (1n << 64n) - 1n;
 export const EPOCH_TRANSACTIONS = 103n;
 /** The largest compute budget one transaction may request. */
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
-/** Consecutive failed steps before the worker stops with `mining_failed`. */
+/** Consecutive failed steps before the worker stops with `mining_failed`. A busy endpoint is
+ * not a failed step: the transport waits it out (WORKER_RPC_RETRY), the one layer that retries
+ * busy answers. */
 const RETRIES = 10;
 /** How long `stop` waits for a running worker to finish its step and exit. */
 const STOP_TIMEOUT_MS = 120_000;
@@ -75,6 +77,8 @@ interface NativeWorkerConfigV1 {
   pollIntervalMs: number;
   /** Stop after this many epochs of this state root have finished; absent mines until stopped. */
   epochLimit?: number;
+  /** At most `requests` RPC requests per `intervalMs` over both endpoints; absent: unpaced. */
+  requestBudget?: { requests: number; intervalMs: number };
 }
 
 /** A refusal before any transaction is signed: `reason` is a stable code. */
@@ -117,7 +121,7 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     for (const key of required) if (!keys.includes(key)) throw invalid(`missing field ${key}`);
     return item as Record<string, unknown>;
   };
-  const config = record(value, CONFIG_FIELDS, ["pollIntervalMs", "epochLimit"]);
+  const config = record(value, CONFIG_FIELDS, ["pollIntervalMs", "epochLimit", "requestBudget"]);
   if (config.version !== 1) throw invalid("version must be 1");
   const text = (field: string) => {
     const item = config[field];
@@ -158,12 +162,21 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
   const epochLimit = config.epochLimit === undefined ? undefined
     : decimal(config.epochLimit, "epochLimit", 1_000_000_000n);
   if (epochLimit === 0n) throw invalid("epochLimit must be positive");
+  let requestBudget: NativeWorkerConfigV1["requestBudget"];
+  if (config.requestBudget !== undefined) {
+    const item = record(config.requestBudget, ["requests", "intervalMs"]);
+    const requests = decimal(item.requests, "requestBudget.requests", 1_000_000n);
+    const intervalMs = decimal(item.intervalMs, "requestBudget.intervalMs", 3_600_000n);
+    if (requests === 0n || intervalMs === 0n) throw invalid("requestBudget must be positive requests per positive milliseconds");
+    requestBudget = { requests: Number(requests), intervalMs: Number(intervalMs) };
+  }
   return {
     rpcUrls: [urls[0] as string, urls[1] as string], keypairPath: local("keypairPath"),
     currency: addressField("currency"), recipient: addressField("recipient"),
     deploymentManifest: local("deploymentManifest"), budget: parsedBudget,
     minerExecutable: local("minerExecutable"), stateRoot: local("stateRoot"), pollIntervalMs: Number(poll),
     ...(epochLimit === undefined ? {} : { epochLimit: Number(epochLimit) }),
+    ...(requestBudget ? { requestBudget } : {}),
   };
 }
 
@@ -221,16 +234,24 @@ async function loadManifest(path: string, currency: Address): Promise<NativeDepl
 const message = (thrown: unknown) => (thrown instanceof Error ? thrown.message : String(thrown)).slice(0, 300);
 
 interface Preflight {
+  /** The run's admitted deployment: every journey reads and admits through it. */
+  deployment: NativeAdmittedDeploymentV1;
   rpc: NativeRpc;
-  boundaryRpcs: readonly [{ identity: string; rpc: NativeRpc }, { identity: string; rpc: NativeRpc }];
   genesis: string;
   report: Record<string, string>;
 }
 
+/** Admits the deployment once for the run. The transports wait out busy endpoints until
+ * `stop` aborts. */
 async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigner,
-  manifest: NativeDeploymentAdmissionV1): Promise<Preflight> {
-  const rpcs = config.rpcUrls.map((url) => createWorkerRpc(url));
-  const [rpc, other] = [rpcs[0]!, rpcs[1]!];
+  manifest: NativeDeploymentAdmissionV1, stop: AbortSignal): Promise<Preflight> {
+  const [first, second] = config.rpcUrls.map((url) => createWorkerRpc(url, WORKER_RPC_RETRY, stop));
+  const deployment = NativeAdmittedDeploymentV1.create({ rpc: first!,
+    boundaryRpcs: [{ identity: config.rpcUrls[0], rpc: first! }, { identity: config.rpcUrls[1], rpc: second! }],
+    currency: config.currency, deploymentAdmission: manifest, signal: stop,
+    ...(config.requestBudget ? { requestBudget: config.requestBudget } : {}) });
+  const rpc = deployment.rpc;
+  const rpcs = [rpc, deployment.boundaryRpcs[1].rpc];
   let genesis: Array<string>;
   try { genesis = await Promise.all(rpcs.map((item) => item.getGenesisHash().send())); }
   catch { throw new Refused("rpc_unavailable", "an RPC endpoint did not answer getGenesisHash"); }
@@ -238,14 +259,12 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
   if (genesis[0] !== manifest.genesis)
     throw new Refused("genesis_mismatch", "the RPC chain is not the deployment manifest's chain",
       { rpcGenesis: genesis[0], manifestGenesis: manifest.genesis });
-  const boundaryRpcs = [{ identity: config.rpcUrls[0], rpc }, { identity: config.rpcUrls[1], rpc: other }] as const;
   let admitted: bigint;
   try {
-    admitted = (await admitNativeDeploymentV1({ rpc, boundaryRpcs, currency: config.currency,
-      deploymentAdmission: manifest })).minimumContextSlot;
+    admitted = (await deployment.admit()).slot;
   } catch (thrown) { throw new Refused("deployment_not_admitted", message(thrown)); }
   const budget = await checkEpochBudget(rpc, config, signer.address);
-  return { rpc, boundaryRpcs, genesis: genesis[0]!, report: { genesis: genesis[0]!, admittedSlot: admitted.toString(),
+  return { deployment, rpc, genesis: genesis[0]!, report: { genesis: genesis[0]!, admittedSlot: admitted.toString(),
     ...budget } };
 }
 
@@ -409,10 +428,16 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   const binding = workerBinding(config, signer.address, manifest);
   // An existing state root is held and checked before any RPC; a new one is created after preflight.
   let worker = existing ? await openWorkerState(config, binding, action) : undefined;
-  const preflight = await chainPreflight(config, signer, manifest).catch(async (thrown: unknown) => {
+  let preflight: Preflight;
+  try { preflight = await chainPreflight(config, signer, manifest, stopping.signal); }
+  catch (thrown) {
     await worker?.release();
+    // A stop while preflight waited out a busy endpoint is a stop, not a refusal.
+    if (stopping.signal.aborted)
+      return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", reason: "stop_requested",
+        currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot } };
     throw thrown;
-  });
+  }
   const identity = { currency: config.currency, recipient: config.recipient, payer: signer.address,
     stateRoot: config.stateRoot, preflight: preflight.report };
   const failed = (thrown: unknown): NativeWorkerCommandResultV1 => ({ exitCode: 1, output: { version: 1,
@@ -425,13 +450,14 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
     lstat(join(config.stateRoot, STOP_REQUEST)).then(() => stopping.abort(), () => undefined);
   }, Math.min(Math.max(config.pollIntervalMs, 50), 1000));
   watcher.unref();
-  const options = (journey: string) => ({ rpc: preflight.rpc, boundaryRpcs: preflight.boundaryRpcs, signer,
+  const options = (journey: string) => ({ deployment: preflight.deployment, rpc: preflight.deployment.rpc,
+    boundaryRpcs: preflight.deployment.boundaryRpcs, signer,
     currency: config.currency, recipient: config.recipient, directory: join(config.stateRoot, "journeys", journey),
     expectedGenesis: preflight.genesis, minerExecutable: config.minerExecutable,
     maximumPriorityMicroLamports: config.budget.maximumPriorityMicroLamports,
     miningBudget: { maximumFeeLamports: config.budget.maximumFeeLamports,
       maximumRentLamports: config.budget.maximumRentLamports, reserveLamports: config.budget.reserveLamports },
-    deploymentAdmission: manifest, recoverRent: true, cleanupMode: "atomic-direct-v1" as const,
+    recoverRent: true, cleanupMode: "atomic-direct-v1" as const,
     abortSignal: stopping.signal });
   type Opened = Extract<Awaited<ReturnType<typeof openNativeMiningV1>>, { phase: "mining" }>;
   /** What this process knows about an open journey; its journals hold the durable part. */
@@ -514,7 +540,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
       return false;
     }
   };
-  const finished = () => ({ ...identity, epochs: state.epochs, active: state.active });
+  const finished = () => ({ ...identity, epochs: state.epochs, active: state.active,
+    rpcRequests: preflight.deployment.requests });
   try {
     // Journeys overlap: once the newest one has its proof admitted and only waits for the
     // proof deadline to collect, the next epoch's journey opens. The worker state changes
@@ -555,7 +582,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
         state.epochs.push(record);
         await store.save(state);
         journeys.delete(name);
-        process.stderr.write(`${JSON.stringify({ epoch_finished: record })}\n`);
+        process.stderr.write(`${JSON.stringify({ epoch_finished: record, rpcRequests: preflight.deployment.requests })}\n`);
       }
       if (waiting && !stopping.signal.aborted) await sleep(config.pollIntervalMs);
     }

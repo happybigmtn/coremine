@@ -96,6 +96,9 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
     readonly maximumPriorityMicroLamports: bigint,
     private readonly budget?: NativeSubmissionBudget,
     private readonly retryableFailure?: RetryableFailure,
+    /** Runs before a new transaction is signed and before a journaled one is sent again (the
+     * caller's deployment admission); a refusal there signs and sends nothing. */
+    private readonly beforeSend?: () => Promise<void>,
   ) {
     if (maximumPriorityMicroLamports < 0n)
       throw new Error("Priority fee cap must be nonnegative");
@@ -203,8 +206,13 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       return "expired";
     }
     if (!mayResend) return "pending";
+    await this.beforeSend?.();
     if (this.budget) await this.enforceBudget(getTransactionDecoder().decode(
       getBase64Encoder().encode(pending.wireBase64)).messageBytes);
+    return this.send(pending);
+  }
+  /** Sends the journaled bytes; any RPC failure leaves them pending for the next status query. */
+  private async send(pending: PendingTransaction): Promise<SubmissionResult> {
     try {
       const returned = await this.rpc
         .sendTransaction(pending.wireBase64 as Base64EncodedWireTransaction, {
@@ -304,6 +312,7 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       throw new Error(
         "Measured instruction lacks 10% compute headroom; do not weaken proof work",
       );
+    await this.beforeSend?.();
     const finalMessage = message(Math.max(1, limit));
     const compiled = compileTransaction(finalMessage);
     const approved = this.budget ? Uint8Array.from(compiled.messageBytes) : undefined;
@@ -332,6 +341,8 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       ...(fee === undefined ? {} : { feeLamports: fee.toString() }),
     };
     await this.store.save(this.state);
-    return this.reconcile();
+    // Just signed and journaled: it has no status yet, its blockhash is fresh and its budget
+    // was enforced above, so it is sent at once; later ticks reconcile it.
+    return this.send(this.state.pending);
   }
 }
