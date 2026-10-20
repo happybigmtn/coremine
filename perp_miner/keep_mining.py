@@ -42,7 +42,6 @@ Research code that nobody has reviewed; running it authorizes no deployment and 
 opt-in authorizes neither.
 """
 import argparse
-import fcntl
 import json
 import os
 import queue
@@ -57,11 +56,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mine_epoch import (EPOCH_STARTED, FIX_SEED, PROOF, REFUSALS, SEED_PENDING, START_EPOCH, WORK_WINDOW,
                         PRIVATE_UMASK, ZERO_ADDRESS, ZERO_WORD, Refused, Run, as_hex, options, private_directory,
                         selector)
-from mine_epoch import say as print_step
+from mine_epoch import say
+from worker_state import ChainAnswers, Totals, WorkerDirectory, job_record, new_state, restart
 from eth_abi import decode, encode
 from eth_utils import keccak
 from perp_services.chain_view import ChainViewError, RpcError
 from perp_services.endpoint_comparison import Refusal
+from perp_services.transaction_sender import NotSent, Pricing
 
 MINE = f'mine((uint256,bytes32),{PROOF},(uint256,address)[])'
 NO_COMMITMENT = (0, bytes(32))
@@ -87,65 +88,8 @@ ADVANCE_GAS = 130_000
 FIRST_COLLECTION_GAS = 120_000
 NEXT_COLLECTION_GAS = 70_000
 COMMITMENT_GAS = 40_000
-ADVANCE_LIMIT = 2 * ADVANCE_GAS + 200_000   # the limit `submit` gives a call it estimates: twice, and a margin
 GAS_HEADROOM_PERCENT = 5
 ATTEMPTS = 3                       # how often a part that the chain skipped or refused is sent again
-
-# The worker's files in its directory (`--dir`, mode 0700): what it is doing, the lock one running worker holds
-# for as long as it runs, and the request to stop.
-STATE_FILE, LOCK_FILE, STOP_FILE = 'worker.json', 'worker.lock', 'worker.stop'
-STATE_VERSION = 1
-COUNTED = ('committed', 'proved', 'collected', 'unpaid_work', 'not_committed', 'abandoned', 'skipped')
-TOTALS = {}                        # the steps of COUNTED said so far in this directory, and the reward collected
-
-
-def say(step, **fields):
-    """Print one step, and count it in the totals that `status` reports."""
-    if step in COUNTED:
-        TOTALS[step] = TOTALS.get(step, 0) + 1
-    if step == 'collected' and fields.get('reward') is not None:
-        TOTALS['reward_collected'] = str(int(TOTALS.get('reward_collected', '0')) + int(fields['reward']))
-    print_step(step, **fields)
-
-
-JOB_FIELDS = frozenset({'epoch', 'phase', 'identity', 'start', 'commit_deadline', 'proof_deadline', 'commitment',
-                        'values_file', 'committed', 'over', 'dead'})
-
-
-def read_state(directory):
-    """The worker's last saved state in `directory`; empty when no worker has saved one. A state this version did
-    not write (another version, or a job without every field `save` writes) is refused, not guessed at."""
-    try:
-        with open(os.path.join(directory, STATE_FILE)) as file:
-            state = json.load(file)
-    except FileNotFoundError:
-        return {}
-    except (OSError, ValueError) as error:
-        raise Refused('invalid_field', f'the worker state in {directory} cannot be read: {error}', field='dir')
-    jobs = state.get('jobs', []) if type(state) is dict else None
-    if (type(state) is not dict or state.get('version') != STATE_VERSION or type(jobs) is not list
-            or any(type(job) is not dict or not JOB_FIELDS <= set(job) for job in jobs)):
-        raise Refused('invalid_field', f'the worker state in {directory} is not a version {STATE_VERSION} worker '
-                      'state: move it aside to start afresh', field='dir')
-    return state
-
-
-def lock_holder(directory):
-    """The process id of the worker that holds the lock of `directory`, or None when no worker runs there."""
-    try:
-        descriptor = os.open(os.path.join(directory, LOCK_FILE), os.O_RDONLY | os.O_NOFOLLOW)
-    except OSError:
-        return None
-    try:
-        fcntl.flock(descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
-        fcntl.flock(descriptor, fcntl.LOCK_UN)
-        return None
-    except BlockingIOError:
-        text = os.read(descriptor, 32).decode(errors='replace').strip()
-        return int(text) if text.isdigit() else 0
-    finally:
-        os.close(descriptor)
-
 
 def command_line(pid):
     """The arguments of process `pid`, or None when there is no such process (or no /proc to ask)."""
@@ -165,9 +109,10 @@ def computing_in(pid, directory):
 
 def status(directory):
     """`keep_mining.py status --dir <directory>`: one JSON line about the worker of that directory."""
-    state, holder = read_state(directory), lock_holder(directory)
+    worker = WorkerDirectory(directory)
+    state, holder = worker.read(), worker.holder()
     say('status', dir=str(directory), running=holder is not None, pid=holder,
-        stop_requested=os.path.exists(os.path.join(directory, STOP_FILE)),
+        stop_requested=worker.stop_requested(),
         stopped=state.get('stopped', False), finished=state.get('finished', False),
         chain_id=state.get('chain_id'), mine=state.get('mine'), recipient=state.get('recipient'),
         latest_epoch=state.get('latest_epoch'), epochs=state.get('epochs'), taken=state.get('taken', 0),
@@ -184,15 +129,15 @@ def stop(directory, wait_seconds):
     The request is a file in the directory, which the worker looks for at every look, and SIGTERM to the
     worker that holds the directory's lock. The worker stops its computation, saves its state and ends; a
     later start goes on from that state."""
-    if os.path.isdir(directory):
-        os.close(os.open(os.path.join(directory, STOP_FILE), os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600))
-    holder = lock_holder(directory)
+    worker = WorkerDirectory(directory)
+    worker.request_stop()
+    holder = worker.holder()
     if holder and 'keep_mining' in ' '.join(command_line(holder) or []):
         os.kill(holder, signal.SIGTERM)
     end = time.time() + wait_seconds
-    while lock_holder(directory) is not None and time.time() < end:
+    while worker.holder() is not None and time.time() < end:
         time.sleep(.1)
-    stopped = lock_holder(directory) is None
+    stopped = worker.holder() is None
     say('stop', dir=str(directory), requested=True, was_running=holder is not None, pid=holder, stopped=stopped)
     return 0 if stopped else 1
 
@@ -289,6 +234,12 @@ class Pending:
 
 
 class Mining(Run):
+    def pricing(self):
+        """The first bid is the price the node reports; replacements rise to the user's highest price, or to
+        `--highest-gas-price-multiple` times the price reported when the transaction is first sent."""
+        return Pricing(first_multiple=1, highest_multiple=self.args.highest_gas_price_multiple,
+                       highest=self.args.highest_gas_price)
+
     def __init__(self, args, **runtime):
         super().__init__(args, **runtime)
         self.margin = self.settings.miner.proof_margin_seconds
@@ -304,15 +255,20 @@ class Mining(Run):
         self.told = set()
         self.stopping = False          # set by SIGTERM
         self.latest_number = None
-        self.state_text = None         # the state last saved, without its time
-        TOTALS.clear()
+        self.directory = WorkerDirectory(args.dir)
+        self.totals = Totals()         # what this worker has said, carried over from the state it took up
+
+    def say(self, step, **fields):
+        """Print one step, and count it in the totals that `status` reports."""
+        self.totals.count(step, fields)
+        super().say(step, **fields)
 
     # ------------------------------------------------------------------ the run
 
     def run(self):
         private_directory(self.args.dir)
-        self.lease()
-        state = read_state(self.args.dir)
+        self.directory.lease()
+        state = self.directory.read()
         self.adopt(state)
         self.mine_code_bytes = self.deployed('mine', self.mine)
         self.begin()
@@ -321,7 +277,7 @@ class Mining(Run):
             ('maxCollections()', [], [], ['uint256'])])[0]
         self.collections = min(limit, self.args.collections_per_call or limit)
         self.preflight()
-        say('plan', proof_margin_seconds=self.margin, collections_per_call=self.collections,
+        self.say('plan', proof_margin_seconds=self.margin, collections_per_call=self.collections,
             block_gas_limit=self.block_gas, epochs=self.args.epochs,
             highest_gas_price=self.args.highest_gas_price and str(self.args.highest_gas_price),
             seconds_per_squaring=self.seconds_per_squaring,
@@ -356,35 +312,13 @@ class Mining(Run):
             if resumed:     # until every saved epoch is taken up, the earlier run's state is the only record of them
                 self.save(finished=ended == 'finished', stopped=ended == 'stopped')
         if ended == 'stopped':
-            say('stopped', epoch=self.latest_number, taken=self.taken,
+            self.say('stopped', epoch=self.latest_number, taken=self.taken,
                 jobs=[dict(epoch=job.number, phase=self.phase(job)) for _, job in sorted(self.jobs.items())],
                 detail='a later start with the same directory goes on from here')
         else:
-            say('done')
+            self.say('done')
 
     # ------------------------------------------------------------------ the directory: lock, state and stop
-
-    def lease(self):
-        """Hold the lock of the directory for as long as this process lives: one worker for one directory.
-        The computing program is started without the lock's descriptor, so a stray one never holds it."""
-        descriptor = os.open(os.path.join(self.args.dir, LOCK_FILE), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-        for _ in range(40):
-            try:
-                fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
-                time.sleep(.05)
-        else:
-            os.close(descriptor)
-            raise Refused('already_running', f'another worker is running with the directory {self.args.dir}',
-                          field='dir', pid=lock_holder(self.args.dir))
-        os.ftruncate(descriptor, 0)
-        os.write(descriptor, str(os.getpid()).encode())
-        self.lock = descriptor
-        try:
-            os.unlink(os.path.join(self.args.dir, STOP_FILE))      # a stop asked of an earlier run
-        except FileNotFoundError:
-            pass
 
     def adopt(self, state):
         """Take up the state an earlier run left in the directory: refused when it is of another mine,
@@ -398,7 +332,7 @@ class Mining(Run):
             raise Refused('invalid_field', 'the directory holds the work of another chain, mine or recipient: give '
                           'each its own directory', field='dir', **{f'directory_{name}': value
                                                                    for name, value in theirs.items()})
-        TOTALS.update(state.get('totals', {}))
+        self.totals = Totals(state.get('totals', {}))
         for pid in state.get('computing', []):
             if computing_in(pid, self.args.dir):
                 os.kill(pid, signal.SIGKILL)
@@ -406,10 +340,10 @@ class Mining(Run):
                     if command_line(pid) is None:
                         break
                     time.sleep(.05)
-                say('stale_computation_ended', pid=pid)
+                self.say('stale_computation_ended', pid=pid)
 
     def stop_requested(self):
-        return self.stopping or os.path.exists(os.path.join(self.args.dir, STOP_FILE))
+        return self.stopping or self.directory.stop_requested()
 
     def phase(self, job):
         if job.dead:
@@ -423,72 +357,52 @@ class Mining(Run):
         return 'computed' if job.result is not None else 'computing'
 
     def save(self, finished=False, stopped=False):
-        """Write what this worker is doing to the state file, atomically and only when it changed. Nothing in
-        it is computed from a result: a commitment, the path of the saved values and the deadlines."""
-        state = dict(
-            version=STATE_VERSION, pid=os.getpid(), chain_id=self.settings.chain_id, mine=self.mine,
-            recipient=self.recipient, epochs=self.args.epochs, taken=self.taken, latest_epoch=self.latest_number,
-            outstanding=sorted(self.outstanding), totals=dict(TOTALS), finished=finished, stopped=stopped,
+        """Write what this worker is doing to the state file (`worker_state.py`), atomically and only when it
+        changed. Nothing in it is computed from a result: a commitment, the path of the saved values and the
+        deadlines."""
+        self.directory.write(new_state(
+            chain_id=self.settings.chain_id, mine=self.mine, recipient=self.recipient, epochs=self.args.epochs,
+            taken=self.taken, latest_epoch=self.latest_number, outstanding=sorted(self.outstanding),
+            totals=self.totals.as_dict(), finished=finished, stopped=stopped,
             computing=[job.process.pid for job in self.jobs.values()
                        if job.process is not None and job.process.poll() is None],
-            jobs=[dict(epoch=job.number, phase=self.phase(job), identity=job.identity, start=job.start,
-                       commit_deadline=job.commit_deadline, proof_deadline=job.proof_deadline,
-                       commitment=job.result and job.result['commitment'], values_file=self.values_file(job),
-                       committed=job.committed, over=job.over, dead=job.dead)
-                  for _, job in sorted(self.jobs.items())])
-        text = json.dumps(state, sort_keys=True)
-        if text == self.state_text:
-            return
-        path = os.path.join(self.args.dir, STATE_FILE)
-        descriptor = os.open(path + '.new', os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(descriptor, 'w') as file:
-            json.dump(dict(state, updated_at=round(time.time(), 3)), file, sort_keys=True)
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(path + '.new', path)
-        self.state_text = text
+            jobs=[job_record(epoch=job.number, phase=self.phase(job), identity=job.identity, start=job.start,
+                             commit_deadline=job.commit_deadline, proof_deadline=job.proof_deadline,
+                             commitment=job.result and job.result['commitment'], values_file=self.values_file(job),
+                             committed=job.committed, over=job.over, dead=job.dead)
+                  for _, job in sorted(self.jobs.items())]))
 
     def resume(self, state, latest):
-        """Take up the epochs an earlier run of this directory left unfinished. The chain decides: a claim that
-        is verified is collected as any outstanding one, a commitment the mine holds is proved once its deadline
-        has passed, one it does not hold is sent while the work window is open, and a computation that was
-        running is started again (the computing program goes on from its saved values) while its epoch is the
-        latest one in its work window. What can no longer be finished is said and its saved values deleted."""
+        """Take up the epochs an earlier run of this directory left unfinished: for each, what the chain shows
+        now decides (`worker_state.restart`). What can no longer be finished is said and its saved values
+        deleted."""
         if not state or state.get('finished'):
             return
         self.taken = state.get('taken', 0)
         for saved in state.get('jobs', []):
             if saved['over'] or saved['dead']:
                 continue
-            number = saved['epoch']
-            job = Job(number, saved['identity'], saved)
-            lost = dict(epoch=number, commit_deadline=saved['commit_deadline'],
-                        proof_deadline=saved['proof_deadline'])
-            if self.identity(number) != saved['identity']:
-                self.discard(saved, 'seed_changed', lost)
-                continue
-            (claimed, _, _), = self.read([('claim(uint256,address)', ['uint256', 'address'],
-                                           [number, self.recipient], ['uint8', 'uint256', 'address'])])[0]
-            if claimed:
-                self.discard(saved, None, lost)
-                continue
-            if saved['commitment'] is None:
-                self.taken -= 1
-                if number != latest['number'] or latest['state'] != WORK_WINDOW:
-                    self.discard(saved, 'work_window_closed', lost)
-                else:
-                    say('resumed', phase='computing', **lost)
-                continue
-            job.result = dict(commitment=saved['commitment'], saved_values_file=saved['values_file'])
-            (recorded,), = self.read([('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
-                                       [number, bytes.fromhex(saved['commitment'][2:])], ['bool'])])[0]
-            if recorded:
-                job.committed = True
-            elif latest['block_timestamp'] >= saved['commit_deadline'] or number != latest['number']:
-                self.discard(saved, 'work_window_closed', lost)
-                continue
-            self.jobs[number] = job
-            say('resumed', phase=self.phase(job), commitment=saved['commitment'], **lost)
+            number, commitment = saved['epoch'], saved['commitment']
+            reads = [('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
+                      ['uint8', 'uint256', 'address'])]
+            if commitment is not None:
+                reads.append(('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
+                              [number, bytes.fromhex(commitment[2:])], ['bool']))
+            identity, answered = self.identity(number), self.read(reads)[0]
+            decided = restart(saved, ChainAnswers(identity, bool(answered[0][0]),
+                                                  answered[1][0] if commitment is not None else None), latest)
+            lost = dict(epoch=number, commit_deadline=saved['commit_deadline'], proof_deadline=saved['proof_deadline'])
+            self.taken -= decided.untaken
+            if decided.action == 'discard':
+                self.discard(saved, decided.code, lost)
+            elif decided.action == 'recompute':
+                self.say('resumed', phase='computing', **lost)
+            else:
+                job = Job(number, saved['identity'], saved)
+                job.result = dict(commitment=commitment, saved_values_file=saved['values_file'])
+                job.committed = decided.committed
+                self.jobs[number] = job
+                self.say('resumed', phase=self.phase(job), commitment=commitment, **lost)
 
     def discard(self, saved, code, lost):
         """Delete the saved values of an epoch an earlier run left that nothing more is done for."""
@@ -497,7 +411,7 @@ class Mining(Run):
         except OSError:
             pass
         if code is not None:
-            say('not_resumed', code=code, **lost)
+            self.say('not_resumed', code=code, **lost)
 
     # ------------------------------------------------------------------ before anything is signed
 
@@ -522,7 +436,7 @@ class Mining(Run):
             ['(uint256,bytes32)', PROOF, '(uint256,address)[]'],
             [(1, bytes(32)), (1, ZERO_ADDRESS, bytes(256), bytes(256), 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [],
                               b''), [(1, ZERO_ADDRESS)] * self.collections])
-        return (2 * ADVANCE_LIMIT
+        return (2 * self.sender.limit_for(ADVANCE_GAS)
                 + mine_gas_limit(len(data), self.collections, True, True, self.least, self.reserve))
 
     def preflight(self):
@@ -530,19 +444,18 @@ class Mining(Run):
         epoch at the highest gas price this run would bid."""
         token_bytes = self.deployed('token', self.token)
         try:
-            seen = int(self.rpcs[0]('eth_gasPrice', []), 16)
-            balance = int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
-        except (RpcError, OSError) as error:
+            seen, balance = self.sender.gas_price(), self.sender.balance()
+        except NotSent as error:
             raise Refused('unavailable', f'the endpoint did not give the gas price and the balance: {error}')
-        highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
         gas = self.epoch_gas()
+        needed = self.sender.max_cost(gas, seen=seen)
         checked = dict(sender=self.account.address, balance=str(balance), gas=str(gas),
-                       highest_gas_price=str(highest), needed=str(gas * highest))
-        if balance < gas * highest:
+                       highest_gas_price=str(self.sender.bids(seen)[1]), needed=str(needed))
+        if balance < needed:
             raise Refused('insufficient_funds', 'the sending key cannot pay for the transactions of one epoch at '
                           'the highest gas price: fund it, or lower --highest-gas-price', field='sending-key-file',
                           **checked)
-        say('preflight', mine_code_bytes=self.mine_code_bytes, token_code_bytes=token_bytes, gas_price_seen=str(seen),
+        self.say('preflight', mine_code_bytes=self.mine_code_bytes, token_code_bytes=token_bytes, gas_price_seen=str(seen),
             **checked)
 
     def finished(self):
@@ -562,7 +475,7 @@ class Mining(Run):
             states = self.read([('claim(uint256,address)', ['uint256', 'address'], [epoch, self.recipient],
                                  ['uint8', 'uint256', 'address']) for epoch in epochs])[0]
             self.outstanding = {epoch for epoch, (state, _, _) in zip(epochs, states) if state == 1}
-        say('outstanding', epochs=sorted(self.outstanding), looked_back=len(epochs))
+        self.say('outstanding', epochs=sorted(self.outstanding), looked_back=len(epochs))
 
     def read_from(self, block_number, calls):
         """Answers from a block at or after `block_number`: what a transaction included there left behind."""
@@ -593,20 +506,20 @@ class Mining(Run):
                 self.stop(other)
                 other.dead = True
                 self.forget(other)
-                say('abandoned', epoch=other.number, code='work_window_closed',
+                self.say('abandoned', epoch=other.number, code='work_window_closed',
                     detail='the computation was not finished when the next epoch started')
         # What is settled about epochs long past is let go, so that a run without an end does not grow.
         for old in [old for old, job in self.jobs.items() if (job.over or job.dead) and old < number - 2]:
             del self.jobs[old]
         self.told = {key for key in self.told if key[1] >= number - 2}
-        say('seed', epoch=number, **identity, commit_deadline=latest['commit_deadline'],
+        self.say('seed', epoch=number, **identity, commit_deadline=latest['commit_deadline'],
             proof_deadline=latest['proof_deadline'])
         job = self.jobs[number] = Job(number, identity, latest)
         left, needed = latest['commit_deadline'] - self.clock(), self.duration()
         if needed is not None and needed > left:
             # Start again only if enough of the work window remains.
             job.dead = True
-            say('skipped', epoch=number, code='not_enough_work_window', seconds_left=round(left, 3),
+            self.say('skipped', epoch=number, code='not_enough_work_window', seconds_left=round(left, 3),
                 seconds_needed=round(needed, 3))
             return
         self.taken += 1
@@ -649,7 +562,7 @@ class Mining(Run):
                 if 2 * step['squarings_this_run'] >= self.fixed['squarings'] and step['compute_seconds'] > 0:
                     self.seconds_per_squaring = step['compute_seconds'] / step['squarings_this_run']
             if step['step'] != 'done':
-                say(**step)
+                self.say(**step)
             if step['step'] == 'result' and step['squarings_this_run'] == self.fixed['squarings']:
                 self.speed_margin(job)
 
@@ -662,7 +575,7 @@ class Mining(Run):
         margin = 100 * (1 - needed / window)
         below = margin < self.args.least_margin_percent
         if below or not self.margin_said:
-            say('speed_margin', epoch=job.number, seconds_needed=round(needed, 3), work_window=window,
+            self.say('speed_margin', epoch=job.number, seconds_needed=round(needed, 3), work_window=window,
                 margin_percent=round(margin, 3), least_margin_percent=self.args.least_margin_percent,
                 below=below, first_full_epoch=not self.margin_said)
         self.margin_said = True
@@ -727,7 +640,7 @@ class Mining(Run):
                 steps, job.proving = job.proving.take(), None
                 if 'release' in steps and 'proof' in steps:
                     held, job.proof = steps['release'], steps
-                    say('released', epoch=number, commit_deadline=job.commit_deadline, clock=held['clock'],
+                    self.say('released', epoch=number, commit_deadline=job.commit_deadline, clock=held['clock'],
                         boundary_block=held['boundary_block'], boundary_hash=held['boundary_hash'],
                         boundary_timestamp=held['boundary_timestamp'], endpoints=held['endpoints'],
                         answers=job.answers)
@@ -761,14 +674,14 @@ class Mining(Run):
 
     def withheld(self, job, code, try_again, detail, **fields):
         if self.once('withheld', job.number, code):
-            say('waiting', epoch=job.number, code=code, try_again=try_again, detail=detail, sent='nothing_sent',
+            self.say('waiting', epoch=job.number, code=code, try_again=try_again, detail=detail, sent='nothing_sent',
                 released=False, **fields)
 
     def unpaid(self, job, code, detail, **fields):
         """The work of `job` earns nothing: its proof was not verified inside its proof window."""
         job.over = True
         self.forget(job)
-        say('unpaid_work', epoch=job.number, what='proof', code=code, detail=detail,
+        self.say('unpaid_work', epoch=job.number, what='proof', code=code, detail=detail,
             proof_deadline=job.proof_deadline, **fields)
 
     # ------------------------------------------------------------------ what is sent, and when
@@ -813,10 +726,10 @@ class Mining(Run):
             job.dead = True
             self.forget(job)
             if job.result is None:
-                say('abandoned', epoch=job.number, code='work_window_closed',
+                self.say('abandoned', epoch=job.number, code='work_window_closed',
                     detail='the computation was not finished at the commitment deadline')
             else:
-                say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
+                self.say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
                     **self.why_not(job.commit_tx, 'work_window_closed'))
         if ((job.proof is not None or job.proof_tx is not None) and not job.over and chain >= job.proof_deadline
                 and not self.unread(job.proof_tx)):
@@ -834,8 +747,8 @@ class Mining(Run):
         if pending is None or pending not in self.pending:
             return dict(code=otherwise)
         try:
-            seen = str(int(self.rpcs[0]('eth_gasPrice', []), 16))
-        except (RpcError, OSError):
+            seen = str(self.sender.gas_price())
+        except NotSent:
             seen = None
         at_highest = pending.bids[-1][0] >= pending.highest
         return dict(code='gas_price_above_highest' if at_highest else 'not_included',
@@ -862,7 +775,7 @@ class Mining(Run):
 
     def hold(self, job, what):
         if self.once('holding', job.number, what):
-            say('holding', epoch=job.number, held_for=what, not_past=job.proof_deadline - self.margin)
+            self.say('holding', epoch=job.number, held_for=what, not_past=job.proof_deadline - self.margin)
 
     def next_ready(self, latest):
         """The clock at which the commitment of the latest epoch is predicted to be ready; None when no
@@ -913,7 +826,7 @@ class Mining(Run):
             if gas > self.block_gas:
                 collections = []
                 data, gas = call()
-            say('does_not_fit', block_gas_limit=self.block_gas, proof_epoch=proving.number, **wanted,
+            self.say('does_not_fit', block_gas_limit=self.block_gas, proof_epoch=proving.number, **wanted,
                 sent='proof_with_collections' if collections else 'proof_alone', gas=gas)
         if proving is not None:
             self.timing(proving, committing, latest, reason)
@@ -947,7 +860,7 @@ class Mining(Run):
         c = round(ready - latest['start'], 3) if later and ready is not None else None
         P = job.proof_deadline - job.commit_deadline
         d = latest['start'] - job.commit_deadline if later else None
-        say('timing', epoch=latest['number'] if later else None, proof_epoch=job.number, c=c, m=self.margin,
+        self.say('timing', epoch=latest['number'] if later else None, proof_epoch=job.number, c=c, m=self.margin,
             P=P, d=d, shares_a_call=c is not None and c + self.margin <= P - d,
             sent='with_commitment' if committing is not None else 'proof_first', reason=reason,
             seconds_per_squaring=self.seconds_per_squaring)
@@ -963,7 +876,7 @@ class Mining(Run):
             if job.commit_tries >= ATTEMPTS:
                 job.dead = True
                 self.forget(job)
-                say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
+                self.say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline,
                     code='refused_in_simulation')
             return
         job.commit_tx, job.commit_tries = pending, job.commit_tries + 1
@@ -993,41 +906,27 @@ class Mining(Run):
 
     def submit(self, action, data, gas, parts, reach_at, **said):
         """Sign and hand over one transaction and remember it as pending. A single call that the mine would
-        refuse is not sent. Returns the pending transaction, or None when nothing was sent."""
-        sender, rpc = self.account.address, self.rpcs[0]
+        refuse is not sent. Returns the pending transaction, or None when nothing was sent. `gas` None takes the
+        sender's limit from the node's estimate."""
         try:
-            if gas is None:
-                estimate = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': as_hex(data)},
-                                                       'pending']), 16)
-                gas = 2 * estimate + 200_000
-            seen = int(rpc('eth_gasPrice', []), 16)
-            nonce = int(rpc('eth_getTransactionCount', [sender, 'pending']), 16)
-        except RpcError as error:
-            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-            reason = reason if type(reason) is str else '0x'
-            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
-            say('not_sent', action=action, code=code, reason=reason[:10], sent='nothing_sent',
+            gas = self.sender.gas_limit(self.mine, data) if gas is None else gas
+            seen = self.sender.gas_price()
+            nonce = self.sender.nonce(held={other.nonce for other in self.pending})
+        except NotSent as refusal:
+            self.say('not_sent', action=action, code=refusal.code,
+                reason=refusal.reason if refusal.simulated else str(refusal), sent='nothing_sent',
                 **self.described(parts))
             return None
-        except OSError as error:
-            say('not_sent', action=action, code='unavailable', reason=type(error).__name__, sent='nothing_sent',
-                **self.described(parts))
-            return None
-        # The lowest nonce the node does not count and no pending transaction holds: a nonce that a dropped
-        # transaction gave back is taken again though a later transaction is still pending, so no gap stays.
-        held = {other.nonce for other in self.pending}
-        while nonce in held:
-            nonce += 1
         pending = Pending(action, data, gas, nonce, parts)
-        pending.highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
-        first, now = min(pending.highest, seen), self.clock()
+        first, pending.highest = self.sender.bids(seen)
+        now = self.clock()
         # Made before the hand-over: once an endpoint holds the transaction, nothing may stop it being tracked.
         pending.schedule = replacement_schedule(first, pending.highest, now, reach_at, self.increase,
                                                 self.args.replacement_steps)
         if not self.bid(pending, first):
             return None
         self.pending.append(pending)
-        say('submitted', action=action, nonce=pending.nonce, gas=gas, gas_price=str(first),
+        self.say('submitted', action=action, nonce=pending.nonce, gas=gas, gas_price=str(first),
             highest_gas_price=str(pending.highest), reach_highest_at=round(reach_at, 3),
             replacements_planned=len(pending.schedule), transaction=pending.bids[0][1],
             **self.described(parts), **said)
@@ -1045,53 +944,39 @@ class Mining(Run):
 
     def bid(self, pending, price):
         """Sign `pending` at `price` and hand it to the first endpoint that takes it."""
-        signed = self.account.sign_transaction(dict(
-            to=bytes.fromhex(self.mine[2:]), data=as_hex(pending.data), value=0, chainId=self.settings.chain_id,
-            nonce=pending.nonce, gas=pending.gas, gasPrice=price))
-        raw, problems, no_answer = as_hex(signed.raw_transaction), [], False
-        for endpoint in self.rpcs:
-            try:
-                pending.bids.append((price, endpoint('eth_sendRawTransaction', [raw])))
-                return True
-            except RpcError as error:       # the endpoint answered, and refused it
-                problems.append(str(error))
-            except OSError as error:        # no answer: the endpoint may hold it
-                no_answer = True
-                problems.append(str(error))
-        if no_answer:
+        try:
+            handed = self.sender.hand_over(self.mine, pending.data, pending.nonce, pending.gas, price)
+        except NotSent as refusal:
+            self.say('not_sent', action=pending.action, code=refusal.code, sent='nothing_sent', nonce=pending.nonce,
+                gas_price=str(price), reason=str(refusal), **self.described(pending.parts))
+            return False
+        pending.bids.append((price, handed.transaction))
+        if not handed.answered:
             # Not "nothing sent": the transaction is held as pending by the hash computed here, and looked for
             # on the chain like any other.
-            pending.bids.append((price, as_hex(signed.hash)))
-            say('sent', action=pending.action, transaction=pending.bids[-1][1], block_number=None,
+            self.say('sent', action=pending.action, transaction=handed.transaction, block_number=None,
                 code='sent_unconfirmed', sent='sent_unknown', nonce=pending.nonce, gas_price=str(price),
-                reason=f'no answer to the hand-over: {problems}'[:300], **self.described(pending.parts))
-            return True
-        say('not_sent', action=pending.action, code='unavailable', sent='nothing_sent', nonce=pending.nonce,
-            gas_price=str(price), reason=f'no endpoint took the transaction: {problems}',
-            **self.described(pending.parts))
-        return False
+                reason=f'no answer to the hand-over: {list(handed.problems)}'[:300], **self.described(pending.parts))
+        return True
 
     def transactions(self):
         """Look for every pending transaction on the chain; replace one whose next bid is due."""
-        rpc = self.rpcs[0]
         for pending in list(self.pending):
-            receipt, pending.unread = None, False
+            pending.unread = False
             try:
-                for price, transaction in reversed(pending.bids):
-                    receipt = rpc('eth_getTransactionReceipt', [transaction])
-                    if receipt is not None:
-                        break
+                receipt, transaction = self.sender.receipt([transaction for _, transaction in reversed(pending.bids)])
             except (RpcError, OSError):
                 pending.unread = True       # not "no receipt": `expire` gives nothing up on this look
                 continue
             if receipt is not None:
+                price = next(price for price, bid in pending.bids if bid == transaction)
                 self.pending.remove(pending)
                 self.landed(pending, receipt, price, transaction)
             elif pending.schedule and self.clock() >= pending.schedule[0][0]:
                 _, price = pending.schedule.pop(0)
                 replaced = pending.bids[-1][1]
                 if self.bid(pending, price):
-                    say('replaced', action=pending.action, nonce=pending.nonce, gas_price=str(price),
+                    self.say('replaced', action=pending.action, nonce=pending.nonce, gas_price=str(price),
                         highest_gas_price=str(pending.highest), transaction=pending.bids[-1][1],
                         replaces=replaced, replacements_left=len(pending.schedule))
             elif not pending.schedule and self.gone(pending):
@@ -1099,22 +984,9 @@ class Mining(Run):
 
     def gone(self, pending):
         """Whether no endpoint holds `pending` any more, on the chain or waiting. Asked only once its
-        replacements are used up: until then the next bid puts the transaction back. An endpoint holds it when
-        it counts a waiting transaction of the sender at this nonce, or shows one of the bids by its hash. An
-        endpoint that does not answer leaves it unknown, which is not gone."""
-        sender = self.account.address
-        try:
-            for endpoint in self.rpcs:
-                included = int(endpoint('eth_getTransactionCount', [sender, 'latest']), 16)
-                waiting = int(endpoint('eth_getTransactionCount', [sender, 'pending']), 16)
-                if included <= pending.nonce < waiting:
-                    return False
-                if any(endpoint('eth_getTransactionByHash', [transaction]) is not None
-                       for _, transaction in pending.bids):
-                    return False
-        except (RpcError, OSError, ValueError, TypeError):
-            return False
-        return True
+        replacements are used up: until then the next bid puts the transaction back. An endpoint that does not
+        answer leaves it unknown, which is not gone."""
+        return not self.sender.held([transaction for _, transaction in pending.bids], nonce=pending.nonce)
 
     def dropped(self, pending):
         """Let go of a transaction that no endpoint shows: it will get no receipt. Its nonce is free again, so
@@ -1128,14 +1000,14 @@ class Mining(Run):
             parts['proof'].proof_tx = None
         if parts.get('commitment') is not None and parts['commitment'].commit_tx is pending:
             parts['commitment'].commit_tx = None
-        say('dropped', action=pending.action, nonce=pending.nonce, code='not_included', sent='sent_known',
+        self.say('dropped', action=pending.action, nonce=pending.nonce, code='not_included', sent='sent_known',
             transactions=[transaction for _, transaction in pending.bids],
             detail='no endpoint shows the transaction on the chain or waiting; its nonce is free again',
             **self.described(pending.parts))
 
     def landed(self, pending, receipt, price, transaction):
         block = int(receipt['blockNumber'], 16)
-        say('sent', action=pending.action, transaction=transaction, block_number=block,
+        self.say('sent', action=pending.action, transaction=transaction, block_number=block,
             code='executed' if receipt['status'] == '0x1' else 'refused_on_chain', sent='sent_known',
             gas_price=str(price), replacements=len(pending.bids) - 1, **self.described(pending.parts))
         logs = [([bytes.fromhex(topic[2:]) for topic in log['topics']], bytes.fromhex(log['data'][2:]))
@@ -1171,11 +1043,11 @@ class Mining(Run):
                                             [job.number, bytes.fromhex(commitment[2:])], ['bool'])])[0]
         if recorded:
             job.committed = True
-            say('committed', epoch=job.number, commitment=commitment, tip='0', payee=ZERO_ADDRESS)
+            self.say('committed', epoch=job.number, commitment=commitment, tip='0', payee=ZERO_ADDRESS)
         elif job.commit_tries >= ATTEMPTS:
             job.dead = True
             self.forget(job)
-            say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline, code='commitment_missing')
+            self.say('not_committed', epoch=job.number, commit_deadline=job.commit_deadline, code='commitment_missing')
 
     def after_proof(self, job, logs, block):
         if job.over:
@@ -1188,7 +1060,7 @@ class Mining(Run):
             job.over = True
             self.forget(job)
             self.outstanding.add(job.number)
-            say('proved', epoch=job.number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
+            self.say('proved', epoch=job.number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
         elif job.proof_tries >= ATTEMPTS:
             self.unpaid(job, self.skipped(logs, PROOF_SKIPPED, job.number) or 'proof_invalid',
                         'the mine holds no verified claim for the recipient')
@@ -1200,19 +1072,20 @@ class Mining(Run):
         (balance,) = states.pop()
         for epoch, (state, _, _) in zip(epochs, states):
             if state != 2:
-                say('collection_skipped', epoch=epoch, recipient=self.recipient,
+                self.say('collection_skipped', epoch=epoch, recipient=self.recipient,
                     code=self.skipped(logs, COLLECTION_SKIPPED, epoch) or 'not_collected')
                 continue
             self.outstanding.discard(epoch)
             paid = [decode(['uint256', 'uint256', 'address'], data) for topics, data in logs
                     if topics[0] == COLLECTED and int.from_bytes(topics[1], 'big') == epoch]
             to_recipient, tip_paid = paid[0][:2] if paid else (None, None)
-            say('collected', epoch=epoch, recipient=self.recipient,
+            self.say('collected', epoch=epoch, recipient=self.recipient,
                 reward=None if to_recipient is None else str(to_recipient + tip_paid),
                 tip_paid=None if tip_paid is None else str(tip_paid), recipient_balance=str(balance))
 
 
-def main(argv=None):
+def parser():
+    """The command line of `start`: `mine_epoch.py`'s and the worker's own options."""
     parser = options(__doc__.splitlines()[0])
     parser.add_argument('--epochs', type=int, help='take this many epochs, prove and collect them, and end; '
                         'without it the program runs until it is stopped')
@@ -1236,6 +1109,10 @@ def main(argv=None):
                         help='send transactions on a chain that is not a local one: the chain number of the '
                         'settings file, given again as the explicit opt-in. Without it only a local chain on this '
                         'machine is mined on')
+    return parser
+
+
+def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv and argv[0] in ('status', 'stop'):
         control = argparse.ArgumentParser(description=f'{argv[0]} the worker of a directory')
@@ -1248,7 +1125,7 @@ def main(argv=None):
         except Refused as refusal:
             say('refused', **refusal.fields)
             return 2
-    args = parser.parse_args(argv[1:] if argv and argv[0] == 'start' else argv)
+    args = parser().parse_args(argv[1:] if argv and argv[0] == 'start' else argv)
     try:
         mining = Mining(args)
         signal.signal(signal.SIGTERM, lambda *_: setattr(mining, 'stopping', True))

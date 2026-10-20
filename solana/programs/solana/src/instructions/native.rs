@@ -1,5 +1,11 @@
-use super::epoch_hash::{starting_hash, StartingHash};
+use super::{
+    admission::{admit, Authority, Evidence, Work},
+    epoch_hash::{starting_hash, StartingHash},
+    settlement::{settle, CurrencySigner, Route, Settlement},
+};
 use crate::{
+    emission::Schedule,
+    lifecycle,
     state::native::*,
     verifier::{self, layout},
     MiningError,
@@ -11,12 +17,8 @@ use anchor_spl::{
 };
 use coremine_token_gate as gate;
 use crypto_bigint::U2048;
-use gate::instructions::{
-    __cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi,
-    __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
-};
+use gate::instructions::__cpi_accounts_initializesupplyv2accountconstraints::InitializeSupplyV2AccountConstraints as InitializeSupplyCpi;
 
-const LAST_ERA: u64 = 76;
 const NATIVE_MAX: u64 = i64::MAX as u64;
 
 pub(crate) fn now() -> Result<u64> {
@@ -81,19 +83,7 @@ fn lifetime(parameters: &CurrencyParameters) -> Result<u64> {
         parameters.work_window,
         parameters.proof_window,
     )?;
-    let mut sum = 0u128;
-    for era in 0..LAST_ERA {
-        let budget = parameters
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        sum = sum
-            .checked_add(u128::from(budget))
-            .ok_or(MiningError::IntegerOverflow)?;
-    }
-    let mined = sum
-        .checked_mul(u128::from(parameters.era_length))
-        .ok_or(MiningError::IntegerOverflow)?;
+    let mined = Schedule::of_parameters(parameters).lifetime()?;
     let combined = mined
         .checked_add(u128::from(parameters.airdrop_ceiling))
         .ok_or(MiningError::IntegerOverflow)?;
@@ -130,13 +120,8 @@ pub fn create_currency_v2(
     currency.decimals = parameters.decimals;
     let founder = currency.founder;
     let identity = currency.identity;
-    let bump = [currency.bump];
-    let authority_seeds = [
-        b"native-currency".as_ref(),
-        founder.as_ref(),
-        identity.as_ref(),
-        bump.as_ref(),
-    ];
+    let signer = CurrencySigner::of(currency);
+    let authority_seeds = signer.seeds();
     CpiContext::new_with_signer(
         &gate::ID,
         InitializeSupplyCpi {
@@ -228,9 +213,8 @@ fn initial_digest(currency: &NativeCurrency, address: &Address, number: u64) -> 
     )
 }
 pub(crate) fn proof_window(epoch: &NativeEpoch) -> Result<()> {
-    let time = now()?;
     require!(
-        epoch.seed != [0; 32] && time >= epoch.commit_deadline && time < epoch.proof_deadline,
+        lifecycle::in_proof_window(epoch, now()?),
         MiningError::WrongWindow
     );
     Ok(())
@@ -270,7 +254,7 @@ pub fn start_epoch(context: &mut Context<StartEpochAccountConstraints>, number: 
                 StartingHash::Expired
             );
         require!(
-            time >= previous.commit_deadline || hash_expired,
+            lifecycle::commit_window_over(previous.commit_deadline, time) || hash_expired,
             MiningError::WrongWindow
         );
     } else {
@@ -305,19 +289,7 @@ pub fn start_epoch(context: &mut Context<StartEpochAccountConstraints>, number: 
         .seeded_count
         .checked_add(1)
         .ok_or(MiningError::IntegerOverflow)?;
-    let era = place
-        .checked_sub(1)
-        .ok_or(MiningError::IntegerOverflow)?
-        .checked_div(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let budget = if era < LAST_ERA {
-        currency
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0)
-    } else {
-        0
-    };
+    let budget = Schedule::of(currency).budget(place)?;
     let epoch = &mut context.accounts.epoch;
     epoch.currency = currency_address;
     epoch.number = number;
@@ -348,7 +320,8 @@ pub fn fix_seed(context: &mut Context<FixSeedAccountConstraints>) -> Result<()> 
         MiningError::WrongDomain
     );
     require!(
-        now()? < epoch.commit_deadline && Clock::get()?.slot > epoch.start_slot,
+        !lifecycle::commit_window_over(epoch.commit_deadline, now()?)
+            && Clock::get()?.slot > epoch.start_slot,
         MiningError::WrongWindow
     );
     let hash = match starting_hash(
@@ -382,7 +355,7 @@ pub fn record_commitment(
     context: &mut Context<RecordCommitmentAccountConstraints>,
     value: [u8; 32],
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -393,7 +366,7 @@ pub fn record_commitment(
         MiningError::WrongDomain
     );
     require!(
-        epoch.seed != [0; 32] && now()? < epoch.commit_deadline,
+        lifecycle::in_commit_window(epoch, now)?,
         MiningError::WrongWindow
     );
     let commitment = &mut context.accounts.commitment;
@@ -562,7 +535,7 @@ pub fn begin_native_proof(
     recipient: Address,
     hint: u16,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -594,12 +567,12 @@ pub fn write_native_proof(
     expected_offset: u64,
     chunk: Vec<u8>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
     let state = &mut context.accounts.verification;
-    require!(now()? < state.expires, MiningError::WrongWindow);
+    require!(lifecycle::live(state.expires, now()?), MiningError::WrongWindow);
     require!(
         state.core.phase == verifier::phase::BIND && state.core.verified == 0,
         MiningError::AlreadyVerified
@@ -624,7 +597,7 @@ pub fn advance_native_proof(
     context: &mut Context<AdvanceNativeProofAccountConstraints>,
     expected_sequence: u64,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -708,161 +681,42 @@ pub(crate) fn register_claim(
 }
 
 pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
-        context.accounts.currency.address(),
-        &context.accounts.instructions,
-    )?;
-    let currency_address = *context.accounts.currency.address();
-    let epoch_address = *context.accounts.epoch.address();
-    let state = &context.accounts.verification;
-    let fingerprint = verified_work(
-        &context.accounts.currency,
-        &context.accounts.epoch,
-        state,
-        &currency_address,
-        &epoch_address,
-    )?;
-    let value = solana_keccak_hasher::hashv(&[&fingerprint, &word(0), &[0u8; 32]]).to_bytes();
-    require!(
-        context.accounts.commitment.epoch == epoch_address
-            && context.accounts.commitment.registered == 1
-            && context.accounts.commitment.value == value,
-        MiningError::CommitmentMissing
-    );
-    register_claim(
-        currency_address,
-        &mut context.accounts.epoch,
-        state,
-        &mut context.accounts.claim,
-        *context.accounts.payer.address(),
-        context.bumps.claim,
-        1,
+    let accounts = &mut context.accounts;
+    admit(
+        Work {
+            payer: &accounts.payer,
+            currency: &accounts.currency,
+            epoch: &mut accounts.epoch,
+            verification: &accounts.verification,
+            claim: &mut accounts.claim,
+            claim_bump: context.bumps.claim,
+            instructions: &accounts.instructions,
+        },
+        Evidence::Direct(&accounts.commitment),
+        Authority::Gift,
     )
 }
 
-pub(crate) fn mined_ceiling(currency: &NativeCurrency, time: u64) -> Result<u64> {
-    if time < currency.earliest_start {
-        return Ok(0);
-    }
-    let windows = time
-        .checked_sub(currency.earliest_start)
-        .ok_or(MiningError::IntegerOverflow)?
-        .checked_div(currency.work_window)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let eras = windows
-        .checked_div(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let remainder = windows
-        .checked_rem(currency.era_length)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let mut total = 0u128;
-    for era in 0..eras.min(LAST_ERA) {
-        let budget = currency
-            .epoch_budget
-            .checked_shr(u32::try_from(era).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        total = total
-            .checked_add(
-                u128::from(budget)
-                    .checked_mul(u128::from(currency.era_length))
-                    .ok_or(MiningError::IntegerOverflow)?,
-            )
-            .ok_or(MiningError::IntegerOverflow)?;
-    }
-    if eras < LAST_ERA {
-        let budget = currency
-            .epoch_budget
-            .checked_shr(u32::try_from(eras).map_err(|_| MiningError::IntegerOverflow)?)
-            .unwrap_or(0);
-        total = total
-            .checked_add(
-                u128::from(budget)
-                    .checked_mul(u128::from(remainder))
-                    .ok_or(MiningError::IntegerOverflow)?,
-            )
-            .ok_or(MiningError::IntegerOverflow)?;
-    }
-    u64::try_from(total).map_err(|_| MiningError::SupplyExceeded.into())
-}
 pub fn collect_native_claim(
     context: &mut Context<CollectNativeClaimAccountConstraints>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
-    let currency = &mut context.accounts.currency;
-    let epoch = &mut context.accounts.epoch;
-    let claim = &mut context.accounts.claim;
-    require!(
-        epoch.currency == *currency.address()
-            && claim.currency == *currency.address()
-            && claim.epoch == *epoch.address()
-            && claim.admitted == 1,
-        MiningError::WrongDomain
-    );
-    require!(
-        now()? >= epoch.proof_deadline && epoch.seed != [0; 32],
-        MiningError::NotFinal
-    );
-    require!(claim.collected == 0, MiningError::DuplicateClaim);
-    let reward = epoch
-        .budget
-        .checked_div(epoch.count)
-        .ok_or(MiningError::InvalidConfiguration)?;
-    let supply_before = context.accounts.mint.supply();
-    let recipient_before = context.accounts.destination.amount();
-    let after = currency
-        .mined_total
-        .checked_add(reward)
-        .ok_or(MiningError::SupplyExceeded)?;
-    require!(
-        after <= mined_ceiling(currency, now()?)? && after <= currency.mined_lifetime,
-        MiningError::SupplyExceeded
-    );
-    currency.mined_total = after;
-    claim.collected = 1;
-    epoch.collected_count = epoch
-        .collected_count
-        .checked_add(1)
-        .ok_or(MiningError::IntegerOverflow)?;
-    if reward > 0 {
-        let founder = currency.founder;
-        let identity = currency.identity;
-        let bump = [currency.bump];
-        let authority_seeds = [
-            b"native-currency".as_ref(),
-            founder.as_ref(),
-            identity.as_ref(),
-            bump.as_ref(),
-        ];
-        CpiContext::new_with_signer(
-            &gate::ID,
-            MintMinedCpi {
-                currency: currency.to_cpi_handle(),
-                supply: context.accounts.supply.try_to_cpi_handle_mut()?,
-                mint: context.accounts.mint.try_to_cpi_handle_mut()?,
-                destination: context.accounts.destination.try_to_cpi_handle_mut()?,
-                token_program: context.accounts.token_program.to_cpi_handle(),
-            },
-            &[&authority_seeds[..]],
-        )
-        .invoke(&gate::instruction::MintMined { amount: reward }.data())?;
-        context.accounts.supply.revalidate_after_cpi()?;
-    }
-    context.accounts.mint.revalidate_after_cpi()?;
-    context.accounts.destination.revalidate_after_cpi()?;
-    require!(
-        context.accounts.supply.mined_total == currency.mined_total
-            && context.accounts.mint.supply().checked_sub(supply_before) == Some(reward)
-            && context
-                .accounts
-                .destination
-                .amount()
-                .checked_sub(recipient_before)
-                == Some(reward),
-        MiningError::TokenConservation
-    );
+    let accounts = &mut context.accounts;
+    settle(
+        Settlement {
+            currency: &mut accounts.currency,
+            epoch: &mut accounts.epoch,
+            claim: &mut accounts.claim,
+            supply: &mut accounts.supply,
+            mint: &mut accounts.mint,
+            destination: &mut accounts.destination,
+            token_program: &accounts.token_program,
+        },
+        Route::Whole,
+    )?;
     Ok(())
 }
 
@@ -953,7 +807,7 @@ pub struct CollectNativeClaimAccountConstraints {
 }
 
 pub fn close_native_proof(context: &mut Context<CloseNativeProofAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -963,14 +817,14 @@ pub fn close_native_proof(context: &mut Context<CloseNativeProofAccountConstrain
 }
 
 pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
     require!(
         (context.accounts.claim.admitted == 1 || context.accounts.claim.admitted == 2)
             && context.accounts.claim.collected == 1
-            && now()? >= context.accounts.claim.expires,
+            && lifecycle::retired(context.accounts.claim.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
@@ -978,19 +832,19 @@ pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstrain
 pub fn close_native_commitment(
     context: &mut Context<CloseNativeCommitmentAccountConstraints>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
     require!(
         context.accounts.commitment.registered == 1
-            && now()? >= context.accounts.commitment.expires,
+            && lifecycle::retired(context.accounts.commitment.expires, now()?),
         MiningError::NotFinal
     );
     Ok(())
 }
 pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -998,10 +852,12 @@ pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstrain
     let currency = &context.accounts.currency;
     require!(
         epoch.currency == *currency.address()
-            && epoch.number != currency.latest_epoch
-            && epoch.number != currency.last_seeded_epoch
-            && now()? >= epoch.proof_deadline
-            && epoch.collected_count == epoch.count,
+            && lifecycle::epoch_retirable(
+                epoch,
+                currency.latest_epoch,
+                currency.last_seeded_epoch,
+                now
+            )?,
         MiningError::NotFinal
     );
     Ok(())

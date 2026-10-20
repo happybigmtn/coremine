@@ -47,6 +47,7 @@ from eth_abi import decode, encode
 from eth_utils import keccak, to_checksum_address
 from perp_services.chain_view import RpcError
 from perp_services.sending_chains import AGGREGATOR, allowed
+from perp_services.transaction_sender import NotSent
 
 LEAVES_RECORDED = as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))
 ROOT_RECORDED = as_hex(keccak(text='RootRecorded(uint256,bytes32,bytes32)'))
@@ -160,7 +161,7 @@ class Relayed(Run):
                           'publishes one in its terms', field='payee', tip=str(self.tip))
         self.payee = self.payee or ZERO_ADDRESS
         for url, terms in answers:
-            say('relayer', kind='aggregator', url=url, used=url in self.aggregators, terms=stated.get(url),
+            self.say('relayer', kind='aggregator', url=url, used=url in self.aggregators, terms=stated.get(url),
                 code=None if url in stated else terms.get('code') if url in self.aggregators else 'invalid_field',
                 statement='the terms are the aggregator\'s own statement', tip=str(self.tip), payee=self.payee,
                 carried=None, detail='whether the commitment is carried is not known until the chain shows it')
@@ -192,7 +193,7 @@ class Relayed(Run):
                     if self.seed_changed(number, identity, result):
                         return AGAIN
                     others = [url for url in self.aggregators if url not in holding]
-                    say('fallback', epoch=number, commitment=commitment, fallback_cutoff_at=cutoff, at=now,
+                    self.say('fallback', epoch=number, commitment=commitment, fallback_cutoff_at=cutoff, at=now,
                         reason='not_on_chain_at_the_fallback_cutoff' if holding else 'no_aggregator_took_it',
                         held_by=holding, tries=others, records_directly=pays)
                     holding = holding + self.deliver(number, commitment, others)
@@ -211,7 +212,7 @@ class Relayed(Run):
         for url in aggregators:
             answer = ask(url, '/commitments', dict(epoch=number, commitment=commitment, tip=str(self.tip),
                                                    payee=self.payee))
-            say('delivered', url=url, epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee,
+            self.say('delivered', url=url, epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee,
                 code=answer.get('code', 'unavailable'), sent='nothing_sent',
                 **{name: answer[name] for name in ('limit', 'next_posting_at', 'intake_cutoff_at',
                                                    'fallback_cutoff_at', 'detail') if name in answer})
@@ -220,17 +221,16 @@ class Relayed(Run):
         return holding
 
     def balance(self):
-        return int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
+        return self.sender.balance()
 
     def gas_token_needed(self, number, commitment):
-        """What the sending address must hold for `send` to record the commitment itself; None when the mine
-        would refuse the recording anyway."""
-        data = as_hex(selector('recordCommitment(uint256,bytes32)')
-                      + encode(['uint256', 'bytes32'], [number, bytes.fromhex(commitment[2:])]))
+        """What the sending address must hold for `send` to record the commitment itself, as the sender that
+        would send it answers; None when the mine would refuse the recording anyway or the node does not say."""
+        data = selector('recordCommitment(uint256,bytes32)') + encode(['uint256', 'bytes32'],
+                                                                      [number, bytes.fromhex(commitment[2:])])
         try:
-            gas = int(self.rpcs[0]('eth_estimateGas', [{'to': self.mine, 'data': data}, 'latest']), 16)
-            return (2 * gas + 200_000) * 2 * int(self.rpcs[0]('eth_gasPrice', []), 16)
-        except (RpcError, OSError):
+            return self.sender.max_cost(to=self.mine, data=data)
+        except NotSent:
             return None
 
     def needs(self, number, commitment, needed, detail):
@@ -257,7 +257,7 @@ class Relayed(Run):
                                     rebuilt_path(listed, position), 'chain', where)
         recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'], [number, word], ['bool'])
         if recorded:        # somebody recorded it directly
-            say('committed', epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee,
+            self.say('committed', epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee,
                 under_root=False, path_from=None)
             return NOT_UNDER_A_ROOT
         if bare_roots:
@@ -332,11 +332,11 @@ class Relayed(Run):
             self.waiting('not_settled', 'next_block', 'the block that recorded the root is not settled yet')
             return None
         if path_from == 'aggregator':
-            say('warning', code='path_only_at_aggregator', epoch=number, commitment=commitment, url=url,
+            self.say('warning', code='path_only_at_aggregator', epoch=number, commitment=commitment, url=url,
                 root=as_hex(root), detail='the root was recorded with the bare recordRoot, so no event lists the '
                 'commitments under it: the path exists only where the aggregator keeps it. It was checked '
                 'against the recorded root and is kept by this run; without it the claim cannot be proven')
-        say('committed', epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee, under_root=True,
+        self.say('committed', epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee, under_root=True,
             root=as_hex(root), position=position, path=[as_hex(node) for node in path], path_from=path_from,
             **where, settled=settled if recorded_at is not None else None, checked_against='rootRecorded and commitmentUnderRoot, read through the settings file\'s '
             'endpoints', answers=self.comparison.label)

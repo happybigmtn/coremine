@@ -44,7 +44,7 @@ fn plan(
         latest.currency == *currency.address() && latest.number == currency.latest_epoch,
         MiningError::WrongDomain
     );
-    if time >= latest.commit_deadline {
+    if crate::lifecycle::commit_window_over(latest.commit_deadline, time) {
         return Ok(Step::StartEpoch);
     }
     if latest.seed != [0; 32] {
@@ -212,41 +212,6 @@ pub struct CheckEpochAdvanceAccountConstraints {
     /// CHECK: only canonical retained block hashes are accepted.
     #[account(address=address!("SysvarS1otHashes111111111111111111111111111"))]
     pub slot_hashes: UncheckedAccount,
-}
-
-/// Prefix and action execute atomically against one Clock. Require the immediately
-/// preceding authenticated instruction, not arbitrary earlier advance presence.
-pub fn require_advance(currency: &Address, instructions: &UncheckedAccount) -> Result<()> {
-    use anchor_lang::{pinocchio::sysvars::instructions::Instructions, Discriminator};
-    let history = Instructions::try_from(instructions.as_ref())?;
-    let current = history.get_instruction_relative(0)?;
-    require!(
-        current.get_program_id() == &crate::ID,
-        MiningError::EpochAdvanceRequired
-    );
-    let previous = history
-        .get_instruction_relative(-1)
-        .map_err(|_| MiningError::EpochAdvanceRequired)?;
-    require!(
-        previous.get_program_id() == &crate::ID,
-        MiningError::EpochAdvanceRequired
-    );
-    // Positions match the generated account layouts of the two prefix APIs.
-    let position =
-        if previous.get_instruction_data() == crate::instruction::AdvanceEpoch::DISCRIMINATOR {
-            1
-        } else if previous.get_instruction_data()
-            == crate::instruction::CheckEpochAdvance::DISCRIMINATOR
-        {
-            0
-        } else {
-            return Err(MiningError::EpochAdvanceRequired.into());
-        };
-    require!(
-        previous.get_instruction_account_at(position)?.key == *currency,
-        MiningError::WrongDomain
-    );
-    Ok(())
 }
 
 /// The Anchor v2 program wrapper validates this fixed self-CPI target.

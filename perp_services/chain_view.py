@@ -105,22 +105,6 @@ def http_rpc(url, *, timeout=10):
     return rpc
 
 
-def settled_height(rpcs, settings, latest):
-    """The highest block settled by the rule of `settings`, as of the latest block number `latest`; -1 when
-    none is. `block_count`: latest - blocks + 1. `chain_tag`: the lowest block any of the endpoints `rpcs`
-    names by the tag, never above `latest`; an endpoint that names none settles nothing."""
-    settled = settings.settled
-    if settled.rule != 'chain_tag':
-        return latest - settled.blocks + 1
-    height = latest
-    for rpc in rpcs:
-        header = rpc('eth_getBlockByNumber', [settled.tag, False])
-        if header is None:
-            return -1
-        height = min(height, int(header['number'], 16))
-    return height
-
-
 class ChainView:
     def __init__(self, rpc, *, settings=None, confirmation_depth=None):
         self._rpc = rpc

@@ -2,6 +2,7 @@
 pragma solidity ^0.8.30;
 
 import {ChainKind} from "../../../../src/chains/common/ChainRules.sol";
+import {OrdinaryEvm} from "../../../../src/chains/common/OrdinaryEvm.sol";
 import {PrrpChainRules} from "../common/PrrpChainRules.sol";
 import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 
@@ -38,15 +39,9 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///
 /// The answers are `virtual` only so that a test can build a contract over answers the test
 /// sets. No contract under `src/` overrides one.
-abstract contract ChainLayer is PrrpChainRules {
+abstract contract ChainLayer is OrdinaryEvm, PrrpChainRules {
     uint256 internal constant LOCAL_CHAIN = 31337;
     uint256 internal constant ELYSIUM_TESTNET = 99801;
-
-    /// @notice For how many blocks after a block its hash can still be read.
-    uint256 internal constant READABLE_BLOCK_HASHES = 256;
-
-    /// What `_callGasHandedOn` takes off beside the chain's own share.
-    uint256 private constant CALL_SETUP_GAS = 1_000;
 
     function _chainKind(uint256 chainNumber) internal pure override returns (ChainKind) {
         if (chainNumber == LOCAL_CHAIN) return ChainKind.Local;
@@ -152,16 +147,12 @@ abstract contract ChainLayer is PrrpChainRules {
         return 256;
     }
 
-    /// A call hands on at most 63 of every 64 units of the gas left when it is made, less 1,000
-    /// for the steps before the call and the call's own charge: the rule of Ethereum. The
-    /// simulations of ticket 214 confirm it on Elysium: a call to an address already touched,
-    /// asked to hand on everything with 49,978,671 gas left, handed on 49,197,387, which is one
-    /// unit in every 64 held back and 368 more for the steps counted with it; the rule counts on
-    /// 49,196,755.
-    function _callGasHandedOn(uint256 gasLeft) internal pure virtual override returns (uint256) {
-        uint256 held = gasLeft / 64 + CALL_SETUP_GAS;
-        return gasLeft > held ? gasLeft - held : 0;
-    }
+    // The call rule (`_callGasHandedOn`) is the ordinary EVM's, inherited from `OrdinaryEvm`: a call
+    // hands on at most 63 of every 64 units of the gas left when it is made, less 1,000 for the
+    // steps before the call and the call's own charge. The simulations of ticket 214 confirm it on
+    // Elysium: a call to an address already touched, asked to hand on everything with 49,978,671
+    // gas left, handed on 49,197,387, which is one unit in every 64 held back and 368 more for the
+    // steps counted with it; the rule counts on 49,196,755.
 
     // The exchange's constants: not set, and no exchange is deployed on Elysium.
 

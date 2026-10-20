@@ -1,7 +1,7 @@
 use super::{
-    advance::require_advance, native::now, pda_tip::previous_advance, tip::tip_authorization_hash,
+    native::now, prefix::{previous_advance, require_advance}, tip::tip_authorization_hash,
 };
-use crate::{state::native::*, MiningError};
+use crate::{lifecycle, state::native::*, MiningError};
 use anchor_lang::{address, pinocchio::sysvars::instructions::Instructions, prelude::*};
 pub const PDA_WORK_CONSENT_SEED: &[u8] = b"native-pda-work-consent-v1";
 
@@ -25,7 +25,7 @@ pub fn authorize_native_pda_work(
         MiningError::WrongDomain
     );
     require!(
-        accounts.epoch.seed != [0; 32] && now()? < accounts.epoch.commit_deadline,
+        lifecycle::in_commit_window(&accounts.epoch, now)?,
         MiningError::WrongWindow
     );
     require!(
@@ -68,7 +68,7 @@ pub fn close_native_pda_work(
         MiningError::WrongDomain
     );
     require!(
-        now()? > context.accounts.receipt.proof_deadline,
+        lifecycle::receipt_retired(context.accounts.receipt.proof_deadline, now()?),
         MiningError::NotFinal
     );
     Ok(())

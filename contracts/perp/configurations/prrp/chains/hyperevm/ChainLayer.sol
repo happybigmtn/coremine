@@ -2,6 +2,7 @@
 pragma solidity ^0.8.30;
 
 import {ChainKind} from "../../../../src/chains/common/ChainRules.sol";
+import {OrdinaryEvm} from "../../../../src/chains/common/OrdinaryEvm.sol";
 import {PrrpChainRules} from "../common/PrrpChainRules.sol";
 import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 
@@ -12,7 +13,7 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 /// - Permitted chain numbers: 31337 locally and 998 publicly. HyperEVM mainnet, 999, is not
 ///   listed, so every contract of this build refuses to deploy there; a mainnet release is a
 ///   separate, separately reviewed build.
-/// - Block reference and hash: the ordinary block number and block hash, which on HyperEVM are
+/// - Block reference and hash, and the call rule: the ordinary EVM's (`OrdinaryEvm`), which on HyperEVM are
 ///   the chain's own. A hash stays readable for 256 blocks.
 /// - Approved configurations: the mine's and the token's, which are the fingerprints of the
 ///   release being built. A release is one directory under `releases/` beside this file, chosen
@@ -41,15 +42,9 @@ import {PrrpApprovedRelease} from "prrp-release/PrrpApprovedRelease.sol";
 ///
 /// The answers are `virtual` only so that a test can build a contract over answers the test
 /// sets. Production consumers override only their own configuration approval.
-abstract contract ChainLayer is PrrpChainRules {
+abstract contract ChainLayer is OrdinaryEvm, PrrpChainRules {
     uint256 internal constant LOCAL_CHAIN = 31337;
     uint256 internal constant HYPEREVM_TESTNET = 998;
-
-    /// @notice For how many blocks after a block its hash can still be read.
-    uint256 internal constant READABLE_BLOCK_HASHES = 256;
-
-    /// What `_callGasHandedOn` takes off beside the chain's own share.
-    uint256 private constant CALL_SETUP_GAS = 1_000;
 
     function _chainKind(uint256 chainNumber) internal pure override returns (ChainKind) {
         if (chainNumber == LOCAL_CHAIN) return ChainKind.Local;
@@ -61,14 +56,6 @@ abstract contract ChainLayer is PrrpChainRules {
         if (contractName == "PrrpMine") return PrrpApprovedRelease.MINE;
         if (contractName == "PrrpToken") return PrrpApprovedRelease.TOKEN;
         return bytes32(0);
-    }
-
-    function _blockReference() internal view virtual override returns (uint256) {
-        return block.number;
-    }
-
-    function _blockHashAt(uint256 blockReference) internal view virtual override returns (bytes32) {
-        return blockhash(blockReference);
     }
 
     // The mine's constants. The first four are held against what is measured by
@@ -115,14 +102,6 @@ abstract contract ChainLayer is PrrpChainRules {
     /// of this chain's smallest kind of block unused. 26 would still fit; 27 would not.
     function _mineMaxCollections() internal pure virtual override returns (uint256) {
         return 24;
-    }
-
-    /// A call hands on at most 63 of every 64 units of the gas left when it is made, as on
-    /// Ethereum. The gas left is read some steps before the call, and the call is charged 100
-    /// gas for an address already in use, so 1,000 more is taken off: several times those steps.
-    function _callGasHandedOn(uint256 gasLeft) internal pure virtual override returns (uint256) {
-        uint256 held = gasLeft / 64 + CALL_SETUP_GAS;
-        return gasLeft > held ? gasLeft - held : 0;
     }
 
     // The exchange's constants. Each is held against what `test/chains/hyperevm/

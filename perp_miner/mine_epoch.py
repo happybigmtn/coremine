@@ -38,6 +38,7 @@ from perp_services.chain_settings import InvalidChainSettings, load_chain_settin
 from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.sending_chains import NotAdmitted, admit
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
+from perp_services.transaction_sender import ONE_SHOT, NotSent, Sender, Sent
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
@@ -100,11 +101,8 @@ def authorize_tip(chain_id, mine, epoch, tip, payee, recipient, signer=None):
                                              bytes.fromhex(payee[2:]))).signature)
 
 
-SAID = [None]      # the code of the last `waiting` step, while nothing else has been printed since
-
-
 def say(step, **fields):
-    SAID[0] = None
+    """Print one step as a JSON line."""
     print(json.dumps(dict(step=step, **fields)), flush=True)
 
 
@@ -140,6 +138,14 @@ def as_hex(data):
 
 
 class Run:
+    """One epoch mined by this program's own transactions.
+
+    Two seams let an installed package run this miner inside its own checked runtime (a configuration's
+    installed client is that adapter; the tests' stand-ins are the other): `checked_runtime=`
+    verifies the settings and the mine in place of `sending_chains.admit` and gives the guarded transports, and
+    `send_transaction=` replaces the sender's hand-over and wait with the package's own replacement policy (see
+    `send`). Without them the run admits the chain itself and sends through `perp_services.transaction_sender`."""
+
     def __init__(self, args, *, checked_runtime=None, send_transaction=None, allow_recipient_sender=False):
         self.args = args
         self.send_transaction = send_transaction
@@ -182,6 +188,7 @@ class Run:
         except (ComparisonError, ChainViewError, OSError) as error:
             raise Refused('unavailable', f'the endpoints of the settings file cannot be used: {error}')
         self.rpcs = [transport(endpoint.url) for endpoint in self.settings.endpoints]
+        self.sender = Sender(self.account, self.settings, self.rpcs, refusals=REFUSALS, pricing=self.pricing())
         self.tip, self.payee = 0, ZERO_ADDRESS     # the terms inside the commitment: no relayer, so no tip
         self.started = None       # the epoch this program started itself, whose seed it then fixes
         self.seed_sent = None     # the epoch for which it has sent that second advance
@@ -190,6 +197,15 @@ class Run:
     def before_keys(self):
         """Refuse, after the chain is admitted and before any key file is read, what a driver of this run refuses
         of its own options. Nothing here."""
+
+    def say(self, step, **fields):
+        """Print one step. What the run is waiting for is said again after anything else was said."""
+        self.waiting_said = None
+        say(step, **fields)
+
+    def pricing(self):
+        """How this program bids for its transactions: once, at twice the price the node reports."""
+        return ONE_SHOT
 
     def runtime_guard(self):
         context = getattr(self, 'checked_runtime', None)
@@ -268,9 +284,9 @@ class Run:
 
     def waiting(self, code, try_again, detail, **fields):
         """Say once what the program is waiting for; it says it again only after something else was said."""
-        if SAID[0] != code:
-            say('waiting', code=code, try_again=try_again, detail=detail, sent='nothing_sent', **fields)
-            SAID[0] = code
+        if getattr(self, 'waiting_said', None) != code:
+            self.say('waiting', code=code, try_again=try_again, detail=detail, sent='nothing_sent', **fields)
+            self.waiting_said = code
 
     def wait_over(self, what, epoch):
         """Whether the wait derived for this recipient and epoch, counted from the first look, is over."""
@@ -279,7 +295,7 @@ class Run:
             rule = self.rule('wait-rule', '--recipient', self.recipient, '--epoch', str(epoch),
                              '--least', str(wait.start_wait_seconds_min), '--most', str(wait.start_wait_seconds_max))
             self.waits[what, epoch] = self.clock() + rule['wait_seconds']
-            say('wait', before=what, epoch=epoch, wait_seconds=rule['wait_seconds'])
+            self.say('wait', before=what, epoch=epoch, wait_seconds=rule['wait_seconds'])
         return self.clock() >= self.waits[what, epoch]
 
     # ------------------------------------------------------------------ the computing program
@@ -350,7 +366,7 @@ class Run:
                 if step['step'] == 'result':
                     result = step
                 if step['step'] != 'done':
-                    say(**step)
+                    self.say(**step)
         except BaseException:
             # A durable service record must not fail while its unrecorded worker
             # keeps running. This process belongs to this computation alone.
@@ -361,7 +377,7 @@ class Run:
         began = observation_monotonic()
         status = process.wait()
         wait_seconds = observation_monotonic() - began
-        say('compute_path_timing', native_pid=process.pid, native_status=status,
+        self.say('compute_path_timing', native_pid=process.pid, native_status=status,
             result_received=result is not None, guard_check_calls=guard_calls,
             guard_check_seconds=guard_seconds, process_wait_seconds=wait_seconds,
             timing_perturbation=True)
@@ -371,34 +387,13 @@ class Run:
 
     def ask_for_proof(self, number, seed, commit_deadline, boundary):
         """Ask the computing program for the result and the proof. Its release rule decides, on what the
-        comparison of endpoints found and on this machine's clock, which it reads itself. Returns the steps it
-        printed, none of which this program prints: after a release they hold the result."""
-        reports = []
-        settled = self.settings.settled
-        if settled.rule == 'chain_tag':
-            if (not boundary.passed or boundary.settled_rule != settled.rule or boundary.settled_tag != settled.tag
-                    or len(boundary.certified_bounds) != boundary.endpoints
-                    or any(bound is None or bound.number < boundary.block_number
-                           for bound in boundary.certified_bounds)):
-                raise Refused('unavailable', 'the proof boundary has no complete canonical tag certification')
-            rule = ['--settled-tag', settled.tag]
-            for bound in boundary.certified_bounds:
-                reports += ['--tag-boundary-report',
-                            f'{boundary.block_number}:{boundary.block_hash}:{boundary.block_timestamp}:{bound.number}']
-        elif boundary.block_number is not None:
-            # The comparison showed every endpoint the same block, settled: each endpoint's latest block is at
-            # least `blocks - 1` above it.
-            report = (f'{boundary.block_number}:{boundary.block_hash}:{boundary.block_timestamp}:'
-                      f'{boundary.block_number + settled.blocks - 1}')
-            reports = [option for _ in range(boundary.endpoints) for option in ('--boundary-report', report)]
-            rule = ['--settled-blocks', str(settled.blocks)]
-        else:
-            rule = ['--settled-blocks', str(settled.blocks)]
-        trusted = ['--trusted-endpoint', 'yes'] if self.settings.endpoints[0].trusted else []
+        comparison of endpoints found (`release_rule_arguments`) and on this machine's clock, which it reads
+        itself. Returns the steps it printed, none of which this program prints: after a release they hold the
+        result."""
         self.runtime_guard()
         done = subprocess.run([str(self.args.computer), 'prove', *self.statement(number, seed),
                                '--commit-deadline', str(commit_deadline),
-                               *rule, *reports, *trusted],
+                               *release_rule_arguments(self.settings, boundary)],
                               capture_output=True, text=True, umask=PRIVATE_UMASK)
         steps = {step['step']: step for step in map(json.loads, done.stdout.splitlines())}
         if 'failed' in steps:
@@ -415,69 +410,36 @@ class Run:
         The receipt is waited for `--receipt-seconds`; when none has come the program says so, as sent with an
         unknown outcome, and goes on waiting until the clock reaches `until`, the deadline after which the
         transaction is of no use. A hand-over to which no answer came is not "nothing sent": the endpoint may
-        hold the transaction, which is then waited for by the hash computed here."""
+        hold the transaction, which is then waited for by the hash computed here. The limit, the bid and the
+        rules are the sender's (`perp_services/transaction_sender.py`).
+
+        `send_transaction=` (given to `Run`) replaces the sender's hand-over and wait, and nothing else: an
+        installed client with its own replacement policy (a configuration's checked package) is given this run's sending
+        account and the call with the sender's limit and first bid, and answers (transaction, receipt or None)."""
         self.runtime_guard()
-        data = as_hex(selector(signature) + encode(list(types), list(values)))
-        sender, rpc = self.account.address, self.rpcs[0]
+        data = selector(signature) + encode(list(types), list(values))
         try:
-            gas = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': data}, 'pending']), 16)
-        except RpcError as error:
-            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-            reason = reason if type(reason) is str else '0x'
-            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
-            raise Refused(code, f'the mine would refuse {action}', action=action, reason=reason[:10])
-        if getattr(self, 'send_transaction', None) is not None:
-            # The admitted installed client owns its explicit replacement
-            # policy. Pass this run's sending account and unchanged call; its
-            # sender checks funding, deadlines and all uncertain bid hashes.
-            transaction, receipt = self.send_transaction(self.account, action, self.mine, data,
-                2 * gas + 200_000, 2 * int(rpc('eth_gasPrice', []), 16), until)
-            self.unconfirmed = transaction if receipt is None else None
-            say('sent', action=action, transaction=transaction,
+            if getattr(self, 'send_transaction', None) is not None:
+                gas, (first, _) = self.sender.gas_limit(self.mine, data), self.sender.bids()
+                sent = Sent(*self.send_transaction(self.account, action, self.mine, as_hex(data), gas, first, until))
+            else:
+                sent = self.sender.send(
+                    self.mine, data, receipt_seconds=self.args.receipt_seconds, until=until, clock=self.clock,
+                    pause=self.pause, told=lambda transaction: self.say(
+                        'sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
+                        sent='sent_unknown', waited_for_until=until))
+        except NotSent as refusal:
+            if refusal.simulated:
+                raise Refused(refusal.code, f'the mine would refuse {action}', action=action, reason=refusal.reason)
+            raise Refused(refusal.code, str(refusal), action=action)
+        self.unconfirmed = sent.transaction if sent.receipt is None else None
+        receipt = sent.receipt
+        if receipt is not None or getattr(self, 'send_transaction', None) is not None:
+            self.say('sent', action=action, transaction=sent.transaction,
                 block_number=int(receipt['blockNumber'], 16) if receipt else None,
                 code=('executed' if receipt['status'] == '0x1' else 'refused_on_chain') if receipt else 'sent_unconfirmed',
-                sent='sent_known' if receipt else 'sent_unknown', waited_for_until=until)
-            return receipt
-        signed = self.account.sign_transaction(dict(
-            to=bytes.fromhex(self.mine[2:]), data=data, value=0, chainId=self.settings.chain_id,
-            nonce=int(rpc('eth_getTransactionCount', [sender, 'pending']), 16),
-            gas=2 * gas + 200_000, gasPrice=2 * int(rpc('eth_gasPrice', []), 16)))
-        raw, transaction, problems, no_answer = as_hex(signed.raw_transaction), None, [], False
-        for endpoint in self.rpcs:      # the first endpoint that takes it
-            try:
-                transaction = endpoint('eth_sendRawTransaction', [raw])
-                break
-            except RpcError as error:   # the endpoint answered, and refused it
-                problems.append(str(error))
-            except OSError as error:    # no answer: the endpoint may hold it
-                no_answer = True
-                problems.append(str(error))
-        if transaction is None:
-            if not no_answer:
-                raise Refused('unavailable', f'no endpoint took the transaction: {problems}', action=action)
-            transaction = as_hex(signed.hash)
-        self.unconfirmed = None
-        end, told = self.clock() + self.args.receipt_seconds, False
-        while True:
-            try:
-                receipt = rpc('eth_getTransactionReceipt', [transaction])
-            except (RpcError, OSError):
-                receipt = None
-            if receipt is not None:
-                executed = receipt['status'] == '0x1'
-                say('sent', action=action, transaction=transaction, block_number=int(receipt['blockNumber'], 16),
-                    code='executed' if executed else 'refused_on_chain', sent='sent_known')
-                return receipt
-            now = self.clock()
-            if now >= end and not told:
-                told = True
-                say('sent', action=action, transaction=transaction, block_number=None, code='sent_unconfirmed',
-                    sent='sent_unknown', waited_for_until=until)
-            if now >= max(end, until or 0):
-                break
-            self.pause()
-        self.unconfirmed = transaction
-        return None
+                sent=sent.sent, **({'waited_for_until': until} if getattr(self, 'send_transaction', None) else {}))
+        return receipt
 
     def unknown(self, what):
         """The refusal that ends a run whose last transaction the chain has not shown: sent, outcome unknown."""
@@ -516,7 +478,7 @@ class Run:
         self.begin()
         while self.epoch() is AGAIN:
             pass
-        say('done')
+        self.say('done')
 
     def begin(self):
         """Read the mine's interface version, refuse another one, and read what never changes."""
@@ -529,7 +491,7 @@ class Run:
             ('primalityRounds()', [], [], ['uint256']), ('token()', [], [], ['address'])])[0]
         self.fixed = dict(modulus=as_hex(modulus), squarings=squarings, rounds=rounds)
         self.token = token
-        say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
+        self.say('mine', interface_version=version, chain_id=self.settings.chain_id, mine=self.mine, token=token,
             recipient=self.recipient, sender=self.account.address, endpoints=len(self.rpcs),
             answers=self.comparison.label, recipient_key_loaded=getattr(self, 'recipient_signer', None) is not None)
 
@@ -543,7 +505,7 @@ class Run:
         number = latest['number']
         commit_deadline, proof_deadline = latest['commit_deadline'], latest['proof_deadline']
         identity = self.identity(number)
-        say('seed', epoch=number, **identity, commit_deadline=commit_deadline, proof_deadline=proof_deadline)
+        self.say('seed', epoch=number, **identity, commit_deadline=commit_deadline, proof_deadline=proof_deadline)
         if identity['seed'] == ZERO_WORD:
             return AGAIN      # the epoch was replaced between two reads
 
@@ -575,7 +537,7 @@ class Run:
             if receipt is None:
                 raise self.unknown('the mine holds no verified claim for the recipient')
             raise Refused('proof_invalid', 'the mine holds no verified claim for the recipient', sent='sent_known')
-        say('proved', epoch=number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
+        self.say('proved', epoch=number, recipient=self.recipient, tip=str(tip), paid_to=paid_to)
 
         # Anyone may collect once the proof deadline has passed.
         while True:
@@ -596,7 +558,7 @@ class Run:
             if receipt is None:
                 raise self.unknown('the reward is not collected')
             raise Refused('refused_on_chain', 'the reward is not collected', sent='sent_known')
-        say('collected', epoch=number, recipient=self.recipient, reward=str(reward),
+        self.say('collected', epoch=number, recipient=self.recipient, reward=str(reward),
             tip_paid=str(paid[0]) if paid else None, recipient_balance=str(balance))
 
     def commit(self, number, identity, result, commit_deadline):
@@ -612,7 +574,7 @@ class Run:
             if receipt is None:
                 raise self.unknown('the commitment is not on the chain')
             raise Refused('commitment_missing', 'the commitment is not on the chain', sent='sent_known')
-        say('committed', epoch=number, commitment=result['commitment'], tip=str(self.tip), payee=self.payee,
+        self.say('committed', epoch=number, commitment=result['commitment'], tip=str(self.tip), payee=self.payee,
             under_root=False)
         return NOT_UNDER_A_ROOT
 
@@ -627,7 +589,7 @@ class Run:
             os.unlink(discarded)
         except FileNotFoundError:
             discarded = None
-        say('seed_changed', epoch=number, old_start_block=identity['start_block'],
+        self.say('seed_changed', epoch=number, old_start_block=identity['start_block'],
             old_start_block_hash=identity['start_block_hash'], old_seed=identity['seed'],
             start_block=now['start_block'] or None,
             start_block_hash=now['start_block_hash'] if now['start_block'] else None,
@@ -661,9 +623,9 @@ class Run:
                     held = steps['release']
                     certification = {} if self.settings.settled.rule == 'block_count' else dict(
                         settled_rule=dict(rule=boundary.settled_rule, tag=boundary.settled_tag),
-                        certified_bounds=[dict(number=bound.number, hash=bound.hash)
-                                          for bound in boundary.certified_bounds])
-                    say('released', epoch=number, commit_deadline=commit_deadline, clock=held['clock'],
+                        certified_bounds=[dict(number=report.certified.number, hash=report.certified.hash)
+                                          for report in boundary.reports])
+                    self.say('released', epoch=number, commit_deadline=commit_deadline, clock=held['clock'],
                         boundary_block=held['boundary_block'], boundary_hash=held['boundary_hash'],
                         boundary_timestamp=held['boundary_timestamp'], endpoints=held['endpoints'],
                         answers=boundary.label, **certification)
@@ -676,6 +638,23 @@ class Run:
                 raise Refused('outside_proof_window', 'the proof window closed before the release rule allowed a '
                               'proof; none was sent', epoch=number, proof_deadline=proof_deadline)
             self.pause()
+
+
+def release_rule_arguments(settings, boundary):
+    """The computing program's arguments for its release rule: the settings file's settlement rule and, for each
+    endpoint, the boundary report the comparison of endpoints returned (`DeadlineAnswer.reports`), written as it
+    is: `<number>:<hash>:<timestamp>:<the height that certifies it>`, the endpoint's latest block under a count
+    of blocks and its tag's block under a chain tag. Nothing is derived here, so the program's own check of
+    settlement is a check of what the endpoints showed."""
+    settled = settings.settled
+    if settled.rule == 'chain_tag':
+        rule, option = ['--settled-tag', settled.tag], '--tag-boundary-report'
+    else:
+        rule, option = ['--settled-blocks', str(settled.blocks)], '--boundary-report'
+    reports = [part for report in boundary.reports for part in (
+        option, f'{report.number}:{report.hash}:{report.timestamp}:{report.certified.number}')]
+    trusted = ['--trusted-endpoint', 'yes'] if settings.endpoints[0].trusted else []
+    return rule + reports + trusted
 
 
 def options(description):

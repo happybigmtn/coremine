@@ -15,7 +15,7 @@ transaction and holds no key.
 from dataclasses import dataclass
 import time
 
-from perp_services.chain_view import ChainView, ChainViewError, http_rpc
+from perp_services.chain_view import BlockRef, ChainView, ChainViewError, http_rpc
 
 COMPARED, UNVERIFIED = 'compared', 'unverified'
 
@@ -67,8 +67,20 @@ class ComparedRead:
 
 
 @dataclass(frozen=True)
+class BoundaryReport:
+    """What one endpoint showed of the boundary block: the block at that height as it serves it, and the block
+    that makes it settled there by the settings file's rule: its latest block under a count of blocks, the block
+    its tag names under a chain tag. Read from the endpoint; nothing here is computed from the rule."""
+    number: int
+    hash: str
+    timestamp: int
+    certified: BlockRef
+
+
+@dataclass(frozen=True)
 class DeadlineAnswer:
-    """Whether a settled block at or after a deadline exists, and the settled block that was compared."""
+    """Whether a settled block at or after a deadline exists, the settled block that was compared, and what
+    each endpoint showed of it: the proof boundary a miner hands to its computing program as it is."""
     passed: bool
     block_number: int | None  # None while no block is settled
     block_hash: str | None
@@ -77,7 +89,7 @@ class DeadlineAnswer:
     endpoints: int
     settled_rule: str | None = None
     settled_tag: str | None = None
-    certified_bounds: tuple = ()  # BlockRef or None for each configured endpoint, in configuration order
+    reports: tuple = ()  # a BoundaryReport for each configured endpoint, in configuration order; () while none
 
 
 @dataclass(frozen=True)
@@ -164,12 +176,11 @@ class EndpointComparison:
         the caller releases nothing and asks again at the next block.
         """
         self._require_trust()
-        bounds = self._certified_bounds()
-        settled = [-1 if bound is None else bound.number for bound in bounds]
+        settled = [-1 if bound is None else bound.number for bound, _ in self._certified_bounds()]
         number = min(settled)
         if number < 0:
             return DeadlineAnswer(False, None, None, None, self.label, len(self._endpoints),
-                                  self.settings.settled.rule, self.settings.settled.tag, bounds)
+                                  self.settings.settled.rule, self.settings.settled.tag)
         shown = {self._numbered(endpoint, number) for endpoint in self._endpoints}
         if len(shown) > 1:
             raise EndpointsDisagree(f'the endpoints differ on settled block {number}')
@@ -182,28 +193,34 @@ class EndpointComparison:
         # A fork or a regressing tag between the first certification and the boundary read must
         # not pair old certification with a newly served boundary. Certify again, then compare
         # that same boundary on each current history before releasing it to the caller.
-        current = self._certified_bounds()
-        for endpoint, bound in zip(self._endpoints, current):
-            if (bound is None or bound.number < number
-                    or self._numbered(endpoint, number) != (number, block_hash, timestamp)):
+        reports = []
+        for endpoint, (bound, certified) in zip(self._endpoints, self._certified_bounds()):
+            shown = self._numbered(endpoint, number)
+            if bound is None or bound.number < number or shown != (number, block_hash, timestamp):
                 raise EndpointsDisagree(f'{endpoint.url} changed its certified history during the boundary read')
+            reports.append(BoundaryReport(*shown, certified))
         return DeadlineAnswer(timestamp >= deadline, number, block_hash, timestamp, self.label,
-                              len(self._endpoints), self.settings.settled.rule, self.settings.settled.tag, current)
+                              len(self._endpoints), self.settings.settled.rule, self.settings.settled.tag,
+                              tuple(reports))
 
     def _require_trust(self):
         if not self._trusted:
             raise EndpointNotTrusted('one endpoint is configured and the settings file does not mark it as trusted')
 
     def _settled(self):
-        return [-1 if block is None else block.number for block in self._certified_bounds()]
+        return [-1 if block is None else block.number for block, _ in self._certified_bounds()]
 
     def _certified_bounds(self):
+        """For each endpoint, (the last block it settles by the settings file's rule, the block that certifies
+        it: the endpoint's latest under a count of blocks, the tag's block under a chain tag); (None, None) while
+        it settles none. The one place a settled block is decided."""
         bounds = []
         for endpoint in self._endpoints:
             block = endpoint.view.settled_block()
             if block is not None and self._numbered(endpoint, block.number)[:2] != (block.number, block.hash):
                 raise EndpointsDisagree(f'{endpoint.url} changed its settled block during the comparison')
-            bounds.append(block)
+            certified = None if block is None else endpoint.view.tip if endpoint.view.settled_tag is None else block
+            bounds.append((block, certified))
         return tuple(bounds)
 
     def _latest(self):

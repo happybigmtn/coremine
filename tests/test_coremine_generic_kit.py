@@ -76,5 +76,19 @@ class KitSourcesNamePrrpOnlyInItsConfiguration(unittest.TestCase):
         self.assertEqual(found, [], '\n' + '\n'.join(found))
 
 
+class GenericLayerTestConfiguration(unittest.TestCase):
+    """The forge profile `evm` runs the core mine through the generic EVM layer with the `ChainConfiguration` of
+    `configurations/copper-local.json` that is kept in contracts/perp/test/chains/evm/configuration/. It is what
+    `python -m coremine.build` generates for that configuration, byte for byte."""
+
+    def test_the_kept_chain_configuration_is_the_generated_one(self):
+        import tempfile
+        from coremine.configuration import generate
+        with tempfile.TemporaryDirectory(prefix='generic-layer-configuration-') as directory:
+            generated = generate(ROOT / 'configurations/copper-local.json', directory) / 'ChainConfiguration.sol'
+            self.assertEqual((ROOT / 'contracts/perp/test/chains/evm/configuration/ChainConfiguration.sol').read_text(),
+                             generated.read_text())
+
+
 if __name__ == '__main__':
     unittest.main()
