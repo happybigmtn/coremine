@@ -94,9 +94,12 @@ export async function deployedProgramPin(rpc: Rpc, program: Address, code: Uint8
   const authority = data[12] === 0 ? null : getAddressDecoder().decode(data.slice(13, 45));
   if (authority !== upgradeAuthority)
     throw new Error(`${program} upgrade authority is ${authority ?? "none"}, not ${upgradeAuthority ?? "none"}`);
+  // The ProgramData bytes are now known to be the loader metadata, the local code and zero
+  // padding. The metadata is hashed as the chain holds it: when an authority is removed, loader
+  // v3 rewrites only the Option tag and leaves the former authority's 32 bytes in place.
   const slot = view.getBigUint64(4, true);
-  return { ...await upgradeablePin({ program, code, slot, upgradeAuthority, dataLength: deployed.length }),
-    deployedSlot: slot };
+  const pin = await upgradeablePin({ program, code, slot, upgradeAuthority, dataLength: deployed.length });
+  return { ...pin, programData: { ...pin.programData!, accountSha256: sha256(data) }, deployedSlot: slot };
 }
 
 /** The founder signs and sends the prepared create_currency_v3 instruction and waits until

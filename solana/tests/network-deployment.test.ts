@@ -57,6 +57,17 @@ test("a final program's pin carries no upgrade authority", async () => {
   assert.deepEqual(await upgradeablePin({ program: PROGRAM, code, slot: 77n, upgradeAuthority: null }), rebuilt);
 });
 
+test("a program made final keeps its former authority's bytes after the None flag, and its pin hashes them", async () => {
+  // Loader v3 rewrites only the Option tag when the authority is removed (set-upgrade-authority
+  // --final): the 32 bytes that held the authority stay as they were.
+  const bytes = programData(31, AUTHORITY, code);
+  bytes[12] = 0;
+  const { rpc } = await chain(bytes);
+  const pin = await deployedProgramPin(rpc, PROGRAM, code, null);
+  assert.equal(pin.programData?.upgradeAuthority, null);
+  assert.equal(pin.programData?.accountSha256, sha256(bytes));
+});
+
 test("refuses a deployment that is not the local build or has another upgrade authority", async () => {
   const other = Uint8Array.from(code); other[8] = 9;
   for (const [bytes, authority] of [
