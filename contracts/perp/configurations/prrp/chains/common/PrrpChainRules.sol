@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import {ChainRules} from "../../../../src/chains/common/ChainRules.sol";
-
 /// @notice What every PRRP chain layer answers beyond the kit's `ChainRules`: the constants of
 /// PRRP's exchange (specification annex `deployment-and-gates.md`, sections 4.1 and 4.4; annex
 /// `decentralized-operation.md`, sections 10.1 and 11). Coremine's mine and token use none of
 /// them; PRRP's exchange contracts, built over the same layer, do.
-abstract contract PrrpChainRules is ChainRules {
+///
+/// It declares only these questions; a PRRP layer inherits the kit's answers through `OrdinaryEvm`
+/// (itself a `ChainRules`) beside it, so that every chain answer has one path to the core contracts.
+abstract contract PrrpChainRules {
     /// @notice The exchange's constants: the gas escrow of a position, in the gas token's base
     /// units; the least and the most gas given to one batch element; the largest number of
     /// elements in one batch, and of collection items among them; the gas a batch keeps back
