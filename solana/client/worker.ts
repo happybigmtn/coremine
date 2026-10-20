@@ -16,7 +16,6 @@ import {
   appendTransactionMessageInstructions,
   compileTransaction,
   createKeyPairSignerFromBytes,
-  createSolanaRpc,
   createTransactionMessage,
   getBase64Decoder,
   setTransactionMessageFeePayer,
@@ -36,6 +35,7 @@ import {
   type NativeDeploymentAdmissionV1,
 } from "./native-client.js";
 import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
+import { createWorkerRpc } from "./rpc.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
 
 const U64_MAX = (1n << 64n) - 1n;
@@ -171,7 +171,7 @@ const privateToUser = (stat: Awaited<ReturnType<typeof lstat>>) =>
   stat.uid === process.getuid?.() && (Number(stat.mode) & 0o077) === 0;
 
 /** Reads a Solana CLI keypair file (64-byte JSON array) only when it is private to this user. */
-async function loadSigner(path: string): Promise<KeyPairSigner> {
+export async function loadSigner(path: string): Promise<KeyPairSigner> {
   let stat;
   try { stat = await lstat(path); } catch { throw new Refused("invalid_keypair", "the keypair file is missing"); }
   if (stat.isSymbolicLink() || !stat.isFile() || !privateToUser(stat))
@@ -229,7 +229,7 @@ interface Preflight {
 
 async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigner,
   manifest: NativeDeploymentAdmissionV1): Promise<Preflight> {
-  const rpcs = config.rpcUrls.map((url) => createSolanaRpc(url));
+  const rpcs = config.rpcUrls.map((url) => createWorkerRpc(url));
   const [rpc, other] = [rpcs[0]!, rpcs[1]!];
   let genesis: Array<string>;
   try { genesis = await Promise.all(rpcs.map((item) => item.getGenesisHash().send())); }
@@ -642,7 +642,7 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
   // epoch's account, so an epoch whose account is gone is named instead of summed, and the
   // budget is reported whatever the reward reads give.
   let chain: Record<string, unknown> = {};
-  const rpc = createSolanaRpc(config.rpcUrls[0]);
+  const rpc = createWorkerRpc(config.rpcUrls[0]);
   const program = new Program<Solana>(idl as Solana, { rpc });
   let rewards = 0n;
   const unavailable: Array<string> = [];
