@@ -89,8 +89,13 @@ npm --silent run worker -- stop --config /absolute/private/worker.json
 (`--silent` keeps npm's banner off stdout, which carries only the JSON document;
 `node --import tsx client/worker.ts start --config <file>` is equivalent.)
 Relative paths resolve against the config file's directory. Numbers are canonical
-unsigned decimal strings; `pollIntervalMs` and `epochLimit` (stop once this many
-epochs of the state root have finished; absent, mine until stopped) are optional. The keypair is a Solana CLI
+unsigned decimal strings; `pollIntervalMs`, `epochLimit` (stop once this many
+epochs of the state root have finished; absent, mine until stopped) and
+`requestBudget` (`{ "requests": "100", "intervalMs": "10000" }`: at most that many RPC
+requests per interval over both endpoints, a request beyond it waits; a transport's own
+retries of a busy answer follow the endpoint's Retry-After instead; absent, unpaced) are
+optional. The run's request count is reported as `rpcRequests` in the final status document
+and on each `epoch_finished` line. The keypair is a Solana CLI
 64-byte JSON array file that must be a regular file owned by the user with mode
 0600 or stricter. The deployment manifest is the `admission` object printed by
 `npm run prepare:deployment` plus the trusted executable `programs` pins
@@ -335,6 +340,21 @@ that epoch. When the failing top-level instruction is this program's
 The journal then drops that signature like an expired one, retains the failure
 slot as its read fence, and the next tick rereads state before signing a
 replacement. Checkpoints that already retain such a failure are not rewritten.
+An epoch start or seed that lands second to another miner's (`start_epoch` with the
+system program's `AccountAlreadyInUse`, `WrongDomain` or `WrongWindow`; `fix_seed` with
+`WrongDomain`, `WrongWindow` or `SeedUnavailable`) is dropped the same way.
+
+`client/refusals.ts` owns this classification for simulated and landed failures alike.
+It names every refusal by the failing instruction's IDL name and the error's name, from
+the exact instruction list the transaction compiled (compute budget included) or from the
+signed wire, never from an instruction's position, and maps it to one reaction: `reread`
+(landed lost race or stale prefix), `advance` (a simulated `check_epoch_advance` refusing
+with `EpochAdvanceRequired`: the same action is rebuilt with `advance_epoch`, or for a PDA
+admission the advance is sent alone), `wait-starting-hash` (a simulated `fix_seed` with
+`SeedUnavailable`), `lost-race` (a simulated start or seed with a lost-race error, a race
+only when the confirmed chain shows the other miner's step) or `keep`. `SimulationRefused`
+carries the named refusal and its reaction; the reconcile tool labels transactions with the
+same decoder.
 Both finalized-success receipts and finalized expiry observations persist a
 monotonic slot fence with the journal update. Account and Clock reads request
 `minContextSlot` at that durable fence, including after restart, so a lagging RPC
@@ -788,15 +808,45 @@ ProgramData metadata, including trailing padding. A build-template/raw-file hash
 not match a deployed allocated account. Only the two legacy BPF loaders and the
 upgradeable loader are supported; other loaders fail closed. Pins must come from a
 trusted deployment decision, never be populated as expected values from the RPC
-being checked. `nativeDeploymentCurrencyHashV1` canonically hashes decoded native
+being checked. One module, `client/executable-pin.ts`, owns these loader layouts:
+`executablePinFromChainV1` computes a pin from the account bytes a chain holds (with the
+local build and intended upgrade authority for a program the deployer built: the chain
+must hold exactly that code, zero padded), `verifyExecutablePinV1` checks account bytes
+against a pin, and `loaderV3AccountsV1` writes the accounts loader v3 holds for a build.
+The deployment-manifest and smoke tools compute pins with it and admission verifies with
+it, so a written pin is one admission accepts. A program made `--final` keeps its former
+authority's 32 bytes after the None tag; its pin hashes them as the chain holds them.
+`nativeDeploymentCurrencyHashV1` canonically hashes decoded native
 currency configuration with bigint values in decimal strings and the four operational
 counters omitted; use it only on trusted deployment configuration when preparing pins.
 
-`admitNativeDeploymentV1` reads each primary/boundary provider's genesis and one
+A run admits through one `NativeAdmittedDeploymentV1` (`client/admitted-deployment.ts`),
+which the worker's preflight creates and every journey shares. It owns the pins, the
+transports (each request through them is counted, `requests`, and paced by an optional
+request budget), the verified program code, the re-admission cadence and a monotonic
+finalized fence: no admission or snapshot is served from a bank older than the highest
+finalized slot it has seen, whatever fence a caller passes. An admission
+(`admit`) reads every distinct endpoint once: a primary that is also a boundary endpoint
+is one endpoint. Between admissions it hands out fenced snapshots (`snapshot`): the
+currency, the epoch, the Clock and any other accounts in one `getMultipleAccounts` of the
+primary at or above the caller's fence, the currency checked against the pinned immutable
+configuration and the epoch against the opened journey's anchor. A tick that only
+observes reads one snapshot and admits again only when the last admission is older than
+`readmitIntervalMs` (default 60 s); every signature (new or resent) and every native
+computation follows an admission made in the same tick or bootstrap step. Busy answers
+(HTTP 429/502/503/504) are retried in one layer, the transport: the worker's transports
+wait them out until a stop, so its step retries (`RETRIES`) never repeat a busy request.
+Over the fake chain of `tests/admitted-deployment.test.ts` a waiting tick sends 2
+requests (11 before the session), a pending tick 3 (16), a tick that records the
+commitment 13 (29, two admissions), and opening a journey cold 6 (42, six admissions)
+and once selected 3 (20).
+`admitNativeDeploymentV1` is a one-off admission over a fresh session.
+
+An admission reads each distinct provider's genesis and one
 finalized `getMultipleAccounts` snapshot. The two existing boundary identities and
 transports must differ; that does not prove independent infrastructure. Snapshots
 must meet the durable minimum slot and agree in context slot and all account bytes
-and metadata. The three snapshots are read together; while their context slots
+and metadata. The snapshots are read together; while their context slots
 differ (a live cluster finalizes new slots during the reads) they are reread, up to
 10 rounds, and identical slots with different accounts refuse at once. Missing, stale,
 replaced, unsupported or disagreeing observations refuse without signing or computation. It verifies executable/loader/ProgramData
@@ -811,7 +861,7 @@ currency/epoch reads must preserve their immutable work configuration. Passing a
 good code snapshot cannot authorize computation on different later-read work bytes.
 Pins are defensively copied and enter selection, bootstrap and mining journal
 bindings. Adding, removing or changing admission cannot adopt an old checkpoint or
-pending wire. Admitted bootstrap resends and mining ticks/transaction preparations
+pending wire. Admitted bootstrap resends and mining signatures, resends and native work
 recheck against the persisted finalized floor. A changed deployment blocks progress;
 a previously signed pending transaction can still land. Observation is not an atomic
 code pin at future inclusion: a caller-pinned non-null upgrade authority retains its

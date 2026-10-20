@@ -41,7 +41,6 @@ from perp_services.endpoint_comparison import ComparisonError, EndpointCompariso
 
 INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
-LOCAL_HOSTS = frozenset({'127.0.0.1', 'localhost', '::1'})
 ZERO_ADDRESS = '0x' + '00' * 20
 ZERO_WORD = '0x' + '00' * 32
 
@@ -149,17 +148,18 @@ class Run:
         except InvalidChainSettings as error:
             raise Refused('invalid_field', str(error), field='settings')
         self.checked_runtime = checked_runtime
+        self.admission = None      # what `sending_chains.admit` answered; None under a checked runtime
         if checked_runtime is not None:
             checked_runtime.verify(settings=self.settings, mine=args.mine)
         else:
             try:
-                admit(self.settings)
-            except NotAdmitted as refusal:
                 # `keep_mining.py --non-local-chain-id <the settings file's chain number>` is the one opt-in.
-                if getattr(args, 'non_local_chain_id', None) != self.settings.chain_id:
-                    raise Refused('not_a_local_chain', f'{refusal}: this program sends transactions on the local '
-                                  'chain on this machine or on a chain with a checked configuration',
-                                  field='settings')
+                self.admission = admit(self.settings, opt_in=getattr(args, 'non_local_chain_id', None))
+            except NotAdmitted as refusal:
+                raise Refused('not_a_local_chain', f'{refusal}: this program sends transactions on the local '
+                              'chain on this machine or on a chain with a checked configuration',
+                              field='settings')
+        self.before_keys()
         self.mine = self.address('mine', args.mine)
         self.recipient = self.address('recipient', args.recipient)
         # The rule the relayer and the liquidator keep: a plain file of this user's, mode 0600, one link, and
@@ -186,6 +186,10 @@ class Run:
         self.started = None       # the epoch this program started itself, whose seed it then fixes
         self.seed_sent = None     # the epoch for which it has sent that second advance
         self.waits = {}           # (what for, epoch) -> this machine's clock when the derived wait is over
+
+    def before_keys(self):
+        """Refuse, after the chain is admitted and before any key file is read, what a driver of this run refuses
+        of its own options. Nothing here."""
 
     def runtime_guard(self):
         context = getattr(self, 'checked_runtime', None)

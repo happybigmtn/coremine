@@ -120,8 +120,11 @@ const transport: RpcTransport = async <TResponse>({
     cleanupFallbackConsumed = true;
     return { jsonrpc: "2.0", id: p.id, result } as TResponse;
   }
-  if (p.method === "getAccountInfo" && staleReadFence !== undefined
-    && (staleReadAddress === undefined || p.params[0] === staleReadAddress)) {
+  // A lagging pool member refuses the next fenced account read (single or batched).
+  const reads = p.method === "getAccountInfo" ? [p.params[0]]
+    : p.method === "getMultipleAccounts" ? p.params[0] as Array<unknown> : undefined;
+  if (reads && staleReadFence !== undefined
+    && (staleReadAddress === undefined || reads.includes(staleReadAddress))) {
     const config = p.params[1] as { minContextSlot?: bigint };
     assert.ok(
       BigInt(config.minContextSlot ?? 0) >= staleReadFence,

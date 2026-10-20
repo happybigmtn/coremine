@@ -90,6 +90,9 @@ test("worker refuses a malformed config before reading keys or RPC", async () =>
       (config) => { config.budget = { maximumFeeLamports: "01", maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
       (config) => { config.budget = { maximumFeeLamports: 1, maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
       (config) => { config.budget = { maximumFeeLamports: "18446744073709551616", maximumRentLamports: "1", reserveLamports: "1", maximumPriorityMicroLamports: "0" }; },
+      (config) => { config.requestBudget = { requests: "0", intervalMs: "10000" }; },
+      (config) => { config.requestBudget = { requests: 100, intervalMs: "10000" }; },
+      (config) => { config.requestBudget = { requests: "100" }; },
     ];
     for (const change of cases) {
       const { code, output } = await worker("start", "--config", await configured(directory, change));
