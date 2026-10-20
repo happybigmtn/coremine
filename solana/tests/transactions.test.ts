@@ -24,9 +24,9 @@ import {
   NativeBudgetRefusal,
   SimulationRefused,
   type NativeSubmissionBudget,
-  type RetryableFailure,
 } from "../client/transactions.js";
-import { PROGRAM, epochRaceWonByAnotherV1, isLostEpochRaceFailureV1, isLostEpochRaceV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
+import { PROGRAM } from "../client/native-client.js";
+import { epochRaceWonByAnotherV1, landedRefusalV1, refusalReactionV1 } from "../client/refusals.js";
 import idl from "../idl/coremine.json" with { type: "json" };
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
@@ -104,8 +104,7 @@ const upload: Instruction = {
 };
 
 async function recoveryFixture(budget?: NativeSubmissionBudget,
-  decorateSigner?: (original: KeyPairSigner) => TransactionSigner,
-  retryableFailure?: RetryableFailure) {
+  decorateSigner?: (original: KeyPairSigner) => TransactionSigner) {
   const directory = await mkdtemp(join(tmpdir(), "coremine-recovery-"));
   const original = await generateKeyPairSigner();
   let signCalls = 0;
@@ -214,7 +213,6 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
     state,
     0n,
     budget,
-    retryableFailure,
   );
   return {
     control,
@@ -384,8 +382,8 @@ test("finalized failure remains journaled and cannot authorize a replacement", a
 });
 
 test("a finalized stale epoch prefix failure retires its wire for a reread; other finalized failures stay terminal", async () => {
-  const fixture = await recoveryFixture(undefined, undefined,
-    (pending, rpcError) => isStaleEpochPrefixFailureV1(pending.wireBase64, rpcError));
+  const fixture = await recoveryFixture();
+  const rereads = (wire: string, rpcError: unknown) => refusalReactionV1(landedRefusalV1(wire, rpcError), "landed") === "reread";
   const discriminator = (name: string) => Uint8Array.from(idl.instructions.find((entry) => entry.name === name)!.discriminator);
   const action: Instruction = { programAddress: PROGRAM, accounts: [], data: new Uint8Array([9]) };
   try {
@@ -404,7 +402,7 @@ test("a finalized stale epoch prefix failure retires its wire for a reread; othe
         [{ InstructionError: [2, "InvalidAccountData"] }, false],
         ["InstructionError(2, Custom(6017))", false],
       ] as const)
-        assert.equal(isStaleEpochPrefixFailureV1(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
+        assert.equal(rereads(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
           typeof v === "bigint" ? v.toString() : v));
       const sent = fixture.control.sent.length;
       fixture.control.status = { slot: 250, confirmations: null,
@@ -422,7 +420,7 @@ test("a finalized stale epoch prefix failure retires its wire for a reread; othe
     // The same codes from another program, or from the action itself, stay terminal.
     fixture.control.status = null;
     await fixture.transactions.submitInstructions("advance:0", [{ ...upload, data: discriminator("check_epoch_advance") }, action]);
-    assert.equal(isStaleEpochPrefixFailureV1(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 6017 }] }), false);
+    assert.equal(rereads(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 6017 }] }), false);
     fixture.control.status = { slot: 260, confirmations: null,
       err: { InstructionError: [3, { Custom: 6007 }] }, confirmationStatus: "finalized" };
     await assert.rejects(fixture.transactions.reconcile(), /6007/);
@@ -434,33 +432,32 @@ test("a finalized stale epoch prefix failure retires its wire for a reread; othe
   }
 });
 
-test("prefix retry classifies only the exact instruction/custom code including Kit bigint RPC decoding", () => {
-  for (const [index, code] of [
-    [2, 6017],
-    [2n, 6017n],
-  ]) {
-    assert.equal(
-      new SimulationRefused(
-        "advance",
-        { InstructionError: [index, { Custom: code }] },
-        [],
-      ).instructionCustomError(2, 6017),
-      true,
-    );
-  }
-  for (const rpcError of [
-    { InstructionError: [3, { Custom: 6017 }] },
-    { InstructionError: [2, { Custom: 6008 }] },
-    "InstructionError(2, Custom(6017))",
-    { InstructionError: ["2", { Custom: "6017" }] },
-  ]) {
-    assert.equal(
-      new SimulationRefused("advance", rpcError, []).instructionCustomError(
-        2,
-        6017,
-      ),
-      false,
-    );
+test("a simulated refusal names its instruction and error, and the reaction, wherever the prefix sits", async () => {
+  const fixture = await recoveryFixture();
+  const check: Instruction = { programAddress: PROGRAM, accounts: [],
+    data: Uint8Array.from(idl.instructions.find((entry) => entry.name === "check_epoch_advance")!.discriminator) };
+  const consent: Instruction = { programAddress: address("Ed25519SigVerify111111111111111111111111111"), accounts: [],
+    data: new Uint8Array([1]) };
+  try {
+    for (const [instructions, index] of [[[check, upload], 2], [[consent, check, upload], 3]] as const) {
+      for (const failure of [{ InstructionError: [index, { Custom: 6017 }] }, { InstructionError: [BigInt(index), { Custom: 6017n }] }]) {
+        fixture.control.simulationError = failure;
+        const refused = await fixture.transactions.submitInstructions("commit", instructions).then(
+          () => assert.fail("simulation refusal must throw"), (thrown: unknown) => thrown);
+        assert.ok(refused instanceof SimulationRefused);
+        assert.deepEqual(refused.refusal, { index, instruction: "check_epoch_advance", error: "EpochAdvanceRequired" });
+        assert.equal(refused.reaction, "advance");
+      }
+      // The same code against the action (the system program here) stands.
+      fixture.control.simulationError = { InstructionError: [index + 1, { Custom: 6017 }] };
+      const refused = await fixture.transactions.submitInstructions("commit", instructions).catch((thrown: unknown) => thrown);
+      assert.ok(refused instanceof SimulationRefused);
+      assert.equal(refused.reaction, "keep");
+    }
+    assert.equal(fixture.signCalls(), 0, "no refused simulation is signed");
+    assert.equal(fixture.state.pending, undefined);
+  } finally {
+    await fixture.dispose();
   }
 });
 
@@ -518,19 +515,20 @@ test("a fee cap breach and missing funds refuse with stable reasons; an unavaila
   }
 });
 test("the journal adds the exact quoted fee of every landed budgeted transaction, failed or not", async () => {
-  const fixture = await recoveryFixture({ maximumFeeLamports: 5001n, additionalDebitLamports: 0n, reserveLamports: 0n },
-    undefined, () => true);
+  const fixture = await recoveryFixture({ maximumFeeLamports: 5001n, additionalDebitLamports: 0n, reserveLamports: 0n });
+  const check: Instruction = { programAddress: PROGRAM, accounts: [],
+    data: Uint8Array.from(idl.instructions.find((entry) => entry.name === "check_epoch_advance")!.discriminator) };
   try {
     assert.equal(fixture.state.feeLamports, undefined);
     await fixture.transactions.submit("commit", upload);
     fixture.control.status = { slot: 250, confirmations: null, err: null, confirmationStatus: "finalized" };
     assert.equal(await fixture.transactions.reconcile(), "finalized");
     assert.equal(fixture.state.feeLamports, "5001");
-    // A landed transaction whose program failed still paid its fee.
+    // A landed transaction whose program failed (here its stale epoch prefix) still paid its fee.
     fixture.control.status = null;
     fixture.control.slot = 300;
     fixture.control.feeQuote = 5000;
-    await fixture.transactions.submit("advance:0", upload);
+    await fixture.transactions.submitInstructions("advance:0", [check, upload]);
     fixture.control.status = { slot: 310, confirmations: null, err: { InstructionError: [2, { Custom: 6017 }] },
       confirmationStatus: "finalized" };
     assert.equal(await fixture.transactions.reconcile(), "expired");
@@ -615,8 +613,8 @@ test("a start or seed that lost a race to another miner retires its wire for a r
   // system program's AccountAlreadyInUse (0) from the epoch account's creation, or with the
   // program's WrongDomain, WrongWindow or SeedUnavailable once the epoch moved on. The chain
   // state it would have made exists, so the caller rereads it instead of halting.
-  const fixture = await recoveryFixture(undefined, undefined,
-    (pending, rpcError) => isLostEpochRaceFailureV1(pending.wireBase64, rpcError));
+  const fixture = await recoveryFixture();
+  const rereads = (wire: string, rpcError: unknown) => refusalReactionV1(landedRefusalV1(wire, rpcError), "landed") === "reread";
   const discriminator = (name: string) => Uint8Array.from(idl.instructions.find((entry) => entry.name === name)!.discriminator);
   try {
     for (const [name, codes] of [["start_epoch", [0, 6007, 6008]], ["fix_seed", [6007, 6008, 6009]]] as const) {
@@ -626,7 +624,7 @@ test("a start or seed that lost a race to another miner retires its wire for a r
         [{ programAddress: PROGRAM, accounts: [], data: discriminator(name) }]);
       const wire = fixture.state.pending!.wireBase64;
       // The compute budget takes the first two instructions; the epoch step is the third.
-      for (const code of codes) assert.equal(isLostEpochRaceFailureV1(wire, { InstructionError: [2, { Custom: code }] }), true);
+      for (const code of codes) assert.equal(rereads(wire, { InstructionError: [2, { Custom: code }] }), true);
       for (const [rpcError, expected] of [
         [{ InstructionError: [2n, { Custom: 6007n }] }, true],
         [{ InstructionError: [1, { Custom: 6007 }] }, false],
@@ -634,7 +632,7 @@ test("a start or seed that lost a race to another miner retires its wire for a r
         [{ InstructionError: [2, { Custom: name === "fix_seed" ? 0 : 6009 }] }, false],
         [{ InstructionError: [2, "InvalidAccountData"] }, false],
       ] as const)
-        assert.equal(isLostEpochRaceFailureV1(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
+        assert.equal(rereads(wire, rpcError), expected, JSON.stringify(rpcError, (_, v: unknown) =>
           typeof v === "bigint" ? v.toString() : v));
       const sent = fixture.control.sent.length;
       fixture.control.status = { slot: 250, confirmations: null, err: { InstructionError: [2, { Custom: codes[0] }] },
@@ -653,23 +651,10 @@ test("a start or seed that lost a race to another miner retires its wire for a r
     // The same codes from another program's instruction stay terminal.
     fixture.control.status = null;
     await fixture.transactions.submitInstructions("epoch-start:2", [{ ...upload, data: discriminator("start_epoch") }]);
-    assert.equal(isLostEpochRaceFailureV1(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 0 }] }), false);
+    assert.equal(rereads(fixture.state.pending!.wireBase64, { InstructionError: [2, { Custom: 0 }] }), false);
   } finally {
     await fixture.dispose();
   }
-});
-
-test("a start or seed refused in simulation for a lost race is the same race, by instruction and code", () => {
-  // Before the winner's epoch is visible at the finalized reads, the loser's own simulation
-  // (at confirmed) already fails with the codes a landed loser would have: that is a reread, not
-  // a failed step.
-  const codes = (name: string) => idl.errors.find((entry) => entry.name === name)!.code;
-  for (const [name, code, expected] of [
-    ["start_epoch", 0, true], ["start_epoch", codes("WrongDomain"), true], ["start_epoch", codes("WrongWindow"), true],
-    ["start_epoch", codes("SeedUnavailable"), false], ["start_epoch", codes("IntegerOverflow"), false],
-    ["fix_seed", codes("WrongDomain"), true], ["fix_seed", codes("WrongWindow"), true], ["fix_seed", codes("SeedUnavailable"), true],
-    ["fix_seed", 0, false], ["advance_epoch", codes("WrongDomain"), false],
-  ] as const) assert.equal(isLostEpochRaceV1(name, code), expected, `${name} ${code}`);
 });
 
 test("a simulated lost race counts only when the confirmed chain shows the other miner's step", () => {

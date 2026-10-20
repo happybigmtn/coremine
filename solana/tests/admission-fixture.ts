@@ -37,6 +37,7 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
   const statuses = new Map<string, unknown>();
   const sent: Array<string> = [];
   let simulate: (wireBase64: string) => unknown = () => null;
+  let land: (wireBase64: string, signature: string) => void = () => undefined;
   const CLOCK = address("SysvarC1ock11111111111111111111111111111111");
   const clockAccount = (): MockAdmissionAccount => {
     const data = new Uint8Array(getSysvarClockEncoder().encode(clock as unknown as Parameters<ReturnType<typeof getSysvarClockEncoder>["encode"]>[0]));
@@ -94,7 +95,7 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
     } else if (chain && request.method === "getRecentPrioritizationFees") {
       result = [];
     } else if (chain && request.method === "simulateTransaction") {
-      result = { context: { slot }, value: { err: simulate(request.params[0] as string), logs: [], unitsConsumed: 1000,
+      result = { context: { slot }, value: { err: await simulate(request.params[0] as string), logs: [], unitsConsumed: 1000,
         accounts: null, returnData: null } };
     } else if (chain && request.method === "getFeeForMessage") {
       result = { context: { slot }, value: 5000 };
@@ -107,6 +108,7 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
       sent.push(wire);
       const decoded = getTransactionDecoder().decode(getBase64Encoder().encode(wire));
       result = getBase58Decoder().decode(Object.values(decoded.signatures)[0]!);
+      land(wire, result as string);
     } else if (chain && request.method === "getSignatureStatuses") {
       result = { context: { slot }, value: (request.params[0] as Array<string>).map((item) => statuses.get(item) ?? null) };
     } else if (chain && request.method === "getEpochInfo") {
@@ -176,8 +178,11 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
     honourSlices: () => { honourSlices = true; }, accountBytes: () => accountBytes, slices,
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
     log, sent, statuses, clock,
-    /** Serves the Clock (at `clock`) and the transaction methods; `simulated` gives a simulation's error. */
-    serveChain: (simulated?: (wireBase64: string) => unknown) => { chain = true; if (simulated) simulate = simulated; },
+    /** Serves the Clock (at `clock`) and the transaction methods: `simulated` gives (or awaits) a
+     * simulation's error, `landed` sees each sent transaction (and may set its status). */
+    serveChain: (simulated?: (wireBase64: string) => unknown, landed?: (wireBase64: string, signature: string) => void) => {
+      chain = true; if (simulated) simulate = simulated; if (landed) land = landed;
+    },
     /** Requests since `mark` (an index into `log`), by method. */
     since: (mark: number) => log.slice(mark).map((entry) => entry.method),
   };

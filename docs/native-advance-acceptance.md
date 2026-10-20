@@ -24,9 +24,10 @@ new account rent. No-op checks avoid a global writable currency account on each
 arithmetic chunk. Actual epoch mutation and final token collection retain their
 necessary shared write locks.
 
-The Kit client probes the read-only composition unsigned. Only an exact prefix
-`EpochAdvanceRequired` refusal at the correct instruction index permits a second
-unsigned probe with a mutable advance. Only the final measured transaction is
+The Kit client probes the read-only composition unsigned. Only a
+`check_epoch_advance` refusal with `EpochAdvanceRequired`, named from the compiled
+instruction list (`client/refusals.ts`), permits a second unsigned probe with a mutable
+advance. Only the final measured transaction is
 signed; the journal stores its complete wire before broadcast. Finalized receipt
 and expiry fences, exact-wire retries and restart locking remain enforced. The
 pinned Kit decoder may return numeric errors as bigints; the exact comparison

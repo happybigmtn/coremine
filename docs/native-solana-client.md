@@ -340,6 +340,21 @@ that epoch. When the failing top-level instruction is this program's
 The journal then drops that signature like an expired one, retains the failure
 slot as its read fence, and the next tick rereads state before signing a
 replacement. Checkpoints that already retain such a failure are not rewritten.
+An epoch start or seed that lands second to another miner's (`start_epoch` with the
+system program's `AccountAlreadyInUse`, `WrongDomain` or `WrongWindow`; `fix_seed` with
+`WrongDomain`, `WrongWindow` or `SeedUnavailable`) is dropped the same way.
+
+`client/refusals.ts` owns this classification for simulated and landed failures alike.
+It names every refusal by the failing instruction's IDL name and the error's name, from
+the exact instruction list the transaction compiled (compute budget included) or from the
+signed wire, never from an instruction's position, and maps it to one reaction: `reread`
+(landed lost race or stale prefix), `advance` (a simulated `check_epoch_advance` refusing
+with `EpochAdvanceRequired`: the same action is rebuilt with `advance_epoch`, or for a PDA
+admission the advance is sent alone), `wait-starting-hash` (a simulated `fix_seed` with
+`SeedUnavailable`), `lost-race` (a simulated start or seed with a lost-race error, a race
+only when the confirmed chain shows the other miner's step) or `keep`. `SimulationRefused`
+carries the named refusal and its reaction; the reconcile tool labels transactions with the
+same decoder.
 Both finalized-success receipts and finalized expiry observations persist a
 monotonic slot fence with the journal update. Account and Clock reads request
 `minContextSlot` at that durable fence, including after restart, so a lagging RPC
