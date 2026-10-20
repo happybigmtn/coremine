@@ -71,9 +71,7 @@ import {
 
 export const PROGRAM = address(idl.address);
 // Independent token-side authority; must match the admitted gate executable.
-export const TOKEN_GATE = address(
-  "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs",
-);
+export const TOKEN_GATE = address(gateIdl.address);
 const INSTRUCTIONS = address("Sysvar1nstructions1111111111111111111111111");
 const SLOT_HASHES = address("SysvarS1otHashes111111111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
