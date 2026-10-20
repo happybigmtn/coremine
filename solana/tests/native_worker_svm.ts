@@ -34,6 +34,7 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { prepareNativeDeployment } from "../client/deployment.js";
 import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
+import { executablePinFromChainV1 } from "../client/executable-pin.js";
 
 const [phase, directory, tokenArgument] = process.argv.slice(2) as [string, string, string];
 // The named profile under configs/ that the run deploys; the example profile unless the driver names another.
@@ -99,16 +100,23 @@ async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"
     programs: Record<"mining" | "gate" | "token" | "associated", TrustedProgram> };
   assert.equal(inputs.payer, signer.address); assert.equal(inputs.genesis, genesis);
   const sha = (base64: string) => `0x${createHash("sha256").update(Buffer.from(base64, "base64")).digest("hex")}`;
-  const pin = (role: keyof typeof inputs.programs, expected: Address): NativeExecutablePinV1 => {
+  // The pin module computes each pin from the installed account bytes and the artifact; the
+  // artifact's independent hash must be the code pin it computes.
+  const bytes = (base64: string) => new Uint8Array(Buffer.from(base64, "base64"));
+  const pin = async (role: keyof typeof inputs.programs, expected: Address): Promise<NativeExecutablePinV1> => {
     const item = inputs.programs[role];
     assert.equal(item.program, expected);
     assert.equal(sha(item.codeBase64), `0x${item.artifactSha256}`, "installed code matches its pinned artifact");
-    return { owner: address(item.owner), accountSha256: sha(item.accountBase64), codeSha256: `0x${item.artifactSha256}`,
-      ...(item.programData ? { programData: { address: address(item.programData.address),
-        accountSha256: sha(item.programData.accountBase64), upgradeAuthority: null } } : {}) };
+    const owner = address(item.owner);
+    const { pin: computed } = await executablePinFromChainV1(expected, { program: { owner, executable: true,
+      bytes: bytes(item.accountBase64) }, ...(item.programData ? { programData: { address: address(item.programData.address),
+      owner, executable: false, bytes: bytes(item.programData.accountBase64) } } : {}) },
+    item.programData ? { code: bytes(item.codeBase64), upgradeAuthority: null } : undefined);
+    assert.equal(computed.codeSha256, `0x${item.artifactSha256}`, "the computed code pin is the artifact's hash");
+    return computed;
   };
-  return { mining: pin("mining", PROGRAM), gate: pin("gate", TOKEN_GATE), token: pin("token", tokenProgram),
-    associated: pin("associated", ASSOCIATED) };
+  return { mining: await pin("mining", PROGRAM), gate: await pin("gate", TOKEN_GATE),
+    token: await pin("token", tokenProgram), associated: await pin("associated", ASSOCIATED) };
 }
 
 if (phase === "worker-setup") {

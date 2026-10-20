@@ -84,6 +84,7 @@ import miningIdl from "../idl/coremine.json" with { type: "json" };
 import gateIdl from "../idl/token-gate.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import type { CoremineTokenGate } from "../idl/token-gate.js";
+import { executablePinFromChainV1, loaderV3AccountsV1 } from "../client/executable-pin.js";
 
 type MockAdmissionAccount = { data: readonly [string, "base64"]; owner: Address; executable: boolean;
   lamports: bigint; space: bigint };
@@ -157,20 +158,14 @@ async function admissionFixture(tokenProgram: Address, upgradeable: boolean, cod
     bank.set(key, { owner, executable, data: [Buffer.from(data).toString("base64"), "base64"], space: BigInt(data.length), lamports: 1n });
   };
   const pinProgram = async (key: Address): Promise<NativeExecutablePinV1> => {
-    // Deliberately tiny synthetic bytes: this only tests observation parsing/hash binding.
+    // Deliberately tiny synthetic bytes: this only tests observation parsing/hash binding. The
+    // pin module writes the loader accounts and computes the pin, so admission checks its output.
     const code = Uint8Array.from([0x7f,0x45,0x4c,0x46,1,2,3,4, ...new Array<number>(codePadding).fill(9)]);
-    let data = code;
-    let programData: NativeExecutablePinV1["programData"];
-    if (upgradeable) {
-      const pd = (await getProgramDerivedAddress({ programAddress: loader, seeds: [addressBytes(key)] }))[0];
-      data = new Uint8Array(36); data[0] = 2; data.set(addressBytes(pd), 4);
-      const deployed = new Uint8Array(45 + code.length); deployed[0] = 3; deployed[4] = 12;
-      deployed[12] = 1; deployed.set(addressBytes(TOKEN_GATE), 13); deployed.set(code, 45);
-      setAccount(pd, loader, false, deployed);
-      programData = { address: pd, accountSha256: admissionHash(deployed), upgradeAuthority: TOKEN_GATE };
-    }
-    setAccount(key, loader, true, data);
-    return { owner: loader, accountSha256: admissionHash(data), codeSha256: admissionHash(code), ...(programData ? { programData } : {}) };
+    const accounts = upgradeable ? await loaderV3AccountsV1({ program: key, code, slot: 12n, upgradeAuthority: TOKEN_GATE })
+      : { program: { owner: loader, executable: true, bytes: code } };
+    if (accounts.programData) setAccount(accounts.programData.address, loader, false, accounts.programData.bytes);
+    setAccount(key, loader, true, accounts.program.bytes);
+    return (await executablePinFromChainV1(key, accounts, upgradeable ? { code, upgradeAuthority: TOKEN_GATE } : undefined)).pin;
   };
   const programs = { mining: await pinProgram(PROGRAM), gate: await pinProgram(TOKEN_GATE),
     token: await pinProgram(tokenProgram), associated: await pinProgram(associated) };

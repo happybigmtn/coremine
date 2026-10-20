@@ -2,105 +2,68 @@
 // create_currency_v3 instruction, then write the worker's deployment manifest (the
 // prepared admission block plus the executable pins of the four programs).
 //
-// Pins of the mining and Gate programs are rebuilt from the local build, never from the
-// RPC: only the ProgramData account's deployment slot and allocated length are read from
-// the chain, and the deployed code must equal the local file byte for byte. The token and
-// associated-token programs are the network's own; their pins are recorded from the chain.
-import { createHash } from "node:crypto";
+// Pins of the mining and Gate programs are bound to the local build: the chain supplies only
+// the ProgramData account's deployment slot, allocated length and loader metadata, and the
+// deployed code must equal the local file byte for byte. The token and associated-token
+// programs are the network's own; their pins are recorded from the chain. The pin module
+// (executable-pin.ts) computes and verifies every pin, so a written pin is an admitted one.
 import {
   appendTransactionMessageInstructions,
   createTransactionMessage,
-  getAddressDecoder,
-  getAddressEncoder,
   getBase64EncodedWireTransaction,
-  getProgramDerivedAddress,
   getSignatureFromTransaction,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
   signTransactionMessageWithSigners,
-  address,
   type Address,
   type Instruction,
   type Signature,
   type TransactionSigner,
   type createSolanaRpc,
 } from "@solana/kit";
-import type { NativeExecutablePinV1 } from "./native-client.js";
+import { executablePinFromChainV1, linkedProgramDataV1, loaderV3AccountsV1, UPGRADEABLE_LOADER,
+  type ExecutableAccountsV1, type NativeExecutablePinV1 } from "./executable-pin.js";
 
 type Rpc = ReturnType<typeof createSolanaRpc>;
-export const UPGRADEABLE_LOADER = address("BPFLoaderUpgradeab1e11111111111111111111111");
-/** Loader-v3 ProgramData metadata: kind (u32), slot (u64), Option<authority>. */
-const PROGRAM_DATA_METADATA = 45;
-const sha256 = (bytes: Uint8Array) => `0x${createHash("sha256").update(bytes).digest("hex")}`;
+export { UPGRADEABLE_LOADER };
 
-/** The loader-v3 Program and ProgramData accounts of `code` deployed at `slot` with
- * `upgradeAuthority` (null once final), in a ProgramData account of `dataLength` bytes of
- * code space (the deploy's max length; the code is zero padded to it). */
-export async function upgradeablePin(options: { program: Address; code: Uint8Array; slot: bigint;
-  upgradeAuthority: Address | null; dataLength?: number }): Promise<NativeExecutablePinV1> {
-  const length = options.dataLength ?? options.code.length;
-  if (length < options.code.length) throw new Error("ProgramData is shorter than the program");
-  const [programData] = await getProgramDerivedAddress({ programAddress: UPGRADEABLE_LOADER,
-    seeds: [getAddressEncoder().encode(options.program)] });
-  const account = new Uint8Array(36);
-  account[0] = 2; // Program
-  account.set(getAddressEncoder().encode(programData), 4);
-  const data = new Uint8Array(PROGRAM_DATA_METADATA + length);
-  data[0] = 3; // ProgramData
-  new DataView(data.buffer).setBigUint64(4, options.slot, true);
-  if (options.upgradeAuthority !== null) {
-    data[12] = 1;
-    data.set(getAddressEncoder().encode(options.upgradeAuthority), 13);
-  }
-  data.set(options.code, PROGRAM_DATA_METADATA);
-  return { owner: UPGRADEABLE_LOADER, accountSha256: sha256(account), codeSha256: sha256(data.slice(PROGRAM_DATA_METADATA)),
-    programData: { address: programData, accountSha256: sha256(data), upgradeAuthority: options.upgradeAuthority } };
+/** The pin of `code` installed by loader v3 at `slot` with `upgradeAuthority` (null once final),
+ * in a ProgramData account of `dataLength` bytes of code space (the deploy's max length; the
+ * code is zero padded to it): the pin of the accounts loader v3 writes for it. */
+export async function upgradeablePin(options: Parameters<typeof loaderV3AccountsV1>[0]): Promise<NativeExecutablePinV1> {
+  return (await executablePinFromChainV1(options.program, await loaderV3AccountsV1(options),
+    { code: options.code, upgradeAuthority: options.upgradeAuthority })).pin;
 }
 
-async function accountBytes(rpc: Rpc, key: Address) {
+async function chainAccount(rpc: Rpc, key: Address) {
   const { value } = await rpc.getAccountInfo(key, { encoding: "base64", commitment: "finalized" }).send();
   if (!value) throw new Error(`account ${key} is missing`);
-  return { owner: value.owner, executable: value.executable,
-    bytes: new Uint8Array(Buffer.from(value.data[0], "base64")) };
+  return { owner: value.owner, executable: value.executable, bytes: new Uint8Array(Buffer.from(value.data[0], "base64")) };
+}
+/** A program's account and, when it is a loader-v3 Program, the ProgramData it links. */
+async function programAccounts(rpc: Rpc, program: Address): Promise<ExecutableAccountsV1> {
+  const account = await chainAccount(rpc, program);
+  const linked = account.owner === UPGRADEABLE_LOADER ? linkedProgramDataV1(account.bytes) : undefined;
+  return { program: account, ...(linked ? { programData: { address: linked, ...await chainAccount(rpc, linked) } } : {}) };
 }
 
 /** The pin of a program the network provides (the token and associated-token programs),
  * as the chain holds it now. */
 export async function recordedPin(rpc: Rpc, program: Address): Promise<NativeExecutablePinV1> {
-  const account = await accountBytes(rpc, program);
-  if (account.owner !== UPGRADEABLE_LOADER)
-    return { owner: account.owner, accountSha256: sha256(account.bytes), codeSha256: sha256(account.bytes) };
-  const programData = getAddressDecoder().decode(account.bytes.slice(4, 36));
-  const data = (await accountBytes(rpc, programData)).bytes;
-  return { owner: account.owner, accountSha256: sha256(account.bytes), codeSha256: sha256(data.slice(PROGRAM_DATA_METADATA)),
-    programData: { address: programData, accountSha256: sha256(data),
-      upgradeAuthority: data[12] === 0 ? null : getAddressDecoder().decode(data.slice(13, 45)) } };
+  return (await executablePinFromChainV1(program, await programAccounts(rpc, program))).pin;
 }
 
 /** The pin of a program this deployer deployed with `solana program deploy`: the local build
  * and the upgrade authority the deployer intends (null once final). The chain supplies only
- * the deployment slot and the allocated length, and must hold exactly the local code. */
+ * the deployment slot, the allocated length and, once final, the former authority's bytes
+ * loader v3 leaves in place; it must hold exactly the local code. */
 export async function deployedProgramPin(rpc: Rpc, program: Address, code: Uint8Array,
   upgradeAuthority: Address | null): Promise<NativeExecutablePinV1 & { deployedSlot: bigint }> {
-  const account = await accountBytes(rpc, program);
-  if (account.owner !== UPGRADEABLE_LOADER || !account.executable || account.bytes.length !== 36)
+  const accounts = await programAccounts(rpc, program);
+  if (accounts.program.owner !== UPGRADEABLE_LOADER || !accounts.programData)
     throw new Error(`${program} is not a loader-v3 program`);
-  const data = (await accountBytes(rpc, getAddressDecoder().decode(account.bytes.slice(4, 36)))).bytes;
-  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-  if (data.length < PROGRAM_DATA_METADATA + code.length || view.getUint32(0, true) !== 3)
-    throw new Error(`${program} has no ProgramData that can hold the local build`);
-  const deployed = data.slice(PROGRAM_DATA_METADATA);
-  if (Buffer.compare(deployed.slice(0, code.length), code) !== 0 || deployed.slice(code.length).some(Boolean))
-    throw new Error(`${program} does not hold the local build`);
-  const authority = data[12] === 0 ? null : getAddressDecoder().decode(data.slice(13, 45));
-  if (authority !== upgradeAuthority)
-    throw new Error(`${program} upgrade authority is ${authority ?? "none"}, not ${upgradeAuthority ?? "none"}`);
-  // The ProgramData bytes are now known to be the loader metadata, the local code and zero
-  // padding. The metadata is hashed as the chain holds it: when an authority is removed, loader
-  // v3 rewrites only the Option tag and leaves the former authority's 32 bytes in place.
-  const slot = view.getBigUint64(4, true);
-  const pin = await upgradeablePin({ program, code, slot, upgradeAuthority, dataLength: deployed.length });
-  return { ...pin, programData: { ...pin.programData!, accountSha256: sha256(data) }, deployedSlot: slot };
+  const { pin, deployedSlot } = await executablePinFromChainV1(program, accounts, { code, upgradeAuthority });
+  return { ...pin, deployedSlot: deployedSlot! };
 }
 
 /** The founder signs and sends the prepared create_currency_v3 instruction and waits until
