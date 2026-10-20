@@ -35,25 +35,26 @@ const CLOSED: Record<string, string> = { close_native_proof: "verification", clo
   close_native_commitment: "commitment", close_native_tip: "tip_terms", close_native_root: "root",
   close_native_root_path: "membership", close_native_pda_work: "receipt" };
 
-type Kind = "direct" | "paid-tip" | "pda-paid-tip" | "aggregate";
+type Kind = "direct" | "paid-tip" | "pda-paid-tip" | "aggregate" | "aggregate-paid-tip" | "aggregate-pda-paid-tip";
 /** `uncommitted`: the journey missed its commit window (before the proof deadline). */
 async function journey(kind: Kind, phase: "collected" | "expired", cleanupMode?: "atomic-direct-v1", uncommitted = false) {
   const fixture = await admissionFixture(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"), false);
   // The epoch's proof deadline, or (uncommitted) just after its commit deadline.
   fixture.clock.unixTimestamp = uncommitted ? 12n : 25n;
   const signer = await generateKeyPairSigner();
-  const pda = kind === "pda-paid-tip";
+  const pda = kind.endsWith("pda-paid-tip"), paid = kind.endsWith("paid-tip");
   const recipient = pda ? (await getProgramDerivedAddress({ programAddress: PROGRAM, seeds: [new Uint8Array([7])] }))[0]
     : signer.address;
   const commitment = "11".repeat(32), transcript = "22".repeat(32);
-  const aggregate = kind === "aggregate" ? { kind: "root" as const, position: 0n, siblings: [new Uint8Array(32).fill(7)] } : undefined;
+  const aggregate = kind.startsWith("aggregate") ? { kind: "root" as const, position: 0n, siblings: [new Uint8Array(32).fill(7)] } : undefined;
+  const refuse = () => { throw new Error("no admission in cleanup"); };
   const pdaAuthorization = { controller: address("Ed25519SigVerify111111111111111111111111111"),
-    admissionInstruction: () => { throw new Error("no admission in cleanup"); } };
+    admissionInstruction: refuse, rootAdmissionInstruction: refuse };
   const directory = await mkdtemp(join(tmpdir(), "coremine-cleanup-"));
   const options: NativeClientOptions = { rpc: fixture.rpc, boundaryRpcs: fixture.boundaryRpcs, signer, currency: fixture.currency,
     epoch: fixture.epoch, recipient, directory, minerExecutable: "/not-invoked", maximumPriorityMicroLamports: 0n,
     recoverRent: true, ...(cleanupMode ? { cleanupMode } : {}), ...(aggregate ? { aggregate } : {}),
-    ...(kind === "paid-tip" ? { paidTip: { amount: 2n, payee: null } } : {}),
+    ...(paid && !pda ? { paidTip: { amount: 2n, payee: null } } : {}),
     ...(pda ? { paidTip: { amount: 2n, payee: null, pdaAuthorization } } : {}) };
   const client = await NativeMiningClient.open(options);
   const state = Reflect.get(client, "checkpoint") as Record<string, unknown>;
@@ -83,7 +84,7 @@ async function journey(kind: Kind, phase: "collected" | "expired", cleanupMode?:
     const domain = { genesis: new Uint8Array(genesis), miningProgram: PROGRAM, currency: fixture.currency, epoch: fixture.epoch,
       number: 1n, recipient };
     const binding = nativeRootPathBindingV1(domain, verification, Buffer.from(transcript, "hex"), root, prepared.value,
-      signer.address, aggregate.position, prepared.siblings, 0n, null);
+      signer.address, aggregate.position, prepared.siblings, paid ? 2n : 0n, null);
     const membership = await deriveNativeRootPathV1(PROGRAM, verification, signer.address, binding.binding);
     await put(root, "nativeRoot", { ...common, value: Array.from(prepared.value), registered: 1n });
     await put(membership, "nativeRootPath", { ...common, authority: signer.address, verification, recipient, root });
@@ -94,9 +95,9 @@ async function journey(kind: Kind, phase: "collected" | "expired", cleanupMode?:
     accounts.set("commitment", key);
   }
   if (phase === "collected") {
-    await put(claim, "nativeClaim", { ...common, recipient, admitted: kind === "direct" || kind === "aggregate" ? 1n : 2n, collected: 1n });
+    await put(claim, "nativeClaim", { ...common, recipient, admitted: paid ? 2n : 1n, collected: 1n });
     accounts.set("claim", claim);
-    if (kind === "paid-tip" || pda) {
+    if (paid) {
       const tip = await deriveNativeTipV1(claim, PROGRAM);
       await put(tip, "nativeTip", { ...common, claim, recipient, paidTo: pda ? recipient : signer.address, tip: 2n, settled: 1n });
       accounts.set("tip_terms", tip);
@@ -148,15 +149,19 @@ for (const [kind, phase, order, end] of [
   ["paid-tip", "collected", [P, T, C, M], "closed"],
   ["pda-paid-tip", "collected", [P, T, C, M], "closed"],
   ["aggregate", "collected", [RP, P, C, R], "closed"],
+  ["aggregate-paid-tip", "collected", [RP, P, T, C, R], "closed"],
+  ["aggregate-pda-paid-tip", "collected", [RP, P, T, C, R], "closed"],
   ["direct", "expired", [P, M], "expired"],
   ["paid-tip", "expired", [P, M], "expired"],
   ["pda-paid-tip", "expired", [P, M], "expired"],
   ["aggregate", "expired", [RP, P, R], "expired"],
+  ["aggregate-paid-tip", "expired", [RP, P, R], "expired"],
+  ["aggregate-pda-paid-tip", "expired", [RP, P, R], "expired"],
 ] as const) {
-  test(`a ${phase} ${kind} journey closes every account it holds: ${order.join(", ")}`, async () => {
+  test(`${phase === "expired" ? "an" : "a"} ${phase} ${kind} journey closes every account it holds: ${order.join(", ")}`, async () => {
     const item = await journey(kind, phase);
     try {
-      if (kind === "pda-paid-tip") {
+      if (kind.endsWith("pda-paid-tip")) {
         // At the proof deadline everything but the pre-work receipt closes; the receipt waits.
         assert.equal(await item.run(), "waiting-finality");
         assert.deepEqual(item.closes, order);

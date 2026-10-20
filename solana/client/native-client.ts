@@ -4,12 +4,8 @@ import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, bu
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { epochRaceWonByAnotherV1 } from "./refusals.js";
-import { CLOSE_ACTIONS, cleanupAccountsV1, journeyKindV1, nextCloseV1, type NativeCleanupAccountV1,
-  type NativeJourneyKindV1 } from "./cleanup.js";
-/** The IDL account type each cleanup-ladder account decodes as. */
-const ACCOUNT_TYPES: Readonly<Record<NativeCleanupAccountV1, string>> = { "root-path": "nativeRootPath",
-  proof: "nativeVerification", tip: "nativeTip", claim: "nativeClaim", root: "nativeRoot",
-  commitment: "nativeCommitment", prework: "nativePdaWorkConsent" };
+import { CLEANUP_ACCOUNT_TYPES, CLOSE_ACTIONS, cleanupAccountsV1, journeyKindV1, nextCloseV1,
+  type NativeCleanupAccountV1, type NativeJourneyKindV1 } from "./cleanup.js";
 import { PROGRAM, TOKEN_GATE, NativeAdmittedDeploymentV1, immutableCurrencyConfigurationV1, immutableEpochHashV1,
   nativeDeploymentCurrencyHashV1,
   decodeMiningAccountV1, readFencedAccountsV1, readNativeSnapshotV1, type NativeDeploymentAdmissionV1, type NativeSnapshotV1,
@@ -91,6 +87,8 @@ const concat = (...values: Array<Uint8Array>) =>
   new Uint8Array(Buffer.concat(values));
 const utf8 = (a: string) => new TextEncoder().encode(a);
 type Currency = IdlAccounts<Solana>["nativeCurrency"];
+/** A cleanup-ladder account the journey still holds, as decoded. */
+type HeldAccount = { address: Address; data: Record<string, unknown> };
 type Epoch = IdlAccounts<Solana>["nativeEpoch"];
 /** Pure supplied-data comparison. This performs no RPC, filesystem or signer operation. */
 export function validateNativeStartupDataV1(manifest: unknown, observations: unknown) {
@@ -1177,15 +1175,15 @@ export class NativeMiningClient {
       throw new Error("Finalized direct cleanup domain or eligibility differs");
     const clock = await fetchSysvarClock(this.options.rpc, { commitment: "finalized", minContextSlot: fence });
     // The ladder decides: all three closes must be allowed now, and it gives their order.
-    const closable = nextCloseV1("direct", new Set<NativeCleanupAccountV1>(["proof", "claim", "commitment"]),
-      clock.unixTimestamp, epoch.proofDeadline, true).closable;
-    if (closable.length !== 3) return null;
+    const all = new Set<NativeCleanupAccountV1>(["proof", "claim", "commitment"]);
+    const closable = nextCloseV1("direct", all, clock.unixTimestamp, epoch.proofDeadline, "collected").closable;
+    if (closable.length !== all.size) return null;
     if (clock.slot > fence) fence = clock.slot;
     state.minimumContextSlot = fence.toString();
     await this.store.save(state);
     const config = await this.currency();
     const { check } = await this.epochPrefix(config);
-    const held: Record<string, { address: Address; data: Record<string, unknown> }> = {
+    const held: Record<string, HeldAccount> = {
       proof: { address: verification, data: progress }, claim: { address: claim, data: collected },
       commitment: { address: commitment, data: registered } };
     const transactions = await this.miningTransactions("close-direct-v1");
@@ -1279,47 +1277,57 @@ export class NativeMiningClient {
     const state = this.state();
     const verification = state.transcript ? await this.pda("native-proof", addrBytes(this.options.currency),
       addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)) : undefined;
-    const candidates = new Map<NativeCleanupAccountV1, { address: Address; account: string }>();
+    /** The account's address, when the journal can derive it. */
+    const derive = async (account: NativeCleanupAccountV1): Promise<Address | undefined> => {
+      switch (account) {
+        case "proof": return verification;
+        case "root-path": return verification && state.commitment
+          ? (await this.aggregatePath(config, epoch, verification)).membership : undefined;
+        case "tip": return deriveNativeTipV1(claim, PROGRAM);
+        case "claim": return claim;
+        case "root": return state.commitment ? deriveNativeRootV1(PROGRAM, this.options.epoch, this.aggregate().value) : undefined;
+        case "commitment": return state.commitment
+          ? this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment)) : undefined;
+        case "prework": return deriveNativePdaWorkConsentV1(PROGRAM, this.options.currency, this.options.epoch, this.options.recipient);
+      }
+    };
+    const candidates = new Map<NativeCleanupAccountV1, Address>();
     for (const account of cleanupAccountsV1(this.journeyKind())) {
+      // An expired journey admitted no claim, so it has no claim or tip terms.
       if (phase === "expired" && (account === "claim" || account === "tip")) continue;
-      const address = account === "proof" ? verification
-        : account === "root-path" ? verification && state.commitment
-          ? (await this.aggregatePath(config, epoch, verification)).membership : undefined
-          : account === "tip" ? await deriveNativeTipV1(claim, PROGRAM)
-            : account === "claim" ? claim
-              : account === "root" ? state.commitment ? await deriveNativeRootV1(PROGRAM, this.options.epoch, this.aggregate().value) : undefined
-                : account === "commitment" ? state.commitment
-                  ? await this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment)) : undefined
-                  : await deriveNativePdaWorkConsentV1(PROGRAM, this.options.currency, this.options.epoch, this.options.recipient);
-      if (address) candidates.set(account, { address, account: ACCOUNT_TYPES[account] });
+      const address = await derive(account);
+      if (address) candidates.set(account, address);
     }
-    const held = new Map<NativeCleanupAccountV1, { address: Address; data: Record<string, unknown> }>();
-    if (candidates.size === 0) return { held, verification };
-    const keys = [...candidates.values()].map((item) => item.address);
-    const read = await readFencedAccountsV1(this.options.rpc, keys, "confirmed", this.readOptions().minContextSlot);
-    [...candidates].forEach(([account, { address, account: type }], index) => {
-      const data = decodeMiningAccountV1<Record<string, unknown>>(type, read.value[index]);
+    const held = new Map<NativeCleanupAccountV1, HeldAccount>();
+    if (candidates.size === 0) return held;
+    const read = await readFencedAccountsV1(this.options.rpc, [...candidates.values()], "confirmed",
+      this.readOptions().minContextSlot);
+    [...candidates].forEach(([account, address], index) => {
+      const data = decodeMiningAccountV1<Record<string, unknown>>(CLEANUP_ACCOUNT_TYPES[account], read.value[index]);
       if (data) held.set(account, { address, data });
     });
-    return { held, verification };
+    return held;
   }
   /** One rung of the cleanup ladder: the next close this journey may send now, or what it
    * waits for, or that it is done (`closed` once collected, `expired` otherwise). */
   private async cleanUp(phase: "collected" | "expired", config: Currency, epoch: Epoch,
     clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
-    const { held, verification } = await this.heldAccounts(phase, config, epoch, claim);
-    if (phase === "collected" && this.cleanupMode === "atomic-direct-v1" && verification) {
-      const result = await this.submitDirectCleanup(verification, claim, epoch);
+    const state = this.state();
+    if (phase === "collected" && this.cleanupMode === "atomic-direct-v1" && state.transcript) {
+      // The atomic cleanup reads its three accounts at finalized itself; a partly cleaned
+      // journey (or an unsigned refusal) continues down the ladder one close at a time.
+      const result = await this.submitDirectCleanup(await this.pda("native-proof", addrBytes(this.options.currency),
+        addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)), claim, epoch);
       if (result !== null) return result;
     }
-    const step = nextCloseV1(this.journeyKind(), new Set(held.keys()), clock.unixTimestamp, epoch.proofDeadline,
-      phase === "collected");
+    const held = await this.heldAccounts(phase, config, epoch, claim);
+    const step = nextCloseV1(this.journeyKind(), new Set(held.keys()), clock.unixTimestamp, epoch.proofDeadline, phase);
     if (!step.next) return step.waiting ? "waiting-finality" : phase === "collected" ? "closed" : "expired";
     return this.submit(CLOSE_ACTIONS[step.next], this.closeInstruction(step.next, held.get(step.next)!));
   }
   /** The close instruction of one ladder account, refunding the rent to whoever the program
    * names (the proof progress: this journey's payer). */
-  private closeInstruction(account: NativeCleanupAccountV1, held: { address: Address; data: Record<string, unknown> }): Instruction {
+  private closeInstruction(account: NativeCleanupAccountV1, held: HeldAccount): Instruction {
     const common = { currency: this.options.currency, instructions: INSTRUCTIONS };
     const refund = held.data.rentRecipient as Address;
     switch (account) {
@@ -1479,7 +1487,7 @@ export class NativeMiningClient {
       );
     }
     // The epoch ended before this claim was admitted (for example while the worker was
-    // stopped): its work can never complete, so recover the rent of every account it holds.
+    // stopped): its work can never complete; with rent recovery it closes what it holds.
     if (clock.unixTimestamp >= epoch.proofDeadline) return this.expire(config, epoch, clock, claim);
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");

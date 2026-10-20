@@ -19,6 +19,10 @@ export const CLOSE_ACTIONS: Readonly<Record<NativeCleanupAccountV1, string>> = {
   "root-path": "close-root-path", proof: "close-progress", tip: "close-tip", claim: "close-claim",
   root: "close-root", commitment: "close-commitment", prework: "close-prework",
 };
+/** The IDL account type each ladder account decodes as. */
+export const CLEANUP_ACCOUNT_TYPES: Readonly<Record<NativeCleanupAccountV1, string>> = { "root-path": "nativeRootPath",
+  proof: "nativeVerification", tip: "nativeTip", claim: "nativeClaim", root: "nativeRoot",
+  commitment: "nativeCommitment", prework: "nativePdaWorkConsent" };
 const ORDER: ReadonlyArray<NativeCleanupAccountV1> = ["root-path", "proof", "tip", "claim", "root", "commitment", "prework"];
 
 export function journeyKindV1(options: { aggregate: boolean; paidTip: boolean; pda: boolean }): NativeJourneyKindV1 {
@@ -40,10 +44,11 @@ export interface NativeCleanupStepV1 {
   /** Some account is still held but not yet closable: wait for the clock. */
   waiting: boolean;
 }
-/** The next close of a journey of `kind` that still holds `open`, at Clock `now`. `collected`:
- * its claim (and any tip terms) has been collected. */
+/** The next close of a journey of `kind` that still holds `open`, at Clock `now`. A `collected`
+ * journey's claim (and any tip terms) has been collected; an `expired` one admitted no claim. */
 export function nextCloseV1(kind: NativeJourneyKindV1, open: ReadonlySet<NativeCleanupAccountV1>,
-  now: bigint, proofDeadline: bigint, collected: boolean): NativeCleanupStepV1 {
+  now: bigint, proofDeadline: bigint, phase: "collected" | "expired"): NativeCleanupStepV1 {
+  const collected = phase === "collected";
   const allowed = (account: NativeCleanupAccountV1) => account === "proof" ? true
     : account === "prework" ? now > proofDeadline
       : account === "tip" || account === "claim" ? collected && now >= proofDeadline
