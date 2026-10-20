@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/solana.json`.
  */
 export type Solana = {
-  "address": "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES",
+  "address": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
   "metadata": {
     "name": "solana",
     "version": "0.1.0",

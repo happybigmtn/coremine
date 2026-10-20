@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/coremine_token_gate.json`.
  */
 export type CoremineTokenGate = {
-  "address": "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs",
+  "address": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
   "metadata": {
     "name": "coremineTokenGate",
     "version": "0.1.0",

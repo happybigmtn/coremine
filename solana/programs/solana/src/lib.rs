@@ -14,7 +14,7 @@ pub use instructions::pda_root_tip::*;
 pub use instructions::tip::*;
 pub use state::native::*;
 
-declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
+declare_id!("268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm");
 
 /// Native currency instructions and the retained published-vector verifier diagnostics.
 /// Diagnostic arithmetic acceptance is separate from native claim admission.

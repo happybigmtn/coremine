@@ -8,7 +8,7 @@ use gate::instructions::{
     __cpi_accounts_mintminedaccountconstraints::MintMinedAccountConstraints as MintMinedCpi,
 };
 
-declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
+declare_id!("268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm");
 
 #[account]
 pub struct FaultyCurrency {
