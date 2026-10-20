@@ -81,13 +81,7 @@ fn lifetime(parameters: &CurrencyParameters) -> Result<u64> {
         parameters.work_window,
         parameters.proof_window,
     )?;
-    let mined = Schedule {
-        epoch_budget: parameters.epoch_budget,
-        era_length: parameters.era_length,
-        work_window: parameters.work_window,
-        earliest_start: parameters.earliest_start,
-    }
-    .lifetime()?;
+    let mined = Schedule::of_parameters(parameters).lifetime()?;
     let combined = mined
         .checked_add(u128::from(parameters.airdrop_ceiling))
         .ok_or(MiningError::IntegerOverflow)?;

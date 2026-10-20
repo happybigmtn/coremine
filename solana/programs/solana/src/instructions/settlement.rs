@@ -60,9 +60,10 @@ pub(crate) enum Route<'a> {
     },
 }
 
-/// What one collection minted.
+/// One collection's split, as `NativeTipCollected` reports it.
 pub(crate) struct Settled {
-    /// Minted to the recipient when the tip goes to a separate payee.
+    /// The reward less the paid tip. The recipient receives exactly this when
+    /// the tip goes to a separate payee, and the whole reward otherwise.
     pub principal: u64,
     /// The tip, capped at the reward.
     pub tip_paid: u64,
@@ -79,18 +80,20 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
         destination,
         token_program,
     } = accounts;
-    let admitted = match &route {
-        Route::Whole => 1,
-        Route::Tipped { .. } => TIPPED_CLAIM,
-    };
-    let terms_match = match &route {
-        Route::Whole => true,
-        Route::Tipped { terms, .. } => {
+    // The admission kind each route collects, its terms, and whether the
+    // terms (if any) are still unsettled.
+    let (admitted, terms_match, unsettled, mut terms, payee) = match route {
+        Route::Whole => (1, true, true, None, None),
+        Route::Tipped { terms, payee } => (
+            TIPPED_CLAIM,
             terms.currency == *currency.address()
                 && terms.epoch == *epoch.address()
                 && terms.recipient == claim.recipient
-                && terms.claim == *claim.address()
-        }
+                && terms.claim == *claim.address(),
+            terms.settled == 0,
+            Some(terms),
+            payee,
+        ),
     };
     require!(
         epoch.currency == *currency.address()
@@ -100,14 +103,11 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
             && terms_match,
         MiningError::WrongDomain
     );
+    let time = now()?;
     require!(
-        now()? >= epoch.proof_deadline && epoch.seed != [0; 32],
+        time >= epoch.proof_deadline && epoch.seed != [0; 32],
         MiningError::NotFinal
     );
-    let unsettled = match &route {
-        Route::Whole => true,
-        Route::Tipped { terms, .. } => terms.settled == 0,
-    };
     require!(
         claim.collected == 0 && unsettled,
         MiningError::DuplicateClaim
@@ -116,10 +116,11 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
         .budget
         .checked_div(epoch.count)
         .ok_or(MiningError::InvalidConfiguration)?;
-    // The recipient's share, and the payee's share and account when separate.
-    let (principal, tip_paid, mut payee) = match route {
-        Route::Whole => (reward, 0, None),
-        Route::Tipped { terms, payee } => {
+    // The split: what the recipient's account receives, and the payee's
+    // account and share when the tip goes to someone else.
+    let (principal, tip_paid, recipient_amount, mut payee) = match &terms {
+        None => (reward, 0, reward, None),
+        Some(terms) => {
             let paid = terms.tip.min(reward);
             let principal = reward
                 .checked_sub(paid)
@@ -128,9 +129,11 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
                 *destination.owner() == claim.recipient,
                 MiningError::InvalidTipRoute
             );
-            let separate = terms.paid_to != claim.recipient;
-            if separate {
-                let account = payee.as_ref().ok_or(MiningError::InvalidTipRoute)?;
+            if terms.paid_to == claim.recipient {
+                require!(payee.is_none(), MiningError::InvalidTipRoute);
+                (principal, paid, reward, None)
+            } else {
+                let account = payee.ok_or(MiningError::InvalidTipRoute)?;
                 require!(
                     *account.owner() == terms.paid_to
                         && *account.address()
@@ -141,34 +144,38 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
                             ),
                     MiningError::InvalidTipRoute
                 );
-            } else {
-                require!(payee.is_none(), MiningError::InvalidTipRoute);
+                (principal, paid, principal, Some(account))
             }
-            terms.settled = 1;
-            (principal, paid, separate.then_some(payee).flatten().map(|account| (account, paid)))
         }
     };
-    let recipient_amount = if payee.is_some() { principal } else { reward };
     let supply_before = mint.supply();
     let recipient_before = destination.amount();
-    let payee_before = payee.as_ref().map(|(account, _)| account.amount()).unwrap_or(0);
+    let payee_before = payee.as_ref().map(|account| account.amount()).unwrap_or(0);
     let after = currency
         .mined_total
         .checked_add(reward)
         .ok_or(MiningError::SupplyExceeded)?;
     require!(
-        after <= Schedule::of(currency).mined_ceiling(now()?)? && after <= currency.mined_lifetime,
+        after <= Schedule::of(currency).mined_ceiling(time)? && after <= currency.mined_lifetime,
         MiningError::SupplyExceeded
     );
     currency.mined_total = after;
     claim.collected = 1;
+    if let Some(terms) = terms.as_mut() {
+        terms.settled = 1;
+    }
     epoch.collected_count = epoch
         .collected_count
         .checked_add(1)
         .ok_or(MiningError::IntegerOverflow)?;
     mint_mined(currency, supply, mint, destination, token_program, recipient_amount)?;
-    if let Some((account, paid)) = payee.as_mut() {
-        mint_mined(currency, supply, mint, account, token_program, *paid)?;
+    if terms.is_none() && recipient_amount == 0 {
+        // An untipped collection always reloads its token accounts.
+        mint.revalidate_after_cpi()?;
+        destination.revalidate_after_cpi()?;
+    }
+    if let Some(account) = payee.as_mut() {
+        mint_mined(currency, supply, mint, account, token_program, tip_paid)?;
     }
     require!(
         supply.mined_total == currency.mined_total
@@ -176,7 +183,7 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
             && destination.amount().checked_sub(recipient_before) == Some(recipient_amount)
             && payee
                 .as_ref()
-                .is_none_or(|(account, paid)| account.amount().checked_sub(payee_before) == Some(*paid)),
+                .is_none_or(|account| account.amount().checked_sub(payee_before) == Some(tip_paid)),
         MiningError::TokenConservation
     );
     Ok(Settled {

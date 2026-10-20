@@ -148,7 +148,7 @@ fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: a
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
         "programs":{
             "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-                include_bytes!("../../../target/deploy/solana.so"),"72c6f03ee9514a81e2a98e6af0908b058499044f73b3ae0e5189ed25455267aa"),
+                include_bytes!("../../../target/deploy/solana.so"),"f6af853137c068caed1912d48921e6dbcac827defd3d095fd7c522c60af1d0ab"),
             "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
                 include_bytes!("../../../target/deploy/coremine_token_gate.so"),"3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"),
             "token":native_admission_program_input(bank,token,token_loader,&token_code,token_sha),

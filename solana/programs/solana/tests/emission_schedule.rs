@@ -26,12 +26,15 @@ fn mine_and_gate_mined_ceilings_agree_in_every_era_and_past_the_lifetime() {
         assert_eq!(config.mined_lifetime, supply.mined_lifetime);
         assert_eq!(schedule.lifetime().unwrap(), u128::from(supply.mined_lifetime));
         let start = config.earliest_start;
-        let mut times = vec![0, start - 1];
-        // Each era's first, second and last window, at its first and last second,
-        // through the last era with a budget and two eras past it: from era
-        // LAST_ERA on, the Gate returns its stored lifetime where the Mine sums.
+        let mut times = vec![0, start.saturating_sub(1)];
+        // Each era's first, second and last window (fewer when an era is shorter),
+        // at its first and last second, through the last era with a budget and two
+        // eras past it: from era LAST_ERA on, the Gate returns its stored lifetime
+        // where the Mine sums every era.
+        let mut windows = vec![0, 1.min(era_length - 1), era_length - 1];
+        windows.dedup();
         for era in 0..=LAST_ERA + 2 {
-            for window in [0, 1, era_length - 1] {
+            for &window in &windows {
                 for second in [0, work_window - 1] {
                     times.push(start + (era * era_length + window) * work_window + second);
                 }

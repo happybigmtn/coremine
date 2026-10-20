@@ -6,7 +6,7 @@
 //! [`LAST_ERA`] on. The Token Gate enforces the same ceiling with its own
 //! implementation on purpose (a defence in depth that shares no code); the
 //! `emission_schedule` test checks the two agree across every era.
-use crate::{MiningError, NativeCurrency};
+use crate::{CurrencyParameters, MiningError, NativeCurrency};
 use anchor_lang::prelude::*;
 
 /// The first era whose epochs carry no budget.
@@ -29,6 +29,16 @@ impl Schedule {
             era_length: currency.era_length,
             work_window: currency.work_window,
             earliest_start: currency.earliest_start,
+        }
+    }
+
+    /// The schedule of the parameters a currency is created with.
+    pub fn of_parameters(parameters: &CurrencyParameters) -> Self {
+        Schedule {
+            epoch_budget: parameters.epoch_budget,
+            era_length: parameters.era_length,
+            work_window: parameters.work_window,
+            earliest_start: parameters.earliest_start,
         }
     }
 
@@ -68,7 +78,7 @@ impl Schedule {
 
     /// The most mining may have issued by `time`: one budget per elapsed work
     /// window since `earliest_start`, halving by era. From era [`LAST_ERA`] on
-    /// it equals the lifetime.
+    /// it equals the lifetime, which creation requires to fit in a u64.
     pub fn mined_ceiling(&self, time: u64) -> Result<u64> {
         if time < self.earliest_start {
             return Ok(0);
