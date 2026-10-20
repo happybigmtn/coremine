@@ -28,6 +28,7 @@ SOLANA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MINING_SO="$SOLANA_DIR/target/deploy/solana.so"
 GATE_SO="$SOLANA_DIR/target/deploy/coremine_token_gate.so"
 RECORD="$COREMINE_DEPLOY_DIR/record.jsonl"
+ERRORS="$COREMINE_DEPLOY_DIR/last-command-stderr.txt"   # a failed command's stderr goes into its record
 mkdir -p "$COREMINE_DEPLOY_DIR" && chmod 700 "$COREMINE_DEPLOY_DIR"
 
 deployer=$(solana-keygen pubkey "$COREMINE_DEPLOYER")
@@ -40,8 +41,9 @@ record() { # <step> <json>
   printf '%s\n' "$2"
 }
 balance() { solana balance "$deployer" --url "$COREMINE_URL" --commitment finalized --lamports | cut -d' ' -f1; }
+exec 3>&2   # the terminal's stderr, for command echoes while a command's own stderr is captured
 run() { # echoes the command (paths only), runs it, returns its stdout
-  printf '+ %s\n' "$*" >&2
+  printf '+ %s\n' "$*" >&3
   "$@"
 }
 as_json() { # <text>: the text when it is one JSON value, else {"output": the text's tail}
@@ -84,9 +86,9 @@ deploy_program() { # <name> <program keypair> <so>
   chmod 600 "$buffer"
   before=$(balance)
   rc=0; out=$(run solana program deploy "${cli[@]}" --program-id "$2" --upgrade-authority "$COREMINE_DEPLOYER" \
-    --buffer "$buffer" "${price[@]}" --output json "$3" 2>&1) || rc=$?
+    --buffer "$buffer" "${price[@]}" --output json "$3" 2>"$ERRORS") || rc=$?
   # A failed deploy keeps its buffer (and the rent in it); rerunning this step resumes into it.
-  [[ $rc == 0 ]] || fail_recorded "deploy-$1" "$rc" "$out"
+  [[ $rc == 0 ]] || fail_recorded "deploy-$1" "$rc" "$out$(cat "$ERRORS")"
   after=$(balance)
   record "deploy-$1" "$(jq -c --arg so "$(sha256sum "$3" | cut -d' ' -f1)" --argjson before "$before" --argjson after "$after" \
     '. + {soSha256:$so, deployerBalanceBefore:$before, deployerBalanceAfter:$after, costLamports:($before-$after)}' <<<"$out")"
@@ -143,8 +145,8 @@ case "${1:-}" in
   finalize)
     for program in "$mining" "$gate"; do
       rc=0; out=$(run solana program set-upgrade-authority "$program" --final --upgrade-authority "$COREMINE_DEPLOYER" \
-        "${cli[@]}" --output json 2>&1) || rc=$?
-      [[ $rc == 0 ]] || fail_recorded "finalize-$program" "$rc" "$out"
+        "${cli[@]}" --output json 2>"$ERRORS") || rc=$?
+      [[ $rc == 0 ]] || fail_recorded "finalize-$program" "$rc" "$out$(cat "$ERRORS")"
       record "finalize-$program" "$out"
       record "show-$program" "$(show_program "$program")"
     done
@@ -190,8 +192,8 @@ case "${1:-}" in
     ;;
   fund)
     to="${2:?usage: network-deploy.sh fund <address> <SOL>}"; amount="${3:?}"
-    rc=0; out=$(run solana transfer "$to" "$amount" --allow-unfunded-recipient "${cli[@]}" --output json 2>&1) || rc=$?
-    [[ $rc == 0 ]] || fail_recorded "fund-$to" "$rc" "$out"
+    rc=0; out=$(run solana transfer "$to" "$amount" --allow-unfunded-recipient "${cli[@]}" --output json 2>"$ERRORS") || rc=$?
+    [[ $rc == 0 ]] || fail_recorded "fund-$to" "$rc" "$out$(cat "$ERRORS")"
     record "fund-$to" "$(jq -c --arg amount "$amount" '. + {sol:$amount}' <<<"$out")"
     ;;
   *)
