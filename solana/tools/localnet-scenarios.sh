@@ -56,7 +56,7 @@ refusal() { # <name> <expected reason> <worker dir> <jq edit of the config> [she
   rm -rf "$d"; mkdir -p "$d" && chmod 700 "$d"
   cp "$base/id.json" "$base/deployment.json" "$d/"
   jq "$4" "$base/worker.json" > "$d/worker.json"
-  [[ -n "${5:-}" ]] && (cd "$d" && eval "$5")
+  if [[ -n "${5:-}" ]]; then (cd "$d" && eval "$5"); fi
   local payer before after code=0 out
   payer=$(solana-keygen pubkey "$base/id.json")
   before=$(signatures "$payer")
@@ -86,7 +86,7 @@ refusal insufficient-funds insufficient_funds C '.'
 # 2. Two workers mine at once.
 start_bg() { # <name> <action> -> pid in $S/<name>/pid
   local d="$S/$1" n
-  n=$(ls "$d"/run-*.json 2>/dev/null | wc -l)
+  n=$(find "$d" -maxdepth 1 -name 'run-*.json' | wc -l)
   (cd "$SOLANA_DIR" && exec node --import tsx client/worker.ts "$2" --config "$d/worker.json" \
     > "$d/run-$((n + 1))-$2.json" 2>> "$d/worker.log") &
   echo $! > "$d/pid"
