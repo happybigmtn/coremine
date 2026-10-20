@@ -113,16 +113,21 @@ miner=$(pgrep -f "native-run --dir $S/A/state/journeys/0001" | head -1)
 kill -9 "$(cat "$S/A/pid")"
 sleep 1
 alive=$(kill -0 "$miner" 2>/dev/null && echo true || echo false)
+# Passed when the kill landed during the computation (no commitment yet) and the miner kept its
+# journey lease; that the resumed worker then completes the epoch is checked by finished-A.
 result kill-during-computation "$(jq -cn --argjson alive "$alive" --arg miner "$miner" \
   --argjson actions "$(journal_actions | jq -R . | jq -cs .)" \
-  '{minerSurvivedWorker:$alive, minerPid:$miner, journalActionsAtKill:$actions}')"
+  '{passed:($alive and ($actions | index("commit") == null)), minerSurvivedWorker:$alive, minerPid:$miner,
+    journalActionsAtKill:$actions}')"
 start_bg A resume
 # A: SIGKILL during the proof upload (or, if the uploads went by, after ten verifier steps).
 wait_for 1800 "A's proof upload" mid_proof
 kill -9 "$(cat "$S/A/pid")"
+# Passed when the kill landed inside the proof phase: after the first upload, before admission.
 result kill-during-proof "$(jq -cn --argjson actions "$(journal_actions | jq -R . | jq -cs .)" \
-  '{journalActionsAtKill:($actions|length), uploads:($actions|map(select(startswith("upload:")))|length),
-    advances:($actions|map(select(startswith("advance:")))|length)}')"
+  '($actions|map(select(startswith("upload:")))|length) as $uploads | ($actions|map(select(startswith("advance:")))|length) as $advances
+   | {passed:($uploads >= 1 and ($actions | index("admit") == null)), journalActionsAtKill:($actions|length),
+      uploads:$uploads, advances:$advances}')"
 start_bg A resume
 
 # B: status while running, then stop after its first finished epoch, then start again.
@@ -157,4 +162,5 @@ recipient() { solana-keygen pubkey "$S/$1/recipient.json"; }
   --worker "$(payer A),$(recipient A),$S/A/status.json,$baseA" \
   --worker "$(payer B),$(recipient B),$S/B/status.json,$baseB") > "$S/reconcile.json" || true
 result reconcile "$(jq -c '{passed:(.status == "passed"), checks, workers:[.workers[] | {payer, checks, chain:{transactions:.chain.transactions, failedTransactions:.chain.failedTransactions, feeLamports:.chain.feeLamports, lockedRentLamports:.chain.lockedRentLamports, refundedRentLamports:.chain.refundedRentLamports, rewardTokens:.chain.rewardTokens}}]}' "$S/reconcile.json")"
-jq -s '{passed:(map(select(has("passed"))) | all(.passed)), scenarios:map({scenario, passed})}' "$RESULTS"
+# Every scenario but the funding record carries a verdict, and all must hold.
+jq -s '{passed:(map(select(.scenario != "funded")) | all(.passed == true)), scenarios:map({scenario, passed})}' "$RESULTS"

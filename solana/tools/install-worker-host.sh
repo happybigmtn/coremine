@@ -3,7 +3,8 @@
 # unprivileged `coremine` user and works only in /home/coremine: the code from a git bundle,
 # the native miner built from source, `npm ci`, a fresh miner keypair and a reward recipient
 # generated on the host (0600, never printed), the deployment manifest, the worker config and
-# the systemd unit. It does not start the service: fund the printed payer first.
+# the systemd unit. A first install does not start the service: fund the printed payer first.
+# An update stops a running service while it replaces the code and starts it again.
 #
 #   install-worker-host.sh <git bundle> <branch> <worker template JSON> <deployment manifest>
 #
@@ -22,6 +23,10 @@ NODE_DIR="$HOME_DIR/node"
 PATH_FOR_WORKER="$NODE_DIR/bin:/usr/bin:/bin"
 as() { (cd "$HOME_DIR" && runuser -u coremine -- env HOME="$HOME_DIR" TMPDIR="$HOME_DIR/tmp" PATH="$PATH_FOR_WORKER" "$@"); }
 install -d -o coremine -g coremine -m 700 "$HOME_DIR" "$HOME_DIR/worker" "$HOME_DIR/tmp"
+# An update replaces node_modules and the miner binary under a running worker, so stop it first
+# (gracefully: it resumes every open journey) and start it again at the end.
+was_active=false
+if systemctl is-active --quiet coremine-worker 2>/dev/null; then was_active=true; systemctl stop coremine-worker; fi
 if [[ "$(as node --version 2>/dev/null)" != "$NODE_VERSION" ]]; then
   tarball="node-$NODE_VERSION-linux-x64.tar.xz"
   as curl -fsSL -o "$HOME_DIR/tmp/$tarball" "https://nodejs.org/dist/$NODE_VERSION/$tarball"
@@ -59,5 +64,6 @@ if [[ ! -f "$W/worker.json" ]]; then
 fi
 install -m 644 "$HOME_DIR/coremine/solana/deploy/coremine-worker.service" /etc/systemd/system/coremine-worker.service
 systemctl daemon-reload
+if $was_active; then systemctl start coremine-worker; fi
 printf '{"host":"%s","payer":"%s","recipient":"%s","commit":"%s"}\n' "$(hostname)" "$payer" "$recipient" \
   "$(as git -C "$HOME_DIR/coremine" rev-parse HEAD)"

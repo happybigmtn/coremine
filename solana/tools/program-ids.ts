@@ -1,6 +1,7 @@
 // Sets the mining and Gate program IDs in the source tree, the way Anchor's `keys sync`
 // does for one program: the programs' declare_id!, the Gate's MINING_PROGRAM_ID, both
-// IDLs (from which the client takes its program IDs) and Anchor.toml. A network deploy
+// IDLs (from which the client takes its program IDs), Anchor.toml and the test mine that
+// impersonates the mining program. A network deploy
 // with `solana program deploy` needs the keypair of each program address, so a deployer
 // who does not hold the keypairs of the repository's IDs builds with IDs of their own.
 //
@@ -26,6 +27,8 @@ const LOCATIONS: ReadonlyArray<{ file: string; mining: number; gate: number }> =
   { file: "idl/token-gate.json", mining: 0, gate: 1 },
   { file: "idl/token-gate.ts", mining: 0, gate: 1 },
   { file: "Anchor.toml", mining: 1, gate: 1 },
+  // The adversarial test mine impersonates the mining program's ID in its own test bank.
+  { file: "test-programs/faulty-mine/src/lib.rs", mining: 1, gate: 0 },
 ];
 
 function options(argv: ReadonlyArray<string>) {

@@ -13,20 +13,17 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   address,
-  getAddressEncoder,
   getBase58Encoder,
-  getProgramDerivedAddress,
   type Address,
   type Signature,
 } from "@solana/kit";
 import { Program } from "@anchor-lang/core";
-import { fetchMint, fetchToken } from "@solana-program/token";
+import { fetchMint, fetchToken, findAssociatedTokenPda } from "@solana-program/token";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import { PROGRAM } from "../client/native-client.js";
 import { createWorkerRpc } from "../client/rpc.js";
 
-const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const COMPUTE_BUDGET = address("ComputeBudget111111111111111111111111111111");
 const MAXIMUM_COMPUTE_UNITS = 1_400_000n;
 const json = (value: unknown, space?: number) => JSON.stringify(value, (_, item: unknown) =>
@@ -167,9 +164,7 @@ async function reconcile(argv: ReadonlyArray<string>) {
         collectedCount: read.data.collectedCount });
       if (item.outcome === "collected") expected += read.data.budget / read.data.count;
     }
-    const [destination] = await getProgramDerivedAddress({ programAddress: ASSOCIATED, seeds: [
-      getAddressEncoder().encode(worker.recipient), getAddressEncoder().encode(tokenProgram),
-      getAddressEncoder().encode(currency.mint)] });
+    const [destination] = await findAssociatedTokenPda({ owner: worker.recipient, tokenProgram, mint: currency.mint });
     const tokens = await fetchToken(rpc, destination, finalized).then((item) => item.data.amount, () => 0n);
     rewardsTotal += tokens;
     const balance = (await rpc.getBalance(worker.payer, finalized).send()).value;

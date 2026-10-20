@@ -10,12 +10,14 @@ import { tmpdir } from "node:os";
 
 const solana = dirname(dirname(fileURLToPath(import.meta.url)));
 const FILES = ["Anchor.toml", "programs/solana/src/lib.rs", "programs/token-gate/src/lib.rs",
-  "idl/coremine.json", "idl/coremine.ts", "idl/token-gate.json", "idl/token-gate.ts", "client/native-client.ts"];
-const MINING = "FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES";
-const GATE = "3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs";
-// Two fresh addresses (public keys of throwaway keypairs).
-const NEW_MINING = "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm";
-const NEW_GATE = "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU";
+  "idl/coremine.json", "idl/coremine.ts", "idl/token-gate.json", "idl/token-gate.ts", "client/native-client.ts",
+  "test-programs/faulty-mine/src/lib.rs"];
+// This tree's own IDs (the repository's, or a deploy branch's), read from its IDLs.
+const MINING = JSON.parse(await readFile(join(solana, "idl/coremine.json"), "utf8")).address as string;
+const GATE = JSON.parse(await readFile(join(solana, "idl/token-gate.json"), "utf8")).address as string;
+// Two valid addresses that belong to no deployment.
+const NEW_MINING = "EcqoftDA3dLD1N9Xr8nwdTyF5DQm8ZYmY4FFvZNtX2tR";
+const NEW_GATE = "6g8HvUFfyCBJE7zPGxSBQkMqqTLnRBqGAxEJ4bsNdA3B";
 
 function programIds(argv: Array<string>) {
   return new Promise<{ code: number; output: Record<string, unknown> }>((resolve, reject) => {
@@ -52,6 +54,7 @@ test("sets both program IDs in every file a build or the client reads, and back 
     assert.equal(JSON.parse(changed["idl/coremine.json"]!).address, NEW_MINING);
     assert.equal(JSON.parse(changed["idl/token-gate.json"]!).address, NEW_GATE);
     assert.match(changed["Anchor.toml"]!, new RegExp(`solana = "${NEW_MINING}"\\ncoremine_token_gate = "${NEW_GATE}"`));
+    assert.match(changed["test-programs/faulty-mine/src/lib.rs"]!, new RegExp(`declare_id!\\("${NEW_MINING}"\\)`));
     const back = await programIds(["--root", copy.root, "--mining", MINING, "--gate", GATE]);
     assert.equal(back.code, 0, JSON.stringify(back.output));
     assert.deepEqual(await copy.read(), original);
