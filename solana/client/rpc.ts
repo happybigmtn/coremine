@@ -13,9 +13,16 @@ import {
 } from "@solana/kit";
 
 const BUSY = new Set([429, 502, 503, 504]);
-export interface RpcRetryPolicyV1 { attempts: number; firstDelayMs: number; maximumDelayMs: number }
-/** Six attempts span about half a minute of backoff, longer than a public endpoint's 10 s window. */
-export const DEFAULT_RPC_RETRY: RpcRetryPolicyV1 = { attempts: 6, firstDelayMs: 500, maximumDelayMs: 15_000 };
+export interface RpcRetryPolicyV1 {
+  attempts: number;
+  /** The first backoff when the endpoint gives no Retry-After; it doubles on each attempt. */
+  firstDelayMs: number;
+  /** The longest backoff, and the longest Retry-After honoured. */
+  maximumDelayMs: number;
+}
+/** Six attempts: without Retry-After the five waits back off 0.5, 1, 2, 4 and 8 s (15.5 s in all),
+ * longer than a public endpoint's 10 s rate window; a Retry-After of up to 60 s is honoured. */
+export const DEFAULT_RPC_RETRY: RpcRetryPolicyV1 = { attempts: 6, firstDelayMs: 500, maximumDelayMs: 60_000 };
 
 /** The delay before attempt `attempt + 1`: the endpoint's Retry-After when it gives one. */
 function delay(policy: RpcRetryPolicyV1, attempt: number, retryAfter: string | null | undefined) {

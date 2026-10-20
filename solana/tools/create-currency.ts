@@ -8,7 +8,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createSolanaRpc, type Address } from "@solana/kit";
+import { type Address } from "@solana/kit";
+import { createWorkerRpc } from "../client/rpc.js";
 import { loadSigner } from "../client/worker.js";
 import { sendPreparedCurrency } from "../client/network-deployment.js";
 
@@ -47,7 +48,7 @@ async function createCurrency(argv: ReadonlyArray<string>) {
   catch (thrown) { throw new Refused((thrown as { reason?: string }).reason ?? "invalid_keypair", String(thrown)); }
   if (founder.address !== prepared.founder)
     throw new Refused("founder_mismatch", `the keypair is ${founder.address}, the artifact's founder is ${prepared.founder}`);
-  const rpc = createSolanaRpc(values.url);
+  const rpc = createWorkerRpc(values.url);
   let genesis, existing;
   try {
     genesis = await rpc.getGenesisHash().send();

@@ -8,7 +8,8 @@ import { parseArgs } from "node:util";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { address, createSolanaRpc } from "@solana/kit";
+import { address } from "@solana/kit";
+import { createWorkerRpc } from "../client/rpc.js";
 import { admitNativeDeploymentV1, PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1 } from "../client/native-client.js";
 import { deployedProgramPin, recordedPin } from "../client/network-deployment.js";
 import { readPrepared } from "./create-currency.js";
@@ -41,7 +42,7 @@ async function manifest(argv: ReadonlyArray<string>) {
     admission: Omit<NativeDeploymentAdmissionV1, "programs"> };
   if (prepared.program !== PROGRAM || prepared.tokenGateProgram !== TOKEN_GATE)
     throw new Refused("program_ids_differ", "the artifact was prepared for other program IDs than this source tree's");
-  const rpc = createSolanaRpc(url);
+  const rpc = createWorkerRpc(url);
   const read = async (file: string) => new Uint8Array(await readFile(file));
   const [mining, gate] = await Promise.all([deployedProgramPin(rpc, PROGRAM, await read(miningSo), authority),
     deployedProgramPin(rpc, TOKEN_GATE, await read(gateSo), authority)]).catch((thrown: unknown) => {
@@ -51,7 +52,7 @@ async function manifest(argv: ReadonlyArray<string>) {
   const result: NativeDeploymentAdmissionV1 = { ...prepared.admission, programs: {
     mining: strip(mining), gate: strip(gate),
     token: await recordedPin(rpc, address(prepared.tokenProgram)), associated: await recordedPin(rpc, ASSOCIATED) } };
-  const second = createSolanaRpc(secondUrl);
+  const second = createWorkerRpc(secondUrl);
   let admitted;
   try {
     admitted = await admitNativeDeploymentV1({ rpc, currency: prepared.currency, deploymentAdmission: result,
