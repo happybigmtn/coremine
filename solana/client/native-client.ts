@@ -906,7 +906,7 @@ export class NativeMiningClient {
     // Standalone advancement is independently valid: when the check finds the latest epoch over,
     // the advance is sent alone and finalized before the controller's exact future-admission
     // account bindings are rebuilt.
-    return this.submitPrefixed("admit",config,(check,latest)=>rootAccounts
+    return this.submitPrefixed("admit",async()=>config,(check,latest)=>rootAccounts
       ?buildNativePdaRootTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,rootAccounts,controller,check,latest)
       :buildNativePdaTipHandoffV1(this.program,domain,plan.amount,plan.payee,config.epochBudget,accounts,controller,check,latest),
     "pda-admit-advance");
@@ -1087,7 +1087,7 @@ export class NativeMiningClient {
     instruction: Instruction,
     beforePrefix: readonly Instruction[] = [],
   ): Promise<ClientState> {
-    return this.submitPrefixed(action, await this.currency(), (prefix) => [...beforePrefix, prefix, instruction]);
+    return this.submitPrefixed(action, () => this.currency(), (prefix) => [...beforePrefix, prefix, instruction]);
   }
   /** The epoch prefix of a mining transaction for `config`'s latest epoch: its address,
    * check_epoch_advance, and the advance_epoch that replaces the check once that epoch is over. */
@@ -1109,10 +1109,11 @@ export class NativeMiningClient {
    * simulation because the latest epoch is over (reaction `advance`), the same instructions are
    * built again around advance_epoch, or, with `advanceAlone`, the advance is sent by itself
    * under that action and the caller rebuilds on a later tick. Any other refusal stands. */
-  private async submitPrefixed(action: string, config: Currency,
+  private async submitPrefixed(action: string, currency: () => Promise<Currency>,
     build: (prefix: Instruction, latest: Address) => ReadonlyArray<Instruction>, advanceAlone?: string): Promise<ClientState> {
+    // The budget reservation (which may raise the read fence) comes before the currency read.
     const tx = await this.miningTransactions(action);
-    const prefix = await this.epochPrefix(config);
+    const prefix = await this.epochPrefix(await currency());
     let result;
     try {
       result = await tx.submitInstructions(action, build(prefix.check, prefix.latest));

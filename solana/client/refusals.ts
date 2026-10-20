@@ -15,8 +15,9 @@ import idl from "../idl/coremine.json" with { type: "json" };
 
 const PROGRAM = address(idl.address);
 const COMPUTE_BUDGET = address("ComputeBudget111111111111111111111111111111");
-/** System program AccountAlreadyInUse, raised inside an instruction that creates an account
- * that already exists (start_epoch creating the epoch account another miner created). */
+/** System program errors a mining instruction passes on from its account-creating CPI:
+ * AccountAlreadyInUse when the account exists (start_epoch creating the epoch account another
+ * miner created). Only mining-program instructions are named this way. */
 const SYSTEM_ERRORS: Readonly<Record<number, string>> = { 0: "AccountAlreadyInUse" };
 
 /** An instruction as compiled: its program and data. */
@@ -52,8 +53,9 @@ export function nativeRefusalV1(instructions: ReadonlyArray<CompiledInstructionV
   if (detail !== null && typeof detail === "object" && "Custom" in detail
     && (typeof detail.Custom === "number" || typeof detail.Custom === "bigint")) {
     const code = Number(detail.Custom);
-    const mining = instruction?.programAddress === PROGRAM ? idl.errors.find((entry) => entry.code === code)?.name : undefined;
-    error = mining ?? SYSTEM_ERRORS[code] ?? `Custom(${code})`;
+    if (!Number.isSafeInteger(code)) return undefined;
+    const mining = instruction?.programAddress === PROGRAM;
+    error = (mining ? idl.errors.find((entry) => entry.code === code)?.name ?? SYSTEM_ERRORS[code] : undefined) ?? `Custom(${code})`;
   } else if (typeof detail === "string") error = detail;
   else return undefined;
   return { index, instruction: instructionName(instruction), error };
@@ -62,8 +64,12 @@ export function nativeRefusalV1(instructions: ReadonlyArray<CompiledInstructionV
 /** Names a landed transaction's refusal from its signed wire (a version 0 message without
  * lookup tables, as mining transactions are compiled). */
 export function landedRefusalV1(wireBase64: string, rpcError: unknown): NativeRefusalV1 | undefined {
-  const message = getCompiledTransactionMessageDecoder().decode(
-    getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
+  let message;
+  // A wire this module cannot decode names nothing, so its refusal stands.
+  try {
+    message = getCompiledTransactionMessageDecoder().decode(
+      getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
+  } catch { return undefined; }
   if (message.version !== 0 || ("addressTableLookups" in message && (message.addressTableLookups?.length ?? 0) > 0))
     return undefined;
   return nativeRefusalV1(message.instructions.map((item) => ({
@@ -93,6 +99,14 @@ const LOST_RACES: Readonly<Record<string, ReadonlyArray<string>>> = {
   start_epoch: ["AccountAlreadyInUse", "WrongDomain", "WrongWindow"],
   fix_seed: ["WrongDomain", "WrongWindow", "SeedUnavailable"],
 };
+
+// The reaction table names IDL instructions and errors: an IDL that renames one must fail here,
+// not silently stop matching.
+for (const name of [...PREFIXES, ...Object.keys(LOST_RACES), "fix_seed"])
+  if (!idl.instructions.some((entry) => entry.name === name)) throw new Error(`The IDL has no ${name} instruction`);
+for (const name of [...STALE_PREFIX, ...Object.values(LOST_RACES).flat(), "SeedUnavailable"])
+  if (!idl.errors.some((entry) => entry.name === name) && !Object.values(SYSTEM_ERRORS).includes(name))
+    throw new Error(`The IDL has no ${name} error`);
 
 /** The reaction to a refusal, in simulation (nothing signed) or landed (fee paid, signature
  * spent). */
