@@ -4,21 +4,28 @@
 
 **Blocked by:** 06 (Smoke-test the worker on a real local Solana validator), CH (Harden autonomous mining after the review)
 
-**Status:** in progress
+**Status:** done (on branch; not merged)
 
 **Size:** L
 
-- [ ] The README's Solana journey (prepare:deployment, smoke:validator, `-- --epochs 3`) runs from a fresh worktree; every doc gap is recorded
-- [ ] The mining and Gate programs are deployed to a local validator with `solana program deploy` from a funded keypair, then made final; the worker's admission accepts the final deployment and an upgrade attempt fails
-- [ ] On that deployment the worker mines at least 3 consecutive epochs to collection
-- [ ] SIGKILL during the native computation and during the proof upload, then resume: no lost claim and no double spend
-- [ ] stop and status give JSON; insufficient funds, fee cap, wrong genesis, wrong program pins and bad keypair permissions each refuse before anything is signed
-- [ ] Two workers with different keys mine one currency at the same time
-- [ ] Rewards, fees and rent reconcile exactly against chain state; per-epoch SOL cost and per-instruction compute units are measured
-- [ ] Devnet compatibility is checked read-only: features, rent, RPC endpoints, sysvars
-- [ ] The devnet SOL requirement is computed (minimum and recommended) and a runbook and devnet profile are in the repo, with no secrets
-- [ ] Devnet: programs deployed (upgrade authority kept), currency created, several VPS workers mine and collect, kill/restart, stop/status and reconciliation against devnet chain state
-- [ ] The production gap list (modulus, audit, key management, monitoring) names the next action for each item
+- [x] The README's Solana journey (prepare:deployment, smoke:validator, `-- --epochs 3`) runs from a fresh worktree; every doc gap is recorded
+- [x] The mining and Gate programs are deployed to a local validator with `solana program deploy` from a funded keypair, then made final; the worker's admission accepts the final deployment and an upgrade attempt fails
+- [x] On that deployment the worker mines at least 3 consecutive epochs to collection
+- [x] SIGKILL during the native computation and during the proof upload, then resume: no lost claim and no double spend
+- [x] stop and status give JSON; insufficient funds, fee cap, wrong genesis, wrong program pins and bad keypair permissions each refuse before anything is signed
+- [x] Two workers with different keys mine one currency at the same time
+- [x] Rewards, fees and rent reconcile exactly against chain state; per-epoch SOL cost and per-instruction compute units are measured
+- [x] Devnet compatibility is checked read-only: features, rent, RPC endpoints, sysvars
+- [x] The devnet SOL requirement is computed (minimum and recommended) and a runbook and devnet profile are in the repo, with no secrets
+- [x] Devnet: programs deployed (upgrade authority kept), currency created, several VPS workers mine and collect, kill/restart, stop/status and reconciliation against devnet chain state
+- [x] The production gap list (modulus, audit, key management, monitoring) names the next action for each item
+
+**Resolution (2026-10-20):** Branch `rehearsal/solana-devnet-20261020` holds the tools, fixes, docs and evidence. Branch `deploy/solana-devnet-20261020` is that branch plus one commit that sets the devnet program IDs; it is what runs on devnet and on the hosts.
+
+- **Localnet.** The rehearsal (`localnet-rehearsal.sh` + `localnet-scenarios.sh`, run rehearsal-5) passed all 14 scripted scenarios. Evidence: `evidence/solana/localnet-rehearsal-20261020/`.
+- **Devnet.** The programs, currency and nine VPS workers mined epochs 1, 3 and 5 with nine claims each, and reconciled exactly. Evidence: `evidence/solana/devnet-20261020/`.
+- **Docs.** Runbook in `docs/solana-devnet-runbook.md`, production gaps in `docs/solana-production-gaps.md`.
+- **Unchanged.** Criterion 3's "consecutive" holds on localnet (epochs 1, 2, 3). On devnet with public RPC the workers mine every other epoch, because the proof upload outlasts the 15-minute work window.
 
 **Notes:**
 
@@ -38,7 +45,7 @@
 - `npm --prefix solana --silent run smoke:validator -- --epochs 3` passed: 1913 s, 301 transactions, 1,505,000 lamports in fees, all 8 checks true. The epochs mined were 1, 8 and 16, not consecutive: the smoke's 60 s work window is shorter than the proof upload, so each next journey finds a later epoch. 26 epochs were started and their rent stays locked.
 - The Rust `native_client` test also needs the untracked `solana/target/deploy/coremine_advance_proxy.so` and `coremine_faulty_mine.so`. The README does not say so. They were copied from the main checkout.
 
-**Localnet production rehearsal (rehearsal-2, evidence in `evidence/solana/localnet-rehearsal-20261020/`):**
+**Localnet production rehearsal (first complete run, rehearsal-2; the committed evidence is from rehearsal-5, rerun on the final code with every verdict scripted):**
 
 - Validator: `solana-test-validator` 4.3.0 with `--clone-feature-set` from devnet (no feature differs from devnet, Alpenglow included). Devnet's token, Token-2022 and associated-token programs were cloned. The deployer was funded with 9.9 SOL, as on devnet.
 - `localnet-rehearsal.sh deploy`:
@@ -73,3 +80,17 @@
 
   The heaviest verifier step leaves only 11 % headroom under the 1.4 M limit. A runtime cost increase, or a different SBPF version, could push it over, and then no proof could complete.
 - Defects found and fixed test-first: two workers racing `start_epoch` poisoned the loser's bootstrap journal (fixed in native-client); a final program's ProgramData pin was wrong (fixed in network-deployment); public-endpoint HTTP 429 ended the worker (fixed in rpc.ts). See the commits on the branch.
+
+**Review and fixes after the localnet run:**
+
+- Code review 1 (Standards and correctness, 10 findings) and code review 2 (10 findings) were addressed in the commits that follow each review. Two were not changed:
+  - The sliced admission still rehashes the substituted full code each tick (CPU, not bandwidth). Kept so that the verification path stays identical; recorded as a follow-up.
+  - The verified-code cache is per process. Tests now use distinct pins per fixture instead of a reset hook.
+- Found on devnet and fixed: once-per-run code verification (public RPC rate limits made each proof step about 70 s), and expired-journey rent recovery (reproduced and checked with `tools/localnet-expiry-check.sh`).
+
+**Devnet (2026-10-20):**
+
+- Programs: `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` (mining) and `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU` (Gate), upgrade authority `F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ`.
+- Currency `DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF`, mint `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn`.
+- Costs: mining 3.4720 SOL, Gate 0.6489, currency 0.0078, as predicted. Nine miners were funded with 0.15 SOL each.
+- Workers on miner-01..08 and miner-10, one each, under systemd as `coremine`. Results are in the runbook's section 7.
