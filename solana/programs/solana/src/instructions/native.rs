@@ -354,7 +354,7 @@ pub fn record_commitment(
     context: &mut Context<RecordCommitmentAccountConstraints>,
     value: [u8; 32],
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -534,7 +534,7 @@ pub fn begin_native_proof(
     recipient: Address,
     hint: u16,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -566,7 +566,7 @@ pub fn write_native_proof(
     expected_offset: u64,
     chunk: Vec<u8>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -596,7 +596,7 @@ pub fn advance_native_proof(
     context: &mut Context<AdvanceNativeProofAccountConstraints>,
     expected_sequence: u64,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -699,7 +699,7 @@ pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstrain
 pub fn collect_native_claim(
     context: &mut Context<CollectNativeClaimAccountConstraints>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -806,7 +806,7 @@ pub struct CollectNativeClaimAccountConstraints {
 }
 
 pub fn close_native_proof(context: &mut Context<CloseNativeProofAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -816,7 +816,7 @@ pub fn close_native_proof(context: &mut Context<CloseNativeProofAccountConstrain
 }
 
 pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -831,7 +831,7 @@ pub fn close_native_claim(context: &mut Context<CloseNativeClaimAccountConstrain
 pub fn close_native_commitment(
     context: &mut Context<CloseNativeCommitmentAccountConstraints>,
 ) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;
@@ -843,7 +843,7 @@ pub fn close_native_commitment(
     Ok(())
 }
 pub fn close_native_epoch(context: &mut Context<CloseNativeEpochAccountConstraints>) -> Result<()> {
-    super::advance::require_advance(
+    super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
     )?;

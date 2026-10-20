@@ -15,7 +15,7 @@ use super::{
     native::{now, register_claim, verified_work},
     prefix::{self, BEFORE_PREFIX, HANDOFF_ADMISSION, HANDOFF_CHECK, PREFIX},
     roots::{checked_root_membership, root_work_commitment},
-    tip::{tip_authorization_hash, NativeTipVerified, TIPPED_CLAIM},
+    tip::{tip_authorization_hash, tip_commitment, NativeTipVerified, TIPPED_CLAIM},
 };
 use crate::{state::native::*, MiningError};
 use anchor_lang::{
@@ -82,8 +82,9 @@ pub(crate) fn admit(work: Work<'_>, evidence: Evidence<'_>, authority: Authority
     prefix::require_advance(work.currency.address(), work.instructions)?;
     let currency = work.currency;
     let proof = work.verification;
-    let (tip, submitter) = match authority {
-        Authority::Gift => (None, None),
+    // A tip and its logical submitter, whose address an open route pays.
+    let tip = match authority {
+        Authority::Gift => None,
         Authority::Key { co_signer, tip } => {
             require_tip_bound(currency, tip.tip)?;
             // A distinct recipient co-signs the actual admission transaction. If
@@ -106,12 +107,12 @@ pub(crate) fn admit(work: Work<'_>, evidence: Evidence<'_>, authority: Authority
                     ),
                 MiningError::TipNotAuthorized
             );
-            (Some(tip), Some(*work.payer.address()))
+            Some((tip, *work.payer.address()))
         }
         Authority::Pda { consent, tip } => {
             consumed_handoff(&work, consent, evidence.address(), &tip)?;
             require_tip_bound(currency, tip.tip)?;
-            (Some(tip), Some(consent.recipient))
+            Some((tip, consent.recipient))
         }
     };
     let fingerprint = verified_work(
@@ -123,7 +124,7 @@ pub(crate) fn admit(work: Work<'_>, evidence: Evidence<'_>, authority: Authority
     )?;
     let value = match &tip {
         None => root_work_commitment(&fingerprint, 0, None),
-        Some(tip) => root_work_commitment(&fingerprint, tip.tip, tip.payee),
+        Some((tip, _)) => tip_commitment(&fingerprint, tip.tip, tip.payee),
     };
     match evidence {
         Evidence::Direct(commitment) => {
@@ -152,7 +153,7 @@ pub(crate) fn admit(work: Work<'_>, evidence: Evidence<'_>, authority: Authority
         work.claim_bump,
         if tip.is_some() { TIPPED_CLAIM } else { 1 },
     )?;
-    let (Some(tip), Some(submitter)) = (tip, submitter) else {
+    let Some((tip, submitter)) = tip else {
         return Ok(());
     };
     let paid_to = tip.payee.unwrap_or(submitter);
@@ -298,12 +299,19 @@ fn consumed_handoff(
     Ok(())
 }
 
-/// Which admission a handoff authorizes.
+/// Which admission a handoff authorizes, with its evidence account.
 pub(crate) enum Admission {
-    /// `admit_native_pda_tip`, with a direct commitment.
-    Direct,
-    /// `admit_native_pda_root_tip`, with a root path.
-    Root,
+    /// `admit_native_pda_tip`, with this direct commitment.
+    Direct(Address),
+    /// `admit_native_pda_root_tip`, with this root path.
+    Root(Address),
+}
+impl Admission {
+    fn evidence(&self) -> Address {
+        match self {
+            Admission::Direct(evidence) | Admission::Root(evidence) => *evidence,
+        }
+    }
 }
 
 /// The accounts of a PDA handoff. `claim` and `terms` are the canonical future
@@ -313,7 +321,6 @@ pub(crate) struct Handoff<'a> {
     pub currency: &'a Account<NativeCurrency>,
     pub epoch: &'a Account<NativeEpoch>,
     pub verification: &'a Account<NativeVerification>,
-    pub evidence: Address,
     pub claim: Address,
     pub terms: Address,
     pub consent: &'a mut Account<NativePdaTipConsent>,
@@ -369,6 +376,7 @@ pub(crate) fn authorize_handoff(
     let next = history
         .get_instruction_relative(HANDOFF_ADMISSION)
         .map_err(|_| MiningError::InvalidPdaTipConsent)?;
+    let evidence = admission.evidence();
     let (data, expected) = expected_admission(&accounts, admission, tip, payee);
     require!(
         next.get_program_id() == &crate::ID
@@ -391,7 +399,7 @@ pub(crate) fn authorize_handoff(
         accounts.currency,
         accounts.epoch,
         accounts.verification,
-        &accounts.evidence,
+        &evidence,
         &accounts.claim,
         &accounts.terms,
         accounts.payer.address(),
@@ -417,14 +425,14 @@ fn expected_admission(
     payee: Option<Address>,
 ) -> (Vec<u8>, Vec<AccountMeta>) {
     match admission {
-        Admission::Direct => (
+        Admission::Direct(evidence) => (
             crate::instruction::AdmitNativePdaTip { tip, payee }.data(),
             crate::accounts::AdmitNativePdaTipAccountConstraints {
                 payer: *accounts.payer.address(),
                 currency: *accounts.currency.address(),
                 epoch: *accounts.epoch.address(),
                 verification: *accounts.verification.address(),
-                commitment: accounts.evidence,
+                commitment: evidence,
                 claim: accounts.claim,
                 tip_terms: accounts.terms,
                 consent: *accounts.consent.address(),
@@ -433,14 +441,14 @@ fn expected_admission(
             }
             .to_account_metas(None),
         ),
-        Admission::Root => (
+        Admission::Root(evidence) => (
             crate::instruction::AdmitNativePdaRootTip { tip, payee }.data(),
             crate::accounts::AdmitNativePdaRootTipAccountConstraints {
                 payer: *accounts.payer.address(),
                 currency: *accounts.currency.address(),
                 epoch: *accounts.epoch.address(),
                 verification: *accounts.verification.address(),
-                membership: accounts.evidence,
+                membership: evidence,
                 claim: accounts.claim,
                 tip_terms: accounts.terms,
                 consent: *accounts.consent.address(),

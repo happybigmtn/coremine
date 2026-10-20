@@ -57,7 +57,7 @@ pub fn published_commitment_root(commitments: &[[u8; 32]]) -> Result<[u8; 32]> {
 
 use super::{
     admission::{admit, Authority, Evidence, Tip, Work},
-    advance::require_advance,
+    prefix::require_advance,
     native::{now, verified_work},
     tip::{tip_authorization_hash, tip_commitment},
 };

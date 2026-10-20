@@ -214,8 +214,6 @@ pub struct CheckEpochAdvanceAccountConstraints {
     pub slot_hashes: UncheckedAccount,
 }
 
-pub use super::prefix::require_advance;
-
 /// The Anchor v2 program wrapper validates this fixed self-CPI target.
 pub struct NativeMiningProgram;
 impl anchor_lang::Id for NativeMiningProgram {

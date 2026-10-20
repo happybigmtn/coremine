@@ -19,7 +19,6 @@ pub fn authorize_native_pda_root_tip(
             currency: &accounts.currency,
             epoch: &accounts.epoch,
             verification: &accounts.verification,
-            evidence: *accounts.membership.address(),
             claim: *accounts.claim.address(),
             terms: *accounts.tip_terms.address(),
             consent: &mut accounts.consent,
@@ -28,7 +27,7 @@ pub fn authorize_native_pda_root_tip(
             system_program: *accounts.system_program.address(),
             instructions: &accounts.instructions,
         },
-        Admission::Root,
+        Admission::Root(*accounts.membership.address()),
         tip,
         payee,
     )

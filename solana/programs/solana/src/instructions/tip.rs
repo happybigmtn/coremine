@@ -1,6 +1,6 @@
 use super::{
     admission::{admit, Authority, Evidence, Tip, Work},
-    advance::require_advance,
+    prefix::require_advance,
     native::{now, word},
     settlement::{settle, Route, Settlement},
 };

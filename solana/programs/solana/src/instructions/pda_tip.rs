@@ -21,7 +21,6 @@ pub fn authorize_native_pda_tip(
             currency: &accounts.currency,
             epoch: &accounts.epoch,
             verification: &accounts.verification,
-            evidence: *accounts.commitment.address(),
             claim: *accounts.claim.address(),
             terms: *accounts.tip_terms.address(),
             consent: &mut accounts.consent,
@@ -30,7 +29,7 @@ pub fn authorize_native_pda_tip(
             system_program: *accounts.system_program.address(),
             instructions: &accounts.instructions,
         },
-        Admission::Direct,
+        Admission::Direct(*accounts.commitment.address()),
         tip,
         payee,
     )

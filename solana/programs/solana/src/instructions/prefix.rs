@@ -1,5 +1,8 @@
-//! The shape of a Mine transaction around its epoch-advance prefix, and every
-//! rule that inspects another instruction of the transaction.
+//! The shape of a Mine transaction around its epoch-advance prefix: the
+//! relative positions every instruction-inspecting rule uses, the prefix checks
+//! and the readonly check step. The rules that read the other positions live
+//! with what they authorize: the Ed25519 consent at -2 and the PDA handoff at
+//! +1/+2 in `admission`, the PDA pre-work receipt's controller in `pda_prework`.
 //!
 //! A Mine action executes top level, immediately after an `advance_epoch` or
 //! `check_epoch_advance` step for the same currency, so the action and the
