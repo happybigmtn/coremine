@@ -1,5 +1,9 @@
 use super::epoch_hash::{starting_hash, StartingHash};
-use crate::{software, state::native::*, MiningError};
+use crate::{
+    state::native::*,
+    verifier::{self, layout},
+    MiningError,
+};
 use anchor_lang::{address, prelude::*, AnchorAccount, CpiContext, InstructionData};
 use anchor_spl::{
     mint,
@@ -488,21 +492,17 @@ fn validate_native_binding(
     );
     let data = &state.core.data;
     require!(
-        data[1072..1104] == currency.genesis
-            && data[1104..1136] == currency_address.as_ref()[..]
-            && data[1136..1168] == state.recipient.as_ref()[..],
+        data[layout::native::GENESIS] == currency.genesis
+            && data[layout::native::CURRENCY] == currency_address.as_ref()[..]
+            && data[layout::native::RECIPIENT] == state.recipient.as_ref()[..],
         MiningError::WrongDomain
     );
     require!(
-        data[..256].iter().rev().eq(currency.modulus.iter()),
+        data[layout::MODULUS].iter().rev().eq(currency.modulus.iter()),
         MiningError::WrongDomain
     );
     require!(
-        u64::from_le_bytes(
-            data[1056..1064]
-                .try_into()
-                .map_err(|_| MiningError::InvalidLength)?
-        ) == currency.squarings,
+        verifier::squarings(data) == currency.squarings,
         MiningError::WrongDomain
     );
     require!(
@@ -531,14 +531,14 @@ fn validate_native_binding(
         b"Coremine-solana-base-v1",
         &common,
     );
-    let base = software::base_from_hash(&data[..256], &hash)?;
+    let base = verifier::base_from_hash(&data[layout::MODULUS], &hash)?;
     require!(
-        base > U2048::ONE && base == U2048::from_le_slice(&data[256..512]),
+        base > U2048::ONE && base == U2048::from_le_slice(&data[layout::BASE]),
         MiningError::WrongDomain
     );
-    let mut g = data[256..512].to_vec();
+    let mut g = data[layout::BASE].to_vec();
     g.reverse();
-    let mut y = data[512..768].to_vec();
+    let mut y = data[layout::RESULT].to_vec();
     y.reverse();
     let hint = state.hint.to_be_bytes();
     let mut fields = common.to_vec();
@@ -552,7 +552,7 @@ fn validate_native_binding(
     candidate[0] |= 128;
     candidate[31] |= 3;
     candidate.reverse();
-    require!(data[1024..1056] == candidate, MiningError::InvalidPrime);
+    require!(data[layout::PRIME] == candidate, MiningError::InvalidPrime);
     Ok(())
 }
 
@@ -639,8 +639,8 @@ pub fn advance_native_proof(
         MiningError::WrongDomain
     );
     require!(state.core.verified == 0, MiningError::AlreadyVerified);
-    if state.core.phase == 0 {
-        software::start_bound(&mut state.core)?;
+    if state.core.phase == verifier::phase::BIND {
+        verifier::begin(&mut state.core)?;
         validate_native_binding(
             state,
             &context.accounts.currency,
@@ -649,7 +649,7 @@ pub fn advance_native_proof(
             &epoch_address,
         )?;
     } else {
-        software::advance_arithmetic(&mut state.core)?;
+        verifier::advance(&mut state.core)?;
     }
     state.sequence = state
         .sequence
@@ -671,10 +671,10 @@ pub(crate) fn verified_work(
             && state.seed == epoch.seed
             && state.number == epoch.number
             && state.core.verified == 1
-            && state.core.phase == 6,
+            && state.core.phase == verifier::phase::VERIFIED,
         MiningError::InvalidProof
     );
-    let mut result = state.core.data[512..768].to_vec();
+    let mut result = state.core.data[layout::RESULT].to_vec();
     result.reverse();
     Ok(tagged(
         currency,
