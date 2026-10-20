@@ -16,20 +16,8 @@ import { deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "../client/tip-v
 import { deriveNativePdaWorkConsentV1 } from "../client/pda-prework-v1.js";
 import { prepareNativeAggregateV1 } from "../client/aggregate-v1.js";
 import { deriveNativeRootPathV1, deriveNativeRootV1, nativeRootPathBindingV1 } from "../client/root-v1.js";
-import { admissionFixture, addressBytes } from "./admission-fixture.js";
+import { admissionFixture, addressBytes, blank } from "./admission-fixture.js";
 
-const SYSTEM = address("11111111111111111111111111111111");
-const camel = (name: string) => name.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
-type IdlType = string | { array: [IdlType, number] } | { defined: { name: string } } | { option: IdlType };
-/** An IDL account value with every field zero (addresses: the system program). */
-function blank(name: string): Record<string, unknown> {
-  const type = idl.types.find((entry) => entry.name === name)!.type as { fields: Array<{ name: string; type: IdlType }> };
-  const value = (item: IdlType): unknown => typeof item === "string" ? item === "pubkey" ? SYSTEM
-    : ["u64", "i64", "u128"].includes(item) ? 0n : 0
-    : "array" in item ? Array.from({ length: item.array[1] }, () => value(item.array[0]))
-      : "defined" in item ? blank(item.defined.name) : null;
-  return Object.fromEntries(type.fields.map((field) => [camel(field.name), value(field.type)]));
-}
 /** The account each close instruction closes, by its IDL account name. */
 const CLOSED: Record<string, string> = { close_native_proof: "verification", close_native_claim: "claim",
   close_native_commitment: "commitment", close_native_tip: "tip_terms", close_native_root: "root",

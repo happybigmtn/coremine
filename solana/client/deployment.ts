@@ -13,13 +13,14 @@ import type { Solana } from "../idl/coremine.js";
 import { PROGRAM, TOKEN_GATE, nativeDeploymentCurrencyHashV1 } from "./native-client.js";
 import { deriveNativeMintV2 } from "./mint-v2.js";
 import { deriveNativeAirdropV3 } from "./airdrop-v3.js";
+import { PROOF_INCLUSIONS as PROOF_INCLUSIONS_FROM_IDL } from "./native-constants.js";
 
 const U64_MAX = (1n << 64n) - 1n;
 const TIME_MAX = (1n << 63n) - 1n;
 const SYSTEM = address("11111111111111111111111111111111");
 const TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const TOKEN_EXTENSIONS = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
-const PROOF_INCLUSIONS = 96n;
+const PROOF_INCLUSIONS = BigInt(PROOF_INCLUSIONS_FROM_IDL);
 const FINALIZED_DEPENDENCIES = PROOF_INCLUSIONS - 1n;
 
 function isRecord(value: unknown): value is Record<string, unknown> {

@@ -228,7 +228,10 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
   ): Promise<SubmissionResult> {
     return this.submitInstructions(action, prefix ? [prefix, instruction] : [instruction]);
   }
-  async submitInstructions(action: string, instructions: ReadonlyArray<Instruction>): Promise<SubmissionResult> {
+  /** `computeUnitLimit`: the transaction's compute budget (a proof step's envelope); the
+   * simulated units must fit it. Otherwise the limit is the simulated units and 10%. */
+  async submitInstructions(action: string, instructions: ReadonlyArray<Instruction>,
+    options: { computeUnitLimit?: number } = {}): Promise<SubmissionResult> {
     if (this.state.pending) return this.reconcile();
     if (instructions.length === 0) throw new Error("A transaction needs at least one instruction");
     const blockhash = (
@@ -298,7 +301,12 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
         nativeRefusalV1([...probeMessage.instructions], simulation.value.err),
       );
     const measured = Number(simulation.value.unitsConsumed);
-    const limit = Math.ceil(measured * 1.1);
+    const envelope = options.computeUnitLimit;
+    if (envelope !== undefined && (!Number.isSafeInteger(envelope) || envelope < 1 || envelope > 1_400_000))
+      throw new Error("Compute envelope must be a positive transaction compute budget");
+    if (envelope !== undefined && measured > envelope)
+      throw new Error(`Measured ${measured} units exceed the compute envelope of ${envelope}; do not weaken proof work`);
+    const limit = envelope ?? Math.ceil(measured * 1.1);
     if (!Number.isSafeInteger(limit) || limit > 1_400_000)
       throw new Error(
         "Measured instruction lacks 10% compute headroom; do not weaken proof work",

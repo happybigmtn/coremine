@@ -126,6 +126,7 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
     height: 99,
     slot: 200,
     simulationError: null as unknown,
+    unitsConsumed: 1000,
     probes: new Array<{ wire: string; sigVerify: boolean }>(),
     sent: new Array<string>(),
     feeQuote: 5001 as number | null,
@@ -164,7 +165,7 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
           context: { slot: 1 },
           value: {
             err: control.simulationError,
-            unitsConsumed: 1000,
+            unitsConsumed: control.unitsConsumed,
             logs: ["simulation context"],
           },
         };
@@ -461,6 +462,34 @@ test("a simulated refusal names its instruction and error, and the reaction, whe
   }
 });
 
+
+test("a proof step runs at the IDL's compute envelope; a measured step above it is refused unsigned", async () => {
+  const fixture = await recoveryFixture();
+  /** The SetComputeUnitLimit of a sent wire. */
+  const limitOf = (wire: string) => {
+    const message = getCompiledTransactionMessageDecoder().decode(getTransactionDecoder().decode(Buffer.from(wire, "base64")).messageBytes);
+    if (message.version !== 0) throw new Error("version 0 messages only");
+    const data = message.instructions[0]!.data!;
+    assert.equal(data[0], 2);
+    return new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(1, true);
+  };
+  try {
+    await fixture.transactions.submitInstructions("commit", [upload]);
+    assert.equal(limitOf(fixture.control.sent.at(-1)!), 1100, "other transactions: the measured units and 10%");
+    fixture.state.pending = undefined;
+    fixture.control.unitsConsumed = 1_257_000;
+    await fixture.transactions.submitInstructions("advance:0", [upload], { computeUnitLimit: 1_300_000 });
+    assert.equal(limitOf(fixture.control.sent.at(-1)!), 1_300_000, "a proof step: the step envelope");
+    fixture.state.pending = undefined;
+    fixture.control.unitsConsumed = 1_300_001;
+    const signs = fixture.signCalls();
+    await assert.rejects(fixture.transactions.submitInstructions("advance:1", [upload], { computeUnitLimit: 1_300_000 }),
+      /compute envelope/);
+    assert.equal(fixture.signCalls(), signs);
+  } finally {
+    await fixture.dispose();
+  }
+});
 
 test("an ordered multi-instruction claim bundle is simulated unsigned and journaled as one signed wire", async () => {
   const fixture = await recoveryFixture();

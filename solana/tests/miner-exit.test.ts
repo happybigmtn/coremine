@@ -73,7 +73,8 @@ test("a successful miner's records are returned by step", async () => {
   assert.ok(records.has("done"));
 });
 
-test("an aborted miner run ends its whole process group and releases the journey lease", async () => {
+// The timeout only guards against a hang; the test waits on events, not on it.
+test("an aborted miner run ends its whole process group and releases the journey lease", { timeout: 120_000 }, async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-miner-abort-"));
   const executable = join(directory, "fake-miner");
   // A wrapper whose own child inherits the lease: stopping only the wrapper would orphan it.
@@ -84,13 +85,17 @@ test("an aborted miner run ends its whole process group and releases the journey
   const controller = new AbortController();
   try {
     const running = new NativeMiner(executable, join(directory, "values"), lease, controller.signal).run(statement);
+    // The wrapper writes its pids once its shell has started, which under load can take long:
+    // wait for that event (or for the run to end without it), not for a guessed deadline.
+    let ended = false;
+    running.then(() => { ended = true; }, () => { ended = true; });
     const pid = async (name: string) => {
-      for (let attempt = 0; attempt < 200; attempt++) {
+      for (;;) {
         const text = await readFile(join(directory, name), "utf8").catch(() => "");
         if (text.trim()) return Number(text.trim());
+        if (ended) throw new Error(`the miner ended before writing ${name}`);
         await new Promise((resolve) => setTimeout(resolve, 10));
       }
-      throw new Error(`${name} was not written`);
     };
     const pids = [await pid("wrapper.pid"), await pid("child.pid")];
     controller.abort();

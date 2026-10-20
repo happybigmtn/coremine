@@ -119,7 +119,7 @@ document `{"status":"refused","reason":...}`, each failed preflight check:
 | `rpc_unavailable`, `rpc_genesis_disagrees`, `genesis_mismatch` | both endpoints answer for the manifest's chain |
 | `deployment_not_admitted` | finalized program, Gate, mint and currency state match the manifest's pins on both endpoints |
 | `fee_cap_exceeded` | the chain's fee for a one-signer transaction at the full compute limit and the priority cap is within `maximumFeeLamports` |
-| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes), the rent cap and the reserve |
+| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes; `client/native-constants.ts` derives the count from the IDL's proof constants), the rent cap and the reserve |
 
 The per-transaction fee, rent and reserve checks of the mining budget still apply
 to every later submission, and the fee cap and funds checks above are repeated
@@ -338,6 +338,17 @@ one that missed its commit window) climbs the same ladder, holding no claim or t
 ends `expired`, so expired paid-tip, PDA and aggregate journeys no longer leave their rent
 locked. The atomic direct cleanup (`atomic-direct-v1`) takes the ladder's eligibility and
 order for its one transaction.
+
+Anyone may close an epoch's account once every claim is collected and its proof deadline has
+passed. A journey whose epoch was closed is finished, not refused: the closed-epoch predicate
+(`epochClosedV1`, the program's `lifecycle::epoch_closed`) holds when the epoch number is
+positive and at most the currency's latest epoch and its canonical PDA holds no Mine-owned
+`NativeEpoch` (absent, or a System-owned account left by lamports sent to the address). The
+selection then opens the journey from its recorded epoch number and seed; the journey
+reconciles a pending transaction without resending it, climbs the cleanup ladder (the proof
+deadline coming from the accounts it holds) and ends `closed` once collected or `expired`. An
+absent latest epoch (an inconsistent or lagging read), or an uncollected claim under a closed epoch, refuses as an inconsistent
+chain.
 
 The journal is fsynced before a prepared signed transaction is sent. A lost response
 keeps its exact signature and bytes. Restart queries that signature and may resend

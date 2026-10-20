@@ -130,12 +130,36 @@ export function copyNativeDeploymentAdmissionV1(value: NativeDeploymentAdmission
       token: pin(value.programs.token), associated: pin(value.programs.associated) }) });
 }
 
+/** The closed-epoch predicate (the program's lifecycle::epoch_closed): epoch `number` of a
+ * currency is closed when 0 < number <= latest epoch and its canonical PDA holds no Mine-owned
+ * NativeEpoch (`epoch` undefined: no account, or one not owned by the Mine or not a NativeEpoch,
+ * as lamports sent to the emptied address leave). Every number up to the latest epoch was
+ * created, and close_native_epoch is the only thing that removes one. */
+export function epochClosedV1(latestEpoch: bigint, number: bigint, epoch: NativeEpochV1 | undefined): boolean {
+  return epoch === undefined && number > 0n && number <= latestEpoch;
+}
+/** A closed epoch must be older than the latest: close_native_epoch never closes the latest
+ * epoch, so an absent latest epoch is an inconsistent chain, not a closed epoch. */
+function requireConsistentClosure(latestEpoch: bigint, number: bigint): void {
+  if (number === latestEpoch)
+    throw new Error("The latest native epoch account is absent: an inconsistent or lagging read, not a closed epoch");
+}
+/** The Mine's NativeEpoch in `account`, or undefined when there is no Mine-owned account (no
+ * account, or another owner's, as lamports sent to an emptied address leave). A Mine-owned
+ * account that is not a NativeEpoch refuses: the Mine never puts one at an epoch's address. */
+function nativeEpochAt(account: ReadAccount | null | undefined): NativeEpochV1 | undefined {
+  if (!account || account.owner !== PROGRAM) return undefined;
+  return decodeMiningAccountV1<NativeEpochV1>("nativeEpoch", account);
+}
+
 /** One read of the chain at a fence: the currency, optionally an epoch, the Clock and any
  * other accounts, all from one bank (one getMultipleAccounts request). */
 export interface NativeSnapshotV1 {
   slot: bigint;
   currency: NativeCurrencyV1;
   epoch?: NativeEpochV1;
+  /** The requested epoch is closed (epochClosedV1); `epoch` is then absent. */
+  epochClosed?: true;
   /** Absent only when the request asked for no Clock. */
   clock?: SysvarClock;
   /** The other requested accounts as read (null when absent). */
@@ -144,6 +168,9 @@ export interface NativeSnapshotV1 {
 export interface NativeSnapshotRequestV1 {
   commitment?: "confirmed" | "finalized";
   epoch?: Address;
+  /** The requested epoch's number: when given, a closed epoch is reported (`epochClosed`)
+   * instead of refused. */
+  epochNumber?: bigint;
   /** The epoch must carry this immutable-field hash (the opened journey's anchor). */
   epochAnchor?: string;
   /** Further accounts to read in the same request. */
@@ -188,10 +215,14 @@ export async function readNativeSnapshotV1(rpc: NativeRpc, currencyAddress: Addr
   if (pins && nativeDeploymentCurrencyHashV1(currency) !== pins.immutableCurrencySha256)
     throw new Error("Deployment admission subsequent currency configuration differs");
   let epoch: NativeEpochV1 | undefined;
+  let epochClosed = false;
   if (request.epoch) {
-    epoch = decodeMiningAccountV1<NativeEpochV1>("nativeEpoch", value(request.epoch));
-    if (!epoch) throw new Error("Native epoch account is absent");
-    if (request.epochAnchor !== undefined && immutableEpochHashV1(epoch) !== request.epochAnchor)
+    epoch = nativeEpochAt(value(request.epoch));
+    if (!epoch && request.epochNumber !== undefined && epochClosedV1(currency.latestEpoch, request.epochNumber, epoch)) {
+      requireConsistentClosure(currency.latestEpoch, request.epochNumber);
+      epochClosed = true;
+    } else if (!epoch) throw new Error("Native epoch account is absent");
+    else if (request.epochAnchor !== undefined && immutableEpochHashV1(epoch) !== request.epochAnchor)
       throw new Error("Deployment admission subsequent epoch configuration differs");
   }
   let clock: SysvarClock | undefined;
@@ -202,12 +233,14 @@ export async function readNativeSnapshotV1(rpc: NativeRpc, currencyAddress: Addr
     clock = getSysvarClockDecoder().decode(getBase64Encoder().encode(clockAccount.data[0]));
     if (clock.slot < fence || clock.unixTimestamp < 0n) throw new Error("Native Clock is outside supported time/fence domain");
   }
-  return { slot: read.slot, currency, ...(epoch ? { epoch } : {}), ...(clock ? { clock } : {}),
+  return { slot: read.slot, currency, ...(epoch ? { epoch } : {}), ...(epochClosed ? { epochClosed: true as const } : {}),
+    ...(clock ? { clock } : {}),
     accounts: new Map(extra.map((key) => [key, value(key)])) };
 }
 
-/** The result of one admission: the agreed finalized slot and its currency (and epoch). */
-export interface NativeAdmissionV1 { slot: bigint; currency: NativeCurrencyV1; epoch?: NativeEpochV1 }
+/** The result of one admission: the agreed finalized slot and its currency (and epoch, or
+ * `epochClosed` when the requested epoch is closed). */
+export interface NativeAdmissionV1 { slot: bigint; currency: NativeCurrencyV1; epoch?: NativeEpochV1; epochClosed?: true }
 export interface NativeAdmittedDeploymentOptionsV1 {
   /** The primary endpoint. It may be one of the boundary endpoints; each transport is read once. */
   rpc: NativeRpc;
@@ -323,7 +356,7 @@ export class NativeAdmittedDeploymentV1 {
 
   /** Reads every distinct endpoint's finalized deployment accounts (and `epoch`) at one slot
    * at or above `fence` and requires them to agree and to match the pins. */
-  async admit(fence: bigint = 0n, options: { epoch?: Address; requireSeed?: boolean } = {}): Promise<NativeAdmissionV1> {
+  async admit(fence: bigint = 0n, options: { epoch?: Address; epochNumber?: bigint; requireSeed?: boolean } = {}): Promise<NativeAdmissionV1> {
     if (typeof fence !== "bigint" || fence < 0n || fence > (1n << 64n) - 1n)
       throw new Error("Deployment admission read fence must be native u64");
     fence = this.#raise(fence);
@@ -348,12 +381,15 @@ export class NativeAdmittedDeploymentV1 {
       const slice = verified ? { dataSlice: { offset: 0, length: CODE_SLICE_BYTES } } : {};
       const read = await rpc.getMultipleAccounts(accounts,
         { commitment: "finalized", encoding: "base64", minContextSlot: fence, ...slice }).send();
+      // Only a requested epoch may be missing (closed, when epochNumber says it may be).
       if (typeof read.context.slot !== "bigint" || read.context.slot < fence || read.context.slot > (1n << 64n) - 1n
-        || read.value.length !== accounts.length || read.value.some(item => item === null))
+        || read.value.length !== accounts.length || read.value.some((item, index) => item === null
+          && !(options.epochNumber !== undefined && accounts[index] === options.epoch)))
         throw new Error("Deployment admission finalized account or context is missing/stale");
       if (!verified) return read;
       const value = read.value.map((item, index) => {
-        const shown = Buffer.from(item!.data[0], "base64");
+        if (item === null) return item; // a closed requested epoch
+        const shown = Buffer.from(item.data[0], "base64");
         if (BigInt(shown.length) === item!.space) return item;
         const full = verified.accounts.get(accounts[index]!);
         if (!full || !codeAccounts.has(accounts[index]!) || full.owner !== item!.owner
@@ -436,6 +472,13 @@ export class NativeAdmittedDeploymentV1 {
       || mint.supply > schedule.minedTotal + schedule.airdropCeiling)
       throw new Error("Deployment admission mint authority/units/supply differs");
     let selectedEpoch: NativeEpochV1 | undefined;
+    if (options.epoch && options.epochNumber !== undefined
+      && epochClosedV1(currency.latestEpoch, options.epochNumber, nativeEpochAt(bank.get(options.epoch)))) {
+      requireConsistentClosure(currency.latestEpoch, options.epochNumber);
+      this.#admittedAt = Date.now();
+      this.#fence = this.#raise(first.context.slot);
+      return { slot: first.context.slot, currency, epochClosed: true };
+    }
     if (options.epoch) {
       const encoded = bytes(options.epoch, PROGRAM, false);
       if (encoded.length !== mining.account.nativeEpoch.size) throw new Error("Deployment admission epoch layout differs");
