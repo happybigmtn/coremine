@@ -8,9 +8,9 @@ pub mod state;
 pub use instructions::*;
 pub use state::*;
 
-declare_id!("3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs");
+declare_id!("B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU");
 
-pub const MINING_PROGRAM_ID: Address = address!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
+pub const MINING_PROGRAM_ID: Address = address!("268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm");
 
 // Versioned initialization domain; mint authority remains the supply PDA.
 pub const MINT_SEED_V2: &[u8] = b"native-mint-v2";
