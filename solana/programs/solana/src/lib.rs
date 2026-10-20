@@ -17,7 +17,7 @@ pub use state::native::*;
 
 declare_id!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES");
 
-/// Bytes of one uploaded native proof payload (`write_native_proof` chunks).
+/// Total bytes of one native proof payload, uploaded in `write_native_proof` chunks.
 #[constant]
 pub const NATIVE_PROOF_BYTES: u64 = verifier::layout::PAYLOAD_BYTES as u64;
 /// `advance_native_proof` steps that verify one uploaded proof.
@@ -212,7 +212,7 @@ pub mod solana {
     pub fn write_verification(ctx: &mut Context<WriteVerification>, chunk: Vec<u8>) -> Result<()> {
         let state = &mut ctx.accounts.verification;
         require!(
-            state.verified == 0 && state.phase == 0,
+            state.verified == 0 && state.phase == verifier::phase::BIND,
             MiningError::AlreadyVerified
         );
         let start = usize::try_from(state.length).map_err(|_| MiningError::InvalidLength)?;
@@ -289,7 +289,7 @@ pub mod solana {
                 state.length == state.data.len() as u64,
                 MiningError::InvalidLength
             );
-            modexp_probe::verify_equation(state.data[..1072].try_into().unwrap())?;
+            modexp_probe::verify_equation(state.data[..verifier::layout::CONTEXT.start].try_into().unwrap())?;
             // Arithmetic-only conditional feature probe cannot set the full
             // predicate acceptance flag used by the software verifier.
             state.software_result[..8].copy_from_slice(&1u64.to_le_bytes());

@@ -21,10 +21,9 @@ pub fn step(state: &mut Verification) -> Result<()> {
     if state.phase == verifier::phase::BIND {
         let actual = transcript(&state.data);
         require!(actual == state.transcript, MiningError::InvalidOperand);
-        verifier::check_operands(state)?;
-        validate_domain(&state.data)?;
+        verifier::begin(state)?;
         // Domain reconstruction and its RSA square have their own bounded stage.
-        verifier::start(state);
+        validate_domain(&state.data)?;
         return Ok(());
     }
     verifier::advance(state)

@@ -601,7 +601,7 @@ pub fn write_native_proof(
     let state = &mut context.accounts.verification;
     require!(now()? < state.expires, MiningError::WrongWindow);
     require!(
-        state.core.phase == 0 && state.core.verified == 0,
+        state.core.phase == verifier::phase::BIND && state.core.verified == 0,
         MiningError::AlreadyVerified
     );
     require!(

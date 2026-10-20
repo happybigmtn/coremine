@@ -4535,7 +4535,7 @@ export type Solana = {
     {
       "name": "nativeProofStepComputeUnits",
       "type": "u64",
-      "value": "1250000"
+      "value": "1300000"
     }
   ]
 };

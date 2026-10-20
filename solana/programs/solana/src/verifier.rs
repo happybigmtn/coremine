@@ -6,10 +6,11 @@
 //!
 //! Two adapters drive it. The native proof path (`advance_native_proof`) binds
 //! the payload to its currency, epoch and recipient; the retained feasibility
-//! harness (`verify_software_chunk`) binds it to a published EVM context. Each
-//! authenticates its own context, then calls [`begin`] once and [`advance`] for
-//! every further step. [`STEPS`] counts them all, and every step's transaction
-//! stays within [`STEP_COMPUTE_UNITS`].
+//! harness (`verify_software_chunk`) binds it to a published EVM context. On the
+//! first step each calls [`begin`], which checks the operands and starts
+//! primality, and authenticates its own context in the same transaction; every
+//! later step calls [`advance`]. [`STEPS`] counts them all, and every step's
+//! transaction stays within [`STEP_COMPUTE_UNITS`].
 use crate::{MiningError, Verification};
 use anchor_lang::prelude::*;
 use crypto_bigint::{
@@ -106,11 +107,12 @@ pub const STEPS: u64 = 1
     + 2 * EXPONENT_BITS.div_ceil(BITS_PER_STEP)
     + 1;
 
-/// The compute-unit envelope of one verifier step's whole transaction (compute
-/// budget, epoch-advance prefix and the step). The heaviest step is an RSA step
-/// whose eight exponent bits are all set. The envelope leaves 150,000 CU below
-/// the runtime's 1,400,000 CU transaction limit.
-pub const STEP_COMPUTE_UNITS: u64 = 1_250_000;
+/// The compute-unit envelope of one verifier step's whole transaction: compute
+/// budget, epoch-advance prefix and the step. The heaviest is an RSA step whose
+/// eight exponent bits are all set and whose prefix starts the next epoch, about
+/// 1,257,000 CU on LiteSVM's mainnet feature set. The envelope leaves 100,000 CU
+/// below the runtime's 1,400,000 CU transaction limit.
+pub const STEP_COMPUTE_UNITS: u64 = 1_300_000;
 
 pub fn primality_slice(candidate: &[u8], first_round: u64, end_round: u64) -> Result<()> {
     require!(
@@ -153,7 +155,7 @@ pub fn primality_slice(candidate: &[u8], first_round: u64, end_round: u64) -> Re
 /// Checks the complete, unverified payload's arithmetic operands: an odd
 /// full-size modulus, `1 < g, y` and every operand at most `N/2`, 64 rounds
 /// and a positive squaring count.
-pub(crate) fn check_operands(state: &Verification) -> Result<()> {
+fn check_operands(state: &Verification) -> Result<()> {
     let n = U2048::from_le_slice(&state.data[layout::MODULUS]);
     require!(
         state.data[255] & 128 != 0 && state.data[0] & 1 == 1,
@@ -182,16 +184,16 @@ pub(crate) fn check_operands(state: &Verification) -> Result<()> {
     Ok(())
 }
 
-/// Leaves the binding phase for primality once the adapter has authenticated
-/// its context and the operands are checked.
-pub(crate) fn start(state: &mut Verification) {
+/// Leaves the binding phase for primality.
+fn start(state: &mut Verification) {
     state.phase = phase::PRIMALITY;
     state.accumulator = [0; 256];
     state.accumulator[0] = 1;
 }
 
-/// The native adapter's first step: an unverified, completely uploaded payload
-/// with valid operands starts primality. The adapter binds its context after.
+/// The first step: an unverified, completely uploaded payload with valid
+/// operands starts primality. The adapter authenticates its context in the same
+/// transaction, so a context that fails rolls this back.
 pub(crate) fn begin(state: &mut Verification) -> Result<()> {
     require!(
         state.phase == phase::BIND && state.verified == 0,
