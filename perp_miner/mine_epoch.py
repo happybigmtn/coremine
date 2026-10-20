@@ -385,34 +385,13 @@ class Run:
 
     def ask_for_proof(self, number, seed, commit_deadline, boundary):
         """Ask the computing program for the result and the proof. Its release rule decides, on what the
-        comparison of endpoints found and on this machine's clock, which it reads itself. Returns the steps it
-        printed, none of which this program prints: after a release they hold the result."""
-        reports = []
-        settled = self.settings.settled
-        if settled.rule == 'chain_tag':
-            if (not boundary.passed or boundary.settled_rule != settled.rule or boundary.settled_tag != settled.tag
-                    or len(boundary.certified_bounds) != boundary.endpoints
-                    or any(bound is None or bound.number < boundary.block_number
-                           for bound in boundary.certified_bounds)):
-                raise Refused('unavailable', 'the proof boundary has no complete canonical tag certification')
-            rule = ['--settled-tag', settled.tag]
-            for bound in boundary.certified_bounds:
-                reports += ['--tag-boundary-report',
-                            f'{boundary.block_number}:{boundary.block_hash}:{boundary.block_timestamp}:{bound.number}']
-        elif boundary.block_number is not None:
-            # The comparison showed every endpoint the same block, settled: each endpoint's latest block is at
-            # least `blocks - 1` above it.
-            report = (f'{boundary.block_number}:{boundary.block_hash}:{boundary.block_timestamp}:'
-                      f'{boundary.block_number + settled.blocks - 1}')
-            reports = [option for _ in range(boundary.endpoints) for option in ('--boundary-report', report)]
-            rule = ['--settled-blocks', str(settled.blocks)]
-        else:
-            rule = ['--settled-blocks', str(settled.blocks)]
-        trusted = ['--trusted-endpoint', 'yes'] if self.settings.endpoints[0].trusted else []
+        comparison of endpoints found (`release_rule_arguments`) and on this machine's clock, which it reads
+        itself. Returns the steps it printed, none of which this program prints: after a release they hold the
+        result."""
         self.runtime_guard()
         done = subprocess.run([str(self.args.computer), 'prove', *self.statement(number, seed),
                                '--commit-deadline', str(commit_deadline),
-                               *rule, *reports, *trusted],
+                               *release_rule_arguments(self.settings, boundary)],
                               capture_output=True, text=True, umask=PRIVATE_UMASK)
         steps = {step['step']: step for step in map(json.loads, done.stdout.splitlines())}
         if 'failed' in steps:
@@ -642,8 +621,8 @@ class Run:
                     held = steps['release']
                     certification = {} if self.settings.settled.rule == 'block_count' else dict(
                         settled_rule=dict(rule=boundary.settled_rule, tag=boundary.settled_tag),
-                        certified_bounds=[dict(number=bound.number, hash=bound.hash)
-                                          for bound in boundary.certified_bounds])
+                        certified_bounds=[dict(number=report.certified.number, hash=report.certified.hash)
+                                          for report in boundary.reports])
                     say('released', epoch=number, commit_deadline=commit_deadline, clock=held['clock'],
                         boundary_block=held['boundary_block'], boundary_hash=held['boundary_hash'],
                         boundary_timestamp=held['boundary_timestamp'], endpoints=held['endpoints'],
@@ -657,6 +636,23 @@ class Run:
                 raise Refused('outside_proof_window', 'the proof window closed before the release rule allowed a '
                               'proof; none was sent', epoch=number, proof_deadline=proof_deadline)
             self.pause()
+
+
+def release_rule_arguments(settings, boundary):
+    """The computing program's arguments for its release rule: the settings file's settlement rule and, for each
+    endpoint, the boundary report the comparison of endpoints returned (`DeadlineAnswer.reports`), written as it
+    is: `<number>:<hash>:<timestamp>:<the height that certifies it>`, the endpoint's latest block under a count
+    of blocks and its tag's block under a chain tag. Nothing is derived here, so the program's own check of
+    settlement is a check of what the endpoints showed."""
+    settled = settings.settled
+    if settled.rule == 'chain_tag':
+        rule, option = ['--settled-tag', settled.tag], '--tag-boundary-report'
+    else:
+        rule, option = ['--settled-blocks', str(settled.blocks)], '--boundary-report'
+    reports = [part for report in boundary.reports for part in (
+        option, f'{report.number}:{report.hash}:{report.timestamp}:{report.certified.number}')]
+    trusted = ['--trusted-endpoint', 'yes'] if settings.endpoints[0].trusted else []
+    return rule + reports + trusted
 
 
 def options(description):

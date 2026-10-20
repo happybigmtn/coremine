@@ -1,5 +1,6 @@
 """Mine, interrupt/resume, commit, prove and collect on a new isolated Anvil."""
 import argparse
+import dataclasses
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,9 @@ import subprocess
 import tempfile
 from eth_abi import encode
 from coremine.configuration import ROOT, generate, load, constructor_arguments
+from perp_miner.mine_epoch import release_rule_arguments
+from perp_services.chain_settings import CHAINS, Endpoint, load_chain_settings
+from perp_services.endpoint_comparison import EndpointComparison
 from scripts.perp_miner_local_chain import LocalChain, PROOF_TYPE, ZERO_ADDRESS, address_of, build_miner, selector
 
 
@@ -135,6 +139,13 @@ def build(config_path, output):
     return artifact['bytecode']['object']
 
 
+def demo_settings(chain_id, url):
+    """The local chain's settings file with the demonstration's own chain number and Anvil: its settlement rule
+    is the one the proof boundary is decided by."""
+    return dataclasses.replace(load_chain_settings(CHAINS / 'local.json'), chain_id=chain_id,
+                               endpoints=(Endpoint(url, 'this demonstration\'s own Anvil', True),))
+
+
 def run(config_path, *, cost_journal=None):
     if cost_journal is None:
         return _run(config_path)
@@ -215,12 +226,11 @@ def _run(config_path, journal=None):
                     'gas': hex(1_000_000)})
                 chain.rpc('evm_setNextBlockTimestamp', [epoch['commit_deadline'] + 1])
                 for _ in range(3): chain.rpc('evm_mine', [])
-                settled_height = chain.height() - 2
-                settled = chain.block(settled_height)
-                report = f'{settled_height}:{settled["hash"]}:{int(settled["timestamp"],16)}:{chain.height()}'
+                settings = demo_settings(config['chain_id'], chain.url)
+                boundary = EndpointComparison(settings).deadline_passed(epoch['commit_deadline'])
+                assert boundary.passed, 'A settled block at or after the commitment deadline must exist'
                 proved = subprocess.run([str(computer), 'prove', *statement,
-                    '--commit-deadline', str(epoch['commit_deadline']), '--settled-blocks', '2',
-                    '--boundary-report', report, '--boundary-report', report],
+                    '--commit-deadline', str(epoch['commit_deadline']), *release_rule_arguments(settings, boundary)],
                     check=True, capture_output=True, text=True)
                 proof_steps = [json.loads(line) for line in proved.stdout.splitlines()]
                 released = next(step for step in proof_steps if step['step'] == 'release')

@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- EVM and Python miner architecture deepening (2026-10-20 review, candidates
+  13, 10 and 11). `perp_services/sending_chains.py` is the one locality rule:
+  `allowed(address, role, admission)` for endpoints, aggregators and listening
+  addresses, with "on this machine" meaning `localhost` or a loopback literal,
+  and `admit(..., opt_in=)` owning `--non-local-chain-id`, which now admits only
+  a chain number with no local or checked configuration.
+  `perp_services/transaction_sender.py` is the one sender (gas limit: the
+  estimate plus a quarter, at least 200,000, never above the largest block;
+  price bid; nonce; refusal codes; "sent, outcome unknown"; `max_cost`), used
+  by every miner driver and the aggregator, and asked by the preflights.
+  `EndpointComparison.deadline_passed` returns a `BoundaryReport` per endpoint
+  (its own latest block, or its tag's block) that the drivers pass to
+  `perp-miner` unchanged (`mine_epoch.release_rule_arguments`).
+  **Removed:** `chain_view.settled_height` (and `test_perp_chain_tag_settled`),
+  which no Coremine path called; PRRP's `relayer.py` and `mining_client.py`
+  import it, and use `EndpointComparison.settled_through()` instead when they
+  move onto Coremine's `perp_services`. `sending_chains.endpoint_allowed` is
+  `allowed(url, RPC, CONFIGURED)`.
 - Rewrite the README as what Coremine is, deploying a coin and starting the
   worker on EVM and Solana (scratch ticket 08). The modulus trust warning comes
   before any command; the status narrative it carried moved unchanged to
