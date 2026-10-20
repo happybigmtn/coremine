@@ -88,6 +88,8 @@ const concat = (...values: Array<Uint8Array>) =>
   new Uint8Array(Buffer.concat(values));
 const utf8 = (a: string) => new TextEncoder().encode(a);
 type Currency = IdlAccounts<Solana>["nativeCurrency"];
+/** The epoch a cleanup needs: its account, or for a closed epoch only its number. */
+type CleanupEpoch = Epoch | { number: bigint };
 /** A cleanup-ladder account the journey still holds, as decoded. */
 type HeldAccount = { address: Address; data: Record<string, unknown> };
 type Epoch = IdlAccounts<Solana>["nativeEpoch"];
@@ -632,8 +634,21 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
     const canonicalEpoch = (await getProgramDerivedAddress({ programAddress: PROGRAM,
       seeds: [utf8("native-epoch"), addrBytes(copied.currency), new Uint8Array(getU64Encoder().encode(BigInt(selected.number)))] }))[0];
     if (selected.epoch !== canonicalEpoch) throw new Error("Selected epoch is not its canonical currency/number PDA");
-    // One fenced snapshot gives an admitted deployment's selected epoch, currency and Clock.
-    const selectedView = deployment ? await deployment.snapshot(fence, { epoch: selected.epoch }) : undefined;
+    // One fenced snapshot gives the selected epoch, currency and Clock. A journey already
+    // selected may find its epoch closed (epochClosedV1): it is opened to finish, not refused.
+    const number = BigInt(selected.number);
+    const finishing = state.selected ? { epochNumber: number } : {};
+    const selectedView = deployment ? await deployment.snapshot(fence, { epoch: selected.epoch, ...finishing })
+      : state.selected ? await readNativeSnapshotV1(copied.rpc, copied.currency, fence,
+        { epoch: selected.epoch, ...finishing, clock: false }).then((view) => view.epochClosed ? view : undefined) : undefined;
+    if (selectedView?.epochClosed && state.selected) {
+      await retainFence(selectedView.slot);
+      if (serialize(configuration(selectedView.currency)) !== immutable)
+        throw new Error("Finalized currency configuration differs");
+      const client = await NativeMiningClient.open({ ...copied, directory: join(copied.directory, "mining"),
+        epoch: selected.epoch }, fence, { number, seed: raw(state.selected.seed) });
+      return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number, value: await use(client) };
+    }
     if (selectedView && !selectedView.epoch) throw new Error("Admitted selected epoch is missing");
     const epoch = selectedView ? { context: { slot: selectedView.slot }, account: { data: selectedView.epoch! } }
       : await program.account.nativeEpoch.fetchAndContext(selected.epoch, { commitment: "finalized", minContextSlot: fence });
@@ -682,6 +697,9 @@ export class NativeMiningClient {
   private admittedEpochHash?: string;
   #view?: NativeSnapshotV1;
   #admittedInTick = false;
+  /** The journey's epoch number, and whether its epoch account was closed (epochClosedV1). */
+  #epochNumber = 0n;
+  #epochClosed = false;
   readonly #miningBudget?: Readonly<NativeMiningBudgetV1>;
   private constructor(readonly options: NativeClientOptions, private readonly initialReadFence: bigint = 0n) {
     this.program = new Program<Solana>(idl, { rpc: options.rpc });
@@ -716,7 +734,10 @@ export class NativeMiningClient {
       },
     }) : new CheckpointStore(options.directory);
   }
-  static async open(options: NativeClientOptions, minimumContextSlot: bigint = 0n): Promise<NativeMiningClient> {
+  /** `closedEpoch`: the selection's record of the journey's epoch (its number and seed), so a
+   * journey whose epoch account was closed can still be opened to finish. */
+  static async open(options: NativeClientOptions, minimumContextSlot: bigint = 0n,
+    closedEpoch?: { number: bigint; seed: Uint8Array }): Promise<NativeMiningClient> {
     if (typeof minimumContextSlot !== "bigint" || minimumContextSlot < 0n || minimumContextSlot > (1n << 64n) - 1n)
       throw new Error("Initial mining read fence must be native u64");
     options = admittedOptions(immutableMiningBudgetOptions(options));
@@ -756,21 +777,32 @@ export class NativeMiningClient {
     }
     const deployment = options.deployment;
     // A due admission reads the epoch across every endpoint; otherwise one snapshot does.
+    const closable = closedEpoch ? { epochNumber: closedEpoch.number } : {};
     const admitted = !deployment ? undefined : deployment.admissionDue
-      ? await deployment.admit(minimumContextSlot, { epoch: options.epoch })
-      : await deployment.snapshot(minimumContextSlot, { epoch: options.epoch, clock: false });
+      ? await deployment.admit(minimumContextSlot, { epoch: options.epoch, ...closable })
+      : await deployment.snapshot(minimumContextSlot, { epoch: options.epoch, ...closable, clock: false });
+    // Without a deployment, only a journey that knows its epoch reads whether it was closed.
+    const legacyClosed = !deployment && closedEpoch ? await readNativeSnapshotV1(options.rpc, options.currency,
+      minimumContextSlot, { commitment: minimumContextSlot > 0n ? "finalized" : "confirmed", epoch: options.epoch,
+        epochNumber: closedEpoch.number, clock: false }) : undefined;
+    const closed = admitted?.epochClosed ?? legacyClosed?.epochClosed;
     if (admitted) minimumContextSlot = admitted.slot;
     const client = new NativeMiningClient(options, minimumContextSlot);
     let config: Currency;
-    let epoch: Epoch;
-    if (admitted) {
+    /** The epoch's identity: from its account, or for a closed epoch from the selection. */
+    let epoch: Pick<Epoch, "currency" | "number" | "seed">;
+    if (closed) {
+      config = (admitted ?? legacyClosed)!.currency;
+      epoch = { currency: options.currency, number: closedEpoch!.number, seed: Array.from(closedEpoch!.seed) };
+      client.#epochClosed = true;
+    } else if (admitted) {
       if (!admitted.epoch) throw new Error("Admitted mining epoch is missing");
       config = admitted.currency; epoch = admitted.epoch;
       const canonicalEpoch = await client.pda("native-epoch", addrBytes(options.currency), new Uint8Array(getU64Encoder().encode(epoch.number)));
       if (epoch.currency !== options.currency || epoch.number === 0n || options.epoch !== canonicalEpoch
         || !new Uint8Array(epoch.seed).some(Boolean))
         throw new Error("Deployment admission selected epoch domain/seed differs");
-      client.admittedEpochHash = immutableEpochHashV1(epoch);
+      client.admittedEpochHash = immutableEpochHashV1(admitted.epoch);
     } else if (minimumContextSlot > 0n) {
       const currencyRead = await client.program.account.nativeCurrency.fetchAndContext(options.currency,
         { commitment: "finalized", minContextSlot: minimumContextSlot });
@@ -784,6 +816,7 @@ export class NativeMiningClient {
     }
     if (epoch.currency !== options.currency)
       throw new Error("Epoch belongs to another currency");
+    client.#epochNumber = epoch.number;
     // An admitted deployment has read these endpoints' genesis.
     const genesis = deployment ? deployment.pins.genesis : await options.rpc.getGenesisHash().send();
     if (
@@ -856,7 +889,7 @@ export class NativeMiningClient {
     if(!plan || !this.state().commitment)throw new Error("Missing aggregate commitment plan");
     return prepareNativeAggregateV1(plan,raw(this.state().commitment!));
   }
-  private async aggregatePath(config:Currency,epoch:Epoch,verification:Address) {
+  private async aggregatePath(config:Currency,epoch:Pick<Epoch,"number">,verification:Address) {
     const plan=this.#aggregatePlan, state=this.state();
     if(!plan || !state.transcript)throw new Error("Missing aggregate transcript");
     const prepared=this.aggregate();
@@ -1051,8 +1084,10 @@ export class NativeMiningClient {
   private async admitForAction(): Promise<void> {
     const deployment = this.options.deployment;
     if (!deployment || this.#admittedInTick) return;
-    const admitted = await deployment.admit(this.readOptions("finalized").minContextSlot, { epoch: this.options.epoch });
-    if (!admitted.epoch || immutableEpochHashV1(admitted.epoch) !== this.admittedEpochHash)
+    const admitted = await deployment.admit(this.readOptions("finalized").minContextSlot,
+      { epoch: this.options.epoch, epochNumber: this.#epochNumber });
+    if (admitted.epochClosed) this.#epochClosed = true;
+    else if (!admitted.epoch || immutableEpochHashV1(admitted.epoch) !== this.admittedEpochHash)
       throw new Error("Deployment admission opened immutable epoch anchor differs");
     this.#admittedInTick = true;
     this.state().minimumContextSlot = admitted.slot.toString();
@@ -1061,7 +1096,7 @@ export class NativeMiningClient {
   /** This tick's fenced snapshot: currency, epoch, Clock and `accounts` from one read. */
   private async observe(accounts: ReadonlyArray<Address>): Promise<NativeSnapshotV1> {
     const request: NativeSnapshotRequestV1 = { commitment: "confirmed", epoch: this.options.epoch, accounts,
-      ...(this.admittedEpochHash ? { epochAnchor: this.admittedEpochHash } : {}) };
+      epochNumber: this.#epochNumber, ...(this.admittedEpochHash ? { epochAnchor: this.admittedEpochHash } : {}) };
     const fence = this.readOptions().minContextSlot;
     this.#view = this.options.deployment ? await this.options.deployment.snapshot(fence, request)
       : await readNativeSnapshotV1(this.options.rpc, this.options.currency, fence, request);
@@ -1265,18 +1300,45 @@ export class NativeMiningClient {
       await release();
     }
   }
+  /** Anyone closed this journey's epoch (its proof window is over and every admitted claim was
+   * collected): the journey reconciles what it sent without sending again, then closes what
+   * it holds and ends `closed` (its claim collected) or `expired` (no claim). */
+  private async finishClosedEpoch(view: NativeSnapshotV1, claim: Address): Promise<ClientState> {
+    const state = this.state();
+    if (state.pending) {
+      await (await this.miningTransactions(state.pending.action)).reconcile(false);
+      return state.pending ? "pending" : "submitted";
+    }
+    const clock = view.clock!;
+    // The closed epoch's own deadlines are gone; the held accounts carry the proof deadline.
+    const epoch = { number: this.#epochNumber };
+    const claimed = decodeMiningAccountV1<IdlAccounts<Solana>["nativeClaim"]>("nativeClaim", view.accounts.get(claim));
+    if (claimed && claimed.collected !== 1n)
+      throw new Error("A closed native epoch holds this journey's uncollected claim: inconsistent chain state");
+    if (claimed || state.collected) {
+      if (!state.collected) {
+        const settled = await this.program.account.nativeClaim.fetchNullableAndContext(claim, this.readOptions("finalized"));
+        if (!settled.account.exists || settled.account.data.collected !== 1n) return "pending";
+        state.collected = true;
+        await this.store.save(state);
+      }
+      if (!this.options.recoverRent) return "collected";
+      return this.cleanUp("collected", view.currency, epoch, clock, claim);
+    }
+    return this.expire(view.currency, epoch, clock, claim);
+  }
   private journeyKind(): NativeJourneyKindV1 {
     return journeyKindV1({ aggregate: this.#aggregatePlan !== undefined, paidTip: this.paidTip !== undefined,
       pda: this.paidTip?.pdaAuthorization !== undefined });
   }
   /** An expired journey (no claim admitted in its windows): with rent recovery it climbs the
    * cleanup ladder like a collected one, holding no claim or tip terms. */
-  private expire(config: Currency, epoch: Epoch, clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
+  private expire(config: Currency, epoch: CleanupEpoch, clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
     return this.options.recoverRent ? this.cleanUp("expired", config, epoch, clock, claim) : Promise.resolve("expired");
   }
   /** The accounts of this journey's cleanup ladder it can derive from its journal and still
    * holds, read together at the journal's fence. */
-  private async heldAccounts(phase: "collected" | "expired", config: Currency, epoch: Epoch, claim: Address) {
+  private async heldAccounts(phase: "collected" | "expired", config: Currency, epoch: CleanupEpoch, claim: Address) {
     const state = this.state();
     const verification = state.transcript ? await this.pda("native-proof", addrBytes(this.options.currency),
       addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)) : undefined;
@@ -1313,10 +1375,10 @@ export class NativeMiningClient {
   }
   /** One rung of the cleanup ladder: the next close this journey may send now, or what it
    * waits for, or that it is done (`closed` once collected, `expired` otherwise). */
-  private async cleanUp(phase: "collected" | "expired", config: Currency, epoch: Epoch,
+  private async cleanUp(phase: "collected" | "expired", config: Currency, epoch: CleanupEpoch,
     clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
     const state = this.state();
-    if (phase === "collected" && this.cleanupMode === "atomic-direct-v1" && state.transcript) {
+    if (phase === "collected" && this.cleanupMode === "atomic-direct-v1" && state.transcript && "seed" in epoch) {
       // The atomic cleanup reads its three accounts at finalized itself; a partly cleaned
       // journey (or an unsigned refusal) continues down the ladder one close at a time.
       const result = await this.submitDirectCleanup(await this.pda("native-proof", addrBytes(this.options.currency),
@@ -1324,7 +1386,11 @@ export class NativeMiningClient {
       if (result !== null) return result;
     }
     const held = await this.heldAccounts(phase, config, epoch, claim);
-    const step = nextCloseV1(this.journeyKind(), new Set(held.keys()), clock.unixTimestamp, epoch.proofDeadline, phase);
+    // A closed epoch's deadline is gone with its account (it closed after its proof window):
+    // the held accounts carry it, the pre-work receipt as its own proofDeadline.
+    const proofDeadline = "proofDeadline" in epoch ? epoch.proofDeadline
+      : BigInt((held.get("prework")?.data.proofDeadline ?? [...held.values()][0]?.data.expires ?? clock.unixTimestamp) as bigint);
+    const step = nextCloseV1(this.journeyKind(), new Set(held.keys()), clock.unixTimestamp, proofDeadline, phase);
     if (!step.next) return step.waiting ? "waiting-finality" : phase === "collected" ? "closed" : "expired";
     return this.submit(CLOSE_ACTIONS[step.next], this.closeInstruction(step.next, held.get(step.next)!));
   }
@@ -1365,6 +1431,8 @@ export class NativeMiningClient {
       addrBytes(this.options.recipient),
     );
     const view = await this.observe([claim]);
+    if (view.epochClosed) this.#epochClosed = true;
+    if (this.#epochClosed) return this.finishClosedEpoch(view, claim);
     if (state.pending) {
       const tx = await this.miningTransactions(state.pending.action);
       const epoch = view.epoch!;

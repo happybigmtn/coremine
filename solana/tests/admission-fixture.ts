@@ -20,6 +20,18 @@ import { executablePinFromChainV1, loaderV3AccountsV1 } from "../client/executab
 
 type MockAdmissionAccount = { data: readonly [string, "base64"]; owner: Address; executable: boolean;
   lamports: bigint; space: bigint };
+const SYSTEM = address("11111111111111111111111111111111");
+const camel = (name: string) => name.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
+type IdlType = string | { array: [IdlType, number] } | { defined: { name: string } } | { option: IdlType };
+/** An IDL account value with every field zero (addresses: the system program). */
+export function blank(name: string): Record<string, unknown> {
+  const type = miningIdl.types.find((entry) => entry.name === name)!.type as { fields: Array<{ name: string; type: IdlType }> };
+  const value = (item: IdlType): unknown => typeof item === "string" ? item === "pubkey" ? SYSTEM
+    : ["u64", "i64", "u128"].includes(item) ? 0n : 0
+    : "array" in item ? Array.from({ length: item.array[1] }, () => value(item.array[0]))
+      : "defined" in item ? blank(item.defined.name) : null;
+  return Object.fromEntries(type.fields.map((field) => [camel(field.name), value(field.type)]));
+}
 export const admissionHash = (bytes: Uint8Array) => `0x${createHash("sha256").update(bytes).digest("hex")}`;
 export const addressBytes = (value: Address) => new Uint8Array(getAddressEncoder().encode(value));
 export type AdmissionFixture = Awaited<ReturnType<typeof admissionFixture>>;

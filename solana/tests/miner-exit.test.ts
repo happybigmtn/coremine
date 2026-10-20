@@ -84,13 +84,17 @@ test("an aborted miner run ends its whole process group and releases the journey
   const controller = new AbortController();
   try {
     const running = new NativeMiner(executable, join(directory, "values"), lease, controller.signal).run(statement);
+    // The wrapper writes its pids once its shell has started, which under load can take long:
+    // wait for that event (or for the run to end without it), not for a guessed deadline.
+    let ended = false;
+    running.then(() => { ended = true; }, () => { ended = true; });
     const pid = async (name: string) => {
-      for (let attempt = 0; attempt < 200; attempt++) {
+      for (;;) {
         const text = await readFile(join(directory, name), "utf8").catch(() => "");
         if (text.trim()) return Number(text.trim());
+        if (ended) throw new Error(`the miner ended before writing ${name}`);
         await new Promise((resolve) => setTimeout(resolve, 10));
       }
-      throw new Error(`${name} was not written`);
     };
     const pids = [await pid("wrapper.pid"), await pid("child.pid")];
     controller.abort();

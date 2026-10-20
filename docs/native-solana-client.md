@@ -339,6 +339,17 @@ ends `expired`, so expired paid-tip, PDA and aggregate journeys no longer leave 
 locked. The atomic direct cleanup (`atomic-direct-v1`) takes the ladder's eligibility and
 order for its one transaction.
 
+Anyone may close an epoch's account once every claim is collected and its proof deadline has
+passed. A journey whose epoch was closed is finished, not refused: the closed-epoch predicate
+(`epochClosedV1`, the program's `lifecycle::epoch_closed`) holds when the epoch number is
+positive and at most the currency's latest epoch and its canonical PDA holds no Mine-owned
+`NativeEpoch` (absent, or a System-owned account left by lamports sent to the address). The
+selection then opens the journey from its recorded epoch number and seed; the journey
+reconciles a pending transaction without resending it, climbs the cleanup ladder (the proof
+deadline coming from the accounts it holds) and ends `closed` once collected or `expired`. An
+absent latest epoch, or an uncollected claim under a closed epoch, refuses as an inconsistent
+chain.
+
 The journal is fsynced before a prepared signed transaction is sent. A lost response
 keeps its exact signature and bytes. Restart queries that signature and may resend
 the same wire. The journal remains pending through provisional confirmation and
