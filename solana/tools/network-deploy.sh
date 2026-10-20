@@ -56,11 +56,27 @@ check_ids() {
 }
 
 deploy_program() { # <name> <program keypair> <so>
-  local before after out price=()
+  local id before after out price=() buffer="$COREMINE_DEPLOY_DIR/buffer-$1.json"
+  id=$(solana-keygen pubkey "$2")
   [[ -n "${COREMINE_COMPUTE_UNIT_PRICE:-}" ]] && price=(--with-compute-unit-price "$COREMINE_COMPUTE_UNIT_PRICE")
+  # Rerunnable: a program that already holds this build is left alone, and any other code
+  # there is never overwritten by this step (an upgrade is a deliberate, separate command).
+  if solana account "$id" --url "$COREMINE_URL" >/dev/null 2>&1; then
+    solana program dump "$id" "$COREMINE_DEPLOY_DIR/$1-deployed.so" --url "$COREMINE_URL" >/dev/null
+    if cmp -s -n "$(stat -c %s "$3")" "$3" "$COREMINE_DEPLOY_DIR/$1-deployed.so"; then
+      record "deploy-$1" "$(jq -cn --arg id "$id" '{programId:$id, alreadyDeployed:true}')"
+      return
+    fi
+    echo "$id already holds other code; upgrade it deliberately with solana program deploy" >&2
+    exit 2
+  fi
+  # A named buffer: an interrupted deploy resumes into the same buffer when this step is rerun,
+  # instead of locking the program's rent in a second one.
+  [[ -f "$buffer" ]] || solana-keygen new --no-bip39-passphrase --silent -o "$buffer" >/dev/null
+  chmod 600 "$buffer"
   before=$(balance)
   out=$(run solana program deploy "${cli[@]}" --program-id "$2" --upgrade-authority "$COREMINE_DEPLOYER" \
-    "${price[@]}" --output json "$3")
+    --buffer "$buffer" "${price[@]}" --output json "$3")
   after=$(balance)
   record "deploy-$1" "$(jq -c --arg so "$(sha256sum "$3" | cut -d' ' -f1)" --argjson before "$before" --argjson after "$after" \
     '. + {soSha256:$so, deployerBalanceBefore:$before, deployerBalanceAfter:$after, costLamports:($before-$after)}' <<<"$out")"
