@@ -248,7 +248,8 @@ async function chainPreflight(config: NativeWorkerConfigV1, signer: KeyPairSigne
   const [first, second] = config.rpcUrls.map((url) => createWorkerRpc(url, WORKER_RPC_RETRY, stop));
   const deployment = NativeAdmittedDeploymentV1.create({ rpc: first!,
     boundaryRpcs: [{ identity: config.rpcUrls[0], rpc: first! }, { identity: config.rpcUrls[1], rpc: second! }],
-    currency: config.currency, deploymentAdmission: manifest, ...(config.requestBudget ? { requestBudget: config.requestBudget } : {}) });
+    currency: config.currency, deploymentAdmission: manifest, signal: stop,
+    ...(config.requestBudget ? { requestBudget: config.requestBudget } : {}) });
   const rpc = deployment.rpc;
   const rpcs = [rpc, deployment.boundaryRpcs[1].rpc];
   let genesis: Array<string>;
@@ -427,10 +428,16 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   const binding = workerBinding(config, signer.address, manifest);
   // An existing state root is held and checked before any RPC; a new one is created after preflight.
   let worker = existing ? await openWorkerState(config, binding, action) : undefined;
-  const preflight = await chainPreflight(config, signer, manifest, stopping.signal).catch(async (thrown: unknown) => {
+  let preflight: Preflight;
+  try { preflight = await chainPreflight(config, signer, manifest, stopping.signal); }
+  catch (thrown) {
     await worker?.release();
+    // A stop while preflight waited out a busy endpoint is a stop, not a refusal.
+    if (stopping.signal.aborted)
+      return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", reason: "stop_requested",
+        currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot } };
     throw thrown;
-  });
+  }
   const identity = { currency: config.currency, recipient: config.recipient, payer: signer.address,
     stateRoot: config.stateRoot, preflight: preflight.report };
   const failed = (thrown: unknown): NativeWorkerCommandResultV1 => ({ exitCode: 1, output: { version: 1,

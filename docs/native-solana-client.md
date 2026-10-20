@@ -92,8 +92,10 @@ Relative paths resolve against the config file's directory. Numbers are canonica
 unsigned decimal strings; `pollIntervalMs`, `epochLimit` (stop once this many
 epochs of the state root have finished; absent, mine until stopped) and
 `requestBudget` (`{ "requests": "100", "intervalMs": "10000" }`: at most that many RPC
-requests per interval over both endpoints, a request beyond it waits; absent, unpaced) are
-optional. The keypair is a Solana CLI
+requests per interval over both endpoints, a request beyond it waits; a transport's own
+retries of a busy answer follow the endpoint's Retry-After instead; absent, unpaced) are
+optional. The run's request count is reported as `rpcRequests` in the final status document
+and on each `epoch_finished` line. The keypair is a Solana CLI
 64-byte JSON array file that must be a regular file owned by the user with mode
 0600 or stricter. The deployment manifest is the `admission` object printed by
 `npm run prepare:deployment` plus the trusted executable `programs` pins
@@ -806,7 +808,9 @@ counters omitted; use it only on trusted deployment configuration when preparing
 A run admits through one `NativeAdmittedDeploymentV1` (`client/admitted-deployment.ts`),
 which the worker's preflight creates and every journey shares. It owns the pins, the
 transports (each request through them is counted, `requests`, and paced by an optional
-request budget), the verified program code and the re-admission cadence. An admission
+request budget), the verified program code, the re-admission cadence and a monotonic
+finalized fence: no admission or snapshot is served from a bank older than the highest
+finalized slot it has seen, whatever fence a caller passes. An admission
 (`admit`) reads every distinct endpoint once: a primary that is also a boundary endpoint
 is one endpoint. Between admissions it hands out fenced snapshots (`snapshot`): the
 currency, the epoch, the Clock and any other accounts in one `getMultipleAccounts` of the

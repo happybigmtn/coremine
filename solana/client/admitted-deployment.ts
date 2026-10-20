@@ -211,8 +211,11 @@ export interface NativeAdmittedDeploymentOptionsV1 {
    * and every native computation follows an admission made in the same step. */
   readmitIntervalMs?: number;
   /** At most `requests` requests per `intervalMs` through this session's transports; a
-   * request beyond it waits. Absent: unpaced. */
+   * request beyond it waits. It counts requests as the session sends them; a transport's own
+   * busy retries follow the endpoint's Retry-After instead. Absent: unpaced. */
   requestBudget?: { requests: number; intervalMs: number };
+  /** Ends a request waiting for the budget (a stop). */
+  signal?: AbortSignal;
 }
 
 export class NativeAdmittedDeploymentV1 {
@@ -224,6 +227,10 @@ export class NativeAdmittedDeploymentV1 {
   readonly readmitIntervalMs: number;
   readonly #budget?: { requests: number; intervalMs: number };
   readonly #endpoints: ReadonlyArray<NativeRpc>;
+  readonly #signal?: AbortSignal;
+  /** The highest finalized slot this session has admitted or read: no later admission or
+   * snapshot is served from an older bank. */
+  #fence = 0n;
   #requests = 0;
   #sent: Array<number> = [];
   #verifiedCode?: { at: number; accounts: Map<Address, ReadAccount> };
@@ -245,6 +252,7 @@ export class NativeAdmittedDeploymentV1 {
       || !Number.isSafeInteger(budget.intervalMs) || budget.intervalMs < 1))
       throw new Error("Request budget must be positive requests per positive milliseconds");
     if (budget) this.#budget = { requests: budget.requests, intervalMs: budget.intervalMs };
+    if (options.signal) this.#signal = options.signal;
     // One metered wrapper per distinct transport, so a primary that is also a boundary
     // endpoint stays one endpoint.
     const wrapped = new Map<NativeRpc, NativeRpc>();
@@ -265,11 +273,15 @@ export class NativeAdmittedDeploymentV1 {
   get requests(): number { return this.#requests; }
   /** When the last admission completed (Date.now()), if any. */
   get admittedAt(): number | undefined { return this.#admittedAt; }
+  /** The session's finalized read fence. */
+  get fence(): bigint { return this.#fence; }
+  #raise(fence: bigint): bigint { return fence > this.#fence ? fence : this.#fence; }
 
   #metered(rpc: NativeRpc): NativeRpc {
     return new Proxy(rpc, { get: (target, property, receiver) => {
       const method: unknown = Reflect.get(target, property, receiver);
-      if (typeof method !== "function") return method;
+      // Only RPC methods are metered; symbols and Object.prototype functions pass through.
+      if (typeof method !== "function" || typeof property !== "string" || property in Object.prototype) return method;
       return (...parameters: Array<unknown>) => {
         const pending = (method as (...items: Array<unknown>) => { send: (options?: unknown) => Promise<unknown> })
           .apply(target, parameters);
@@ -285,7 +297,14 @@ export class NativeAdmittedDeploymentV1 {
       const now = Date.now();
       this.#sent = this.#sent.filter((at) => now - at < budget.intervalMs);
       if (this.#sent.length < budget.requests) { this.#sent.push(now); return; }
-      await new Promise((done) => setTimeout(done, this.#sent[0]! + budget.intervalMs - now));
+      const signal = this.#signal;
+      await new Promise<void>((done, stop) => {
+        if (signal?.aborted) { stop(signal.reason); return; }
+        const timer = setTimeout(() => { signal?.removeEventListener("abort", aborted); done(); },
+          this.#sent[0]! + budget.intervalMs - now);
+        const aborted = () => { clearTimeout(timer); stop(signal!.reason); };
+        signal?.addEventListener("abort", aborted, { once: true });
+      });
     }
   }
 
@@ -300,6 +319,7 @@ export class NativeAdmittedDeploymentV1 {
   async admit(fence: bigint = 0n, options: { epoch?: Address; requireSeed?: boolean } = {}): Promise<NativeAdmissionV1> {
     if (typeof fence !== "bigint" || fence < 0n || fence > (1n << 64n) - 1n)
       throw new Error("Deployment admission read fence must be native u64");
+    fence = this.#raise(fence);
     const pins = this.pins, requireSeed = options.requireSeed ?? true;
     const [supply, supplyBump] = await getProgramDerivedAddress({ programAddress: TOKEN_GATE,
       seeds: [utf8("native-supply"), addrBytes(pins.currency)] });
@@ -420,11 +440,15 @@ export class NativeAdmittedDeploymentV1 {
       selectedEpoch = epoch;
     }
     this.#admittedAt = Date.now();
+    this.#fence = this.#raise(first.context.slot);
     return { slot: first.context.slot, currency, ...(selectedEpoch ? { epoch: selectedEpoch } : {}) };
   }
 
-  /** A fenced snapshot from the primary endpoint, checked against the pins; one request. */
-  snapshot(fence: bigint, request: NativeSnapshotRequestV1 = {}): Promise<NativeSnapshotV1> {
-    return readNativeSnapshotV1(this.rpc, this.currency, fence, request, this.pins);
+  /** A fenced snapshot from the primary endpoint at or above both `fence` and the session's
+   * fence, checked against the pins; one request. */
+  async snapshot(fence: bigint, request: NativeSnapshotRequestV1 = {}): Promise<NativeSnapshotV1> {
+    const view = await readNativeSnapshotV1(this.rpc, this.currency, this.#raise(fence), request, this.pins);
+    if ((request.commitment ?? "finalized") === "finalized") this.#fence = this.#raise(view.slot);
+    return view;
   }
 }

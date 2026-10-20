@@ -45,7 +45,6 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
   };
   const lookup = (account: Address, confirmed: boolean) => chain && account === CLOCK ? clockAccount()
     : (confirmed ? singleReadOverrides.get(account) : undefined) ?? bank.get(account);
-  let workBarrierCalls = 0;
   let slot = 64, responses = 0, stale = false, disagree = false, wrongGenesis = false, moves = 0, differing = false;
   // A real endpoint honours dataSlice; this mock does only when asked to, and counts the bytes.
   let honourSlices = false, accountBytes = 0;
@@ -63,8 +62,6 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
       const [accounts, config] = request.params as [Array<Address>, { encoding: string; commitment?: string; minContextSlot: number;
         dataSlice?: { offset: number; length: number } }];
       slices.push(config.dataSlice);
-      // Without serveChain() the Clock is withheld: a tick stops there, before any native work.
-      if (accounts.includes(CLOCK) && !chain) workBarrierCalls += 1;
       assert.equal(config.encoding, "base64");
       // Kit omits finalized when serializing its default. Both forms mean finalized; a
       // confirmed read sees the single-read overrides (state newer than the finalized bank).
@@ -74,6 +71,7 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
       responses += 1;
       result = { context: { slot: stale ? 1 : disagree && provider === "b" ? slot + 1 : slot },
         value: accounts.map(account => {
+          // Without serveChain() the Clock is withheld: a tick stops at its snapshot, before work.
           let item = account === CLOCK && !chain ? undefined : lookup(account, confirmed);
           if (item && honourSlices && config.dataSlice) {
             const bytes = Buffer.from(item.data[0], "base64")
@@ -87,7 +85,6 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
       if (moves > 0) { moves -= 1; slot += 1; }
     } else if (request.method === "getAccountInfo") {
       if (request.params[0] === CLOCK && !chain) {
-        workBarrierCalls += 1;
         throw new Error("Mock boundary before native work");
       }
       result = { context: { slot }, value: lookup(request.params[0] as Address, true) ?? null };
@@ -176,7 +173,6 @@ export async function admissionFixture(tokenProgram: Address, upgradeable: boole
     options: { rpc, boundaryRpcs, currency, epoch, deploymentAdmission: pins },
     stale: () => { stale = true; }, disagree: () => { disagree = true; },
     moving: (count: number) => { moves = count; }, differing: () => { differing = true; },
-    workBarrierCalls: () => workBarrierCalls,
     honourSlices: () => { honourSlices = true; }, accountBytes: () => accountBytes, slices,
     wrongGenesis: () => { wrongGenesis = true; }, mutatePins: (callback: () => void) => { mutatePins = callback; },
     log, sent, statuses, clock,

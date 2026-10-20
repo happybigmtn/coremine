@@ -21,7 +21,6 @@ import {
   createSignableMessage,
   isMessagePartialSigner,
   getAddressEncoder,
-  isSome,
   getBase58Decoder,
   getBase58Encoder,
   getProgramDerivedAddress,
@@ -55,7 +54,7 @@ import {
   type MiningStatement,
   type FinalizedBoundary,
 } from "./miner.js";
-import { getCreateAssociatedTokenIdempotentInstruction, getMintDecoder, getMintSize, getTokenSize } from "@solana-program/token";
+import { getCreateAssociatedTokenIdempotentInstruction, getMintSize, getTokenSize } from "@solana-program/token";
 import { buildNativeTipAdmissionInstructionsV1, deriveNativeTipV1, nativeTipAuthorizationHashV1 } from "./tip-v1.js";
 import { buildNativePdaRootTipHandoffV1, type NativePdaRootTipAccountsV1 } from "./pda-root-tip-v1.js";
 import { buildNativePdaTipHandoffV1, deriveNativePdaTipConsentV1 } from "./pda-tip-v1.js";
@@ -369,9 +368,12 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
   const deployment = options.deployment;
   // Every signature of this step follows an admission made in this step.
   let admittedInStep = false;
+  // An admission before the journal is read stands for this step's signatures only if it
+  // also meets the journal's fence (checked once the journal is loaded).
+  let admittedBeforeJournal: bigint | undefined;
   if (deployment?.admissionDue) {
     minimumContextSlot = (await deployment.admit(minimumContextSlot)).slot;
-    admittedInStep = true;
+    admittedBeforeJournal = minimumContextSlot;
   }
   const program = new Program<Solana>(idl, { rpc: options.rpc });
   const store = new CheckpointFile<JourneyCheckpoint>(options.directory, {
@@ -402,6 +404,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     if (state.failure) throw new Error(`Retained epoch transaction failure: ${state.failure}`);
     const previous = BigInt(state.minimumContextSlot ?? "0");
     const floor = minimumContextSlot > previous ? minimumContextSlot : previous;
+    admittedInStep = admittedBeforeJournal !== undefined && admittedBeforeJournal >= floor;
     state.minimumContextSlot = (first.context.slot > floor ? first.context.slot : floor).toString();
     await store.save(state);
     const result = (status: NativeEpochStepResultV1["state"], nextAction: NativeEpochStepResultV1["nextAction"],
@@ -809,8 +812,10 @@ export class NativeMiningClient {
       options=Object.freeze({...options,aggregate:copyNativeAggregatePlanV1(options.aggregate)});
     }
     const deployment = options.deployment;
-    if (deployment?.admissionDue) minimumContextSlot = (await deployment.admit(minimumContextSlot)).slot;
-    const admitted = deployment ? await deployment.snapshot(minimumContextSlot, { epoch: options.epoch, clock: false }) : undefined;
+    // A due admission reads the epoch across every endpoint; otherwise one snapshot does.
+    const admitted = !deployment ? undefined : deployment.admissionDue
+      ? await deployment.admit(minimumContextSlot, { epoch: options.epoch })
+      : await deployment.snapshot(minimumContextSlot, { epoch: options.epoch, clock: false });
     if (admitted) minimumContextSlot = admitted.slot;
     const client = new NativeMiningClient(options, minimumContextSlot);
     let config: Currency;
@@ -978,8 +983,14 @@ export class NativeMiningClient {
       return await tx.submitInstructions("pda-admit-advance",[advance])==="finalized"?"submitted":"pending";
     }
   }
+  /** This tick's snapshot while it still meets the journal's fence (an admission, a balance
+   * read or native work may have raised it since). */
+  private currentView(): NativeSnapshotV1 | undefined {
+    return this.#view && this.#view.slot >= this.readOptions().minContextSlot ? this.#view : undefined;
+  }
   private async currency(): Promise<Currency> {
-    if (this.#view) return this.#view.currency;
+    const view = this.currentView();
+    if (view) return view.currency;
     const currency = (await this.program.account.nativeCurrency.fetch(this.options.currency, this.readOptions())).data;
     if (this.options.deploymentAdmission && nativeDeploymentCurrencyHashV1(currency)
       !== this.options.deploymentAdmission.immutableCurrencySha256)
@@ -987,7 +998,8 @@ export class NativeMiningClient {
     return currency;
   }
   private async epoch(): Promise<Epoch> {
-    if (this.#view?.epoch) return this.#view.epoch;
+    const view = this.currentView();
+    if (view?.epoch) return view.epoch;
     const epoch = (await this.program.account.nativeEpoch.fetch(this.options.epoch, this.readOptions())).data;
     if (this.admittedEpochHash && immutableEpochHashV1(epoch) !== this.admittedEpochHash)
       throw new Error("Deployment admission subsequent epoch configuration differs");
