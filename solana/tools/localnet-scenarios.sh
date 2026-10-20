@@ -131,7 +131,7 @@ status_running=$(worker_cmd status --config "$S/B/worker.json" || true)
 result status-running "$(jq -c '{passed:(.status == "running"), status, currentEpoch:(.currentEpoch.epochNumber // null), totals}' <<<"$status_running")"
 stop_out=$(worker_cmd stop --config "$S/B/worker.json" || true)
 wait "$(cat "$S/B/pid")" || true
-leftover=$(pgrep -f "native-.* --dir $S/B/state" | wc -l)
+leftover=$(pgrep -fc "native-.* --dir $S/B/state" || true)
 result stop "$(jq -c --argjson leftover "$leftover" --argjson run "$(cat "$(ls -t "$S"/B/run-*-start.json | head -1)")" \
   '{passed:(.status == "stopped" and .reason == "stop_requested" and $leftover == 0 and $run.reason == "stop_requested"),
     stop:., workerResult:{status:$run.status, reason:$run.reason}, minersLeft:$leftover}' <<<"$stop_out")"
