@@ -768,7 +768,8 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       // and reread, but only when the confirmed chain shows that step; otherwise the refusal stands.
       const refused = error instanceof SimulationRefused ? customInstructionFailure(error.rpcError) : undefined;
       if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code)) {
-        const confirmed = { commitment: "confirmed" as const };
+        // At least as new as the reads the simulation followed (an RPC pool may lag).
+        const confirmed = { commitment: "confirmed" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
         const now = await program.account.nativeCurrency.fetch(options.currency, confirmed);
         const seeded = starting ? undefined : await program.account.nativeEpoch.fetchNullable(epoch, confirmed)
           .then((read) => read.exists && new Uint8Array(read.data.seed).some(Boolean));
@@ -1574,6 +1575,23 @@ export class NativeMiningClient {
       await release();
     }
   }
+  /** Closes this journey's proof progress account when it is still open (its payer may close
+   * it at any time); undefined when there is none. */
+  private async closeProofIfOpen(verification: Address): Promise<ClientState | undefined> {
+    const progress = await this.program.account.nativeVerification.fetchNullable(verification, this.readOptions());
+    if (!progress.exists) return undefined;
+    return this.submit("close-progress", this.program.instruction.closeNativeProof({ accounts: {
+      instructions: INSTRUCTIONS, currency: this.options.currency, verification, refund: this.options.signer.address } }));
+  }
+  /** Closes this journey's commitment when it is still open (closable once it expires at the
+   * proof deadline); undefined when there is none. */
+  private async closeCommitmentIfOpen(commitmentHash: string): Promise<ClientState | undefined> {
+    const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(commitmentHash));
+    const registered = await this.program.account.nativeCommitment.fetchNullable(commitment, this.readOptions());
+    if (!registered.exists) return undefined;
+    return this.submit("close-commitment", this.program.instruction.closeNativeCommitment({ accounts: {
+      instructions: INSTRUCTIONS, currency: this.options.currency, commitment, refund: registered.data.rentRecipient } }));
+  }
   private async tickLocked(): Promise<ClientState> {
     // Reload under the process lock: a restarted or concurrent caller cannot
     // overwrite the last durable transaction prepared by its predecessor.
@@ -1674,23 +1692,8 @@ export class NativeMiningClient {
           currency:this.options.currency,membership:path.membership,refund:membership.data.authority,instructions:INSTRUCTIONS,
         }}));
       }
-      const progress =
-        await this.program.account.nativeVerification.fetchNullable(
-          verification,
-          this.readOptions(),
-        );
-      if (progress.exists)
-        return this.submit(
-          "close-progress",
-          this.program.instruction.closeNativeProof({
-            accounts: {
-              instructions: INSTRUCTIONS,
-              currency: this.options.currency,
-              verification,
-              refund: this.options.signer.address,
-            },
-          }),
-        );
+      const closedProof = await this.closeProofIfOpen(verification);
+      if (closedProof) return closedProof;
       if (this.paidTip) {
         const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
         const terms=await this.program.account.nativeTip.fetchNullable(tipTerms,this.readOptions());
@@ -1718,27 +1721,8 @@ export class NativeMiningClient {
           currency:this.options.currency,root,refund:registered.data.rentRecipient,instructions:INSTRUCTIONS,
         }}));
       } else {
-      const commitment = await this.pda(
-        "native-commit",
-        addrBytes(this.options.epoch),
-        raw(state.commitment),
-      );
-      const registered =
-        await this.program.account.nativeCommitment.fetchNullable(commitment, {
-          ...this.readOptions(),
-        });
-      if (registered.exists)
-        return this.submit(
-          "close-commitment",
-          this.program.instruction.closeNativeCommitment({
-            accounts: {
-              instructions: INSTRUCTIONS,
-              currency: this.options.currency,
-              commitment,
-              refund: registered.data.rentRecipient,
-            },
-          }),
-        );
+      const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
+      if (closedCommitment) return closedCommitment;
       }
       if(this.paidTip?.pdaAuthorization) {
         const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
@@ -1820,21 +1804,17 @@ export class NativeMiningClient {
     if (clock.unixTimestamp >= epoch.proofDeadline) {
       // The epoch ended before this claim was collected (for example while the worker was
       // stopped): its proof and commitment can never complete, so recover their rent first.
-      if (this.options.recoverRent && state.transcript) {
-        const verification = await this.pda("native-proof", addrBytes(this.options.currency),
-          addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript));
-        if ((await this.program.account.nativeVerification.fetchNullable(verification, this.readOptions())).exists)
-          return this.submit("close-progress", this.program.instruction.closeNativeProof({ accounts: {
-            instructions: INSTRUCTIONS, currency: this.options.currency, verification,
-            refund: this.options.signer.address } }));
-      }
-      if (this.options.recoverRent && state.commitment) {
-        const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment));
-        const registered = await this.program.account.nativeCommitment.fetchNullable(commitment, this.readOptions());
-        if (registered.exists)
-          return this.submit("close-commitment", this.program.instruction.closeNativeCommitment({ accounts: {
-            instructions: INSTRUCTIONS, currency: this.options.currency, commitment,
-            refund: registered.data.rentRecipient } }));
+      // Aggregate and paid-tip journeys hold other accounts and keep their own cleanup.
+      if (this.options.recoverRent && !this.#aggregatePlan && !this.paidTip) {
+        if (state.transcript) {
+          const closedProof = await this.closeProofIfOpen(await this.pda("native-proof", addrBytes(this.options.currency),
+            addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)));
+          if (closedProof) return closedProof;
+        }
+        if (state.commitment) {
+          const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
+          if (closedCommitment) return closedCommitment;
+        }
       }
       return "expired";
     }

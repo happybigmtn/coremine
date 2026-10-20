@@ -7,7 +7,7 @@
 //
 //   reconcile.ts --url <RPC> --currency <address> --since-slot <slot>
 //     --worker <payer>,<recipient>,<status JSON file>[,<payer balance at since-slot>] ...
-//     [--in-flight <signature> ...]   (a stopped worker's journaled pending signatures)
+//     [--in-flight <signature> ...]   (sent but unjournaled; also read from each status's pendingSignatures)
 import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -95,8 +95,11 @@ async function reconcile(argv: ReadonlyArray<string>) {
   const workers: Array<WorkerInput> = [];
   for (const item of values.worker) {
     const [payer, recipient, file, baseline] = item.split(",");
-    workers.push({ payer: address(payer!), recipient: address(recipient!),
-      status: JSON.parse(await readFile(file!, "utf8")), ...(baseline ? { baseline: BigInt(baseline) } : {}) });
+    const status = JSON.parse(await readFile(file!, "utf8"));
+    // A stopped worker's status names the transactions it sent but has not journaled.
+    for (const journey of status.active ?? []) for (const signature of journey.pendingSignatures ?? []) inFlight.add(signature);
+    workers.push({ payer: address(payer!), recipient: address(recipient!), status,
+      ...(baseline ? { baseline: BigInt(baseline) } : {}) });
   }
   const finalized = { commitment: "finalized" as const };
   const program = new Program<Solana>(idl as Solana, { rpc });

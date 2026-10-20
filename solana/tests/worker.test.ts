@@ -241,8 +241,12 @@ test("worker status counts landed failed transactions apart from completed ones,
     await mkdir(join(journey, "mining"), { recursive: true, mode: 0o700 });
     await writeFile(join(journey, "bootstrap", "epoch-bootstrap-v1.json"), JSON.stringify({
       completedActions: ["epoch-start:1"], feeLamports: "5000" }), { mode: 0o600 });
+    // A transaction sent but not yet journaled (a stop during the proof upload): status names it,
+    // so a reconciliation can count it apart from the journaled totals.
+    const sent = "5j4NAXPQKuZHF1aGmFJiiHxH2SnGbSCCYcE2fPYiD19bF7GEYLTDWUj29yjy1AmiBhEkYqe7owXhLaBTU4xaBHsv";
     await writeFile(join(journey, "mining", "journey.json"), JSON.stringify({
-      completedActions: ["commit", "advance:0"], failedActions: ["advance:0"], feeLamports: "15000" }), { mode: 0o600 });
+      completedActions: ["commit", "advance:0"], failedActions: ["advance:0"], feeLamports: "15000",
+      pending: { action: "advance:1", signature: sent, wireBase64: "AA==", lastValidBlockHeight: "9" } }), { mode: 0o600 });
     const { code, output } = await worker("status", "--config", path);
     assert.equal(code, 0, JSON.stringify(output));
     const totals = output.totals as Record<string, unknown>;
@@ -251,6 +255,8 @@ test("worker status counts landed failed transactions apart from completed ones,
     assert.equal(totals.feeLamports, "20000");
     const [active] = output.active as Array<Record<string, unknown>>;
     assert.equal(active?.failedTransactions, 1);
+    assert.equal(active?.pending, true);
+    assert.deepEqual(active?.pendingSignatures, [sent]);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
