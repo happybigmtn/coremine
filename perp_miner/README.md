@@ -873,7 +873,9 @@ refuses a proof whose tip is above the first-era budget; this program does not k
 `prove` finishes the computation if it is not finished, prints the same steps as `run`, and then applies the
 release rule. Give one `--boundary-report` for each endpoint (at most 16): the number, hash and timestamp of the
 block that endpoint shows at or after the deadline, and the number of the latest block it shows.
-`--settled-blocks` is the setting of the chain's settings file for a settled block. `prove` takes no clock: it
+`--settled-blocks` is the setting of the chain's settings file for a settled block. The Python drivers pass the
+reports of `EndpointComparison.deadline_passed` as they are (`mine_epoch.release_rule_arguments`): each
+endpoint's own latest block, never one computed from the setting, so this check is of what the endpoints showed. `prove` takes no clock: it
 reads this machine's.
 
 For a settings file using `chain_tag`, version 0.3.0 instead takes `--settled-tag safe` (or
