@@ -36,15 +36,14 @@ import {
 } from "./native-client.js";
 import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
 import { createWorkerRpc, WORKER_RPC_RETRY } from "./rpc.js";
+import { EPOCH_TRANSACTIONS as NATIVE_EPOCH_TRANSACTIONS } from "./native-constants.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
 
 const U64_MAX = (1n << 64n) - 1n;
-/** Transactions of one measured direct epoch journey: start, seed, commitment,
- * 96 proof-phase submissions (begin, 5 uploads, 89 verifier steps, admission),
- * collection and the rent cleanup, counted as the three separate closes a real validator
- * fell back to when it refused the atomic cleanup in simulation (one transaction when it
- * does not). Each is capped by the per-transaction fee cap. */
-export const EPOCH_TRANSACTIONS = 103n;
+/** Transactions of one measured direct epoch journey (native-constants.ts, from the IDL:
+ * start, seed, commitment, the proof phase's begin, uploads, verifier steps and admission,
+ * collection and the three-close rent cleanup). Each is capped by the per-transaction fee cap. */
+export const EPOCH_TRANSACTIONS = BigInt(NATIVE_EPOCH_TRANSACTIONS);
 /** The largest compute budget one transaction may request. */
 const MAXIMUM_COMPUTE_UNITS = 1_400_000;
 /** Consecutive failed steps before the worker stops with `mining_failed`. A busy endpoint is

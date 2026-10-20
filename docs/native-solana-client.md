@@ -119,7 +119,7 @@ document `{"status":"refused","reason":...}`, each failed preflight check:
 | `rpc_unavailable`, `rpc_genesis_disagrees`, `genesis_mismatch` | both endpoints answer for the manifest's chain |
 | `deployment_not_admitted` | finalized program, Gate, mint and currency state match the manifest's pins on both endpoints |
 | `fee_cap_exceeded` | the chain's fee for a one-signer transaction at the full compute limit and the priority cap is within `maximumFeeLamports` |
-| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes), the rent cap and the reserve |
+| `insufficient_funds` | the payer holds `103 × maximumFeeLamports + maximumRentLamports + reserveLamports`: one epoch's transactions at the fee cap (101, or 103 when the atomic cleanup falls back to three closes; `client/native-constants.ts` derives the count from the IDL's proof constants), the rent cap and the reserve |
 
 The per-transaction fee, rent and reserve checks of the mining budget still apply
 to every later submission, and the fee cap and funds checks above are repeated

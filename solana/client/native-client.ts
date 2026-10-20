@@ -4,6 +4,7 @@ import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, bu
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { epochRaceWonByAnotherV1 } from "./refusals.js";
+import { NATIVE_PROOF_BYTES, NATIVE_PROOF_STEP_COMPUTE_UNITS, NATIVE_PROOF_UPLOAD_BYTES } from "./native-constants.js";
 import { CLEANUP_ACCOUNT_TYPES, CLOSE_ACTIONS, cleanupAccountsV1, journeyKindV1, nextCloseV1,
   type NativeCleanupAccountV1, type NativeJourneyKindV1 } from "./cleanup.js";
 import { PROGRAM, TOKEN_GATE, NativeAdmittedDeploymentV1, immutableCurrencyConfigurationV1, immutableEpochHashV1,
@@ -1117,9 +1118,11 @@ export class NativeMiningClient {
     // The budget reservation (which may raise the read fence) comes before the currency read.
     const tx = await this.miningTransactions(action);
     const prefix = await this.epochPrefix(await currency());
+    // A verifier step runs at the program's per-step compute envelope (its prefix included).
+    const budget = /^advance:(0|[1-9][0-9]*)$/.test(action) ? { computeUnitLimit: NATIVE_PROOF_STEP_COMPUTE_UNITS } : {};
     let result;
     try {
-      result = await tx.submitInstructions(action, build(prefix.check, prefix.latest));
+      result = await tx.submitInstructions(action, build(prefix.check, prefix.latest), budget);
     } catch (thrownObject) {
       // In JS it is possible to throw anything. Preserve actual Errors and
       // normalize programmer/RPC mistakes before exposing this API refusal.
@@ -1129,7 +1132,7 @@ export class NativeMiningClient {
       if (advanceAlone) result = await tx.submitInstructions(advanceAlone, [advance]);
       else {
         const fallback = this.#miningBudget ? await this.miningTransactions(action, true) : tx;
-        result = await fallback.submitInstructions(action, build(advance, prefix.latest));
+        result = await fallback.submitInstructions(action, build(advance, prefix.latest), budget);
       }
     }
     return result === "finalized" ? "submitted" : "pending";
@@ -1597,7 +1600,7 @@ export class NativeMiningClient {
         addrBytes(this.options.currency),
         addrBytes(this.options.recipient),
       );
-      if (data.length !== 1168)
+      if (data.length !== NATIVE_PROOF_BYTES)
         throw new Error("Invalid native proof payload length");
       state.proofData = hex(data);
       const hintBytes = new Uint8Array([hint >> 8, hint & 255]);
@@ -1648,14 +1651,14 @@ export class NativeMiningClient {
           },
         ),
       );
-    if (current.data.core.length < 1168n) {
+    if (current.data.core.length < BigInt(NATIVE_PROOF_BYTES)) {
       const offset = Number(current.data.core.length);
       const data = raw(state.proofData);
       return this.submit(
         `upload:${offset}`,
         this.program.instruction.writeNativeProof(
           BigInt(offset),
-          data.slice(offset, offset + 256),
+          data.slice(offset, offset + NATIVE_PROOF_UPLOAD_BYTES),
           {
             accounts: {
               instructions: INSTRUCTIONS,
