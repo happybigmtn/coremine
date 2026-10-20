@@ -26,7 +26,7 @@ import {
   type NativeSubmissionBudget,
   type RetryableFailure,
 } from "../client/transactions.js";
-import { PROGRAM, isLostEpochRaceFailureV1, isLostEpochRaceV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
+import { PROGRAM, epochRaceWonByAnotherV1, isLostEpochRaceFailureV1, isLostEpochRaceV1, isStaleEpochPrefixFailureV1 } from "../client/native-client.js";
 import idl from "../idl/coremine.json" with { type: "json" };
 
 test("simulation refusal preserves its original error and returned program logs", async () => {
@@ -670,4 +670,17 @@ test("a start or seed refused in simulation for a lost race is the same race, by
     ["fix_seed", codes("WrongDomain"), true], ["fix_seed", codes("WrongWindow"), true], ["fix_seed", codes("SeedUnavailable"), true],
     ["fix_seed", 0, false], ["advance_epoch", codes("WrongDomain"), false],
   ] as const) assert.equal(isLostEpochRaceV1(name, code), expected, `${name} ${code}`);
+});
+
+test("a simulated lost race counts only when the confirmed chain shows the other miner's step", () => {
+  // The same codes come from wrong accounts too; that must stay a visible error, not a quiet wait.
+  for (const [step, confirmed, expected] of [
+    [{ starting: true, number: 5n }, { latestEpoch: 5n }, true],
+    [{ starting: true, number: 5n }, { latestEpoch: 6n }, true],
+    [{ starting: true, number: 5n }, { latestEpoch: 4n }, false],
+    [{ starting: false, number: 5n }, { latestEpoch: 5n, seeded: true }, true],
+    [{ starting: false, number: 5n }, { latestEpoch: 6n, seeded: false }, true],
+    [{ starting: false, number: 5n }, { latestEpoch: 5n, seeded: false }, false],
+  ] as const) assert.equal(epochRaceWonByAnotherV1(step, confirmed), expected, JSON.stringify({ ...step, ...confirmed },
+    (_, v: unknown) => typeof v === "bigint" ? v.toString() : v));
 });

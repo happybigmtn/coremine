@@ -416,7 +416,7 @@ test("deployment admission reads verified program code once per run, then only i
   // rate-limit that. Once the code is verified against the pins, later reads slice each code
   // account to its metadata and require it unchanged: an upgrade rewrites ProgramData's slot.
   for (const upgradeable of [true, false]) {
-    const fixture = await admissionFixture(address(tokenPrograms[0]), upgradeable, 20_000);
+    const fixture = await admissionFixture(address(tokenPrograms[0]), upgradeable, upgradeable ? 20_000 : 20_001);
     fixture.honourSlices();
     assert.deepEqual(await admitNativeDeploymentV1(fixture.options, 64n), { minimumContextSlot: 64n, ready_to_mine: false });
     const first = fixture.accountBytes();
@@ -447,8 +447,10 @@ test("deployment admission refuses code changed after it was verified, even when
       f.setAccount(programData(f), f.pins.programs.mining.owner, false, Buffer.concat([data, Buffer.alloc(8)]));
     }],
   ];
-  for (const [name, change] of changes) {
-    const fixture = await admissionFixture(address(tokenPrograms[0]), true, 20_000);
+  // Distinct code sizes give each fixture its own pins, so no case starts from an earlier
+  // case's verified code (the verified code is kept per process, by pins).
+  for (const [index, [name, change]] of changes.entries()) {
+    const fixture = await admissionFixture(address(tokenPrograms[0]), true, 30_000 + index);
     fixture.honourSlices();
     await admitNativeDeploymentV1(fixture.options, 64n);
     change(fixture);

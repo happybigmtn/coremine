@@ -97,13 +97,17 @@ const errorCode = (name: string) => {
   if (code === undefined) throw new Error(`The IDL has no ${name} error`);
   return code;
 };
+const WRONG_DOMAIN = errorCode("WrongDomain");
+const WRONG_WINDOW = errorCode("WrongWindow");
+const SEED_UNAVAILABLE = errorCode("SeedUnavailable");
+const EPOCH_ADVANCE_REQUIRED = errorCode("EpochAdvanceRequired");
 /** Mining transactions carry a check/advance prefix built for one latest epoch.
  * Signed bytes may land after another caller or a deadline moved that boundary;
  * only this program's own prefix refusing for exactly that reason is retryable. */
 export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknown): boolean {
   const failed = failedMiningInstruction(wireBase64, rpcError);
   return failed !== undefined && ["check_epoch_advance", "advance_epoch"].includes(failed.name)
-    && [errorCode("WrongDomain"), errorCode("EpochAdvanceRequired")].includes(failed.code);
+    && [WRONG_DOMAIN, EPOCH_ADVANCE_REQUIRED].includes(failed.code);
 }
 /** System program AccountAlreadyInUse, from creating an epoch account that already exists. */
 const ACCOUNT_ALREADY_IN_USE = 0;
@@ -111,12 +115,20 @@ const ACCOUNT_ALREADY_IN_USE = 0;
  * at once, the second fails because the first already made the state it would have made: its
  * epoch account exists (start_epoch: AccountAlreadyInUse), or the epoch moved on (WrongDomain,
  * WrongWindow, or SeedUnavailable for fix_seed). The loser rereads the chain and continues. */
+const LOST_EPOCH_RACES: Readonly<Record<string, ReadonlyArray<number>>> = {
+  start_epoch: [ACCOUNT_ALREADY_IN_USE, WRONG_DOMAIN, WRONG_WINDOW],
+  fix_seed: [WRONG_DOMAIN, WRONG_WINDOW, SEED_UNAVAILABLE],
+};
 export function isLostEpochRaceV1(instruction: string, code: number): boolean {
-  const races: Record<string, ReadonlyArray<number>> = {
-    start_epoch: [ACCOUNT_ALREADY_IN_USE, errorCode("WrongDomain"), errorCode("WrongWindow")],
-    fix_seed: [errorCode("WrongDomain"), errorCode("WrongWindow"), errorCode("SeedUnavailable")],
-  };
-  return races[instruction]?.includes(code) ?? false;
+  return LOST_EPOCH_RACES[instruction]?.includes(code) ?? false;
+}
+/** A start or seed refused in simulation with a lost-race code (the same codes also come from
+ * wrong accounts) counts as lost only when the chain, read at confirmed, shows the other miner's
+ * step: the epoch exists (start), or it was seeded or superseded (seed). */
+export function epochRaceWonByAnotherV1(step: { starting: boolean; number: bigint },
+  confirmed: { latestEpoch: bigint; seeded?: boolean }): boolean {
+  return step.starting ? confirmed.latestEpoch >= step.number
+    : confirmed.latestEpoch > step.number || confirmed.seeded === true;
 }
 /** A start or seed that landed and failed because it lost the race (see isLostEpochRaceV1).
  * Only the step instruction itself failing for exactly those reasons is retryable. */
@@ -751,11 +763,18 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
       if (!starting && unavailable && error instanceof SimulationRefused && error.instructionCustomError(2, unavailable.code))
         return result("waiting-starting-hash", "retry-later", epoch, number);
-      // Another miner's start or seed is ahead of the finalized reads: this one already fails in
-      // simulation (the step is the third instruction, after the compute budget). Reread later.
+      // Another miner's start or seed can be ahead of the finalized reads, so this one already
+      // fails in simulation (the step is the third instruction, after the compute budget). Wait
+      // and reread, but only when the confirmed chain shows that step; otherwise the refusal stands.
       const refused = error instanceof SimulationRefused ? customInstructionFailure(error.rpcError) : undefined;
-      if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code))
-        return result("pending", "refresh", epoch, number);
+      if (refused?.index === 2 && isLostEpochRaceV1(starting ? "start_epoch" : "fix_seed", refused.code)) {
+        const confirmed = { commitment: "confirmed" as const };
+        const now = await program.account.nativeCurrency.fetch(options.currency, confirmed);
+        const seeded = starting ? undefined : await program.account.nativeEpoch.fetchNullable(epoch, confirmed)
+          .then((read) => read.exists && new Uint8Array(read.data.seed).some(Boolean));
+        if (epochRaceWonByAnotherV1({ starting, number }, { latestEpoch: now.data.latestEpoch, seeded }))
+          return result("pending", "retry-later", epoch, number);
+      }
       throw error;
     }
     // A successful/finalized start or seed call may race a competing caller or be
