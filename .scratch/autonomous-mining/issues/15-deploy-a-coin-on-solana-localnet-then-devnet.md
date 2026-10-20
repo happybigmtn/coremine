@@ -24,3 +24,14 @@
 
 - Branch `rehearsal/solana-devnet-20261020` in `/home/r/Projects/coremine-worktrees/solana-devnet-20261020`. Build outputs, ledgers and logs are kept under `~/.cache/coremine-tmp/solana-devnet-20261020` (`solana/target` is a symlink to it).
 - Machine rules: run under `ionice -c3 nice -n 15`, set TMPDIR to the home-disk cache, and keep nothing in /tmp.
+
+**README walkthrough, as a new user (fresh worktree, 2026-10-20):**
+
+- `npm --prefix solana --silent run prepare:deployment -- configs/copper-local.json` printed the unsigned artifact (exit 0). The profile path is relative to `solana/`, because npm runs the script there; the README does not say so.
+- `npm --prefix solana --silent run smoke:validator` passed: 983 s, 103 transactions, 515,000 lamports in fees, 9 epochs started, all 8 checks true.
+- Gap: the README says "The founder signs and sends it", but no command does that. Added `tools/create-currency.ts`.
+- Gap: the README says the admission block "plus the pins of the four programs forms the deployment manifest", but no command produces those pins for a real deploy. Added `tools/deployment-manifest.ts`.
+- Gap: nobody holds the keypairs of the repository's program IDs (`FrYq6...`, `3ZvES...`). The main checkout's `target/deploy/solana-keypair.json` is `5Vif6...`, a random keypair written by `cargo build-sbf`. So `solana program deploy` can never deploy at those IDs, and a deploy without `--program-id` lands at a random address that `declare_id!` then refuses. Added `tools/program-ids.ts`; the runbook warns.
+- Gap: the smoke installs the programs at genesis. A real `solana program deploy` of the README's `--arch v2` build fails on a default 4.3 `solana-test-validator`, because SIMD-0500 (no new v0/v1/v2 deployments) is active there: "Detected sbpf_version required by the executable which are not enabled". It works on devnet, where SIMD-0500 is inactive, and locally with `--clone-feature-set` from devnet. The same sources build with `--arch v3`; the Gate's v3 build deploys to a default validator.
+- Gap: local rent is 6,960 lamports per byte, even with devnet's feature set cloned. Devnet's is 5,080 (SIMD-0437-2). Local costs therefore overstate devnet's by about 1.37 times.
+- Known (follow-ups): the cargo test line needs rustup's `cargo` first on PATH (`cargo +1.97.1`), the untracked `solana/target/legacy-ba87` artifacts and `uv sync`.
