@@ -20,6 +20,7 @@ import {
   signTransactionMessageWithSigners,
   address,
   type Address,
+  type Instruction,
   type Signature,
   type TransactionSigner,
   type createSolanaRpc,
@@ -105,11 +106,11 @@ export async function deployedProgramPin(rpc: Rpc, program: Address, code: Uint8
 /** The founder signs and sends the prepared create_currency_v3 instruction and waits until
  * it is finalized. */
 export async function sendPreparedCurrency(rpc: Rpc, instruction: { programAddress: Address;
-  accounts: ReadonlyArray<{ address: Address; role: number }>; dataBase64: string }, founder: TransactionSigner,
+  accounts?: Instruction["accounts"]; dataBase64: string }, founder: TransactionSigner,
   waitMs = 120_000): Promise<{ signature: Signature; slot: bigint; feeLamports: bigint }> {
   const { value: lifetime } = await rpc.getLatestBlockhash({ commitment: "finalized" }).send();
   const transaction = await signTransactionMessageWithSigners(appendTransactionMessageInstructions([{
-    programAddress: instruction.programAddress, accounts: instruction.accounts as never,
+    programAddress: instruction.programAddress, accounts: instruction.accounts ?? [],
     data: new Uint8Array(Buffer.from(instruction.dataBase64, "base64")) }],
   setTransactionMessageLifetimeUsingBlockhash(lifetime, setTransactionMessageFeePayerSigner(founder,
     createTransactionMessage({ version: 0 })))));

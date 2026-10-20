@@ -9,7 +9,7 @@
 // for the run. Nothing is signed for or sent to any other network.
 import { parseArgs } from "node:util";
 import { spawn, type ChildProcess } from "node:child_process";
-import { createHash, generateKeyPairSync } from "node:crypto";
+import { generateKeyPairSync } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { access, constants, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
@@ -18,19 +18,11 @@ import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   address,
-  appendTransactionMessageInstructions,
   createKeyPairSignerFromBytes,
   createSolanaRpc,
-  createTransactionMessage,
-  getAddressDecoder,
   getAddressEncoder,
-  getBase64EncodedWireTransaction,
   getProgramDerivedAddress,
-  getSignatureFromTransaction,
   getU64Encoder,
-  setTransactionMessageFeePayerSigner,
-  setTransactionMessageLifetimeUsingBlockhash,
-  signTransactionMessageWithSigners,
   type Address,
   type Signature,
 } from "@solana/kit";
@@ -40,10 +32,10 @@ import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
 import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
 import { prepareNativeDeployment } from "../client/deployment.js";
-import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
+import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1 } from "../client/native-client.js";
+import { recordedPin, sendPreparedCurrency, upgradeablePin } from "../client/network-deployment.js";
 
 const SOLANA = dirname(dirname(fileURLToPath(import.meta.url)));
-const UPGRADEABLE_LOADER = address("BPFLoaderUpgradeab1e11111111111111111111111");
 const SYSTEM = address("11111111111111111111111111111111");
 const TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
@@ -55,7 +47,6 @@ class Refused extends Error {
 }
 const log = (event: Record<string, unknown>) => process.stderr.write(`${JSON.stringify({ smoke: event })}\n`);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
-const sha256 = (bytes: Uint8Array) => `0x${createHash("sha256").update(bytes).digest("hex")}`;
 const json = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
   typeof item === "bigint" ? item.toString() : item);
 
@@ -115,51 +106,7 @@ async function newKeypair(path: string) {
   return createKeyPairSignerFromBytes(Uint8Array.from(bytes));
 }
 
-/** Loader-v3 accounts of a program installed at genesis from `code` with the validator's
- * `none` upgrade authority, which it stores as the system program address. Built from the
- * local artifact, not read from the RPC being admitted. */
-async function genesisUpgradeablePin(program: Address, code: Uint8Array): Promise<NativeExecutablePinV1> {
-  const [programData] = await getProgramDerivedAddress({ programAddress: UPGRADEABLE_LOADER,
-    seeds: [getAddressEncoder().encode(program)] });
-  const account = new Uint8Array(36);
-  account[0] = 2;
-  account.set(getAddressEncoder().encode(programData), 4);
-  const data = new Uint8Array(45 + code.length);
-  data[0] = 3; // ProgramData, installed at slot 0
-  data[12] = 1; // Some(upgrade authority) = the system program address (all zero bytes)
-  data.set(code, 45);
-  return { owner: UPGRADEABLE_LOADER, accountSha256: sha256(account), codeSha256: sha256(code),
-    programData: { address: programData, accountSha256: sha256(data), upgradeAuthority: SYSTEM } };
-}
-
 type Rpc = ReturnType<typeof createSolanaRpc>;
-async function accountBytes(rpc: Rpc, key: Address) {
-  const { value } = await rpc.getAccountInfo(key, { encoding: "base64", commitment: "finalized" }).send();
-  if (!value) throw new Error(`account ${key} is missing`);
-  return { owner: value.owner, bytes: new Uint8Array(Buffer.from(value.data[0], "base64")) };
-}
-
-/** The token and associated-token programs the validator release ships, recorded from the
- * validator this run launched before anything else was sent to it. */
-async function bundledPin(rpc: Rpc, program: Address): Promise<NativeExecutablePinV1> {
-  const account = await accountBytes(rpc, program);
-  if (account.owner !== UPGRADEABLE_LOADER)
-    return { owner: account.owner, accountSha256: sha256(account.bytes), codeSha256: sha256(account.bytes) };
-  const programData = getAddressDecoder().decode(account.bytes.slice(4, 36));
-  const data = (await accountBytes(rpc, programData)).bytes;
-  return { owner: account.owner, accountSha256: sha256(account.bytes), codeSha256: sha256(data.slice(45)),
-    programData: { address: programData, accountSha256: sha256(data),
-      upgradeAuthority: data[12] === 0 ? null : getAddressDecoder().decode(data.slice(13, 45)) } };
-}
-async function waitFinalized(rpc: Rpc, signature: Signature) {
-  for (let attempt = 0; attempt < 600; attempt++) {
-    const [status] = (await rpc.getSignatureStatuses([signature]).send()).value;
-    if (status?.err) throw new Error(`transaction ${signature} failed: ${json(status.err)}`);
-    if (status?.confirmationStatus === "finalized") return;
-    await sleep(200);
-  }
-  throw new Error(`transaction ${signature} was not finalized`);
-}
 
 interface Validator { rpcUrl: string; stop: () => Promise<void> }
 async function startValidator(binary: string, directory: string, mint: Address, ticksPerSlot: number,
@@ -273,9 +220,15 @@ async function smoke(argv: ReadonlyArray<string>) {
     const rpc = createSolanaRpc(validator.rpcUrl);
     const genesis = await rpc.getGenesisHash().send();
     const programs: NativeDeploymentAdmissionV1["programs"] = {
-      mining: await genesisUpgradeablePin(PROGRAM, new Uint8Array(await readFile(mining))),
-      gate: await genesisUpgradeablePin(TOKEN_GATE, new Uint8Array(await readFile(gate))),
-      token: await bundledPin(rpc, TOKEN), associated: await bundledPin(rpc, ASSOCIATED) };
+      // Installed at genesis (slot 0) with the validator's `none` upgrade authority, which it
+      // stores as the system program address; rebuilt from the local artifacts, not read back.
+      mining: await upgradeablePin({ program: PROGRAM, code: new Uint8Array(await readFile(mining)), slot: 0n,
+        upgradeAuthority: SYSTEM }),
+      gate: await upgradeablePin({ program: TOKEN_GATE, code: new Uint8Array(await readFile(gate)), slot: 0n,
+        upgradeAuthority: SYSTEM }),
+      // The token and associated-token programs the validator release ships, recorded from the
+      // validator this run launched before anything else was sent to it.
+      token: await recordedPin(rpc, TOKEN), associated: await recordedPin(rpc, ASSOCIATED) };
 
     // Short windows and a small T (squarings) sized for a fast local validator. The
     // declared budgets still have to fit the windows, as the preparer requires.
@@ -286,14 +239,7 @@ async function smoke(argv: ReadonlyArray<string>) {
         admissionInclusionSeconds: "10" } });
     await writeFile(join(directory, "deployment-artifact.json"), JSON.stringify(prepared, null, 2), { mode: 0o600 });
     log({ step: "deploy", currency: prepared.currency, genesis });
-    const { value: lifetime } = await rpc.getLatestBlockhash({ commitment: "finalized" }).send();
-    const deployment = await signTransactionMessageWithSigners(appendTransactionMessageInstructions([{
-      programAddress: prepared.instruction.programAddress, accounts: prepared.instruction.accounts,
-      data: new Uint8Array(Buffer.from(prepared.instruction.dataBase64, "base64")) }],
-    setTransactionMessageLifetimeUsingBlockhash(lifetime, setTransactionMessageFeePayerSigner(payer,
-      createTransactionMessage({ version: 0 })))));
-    await rpc.sendTransaction(getBase64EncodedWireTransaction(deployment), { encoding: "base64" }).send();
-    await waitFinalized(rpc, getSignatureFromTransaction(deployment));
+    await sendPreparedCurrency(rpc, prepared.instruction, payer);
 
     await writeFile(join(worker, "deployment.json"), JSON.stringify({ ...prepared.admission, programs }, null, 2),
       { mode: 0o600 });
