@@ -5,10 +5,13 @@ when a transaction is "sent, outcome unknown", and what sending one would cost a
 `perp_services/aggregator.py` send through a `Sender`; a check made before anything is signed (a preflight, or
 "can the sending address pay to record this itself?") asks the same `Sender`, so it cannot disagree with the send.
 
-- **Gas limit.** The node's estimate, asked from the sending address on the pending state, twice and 200,000
-  more, and never above the largest kind of block of the settings file (a limit above it is never included)
-  nor below the estimate. One policy for every program; a call whose estimate is known to come out too low (a
-  `mine` call, whose skipped items do not fail it) is given its own counted limit by its caller.
+- **Gas limit.** The node's estimate, asked from the sending address on the pending state, with a quarter of it
+  more and at least 200,000 more, never above the largest kind of block of the settings file (a limit above it
+  is never included) nor below the estimate. One policy for every program, chosen over the two it replaces
+  (twice the estimate and 200,000 for the miners, a quarter and 100,000 for the aggregator): the margin of a
+  small call stays at least what the miners gave it, and a large list of commitments is not given a whole
+  block, which would wait for an empty one and need twice the funds. A call whose estimate is known to come out
+  too low (a `mine` call, whose skipped items do not fail it) is given its own counted limit by its caller.
 - **Price.** A `Pricing`: the first bid is the price the node reports times `first_multiple`, never above the
   highest bid, which is the user's highest price or the reported price times `highest_multiple`. A one-shot
   sender (`ONE_SHOT`) bids twice the reported price and never replaces; a replacing one (`keep_mining.py`) starts
@@ -29,7 +32,7 @@ import time
 
 from perp_services.chain_view import RpcError
 
-GAS_MULTIPLE, GAS_MARGIN = 2, 200_000
+GAS_HEADROOM_DIVISOR, LEAST_GAS_HEADROOM = 4, 200_000
 
 
 def as_hex(data):
@@ -62,9 +65,10 @@ ONE_SHOT = Pricing()
 @dataclass(frozen=True)
 class Handed:
     """A transaction an endpoint holds, or may hold: `answered` is False when none answered the hand-over, and
-    `transaction` is then the hash computed here."""
+    `transaction` is then the hash computed here; `problems` are what the endpoints before it said."""
     transaction: str
     answered: bool
+    problems: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -90,7 +94,8 @@ class Sender:
 
     def limit_for(self, estimate):
         """The gas limit given to a call the node estimated at `estimate`."""
-        return max(estimate, min(GAS_MULTIPLE * estimate + GAS_MARGIN, self.largest_block))
+        headroom = max(estimate // GAS_HEADROOM_DIVISOR, LEAST_GAS_HEADROOM)
+        return max(estimate, min(estimate + headroom, self.largest_block))
 
     def gas_limit(self, to, data):
         """The gas limit of a call of `to` with `data`, from the node's estimate; `NotSent` when it would refuse."""
@@ -131,14 +136,14 @@ class Sender:
         raw, problems, no_answer = as_hex(signed.raw_transaction), [], False
         for endpoint in self.rpcs:
             try:
-                return Handed(endpoint('eth_sendRawTransaction', [raw]), True)
+                return Handed(endpoint('eth_sendRawTransaction', [raw]), True, tuple(problems))
             except RpcError as error:       # the endpoint answered, and refused it
                 problems.append(str(error))
             except OSError as error:        # no answer: the endpoint may hold it
                 no_answer = True
                 problems.append(str(error))
         if no_answer:
-            return Handed(as_hex(signed.hash), False)
+            return Handed(as_hex(signed.hash), False, tuple(problems))
         raise NotSent('unavailable', f'no endpoint took the transaction: {problems}')
 
     def receipt(self, transactions):
@@ -151,11 +156,13 @@ class Sender:
         return None, None
 
     def held(self, transactions, nonce=None):
-        """Whether an endpoint may still hold one of `transactions`: it counts a waiting transaction of the
-        sender at `nonce`, or shows one of them by its hash. An endpoint that does not answer leaves it held."""
-        sender = self.account.address
-        try:
-            for endpoint in self.rpcs:
+        """Whether an endpoint may still hold one of `transactions`: one that answers counts a waiting
+        transaction of the sender at `nonce`, or shows one of them by its hash. An endpoint that does not answer
+        (or answers nonsense) is not asked further; when none answers, it is held, since nothing says it is gone.
+        One endpoint that keeps failing thus never holds a transaction forever."""
+        sender, answered = self.account.address, False
+        for endpoint in self.rpcs:
+            try:
                 if nonce is not None:
                     included = int(endpoint('eth_getTransactionCount', [sender, 'latest']), 16)
                     waiting = int(endpoint('eth_getTransactionCount', [sender, 'pending']), 16)
@@ -164,9 +171,10 @@ class Sender:
                 if any(endpoint('eth_getTransactionByHash', [transaction]) is not None
                        for transaction in transactions):
                     return True
-        except (RpcError, OSError, ValueError, TypeError):
-            return True
-        return False
+                answered = True
+            except (RpcError, OSError, ValueError, TypeError):
+                continue
+        return not answered
 
     def send(self, to, data, *, receipt_seconds, until=None, clock=time.time, pause=lambda: time.sleep(1),
              told=None):

@@ -59,15 +59,17 @@ def sender(*endpoints, pricing=ONE_SHOT, gas_limits=(30_000_000,)):
 
 
 class GasLimitTests(unittest.TestCase):
-    def test_the_limit_is_twice_the_estimate_and_a_margin_estimated_from_the_sender_on_pending(self):
+    def test_the_limit_is_the_estimate_from_the_sender_on_pending_and_a_quarter_more_at_least_200000(self):
         endpoint = Endpoint(estimate=100_000)
         sending, account = sender(endpoint)
-        self.assertEqual(sending.gas_limit(MINE, b'\x01\x02'), 400_000)
+        self.assertEqual(sending.gas_limit(MINE, b'\x01\x02'), 300_000)
+        self.assertEqual(sending.limit_for(2_000_000), 2_500_000)
+        self.assertEqual(sending.limit_for(15_000_000), 18_750_000)    # a long list is not given a whole block
         self.assertEqual(endpoint.asked, [('eth_estimateGas', [{'from': account.address, 'to': MINE,
                                                                 'data': '0x0102'}, 'pending'])])
 
     def test_the_limit_is_never_above_the_largest_kind_of_block(self):
-        sending, _ = sender(Endpoint(estimate=600_000), gas_limits=(500_000, 1_000_000))
+        sending, _ = sender(Endpoint(estimate=900_000), gas_limits=(500_000, 1_000_000))
         self.assertEqual(sending.gas_limit(MINE, b'\x01'), 1_000_000)
         self.assertEqual(sending.limit_for(1_200_000), 1_200_000)     # never below what the node estimated
 
@@ -102,7 +104,7 @@ class PriceTests(unittest.TestCase):
     def test_the_most_a_transaction_costs_is_its_limit_at_the_highest_bid(self):
         sending, _ = sender(Endpoint(estimate=100_000, price=10), pricing=Pricing(1, 8))
         self.assertEqual(sending.max_cost(gas=400_000), 400_000 * 80)
-        self.assertEqual(sending.max_cost(to=MINE, data=b'\x01'), 400_000 * 80)
+        self.assertEqual(sending.max_cost(to=MINE, data=b'\x01'), 300_000 * 80)
 
     def test_the_cost_asked_before_sending_is_estimated_as_the_send_estimates_it(self):
         asking, sending = Endpoint(), Endpoint()
@@ -177,8 +179,11 @@ class WhereaboutsTests(unittest.TestCase):
         self.assertTrue(sender(Endpoint(eth_getTransactionByHash=dict(hash='0x01')))[0].held(['0x01']))
         self.assertFalse(sender(Endpoint())[0].held(['0x01']))
 
-    def test_an_endpoint_that_does_not_answer_leaves_a_transaction_held(self):
-        self.assertTrue(sender(Endpoint(eth_getTransactionByHash=OSError('reset')))[0].held(['0x01']))
+    def test_an_endpoint_that_does_not_answer_leaves_a_transaction_held_unless_another_says_it_is_gone(self):
+        failing = Endpoint(eth_getTransactionByHash=OSError('reset'))
+        self.assertTrue(sender(failing)[0].held(['0x01']))
+        self.assertFalse(sender(failing, Endpoint())[0].held(['0x01']))
+        self.assertTrue(sender(failing, Endpoint(eth_getTransactionByHash=dict(hash='0x01')))[0].held(['0x01']))
 
 
 if __name__ == '__main__':

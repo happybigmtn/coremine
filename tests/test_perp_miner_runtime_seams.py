@@ -138,7 +138,7 @@ class SendTransactionTests(Fixture):
             receipt = run.send('advance', 'advance()', until=1234)
         self.assertIsNone(receipt)
         self.assertEqual(handed, [(self.address, 'advance', MINE, '0x' + mine_epoch.selector('advance()').hex(),
-                                   2 * 50_000 + 200_000, 2 * 7, 1234)])
+                                   50_000 + 200_000, 2 * 7, 1234)])
         self.assertEqual(run.unconfirmed, '0x' + 'ab' * 32)
         said = json.loads(printed.getvalue())
         self.assertEqual((said['step'], said['code'], said['sent']), ('sent', 'sent_unconfirmed', 'sent_unknown'))

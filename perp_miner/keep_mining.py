@@ -1048,7 +1048,7 @@ class Mining(Run):
             # on the chain like any other.
             say('sent', action=pending.action, transaction=handed.transaction, block_number=None,
                 code='sent_unconfirmed', sent='sent_unknown', nonce=pending.nonce, gas_price=str(price),
-                reason='no answer to the hand-over', **self.described(pending.parts))
+                reason=f'no answer to the hand-over: {list(handed.problems)}'[:300], **self.described(pending.parts))
         return True
 
     def transactions(self):

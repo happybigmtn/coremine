@@ -158,8 +158,8 @@ wait rule and the release rule), the chain's settings file and the comparison of
 - **Collecting.** When the mine reports the epoch final it sends `collect` for its recipient.
 - **Reads and transactions.** Every read of the mine goes through the comparison of endpoints at the latest block
   all of them have; while they disagree the program waits and says so. A transaction is simulated first
-  (`eth_estimateGas`), and one the mine would refuse is not sent. Its gas limit is twice the estimate and 200,000
-  more, never above the largest kind of block of the settings file, and it is bid at twice the price the node
+  (`eth_estimateGas`), and one the mine would refuse is not sent. Its gas limit is the estimate with a quarter of it
+  more, and at least 200,000 more, never above the largest kind of block of the settings file, and it is bid at twice the price the node
   reports: the policy of `perp_services/transaction_sender.py`, which every program here (the aggregator and
   `keep_mining.py` included) sends through, and which a check before signing asks what a transaction would cost
   at most. It is handed to the first endpoint that takes it and awaited there. When no receipt has come after `--receipt-seconds` the program prints `sent_unconfirmed`
