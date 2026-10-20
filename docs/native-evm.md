@@ -35,6 +35,16 @@ and every configuration's proofs, and is outside this extraction's authority;
 `tests/test_coremine_generic_kit.py` allows them, and citations of the inherited
 specification under `docs/specs/prrp/`, and no other PRRP name in kit sources.
 
+`PrrpMine` and `PrrpToken` keep their own `block.chainid == 31337` test for the
+legacy toy fixture parameters rather than asking their chain layer
+(`_chainKind(block.chainid) == ChainKind.Local`). Both PRRP layers list exactly
+31337 as local, so the answer would be the same, but the call compiles to other
+constructor code: with metadata off, the runtime code of both contracts under the
+default and elysium profiles stays the same and their creation code does not
+(compared 2026-10-20 with the hashes `scripts/coremine_configured_artifacts.py` gives for main
+84edb30). Ticket 11 holds PRRP's creation and runtime code byte-identical, so the
+literal stays until a PRRP release is rebuilt anyway.
+
 Generic vectors and deployments supply their own parameters explicitly. EVM amounts have 18 minor-unit decimals;
 Solana amounts will require a separate explicit deployment unit and checked u64
 conversion. Independently deployed currencies have independent supplies.
@@ -103,7 +113,11 @@ answer in JSON. The worker speaks the mine's interface (version 2).
 It mines only on a local chain on this machine, or on a chain that a configuration
 lists in `configurations/checked-chains.json` with every fact of its shipped
 settings file, unless the command repeats the settings file's chain number with
-`--non-local-chain-id`, the explicit opt-in.
+`--non-local-chain-id`, the explicit opt-in. The opt-in admits only a chain number
+that is neither the local one nor a checked one, and its endpoints still use HTTPS
+or HTTP on this machine. One module decides all of this, and which aggregator and
+listening addresses a program uses: `perp_services/sending_chains.py`, where "on
+this machine" means `localhost` or a loopback IP literal (127.0.0.0/8, ::1).
 That opt-in authorizes no deployment, signing or use of capital; a public run
 also needs a modulus with unknown factors and the chain's own measured margins.
 The full description is in [the miner's guide](../perp_miner/README.md), section

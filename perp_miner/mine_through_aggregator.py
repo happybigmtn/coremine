@@ -40,16 +40,13 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mine_epoch import (AGAIN, LOCAL_HOSTS, NOT_UNDER_A_ROOT, ZERO_ADDRESS, Refused, Run, as_hex, options, say,
-                        selector)
+from mine_epoch import AGAIN, NOT_UNDER_A_ROOT, ZERO_ADDRESS, Refused, Run, as_hex, options, say, selector
 from eth_abi import decode, encode
 from eth_utils import keccak, to_checksum_address
-from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
 from perp_services.chain_view import RpcError
-from perp_services.sending_chains import NotAdmitted, admit, endpoint_allowed
+from perp_services.sending_chains import AGGREGATOR, allowed
 
 LEAVES_RECORDED = as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))
 ROOT_RECORDED = as_hex(keccak(text='RootRecorded(uint256,bytes32,bytes32)'))
@@ -107,31 +104,8 @@ def root_of(commitment, position, path):
     return node
 
 
-def configured_chain(path):
-    """Whether the settings file names a chain with a checked configuration. A file that cannot be read or is not
-    admitted is refused by the run itself, with the reason; here it only keeps the aggregator on this machine."""
-    try:
-        return admit(load_chain_settings(path)) == 'configured'
-    except (InvalidChainSettings, NotAdmitted):
-        return False
-
-
-def https_service(url):
-    return endpoint_allowed(url) and urlsplit(url).scheme == 'https'
-
-
 class Relayed(Run):
     def __init__(self, args):
-        # Before the key file is read or any connection is opened.
-        if args.tip < 0:
-            raise Refused('invalid_field', 'a tip is a whole number of token base units', field='tip')
-        public = configured_chain(args.settings)
-        for url in args.aggregator:
-            parts = urlsplit(url)
-            if not (parts.scheme == 'http' and parts.hostname in LOCAL_HOSTS or public and https_service(url)):
-                raise Refused('not_a_local_chain', f'{url}: this program speaks to an aggregator on this machine, '
-                              'or over HTTPS on a chain with a checked configuration, and to no other',
-                              field='aggregator')
         super().__init__(args)
         self.tip = args.tip
         self.payee = to_checksum_address(self.address('payee', args.payee)) if args.payee else None
@@ -145,6 +119,15 @@ class Relayed(Run):
                 raise Refused('invalid_field', f'the recipient key file cannot be used: {error}',
                               field='recipient-key-file')
         self.aggregators = []          # those that answered with terms for this chain and mine, in the order given
+
+    def before_keys(self):
+        if self.args.tip < 0:
+            raise Refused('invalid_field', 'a tip is a whole number of token base units', field='tip')
+        for url in self.args.aggregator:
+            if not allowed(url, AGGREGATOR, self.admission):
+                raise Refused('not_a_local_chain', f'{url}: this program speaks to an aggregator on this machine, '
+                              'or over HTTPS on a chain with a checked configuration, and to no other',
+                              field='aggregator')
 
     # ------------------------------------------------------------------ before computing
 

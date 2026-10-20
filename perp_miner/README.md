@@ -348,7 +348,9 @@ Without more, the worker sends transactions only on the local chain on this mach
 checked configuration (as `mine_epoch.py`): a settings file of any other chain number, or with an endpoint off this
 machine, is refused (`not_a_local_chain`) before the key file is read.
 `--non-local-chain-id <chain number>` is the explicit opt-in: it must give the chain number of the settings file
-again, and any other number is refused the same way. The opt-in changes nothing else; every check above holds.
+again, and any other number is refused the same way. It admits only a chain number that is neither the local one
+nor one with a checked configuration (a file of a checked chain must still match its checked facts), and its
+endpoints must still use HTTPS, or HTTP on this machine. The opt-in changes nothing else; every check above holds.
 Running on a public chain needs a mine deployed with a modulus whose factors nobody knows, the deployment's own
 measured margins and gas figures, and its own authorization: this program, its tests and its opt-in authorize no
 deployment, signing or use of capital.
