@@ -15,8 +15,24 @@ bundle="${1:?usage: install-worker-host.sh <bundle> <branch> <template> <manifes
 branch="${2:?}"; template="${3:?}"; manifest="${4:?}"
 HOME_DIR=/home/coremine
 id coremine >/dev/null 2>&1 || useradd --system --create-home --home-dir "$HOME_DIR" --shell /usr/sbin/nologin coremine
-as() { (cd "$HOME_DIR" && runuser -u coremine -- env HOME="$HOME_DIR" TMPDIR="$HOME_DIR/tmp" PATH=/usr/local/bin:/usr/bin:/bin "$@"); }
+# The worker's own Node in its home (a system Node may belong to another service and not be
+# readable by this user): the official release, checked against its published SHA-256.
+NODE_VERSION="${COREMINE_NODE_VERSION:-v22.23.2}"
+NODE_DIR="$HOME_DIR/node"
+PATH_FOR_WORKER="$NODE_DIR/bin:/usr/bin:/bin"
+as() { (cd "$HOME_DIR" && runuser -u coremine -- env HOME="$HOME_DIR" TMPDIR="$HOME_DIR/tmp" PATH="$PATH_FOR_WORKER" "$@"); }
 install -d -o coremine -g coremine -m 700 "$HOME_DIR" "$HOME_DIR/worker" "$HOME_DIR/tmp"
+if [[ "$(as node --version 2>/dev/null)" != "$NODE_VERSION" ]]; then
+  tarball="node-$NODE_VERSION-linux-x64.tar.xz"
+  as curl -fsSL -o "$HOME_DIR/tmp/$tarball" "https://nodejs.org/dist/$NODE_VERSION/$tarball"
+  expected=$(curl -fsSL "https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt" | awk -v f="$tarball" '$2 == f {print $1}')
+  [[ -n "$expected" && "$(sha256sum "$HOME_DIR/tmp/$tarball" | cut -d' ' -f1)" == "$expected" ]] \
+    || { echo "the Node $NODE_VERSION download does not match its published SHA-256" >&2; exit 1; }
+  as rm -rf "$NODE_DIR"
+  as mkdir -p "$NODE_DIR"
+  as tar -xJf "$HOME_DIR/tmp/$tarball" -C "$NODE_DIR" --strip-components=1
+  as rm -f "$HOME_DIR/tmp/$tarball"
+fi
 install -o coremine -g coremine -m 600 "$bundle" "$HOME_DIR/coremine.bundle"
 if [[ -d "$HOME_DIR/coremine/.git" ]]; then
   as git -C "$HOME_DIR/coremine" fetch -q "$HOME_DIR/coremine.bundle" "$branch"
@@ -29,14 +45,15 @@ as npm --prefix "$HOME_DIR/coremine/solana" ci --ignore-scripts --no-audit --no-
 W="$HOME_DIR/worker"
 keypair() { # <file>: the public key of a keypair file made here, created if missing
   local tool=(node --import tsx tools/new-keypair.ts)
-  [[ -f "$W/$1" ]] || (cd "$HOME_DIR/coremine/solana" && runuser -u coremine -- env HOME="$HOME_DIR" "${tool[@]}" "$W/$1") >/dev/null
-  (cd "$HOME_DIR/coremine/solana" && runuser -u coremine -- env HOME="$HOME_DIR" "${tool[@]}" --public-key "$W/$1")
+  [[ -f "$W/$1" ]] || (cd "$HOME_DIR/coremine/solana" && runuser -u coremine -- env HOME="$HOME_DIR" PATH="$PATH_FOR_WORKER" \
+    "${tool[@]}" "$W/$1") >/dev/null
+  (cd "$HOME_DIR/coremine/solana" && runuser -u coremine -- env HOME="$HOME_DIR" PATH="$PATH_FOR_WORKER" "${tool[@]}" --public-key "$W/$1")
 }
 payer=$(keypair id.json)
 recipient=$(keypair recipient.json)
 install -o coremine -g coremine -m 600 "$manifest" "$W/deployment.json"
 if [[ ! -f "$W/worker.json" ]]; then
-  RECIPIENT="$recipient" node -e "const c = JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'));
+  RECIPIENT="$recipient" "$NODE_DIR/bin/node" -e "const c = JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'));
     c.recipient = process.env.RECIPIENT; process.stdout.write(JSON.stringify(c, null, 2) + '\n');" "$template" > "$W/worker.json"
   chown coremine:coremine "$W/worker.json"; chmod 600 "$W/worker.json"
 fi

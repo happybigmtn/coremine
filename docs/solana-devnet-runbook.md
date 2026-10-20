@@ -147,9 +147,11 @@ program close --buffers --authority $COREMINE_DEPLOYER -u devnet`.
 
 ## 5. Start the miners
 
-Each host runs one worker under an unprivileged `coremine` user. A host needs Linux with
-systemd, Node 22.12+, git, a C compiler, make and the GMP headers. It does not need the
-Solana CLI. From the deploying machine:
+Each host runs one worker under an unprivileged `coremine` user. A host needs Linux x86-64
+with systemd, curl, git, a C compiler, make and the GMP headers. The installer puts the
+official Node release (checked against its published SHA-256) in `/home/coremine/node`,
+because a system Node can belong to another service. A host does not need the Solana CLI.
+From the deploying machine:
 
 ```sh
 git bundle create coremine.bundle deploy/<branch>
@@ -177,7 +179,7 @@ covers exit 1. Exit 2, a refusal such as `insufficient_funds`, is left stopped
 Operate a host:
 
 ```sh
-W="runuser -u coremine -- env HOME=/home/coremine node --import tsx client/worker.ts"
+W="runuser -u coremine -- env HOME=/home/coremine PATH=/home/coremine/node/bin:/usr/bin:/bin node --import tsx client/worker.ts"
 ssh root@<host> "cd /home/coremine/coremine/solana && $W status --config /home/coremine/worker/worker.json"
 ssh root@<host> systemctl stop coremine-worker                       # graceful: SIGTERM to the worker only
 ssh root@<host> "cd /home/coremine/coremine/solana && $W stop --config /home/coremine/worker/worker.json"   # same, from the worker
