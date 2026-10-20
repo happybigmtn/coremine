@@ -205,9 +205,21 @@ It reads every transaction each payer signed after the slot, and checks:
 - each payer's debit as fees plus the rent still locked in accounts it created;
 - the mint supply against `minedTotal` and against the sum of the rewards.
 
-It also reports compute units per instruction and the rent locked and refunded. Run it once
-the workers are stopped, or between their epochs. Its `status.json` inputs are each host's
+It also reports compute units per instruction and the rent locked and refunded. Run it after
+`systemctl stop coremine-worker` on every host. Its `status.json` inputs are each host's
 `status` output.
+
+A worker stopped during its proof upload holds one sent transaction that it has not yet
+journaled. Pass that transaction with `--in-flight <signature>` (the `pending.signature` in
+the host's `journeys/*/mining/journey.json`): the debit then includes it, and the comparison
+with the worker's totals leaves it out.
+
+Public devnet allows about 100 requests per 10 s per IP, and reading roughly 300 transactions
+per worker hits that limit. Run the reconciliation for each worker on its own host, which
+has its own IP. Each run then checks that one worker; the global check is that the
+recipients' rewards sum to the mint supply. Restart the workers within one proof window,
+or their open journeys expire. An expired journey recovers its proof and commitment rent,
+but its epoch earns nothing.
 
 ## 7. Record of the 2026-10-20 devnet deployment
 
@@ -243,3 +255,41 @@ program.
 Miners ran on `miner-01` to `miner-08` and `miner-10`, one worker each, under systemd as the
 `coremine` user. Each host has its own payer and recipient, generated on the host
 (`hosts.jsonl`).
+
+Results, 2026-10-20 05:47 to 08:30 UTC (evidence: `summary.json`, `status/`, `reconcile/`):
+
+- **Competition.** All nine workers mined the same epochs: 1, 3 and 5. Each had count 9 and
+  collectedCount 9, so each recipient holds 333,333,333 (3 × 1,000 CMDEV / 9). Mint supply =
+  minedTotal = the sum of the nine rewards = 2,999,999,997. Eight epochs were started.
+- **Reconciliation.** Every per-worker check passed for all nine (run on each host after a
+  graceful stop at 07:35, with seven in-flight signatures counted apart): fees and succeeded
+  and failed transactions against status, rewards against chain, debit equal to fees plus
+  locked rent, and balance equal to the baseline (150,000,000) minus the debit.
+- **Cost per collected epoch, per worker.**
+  - Fees: about 101 transactions at 5,000 lamports, about 505,000 lamports in all.
+  - Refunded within the epoch: the commitment (1,463,040), the proof (12,232,640) and the
+    claim (1,503,680).
+  - Locked:
+    - each epoch account the worker happened to start: 2,032,000;
+    - the recipient's token account, once: 1,488,440.
+- **Compute units.** The maximum was 1,242,627 (88.75 % of 1.4 M) for
+  `check_epoch_advance+advance_native_proof`, the same as on localnet.
+- **Kill and restart.** At 06:34 the worker on `miner-03` was SIGKILLed (`systemctl kill -s
+  SIGKILL --kill-whom=main`). systemd restarted it 60 s later; it resumed, recorded epoch 1
+  as collected, and continued with epoch 3.
+- **Stop and status.** On `miner-10`, `status` reported `running`. The `stop` command exited
+  `stop_requested`, left no miner running and the unit inactive, and `status` then reported
+  `stopped`. `systemctl start` resumed.
+- **Graceful restarts.** All nine services were stopped and started three times, for two code
+  updates and the reconciliation. The open journeys resumed every time.
+- **RPC.** Every worker logged an `rpcRetry` (HTTP 429, Retry-After 10 s) about every 6 to 7
+  seconds while active, about 100 in its first quarter hour. With the once-per-run code
+  verification, a proof step took about 12 to 15 s, so the 96-step upload took about 20 to
+  23 minutes. That is longer than the 15-minute work window, so the workers mined every
+  other epoch.
+- **Expiry (found and fixed).** Epoch 7 expired while the workers were stopped for the
+  reconciliation, and the code running then left each worker's proof and commitment rent
+  locked: 9 × 13,695,680 lamports, about 0.123 SOL. The fix (commit `fix(native-client): an
+  expired journey recovers its proof and commitment rent`) is deployed on the hosts. The rent
+  already locked can be closed by each miner's key with `close_native_proof` and
+  `close_native_commitment`; no command for that exists yet.
