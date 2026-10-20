@@ -378,6 +378,13 @@ impl Scenario {
         self.authority != Authority::Gift
     }
     fn run(self) {
+        // Membership evidence and tip authority are exercised only by the
+        // independent and budgeted mining journeys.
+        assert!(
+            matches!(self.journey, Journey::Independent | Journey::Budget)
+                || (self.evidence == Evidence::Direct && self.authority == Authority::Gift),
+            "{self:?} combines a journey with evidence or authority it does not exercise"
+        );
         run_native_client_scenario(self);
     }
     /// The client phases, each run as its own process against the same bank.
@@ -455,7 +462,8 @@ impl Scenario {
         match self.journey {
             Journey::EpochDeadline => 5,
             Journey::EpochEarlyExpiry => 4,
-            _ => 3,
+            Journey::EpochBootstrap => 3,
+            journey => unreachable!("{journey:?} is not a bootstrap journey"),
         }
     }
 }
@@ -1173,11 +1181,11 @@ fn run_native_client_scenario(scenario: Scenario) {
         }
     }
     if admission {
-        assert_eq!(lost,0); assert_eq!(committed,1,"only genuine currency creation; no epoch/miner/proof transaction");
+        assert_eq!(lost,scenario.lost_responses()); assert_eq!(committed,1,"only genuine currency creation; no epoch/miner/proof transaction");
         std::fs::remove_dir_all(&directory).unwrap(); return;
     }
     if worker {
-        assert_eq!(lost, 0);
+        assert_eq!(lost, scenario.lost_responses());
         assert!(held.is_none());
         // Currency creation, then exactly one transaction per worker journal action (the first
         // epoch's start and seed, then per epoch its commitment, 96 proof-phase submissions,

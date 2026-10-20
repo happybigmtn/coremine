@@ -616,19 +616,6 @@ pub fn write_chunk(
         },
     )
 }
-/// A currency with a long work window and no epoch yet, for epoch start/seed tests.
-pub fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
-    let super::Mine {
-        svm,
-        payer,
-        currency,
-        ..
-    } = super::Mine::currency(identity, anchor_spl::token::Token::id(), |parameters| {
-        parameters.work_window = 1000;
-        parameters.earliest_start = 0;
-    });
-    (svm, payer, currency)
-}
 pub fn fix_seed_instruction(currency: Address, epoch: Address) -> Instruction {
     ix(
         solana::instruction::FixSeed {},
@@ -914,7 +901,7 @@ pub fn pda_tip_authorize(
             instructions: solana_sdk_ids::sysvar::instructions::id(),
         },
     );
-    instruction.program_id = Address::new_from_array([37; 32]);
+    instruction.program_id = ADVANCE_PROXY;
     // The owned controller uses the same generated tip/payee wire followed by
     // two actual wincode bool arguments; only its CPI recipient is a signer.
     instruction
@@ -1057,7 +1044,7 @@ pub fn pda_work_call(
             instructions: solana_sdk_ids::sysvar::instructions::id(),
         },
     );
-    call.program_id = Address::new_from_array([37; 32]);
+    call.program_id = ADVANCE_PROXY;
     call.data.push(u8::from(sign));
     for account in &mut call.accounts {
         if account.pubkey == recipient {
@@ -1069,3 +1056,6 @@ pub fn pda_work_call(
     );
     call
 }
+
+/// The fixed address tests install the advance proxy controller at.
+pub const ADVANCE_PROXY: Address = Address::new_from_array([37; 32]);

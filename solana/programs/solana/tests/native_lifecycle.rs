@@ -1420,7 +1420,7 @@ fn native_automatic_advance_refuses_cpi_and_forged_instructions_sysvar() {
         vec![check_instruction(currency, Some(epoch)), forged],
         2012, /* pinned Anchor v2 ErrorCode -> ProgramError mapping */
     );
-    let proxy = Address::new_from_array([37; 32]);
+    let proxy = ADVANCE_PROXY;
     svm.add_program(
         proxy,
         include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -2193,7 +2193,7 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
         let mut base = LiteSVM::new();
         let sponsor = Keypair::new();
         base.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
-        let controller = Address::new_from_array([37; 32]);
+        let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
         base.airdrop(&recipient, 1_000_000).unwrap();
         base.add_program(
@@ -2575,7 +2575,7 @@ fn native_pda_prework_old_hook_cannot_authorize_without_verified_work() {
     let mut svm = LiteSVM::new();
     let sponsor = Keypair::new();
     svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
-    let controller = Address::new_from_array([37; 32]);
+    let controller = ADVANCE_PROXY;
     let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
     svm.airdrop(&recipient, 1_000_000).unwrap();
     svm.add_program(
@@ -2642,7 +2642,7 @@ fn native_pda_prework_receipt_authenticates_before_work_and_has_bounded_lifetime
         let mut svm = LiteSVM::new();
         let payer = Keypair::new();
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
-        let controller = Address::new_from_array([37; 32]);
+        let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
         svm.airdrop(&recipient, 1_000_000).unwrap();
         svm.add_program(
@@ -2837,7 +2837,7 @@ fn native_pda_prework_authority_domain_and_refund_refusals() {
         let wallet = Keypair::new();
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
         svm.airdrop(&wallet.pubkey(), 1_000_000).unwrap();
-        let controller = Address::new_from_array([37; 32]);
+        let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
         svm.airdrop(&recipient, 1_000_000).unwrap();
         svm.add_program(

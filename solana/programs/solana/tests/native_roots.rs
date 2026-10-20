@@ -195,6 +195,7 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
                 parameters.epoch_budget = 5;
                 parameters.era_length = 2;
             })
+            .with_precompiles()
             .with_advance_proxy();
             let epoch = mine.seeded_epoch();
             let Mine {

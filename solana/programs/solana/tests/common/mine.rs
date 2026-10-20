@@ -3,6 +3,9 @@
 //! committed proof, an uploaded and verified proof, an admitted claim.
 use super::fixture::*;
 
+/// A bound on verifier steps, so a verifier that never finishes fails the test.
+const MAXIMUM_STEPS: usize = 128;
+
 /// One LiteSVM bank holding a created currency, plus the founder who pays for
 /// every scenario step.
 pub struct Mine {
@@ -14,16 +17,16 @@ pub struct Mine {
 }
 
 impl Mine {
-    /// Loads the deployed Gate and Mine (with the native precompiles), sets the
+    /// Loads the deployed Gate and Mine, sets the
     /// clock to t=100 at slot 10 and creates a currency from the published test
-    /// vector's parameters whose first window opens then. `configure` adjusts
-    /// those parameters before creation.
+    /// vector's parameters, except that the first window opens then
+    /// (`earliest_start` 100). `configure` adjusts the parameters before creation.
     pub fn currency(
         identity: [u8; 32],
         token: Address,
         configure: impl FnOnce(&mut solana::CurrencyParameters),
     ) -> Self {
-        let mut svm = LiteSVM::new().with_precompiles();
+        let mut svm = LiteSVM::new();
         let payer = Keypair::new();
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
         svm.add_program(
@@ -55,6 +58,12 @@ impl Mine {
             mint,
             token,
         }
+    }
+
+    /// Adds the native signature-verification precompiles, for Ed25519 consent.
+    pub fn with_precompiles(mut self) -> Self {
+        self.svm = self.svm.with_precompiles();
+        self
     }
 
     /// Installs the adversarial advance proxy, the controller that signs for
@@ -133,6 +142,7 @@ impl Mine {
             .verified
             == 0
         {
+            assert!(units.len() < MAXIMUM_STEPS, "the proof did not verify within {MAXIMUM_STEPS} steps");
             let step = advance(self.currency, epoch, p, units.len() as u64);
             units.push(send(&mut self.svm, &self.payer, None, step));
         }
@@ -161,5 +171,16 @@ impl Mine {
     }
 }
 
-/// The fixed address tests install the advance proxy controller at.
-pub const ADVANCE_PROXY: Address = Address::new_from_array([37; 32]);
+/// A currency with a long work window and no epoch yet, for epoch start/seed tests.
+pub fn epoch_fixture(identity: [u8; 32]) -> (LiteSVM, Keypair, Address) {
+    let Mine {
+        svm,
+        payer,
+        currency,
+        ..
+    } = Mine::currency(identity, anchor_spl::token::Token::id(), |parameters| {
+        parameters.work_window = 1000;
+        parameters.earliest_start = 0;
+    });
+    (svm, payer, currency)
+}
