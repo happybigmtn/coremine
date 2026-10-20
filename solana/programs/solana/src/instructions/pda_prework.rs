@@ -1,5 +1,5 @@
 use super::{
-    advance::require_advance, native::now, pda_tip::previous_advance, tip::tip_authorization_hash,
+    native::now, prefix::{previous_advance, require_advance}, tip::tip_authorization_hash,
 };
 use crate::{state::native::*, MiningError};
 use anchor_lang::{address, pinocchio::sysvars::instructions::Instructions, prelude::*};

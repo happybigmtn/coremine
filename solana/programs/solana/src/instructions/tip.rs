@@ -1,6 +1,7 @@
 use super::{
-    advance::require_advance,
-    native::{now, register_claim, verified_work, word},
+    admission::{admit, Authority, Evidence, Tip, Work},
+    prefix::require_advance,
+    native::{now, word},
     settlement::{settle, Route, Settlement},
 };
 use crate::{state::native::*, MiningError};
@@ -47,181 +48,33 @@ pub fn tip_authorization_hash(
     ])
     .to_bytes()
 }
-pub(crate) fn precompile_authorized(
-    instructions: &UncheckedAccount,
-    recipient: &Address,
-    digest: &[u8; 32],
-) -> bool {
-    use anchor_lang::pinocchio::sysvars::instructions::Instructions;
-    use solana_ed25519_program::{Ed25519SignatureOffsets, DATA_START, SIGNATURE_OFFSETS_START};
-    let Ok(history) = Instructions::try_from(instructions.as_ref()) else {
-        return false;
-    };
-    // The precompile must execute immediately before the required epoch prefix.
-    let Ok(instruction) = history.get_instruction_relative(-2) else {
-        return false;
-    };
-    if instruction.get_program_id() != &address!("Ed25519SigVerify111111111111111111111111111") {
-        return false;
-    }
-    let data = instruction.get_instruction_data();
-    if data.len() != DATA_START + 32 + 64 + 32 || data[..2] != [1, 0] {
-        return false;
-    }
-    let offsets = anchor_lang::bytemuck::pod_read_unaligned::<Ed25519SignatureOffsets>(
-        &data[SIGNATURE_OFFSETS_START..DATA_START],
-    );
-    let expected = Ed25519SignatureOffsets {
-        signature_offset: 48,
-        signature_instruction_index: u16::MAX,
-        public_key_offset: 16,
-        public_key_instruction_index: u16::MAX,
-        message_data_offset: 112,
-        message_data_size: 32,
-        message_instruction_index: u16::MAX,
-    };
-    offsets == expected && data[16..48] == recipient.as_ref()[..] && data[112..] == digest[..]
-}
 pub fn admit_native_tip(
     context: &mut Context<AdmitNativeTipAccountConstraints>,
     tip: u64,
     payee: Option<Address>,
 ) -> Result<()> {
-    require_advance(
-        context.accounts.currency.address(),
-        &context.accounts.instructions,
-    )?;
-    let config = &context.accounts.currency;
-    let epoch = &context.accounts.epoch;
-    let proof = &context.accounts.verification;
-    require!(
-        tip > 0 && tip <= config.epoch_budget,
-        MiningError::TipAboveMaximum
-    );
-    // A distinct recipient co-signs the actual admission transaction. If the fee
-    // payer is the recipient, its existing Signer supplies that authentication.
-    require!(
-        context.accounts.payer.address() == &proof.recipient
-            || context
-                .accounts
-                .recipient_authority
-                .as_ref()
-                .is_some_and(|signer| signer.address() == &proof.recipient)
-            || precompile_authorized(
-                &context.accounts.instructions,
-                &proof.recipient,
-                &tip_authorization_hash(
-                    config,
-                    config.address(),
-                    epoch.address(),
-                    epoch.number,
-                    &proof.recipient,
-                    tip,
-                    payee
-                )
-            ),
-        MiningError::TipNotAuthorized
-    );
-    complete_tip_admission(
-        TipAdmission {
-            currency: &context.accounts.currency,
-            epoch: &mut context.accounts.epoch,
-            verification: &context.accounts.verification,
-            commitment: TipCommitmentEvidence::Direct(&context.accounts.commitment),
-            claim: &mut context.accounts.claim,
-            terms: &mut context.accounts.tip_terms,
-            payer: &context.accounts.payer,
+    let accounts = &mut context.accounts;
+    admit(
+        Work {
+            payer: &accounts.payer,
+            currency: &accounts.currency,
+            epoch: &mut accounts.epoch,
+            verification: &accounts.verification,
+            claim: &mut accounts.claim,
             claim_bump: context.bumps.claim,
-            terms_bump: context.bumps.tip_terms,
+            instructions: &accounts.instructions,
         },
-        tip,
-        payee,
-        *context.accounts.payer.address(),
+        Evidence::Direct(&accounts.commitment),
+        Authority::Key {
+            co_signer: accounts.recipient_authority.as_ref(),
+            tip: Tip {
+                terms: &mut accounts.tip_terms,
+                terms_bump: context.bumps.tip_terms,
+                tip,
+                payee,
+            },
+        },
     )
-}
-
-// Both recipient-key and authenticated PDA paths share exactly one claim/count
-// and immutable route implementation. This context has no account initialization.
-pub(crate) enum TipCommitmentEvidence<'a> {
-    Direct(&'a Account<NativeCommitment>),
-    Root(&'a Account<NativeRootPath>),
-}
-pub(crate) struct TipAdmission<'a> {
-    pub currency: &'a Account<NativeCurrency>,
-    pub epoch: &'a mut Account<NativeEpoch>,
-    pub verification: &'a Account<NativeVerification>,
-    pub commitment: TipCommitmentEvidence<'a>,
-    pub claim: &'a mut Account<NativeClaim>,
-    pub terms: &'a mut Account<NativeTip>,
-    pub payer: &'a Signer,
-    pub claim_bump: u8,
-    pub terms_bump: u8,
-}
-
-pub(crate) fn complete_tip_admission(
-    accounts: TipAdmission<'_>,
-    tip: u64,
-    payee: Option<Address>,
-    logical_submitter: Address,
-) -> Result<()> {
-    let config = accounts.currency;
-    let epoch = &*accounts.epoch;
-    let proof = accounts.verification;
-    require!(
-        tip > 0 && tip <= config.epoch_budget,
-        MiningError::TipAboveMaximum
-    );
-    let fingerprint = verified_work(config, epoch, proof, config.address(), epoch.address())?;
-    let value = tip_commitment(&fingerprint, tip, payee);
-    match accounts.commitment {
-        TipCommitmentEvidence::Direct(commitment) => {
-            require!(
-                commitment.epoch == *epoch.address()
-                    && commitment.registered == 1
-                    && commitment.value == value,
-                MiningError::CommitmentMissing
-            );
-        }
-        TipCommitmentEvidence::Root(membership) => super::roots::checked_root_membership(
-            membership,
-            proof,
-            proof.address(),
-            config.address(),
-            epoch.address(),
-            &value,
-        )?,
-    }
-    let currency = *config.address();
-    let recipient = proof.recipient;
-    let paid_to = payee.unwrap_or(logical_submitter);
-    register_claim(
-        currency,
-        accounts.epoch,
-        proof,
-        accounts.claim,
-        *accounts.payer.address(),
-        accounts.claim_bump,
-        TIPPED_CLAIM,
-    )?;
-    let terms = accounts.terms;
-    terms.currency = currency;
-    terms.epoch = *accounts.epoch.address();
-    terms.claim = *accounts.claim.address();
-    terms.recipient = recipient;
-    terms.paid_to = paid_to;
-    terms.rent_recipient = *accounts.payer.address();
-    terms.tip = tip;
-    terms.expires = accounts.epoch.proof_deadline;
-    terms.bump = accounts.terms_bump;
-    emit!(NativeTipVerified {
-        currency,
-        epoch: terms.epoch,
-        recipient,
-        tip,
-        paid_to,
-        submitter: logical_submitter
-    });
-    Ok(())
 }
 
 pub fn collect_native_tip(context: &mut Context<CollectNativeTipAccountConstraints>) -> Result<()> {

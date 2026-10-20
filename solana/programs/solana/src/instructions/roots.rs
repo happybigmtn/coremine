@@ -56,7 +56,8 @@ pub fn published_commitment_root(commitments: &[[u8; 32]]) -> Result<[u8; 32]> {
 }
 
 use super::{
-    advance::require_advance,
+    admission::{admit, Authority, Evidence, Tip, Work},
+    prefix::require_advance,
     native::{now, verified_work},
     tip::{tip_authorization_hash, tip_commitment},
 };
@@ -446,31 +447,19 @@ pub struct CloseNativeRootAccountConstraints {
 pub fn admit_native_root_proof(
     context: &mut Context<AdmitNativeRootProofAccountConstraints>,
 ) -> Result<()> {
-    let a = &mut context.accounts;
-    require_advance(a.currency.address(), &a.instructions)?;
-    let fingerprint = verified_work(
-        &a.currency,
-        &a.epoch,
-        &a.verification,
-        a.currency.address(),
-        a.epoch.address(),
-    )?;
-    checked_root_membership(
-        &a.membership,
-        &a.verification,
-        a.verification.address(),
-        a.currency.address(),
-        a.epoch.address(),
-        &root_work_commitment(&fingerprint, 0, None),
-    )?;
-    super::native::register_claim(
-        *a.currency.address(),
-        &mut a.epoch,
-        &a.verification,
-        &mut a.claim,
-        *a.payer.address(),
-        context.bumps.claim,
-        1,
+    let accounts = &mut context.accounts;
+    admit(
+        Work {
+            payer: &accounts.payer,
+            currency: &accounts.currency,
+            epoch: &mut accounts.epoch,
+            verification: &accounts.verification,
+            claim: &mut accounts.claim,
+            claim_bump: context.bumps.claim,
+            instructions: &accounts.instructions,
+        },
+        Evidence::Root(&accounts.membership),
+        Authority::Gift,
     )
 }
 pub fn admit_native_root_tip(
@@ -478,47 +467,27 @@ pub fn admit_native_root_tip(
     tip: u64,
     payee: Option<Address>,
 ) -> Result<()> {
-    let a = &mut context.accounts;
-    require_advance(a.currency.address(), &a.instructions)?;
-    require!(
-        tip > 0 && tip <= a.currency.epoch_budget,
-        MiningError::TipAboveMaximum
-    );
-    require!(
-        a.payer.address() == &a.verification.recipient
-            || a.recipient_authority
-                .as_ref()
-                .is_some_and(|s| s.address() == &a.verification.recipient)
-            || super::tip::precompile_authorized(
-                &a.instructions,
-                &a.verification.recipient,
-                &tip_authorization_hash(
-                    &a.currency,
-                    a.currency.address(),
-                    a.epoch.address(),
-                    a.epoch.number,
-                    &a.verification.recipient,
-                    tip,
-                    payee
-                )
-            ),
-        MiningError::TipNotAuthorized
-    );
-    super::tip::complete_tip_admission(
-        super::tip::TipAdmission {
-            currency: &a.currency,
-            epoch: &mut a.epoch,
-            verification: &a.verification,
-            commitment: super::tip::TipCommitmentEvidence::Root(&a.membership),
-            claim: &mut a.claim,
-            terms: &mut a.tip_terms,
-            payer: &a.payer,
+    let accounts = &mut context.accounts;
+    admit(
+        Work {
+            payer: &accounts.payer,
+            currency: &accounts.currency,
+            epoch: &mut accounts.epoch,
+            verification: &accounts.verification,
+            claim: &mut accounts.claim,
             claim_bump: context.bumps.claim,
-            terms_bump: context.bumps.tip_terms,
+            instructions: &accounts.instructions,
         },
-        tip,
-        payee,
-        *a.payer.address(),
+        Evidence::Root(&accounts.membership),
+        Authority::Key {
+            co_signer: accounts.recipient_authority.as_ref(),
+            tip: Tip {
+                terms: &mut accounts.tip_terms,
+                terms_bump: context.bumps.tip_terms,
+                tip,
+                payee,
+            },
+        },
     )
 }
 #[derive(Accounts)]
