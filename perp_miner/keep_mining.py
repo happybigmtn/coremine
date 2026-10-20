@@ -62,6 +62,7 @@ from eth_abi import decode, encode
 from eth_utils import keccak
 from perp_services.chain_view import ChainViewError, RpcError
 from perp_services.endpoint_comparison import Refusal
+from perp_services.transaction_sender import NotSent, Pricing
 
 MINE = f'mine((uint256,bytes32),{PROOF},(uint256,address)[])'
 NO_COMMITMENT = (0, bytes(32))
@@ -87,7 +88,6 @@ ADVANCE_GAS = 130_000
 FIRST_COLLECTION_GAS = 120_000
 NEXT_COLLECTION_GAS = 70_000
 COMMITMENT_GAS = 40_000
-ADVANCE_LIMIT = 2 * ADVANCE_GAS + 200_000   # the limit `submit` gives a call it estimates: twice, and a margin
 GAS_HEADROOM_PERCENT = 5
 ATTEMPTS = 3                       # how often a part that the chain skipped or refused is sent again
 
@@ -289,6 +289,12 @@ class Pending:
 
 
 class Mining(Run):
+    def pricing(self):
+        """The first bid is the price the node reports; replacements rise to the user's highest price, or to
+        `--highest-gas-price-multiple` times the price reported when the transaction is first sent."""
+        return Pricing(first_multiple=1, highest_multiple=self.args.highest_gas_price_multiple,
+                       highest=self.args.highest_gas_price)
+
     def __init__(self, args, **runtime):
         super().__init__(args, **runtime)
         self.margin = self.settings.miner.proof_margin_seconds
@@ -522,7 +528,7 @@ class Mining(Run):
             ['(uint256,bytes32)', PROOF, '(uint256,address)[]'],
             [(1, bytes(32)), (1, ZERO_ADDRESS, bytes(256), bytes(256), 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [],
                               b''), [(1, ZERO_ADDRESS)] * self.collections])
-        return (2 * ADVANCE_LIMIT
+        return (2 * self.sender.limit_for(ADVANCE_GAS)
                 + mine_gas_limit(len(data), self.collections, True, True, self.least, self.reserve))
 
     def preflight(self):
@@ -530,15 +536,14 @@ class Mining(Run):
         epoch at the highest gas price this run would bid."""
         token_bytes = self.deployed('token', self.token)
         try:
-            seen = int(self.rpcs[0]('eth_gasPrice', []), 16)
-            balance = int(self.rpcs[0]('eth_getBalance', [self.account.address, 'latest']), 16)
-        except (RpcError, OSError) as error:
+            seen, balance = self.sender.gas_price(), self.sender.balance()
+        except NotSent as error:
             raise Refused('unavailable', f'the endpoint did not give the gas price and the balance: {error}')
-        highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
         gas = self.epoch_gas()
+        needed = self.sender.max_cost(gas, seen=seen)
         checked = dict(sender=self.account.address, balance=str(balance), gas=str(gas),
-                       highest_gas_price=str(highest), needed=str(gas * highest))
-        if balance < gas * highest:
+                       highest_gas_price=str(self.sender.bids(seen)[1]), needed=str(needed))
+        if balance < needed:
             raise Refused('insufficient_funds', 'the sending key cannot pay for the transactions of one epoch at '
                           'the highest gas price: fund it, or lower --highest-gas-price', field='sending-key-file',
                           **checked)
@@ -834,8 +839,8 @@ class Mining(Run):
         if pending is None or pending not in self.pending:
             return dict(code=otherwise)
         try:
-            seen = str(int(self.rpcs[0]('eth_gasPrice', []), 16))
-        except (RpcError, OSError):
+            seen = str(self.sender.gas_price())
+        except NotSent:
             seen = None
         at_highest = pending.bids[-1][0] >= pending.highest
         return dict(code='gas_price_above_highest' if at_highest else 'not_included',
@@ -993,34 +998,20 @@ class Mining(Run):
 
     def submit(self, action, data, gas, parts, reach_at, **said):
         """Sign and hand over one transaction and remember it as pending. A single call that the mine would
-        refuse is not sent. Returns the pending transaction, or None when nothing was sent."""
-        sender, rpc = self.account.address, self.rpcs[0]
+        refuse is not sent. Returns the pending transaction, or None when nothing was sent. `gas` None takes the
+        sender's limit from the node's estimate."""
         try:
-            if gas is None:
-                estimate = int(rpc('eth_estimateGas', [{'from': sender, 'to': self.mine, 'data': as_hex(data)},
-                                                       'pending']), 16)
-                gas = 2 * estimate + 200_000
-            seen = int(rpc('eth_gasPrice', []), 16)
-            nonce = int(rpc('eth_getTransactionCount', [sender, 'pending']), 16)
-        except RpcError as error:
-            reason = error.args[0].get('data') if error.args and type(error.args[0]) is dict else None
-            reason = reason if type(reason) is str else '0x'
-            code = REFUSALS.get(bytes.fromhex(reason[2:10]) if len(reason) >= 10 else b'', 'refused_in_simulation')
-            say('not_sent', action=action, code=code, reason=reason[:10], sent='nothing_sent',
+            gas = self.sender.gas_limit(self.mine, data) if gas is None else gas
+            seen = self.sender.gas_price()
+            nonce = self.sender.nonce(held={other.nonce for other in self.pending})
+        except NotSent as refusal:
+            say('not_sent', action=action, code=refusal.code,
+                reason=refusal.reason if refusal.simulated else str(refusal), sent='nothing_sent',
                 **self.described(parts))
             return None
-        except OSError as error:
-            say('not_sent', action=action, code='unavailable', reason=type(error).__name__, sent='nothing_sent',
-                **self.described(parts))
-            return None
-        # The lowest nonce the node does not count and no pending transaction holds: a nonce that a dropped
-        # transaction gave back is taken again though a later transaction is still pending, so no gap stays.
-        held = {other.nonce for other in self.pending}
-        while nonce in held:
-            nonce += 1
         pending = Pending(action, data, gas, nonce, parts)
-        pending.highest = self.args.highest_gas_price or self.args.highest_gas_price_multiple * seen
-        first, now = min(pending.highest, seen), self.clock()
+        first, pending.highest = self.sender.bids(seen)
+        now = self.clock()
         # Made before the hand-over: once an endpoint holds the transaction, nothing may stop it being tracked.
         pending.schedule = replacement_schedule(first, pending.highest, now, reach_at, self.increase,
                                                 self.args.replacement_steps)
@@ -1045,46 +1036,32 @@ class Mining(Run):
 
     def bid(self, pending, price):
         """Sign `pending` at `price` and hand it to the first endpoint that takes it."""
-        signed = self.account.sign_transaction(dict(
-            to=bytes.fromhex(self.mine[2:]), data=as_hex(pending.data), value=0, chainId=self.settings.chain_id,
-            nonce=pending.nonce, gas=pending.gas, gasPrice=price))
-        raw, problems, no_answer = as_hex(signed.raw_transaction), [], False
-        for endpoint in self.rpcs:
-            try:
-                pending.bids.append((price, endpoint('eth_sendRawTransaction', [raw])))
-                return True
-            except RpcError as error:       # the endpoint answered, and refused it
-                problems.append(str(error))
-            except OSError as error:        # no answer: the endpoint may hold it
-                no_answer = True
-                problems.append(str(error))
-        if no_answer:
+        try:
+            handed = self.sender.hand_over(self.mine, pending.data, pending.nonce, pending.gas, price)
+        except NotSent as refusal:
+            say('not_sent', action=pending.action, code=refusal.code, sent='nothing_sent', nonce=pending.nonce,
+                gas_price=str(price), reason=str(refusal), **self.described(pending.parts))
+            return False
+        pending.bids.append((price, handed.transaction))
+        if not handed.answered:
             # Not "nothing sent": the transaction is held as pending by the hash computed here, and looked for
             # on the chain like any other.
-            pending.bids.append((price, as_hex(signed.hash)))
-            say('sent', action=pending.action, transaction=pending.bids[-1][1], block_number=None,
+            say('sent', action=pending.action, transaction=handed.transaction, block_number=None,
                 code='sent_unconfirmed', sent='sent_unknown', nonce=pending.nonce, gas_price=str(price),
-                reason=f'no answer to the hand-over: {problems}'[:300], **self.described(pending.parts))
-            return True
-        say('not_sent', action=pending.action, code='unavailable', sent='nothing_sent', nonce=pending.nonce,
-            gas_price=str(price), reason=f'no endpoint took the transaction: {problems}',
-            **self.described(pending.parts))
-        return False
+                reason=f'no answer to the hand-over: {list(handed.problems)}'[:300], **self.described(pending.parts))
+        return True
 
     def transactions(self):
         """Look for every pending transaction on the chain; replace one whose next bid is due."""
-        rpc = self.rpcs[0]
         for pending in list(self.pending):
-            receipt, pending.unread = None, False
+            pending.unread = False
             try:
-                for price, transaction in reversed(pending.bids):
-                    receipt = rpc('eth_getTransactionReceipt', [transaction])
-                    if receipt is not None:
-                        break
+                receipt, transaction = self.sender.receipt([transaction for _, transaction in reversed(pending.bids)])
             except (RpcError, OSError):
                 pending.unread = True       # not "no receipt": `expire` gives nothing up on this look
                 continue
             if receipt is not None:
+                price = next(price for price, bid in pending.bids if bid == transaction)
                 self.pending.remove(pending)
                 self.landed(pending, receipt, price, transaction)
             elif pending.schedule and self.clock() >= pending.schedule[0][0]:
@@ -1099,22 +1076,9 @@ class Mining(Run):
 
     def gone(self, pending):
         """Whether no endpoint holds `pending` any more, on the chain or waiting. Asked only once its
-        replacements are used up: until then the next bid puts the transaction back. An endpoint holds it when
-        it counts a waiting transaction of the sender at this nonce, or shows one of the bids by its hash. An
-        endpoint that does not answer leaves it unknown, which is not gone."""
-        sender = self.account.address
-        try:
-            for endpoint in self.rpcs:
-                included = int(endpoint('eth_getTransactionCount', [sender, 'latest']), 16)
-                waiting = int(endpoint('eth_getTransactionCount', [sender, 'pending']), 16)
-                if included <= pending.nonce < waiting:
-                    return False
-                if any(endpoint('eth_getTransactionByHash', [transaction]) is not None
-                       for _, transaction in pending.bids):
-                    return False
-        except (RpcError, OSError, ValueError, TypeError):
-            return False
-        return True
+        replacements are used up: until then the next bid puts the transaction back. An endpoint that does not
+        answer leaves it unknown, which is not gone."""
+        return not self.sender.held([transaction for _, transaction in pending.bids], nonce=pending.nonce)
 
     def dropped(self, pending):
         """Let go of a transaction that no endpoint shows: it will get no receipt. Its nonce is free again, so
