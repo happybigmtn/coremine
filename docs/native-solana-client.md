@@ -89,8 +89,11 @@ npm --silent run worker -- stop --config /absolute/private/worker.json
 (`--silent` keeps npm's banner off stdout, which carries only the JSON document;
 `node --import tsx client/worker.ts start --config <file>` is equivalent.)
 Relative paths resolve against the config file's directory. Numbers are canonical
-unsigned decimal strings; `pollIntervalMs` and `epochLimit` (stop once this many
-epochs of the state root have finished; absent, mine until stopped) are optional. The keypair is a Solana CLI
+unsigned decimal strings; `pollIntervalMs`, `epochLimit` (stop once this many
+epochs of the state root have finished; absent, mine until stopped) and
+`requestBudget` (`{ "requests": "100", "intervalMs": "10000" }`: at most that many RPC
+requests per interval over both endpoints, a request beyond it waits; absent, unpaced) are
+optional. The keypair is a Solana CLI
 64-byte JSON array file that must be a regular file owned by the user with mode
 0600 or stricter. The deployment manifest is the `admission` object printed by
 `npm run prepare:deployment` plus the trusted executable `programs` pins
@@ -800,11 +803,31 @@ authority's 32 bytes after the None tag; its pin hashes them as the chain holds 
 currency configuration with bigint values in decimal strings and the four operational
 counters omitted; use it only on trusted deployment configuration when preparing pins.
 
-`admitNativeDeploymentV1` reads each primary/boundary provider's genesis and one
+A run admits through one `NativeAdmittedDeploymentV1` (`client/admitted-deployment.ts`),
+which the worker's preflight creates and every journey shares. It owns the pins, the
+transports (each request through them is counted, `requests`, and paced by an optional
+request budget), the verified program code and the re-admission cadence. An admission
+(`admit`) reads every distinct endpoint once: a primary that is also a boundary endpoint
+is one endpoint. Between admissions it hands out fenced snapshots (`snapshot`): the
+currency, the epoch, the Clock and any other accounts in one `getMultipleAccounts` of the
+primary at or above the caller's fence, the currency checked against the pinned immutable
+configuration and the epoch against the opened journey's anchor. A tick that only
+observes reads one snapshot and admits again only when the last admission is older than
+`readmitIntervalMs` (default 60 s); every signature (new or resent) and every native
+computation follows an admission made in the same tick or bootstrap step. Busy answers
+(HTTP 429/502/503/504) are retried in one layer, the transport: the worker's transports
+wait them out until a stop, so its step retries (`RETRIES`) never repeat a busy request.
+Over the fake chain of `tests/admitted-deployment.test.ts` a waiting tick sends 2
+requests (11 before the session), a pending tick 3 (16), a tick that records the
+commitment 13 (29, two admissions), and opening a journey cold 6 (42, six admissions)
+and once selected 3 (20).
+`admitNativeDeploymentV1` is a one-off admission over a fresh session.
+
+An admission reads each distinct provider's genesis and one
 finalized `getMultipleAccounts` snapshot. The two existing boundary identities and
 transports must differ; that does not prove independent infrastructure. Snapshots
 must meet the durable minimum slot and agree in context slot and all account bytes
-and metadata. The three snapshots are read together; while their context slots
+and metadata. The snapshots are read together; while their context slots
 differ (a live cluster finalizes new slots during the reads) they are reread, up to
 10 rounds, and identical slots with different accounts refuse at once. Missing, stale,
 replaced, unsupported or disagreeing observations refuse without signing or computation. It verifies executable/loader/ProgramData
@@ -819,7 +842,7 @@ currency/epoch reads must preserve their immutable work configuration. Passing a
 good code snapshot cannot authorize computation on different later-read work bytes.
 Pins are defensively copied and enter selection, bootstrap and mining journal
 bindings. Adding, removing or changing admission cannot adopt an old checkpoint or
-pending wire. Admitted bootstrap resends and mining ticks/transaction preparations
+pending wire. Admitted bootstrap resends and mining signatures, resends and native work
 recheck against the persisted finalized floor. A changed deployment blocks progress;
 a previously signed pending transaction can still land. Observation is not an atomic
 code pin at future inclusion: a caller-pinned non-null upgrade authority retains its
