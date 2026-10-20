@@ -161,6 +161,14 @@ class LocalityRuleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             allowed('http://127.0.0.1:8545', 'relayer', LOCAL)
 
+    def test_a_local_endpoint_refused_for_its_form_is_not_said_to_be_elsewhere(self):
+        settings = settings_like(CHAINS / 'local.json', lambda document: document['endpoints'][0].update(
+            url='http://user:secret@127.0.0.1:8545'))
+        with self.assertRaises(NotAdmitted) as refused:
+            admit(settings)
+        self.assertIn('no credentials in the address', str(refused.exception))
+        self.assertNotIn('on this machine only', str(refused.exception))
+
     def test_the_local_chain_at_any_loopback_address_is_admitted(self):
         settings = settings_like(CHAINS / 'local.json', lambda document: document['endpoints'][0].update(
             url='http://127.0.0.2:8545'))

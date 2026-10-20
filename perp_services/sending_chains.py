@@ -96,9 +96,9 @@ def admit(settings, checked=CHECKED_CHAINS, *, opt_in=None):
             raise NotAdmitted(f'chain {settings.chain_id} has no checked configuration: a sending program uses the '
                               f'local chain on this machine or chain {", ".join(map(str, sorted(configured)))} only')
     refused = [endpoint.url for endpoint in settings.endpoints if not allowed(endpoint.url, RPC, kind)]
-    if refused and kind == LOCAL:
-        hosts = sorted({urlsplit(url).hostname or '' for url in refused})
-        raise NotAdmitted(f'chain {settings.chain_id} at {hosts}: the local chain is used on this machine only')
+    elsewhere = sorted({_host(url) or '' for url in refused if not _on_this_machine(_host(url))})
+    if elsewhere and kind == LOCAL:
+        raise NotAdmitted(f'chain {settings.chain_id} at {elsewhere}: the local chain is used on this machine only')
     if refused:
         raise NotAdmitted(f'chain {settings.chain_id}: the endpoint {refused[0]!r} is refused: HTTPS, or HTTP '
                           'on this machine, with no credentials in the address')
@@ -146,6 +146,13 @@ def _url(url):
             return None
         return parts if parts.hostname and _well_formed_host(parts.hostname) else None
     except (ValueError, UnicodeError):
+        return None
+
+
+def _host(url):
+    try:
+        return urlsplit(url).hostname
+    except ValueError:
         return None
 
 

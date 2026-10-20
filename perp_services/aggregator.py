@@ -60,7 +60,6 @@ import sys
 import threading
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eth_abi import decode, encode
@@ -217,14 +216,12 @@ class Aggregator:
         except InvalidChainSettings as error:
             raise Refused('invalid_field', str(error), field='settings')
         try:
-            local = admit(self.settings) == LOCAL
-        except NotAdmitted:
-            local = False
-        if not local:
-            hosts = sorted({urlsplit(endpoint.url).hostname or '' for endpoint in self.settings.endpoints})
-            raise Refused('not_a_local_chain',
-                          f'chain {self.settings.chain_id} at {hosts}: this program sends transactions '
-                          'on a local chain on this machine and on no other', field='settings')
+            refusal = None if admit(self.settings) == LOCAL else f'chain {self.settings.chain_id} is not a local chain'
+        except NotAdmitted as refused:
+            refusal = str(refused)
+        if refusal is not None:
+            raise Refused('not_a_local_chain', f'{refusal}: this program sends transactions on a local chain on '
+                          'this machine and on no other', field='settings')
         self.args = args
         self.mine = address('mine', args.mine)
         self.policy = load_policy(args.policy)
