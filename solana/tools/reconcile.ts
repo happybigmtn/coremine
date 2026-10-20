@@ -7,6 +7,7 @@
 //
 //   reconcile.ts --url <RPC> --currency <address> --since-slot <slot>
 //     --worker <payer>,<recipient>,<status JSON file>[,<payer balance at since-slot>] ...
+//     [--in-flight <signature> ...]   (a stopped worker's journaled pending signatures)
 import { parseArgs } from "node:util";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -82,7 +83,10 @@ async function history(rpc: Rpc, payer: Address, sinceSlot: bigint) {
 async function reconcile(argv: ReadonlyArray<string>) {
   const { values } = parseArgs({ args: Array.from(argv), strict: true, allowPositionals: false, options: {
     url: { type: "string" }, currency: { type: "string" }, "since-slot": { type: "string" },
-    worker: { type: "string", multiple: true } } });
+    worker: { type: "string", multiple: true }, "in-flight": { type: "string", multiple: true } } });
+  // Signatures a stopped worker had sent but not yet journaled (its journals' `pending`): they
+  // may have landed. The chain's debit includes them; the worker's totals do not yet.
+  const inFlight = new Set(values["in-flight"] ?? []);
   if (!values.url || !values.currency || !values["since-slot"] || !values.worker?.length)
     throw new Error("usage: reconcile.ts --url <RPC> --currency <address> --since-slot <slot> --worker <payer>,<recipient>,<status file>[,<baseline>] ...");
   const rpc = createWorkerRpc(values.url);
@@ -111,7 +115,7 @@ async function reconcile(argv: ReadonlyArray<string>) {
     const closed = new Set<Address>();
     const byLabel = new Map<string, { count: number; failed: number; feeLamports: bigint; maxUnits: bigint;
       minUnits: bigint; totalUnits: bigint; maxRequested: bigint }>();
-    let fees = 0n, succeeded = 0, failed = 0, debit = 0n;
+    let fees = 0n, succeeded = 0, failed = 0, debit = 0n, inFlightFees = 0n, inFlightLanded = 0;
     for (const transaction of transactions) {
       const { meta, keys } = transaction;
       const name = label(keys, transaction.instructions);
@@ -126,7 +130,8 @@ async function reconcile(argv: ReadonlyArray<string>) {
       if (requested > entry.maxRequested) entry.maxRequested = requested;
       byLabel.set(name, entry);
       fees += meta.fee;
-      if (meta.err === null) succeeded += 1; else failed += 1;
+      if (inFlight.has(transaction.signature)) { inFlightFees += meta.fee; inFlightLanded += 1; }
+      else if (meta.err === null) succeeded += 1; else failed += 1;
       debit += BigInt(meta.preBalances[0]!) - BigInt(meta.postBalances[0]!);
       keys.forEach((key, index) => {
         if (index === 0) return;
@@ -170,7 +175,7 @@ async function reconcile(argv: ReadonlyArray<string>) {
     const balance = (await rpc.getBalance(worker.payer, finalized).send()).value;
     const totals = worker.status.totals ?? {};
     const checks = {
-      feesMatchStatus: fees.toString() === totals.feeLamports,
+      feesMatchStatus: (fees - inFlightFees).toString() === totals.feeLamports,
       transactionsMatchStatus: succeeded === totals.transactions && failed === totals.failedTransactions,
       rewardsMatchChain: unavailable.length === 0 && tokens === expected
         && (totals.rewardTokens === undefined || totals.rewardTokens === expected.toString()),
@@ -181,6 +186,7 @@ async function reconcile(argv: ReadonlyArray<string>) {
     const collected = epochs.filter((item) => item.outcome === "collected").length;
     reports.push({ payer: worker.payer, recipient: worker.recipient, checks,
       chain: { transactions: succeeded, failedTransactions: failed, feeLamports: fees, debitLamports: debit,
+        inFlightLanded, inFlightFeeLamports: inFlightFees,
         lockedRentLamports: locked, lockedRent: lockedBy, refundedRentLamports: refunded,
         createdAccounts: created.size, closedAccounts: closed.size, rewardTokens: tokens, expectedRewardTokens: expected,
         balanceLamports: balance },
