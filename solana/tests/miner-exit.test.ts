@@ -95,7 +95,13 @@ test("an aborted miner run ends its whole process group and releases the journey
     const pids = [await pid("wrapper.pid"), await pid("child.pid")];
     controller.abort();
     await assert.rejects(running, /aborted|stopped/i);
-    for (const item of pids) assert.throws(() => process.kill(item, 0), { code: "ESRCH" }, `process ${item} is gone`);
+    // The wrapper's orphaned child is reaped by init, not by this process, so for a while after
+    // it exited it may remain a zombie: exited, its descriptors (the lease) closed. An exited
+    // process is one that is absent or a zombie, never one that kill(pid, 0) cannot find.
+    for (const item of pids) {
+      const stat = await readFile(`/proc/${item}/stat`, "utf8").catch(() => undefined);
+      assert.ok(stat === undefined || stat.slice(stat.lastIndexOf(")") + 2).startsWith("Z"), `process ${item} has exited`);
+    }
     await lease();
     const again = await store.lock();
     await again();

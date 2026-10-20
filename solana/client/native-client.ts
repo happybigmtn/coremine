@@ -4,9 +4,15 @@ import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, bu
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { epochRaceWonByAnotherV1 } from "./refusals.js";
+import { CLOSE_ACTIONS, cleanupAccountsV1, journeyKindV1, nextCloseV1, type NativeCleanupAccountV1,
+  type NativeJourneyKindV1 } from "./cleanup.js";
+/** The IDL account type each cleanup-ladder account decodes as. */
+const ACCOUNT_TYPES: Readonly<Record<NativeCleanupAccountV1, string>> = { "root-path": "nativeRootPath",
+  proof: "nativeVerification", tip: "nativeTip", claim: "nativeClaim", root: "nativeRoot",
+  commitment: "nativeCommitment", prework: "nativePdaWorkConsent" };
 import { PROGRAM, TOKEN_GATE, NativeAdmittedDeploymentV1, immutableCurrencyConfigurationV1, immutableEpochHashV1,
   nativeDeploymentCurrencyHashV1,
-  decodeMiningAccountV1, readNativeSnapshotV1, type NativeDeploymentAdmissionV1, type NativeSnapshotV1,
+  decodeMiningAccountV1, readFencedAccountsV1, readNativeSnapshotV1, type NativeDeploymentAdmissionV1, type NativeSnapshotV1,
   type NativeSnapshotRequestV1 } from "./admitted-deployment.js";
 import { join } from "node:path";
 import { lstat } from "node:fs/promises";
@@ -1000,8 +1006,7 @@ export class NativeMiningClient {
         sizes.push(size);
       this.state().minimumContextSlot = mint.context.slot.toString();
     } else if (!/^(upload|advance|root-path):(0|[1-9][0-9]*)$/.test(action)
-      && !["close-direct-v1", "close-progress", "close-claim", "close-commitment", "close-tip",
-        "close-root", "close-root-path"].includes(action))
+      && !["close-direct-v1", ...Object.values(CLOSE_ACTIONS)].includes(action))
       throw new Error("Mining allocation budget is unavailable for this action");
     let total = 0n;
     for (const size of sizes) {
@@ -1171,27 +1176,23 @@ export class NativeMiningClient {
       || hex(new Uint8Array(registered.value)) !== hex(raw(state.commitment)))
       throw new Error("Finalized direct cleanup domain or eligibility differs");
     const clock = await fetchSysvarClock(this.options.rpc, { commitment: "finalized", minContextSlot: fence });
-    if (clock.unixTimestamp < collected.expires || clock.unixTimestamp < registered.expires) return null;
+    // The ladder decides: all three closes must be allowed now, and it gives their order.
+    const closable = nextCloseV1("direct", new Set<NativeCleanupAccountV1>(["proof", "claim", "commitment"]),
+      clock.unixTimestamp, epoch.proofDeadline, true).closable;
+    if (closable.length !== 3) return null;
     if (clock.slot > fence) fence = clock.slot;
     state.minimumContextSlot = fence.toString();
     await this.store.save(state);
     const config = await this.currency();
     const { check } = await this.epochPrefix(config);
-    const closeProgress = this.program.instruction.closeNativeProof({ accounts: {
-      currency: this.options.currency, verification, refund: progress.rentRecipient, instructions: INSTRUCTIONS,
-    } });
-    const closeClaim = this.program.instruction.closeNativeClaim({ accounts: {
-      currency: this.options.currency, claim, refund: collected.rentRecipient, instructions: INSTRUCTIONS,
-    } });
-    const closeCommitment = this.program.instruction.closeNativeCommitment({ accounts: {
-      currency: this.options.currency, commitment, refund: registered.rentRecipient, instructions: INSTRUCTIONS,
-    } });
+    const held: Record<string, { address: Address; data: Record<string, unknown> }> = {
+      proof: { address: verification, data: progress }, claim: { address: claim, data: collected },
+      commitment: { address: commitment, data: registered } };
     const transactions = await this.miningTransactions("close-direct-v1");
     try {
       // Each original top-level handler retains its own adjacent same-currency check.
-      const result = await transactions.submitInstructions("close-direct-v1", [
-        check, closeProgress, check, closeClaim, check, closeCommitment,
-      ]);
+      const result = await transactions.submitInstructions("close-direct-v1",
+        closable.flatMap((account) => [check, this.closeInstruction(account, held[account]!)]));
       return result === "finalized" ? "submitted" : "pending";
     } catch (thrownObject) {
       // Only an unsigned simulation refusal can select the old route. Once a
@@ -1263,22 +1264,76 @@ export class NativeMiningClient {
       await release();
     }
   }
-  /** Closes this journey's proof progress account when it is still open (its payer may close
-   * it at any time); undefined when there is none. */
-  private async closeProofIfOpen(verification: Address): Promise<ClientState | undefined> {
-    const progress = await this.program.account.nativeVerification.fetchNullable(verification, this.readOptions());
-    if (!progress.exists) return undefined;
-    return this.submit("close-progress", this.program.instruction.closeNativeProof({ accounts: {
-      instructions: INSTRUCTIONS, currency: this.options.currency, verification, refund: this.options.signer.address } }));
+  private journeyKind(): NativeJourneyKindV1 {
+    return journeyKindV1({ aggregate: this.#aggregatePlan !== undefined, paidTip: this.paidTip !== undefined,
+      pda: this.paidTip?.pdaAuthorization !== undefined });
   }
-  /** Closes this journey's commitment when it is still open (closable once it expires at the
-   * proof deadline); undefined when there is none. */
-  private async closeCommitmentIfOpen(commitmentHash: string): Promise<ClientState | undefined> {
-    const commitment = await this.pda("native-commit", addrBytes(this.options.epoch), raw(commitmentHash));
-    const registered = await this.program.account.nativeCommitment.fetchNullable(commitment, this.readOptions());
-    if (!registered.exists) return undefined;
-    return this.submit("close-commitment", this.program.instruction.closeNativeCommitment({ accounts: {
-      instructions: INSTRUCTIONS, currency: this.options.currency, commitment, refund: registered.data.rentRecipient } }));
+  /** An expired journey (no claim admitted in its windows): with rent recovery it climbs the
+   * cleanup ladder like a collected one, holding no claim or tip terms. */
+  private expire(config: Currency, epoch: Epoch, clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
+    return this.options.recoverRent ? this.cleanUp("expired", config, epoch, clock, claim) : Promise.resolve("expired");
+  }
+  /** The accounts of this journey's cleanup ladder it can derive from its journal and still
+   * holds, read together at the journal's fence. */
+  private async heldAccounts(phase: "collected" | "expired", config: Currency, epoch: Epoch, claim: Address) {
+    const state = this.state();
+    const verification = state.transcript ? await this.pda("native-proof", addrBytes(this.options.currency),
+      addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)) : undefined;
+    const candidates = new Map<NativeCleanupAccountV1, { address: Address; account: string }>();
+    for (const account of cleanupAccountsV1(this.journeyKind())) {
+      if (phase === "expired" && (account === "claim" || account === "tip")) continue;
+      const address = account === "proof" ? verification
+        : account === "root-path" ? verification && state.commitment
+          ? (await this.aggregatePath(config, epoch, verification)).membership : undefined
+          : account === "tip" ? await deriveNativeTipV1(claim, PROGRAM)
+            : account === "claim" ? claim
+              : account === "root" ? state.commitment ? await deriveNativeRootV1(PROGRAM, this.options.epoch, this.aggregate().value) : undefined
+                : account === "commitment" ? state.commitment
+                  ? await this.pda("native-commit", addrBytes(this.options.epoch), raw(state.commitment)) : undefined
+                  : await deriveNativePdaWorkConsentV1(PROGRAM, this.options.currency, this.options.epoch, this.options.recipient);
+      if (address) candidates.set(account, { address, account: ACCOUNT_TYPES[account] });
+    }
+    const held = new Map<NativeCleanupAccountV1, { address: Address; data: Record<string, unknown> }>();
+    if (candidates.size === 0) return { held, verification };
+    const keys = [...candidates.values()].map((item) => item.address);
+    const read = await readFencedAccountsV1(this.options.rpc, keys, "confirmed", this.readOptions().minContextSlot);
+    [...candidates].forEach(([account, { address, account: type }], index) => {
+      const data = decodeMiningAccountV1<Record<string, unknown>>(type, read.value[index]);
+      if (data) held.set(account, { address, data });
+    });
+    return { held, verification };
+  }
+  /** One rung of the cleanup ladder: the next close this journey may send now, or what it
+   * waits for, or that it is done (`closed` once collected, `expired` otherwise). */
+  private async cleanUp(phase: "collected" | "expired", config: Currency, epoch: Epoch,
+    clock: { unixTimestamp: bigint }, claim: Address): Promise<ClientState> {
+    const { held, verification } = await this.heldAccounts(phase, config, epoch, claim);
+    if (phase === "collected" && this.cleanupMode === "atomic-direct-v1" && verification) {
+      const result = await this.submitDirectCleanup(verification, claim, epoch);
+      if (result !== null) return result;
+    }
+    const step = nextCloseV1(this.journeyKind(), new Set(held.keys()), clock.unixTimestamp, epoch.proofDeadline,
+      phase === "collected");
+    if (!step.next) return step.waiting ? "waiting-finality" : phase === "collected" ? "closed" : "expired";
+    return this.submit(CLOSE_ACTIONS[step.next], this.closeInstruction(step.next, held.get(step.next)!));
+  }
+  /** The close instruction of one ladder account, refunding the rent to whoever the program
+   * names (the proof progress: this journey's payer). */
+  private closeInstruction(account: NativeCleanupAccountV1, held: { address: Address; data: Record<string, unknown> }): Instruction {
+    const common = { currency: this.options.currency, instructions: INSTRUCTIONS };
+    const refund = held.data.rentRecipient as Address;
+    switch (account) {
+      case "root-path": return this.program.instruction.closeNativeRootPath({ accounts: { ...common,
+        membership: held.address, refund: held.data.authority as Address } });
+      case "proof": return this.program.instruction.closeNativeProof({ accounts: { ...common,
+        verification: held.address, refund: this.options.signer.address } });
+      case "tip": return this.program.instruction.closeNativeTip({ accounts: { ...common, tipTerms: held.address, refund } });
+      case "claim": return this.program.instruction.closeNativeClaim({ accounts: { ...common, claim: held.address, refund } });
+      case "root": return this.program.instruction.closeNativeRoot({ accounts: { ...common, root: held.address, refund } });
+      case "commitment": return this.program.instruction.closeNativeCommitment({ accounts: { ...common,
+        commitment: held.address, refund } });
+      case "prework": return this.program.instruction.closeNativePdaWork({ accounts: { ...common, receipt: held.address, refund } });
+    }
   }
   private async tickLocked(): Promise<ClientState> {
     // Reload under the process lock: a restarted or concurrent caller cannot
@@ -1356,67 +1411,7 @@ export class NativeMiningClient {
       if (!this.options.recoverRent) return "collected";
       if (!state.transcript || !state.commitment)
         throw new Error("Missing rent-recovery transcript");
-      const verification = await this.pda(
-        "native-proof",
-        addrBytes(this.options.currency),
-        addrBytes(this.options.epoch),
-        addrBytes(this.options.signer.address),
-        raw(state.transcript),
-      );
-      if (this.cleanupMode === "atomic-direct-v1") {
-        const result = await this.submitDirectCleanup(verification, claim, epoch);
-        if (result !== null) return result;
-      }
-      if(this.#aggregatePlan) {
-        const path=await this.aggregatePath(config,epoch,verification);
-        const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
-        if(membership.exists)return this.submit("close-root-path",this.program.instruction.closeNativeRootPath({accounts:{
-          currency:this.options.currency,membership:path.membership,refund:membership.data.authority,instructions:INSTRUCTIONS,
-        }}));
-      }
-      const closedProof = await this.closeProofIfOpen(verification);
-      if (closedProof) return closedProof;
-      if (this.paidTip) {
-        const tipTerms=await deriveNativeTipV1(claim,PROGRAM);
-        const terms=await this.program.account.nativeTip.fetchNullable(tipTerms,this.readOptions());
-        if(terms.exists)return this.submit("close-tip",this.program.instruction.closeNativeTip({accounts:{
-          currency:this.options.currency,tipTerms,refund:terms.data.rentRecipient,instructions:INSTRUCTIONS,
-        }}));
-      }
-      if (existingClaim.exists)
-        return this.submit(
-          "close-claim",
-          this.program.instruction.closeNativeClaim({
-            accounts: {
-              instructions: INSTRUCTIONS,
-              currency: this.options.currency,
-              claim,
-              refund: existingClaim.data.rentRecipient,
-            },
-          }),
-        );
-      if(this.#aggregatePlan) {
-        const prepared=this.aggregate();
-        const root=await deriveNativeRootV1(PROGRAM,this.options.epoch,prepared.value);
-        const registered=await this.program.account.nativeRoot.fetchNullable(root,this.readOptions());
-        if(registered.exists)return this.submit("close-root",this.program.instruction.closeNativeRoot({accounts:{
-          currency:this.options.currency,root,refund:registered.data.rentRecipient,instructions:INSTRUCTIONS,
-        }}));
-      } else {
-      const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
-      if (closedCommitment) return closedCommitment;
-      }
-      if(this.paidTip?.pdaAuthorization) {
-        const receipt=await deriveNativePdaWorkConsentV1(PROGRAM,this.options.currency,this.options.epoch,this.options.recipient);
-        const existing=await this.program.account.nativePdaWorkConsent.fetchNullable(receipt,this.readOptions());
-        if(existing.exists) {
-          if(clock.unixTimestamp<=existing.data.proofDeadline)return "waiting-finality";
-          return this.submit("close-prework",this.program.instruction.closeNativePdaWork({accounts:{
-            currency:this.options.currency,receipt,refund:existing.data.rentRecipient,instructions:INSTRUCTIONS,
-          }}));
-        }
-      }
-      return "closed";
+      return this.cleanUp("collected", config, epoch, clock, claim);
     }
     if (existingClaim.exists && (existingClaim.data.admitted === 1n || existingClaim.data.admitted === 2n)) {
       if (clock.unixTimestamp < epoch.proofDeadline) return "waiting-finality";
@@ -1483,23 +1478,9 @@ export class NativeMiningClient {
         }),
       );
     }
-    if (clock.unixTimestamp >= epoch.proofDeadline) {
-      // The epoch ended before this claim was collected (for example while the worker was
-      // stopped): its proof and commitment can never complete, so recover their rent first.
-      // Aggregate and paid-tip journeys hold other accounts and keep their own cleanup.
-      if (this.options.recoverRent && !this.#aggregatePlan && !this.paidTip) {
-        if (state.transcript) {
-          const closedProof = await this.closeProofIfOpen(await this.pda("native-proof", addrBytes(this.options.currency),
-            addrBytes(this.options.epoch), addrBytes(this.options.signer.address), raw(state.transcript)));
-          if (closedProof) return closedProof;
-        }
-        if (state.commitment) {
-          const closedCommitment = await this.closeCommitmentIfOpen(state.commitment);
-          if (closedCommitment) return closedCommitment;
-        }
-      }
-      return "expired";
-    }
+    // The epoch ended before this claim was admitted (for example while the worker was
+    // stopped): its work can never complete, so recover the rent of every account it holds.
+    if (clock.unixTimestamp >= epoch.proofDeadline) return this.expire(config, epoch, clock, claim);
     if (!new Uint8Array(epoch.seed).some(Boolean))
       throw new Error("Native epoch has no immutable seed");
     if(this.paidTip?.pdaAuthorization) await this.requirePdaWorkConsent(config,epoch);
@@ -1512,7 +1493,7 @@ export class NativeMiningClient {
       this.options.abortSignal,
     );
     if (!state.commitment) {
-      if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
+      if (clock.unixTimestamp >= epoch.commitDeadline) return this.expire(config, epoch, clock, claim);
       await this.admitForAction();
       await this.admitWorkBudget("commit");
       const computed = await miner.run(this.statement(config, epoch));
@@ -1537,7 +1518,7 @@ export class NativeMiningClient {
         state.minimumContextSlot=(settled.context.slot>previous?settled.context.slot:previous).toString();
         await this.store.save(state);
       } else {
-        if(clock.unixTimestamp>=epoch.commitDeadline)return "expired";
+        if(clock.unixTimestamp>=epoch.commitDeadline)return this.expire(config, epoch, clock, claim);
         const accounts={instructions:INSTRUCTIONS,payer:this.options.signer.address,currency:this.options.currency,
           epoch:this.options.epoch,root:commitment,systemProgram:SYSTEM};
         return this.submit("commit",prepared.commitments
@@ -1550,7 +1531,7 @@ export class NativeMiningClient {
         ...this.readOptions(),
       });
     if (!existingCommit.exists) {
-      if (clock.unixTimestamp >= epoch.commitDeadline) return "expired";
+      if (clock.unixTimestamp >= epoch.commitDeadline) return this.expire(config, epoch, clock, claim);
       return this.submit(
         "commit",
         this.program.instruction.recordCommitment(

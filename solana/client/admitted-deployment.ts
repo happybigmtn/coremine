@@ -162,19 +162,26 @@ export function decodeMiningAccountV1<T>(name: string, account: ReadAccount | nu
   return miningCoder.accounts.decode<T>(name, Buffer.from(account.data[0], "base64"));
 }
 
+/** Reads `keys` in one getMultipleAccounts at `commitment`, from a bank at or above `fence`
+ * (the journal's monotonic minimum context slot). */
+export async function readFencedAccountsV1(rpc: NativeRpc, keys: ReadonlyArray<Address>,
+  commitment: "confirmed" | "finalized", fence: bigint): Promise<{ slot: bigint; value: ReadonlyArray<ReadAccount | null> }> {
+  if (typeof fence !== "bigint" || fence < 0n || fence > (1n << 64n) - 1n) throw new Error("Snapshot read fence must be native u64");
+  const read = await rpc.getMultipleAccounts([...keys], { commitment, encoding: "base64", minContextSlot: fence }).send();
+  if (typeof read.context.slot !== "bigint" || read.context.slot < fence || read.value.length !== keys.length)
+    throw new Error("Snapshot reader did not meet the read fence");
+  return { slot: read.context.slot, value: read.value };
+}
+
 /** Reads a snapshot from `rpc` at or above `fence`. With `pins`, the currency must carry the
  * pinned immutable configuration. Performs exactly one request. */
 export async function readNativeSnapshotV1(rpc: NativeRpc, currencyAddress: Address, fence: bigint,
   request: NativeSnapshotRequestV1 = {}, pins?: NativeDeploymentAdmissionV1): Promise<NativeSnapshotV1> {
-  if (typeof fence !== "bigint" || fence < 0n || fence > (1n << 64n) - 1n) throw new Error("Snapshot read fence must be native u64");
   const extra = request.accounts ?? [];
   // Each distinct account is read once, whatever roles it was asked for in.
   const keys = [...new Set([currencyAddress, ...(request.clock === false ? [] : [CLOCK]),
     ...(request.epoch ? [request.epoch] : []), ...extra])];
-  const read = await rpc.getMultipleAccounts(keys, { commitment: request.commitment ?? "finalized", encoding: "base64",
-    minContextSlot: fence }).send();
-  if (typeof read.context.slot !== "bigint" || read.context.slot < fence || read.value.length !== keys.length)
-    throw new Error("Snapshot reader did not meet the read fence");
+  const read = await readFencedAccountsV1(rpc, keys, request.commitment ?? "finalized", fence);
   const value = (key: Address) => read.value[keys.indexOf(key)] ?? null;
   const currency = decodeMiningAccountV1<NativeCurrencyV1>("nativeCurrency", value(currencyAddress));
   if (!currency) throw new Error("Native currency account is absent");
@@ -195,7 +202,7 @@ export async function readNativeSnapshotV1(rpc: NativeRpc, currencyAddress: Addr
     clock = getSysvarClockDecoder().decode(getBase64Encoder().encode(clockAccount.data[0]));
     if (clock.slot < fence || clock.unixTimestamp < 0n) throw new Error("Native Clock is outside supported time/fence domain");
   }
-  return { slot: read.context.slot, currency, ...(epoch ? { epoch } : {}), ...(clock ? { clock } : {}),
+  return { slot: read.slot, currency, ...(epoch ? { epoch } : {}), ...(clock ? { clock } : {}),
     accounts: new Map(extra.map((key) => [key, value(key)])) };
 }
 
