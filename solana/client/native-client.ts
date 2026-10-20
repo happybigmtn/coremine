@@ -96,6 +96,31 @@ export function isStaleEpochPrefixFailureV1(wireBase64: string, rpcError: unknow
       && expected.every((value, index) => instruction.data?.[index] === value);
   });
 }
+/** System program AccountAlreadyInUse, from creating an epoch account that already exists. */
+const ACCOUNT_ALREADY_IN_USE = 0;
+/** Epoch start and seed transactions race every other miner of the currency. When two land at
+ * once, the second fails because the first already made the state it would have made: its
+ * epoch account exists (start_epoch: AccountAlreadyInUse), or the epoch moved on (WrongDomain,
+ * WrongWindow, or SeedUnavailable for fix_seed). Only the step instruction itself failing for
+ * exactly those reasons is retryable; the caller rereads the chain and continues. */
+export function isLostEpochRaceFailureV1(wireBase64: string, rpcError: unknown): boolean {
+  const failure = customInstructionFailure(rpcError);
+  if (!failure) return false;
+  const code = (name: string) => idl.errors.find((entry) => entry.name === name)?.code;
+  const races: Record<string, Array<number | undefined>> = {
+    start_epoch: [ACCOUNT_ALREADY_IN_USE, code("WrongDomain"), code("WrongWindow")],
+    fix_seed: [code("WrongDomain"), code("WrongWindow"), code("SeedUnavailable")],
+  };
+  const message = getCompiledTransactionMessageDecoder().decode(
+    getTransactionDecoder().decode(getBase64Encoder().encode(wireBase64)).messageBytes);
+  const instruction = message.version === 0 ? message.instructions[failure.index] : undefined;
+  if (!instruction || message.staticAccounts[instruction.programAddressIndex] !== PROGRAM) return false;
+  return Object.entries(races).some(([name, codes]) => {
+    const expected = idl.instructions.find((entry) => entry.name === name)?.discriminator;
+    return expected !== undefined && codes.includes(failure.code) && instruction.data?.length !== undefined
+      && instruction.data.length >= expected.length && expected.every((value, index) => instruction.data?.[index] === value);
+  });
+}
 const hex = (a: Uint8Array) => Buffer.from(a).toString("hex");
 const raw = (a: string) =>
   new Uint8Array(Buffer.from(a.replace(/^0x/, ""), "hex"));
@@ -569,13 +594,17 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
         throw new Error("Actual epoch rent is unavailable or exceeds caller cap");
       return value;
     };
+    // A start or seed another miner landed first is rewound to a reread, not retained.
+    const lostRace = (pending: { wireBase64: string }, rpcError: unknown) =>
+      isLostEpochRaceFailureV1(pending.wireBase64, rpcError);
     if (state.pending) {
-      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
+      const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
+        undefined, lostRace);
       if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
       const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
       await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state,
-        options.maximumPriorityMicroLamports, budget(rent)).reconcile();
+        options.maximumPriorityMicroLamports, budget(rent), lostRace).reconcile();
       return result("pending", "refresh");
     }
     const reads = { commitment: "finalized" as const, minContextSlot: BigInt(state.minimumContextSlot ?? "0") };
@@ -673,7 +702,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     try {
       await admitBeforeTransaction();
       await new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports,
-        budget(starting ? await epochRent() : 0n)).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
+        budget(starting ? await epochRent() : 0n), lostRace).submit(`${starting ? "epoch-start" : "epoch-seed"}:${number}`, instruction);
     } catch (thrownObject) {
       const error = thrownObject instanceof Error ? thrownObject : new Error(`Non-Error epoch refusal: ${String(thrownObject)}`);
       const unavailable = idl.errors.find((entry) => entry.name === "SeedUnavailable");
