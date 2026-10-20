@@ -1,0 +1,15 @@
+Tue Oct 20 06:34:11 UTC 2026
+/home/coremine/worker/state/journeys/0001 99 None
+/home/coremine/worker/state/journeys/0002 3 None
+282655
+activating
+0
+Tue Oct 20 06:35:15 UTC 2026
+active
+1
+2026-10-20T08:34:12+02:00 miner-03 systemd[1]: coremine-worker.service: Failed with result 'signal'.
+2026-10-20T08:34:12+02:00 miner-03 systemd[1]: coremine-worker.service: Consumed 2min 10.396s CPU time, 207.6M memory peak, 0B memory swap peak.
+2026-10-20T08:35:12+02:00 miner-03 systemd[1]: coremine-worker.service: Scheduled restart job, restart counter is at 1.
+2026-10-20T08:35:12+02:00 miner-03 systemd[1]: Started coremine-worker.service - Coremine Solana mining worker.
+2026-10-20T08:35:14+02:00 miner-03 env[285213]: {"progress":{"phase":"mining","journey":"0001","state":"closed","epoch":"9LojEgL6kWN5yW5HnQ8jKofAXCnVNJrQix7q8qeY7J9P","epochNumber":"1"}}
+2026-10-20T08:35:14+02:00 miner-03 env[285213]: {"epoch_finished":{"journey":"0001","epoch":"9LojEgL6kWN5yW5HnQ8jKofAXCnVNJrQix7q8qeY7J9P","epochNumber":"1","outcome":"collected"}}

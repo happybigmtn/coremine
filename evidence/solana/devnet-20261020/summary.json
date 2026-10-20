@@ -1,0 +1,121 @@
+{
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "reconciledAt": "2026-10-20T07:58Z",
+  "workersStoppedAt": "2026-10-20T07:35Z",
+  "sinceSlot": "513059393",
+  "latestEpoch": "8",
+  "minedTotal": "2999999997",
+  "mintSupply": "2999999997",
+  "sumOfRecipientRewards": "2999999997",
+  "everyWorkerCheckPassed": true,
+  "epochsPerWorker": [
+    {
+      "epochNumber": "1",
+      "count": "9",
+      "collectedCount": "9"
+    },
+    {
+      "epochNumber": "3",
+      "count": "9",
+      "collectedCount": "9"
+    },
+    {
+      "epochNumber": "5",
+      "count": "9",
+      "collectedCount": "9"
+    }
+  ],
+  "workers": [
+    {
+      "payer": "frUFkiTXEiQNdTjUTVffAUhYcGHexDiGJwTWoKNCqX7",
+      "transactions": 303,
+      "failedTransactions": 3,
+      "inFlightLanded": 0,
+      "feeLamports": "1530000",
+      "lockedRentLamports": "15184120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "8Ve7kqXCtDLNK8aYHmEtHXHoe1BfYtxoEwaMU6EyXkia",
+      "transactions": 303,
+      "failedTransactions": 1,
+      "inFlightLanded": 1,
+      "feeLamports": "1525000",
+      "lockedRentLamports": "17216120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "t559re35TS9myje7XRGxhP9sa8yBBzoyNA6yJ6hXfjK",
+      "transactions": 304,
+      "failedTransactions": 0,
+      "inFlightLanded": 0,
+      "feeLamports": "1520000",
+      "lockedRentLamports": "17216120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "5gK5VavpnMX67aALNvXqzbijXuf2CSWCiyih9YHZgqRo",
+      "transactions": 303,
+      "failedTransactions": 0,
+      "inFlightLanded": 1,
+      "feeLamports": "1520000",
+      "lockedRentLamports": "17216120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "36m92UpAZm2ZeWgyX7JBY2rYe79XBimPH3jmLdSUmrrz",
+      "transactions": 304,
+      "failedTransactions": 0,
+      "inFlightLanded": 1,
+      "feeLamports": "1525000",
+      "lockedRentLamports": "15184120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "3TsrzV5VZEAxwZ43MsdEJZHGzx6NW7NNTLGX7gnRFAo6",
+      "transactions": 304,
+      "failedTransactions": 0,
+      "inFlightLanded": 1,
+      "feeLamports": "1525000",
+      "lockedRentLamports": "19248120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "HSwgnBz5U4Jwh7javspqcz6xQfFsVfwJnxDjNjrWJQaE",
+      "transactions": 302,
+      "failedTransactions": 2,
+      "inFlightLanded": 1,
+      "feeLamports": "1525000",
+      "lockedRentLamports": "15184120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "C3xupsXs8QUhJcty4fn42GdYTuF73gGT8J2QpZ9Y9aFq",
+      "transactions": 303,
+      "failedTransactions": 3,
+      "inFlightLanded": 1,
+      "feeLamports": "1535000",
+      "lockedRentLamports": "17216120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    },
+    {
+      "payer": "Ei5rFZUtpWvzn6MsxxLMkxiAoUV2JGBkSJcJJCP2HEkN",
+      "transactions": 304,
+      "failedTransactions": 0,
+      "inFlightLanded": 1,
+      "feeLamports": "1525000",
+      "lockedRentLamports": "19248120",
+      "refundedRentLamports": "45598080",
+      "rewardTokens": "333333333"
+    }
+  ],
+  "note": "Each worker was reconciled on its own host (one IP each, to stay under the public endpoint rate limit), so each file checks one recipient; the mint-supply-equals-rewards check holds across all nine: the sum of the nine recipients rewards equals the mint supply and minedTotal."
+}
