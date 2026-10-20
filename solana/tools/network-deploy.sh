@@ -19,7 +19,7 @@
 #   currency <profile>     prepare the profile for this chain and founder, then create the currency
 #   manifest <authority>   write manifest.json; <authority> is "deployer" or "none" (after finalize)
 #   finalize               remove both upgrade authorities (irreversible)
-#   upgrade-check          try to upgrade both programs; succeeds only when every attempt is refused
+#   upgrade-check          try to upgrade both programs (CLI) and the Gate on chain; succeeds only when all are refused
 #   fund <address> <SOL>   transfer SOL from the deployer (for example to a miner)
 set -euo pipefail
 SOLANA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -133,10 +133,25 @@ case "${1:-}" in
           '{refused:true, output:($out|.[-400:]), costLamports:($before-$after)}')"
       fi
     done
-    # A refused upgrade can leave a funded buffer behind; closing it returns its rent.
+    # The CLI refuses before sending. The chain must refuse too: write the Gate build to a
+    # buffer and send the loader's Upgrade instruction without preflight, so it lands and fails.
+    buffer="$COREMINE_DEPLOY_DIR/upgrade-buffer.json"
+    [[ -f "$buffer" ]] || solana-keygen new --no-bip39-passphrase --silent -o "$buffer" >/dev/null
+    chmod 600 "$buffer"
+    run solana program write-buffer "$GATE_SO" --buffer "$buffer" "${cli[@]}" >/dev/null
+    if out=$(run solana program upgrade "$(solana-keygen pubkey "$buffer")" "$gate" --upgrade-authority "$COREMINE_DEPLOYER" \
+        "${cli[@]}" --skip-preflight 2>&1); then
+      record "upgrade-onchain-$gate" "$(jq -cn --arg out "$out" '{refused:false, output:$out}')"
+    else
+      refused=$((refused + 1))
+      landed=$(solana transaction-history "$deployer" --url "$COREMINE_URL" --limit 1 2>/dev/null | head -1 || true)
+      record "upgrade-onchain-$gate" "$(jq -cn --arg out "$out" --arg signature "$landed" \
+        '{refused:true, signature:$signature, output:($out|.[-300:])}')"
+    fi
+    # A refused upgrade leaves a funded buffer behind; closing it returns its rent.
     out=$(solana program close --buffers --authority "$COREMINE_DEPLOYER" --recipient "$deployer" "${cli[@]}" 2>&1 || true)
     record close-buffers "$(jq -cn --arg out "$out" --argjson balance "$(balance)" '{output:($out|.[-400:]), deployerLamports:$balance}')"
-    [[ "$refused" == 2 ]]
+    [[ "$refused" == 3 ]]
     ;;
   fund)
     to="${2:?usage: network-deploy.sh fund <address> <SOL>}"; amount="${3:?}"
