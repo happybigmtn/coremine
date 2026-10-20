@@ -378,15 +378,7 @@ async function readNativeDeploymentV1(options: {
       throw new Error("Deployment admission finalized snapshots disagree");
   }
   const bank = new Map(accounts.map((key, index) => [key, first.value[index]!]));
-  const bytes = (key: Address, owner: Address, executable: boolean) => {
-    const account: AdmissionAccount | undefined = bank.get(key);
-    if (!account || account.owner !== owner || account.executable !== executable || account.data[1] !== "base64")
-      throw new Error("Deployment admission account owner/executable/encoding differs");
-    const data = new Uint8Array(getBase64Encoder().encode(account.data[0]));
-    if (account.space !== BigInt(data.length)) throw new Error("Deployment admission account layout differs");
-    return data;
-  };
-  /** An account as the chain holds it; the pin module checks its owner and flags. */
+  /** An account as the chain holds it; the pin module checks a program's owner and flags. */
   const chainAccount = (key: Address) => {
     const account: AdmissionAccount | undefined = bank.get(key);
     if (!account || account.data[1] !== "base64")
@@ -394,6 +386,12 @@ async function readNativeDeploymentV1(options: {
     const data = new Uint8Array(getBase64Encoder().encode(account.data[0]));
     if (account.space !== BigInt(data.length)) throw new Error("Deployment admission account layout differs");
     return { owner: account.owner, executable: account.executable, bytes: data };
+  };
+  const bytes = (key: Address, owner: Address, executable: boolean) => {
+    const account = chainAccount(key);
+    if (account.owner !== owner || account.executable !== executable)
+      throw new Error("Deployment admission account owner/executable/encoding differs");
+    return account.bytes;
   };
   for (const [program, pin] of programs)
     await verifyExecutablePinV1(program, pin, { program: chainAccount(program), ...(pin.programData

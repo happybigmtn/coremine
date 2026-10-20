@@ -58,7 +58,7 @@ const readU32 = (bytes: Uint8Array, offset: number) =>
   new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(offset, true);
 
 /** The decoded ProgramData metadata, or undefined when the bytes are not ProgramData. */
-function programData(bytes: Uint8Array) {
+function decodeProgramData(bytes: Uint8Array) {
   if (bytes.length <= PROGRAM_DATA_METADATA || readU32(bytes, 0) !== 3 || bytes[12]! > 1) return undefined;
   const slot = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getBigUint64(4, true);
   const upgradeAuthority = bytes[12] === 0 ? null : getAddressDecoder().decode(bytes.subarray(13, PROGRAM_DATA_METADATA));
@@ -111,7 +111,7 @@ export async function executablePinFromChainV1(program: Address, accounts: Execu
   const linked = linkedProgramDataV1(bytes);
   const data = accounts.programData;
   if (!linked || !data || data.address !== linked) throw new Error(`${program} is not a loader-v3 program`);
-  const metadata = programData(data.bytes);
+  const metadata = decodeProgramData(data.bytes);
   if (!metadata) throw new Error(`${program} has no ProgramData`);
   if (build) {
     if (metadata.code.length < build.code.length || Buffer.compare(metadata.code.subarray(0, build.code.length), build.code) !== 0
@@ -126,10 +126,11 @@ export async function executablePinFromChainV1(program: Address, accounts: Execu
   return { pin, deployedSlot: metadata.slot };
 }
 
-/** Requires `accounts`, read at finalized `contextSlot`, to be exactly the pinned program: its
- * loader and executable flag, its account hash, for loader v3 the canonical ProgramData link,
- * a deployment no later than the read, the upgrade authority and ProgramData hash, and an ELF
- * whose hash is the code pin. Returns the code. */
+/** Requires `accounts` to be exactly the pinned program: its loader and executable flag, its
+ * account hash, for loader v3 the canonical ProgramData link, the upgrade authority and
+ * ProgramData hash, and an ELF whose hash is the code pin. With `contextSlot` (the finalized
+ * slot the accounts were read at, as admission passes it) the deployment must be no later than
+ * the read. Returns the code. */
 export async function verifyExecutablePinV1(program: Address, pin: NativeExecutablePinV1,
   accounts: ExecutableAccountsV1, contextSlot?: bigint): Promise<Uint8Array> {
   const account = accounts.program;
@@ -144,7 +145,7 @@ export async function verifyExecutablePinV1(program: Address, pin: NativeExecuta
     const data = accounts.programData;
     if (!data || data.address !== linked || data.owner !== UPGRADEABLE_LOADER || data.executable)
       throw new Error("Deployment admission account owner/executable/encoding differs");
-    const metadata = programData(data.bytes);
+    const metadata = decodeProgramData(data.bytes);
     if (!metadata || (contextSlot !== undefined && metadata.slot > contextSlot)
       || metadata.upgradeAuthority !== pin.programData.upgradeAuthority || sha256(data.bytes) !== pin.programData.accountSha256)
       throw new Error("Deployment admission ProgramData metadata/hash/upgrade authority differs");
