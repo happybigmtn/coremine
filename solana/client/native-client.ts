@@ -237,6 +237,18 @@ const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 const EXTENSIONS_TOKEN = address("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 /** Rounds of admission snapshots read before differing finalized slots are a disagreement. */
 const ADMISSION_SNAPSHOT_ATTEMPTS = 10;
+/** Program code accounts (ProgramData of an upgradeable program, the program account of a
+ * legacy loader) are hundreds of KB. Once a full read has matched them to the pins, this
+ * process reads them sliced to their first bytes and requires those bytes, the owner, the
+ * executable flag and the size unchanged; the verified bytes stand in for the rest. Loader v3
+ * changes code only by Upgrade, which rewrites ProgramData's deployment slot (and refuses a
+ * second deployment in one slot), or by ExtendProgram, which changes the size; a legacy-loader
+ * program cannot change. A full read is repeated at least every VERIFIED_CODE_MS, and at once
+ * when a sliced read differs. */
+const VERIFIED_CODE_MS = 10 * 60_000;
+const CODE_SLICE_BYTES = 4096;
+const verifiedCode = new Map<string, { at: number; accounts: Map<Address, NonNullable<AdmissionRead["value"][number]>> }>();
+type AdmissionRead = Awaited<ReturnType<ReturnType<NativeRpc["getMultipleAccounts"]>["send"]>>;
 const accountHash = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
 export function nativeDeploymentCurrencyHashV1(currency: Currency): string {
   const immutable = Object.fromEntries(Object.entries(currency).filter(([key]) =>
@@ -314,17 +326,42 @@ async function readNativeDeploymentV1(options: {
   const accounts = [...programs.flatMap(([program, pin]) => [program, ...(pin.programData ? [pin.programData.address] : [])]),
     pins.currency, pins.mint, supply, ...(options.epoch ? [options.epoch] : [])];
   if (new Set(accounts).size !== accounts.length) throw new Error("Deployment admission account identities alias");
-  const snapshot = async (rpc: NativeRpc) => {
+  const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
+    typeof item === "bigint" ? item.toString() : item);
+  const codeAccounts = new Set(programs.map(([program, pin]) => pin.programData ? pin.programData.address : program));
+  const codeKey = compare([pins.genesis, pins.programs]);
+  const known = verifiedCode.get(codeKey);
+  let sliced = known !== undefined && Date.now() - known.at < VERIFIED_CODE_MS;
+  /** One endpoint's finalized accounts; sliced code accounts are replaced by their verified
+   * bytes when everything the slice shows is unchanged, and otherwise read again in full. */
+  const snapshot = async (rpc: NativeRpc): Promise<AdmissionRead> => {
     if (await rpc.getGenesisHash().send() !== pins.genesis) throw new Error("Deployment admission RPC genesis differs");
+    const slice = sliced && known ? { dataSlice: { offset: 0, length: CODE_SLICE_BYTES } } : {};
     const read = await rpc.getMultipleAccounts(accounts,
-      { commitment: "finalized", encoding: "base64", minContextSlot: minimumContextSlot }).send();
+      { commitment: "finalized", encoding: "base64", minContextSlot: minimumContextSlot, ...slice }).send();
     if (typeof read.context.slot !== "bigint" || read.context.slot < minimumContextSlot || read.context.slot > (1n << 64n) - 1n
       || read.value.length !== accounts.length || read.value.some(item => item === null))
       throw new Error("Deployment admission finalized account or context is missing/stale");
-    return read;
+    if (!("dataSlice" in slice) || !known) return read;
+    const value = read.value.map((item, index) => {
+      const shown = Buffer.from(item!.data[0], "base64");
+      if (BigInt(shown.length) === item!.space) return item;
+      const verified = known.accounts.get(accounts[index]!);
+      if (!verified || !codeAccounts.has(accounts[index]!) || verified.owner !== item!.owner
+        || verified.executable !== item!.executable || verified.space !== item!.space
+        || !Buffer.from(verified.data[0], "base64").subarray(0, shown.length).equals(shown))
+        return undefined;
+      return { ...item!, data: verified.data };
+    });
+    if (value.some(item => item === undefined)) {
+      // Something the slice shows changed (or a state account outgrew it): read it all again,
+      // and let the full comparison against the pins decide.
+      verifiedCode.delete(codeKey);
+      sliced = false;
+      return snapshot(rpc);
+    }
+    return { ...read, value } as AdmissionRead;
   };
-  const compare = (value: unknown) => JSON.stringify(value, (_, item: unknown) =>
-    typeof item === "bigint" ? item.toString() : item);
   // All three snapshots must come from one finalized slot. A live cluster finalizes new
   // slots while they are read, so they are read together and reread (a bounded number of
   // times) until their slots agree; identical slots with different accounts never pass.
@@ -371,6 +408,9 @@ async function readNativeDeploymentV1(options: {
     if (code.length < 4 || code[0] !== 0x7f || code[1] !== 0x45 || code[2] !== 0x4c || code[3] !== 0x46
       || accountHash(code) !== pin.codeSha256) throw new Error("Deployment admission program code hash differs");
   }
+  // Every code account now matches its pin: later reads of this run may slice it.
+  if (!sliced) verifiedCode.set(codeKey, { at: Date.now(),
+    accounts: new Map([...codeAccounts].map((key) => [key, bank.get(key)!])) });
   const program = new Program<Solana>(idl, { rpc: options.rpc });
   const gate = new Program<CoremineTokenGate>(gateIdl, { rpc: options.rpc });
   const currencyBytes = bytes(pins.currency, PROGRAM, false), supplyBytes = bytes(supply, TOKEN_GATE, false);
