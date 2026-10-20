@@ -211,5 +211,35 @@ the workers are stopped, or between their epochs. Its `status.json` inputs are e
 
 ## 7. Record of the 2026-10-20 devnet deployment
 
-See `evidence/solana/devnet-20261020/` for the signatures, the addresses, the manifest and the
-reconciliation.
+Deployed from branch `deploy/solana-devnet-20261020`: the rehearsal branch plus one commit
+that sets the program IDs. The builds are the ones rehearsed on localnet (same SHA-256). The
+evidence is in `evidence/solana/devnet-20261020/`: every signature, the manifest, the hosts,
+the funding baselines and the reconciliation.
+
+| What | Address or value |
+| --- | --- |
+| Mining program (upgrade authority: deployer) | `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm`, `solana.so` SHA-256 `f8107a72...c8243` (682,456 bytes), deployed in slot 513,058,527 |
+| Gate program (upgrade authority: deployer) | `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`, `coremine_token_gate.so` SHA-256 `474cdff0...2e70c` (127,264 bytes), slot 513,058,590 |
+| Deployer and founder | `F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ` |
+| Currency "Coremine Devnet Rehearsal" (CMDEV) | `DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF` |
+| Mint (classic SPL Token, 6 decimals) | `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn` |
+| Parameters | Modulus RSA-2048; T = 20,000,000; work window 900 s; proof window 1,800 s; epoch budget 1,000 CMDEV |
+
+Signatures:
+- Mining deploy: `2W11Yq1qjrYg9ZKCRbzyB5vadrFZzBohbjP7Gxp9iyWy57pNrFKs4699F88fvTugmZyf7XYvkAJYSTWs1kLxs9zV`
+- Gate deploy: `2QRTVicedKmQorLmWp7j77gjSophwAjsM1Vnps2LH5s1tHwGme5MTaVbXECLVYv8g4LcdnH2qrUzPMCitz7FiAJh`
+- `create_currency_v3`: `65tuDUsUtTavmodnSYKmyLauaLuPWFtqpTQXALt555tTaAfzsEMaa91YXcVx6NkR8TKv93wshoZDUAqGnrYHPRTy`
+- Funding of the nine miners: `record.jsonl` in the evidence directory
+
+Costs matched the prediction in section 3 to the lamport:
+- Mining program: 3,471,983,440 lamports (rent 3,467,755,320 + Program account 833,120 + 679 write fees).
+- Gate program: 648,863,080.
+- Currency: 7,777,400.
+- Miners: 9 × 0.15 SOL.
+
+The deployer kept 4.42 SOL after funding, which is enough for one upgrade of the mining
+program.
+
+Miners ran on `miner-01` to `miner-08` and `miner-10`, one worker each, under systemd as the
+`coremine` user. Each host has its own payer and recipient, generated on the host
+(`hosts.jsonl`).
