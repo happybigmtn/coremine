@@ -29,6 +29,7 @@ import {
 } from "@solana-program/token";
 import devnet from "../deployments/devnet.json" with { type: "json" };
 import { runNativeWorkerCommandV1, type NativeWorkerCommandResultV1 } from "./worker.js";
+import { PROGRAM, TOKEN_GATE } from "./admitted-deployment.js";
 
 const U64_MAX = (1n << 64n) - 1n;
 const CLASSIC_TOKEN = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
@@ -209,8 +210,18 @@ export interface WorkerConfigOptions {
   epochLimit?: number;
 }
 
-/** Writes a worker config (mode 0600). The budget defaults to the devnet fleet's. */
+/** The worker builds every instruction for the program IDs of this source tree (its IDLs).
+ * `main` carries placeholder IDs; a release tag such as `v1.0.0-devnet` carries the devnet ones. */
+export function workerSupports(coin: CoremineCoin): boolean {
+  return coin.miningProgram === PROGRAM && coin.gate === TOKEN_GATE;
+}
+
+/** Writes a worker config (mode 0600). The budget defaults to the devnet fleet's. Refuses a
+ * coin whose programs this source tree was not built for, which the worker would refuse later. */
 export async function writeWorkerConfig(path: string, options: WorkerConfigOptions): Promise<void> {
+  if (!workerSupports(options.coin))
+    throw new RangeError(`this source tree's worker is built for mining program ${PROGRAM}, not ${options.coin.miningProgram}; `
+      + "mine from the coin's release tag (v1.0.0-devnet for devnet)");
   const [first, second] = options.rpcUrls;
   if (first === second) throw new RangeError("rpcUrls must be two distinct endpoints");
   const budget = options.budget ?? { maximumFeeLamports: 10_000n, maximumRentLamports: 30_000_000n,

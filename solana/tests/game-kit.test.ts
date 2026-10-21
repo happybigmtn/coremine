@@ -37,9 +37,11 @@ import {
   verifyCoin,
   workerStatus,
   writeWorkerConfig,
+  workerSupports,
   type AccountReader,
   type CoremineCoin,
 } from "../client/game-kit.js";
+import { PROGRAM, TOKEN_GATE } from "../client/admitted-deployment.js";
 
 const LAMPORTS = 10_000_000_000n;
 
@@ -189,7 +191,15 @@ test("playerBalance refuses a token account of another mint at the player's addr
 test("worker control: a written config is private, start refuses bad inputs, stop with nothing running", async () => {
   const directory = await mkdtemp(join(tmpdir(), "coremine-game-kit-"));
   const configPath = join(directory, "worker.json");
-  await writeWorkerConfig(configPath, { coin: COREMINE_DEVNET,
+  // The coin of this source tree's programs (devnet's on a release tag, placeholders on main).
+  const local: CoremineCoin = { ...COREMINE_DEVNET, miningProgram: PROGRAM, gate: TOKEN_GATE };
+  assert.equal(workerSupports(COREMINE_DEVNET), COREMINE_DEVNET.miningProgram === PROGRAM);
+  if (!workerSupports(COREMINE_DEVNET))
+    await assert.rejects(writeWorkerConfig(join(directory, "devnet.json"), { coin: COREMINE_DEVNET,
+      rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
+      recipient: COREMINE_DEVNET.mint, deploymentManifest: "d.json", minerExecutable: "m", stateRoot: "s" }),
+    /v1.0.0-devnet/);
+  await writeWorkerConfig(configPath, { coin: local,
     rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
     recipient: "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn" as Address, deploymentManifest: "deployment.json",
     minerExecutable: "perp-miner", stateRoot: "state" });
@@ -213,7 +223,7 @@ test("worker control: a written config is private, start refuses bad inputs, sto
   assert.equal(status.output.status, "refused");
   const stopped = await stopWorker(configPath);
   assert.deepEqual([stopped.exitCode, stopped.output.reason], [0, "not_running"]);
-  await assert.rejects(writeWorkerConfig(join(directory, "bad.json"), { coin: COREMINE_DEVNET,
+  await assert.rejects(writeWorkerConfig(join(directory, "bad.json"), { coin: local,
     rpcUrls: ["https://same.invalid", "https://same.invalid"], keypairPath: "id.json",
     recipient: COREMINE_DEVNET.mint, deploymentManifest: "d.json", minerExecutable: "m", stateRoot: "s" }), RangeError);
 });

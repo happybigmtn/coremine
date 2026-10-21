@@ -157,6 +157,12 @@ await stopWorker("miner/worker.json");                      // stops between ste
 
 Things to know before you start the worker:
 
+- **Mine from the release tag, not `main`.** The worker builds every instruction for the
+  program IDs in its source tree's IDLs. `main` carries placeholder IDs, and the release tag
+  `v1.0.0-devnet` carries the devnet ones. `writeWorkerConfig` refuses a coin whose programs
+  the tree was not built for. Reading balances and building deposits and payouts work from
+  any checkout.
+
 - **Use the matching manifest.** The worker refuses to sign unless the programs on chain
   match the pins in the deployment manifest. For devnet, use
   `solana/deployments/devnet-manifest.json`. It pins the release `solana-devnet-r2`: mining
