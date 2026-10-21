@@ -71,6 +71,9 @@ async function chain(coin: CoremineCoin, options: { mintAuthority?: Address; fre
   const player = await generateKeyPairSigner();
   const operator = await generateKeyPairSigner();
   for (const signer of [player, operator]) svm.airdrop(signer.address, LAMPORTS as never);
+  // The currency account, owned by the mining program (its contents are not read by the kit).
+  svm.setAccount({ address: coin.currency, programAddress: coin.miningProgram, executable: false,
+    lamports: 1_000_000n as never, data: new Uint8Array(8), space: 8n } as never);
   const mintAuthority = options.mintAuthority ?? await nativeSupplyAddress(coin);
   const mintData = getMintEncoder().encode({ mintAuthority, supply: options.funded ?? 0n,
     decimals: options.decimals ?? coin.decimals, isInitialized: true, freezeAuthority: options.freezeAuthority ?? null });
@@ -115,6 +118,9 @@ test("amounts convert between display text and base units without floating point
   assert.equal(formatBaseUnits(1n, 6), "0.000001");
   assert.equal(formatBaseUnits(333_333_333n, 6), "333.333333");
   assert.equal(formatBaseUnits(0n, 6), "0");
+  assert.equal(formatBaseUnits(7n, 0), "7");
+  assert.throws(() => toBaseUnits("1", 1.5), RangeError);
+  assert.throws(() => toBaseUnits("1", -1), RangeError);
 });
 
 test("verifyCoin admits the mint whose authority is the supply PDA and refuses any other", async () => {
@@ -132,8 +138,13 @@ test("verifyCoin admits the mint whose authority is the supply PDA and refuses a
   const wrongDecimals = await chain(coin, { decimals: 9 });
   await assert.rejects(verifyCoin(reader(wrongDecimals.svm), coin), (error: unknown) =>
     error instanceof CoinMismatch && error.reason === "decimals");
+  await assert.rejects(verifyCoin(async (key) => key === coin.currency ? reader(good.svm)(key) : null, coin),
+    (error: unknown) => error instanceof CoinMismatch && error.reason === "mint_missing");
+  // A currency account that the mining program does not own is not this coin.
   await assert.rejects(verifyCoin(async () => null, coin), (error: unknown) =>
-    error instanceof CoinMismatch && error.reason === "mint_missing");
+    error instanceof CoinMismatch && error.reason === "currency");
+  await assert.rejects(verifyCoin(reader(good.svm), { ...coin, miningProgram: good.operator.address }),
+    (error: unknown) => error instanceof CoinMismatch && error.reason === "currency");
 });
 
 test("a player deposits into a game vault and the game pays out", async () => {

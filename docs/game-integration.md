@@ -52,7 +52,7 @@ import { createSolanaRpc } from "@solana/kit";
 import { COREMINE_DEVNET, rpcAccountReader, verifyCoin } from "./solana/client/game-kit.js";
 
 const read = rpcAccountReader(createSolanaRpc(process.env.RPC_URL!)); // finalized reads
-await verifyCoin(read, COREMINE_DEVNET); // throws CoinMismatch (reason: mint_authority, decimals, ...)
+await verifyCoin(read, COREMINE_DEVNET); // throws CoinMismatch (reason: currency, mint_authority, decimals, ...)
 ```
 
 `node --import tsx solana/tools/coin-check.ts [--rpc <url>] [--owner <address>]` runs the
@@ -165,9 +165,10 @@ Things to know before you start the worker:
 
 - **Use the matching manifest.** The worker refuses to sign unless the programs on chain
   match the pins in the deployment manifest. For devnet, use
-  `solana/deployments/devnet-manifest.json`. It pins the release `solana-devnet-r2`: mining
-  code SHA-256 `f869c1dd…` (672,000 bytes, deployed in slot 513,280,579) and Gate code
-  `474cdff0…`. It was written read-only by `tools/deployment-manifest.ts` on 2026-10-22, and
+  `solana/deployments/devnet-manifest.json`. It pins the release `solana-devnet-r2`. The
+  mining pin is `codeSha256` `0e0f0f9a…`, the program-data code: the r2 ELF (SHA-256
+  `f869c1dd…`, 672,000 bytes) zero-padded to the 682,456-byte allocation, deployed in slot
+  513,280,579. The Gate's pin is `474cdff0…`. It was written read-only by `tools/deployment-manifest.ts` on 2026-10-22, and
   the worker's own admission accepted it on both devnet endpoints. The manifest in
   `evidence/solana/devnet-20261020/` pins the first devnet build, so the worker refuses it.
   After any program upgrade, the deployer must publish a new manifest.

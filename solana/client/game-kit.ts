@@ -72,7 +72,7 @@ export function rpcAccountReader(rpc: ReturnType<typeof createSolanaRpc>,
 
 /** The chain disagrees with the coin a game was configured with; `reason` is a stable code. */
 export class CoinMismatch extends Error {
-  constructor(readonly reason: "mint_missing" | "mint_owner" | "decimals" | "mint_authority" | "freeze_authority"
+  constructor(readonly reason: "currency" | "mint_missing" | "mint_owner" | "decimals" | "mint_authority" | "freeze_authority"
     | "token_account", detail: string) {
     super(detail);
     this.name = "CoinMismatch";
@@ -86,13 +86,17 @@ export async function nativeSupplyAddress(coin: CoremineCoin): Promise<Address> 
   return supply;
 }
 
-/** Checks the mint on chain and returns its decimals, supply and authority. A game should run
- * this once at startup: it refuses a mint that someone other than the Gate could mint, that
+/** Checks the coin on chain and returns its decimals, supply and authority. A game should run
+ * this once at startup: it refuses a currency account the mining program does not own, and a
+ * mint that someone other than the Gate could mint, that
  * anyone could freeze, or whose decimals differ from the configured coin. */
 export async function verifyCoin(read: AccountReader, coin: CoremineCoin):
   Promise<{ decimals: number; supply: bigint; mintAuthority: Address }> {
   if (coin.tokenProgram !== CLASSIC_TOKEN)
     throw new CoinMismatch("mint_owner", "the game kit supports coins on the classic SPL Token program");
+  const currency = await read(coin.currency);
+  if (!currency || currency.owner !== coin.miningProgram)
+    throw new CoinMismatch("currency", `currency ${coin.currency} is not an account of mining program ${coin.miningProgram}`);
   const account = await read(coin.mint);
   if (!account) throw new CoinMismatch("mint_missing", `mint ${coin.mint} does not exist`);
   if (account.owner !== coin.tokenProgram)
@@ -108,9 +112,15 @@ export async function verifyCoin(read: AccountReader, coin: CoremineCoin):
   return { decimals: mint.decimals, supply: mint.supply, mintAuthority: supply };
 }
 
+function checkedDecimals(decimals: number): void {
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 19)
+    throw new RangeError("decimals must be an integer from 0 to 19");
+}
+
 /** Base units of a display amount such as "1.5"; refuses signs, exponents, excess precision
  * and anything above u64. */
 export function toBaseUnits(text: string, decimals: number): bigint {
+  checkedDecimals(decimals);
   const match = /^([0-9]+)(?:\.([0-9]+))?$/.exec(text);
   if (!match) throw new RangeError(`${JSON.stringify(text)} is not a plain decimal amount`);
   const fraction = match[2] ?? "";
@@ -122,6 +132,7 @@ export function toBaseUnits(text: string, decimals: number): bigint {
 
 /** The display text of `units`, with trailing zeros dropped ("1.5", "0.000001", "0"). */
 export function formatBaseUnits(units: bigint, decimals: number): string {
+  checkedDecimals(decimals);
   if (units < 0n) throw new RangeError("amounts are not negative");
   const scale = 10n ** BigInt(decimals);
   const fraction = (units % scale).toString().padStart(decimals, "0").replace(/0+$/, "");
