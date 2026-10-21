@@ -517,3 +517,34 @@ fn external_mine_owned_keypair_cannot_initialize_gate_without_canonical_mine_pda
     assert!(svm.get_account(&supply).is_none());
     assert!(svm.get_account(&mint).is_none());
 }
+
+// Review finding G-1: a schedule whose earliest start is already past (every shipped profile
+// sets 0) used to leave the Gate's clock ceiling at the whole mined lifetime from the first
+// second. The Gate anchors the ceiling at creation instead, so a faulty or upgraded mine is
+// bounded by the windows that have elapsed since the currency existed.
+#[test]
+fn gate_clock_ceiling_is_anchored_at_creation_when_the_earliest_start_is_past() {
+    for token_program in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let mut stale = schedule();
+        stale.earliest_start = 0;
+        // Created at clock 80 (attempt_setup), work window 10, epoch budget 9, era length 3.
+        let (mut svm, payer, currency, supply, token) = setup(token_program, stale);
+        assert_eq!(state(&svm, supply).earliest_start, 80);
+        for timestamp in [80, 89] {
+            time(&mut svm, timestamp);
+            refuse(&mut svm, &payer, mint(&payer, currency, supply, token, token_program, 1), 6002);
+        }
+        // One window after creation the ceiling is one epoch budget, not the lifetime (48).
+        time(&mut svm, 90);
+        refuse(&mut svm, &payer, mint(&payer, currency, supply, token, token_program, 10), 6003);
+        let accepted = build_transaction(&mut svm, &payer, None, mint(&payer, currency, supply, token, token_program, 9));
+        svm.send_transaction(accepted).unwrap();
+        assert_eq!(state(&svm, supply).mined_total, 9);
+        // A future earliest start is kept as given.
+        let (svm, _, _, supply, _) = setup(token_program, schedule());
+        assert_eq!(state(&svm, supply).earliest_start, 100);
+    }
+}

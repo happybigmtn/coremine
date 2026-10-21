@@ -55,8 +55,9 @@ pub fn claim_native_airdrop(
 ) -> Result<()> {
     let currency = &context.accounts.currency;
     let now = u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| gate::SupplyError::AirdropClosed)?;
-    require!(now >= currency.earliest_start && currency.seeded_count <= currency.era_length,
-        gate::SupplyError::AirdropClosed);
+    // Claimable from the earliest start for the currency's whole life (r3): an allocation is part
+    // of the fixed total supply, so leaving it open forever mints nothing beyond the ceiling.
+    require!(now >= currency.earliest_start, gate::SupplyError::AirdropClosed);
     require!(context.accounts.airdrop.genesis == currency.genesis
         && context.accounts.airdrop.ceiling == currency.airdrop_ceiling
         && context.accounts.airdrop.decimals == currency.decimals,
@@ -140,8 +141,7 @@ pub fn claim_native_airdrop_staged(
     use gate::staged_airdrop::__cpi_accounts_claimstagedairdropv3accountconstraints::ClaimStagedAirdropV3AccountConstraints as StagedClaimCpi;
     let currency=&context.accounts.currency;
     let now=u64::try_from(Clock::get()?.unix_timestamp).map_err(|_|gate::SupplyError::AirdropClosed)?;
-    require!(now>=currency.earliest_start && currency.seeded_count<=currency.era_length,
-        gate::SupplyError::AirdropClosed);
+    require!(now>=currency.earliest_start,gate::SupplyError::AirdropClosed);
     require!(context.accounts.airdrop.genesis==currency.genesis
         && context.accounts.airdrop.ceiling==currency.airdrop_ceiling
         && context.accounts.airdrop.decimals==currency.decimals,MiningError::WrongDomain);

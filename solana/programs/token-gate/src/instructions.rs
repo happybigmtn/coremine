@@ -95,13 +95,18 @@ pub fn initialize_supply_v2(
     schedule: SupplySchedule,
 ) -> Result<()> {
     let mined_lifetime = lifetime(&schedule)?;
+    let timestamp =
+        u64::try_from(Clock::get()?.unix_timestamp).map_err(|_| SupplyError::InvalidSchedule)?;
     let supply = &mut context.accounts.supply;
     supply.currency = *context.accounts.currency.address();
     supply.mint = *context.accounts.mint.address();
     supply.epoch_budget = schedule.epoch_budget;
     supply.work_window = schedule.work_window;
     supply.era_length = schedule.era_length;
-    supply.earliest_start = schedule.earliest_start;
+    // The clock ceiling counts windows from when the currency can first mine: never before it
+    // exists. An earliest start already past would otherwise open the whole mined lifetime at
+    // once to a faulty or upgraded mine (review finding G-1).
+    supply.earliest_start = schedule.earliest_start.max(timestamp);
     supply.airdrop_ceiling = schedule.airdrop_ceiling;
     supply.mined_lifetime = mined_lifetime;
     supply.decimals = schedule.decimals;

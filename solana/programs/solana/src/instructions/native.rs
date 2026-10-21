@@ -99,6 +99,9 @@ pub fn create_currency_v2(
     parameters: CurrencyParameters,
 ) -> Result<()> {
     let mined_lifetime = lifetime(&parameters)?;
+    // Anchored at creation like the Gate's copy (review finding G-1): emission places and the
+    // supply ceilings count windows from when the currency can first mine.
+    let earliest_start = parameters.earliest_start.max(now()?);
     let currency = &mut context.accounts.currency;
     currency.founder = *context.accounts.payer.address();
     currency.identity = parameters.identity;
@@ -113,7 +116,7 @@ pub fn create_currency_v2(
     currency.squarings = parameters.squarings;
     currency.work_window = parameters.work_window;
     currency.proof_window = parameters.proof_window;
-    currency.earliest_start = parameters.earliest_start;
+    currency.earliest_start = earliest_start;
     currency.airdrop_ceiling = parameters.airdrop_ceiling;
     currency.mined_lifetime = mined_lifetime;
     currency.bump = context.bumps.currency;
@@ -143,7 +146,7 @@ pub fn create_currency_v2(
                 epoch_budget: parameters.epoch_budget,
                 work_window: parameters.work_window,
                 era_length: parameters.era_length,
-                earliest_start: parameters.earliest_start,
+                earliest_start,
                 airdrop_ceiling: parameters.airdrop_ceiling,
                 decimals: parameters.decimals,
             },
