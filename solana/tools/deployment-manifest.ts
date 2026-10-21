@@ -13,6 +13,10 @@ import { createWorkerRpc } from "../client/rpc.js";
 import { admitNativeDeploymentV1, PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1 } from "../client/native-client.js";
 import { deployedProgramPin, recordedPin } from "../client/network-deployment.js";
 import { readPrepared } from "./create-currency.js";
+import { Program } from "@anchor-lang/core";
+import idl from "../idl/coremine.json" with { type: "json" };
+import type { Solana } from "../idl/coremine.js";
+import { createdCurrencyAdmissionV1 } from "../client/deployment.js";
 
 const ASSOCIATED = address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 const USAGE = "usage: deployment-manifest.ts --artifact <prepared deployment JSON> --url <RPC URL> --second-url <RPC URL> "
@@ -49,7 +53,17 @@ async function manifest(argv: ReadonlyArray<string>) {
     throw new Refused("program_not_deployed", thrown instanceof Error ? thrown.message : String(thrown));
   });
   const strip = ({ deployedSlot: _, ...pin }: typeof mining) => pin;
-  const result: NativeDeploymentAdmissionV1 = { ...prepared.admission, programs: {
+  // The created currency, as finalized: its pin is the prepared one, or the same currency with
+  // the earliest start create_currency anchored at its own clock (G-1).
+  let immutableCurrencySha256: string;
+  try {
+    const created = await new Program<Solana>(idl as Solana, { rpc }).account.nativeCurrency
+      .fetch(prepared.currency, { commitment: "finalized" });
+    immutableCurrencySha256 = createdCurrencyAdmissionV1(prepared as never, created.data);
+  } catch (thrown) {
+    throw new Refused("currency_not_prepared", thrown instanceof Error ? thrown.message : String(thrown));
+  }
+  const result: NativeDeploymentAdmissionV1 = { ...prepared.admission, immutableCurrencySha256, programs: {
     mining: strip(mining), gate: strip(gate),
     token: await recordedPin(rpc, address(prepared.tokenProgram)), associated: await recordedPin(rpc, ASSOCIATED) } };
   const second = createWorkerRpc(secondUrl);

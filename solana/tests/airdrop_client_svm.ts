@@ -267,13 +267,15 @@ if(phase === "setup") {
         previous=epoch;
       }
       assert.equal((await program.account.nativeCurrency.fetch(currency)).data.seededCount,3n);
-      const before=broadcasts;
-      assert.equal(await client.tick(),"waiting-finality","a provisional second-era seed must not terminally expire a claim");
-      assert.equal(broadcasts,before);
       await request("testFinalizeCurrent");
-      assert.equal(await client.tick(),"expired");
-      const saved=JSON.parse(await readFile(join(clientDirectory,"airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
-      assert.ok(BigInt(saved.minimumContextSlot)>0n);
+      // r3: an allocation never expires; a claim begun after the first era completes.
+      let state="";
+      for (let round=0;round<40&&state!=="complete";round++) {
+        state=await client.tick();
+        assert.notEqual(state,"expired");
+        if (state==="submitted"||state==="waiting-finality"||state==="pending") await request("testFinalizeCurrent");
+      }
+      assert.equal(state,"complete");
     } else if(phase === "claim-resume") {
       // The lost ATA+claim response must reconcile to the same receipt, never mint again.
       assert.equal(await client.tick(),"complete");

@@ -22,11 +22,11 @@ fn durable_v3_airdrop_token_extensions_recovers_lost_upload_and_claim() {
     run_airdrop_client(anchor_spl::token_2022::Token2022::id(), false);
 }
 #[test]
-fn durable_v3_airdrop_classic_requires_finalized_era_before_terminal_expiry() {
+fn durable_v3_airdrop_classic_completes_a_claim_begun_after_the_first_era() {
     run_airdrop_client(anchor_spl::token::Token::id(), true);
 }
 #[test]
-fn durable_v3_airdrop_extensions_requires_finalized_era_before_terminal_expiry() {
+fn durable_v3_airdrop_extensions_completes_a_claim_begun_after_the_first_era() {
     run_airdrop_client(anchor_spl::token_2022::Token2022::id(), true);
 }
 fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
