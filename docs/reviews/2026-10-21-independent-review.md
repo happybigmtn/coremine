@@ -81,7 +81,17 @@ review's follow-up adds all of these (§6).
 
 | # | Sev | Finding | Status |
 | --- | --- | --- | --- |
-| S-1 | M | **Collection checks the *current* owner of the destination token account, which a classic-Token holder can change.** `settlement.rs` (tipped route: `destination.owner() == claim.recipient`, `payee.owner() == terms.paid_to`) and `native.rs` (`associated_token::authority = recipient` on an existing account) both read the current owner field. Under classic SPL Token, `SetAuthority(AccountOwner)` reassigns an ATA's owner, and the address stays occupied. **Failure:** in the open-relay tip route (`payee = None`), whoever submits the admission becomes `paid_to`. They can reassign their ATA, which blocks `collect_native_tip` for good, and then hold the recipient's share hostage. A side effect is that `collected_count < count` forever, so `close_native_epoch` never succeeds and the epoch rent is stuck. Token-2022 ATAs, which are ImmutableOwner, are not affected. | Fix (bind to the canonical ATA address, mint and token program, not the owner field) is being implemented test-first on branch `program/ata-owner-reassignment`. **Needs a devnet upgrade (coordinator).** It will not be merged into the devnet-pinned code. |
+| S-1 | M | **Collection checks the *current* owner of the destination token account, which a classic-Token holder can change.** `settlement.rs` (tipped route: `destination.owner() == claim.recipient`, `payee.owner() == terms.paid_to`) and `native.rs` (`associated_token::authority = recipient` on an existing account) both read the current owner field. Under classic SPL Token, `SetAuthority(AccountOwner)` reassigns an ATA's owner, and the address stays occupied. **Failure:** in the open-relay tip route (`payee = None`), whoever submits the admission becomes `paid_to`. They can reassign their ATA, which blocks `collect_native_tip` for good, and then hold the recipient's share hostage. A side effect is that `collected_count < count` forever, so `close_native_epoch` never succeeds and the epoch rent is stuck. Token-2022 ATAs, which are ImmutableOwner, are not affected. | **Fixed on branch `program/ata-owner-reassignment`** (`2e346f7`, `e0f5f90`; pushed, not merged).
+- Collection binds the recipient's and the payee's accounts by their canonical ATA address,
+  mint and token program. The untipped route creates the account when it is absent.
+- The fix was test-first: `tests/ata_owner_reassignment.rs` has 3 classic-Token tests
+  (untipped, open-relay tip, named payee). They fail on the old build with errors 2012 and
+  6020, and pass on the new build, which then closes the epoch.
+- Every suite passes, including `native_client` 45/45, with its worker kill-and-resume
+  journeys.
+- Collect costs about 50 CU less.
+- New `solana.so` with placeholder IDs: `e32c8ac2…`.
+- **Needs a devnet upgrade (coordinator).** |
 | S-2 | I | The feasibility-harness instructions (`initialize_verification`, `write_verification`, `software_*`, `verify_software_chunk`, `measure_modexp`) ship in the production program. They touch no mining state, but they add IDL surface and attack surface, and their accounts have no close instruction. | Put them behind a cargo feature at the next redeploy, for mainnet. |
 | S-3 | I | **Compute headroom.** The heaviest verifier step uses about 1.24–1.26 M CU against the 1.4 M limit (88.7 %). | This is production gap §3. Add a CI guard and measure the v3 build. |
 
