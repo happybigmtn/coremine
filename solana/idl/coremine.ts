@@ -1836,6 +1836,9 @@ export type Solana = {
         },
         {
           "name": "destination",
+          "docs": [
+            "CHECK: the recipient's canonical associated token account for the mint and token program."
+          ],
           "writable": true
         },
         {
