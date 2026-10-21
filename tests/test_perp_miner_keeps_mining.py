@@ -38,6 +38,7 @@ from eth_abi import decode
 from eth_account import Account
 
 from perp_miner import keep_mining
+from perp_services.transaction_sender import NotSent
 import worker_state  # noqa: E402  (as keep_mining imports it, from perp_miner/ on the path)
 from scripts.perp_miner_keeps_mining import (
     HARDFORK, MARGIN, MINE, MINE_TYPES, PROGRAM, REFUSING_TOKEN, SQUARINGS as SCENE_SQUARINGS, STEADY, TIMING_RUNS,
@@ -730,10 +731,17 @@ class ForgottenValuesTests(StandIn):
         self.assertFalse(os.path.exists(path))
         self.assertTrue(os.path.exists(kept))
 
+    def refusing(self, refusal):
+        """`submit` sends nothing, as it does when the gas estimate, price or nonce read raises `refusal`."""
+        def submit(*arguments, **said):
+            self.mining.not_sent = refusal
+            return None
+        self.mining.submit = submit
+
     def test_a_commitment_that_could_not_be_sent_in_any_attempt_leaves_no_saved_values(self):
         job = self.job(1)
         path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
-        self.mining.submit = lambda *arguments, **said: None
+        self.refusing(NotSent('refused_in_simulation', 'the mine refuses', simulated=True, reason='0x12345678'))
         for attempt in range(1, keep_mining.ATTEMPTS):
             printed(lambda: self.mining.send_commitment(job))
             self.assertEqual((job.dead, os.path.exists(path)), (False, True), attempt)
@@ -741,6 +749,20 @@ class ForgottenValuesTests(StandIn):
         self.assertEqual(steps[-1]['step'], 'not_committed')
         self.assertTrue(job.dead)
         self.assertFalse(os.path.exists(path))
+
+    def test_an_endpoint_that_does_not_answer_never_costs_a_commitment_attempt(self):
+        """Review finding P1 (2026-10-21): a rate-limited or unreachable endpoint is not a refusal by the mine. The
+        computed result is kept and the commitment is tried again on the next loop, however long the outage."""
+        job = self.job(1)
+        path = self.computed(job, SQUARINGS, 1.0, seconds=1.0)
+        self.refusing(NotSent('unavailable', 'HTTP Error 429: Too Many Requests'))
+        for attempt in range(keep_mining.ATTEMPTS * 3):
+            printed(lambda: self.mining.send_commitment(job))
+            self.assertEqual((job.dead, job.commit_tries, os.path.exists(path)), (False, 0, True), attempt)
+        # Once the endpoint answers and the mine refuses in simulation, the attempts count again.
+        self.refusing(NotSent('refused_in_simulation', 'the mine refuses', simulated=True, reason='0x12345678'))
+        printed(lambda: self.mining.send_commitment(job))
+        self.assertEqual(job.commit_tries, 1)
 
     def test_a_commitment_the_mine_did_not_record_after_every_attempt_leaves_no_saved_values(self):
         job = self.job(1)
