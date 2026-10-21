@@ -12,30 +12,64 @@ The TypeScript helpers are in `solana/client/game-kit.ts`. The tests in
 
 | What | Value |
 | --- | --- |
-| Release | tag `v1.0.0-devnet` (programs as deployed at `solana-devnet-r2`) |
-| Mint | `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn` |
+| Release | tag `v1.1.0-devnet`: coin **r3**, created by the coordinator with `solana/tools/devnet-r3.sh` |
+| Mint | `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (symbol CMR3) |
 | Token program | classic SPL Token, `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` |
-| Decimals | 6 (1 CMDEV = 1,000,000 base units) |
-| Mint authority | the Gate's supply PDA `SP111Z12RHn6JidwYvzXrtW39kUsVxSNquWFJMC9rv1` (`["native-supply", currency]` under the Gate) |
+| Decimals | 6 (1 CMR3 = 1,000,000 base units) |
+| Mint authority | the Gate's supply PDA `53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p` (`["native-supply", currency]` under the Gate) |
 | Freeze authority | none |
 | Mining program | `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` |
 | Gate | `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU` |
-| Currency account | `DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF` |
+| Currency account | `GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT` |
+| Team wallet (50% of supply) | `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, whose token account is `27CRZ5N4ZZSJ5WrPhRHSaajp3EY5NJwmMf24Xcrz9uCz` |
 
-The same values are in `solana/deployments/devnet.json` and in the `COREMINE_DEVNET`
-constant. Read them from there; do not copy them into game code.
+The same values are in `solana/deployments/devnet.json` and in the `COREMINE_DEVNET` and
+`COREMINE_DEVNET_TEAM_ALLOCATION` constants. Read them from there; do not copy them into
+game code.
+
+The currency and mint addresses are PDAs of the founder, the identity and the genesis, so
+they are known before creation. Until the coordinator runs `devnet-r3.sh`, `verifyCoin`
+refuses with `currency` (the account does not exist yet). The first devnet coin, r2 (mint
+`81ocvU88…`, CMDEV), stays on chain as history in `COREMINE_DEVNET_R2`. It is not the
+games' coin.
+
+### Supply: 50% team allocation, 50% public mining
+
+The total supply is the mined lifetime plus the airdrop ceiling:
+- **Mined lifetime:** 6,999,999.9545 CMR3 in all, mined by the public over 76 halving eras
+  at 1,000 CMR3 per epoch in the first era. This schedule is unchanged from r2.
+- **Team allocation:** 6,999,999.9545 CMR3, the same amount.
+- **Total supply ceiling:** 13,999,999.909 CMR3.
+
+How the team allocation is issued:
+- It is one Merkle leaf in the Gate's creation-time allocation, so the root is that leaf. It
+  pays the whole ceiling to the team wallet.
+- The coordinator claims it right after creation. Anyone may pay for the claim, but the
+  coins go only to the team wallet's token account, and only once.
+- It never expires.
+- The team spends it at its discretion.
 
 What a game can rely on:
 
 - **Nobody can freeze or seize a player's coins.** The mint has no freeze authority, and
   token accounts belong to their owners.
 - **Nobody outside the programs can mint.** The only mint authority is a PDA of the Gate.
-  The Gate mints only when the mining program signs, and only up to the supply schedule.
-- **Supply grows only through mining:** at most one epoch budget (1,000 CMDEV on devnet,
-  halving each era) per epoch. It is split equally among the miners who proved that epoch.
+  The Gate mints only when the mining program signs, and only within two limits: the team
+  allocation (once) and the mining schedule.
+- **After the team claim, supply grows only through mining:** at most one epoch budget
+  (1,000 CMR3 on devnet, halving each era) per epoch. It is split equally among the miners
+  who proved that epoch. The Gate's own clock ceiling is anchored at the currency's creation,
+  so even a faulty mining program cannot mint ahead of the schedule.
 
 What a game must **not** assume on devnet:
 
+- **The team controls half the supply.** Whoever holds the team wallet's key holds half of
+  all coins that can ever exist. For years they also hold most of the coins in circulation:
+  after the first era (about 36 days at 900-second epochs, 3,500 epochs), mining has issued
+  3,500,000 CMR3 against the team's 6,999,999.9545. They can sell, lend or give coins away
+  at any time, which moves the coin's price and the coins available to players. Tell your
+  players this. For mainnet, the team wallet should be a multisig with named signers and a
+  published policy.
 - **The programs are upgradeable.** The upgrade authority, `F3nmZ6pB...`, can change what
   the programs do. That includes minting, by way of the mining program. The programs become
   trustworthy in this respect only once the authority is set to none (finalized) after an
@@ -55,8 +89,8 @@ const read = rpcAccountReader(createSolanaRpc(process.env.RPC_URL!)); // finaliz
 await verifyCoin(read, COREMINE_DEVNET); // throws CoinMismatch (reason: currency, mint_authority, decimals, ...)
 ```
 
-`node --import tsx solana/tools/coin-check.ts [--rpc <url>] [--owner <address>]` runs the
-same check from the shell. It is read-only.
+`node --import tsx solana/tools/coin-check.ts [--rpc <url>] [--owner <address>] [--coin r3|r2]`
+runs the same check from the shell. It is read-only.
 
 ## 2. Amounts
 
@@ -159,19 +193,16 @@ Things to know before you start the worker:
 
 - **Mine from the release tag, not `main`.** The worker builds every instruction for the
   program IDs in its source tree's IDLs. `main` carries placeholder IDs, and the release tag
-  `v1.0.0-devnet` carries the devnet ones. `writeWorkerConfig` refuses a coin whose programs
+  `v1.1.0-devnet` carries the devnet ones. `writeWorkerConfig` refuses a coin whose programs
   the tree was not built for. Reading balances and building deposits and payouts work from
   any checkout.
 
 - **Use the matching manifest.** The worker refuses to sign unless the programs on chain
-  match the pins in the deployment manifest. For devnet, use
-  `solana/deployments/devnet-manifest.json`. It pins the release `solana-devnet-r2`. The
-  mining pin is `codeSha256` `0e0f0f9a…`, the program-data code: the r2 ELF (SHA-256
-  `f869c1dd…`, 672,000 bytes) zero-padded to the 682,456-byte allocation, deployed in slot
-  513,280,579. The Gate's pin is `474cdff0…`. It was written read-only by `tools/deployment-manifest.ts` on 2026-10-22, and
-  the worker's own admission accepted it on both devnet endpoints. The manifest in
-  `evidence/solana/devnet-20261020/` pins the first devnet build, so the worker refuses it.
-  After any program upgrade, the deployer must publish a new manifest.
+  match the pins in the deployment manifest. For r3 that is
+  `solana/deployments/devnet-manifest.json`. `devnet-r3.sh manifest` writes it after the
+  upgrade and creation, and the worker's own admission must accept it on both endpoints
+  first. The r2 pins (`devnet-r2-manifest.json`) stop matching once the programs are
+  upgraded. After any program upgrade, the deployer must publish a new manifest.
 - **Use the CLI if you prefer.** It is equivalent:
   `node --import tsx solana/client/worker.ts start|resume|status|stop --config <file>`.
   `solana/deploy/coremine-worker.service` is a hardened systemd unit for it.

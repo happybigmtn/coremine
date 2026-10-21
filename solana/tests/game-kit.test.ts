@@ -230,7 +230,7 @@ test("worker control: a written config is private, start refuses bad inputs, sto
     await assert.rejects(writeWorkerConfig(join(directory, "devnet.json"), { coin: COREMINE_DEVNET,
       rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
       recipient: COREMINE_DEVNET.mint, deploymentManifest: "d.json", minerExecutable: "m", stateRoot: "s" }),
-    /v1.0.0-devnet/);
+    /v1.1.0-devnet/);
   await writeWorkerConfig(configPath, { coin: local,
     rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
     recipient: "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn" as Address, deploymentManifest: "deployment.json",

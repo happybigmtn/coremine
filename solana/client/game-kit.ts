@@ -235,7 +235,7 @@ export interface WorkerConfigOptions {
 }
 
 /** The worker builds every instruction for the program IDs of this source tree (its IDLs).
- * `main` carries placeholder IDs; a release tag such as `v1.0.0-devnet` carries the devnet ones. */
+ * `main` carries placeholder IDs; a release tag such as `v1.1.0-devnet` carries the devnet ones. */
 export function workerSupports(coin: CoremineCoin): boolean {
   return coin.miningProgram === PROGRAM && coin.gate === TOKEN_GATE;
 }
@@ -245,7 +245,7 @@ export function workerSupports(coin: CoremineCoin): boolean {
 export async function writeWorkerConfig(path: string, options: WorkerConfigOptions): Promise<void> {
   if (!workerSupports(options.coin))
     throw new RangeError(`this source tree's worker is built for mining program ${PROGRAM}, not ${options.coin.miningProgram}; `
-      + "mine from the coin's release tag (v1.0.0-devnet for devnet)");
+      + "mine from the coin's release tag (v1.1.0-devnet for devnet)");
   const [first, second] = options.rpcUrls;
   if (first === second) throw new RangeError("rpcUrls must be two distinct endpoints");
   const budget = options.budget ?? { maximumFeeLamports: 10_000n, maximumRentLamports: 30_000_000n,
