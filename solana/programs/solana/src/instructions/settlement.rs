@@ -43,7 +43,8 @@ pub(crate) struct Settlement<'a> {
     pub claim: &'a mut Account<NativeClaim>,
     pub supply: &'a mut Account<gate::NativeSupply>,
     pub mint: &'a mut InterfaceAccount<Mint>,
-    /// The reward recipient's token account.
+    /// The reward recipient's canonical associated token account; the caller's
+    /// account constraints bind its address.
     pub destination: &'a mut InterfaceAccount<TokenAccount>,
     pub token_program: &'a Interface<'static, TokenInterface>,
 }
@@ -125,23 +126,22 @@ pub(crate) fn settle(accounts: Settlement<'_>, route: Route<'_>) -> Result<Settl
             let principal = reward
                 .checked_sub(paid)
                 .ok_or(MiningError::IntegerOverflow)?;
-            require!(
-                *destination.owner() == claim.recipient,
-                MiningError::InvalidTipRoute
-            );
+            // Both accounts are bound by their canonical associated token
+            // address, never by the current owner field, which a classic SPL
+            // Token holder can re-point. The recipient's address is checked by
+            // the account constraints, the payee's here.
             if terms.paid_to == claim.recipient {
                 require!(payee.is_none(), MiningError::InvalidTipRoute);
                 (principal, paid, reward, None)
             } else {
                 let account = payee.ok_or(MiningError::InvalidTipRoute)?;
                 require!(
-                    *account.owner() == terms.paid_to
-                        && *account.address()
-                            == anchor_spl::associated_token::get_associated_token_address_with_program_id(
-                                &terms.paid_to,
-                                mint.address(),
-                                token_program.address()
-                            ),
+                    *account.address()
+                        == anchor_spl::associated_token::get_associated_token_address_with_program_id(
+                            &terms.paid_to,
+                            mint.address(),
+                            token_program.address()
+                        ),
                     MiningError::InvalidTipRoute
                 );
                 (principal, paid, principal, Some(account))

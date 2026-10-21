@@ -705,6 +705,7 @@ pub fn collect_native_claim(
         &context.accounts.instructions,
     )?;
     let accounts = &mut context.accounts;
+    let mut destination = canonical_destination(accounts)?;
     settle(
         Settlement {
             currency: &mut accounts.currency,
@@ -712,12 +713,49 @@ pub fn collect_native_claim(
             claim: &mut accounts.claim,
             supply: &mut accounts.supply,
             mint: &mut accounts.mint,
-            destination: &mut accounts.destination,
+            destination: &mut destination,
             token_program: &accounts.token_program,
         },
         Route::Whole,
     )?;
     Ok(())
+}
+
+/// The recipient's canonical associated token account for the currency's mint
+/// and token program, created when absent. Its address alone binds it to the
+/// recipient: a classic SPL Token holder can re-point the owner field with
+/// SetAuthority(AccountOwner), the address stays occupied, and requiring that
+/// field would leave the claim uncollectable and its epoch unclosable.
+fn canonical_destination(
+    accounts: &mut CollectNativeClaimAccountConstraints,
+) -> Result<InterfaceAccount<TokenAccount>> {
+    let view = *accounts.destination.account();
+    if view.owned_by(&System::id()) {
+        anchor_spl::associated_token::create(CpiContext::new(
+            accounts.associated_token_program.address(),
+            anchor_spl::associated_token::Create {
+                payer: accounts.payer.try_cpi_handle_mut()?,
+                associated_token: accounts.destination.try_cpi_handle_mut()?,
+                authority: accounts.recipient.cpi_handle(),
+                mint: accounts.mint.to_cpi_handle(),
+                system_program: accounts.system_program.cpi_handle(),
+                token_program: accounts.token_program.to_cpi_handle(),
+            },
+        ))?;
+    }
+    // SAFETY: the destination slot is an UncheckedAccount holding no typed
+    // borrow, and the generated duplicate check rejects any other mutable
+    // field aliasing it; this is the account's only typed wrapper.
+    let destination = unsafe { InterfaceAccount::<TokenAccount>::load_mut(view)? };
+    require!(
+        destination.mint() == accounts.mint.address(),
+        ErrorCode::ConstraintAddress
+    );
+    require!(
+        view.owned_by(accounts.token_program.address()),
+        ErrorCode::ConstraintOwner
+    );
+    Ok(destination)
 }
 
 #[derive(Accounts)]
@@ -796,8 +834,12 @@ pub struct CollectNativeClaimAccountConstraints {
     /// CHECK: full32-byte immutable claim recipient determines the token owner.
     #[account(unsafe(dup),address=claim.recipient)]
     pub recipient: UncheckedAccount,
-    #[account(init_if_needed,payer=payer,associated_token::mint=mint,associated_token::authority=recipient,associated_token::token_program=token_program)]
-    pub destination: InterfaceAccount<TokenAccount>,
+    // Bound by address, never by the current owner field (which classic SPL
+    // Token lets the holder re-point); the handler creates it when absent and
+    // loads it as a token account of the mint.
+    /// CHECK: the recipient's canonical associated token account for the mint and token program.
+    #[account(mut,address=anchor_spl::associated_token::get_associated_token_address_with_program_id(&claim.recipient,mint.address(),token_program.address()))]
+    pub destination: UncheckedAccount,
     pub token_program: Interface<'static, TokenInterface>,
     pub associated_token_program: Program<anchor_spl::associated_token::AssociatedToken>,
     pub system_program: Program<System>,
