@@ -26,6 +26,16 @@ fees. No coordinator, hosted API or aggregator is involved.
 > authorization. Nothing in this repository authorizes signing or deploying
 > with real funds.
 
+## Using the coin in a game
+
+The Solana coin is live on devnet (mint `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn`, classic
+SPL Token, 6 decimals). Games that accept or pay out the coin start with
+[docs/game-integration.md](docs/game-integration.md) and the TypeScript game kit
+`solana/client/game-kit.ts`. The kit checks the mint, reads balances, builds vault deposits
+and payouts, and starts the mining worker. The deployed addresses are in
+`solana/deployments/devnet.json`. Read the trust warning above before you treat the coin as
+having value.
+
 ## Install
 
 You need:
