@@ -144,7 +144,9 @@ npm --prefix solana --silent run worker -- stop --config /absolute/path/worker.j
 
 Before it signs anything, the worker checks the deployment, both RPC endpoints,
 the keypair (a 0600 file), the funds and the fee cap. If a check fails, it
-refuses with exit code 2 and one JSON document. Every step is saved in the state
+refuses with one JSON document and exit code 2. The exception is an endpoint or
+state-root lock that was only briefly unavailable: that exits 1, so systemd restarts the
+worker. Every step is saved in the state
 root, so a killed worker resumes without re-sending a transaction or losing a
 claim. Without `epochLimit`, the worker mines until it is stopped.
 

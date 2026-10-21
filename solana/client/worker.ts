@@ -740,6 +740,8 @@ export function workerExitCode(output: NativeWorkerStatusV1): 0 | 1 | 2 {
   return 0;
 }
 
+/** Runs one worker command. The exitCode the steps below write is advisory: workerExitCode
+ * decides the one returned. */
 export async function runNativeWorkerCommandV1(argv: ReadonlyArray<string>): Promise<NativeWorkerCommandResultV1> {
   const result = await runCommand(argv);
   return { exitCode: workerExitCode(result.output), output: result.output };
