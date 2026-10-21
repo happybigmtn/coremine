@@ -190,9 +190,11 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       // The status above was read before this bank: the signature may have finalized in
       // between (or that read hit a lagging node). Only a status read after the bank decides
       // that it did not land, so a landed transaction keeps its action and its fee.
-      const settled = (await this.rpc.getSignatureStatuses([signature(pending.signature)],
-        { searchTransactionHistory: true }).send()).value[0];
-      if (settled?.confirmationStatus === "finalized") return this.reconcile(mayResend);
+      const recheck = await this.rpc.getSignatureStatuses([signature(pending.signature)],
+        { searchTransactionHistory: true }).send();
+      if (recheck.value[0]?.confirmationStatus === "finalized") return this.reconcile(mayResend);
+      // A node behind that bank cannot vouch that the signature did not land: ask again later.
+      if (recheck.context.slot < finalizedBank.absoluteSlot) return "pending";
       // No replacement before the old signature is outside its finalized
       // lifetime. The caller must reread authoritative account state next.
       this.retainReadFence(finalizedBank.absoluteSlot);
