@@ -64,8 +64,38 @@ The mining program (about 682 KB of SBPF), the Gate program, the TypeScript clie
 
 - Locked rent: every epoch account a worker starts locks about 2.03 M lamports on devnet (about 400 bytes at 5,080 lamports per byte). The worker never closes them, although `close_native_epoch` is permissionless and refunds the starter once the epoch is fully collected. **Next:** have the worker close the finished epochs it started, or ship a sweeper. That recovers all epoch rent and makes the per-epoch cost fees only.
 - Windows: the work window must hold the slowest miner's computation plus seeding and commit inclusion. The proof upload (96 finalized steps) must finish inside the work window if a worker is to mine consecutive epochs, because the next epoch's journey opens only once the proof is admitted. On devnet, with public RPC, the upload took about 20 to 23 minutes against a 15-minute work window. The workers therefore mined every other epoch (1, 3, 5 ...), while their own proof transactions started the epochs in between and locked their rent. **Next:** set the mainnet T and windows from a benchmark on the target miner hardware (`perp-miner benchmark`) and from the measured proof-upload time on mainnet RPC, with the margin rule in `perp_miner/README.md`.
-- Funds check: `EPOCH_TRANSACTIONS` (103) is still hard-coded. **Next:** derive it from the proof layout, as the follow-up in `.scratch/autonomous-mining/follow-ups.md` says.
+- Funds check: **Done.** `EPOCH_TRANSACTIONS` is derived from the IDL constants in `client/native-constants.ts` (since `b9999a4`).
 
 ## 8. Cross-chain and governance
 
 The shared EVM/Solana currency (ticket 13) waits on the owner's bridge choice. Mainnet Solana is also gated by the README's trust warning: no owner, pause or repair path, and its own authorization.
+
+## 9. Found by the independent review of 2026-10-21
+
+See `docs/reviews/2026-10-21-independent-review.md`. These items change program behaviour, so
+the coordinator holds them for the next devnet upgrade or the mainnet build:
+
+- **S-1: collection must not depend on a token account's current owner.** Under classic SPL
+  Token, `SetAuthority(AccountOwner)` reassigns an associated token account. Collection
+  checks the owner field (`settlement.rs` on the tipped route, `native.rs` through
+  `associated_token::authority`). A payee or recipient who reassigns their account therefore
+  blocks the claim for good, together with the epoch's close and its rent. **Next:** upgrade
+  to the fix on branch `program/ata-owner-reassignment`, which binds collection to the
+  canonical address, the mint and the token program.
+- **G-1: anchor the Gate's clock ceiling at creation.** `mined_ceiling` counts windows from
+  `earliest_start`, and every profile sets that to 0, so the Gate's independent ceiling is
+  already the whole mined lifetime. **Next:**
+  - In the program, store `max(earliest_start, creation time)` as the anchor. The devnet
+    currency's value cannot change.
+  - Until then, set a mainnet profile's `earliestStart` to the planned launch time, and send
+    `create_currency_v3` just before it.
+- **Token metadata.** The mint authority is a Gate PDA, so only the Gate can attach Metaplex
+  metadata, and wallets show the coin as unknown. **Next:** add an additive, founder-gated,
+  one-shot `create_metadata` instruction to the Gate before finalizing it.
+- **Program surface.** The feasibility-harness instructions (`software_*`,
+  `initialize_verification`, `write_verification`, `verify_software_chunk`,
+  `measure_modexp`) ship in the production program. **Next:** put them behind a cargo
+  feature in the mainnet build.
+
+The worker pins for the current devnet programs (release `solana-devnet-r2`) are in
+`solana/deployments/devnet-manifest.json`. Publish a new manifest with every upgrade.
