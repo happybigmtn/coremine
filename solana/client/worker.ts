@@ -397,8 +397,14 @@ async function openWorkerState(config: NativeWorkerConfigV1, binding: string, ac
   }
 }
 
-const WAITING = new Set(["pending", "waiting-start", "waiting-starting-block", "waiting-starting-hash",
+/** Journey states that wait on the chain (a slot, a deadline or finality) and send nothing.
+ * "committed" waits out the work window once the commitment has landed: up to the whole
+ * window, which must not be spent polling back to back. */
+const WAITING = new Set(["pending", "committed", "waiting-start", "waiting-starting-block", "waiting-starting-hash",
   "waiting-boundary", "waiting-finality"]);
+/** Whether a journey in `observed` only waited on the chain this round; the worker sleeps
+ * pollIntervalMs after a round in which every journey did. */
+export const waitsOnChain = (observed: string) => WAITING.has(observed);
 /** Per-transaction states; progress reports the others once each. */
 const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
@@ -566,7 +572,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
       for (const name of [...state.active]) {
         if (stopping.signal.aborted) break;
         const observed = await step(name);
-        if (observed === undefined || WAITING.has(observed)) continue;
+        if (observed === undefined || waitsOnChain(observed)) continue;
         waiting = false;
         const selected = journeys.get(name)?.selected;
         if (!selected || (observed !== "closed" && observed !== "expired" && observed !== "paused")) continue;
