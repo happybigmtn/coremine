@@ -148,7 +148,7 @@ await writeWorkerConfig("miner/worker.json", { coin: COREMINE_DEVNET,
   rpcUrls: ["https://<provider-a>", "https://<provider-b>"], // two operators, ideally keyed
   keypairPath: "id.json",             // fee payer, mode 0600, a few days of fees and rent
   recipient: treasuryWallet,          // rewards go here
-  deploymentManifest: "deployment.json", // program pins, from the deployer (see below)
+  deploymentManifest: "../solana/deployments/devnet-manifest.json", // program pins (see below)
   minerExecutable: "../perp_miner/build/perp-miner", stateRoot: "state" });
 await spawnWorker("miner/worker.json", "miner/worker.log"); // detached; survives your process
 (await workerStatus("miner/worker.json")).output;           // epochs, totals, budget left
@@ -158,10 +158,13 @@ await stopWorker("miner/worker.json");                      // stops between ste
 Things to know before you start the worker:
 
 - **Use the matching manifest.** The worker refuses to sign unless the programs on chain
-  match the pins in the deployment manifest. Get the manifest for the current devnet
-  programs (release `solana-devnet-r2`) from the deployer. The manifest in
-  `evidence/solana/devnet-20261020/` pins the first devnet build, so the worker refuses it
-  for the current program.
+  match the pins in the deployment manifest. For devnet, use
+  `solana/deployments/devnet-manifest.json`. It pins the release `solana-devnet-r2`: mining
+  code SHA-256 `f869c1dd…` (672,000 bytes, deployed in slot 513,280,579) and Gate code
+  `474cdff0…`. It was written read-only by `tools/deployment-manifest.ts` on 2026-10-22, and
+  the worker's own admission accepted it on both devnet endpoints. The manifest in
+  `evidence/solana/devnet-20261020/` pins the first devnet build, so the worker refuses it.
+  After any program upgrade, the deployer must publish a new manifest.
 - **Use the CLI if you prefer.** It is equivalent:
   `node --import tsx solana/client/worker.ts start|resume|status|stop --config <file>`.
   `solana/deploy/coremine-worker.service` is a hardened systemd unit for it.
