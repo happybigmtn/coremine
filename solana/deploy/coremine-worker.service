@@ -19,8 +19,10 @@ ExecStart=/usr/bin/env node --import tsx client/worker.ts start --config /home/c
 KillMode=mixed
 KillSignal=SIGTERM
 TimeoutStopSec=150
-# Exit 1 (a failed step after ten retries) restarts and resumes; exit 2 (a refusal such as
-# insufficient_funds) stays stopped until someone looks; exit 0 is a requested stop.
+# Exit 1 (a failed step after ten retries, or an RPC endpoint or state-root lock that was
+# unavailable at start) restarts and resumes; exit 2 (a refusal such as insufficient_funds,
+# or a journey paused by journey control) stays stopped until someone looks; exit 0 is a
+# requested stop.
 Restart=on-failure
 RestartSec=60
 RestartPreventExitStatus=2

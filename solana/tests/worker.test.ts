@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { mkdtemp, writeFile, readFile, readdir, rm, chmod, lstat, mkdir, rename, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { generateKeyPair } from "@solana/kit";
+import { workerExitCode } from "../client/worker.js";
 
 const solana = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -113,8 +114,8 @@ test("worker refuses unsafe local inputs with distinct reasons before any RPC", 
     const path = await configured(directory);
     await prepare(path);
     const { code, output } = await worker("start", "--config", path);
-    assert.equal(code, 2, JSON.stringify(output));
     assert.equal(output.status, "refused");
+    assert.equal(code, output.reason === "rpc_unavailable" ? 1 : 2, JSON.stringify(output));
     return output.reason;
   };
   try {
@@ -149,10 +150,13 @@ test("worker refuses unsafe local inputs with distinct reasons before any RPC", 
 
 test("worker resumes only its own state root, one worker at a time, before any RPC", async () => {
   const directory = await privateDirectory();
+  // A refusal that waiting can cure (a held lock, an endpoint down) exits 1, which systemd
+  // restarts; one that needs an operator exits 2 and stays stopped (RestartPreventExitStatus=2).
+  const TRANSIENT = ["state_root_locked", "rpc_unavailable"];
   const refused = async (...argv: Array<string>) => {
     const { code, output } = await worker(...argv);
-    assert.equal(code, 2, JSON.stringify(output));
     assert.equal(output.status, "refused");
+    assert.equal(code, TRANSIENT.includes(output.reason as string) ? 1 : 2, JSON.stringify(output));
     return output.reason;
   };
   try {
@@ -352,4 +356,18 @@ test("worker waits out a public endpoint's rate limit (HTTP 429) instead of fail
     await rpc.close();
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("exit codes: systemd restarts what waiting cures and leaves an operator's decision stopped", () => {
+  const code = (status: string, reason?: string) =>
+    workerExitCode({ version: 1, family: "solana", status: status as never, ...(reason ? { reason } : {}) });
+  assert.equal(code("stopped", "stop_requested"), 0);
+  assert.equal(code("stopped", "epoch_limit_reached"), 0);
+  assert.equal(code("failed", "mining_failed"), 1);
+  assert.equal(code("refused", "rpc_unavailable"), 1);
+  assert.equal(code("refused", "state_root_locked"), 1);
+  for (const reason of ["insufficient_funds", "fee_cap_exceeded", "genesis_mismatch", "deployment_not_admitted",
+    "invalid_config", "keypair_permissions"]) assert.equal(code("refused", reason), 2, reason);
+  // A paused journey waits for journey control; restarting the worker cannot resume it.
+  assert.equal(code("paused", "journey_paused"), 2);
 });
