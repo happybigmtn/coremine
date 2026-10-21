@@ -32,7 +32,7 @@ import { fetchMint, fetchToken } from "@solana-program/token";
 import { fetchSysvarClock } from "@solana/sysvars";
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { prepareNativeDeployment } from "../client/deployment.js";
+import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/deployment.js";
 import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
 import { executablePinFromChainV1 } from "../client/executable-pin.js";
 
@@ -133,8 +133,12 @@ if (phase === "worker-setup") {
     epoch: await epochAddress(1n), mint: prepared.mint }), { mode: 0o600 });
   await mkdir(worker, { mode: 0o700 });
   await writeFile(join(worker, "id.json"), JSON.stringify(wallet.bytes), { mode: 0o600 });
-  await writeFile(join(worker, "deployment.json"),
-    JSON.stringify({ ...prepared.admission, programs: await trustedPrograms() }), { mode: 0o600 });
+  // As tools/deployment-manifest.ts does: the created currency's pin, its earliest start
+  // anchored at creation (G-1) and every other field as prepared.
+  const created = (await program.account.nativeCurrency.fetch(prepared.currency)).data;
+  await writeFile(join(worker, "deployment.json"), JSON.stringify({ ...prepared.admission,
+    immutableCurrencySha256: createdCurrencyAdmissionV1(prepared, created), programs: await trustedPrograms() }),
+  { mode: 0o600 });
   await control("testResult", [{ phase, result: { currency: prepared.currency } }]);
   input.close(); process.exit(0);
 }

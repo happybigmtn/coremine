@@ -168,6 +168,8 @@ if(phase === "setup") {
   const vector=JSON.parse(await readFile(resolve("../docs/specs/perp-mining-vectors/vectors.json"),"utf8")) as {modulus:{N:string}};
   const name=new Array<number>(64).fill(0), symbol=new Array<number>(16).fill(0);
   name.splice(0,7,...new TextEncoder().encode("Airdrop"));symbol.splice(0,3,...new TextEncoder().encode("AIR"));
+  // Created at the scenario's own clock: create_currency anchors a past earliest start at its clock (G-1).
+  await request("testWarp",[99]);
   await submit(program.instruction.createCurrencyV3({identity:new Array<number>(32).fill(45),genesis:Array.from(domain.genesis),
     name,symbol,modulus:Array.from(Buffer.from(vector.modulus.N.replace(/^0x/,""),"hex")),decimals:6,
     epochBudget:5n,eraLength:2n,squarings:1000n,workWindow:10n,proofWindow:14n,earliestStart:100n,airdropCeiling:17n},

@@ -29,7 +29,7 @@ fn durable_v3_airdrop_classic_completes_a_claim_begun_after_the_first_era() {
 fn durable_v3_airdrop_extensions_completes_a_claim_begun_after_the_first_era() {
     run_airdrop_client(anchor_spl::token_2022::Token2022::id(), true);
 }
-fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
+fn run_airdrop_client(token_program: anchor_lang::Address, late_claim: bool) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -70,7 +70,7 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
     let mut lost = 0;
     let mut committed = 0;
     let mut finalized_snapshot: Option<LiteSVM> = None;
-    let phases = if expiry_only {
+    let phases = if late_claim {
         vec!["setup", "external-era"]
     } else {
         vec![
@@ -303,12 +303,12 @@ fn run_airdrop_client(token_program: anchor_lang::Address, expiry_only: bool) {
     }
     assert_eq!(
         lost,
-        if expiry_only { 0 } else { 2 },
+        if late_claim { 0 } else { 2 },
         "committed response losses are fixed"
     );
     assert_eq!(
         committed,
-        if expiry_only { 7 } else { 10 },
+        if late_claim { 14 } else { 10 },
         "fixed actual setup/epoch or claim/closure transactions; no repeated upload or benefit"
     );
     let receipts: Vec<_> = svm.get_account(&payer.pubkey()).into_iter().collect();

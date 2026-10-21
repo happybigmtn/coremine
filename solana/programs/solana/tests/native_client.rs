@@ -148,9 +148,9 @@ fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: a
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
         "programs":{
             "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-                include_bytes!("../../../target/deploy/solana.so"),"e32c8ac29a5a6a739bba90aa1967890eef2154866fb57401c4b567db88b75239"),
+                include_bytes!("../../../target/deploy/solana.so"),"7d06e21031308fc57e5be69d6f25e969d92fe9fa7f2e5718a1591d16941f3d0b"),
             "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
-                include_bytes!("../../../target/deploy/coremine_token_gate.so"),"3d71426f885878621511f0419703f91d815c53dcd5204675b643f893cba01545"),
+                include_bytes!("../../../target/deploy/coremine_token_gate.so"),"b411e7cd461aa8887a977d2d3739eb4a1aac5df8d6119aeb0dd313c6360cbdec"),
             "token":native_admission_program_input(bank,token,token_loader,&token_code,token_sha),
             "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
                 "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d")

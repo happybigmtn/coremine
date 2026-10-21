@@ -43,7 +43,8 @@ import { nativeTipAuthorizationHashV1, deriveNativeTipV1 } from "../client/tip-v
 import { deriveNativePdaWorkConsentV1, buildNativePdaWorkConsentCpiV1 } from "../client/pda-prework-v1.js";
 import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../client/pda-tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
-import { prepareNativeDeployment } from "../client/deployment.js";
+import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/deployment.js";
+import { fetchSysvarClock } from "@solana/sysvars";
 import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
 import {
   NativeMiningClient,
@@ -247,7 +248,19 @@ async function trustedAdmissionFixture(): Promise<{ payer: string; fileSha256: s
     latestEpoch:0n,seededCount:0n,lastSeededEpoch:0n,bump,decimals:6,padding:new Array<number>(6).fill(0),
   };
   return {payer:input.payer,fileSha256:sha(Buffer.from(fileText,"utf8")),pins:{version:1,genesis:input.genesis,currency,mint,tokenProgram,decimals:6,
-    immutableCurrencySha256:nativeDeploymentCurrencyHashV1(expected),programs}};
+    // Prepared mode pins the prepared currency instead (admissionPins), so this descriptor's pin is unused there.
+    immutableCurrencySha256:preparedMode ? nativeDeploymentCurrencyHashV1(expected)
+      : await createdPin(currency,nativeDeploymentCurrencyHashV1(expected),expected),programs}};
+}
+/** The pin of a currency whose profile's earliest start (0) create_currency anchors at its own
+ * clock (G-1): once created, the created currency checked field by field against the prediction;
+ * before, the prediction at this scenario's current clock, where it is about to be created. */
+async function createdPin(currency: Address, predicted: string, expected?: IdlAccounts<Solana>["nativeCurrency"]): Promise<string> {
+  const created = await new Program<Solana>(idl, { rpc }).account.nativeCurrency.fetchNullable(currency, { commitment: "processed" });
+  if (created.exists)
+    return createdCurrencyAdmissionV1({ admission: { immutableCurrencySha256: predicted }, windows: { earliestStart: "0" } }, created.data);
+  if (!expected) return predicted;
+  return nativeDeploymentCurrencyHashV1({ ...expected, earliestStart: (await fetchSysvarClock(rpc)).unixTimestamp });
 }
 const trustedAdmission = admissionMode ? await trustedAdmissionFixture() : undefined;
 const wallet = (await request("testWallet")) as { bytes: Array<number> };
@@ -257,7 +270,8 @@ if(trustedAdmission) assert.equal(signer.address,trustedAdmission.payer);
 const prepared = preparedMode ? await prepareNativeDeployment({ ...exampleProfile, founder: signer.address,
   tokenProgram, genesis: getBase58Decoder().decode(new Uint8Array(32).fill(7)) }) : undefined;
 const admissionPins: NativeDeploymentAdmissionV1 | undefined = trustedAdmission && (prepared
-  ? { ...prepared.admission, programs: trustedAdmission.pins.programs } : trustedAdmission.pins);
+  ? { ...prepared.admission, immutableCurrencySha256: await createdPin(prepared.currency, prepared.admission.immutableCurrencySha256),
+    programs: trustedAdmission.pins.programs } : trustedAdmission.pins);
 if (prepared && trustedAdmission) {
   // Independently derived fixture identities must agree with the prepared domain.
   for (const key of ["genesis","currency","mint","tokenProgram","decimals"] as const)
