@@ -248,6 +248,7 @@ class Mining(Run):
         self.jobs = {}                 # epoch number -> Job
         self.taken = 0                 # epochs this run has started to compute
         self.pending = []              # Pending, in the order they were sent
+        self.not_sent = None           # the NotSent of the last submit that sent nothing
         self.outstanding = set()       # epochs with a verified claim of the recipient not yet collected
         self.starting, self.seeding = set(), set()   # epochs for which a start or a seed fix is pending
         self.seconds_per_squaring = args.seconds_per_squaring
@@ -872,6 +873,9 @@ class Mining(Run):
         pending = self.submit('record_commitment', data, None, dict(commitment=job),
                               now + (job.commit_deadline - now) / 2)
         if pending is None:
+            refusal, self.not_sent = self.not_sent, None
+            if refusal is None or not refusal.simulated:
+                return      # no endpoint answered (or one refused the hand-over): the mine refused nothing, try again
             job.commit_tries += 1
             if job.commit_tries >= ATTEMPTS:
                 job.dead = True
@@ -913,6 +917,7 @@ class Mining(Run):
             seen = self.sender.gas_price()
             nonce = self.sender.nonce(held={other.nonce for other in self.pending})
         except NotSent as refusal:
+            self.not_sent = refusal
             self.say('not_sent', action=action, code=refusal.code,
                 reason=refusal.reason if refusal.simulated else str(refusal), sent='nothing_sent',
                 **self.described(parts))
@@ -947,6 +952,7 @@ class Mining(Run):
         try:
             handed = self.sender.hand_over(self.mine, pending.data, pending.nonce, pending.gas, price)
         except NotSent as refusal:
+            self.not_sent = refusal
             self.say('not_sent', action=pending.action, code=refusal.code, sent='nothing_sent', nonce=pending.nonce,
                 gas_price=str(price), reason=str(refusal), **self.described(pending.parts))
             return False
