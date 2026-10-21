@@ -25,7 +25,7 @@ how to redo the arithmetic). File and function names were checked against `main`
 12. [The EVM side: CoreMine and CoreToken](#12-the-evm-side-coremine-and-coretoken)
 13. [The Python services](#13-the-python-services)
 14. [Tips, roots and program recipients](#14-tips-roots-and-program-recipients)
-15. [The r3 design: release v1.1.0-devnet](#15-the-r3-design-release-v110-devnet)
+15. [The r3 coin: release v1.1.0-devnet](#15-the-r3-coin-release-v110-devnet)
 16. [Trust, and what stands between devnet and mainnet](#16-trust-and-what-stands-between-devnet-and-mainnet)
 - [Appendix A: redo the arithmetic](#appendix-a-redo-the-arithmetic)
 - [Appendix B: where to read next](#appendix-b-where-to-read-next)
