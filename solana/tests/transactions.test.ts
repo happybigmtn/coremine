@@ -123,6 +123,9 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
   const store = new CheckpointStore(directory);
   const control = {
     status: null as unknown,
+    /** The status the signature reaches while the finalized bank is read (a landing that
+     * races the expiry check). */
+    statusAtBank: undefined as unknown,
     height: 99,
     slot: 200,
     simulationError: null as unknown,
@@ -185,6 +188,7 @@ async function recoveryFixture(budget?: NativeSubmissionBudget,
         result = control.height;
         break;
       case "getEpochInfo":
+        if (control.statusAtBank !== undefined) control.status = control.statusAtBank;
         result = {
           absoluteSlot: control.slot,
           blockHeight: control.height,
@@ -334,6 +338,25 @@ test("provisional failure is not terminal and live signatures expire only beyond
     );
     assert.deepEqual(fixture.state.completedActions, []);
     assert.equal(fixture.signCalls(), 1);
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+test("a signature that finalizes while expiry is checked is recorded as landed, not expired", async () => {
+  const fixture = await recoveryFixture();
+  try {
+    await fixture.transactions.submit("upload", upload);
+    // The first status read sees nothing (a lagging node, or not yet landed); by the time the
+    // finalized bank is past the lifetime, the transaction has finalized in it.
+    fixture.control.status = null;
+    fixture.control.height = 101;
+    fixture.control.statusAtBank = { slot: 150, confirmations: null, err: null, confirmationStatus: "finalized" };
+    assert.equal(await fixture.transactions.reconcile(false), "finalized");
+    assert.deepEqual(fixture.state.completedActions, ["upload"]);
+    assert.equal(fixture.state.pending, undefined);
+    // Later reads are fenced at the slot where it landed.
+    assert.equal(fixture.state.minimumContextSlot, "150");
   } finally {
     await fixture.dispose();
   }
