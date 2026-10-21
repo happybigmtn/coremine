@@ -614,7 +614,8 @@ Today the Mine closes the airdrop when the second era begins: `claim_native_aird
 - **The upgrade authority.** Until the programs are made final, whoever holds the upgrade
   authority can change them. The review's trust note: the Mine's authority is bounded by
   `mined_lifetime` (the Gate still checks it), the Gate's is unbounded.
-- **G-1**, above. Fixed in the r3 design (Part 15).
+- **G-1**, above. Fixed in v1.1.0-devnet (Part 15). Guarded by
+  `token_gate.rs::gate_clock_ceiling_is_anchored_at_creation_when_the_earliest_start_is_past`.
 
 ---
 
@@ -756,9 +757,8 @@ mint supply, the destination balance and the counters all moved by exactly the r
   `destination.owner() == claim.recipient` in `settle`'s tipped route). A recipient or payee
   who reassigns their ATA blocks collection for good, so `collected_count < count` forever and
   `close_native_epoch` never succeeds. The fix binds accounts by their canonical ATA address,
-  mint and token program. It is on branch `program/ata-owner-reassignment` with the test file
-  `solana/programs/solana/tests/ata_owner_reassignment.rs` (three classic-Token cases), and it
-  is part of the r3 design (Part 15).
+  mint and token program. It ships in v1.1.0-devnet (Part 15). The tests are in
+  `solana/programs/solana/tests/ata_owner_reassignment.rs`, three classic-Token cases.
 - **Feasibility instructions in production** (review S-2): `initialize_verification`,
   `write_verification`, `software_multiply`, `software_prime`, `verify_software_chunk` and
   `measure_modexp` in `lib.rs` touch no mining state but add surface. They should go behind a
@@ -912,7 +912,7 @@ On public devnet RPC each proof step took about 12–15 s, so the 96-step proof 
 
 | Function | What it does |
 | --- | --- |
-| `COREMINE_DEVNET` | the deployed devnet addresses (also in `solana/deployments/devnet.json`) |
+| `COREMINE_DEVNET`, `COREMINE_DEVNET_TEAM_ALLOCATION`, `COREMINE_DEVNET_R2` | the games' devnet coin r3 and its 50/50 split (`solana/deployments/devnet.json`), and the first coin r2 as history |
 | `rpcAccountReader` | reads accounts at finalized commitment |
 | `verifyCoin` | checks the currency, the mint, that the mint authority is the Gate's supply PDA (`nativeSupplyAddress`), decimals and token program; throws `CoinMismatch` |
 | `toBaseUnits`, `formatBaseUnits` | exact conversion: `toBaseUnits("2.5", 6) = 2,500,000n`; refuses `"1e3"`, negatives, too many decimals and values above u64 |
@@ -922,9 +922,10 @@ On public devnet RPC each proof step took about 12–15 s, so the 96-step proof 
 
 `solana/tools/coin-check.ts` runs `verifyCoin` from the shell.
 
-The devnet coin: mint `81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn`, classic SPL Token, 6
-decimals, mint authority the Gate supply PDA `SP111Z12RHn6JidwYvzXrtW39kUsVxSNquWFJMC9rv1`, no
-freeze authority.
+The games' devnet coin is r3: mint `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (CMR3),
+classic SPL Token, 6 decimals. Its mint authority is the Gate supply PDA
+`53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p`, and it has no freeze authority. The first coin,
+r2 (mint `81ocvU88…`), stays on chain as history.
 
 ### What could go wrong
 
@@ -1092,17 +1093,22 @@ These are optional extensions; the direct, untipped path above is the default.
 
 ---
 
-## 15. The r3 design: release v1.1.0-devnet
-
-This part describes a design being implemented in parallel on another branch. It is kept short
-and states only the design as specified.
+## 15. The r3 coin: release v1.1.0-devnet
 
 ### What r3 is
 
-Release **v1.1.0-devnet** creates a new devnet currency, **r3**, in which **50 % of the total
-supply is a team allocation and 50 % is publicly mined**. The public mining schedule is
-unchanged from the devnet profile: epoch budget 1,000 tokens (6 decimals), era length 3,500,
-76 eras, work window 900 s, proof window 1,800 s, `T = 20,000,000`.
+Release **v1.1.0-devnet** creates a new devnet currency, **r3** ("Coremine Devnet r3", CMR3), in
+which **50% of the total supply is a team allocation and 50% is publicly mined**.
+
+The public mining schedule is the devnet profile's, unchanged:
+- epoch budget 1,000 tokens (6 decimals);
+- era length 3,500;
+- 76 eras;
+- work window 900 s and proof window 1,800 s;
+- `T = 20,000,000`.
+
+The first coin, r2, stays on chain as history; a currency's parameters can never change, so a
+new split needs a new currency.
 
 ### The mechanism: the existing airdrop, used once
 
@@ -1113,12 +1119,28 @@ No new minting path is needed. The Gate's creation-time allocation (Part 7) alre
 total supply cap = mined_lifetime + airdrop_ceiling
 ```
 
-r3 sets `airdrop_ceiling = mined_lifetime`, and makes the Merkle tree **one leaf**: the leaf
-paying the full ceiling to the team wallet `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`. With
-one leaf, the root *is* the leaf (`leaf_v3`), the path is empty and the position is 0. In
-`root_from_v3`, an empty path returns the leaf unchanged, and `position >> 0 == 0` requires
-position 0. The claim goes through the Mine's `claim_native_airdrop` and the Gate's
-`claim_airdrop_v3`, and the currency is created with `create_currency_v3`.
+r3 sets `airdrop_ceiling = mined_lifetime` and makes the Merkle tree **one leaf**: the leaf
+paying the full ceiling to the team wallet `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`.
+
+Why one leaf works:
+- With one leaf, the root *is* the leaf (`leaf_v3`), the path is empty and the position is 0.
+- In `root_from_v3`, an empty path returns the leaf unchanged, and `position >> 0 == 0`
+  requires position 0.
+
+The pieces, in order:
+- **The profile.** `solana/tools/team-allocation.ts` writes it (`configs/devnet-r3.json`). It
+  first prepares the profile without an allocation, to learn the mined lifetime and the
+  currency and mint addresses, then sets the ceiling and the root.
+- **Creation.** The currency is created with `create_currency_v3`.
+- **The claim.** It goes through the Mine's `claim_native_airdrop` and the Gate's
+  `claim_airdrop_v3`; `solana/tools/claim-allocation.ts` sends it. Anyone may pay for it, but
+  the coins go only to the team wallet's associated token account, and the permanent receipt
+  allows one claim.
+
+The r3 addresses are PDAs of the founder, the identity and the genesis, so they are known before
+creation:
+- currency `GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT`;
+- mint `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes`.
 
 ### The numbers
 
@@ -1133,40 +1155,73 @@ total cap       = 13,999,999,909,000 base units  (13,999,999.909 tokens)
 The total is far below the u64 limit (`18,446,744,073,709,551,615`), so creation's overflow
 check passes.
 
-### Program changes in r3
+### The program changes
 
-1. **The airdrop claim no longer expires.** Today `claim_native_airdrop` refuses once
-   `seeded_count > era_length` (after 3,500 seeded epochs). In r3 the team leaf can be claimed
-   at any time.
-2. **G-1.** Creation stores `earliest_start = max(earliest_start, creation time)` in both the Mine
-   and the Gate, so the Gate's clock ceiling counts from the real launch and is meaningful
-   (Part 7: one hour after creation it allows 4,000 tokens, not the whole lifetime).
+1. **Allocations never expire.** Before r3, `claim_native_airdrop` (and its staged form) refused
+   once `seeded_count > era_length`, that is, once the second era's first epoch was seeded.
+   - An unclaimed team allocation would then be forfeited for good.
+   - The smallest change that allows "claimable at any time" removes that one condition.
+   - The claim stays bounded by the ceiling, by one receipt per recipient and by
+     `earliest_start`.
+   - (The EVM `CoreToken` keeps its first-era window.)
+2. **G-1.** `create_currency_v2` stores `earliest_start = max(earliest_start, now)`, and the Gate's
+   `initialize_supply_v2` does the same with its own clock. Both run in the same transaction,
+   so the Mine's post-CPI equality check still holds.
+   - The Gate's clock ceiling now counts from the real launch. One hour after creation it
+     allows 4,000 tokens (four 900-second windows), not the whole lifetime.
+   - On the client side, a currency created after its profile's earliest start differs from
+     the prepared prediction in exactly that field. `createdCurrencyAdmissionV1` in
+     `solana/client/deployment.ts` accepts a later start and nothing else, and
+     `tools/deployment-manifest.ts` pins the created currency with it.
 3. **S-1.** Reward collection binds token accounts by their canonical ATA address, not by their
    current owner field (Part 8).
 
+### Deploying it
+
+`solana/tools/devnet-r3.sh` is the coordinating machine's runbook: `verify`, `upgrade`,
+`currency`, `claim`, `manifest`, or `all`.
+- **What it does:** it checks the built bytes against `deployments/devnet-r3-release.json`,
+  upgrades both programs in place, creates r3, claims the team allocation and writes the
+  worker manifest.
+- **`--dry-run`** sends nothing.
+- **`--rehearse <dir>`** runs everything against a local validator that copies devnet: its
+  feature set, token programs and the deployed programs.
+- **No keys are printed.**
+
 ### The trust implication
 
-The team controls half of the supply, and it can claim all of it at once. Mining releases its
-half slowly: era 0 (at least about 36.5 days) mines at most 3,500,000 tokens, which is
-50.0000003 % of the mined lifetime. So right after era 0 the team would hold at least about two
-thirds of all tokens in existence (6,999,999.95 of about 10,499,999.95), and only after all
-paying eras does its share approach one half. Whoever holds the team wallet's key holds that
-power. **For mainnet the team wallet should be a multisig.**
+The team controls half of the supply, and it claims all of it at once. Mining releases its half
+slowly. Era 0 (at least about 36.5 days) mines at most 3,500,000 tokens, which is 50.0000003% of
+the mined lifetime. So right after era 0 the team would hold at least about two thirds of all
+tokens in existence (6,999,999.95 of about 10,499,999.95), and only after all paying eras does
+its share approach one half. Whoever holds the team wallet's key holds that power. **For mainnet
+the team wallet should be a multisig**, with a published vesting and spending policy
+(production gaps §10).
 
 ### What could go wrong
 
-- A leaf that does not match the claim (wrong amount, mint, decimals or wallet) can never be
-  claimed: the ceiling stays reserved and unmintable. The existing `native_airdrop.rs` tests
-  cover wrong roots and domains.
-- The r3 tests are on the r3 branch; the airdrop-expiry test on `main`
-  (`airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows`) describes the old
-  rule that r3 removes.
+- **A leaf that does not match the claim** (wrong amount, mint, decimals or wallet) can never be
+  claimed: the ceiling stays reserved and unmintable. `team-allocation.ts` recomputes the
+  leaf from the prepared addresses, and `devnet-r3.sh` refuses a recomputed profile that
+  differs from the committed one. The test is `tests/team-allocation.test.ts`.
+- **The split, the claim and mining together:** `solana/programs/solana/tests/team_allocation.rs`.
+  - `creation_splits_the_total_supply_half_team_allocation_half_mined` checks the 50/50
+    ceilings and the anchored start in both programs.
+  - `the_team_claims_exactly_the_ceiling_once_right_after_creation_and_mining_adds_only_its_schedule`
+    checks four things: a wrong amount is refused, the exact ceiling is minted once, a second
+    claim is refused, and one genuine mined epoch adds only its budget, so supply stays within
+    `mined_lifetime + airdrop_ceiling`.
+- **No expiry:** `native_airdrop.rs::airdrop_stays_open_after_the_first_era_and_on_any_later_clock`,
+  `staged_complete_proof_rechecks_open_time_and_stays_open_after_the_first_era`, and the client
+  scenario `airdrop_client.rs::durable_v3_airdrop_classic_completes_a_claim_begun_after_the_first_era`.
+- **The anchored pin:** `tests/deployment.test.ts` ("a currency created after its profile's
+  earliest start is admitted with the anchored start, and nothing else").
 
 ---
 
 ## 16. Trust, and what stands between devnet and mainnet
 
-Pulling the threads together (`docs/solana-production-gaps.md`, `docs/releases/v1.0.0-devnet.md`):
+Pulling the threads together (`docs/solana-production-gaps.md`, `docs/releases/v1.1.0-devnet.md`):
 
 | Gap | Why it matters |
 | --- | --- |
@@ -1174,7 +1229,7 @@ Pulling the threads together (`docs/solana-production-gaps.md`, `docs/releases/v
 | An external audit | only internal reviews so far |
 | Final programs | until the upgrade authority is set to none, its holder can change what the programs do |
 | Compute headroom | 88.7 % of the limit in the heaviest step; qualify `--arch v3` before SIMD-0500 activates |
-| S-1, G-1 | in the deployed devnet programs, both still open; fixed in the r3 design |
+| The team allocation | the team controls half the supply; mainnet needs a multisig and a published policy (Part 15) |
 | Epoch rent | no sweeper; about 2.03 M lamports per epoch stay locked |
 | Keyed RPC | public RPC halves the epoch cadence |
 | Token metadata | wallets show "Unknown token" |
