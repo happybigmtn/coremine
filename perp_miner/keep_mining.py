@@ -912,6 +912,7 @@ class Mining(Run):
         """Sign and hand over one transaction and remember it as pending. A single call that the mine would
         refuse is not sent. Returns the pending transaction, or None when nothing was sent. `gas` None takes the
         sender's limit from the node's estimate."""
+        self.not_sent = None
         try:
             gas = self.sender.gas_limit(self.mine, data) if gas is None else gas
             seen = self.sender.gas_price()
