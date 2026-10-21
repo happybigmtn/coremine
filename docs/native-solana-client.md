@@ -103,8 +103,11 @@ and on each `epoch_finished` line. The keypair is a Solana CLI
 RPC URLs must be distinct: the first carries reads and submissions, both supply the
 finalized boundary and admission observations.
 
-Before anything is signed the worker refuses, with exit code 2 and one JSON
-document `{"status":"refused","reason":...}`, each failed preflight check:
+Before anything is signed the worker refuses, with one JSON document
+`{"status":"refused","reason":...}`, each failed preflight check. The exit code is 1
+for the two refusals that waiting cures (`rpc_unavailable` and `state_root_locked`), so
+systemd restarts the worker. It is 2 for every other refusal, which stays stopped until an
+operator looks (`workerExitCode` in `client/worker.ts`):
 
 | `reason` | Check |
 | --- | --- |
@@ -148,7 +151,8 @@ Mining reports progress as JSON lines on stderr (`progress`, `retry`, and
 `epoch_finished` per finished journey) and ends with one JSON document on stdout:
 exit 0 with `"status":"stopped","reason":"epoch_limit_reached"` and the `epochs`
 list (`journey`, `epoch`, `epochNumber`, `outcome` of `collected` or `expired`); exit
-1 with `"status":"paused"` when journey control paused an open journey; or exit 1
+2 with `"status":"paused"` when journey control paused an open journey (a restart cannot
+resume it); or exit 1
 with `"status":"failed","reason":"mining_failed"` after ten consecutive failed steps
 of one journey (each step rereads chain state and its journal, so a transient
 observation is retried and a retained failure ends the run); exit 2 with a

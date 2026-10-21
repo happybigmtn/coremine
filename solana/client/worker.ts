@@ -571,7 +571,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
         const selected = journeys.get(name)?.selected;
         if (!selected || (observed !== "closed" && observed !== "expired" && observed !== "paused")) continue;
         if (observed === "paused")
-          return { exitCode: 1, output: { version: 1, family: "solana", status: "paused", reason: "journey_paused",
+          return { exitCode: 2, output: { version: 1, family: "solana", status: "paused", reason: "journey_paused",
             detail: "a journey was paused by journey control; resume it before resuming the worker",
             ...identity, journey: name, epoch: selected.epoch, epochNumber: selected.epochNumber, epochs: state.epochs } };
         // An expired epoch (for example after a long outage) is recorded and mining moves on.
@@ -726,7 +726,28 @@ async function stop(configPath: string): Promise<NativeWorkerCommandResultV1> {
   }
 }
 
+/** Refusals that waiting cures: an endpoint that did not answer, or a state root held for a
+ * moment by `status`, `stop` or a worker that is exiting. */
+const TRANSIENT_REFUSALS: ReadonlySet<string> = new Set(["rpc_unavailable", "state_root_locked"]);
+
+/** The exit code of a result, for systemd (deploy/coremine-worker.service restarts exit 1 and
+ * leaves exit 2 stopped): 0 for a requested stop or a report, 1 for a failure or a transient
+ * refusal, 2 for a refusal an operator must resolve and for a journey paused by journey control. */
+export function workerExitCode(output: NativeWorkerStatusV1): 0 | 1 | 2 {
+  if (output.status === "failed") return 1;
+  if (output.status === "paused") return 2;
+  if (output.status === "refused") return TRANSIENT_REFUSALS.has(String(output.reason)) ? 1 : 2;
+  return 0;
+}
+
+/** Runs one worker command. The exitCode the steps below write is advisory: workerExitCode
+ * decides the one returned. */
 export async function runNativeWorkerCommandV1(argv: ReadonlyArray<string>): Promise<NativeWorkerCommandResultV1> {
+  const result = await runCommand(argv);
+  return { exitCode: workerExitCode(result.output), output: result.output };
+}
+
+async function runCommand(argv: ReadonlyArray<string>): Promise<NativeWorkerCommandResultV1> {
   try {
     const { action, config } = parseWorkerArguments(argv);
     if (action === "status") return await status(config);
