@@ -17,7 +17,9 @@ behaviour; it authorizes no deployment, signing or use of capital.
 import copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -32,8 +34,22 @@ from eth_abi import decode, encode
 from eth_utils import keccak, to_checksum_address
 from perp_services.chain_view import http_rpc
 
-ANVIL = '/home/r/.foundry/bin/anvil'
-FORGE = '/home/r/.foundry/bin/forge'
+
+
+def foundry_tool(name, environ=os.environ):
+    """Foundry's `name` (anvil, forge): the path in $ANVIL or $FORGE, else the one on PATH, else where foundryup
+    installs it."""
+    named = environ.get(name.upper())
+    if named:
+        return named
+    found = shutil.which(name, path=environ.get('PATH', ''))
+    if found:
+        return found
+    return str(Path(environ.get('HOME') or Path.home()) / '.foundry' / 'bin' / name)
+
+
+ANVIL = foundry_tool('anvil')
+FORGE = foundry_tool('forge')
 PYTHON = sys.executable
 PROGRAM = ROOT / 'perp_miner/mine_epoch.py'
 LOCAL_CHAIN_ID = 31337
