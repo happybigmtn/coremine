@@ -1,0 +1,29 @@
+# Checks that need no Solana toolchain and no chain: the native miner, the TypeScript client,
+# worker and game kit (typecheck and node:test suites, LiteSVM included). The program builds
+# (cargo build-sbf), their LiteSVM tests and the Foundry suites still run locally; see README.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  solana-client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Native miner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          make -C perp_miner
+      - name: Install
+        run: npm --prefix solana ci --ignore-scripts
+      - name: Typecheck
+        run: npm --prefix solana run check
+      - name: Tests
+        run: npm --prefix solana test
