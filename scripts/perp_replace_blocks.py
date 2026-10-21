@@ -20,8 +20,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from perp_services.chain_view import ChainView, http_rpc
+from scripts.perp_miner_local_chain import foundry_tool
 
-ANVIL = '/home/r/.foundry/bin/anvil'
+ANVIL = foundry_tool('anvil')
 LOCAL_CHAIN_ID = 31337
 
 
