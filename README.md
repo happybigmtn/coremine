@@ -34,7 +34,7 @@ SPL Token, 6 decimals). Games that accept or pay out the coin start with
 `solana/client/game-kit.ts`. The kit checks the mint, reads balances, builds vault deposits
 and payouts, and starts the mining worker. The deployed addresses are in
 `solana/deployments/devnet.json`. Read the trust warning above before you treat the coin as
-having value.
+having value. Release notes: [docs/releases/v1.0.0-devnet.md](docs/releases/v1.0.0-devnet.md).
 
 ## Install
 
