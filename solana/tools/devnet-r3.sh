@@ -138,7 +138,7 @@ verify() {
     --arg mso "$mining_sha" --arg gso "$gate_sha" --argjson mlen "$(stat -c %s "$MINING_SO")" --argjson glen "$(stat -c %s "$GATE_SO")" \
     --argjson mspace "$(program_data_bytes "$MINING_ID")" --argjson gspace "$(program_data_bytes "$GATE_ID")" \
     --argjson balance "$(balance)" --arg team "$TEAM" \
-    '{deployer:$deployer, rpc:($url|sub("//[^/]*@";"//")), genesis:$genesis, deployerLamports:$balance, team:$team,
+    '{deployer:$deployer, rpc:($url|sub("//[^/]*@";"//")|sub("\\?.*$";"")), genesis:$genesis, deployerLamports:$balance, team:$team,
       mining:{sha256:$mso, bytes:$mlen, codeSpace:$mspace}, gate:{sha256:$gso, bytes:$glen, codeSpace:$gspace}}')"
 }
 
