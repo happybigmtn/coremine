@@ -1,0 +1,458 @@
+=== miner-01
+host=miner-01
+uid=992(coremine) gid=983(coremine) groups=983(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:09 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 228 id.json
+-rw------- coremine 229 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "83XE1eiuSfqQ5BniY5jzczH51hK7A1fTfyKpYbgt6JBs"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10017}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0159","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0159","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":446859}
+=== miner-02
+host=miner-02
+uid=993(coremine) gid=984(coremine) groups=984(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:13 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 230 id.json
+-rw------- coremine 227 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "FdSY9bgUBVGfq7FF4XjvoAmFntgdQtfDPtE92RoWnKNn"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10096}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"rpcRetry":{"endpoint":"devnet.rpcpool.com","status":429,"attempt":1,"delayMs":10014}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":461566}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10214}}
+=== miner-03
+host=miner-03
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:17 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 222 id.json
+-rw------- coremine 232 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "HRTM2i8UK7oSfGEkj2ts4rN9KEdMRjfJGczbM3sjPW7P"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":444840}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10174}}
+{"retry":{"attempt":2,"detail":"Deployment admission finalized snapshots disagree"}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10168}}
+=== miner-04
+host=miner-04
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:21 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 234 id.json
+-rw------- coremine 223 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "G8ouvaj97ADzxuckXdCesBtBvLCHUKF9aGnso1s6uWMM"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"rpcRetry":{"endpoint":"devnet.rpcpool.com","status":429,"attempt":1,"delayMs":10212}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"retry":{"attempt":2,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":445918}
+{"retry":{"attempt":3,"detail":"Deployment admission finalized snapshots disagree"}}
+=== miner-05
+host=miner-05
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:26 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 228 id.json
+-rw------- coremine 229 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "8M1QKT2JNnbUb4Lpg8zXx9Skkweojr4WaHLPpu8V66j2"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"retry":{"attempt":2,"detail":"Deployment admission finalized snapshots disagree"}}
+{"retry":{"attempt":2,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":448125}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10219}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+=== miner-06
+host=miner-06
+uid=993(coremine) gid=984(coremine) groups=984(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:30 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 230 id.json
+-rw------- coremine 227 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "89rcsrih2yrYkHGXxGewe5PXxxDWy31Lajjr6SfpA7Pw"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"retry":{"attempt":1,"detail":"Simulation refused begin: {\"err\":{\"InstructionError\":[\"2\",{\"Custom\":\"6007\"}]},\"refusal\":{\"index\":2,\"instruction\":\"check_epoch_advance\",\"error\":\"WrongDomain\"},\"logs\":[\"Program ComputeBudget111111111111111111111111111111 invoke [1]\",\"Program C
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10112}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":443088}
+=== miner-07
+host=miner-07
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:37 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 232 id.json
+-rw------- coremine 232 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "GcedjieepPos8sCkY3ycjWjWYsMvt9nQYXiV8AHBFGEx"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10128}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10171}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":442100}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+=== miner-08
+host=miner-08
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:41 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 235 id.json
+-rw------- coremine 230 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "2TsBCFbcnMrXQd36GrRL4qZp53aXpuxEwCJgGHXCELgP"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":444286}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10081}}
+{"rpcRetry":{"endpoint":"devnet.rpcpool.com","status":429,"attempt":1,"delayMs":10049}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10043}}
+=== miner-09
+host=miner-09
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:45 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=6373948
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 224 id.json
+-rw------- coremine 236 recipient.json
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "4Dj2Beb2ZExbHGdQpNF4bcqtZDmhMZ4mFi39RPbPt1rX"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10060}}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+{"progress":{"phase":"mining","journey":"0161","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0161","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":449898}
+{"retry":{"attempt":1,"detail":"Deployment admission finalized snapshots disagree"}}
+=== miner-10
+host=miner-10
+uid=994(coremine) gid=985(coremine) groups=985(coremine)
+  coremine-worker.service loaded active running Coremine Solana mining worker
+unit=coremine-worker.service enabled=enabled active=active since=Tue 2026-10-20 23:12:49 CEST
+{ path=/usr/bin/env ; argv[]=/usr/bin/env node --import tsx client/worker.ts start --config /home/coremine/worker/worker.json ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+commit=637394830ae17973780ff1adb0c8cf91fd06e717 describe=63739483
+total   
+drwx------ coremine 4096 .
+drwx------ coremine 4096 ..
+-rw------- coremine 2235 deployment.json
+-rw------- coremine 230 id.json
+-rw------- coremine 229 recipient.json
+drwx------ coremine 4096 state
+drwx------ coremine 4096 state-r2
+-rw------- coremine 675 worker.json
+-rw------- coremine 600 worker.json.pre-cm00
+{
+  "rpcUrls": [
+    "https://api.devnet.solana.com",
+    "https://devnet.rpcpool.com"
+  ],
+  "keypairPath": "id.json",
+  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
+  "deploymentManifest": "deployment.json",
+  "stateRoot": "state-r2",
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "budget": {
+    "maximumFeeLamports": "10000",
+    "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000",
+    "maximumPriorityMicroLamports": "0"
+  },
+  "recipient": "5Apz4ieKeGEizfW2ijX8DCEg1gyxoPsyXSG4aFjmCsW3"
+}
+{"keys":["currency","decimals","genesis","immutableCurrencySha256","mint","programs","tokenProgram","version"]}
+[]
+
+{"genesis":"EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG","currency":"DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF"}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10204}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10163}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10177}}
+{"rpcRetry":{"endpoint":"api.devnet.solana.com","status":429,"attempt":1,"delayMs":10010}}
+{"progress":{"phase":"mining","journey":"0160","state":"closed","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218"}}
+{"epoch_finished":{"journey":"0160","epoch":"E8JzNkKUFTPFtXaK8azVFCKasyNVKvLSeLQLJkXxQKs9","epochNumber":"218","outcome":"collected"},"rpcRequests":441849}

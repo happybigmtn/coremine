@@ -1,0 +1,7 @@
+{ "version": 1,
+  "rpcUrls": ["https://api.devnet.solana.com", "https://devnet.rpcpool.com"],
+  "keypairPath": "id.json", "currency": "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT", "deploymentManifest": "deployment.json",
+  "budget": { "maximumFeeLamports": "10000", "maximumRentLamports": "30000000",
+    "reserveLamports": "1000000", "maximumPriorityMicroLamports": "0" },
+  "minerExecutable": "/home/coremine/coremine/perp_miner/build/perp-miner",
+  "stateRoot": "state-r3", "pollIntervalMs": "2000" }
