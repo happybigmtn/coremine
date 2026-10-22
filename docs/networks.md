@@ -8,9 +8,9 @@ values is [`solana/deployments/`](../solana/deployments/devnet.json). A test,
 ## Devnet: r3, CORE (current)
 
 Release `v1.1.0-devnet`. r3 is CORE, the games' coin; its on-chain name and symbol below are
-the devnet codes. The coordinating machine creates the currency with
-[`solana/tools/devnet-r3.sh`](../solana/tools/devnet-r3.sh). Until then the addresses below are
-known (they are program-derived) but empty.
+the devnet codes. It has been live since 2026-10-22: the coordinating machine created it with
+[`solana/tools/devnet-r3.sh`](../solana/tools/devnet-r3.sh) and moved the fleet to it
+(`evidence/solana/devnet-r3-20261022/`).
 
 | What | Address |
 | --- | --- |
@@ -30,8 +30,7 @@ Parameters:
 - a team allocation of 6,999,999.9545 CORE, equal to the mined lifetime.
 
 The worker's pins for these programs are in
-`solana/deployments/devnet-manifest.json`, which the
-coordinator writes after the upgrade.
+[`solana/deployments/devnet-manifest.json`](../solana/deployments/devnet-manifest.json).
 
 ## Devnet: r2 (history)
 
