@@ -4,11 +4,8 @@ This page takes you from a fresh machine to a worker mining CORE on devnet (curr
 and it takes about 20 minutes plus build time. Devnet CORE has no value; this is for trying the
 system.
 
-> **Is r3 live yet?** The coordinating machine creates r3 by running `solana/tools/devnet-r3.sh`,
-> then commits the worker manifest `solana/deployments/devnet-manifest.json` to `main`. Until both
-> have happened, the worker refuses with `invalid_deployment_manifest` or `deployment_not_admitted`.
-> To check, run `node --import tsx tools/coin-check.ts` from `solana/`: it reports the mint once r3
-> exists.
+r3 has been live on devnet since 2026-10-22, when the fleet's ten miners moved to it (the record
+is in `evidence/solana/devnet-r3-20261022/`).
 
 **What happens when you mine:**
 1. The worker computes `T = 20,000,000` squarings in a 2048-bit group, for your own recipient
@@ -34,7 +31,7 @@ git clone https://github.com/happybigmtn/coremine && cd coremine
 git checkout v1.1.0-devnet      # the release whose program IDs are devnet's
 make -C perp_miner               # the native miner, perp_miner/build/perp-miner
 npm --prefix solana ci --ignore-scripts
-# The r3 worker manifest, committed to main after the coordinator created r3:
+# The r3 worker manifest: it is on main, written after the release tag was cut:
 git fetch origin main
 git show origin/main:solana/deployments/devnet-manifest.json > solana/deployments/devnet-manifest.json
 ```

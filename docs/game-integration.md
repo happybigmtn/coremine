@@ -27,9 +27,8 @@ The same values are in `solana/deployments/devnet.json` and in the `COREMINE_DEV
 `COREMINE_DEVNET_TEAM_ALLOCATION` constants. Read them from there; do not copy them into
 game code.
 
-The currency and mint addresses are PDAs of the founder, the identity and the genesis, so
-they are known before creation. Until the coordinator runs `devnet-r3.sh`, `verifyCoin`
-refuses with `currency` (the account does not exist yet). The first devnet coin, r2 (mint
+The currency and mint addresses are PDAs of the founder, the identity and the genesis. r3 has
+been live since 2026-10-22, and `verifyCoin` admits it. The first devnet coin, r2 (mint
 `81ocvU88…`, CMDEV), stays on chain as history in `COREMINE_DEVNET_R2`. It is not CORE.
 
 ### Supply: 50% team allocation, 50% public mining
