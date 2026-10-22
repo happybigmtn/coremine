@@ -1,6 +1,8 @@
 // The published docs (docs/*.md, rendered by the site in ../site) must not drift from the code.
-// Every code sample is either a region of a tested file, a command whose file exists, a config
-// the worker accepts, or arithmetic that runs; every address matches solana/deployments/.
+// Checked here: program-language samples are regions of tested files; shell samples name files
+// that exist; the quickstart's config passes the worker's validation; the walkthrough's
+// arithmetic runs; addresses, supply figures and the era table match solana/deployments/ and the
+// emission schedule; the CLI reference matches the worker's refusals and status fields.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile, spawnSync } from "node:child_process";
@@ -37,7 +39,8 @@ test("every marked sample equals its region in a tested file, and no TypeScript 
         const [file, name_] = fence.sample.split("#");
         assert.equal(fence.body, region(await readFile(join(root, file!), "utf8"), name_!), `${name}: ${fence.sample}`);
         checked += 1;
-      } else assert.ok(!["ts", "typescript", "js", "rust"].includes(fence.language), `${name}: unmarked ${fence.language} sample`);
+      } else assert.ok(!["ts", "tsx", "typescript", "js", "javascript", "mjs", "rust", "rs"].includes(fence.language),
+        `${name}: unmarked ${fence.language} sample`);
     }
   }
   assert.ok(checked >= 7);
@@ -105,4 +108,50 @@ test("the walkthrough's arithmetic appendix runs", async () => {
   assert.ok(fence);
   const run = spawnSync("python3", ["-I", "-c", fence.body], { encoding: "utf8", cwd: resolve(tmpdir()) });
   assert.equal(run.status, 0, run.stderr);
+});
+
+const coins = (units: bigint) => {
+  const fraction = (units % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
+  return `${(units / 1_000_000n).toLocaleString("en-US")}${fraction ? `.${fraction}` : ""}`;
+};
+
+test("the supply figures and the era table on the tokenomics and networks pages follow from devnet.json", async () => {
+  const r3 = JSON.parse(await readFile(join(solana, "deployments/devnet.json"), "utf8"));
+  const budget = BigInt(r3.epochBudget), era = 3500n;
+  let lifetime = 0n;
+  for (let index = 0n; index < 76n; index++) lifetime += (budget >> index) * era;
+  assert.equal(lifetime.toString(), r3.minedLifetime);
+  assert.equal(r3.teamAllocation.amount, r3.minedLifetime);
+  assert.equal(BigInt(r3.totalSupplyCeiling), 2n * lifetime);
+  const tokenomics = await doc("tokenomics.md");
+  for (const figure of [coins(lifetime), coins(2n * lifetime), lifetime.toLocaleString("en-US"),
+    (2n * lifetime).toLocaleString("en-US"), r3.teamAllocation.recipient])
+    assert.ok(tokenomics.includes(figure), `tokenomics.md lacks ${figure}`);
+  // Each era row: mined so far and the team's share, recomputed.
+  const rows = [...tokenomics.matchAll(/^\| era (\d+)[^|]*\| ([\d,.]+) \| ([\d.]+)% \|/gm)];
+  assert.ok(rows.length >= 5);
+  for (const [, last, mined, share] of rows) {
+    let sum = 0n;
+    for (let index = 0n; index <= BigInt(last!); index++) sum += (budget >> index) * era;
+    assert.equal(mined, coins(sum), `era ${last}`);
+    assert.equal(share, (100 * Number(lifetime) / Number(lifetime + sum)).toFixed(2), `era ${last}`);
+  }
+  const networks = await doc("networks.md");
+  for (const figure of [`T = ${Number(r3.squarings).toLocaleString("en-US")}`, `${r3.workWindowSeconds} s work window`,
+    `${r3.proofWindowSeconds.toLocaleString("en-US")} s proof window`, coins(lifetime)])
+    assert.ok(networks.includes(figure), `networks.md lacks ${figure}`);
+});
+
+test("the worker CLI reference's status fields are the ones status writes", async () => {
+  const source = await readFile(join(solana, "client/worker.ts"), "utf8");
+  const page = await doc("worker-cli.md");
+  const sample = fences(page).find((item) => item.language === "json")!.body;
+  for (const key of [...sample.matchAll(/"([a-zA-Z]+)":/g)].map((match) => match[1]!).filter((key) => key !== "…"))
+    assert.ok(new RegExp(`\\b${key}\\b`).test(source), `worker.ts never writes ${key}`);
+});
+
+test("the quickstart's manifest exists, or the page says r3 is not live yet", async () => {
+  const page = await doc("quickstart-devnet.md");
+  assert.match(page, /solana\/deployments\/devnet-manifest\.json/);
+  if (!existsSync(join(solana, "deployments/devnet-manifest.json"))) assert.match(page, /Is r3 live yet\?/);
 });

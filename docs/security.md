@@ -5,8 +5,9 @@ been checked.
 
 ## What has been checked
 
-**Internal reviews and tests.** Every change is test-first and reviewed before it merges. The
-suites cover:
+**Internal reviews and tests.** Changes since the independent review were made test-first and
+reviewed by a separate agent before merging; earlier history is recorded in the
+[changelog](../CHANGELOG.md). The suites cover:
 - the program's whole lifecycle in LiteSVM;
 - the verifier's soundness and compute cost;
 - the client and worker, including crash and resume;
@@ -52,5 +53,6 @@ mainnet deployment, with the next action for each item.
 
 ## Reporting a problem
 
-Open an issue on the repository, or contact the maintainers privately for anything exploitable.
-Do not test against devnet programs with other people's funds.
+For anything exploitable, report it privately through GitHub's private vulnerability reporting:
+https://github.com/happybigmtn/coremine/security/advisories/new. For everything else, open an
+issue. Do not test against devnet programs with other people's funds.

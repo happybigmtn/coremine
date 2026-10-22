@@ -52,8 +52,19 @@ test("the program reference lists every instruction and error of both IDLs", asy
   }
 });
 
-test("the TypeScript reference documents the game kit's exports", async () => {
+test("the TypeScript reference lists every export of its modules", async () => {
   const text = await readFile(join(content, "reference/typescript-api.md"), "utf8");
-  for (const name of ["verifyCoin", "playerBalance", "depositInstructions", "payoutInstructions", "spawnWorker",
-    "workerExitCode", "createdCurrencyAdmissionV1", "COREMINE_DEVNET"]) assert.ok(text.includes(`### \`${name}\``), name);
+  for (const module of ["solana/client/game-kit.ts", "solana/client/worker.ts", "solana/client/deployment.ts"]) {
+    const source = await readFile(join(root, module), "utf8");
+    const names = [...source.matchAll(/^export (?:async )?(?:function|const|interface|class|type) ([A-Za-z0-9_]+)/gm)].map((m) => m[1]);
+    assert.ok(names.length > 0, module);
+    for (const name of names) assert.ok(text.includes(`### \`${name}\``), `${module}: ${name}`);
+  }
+});
+
+test("the program reference covers the IDLs' events and types", async () => {
+  const parsed = JSON.parse(await readFile(join(root, "solana/idl/coremine.json"), "utf8"));
+  const text = await readFile(join(content, "reference/mining-program.md"), "utf8");
+  for (const event of parsed.events ?? []) assert.ok(text.includes(`### \`${event.name}\``), event.name);
+  assert.ok(text.includes("### `CurrencyParameters`"));
 });

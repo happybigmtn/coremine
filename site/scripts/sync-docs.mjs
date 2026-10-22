@@ -144,7 +144,7 @@ async function programReference(idlPath, route, title, programDir, order) {
     `Generated from [\`${idlPath}\`](${source(idlPath)}) by \`site/scripts/sync-docs.mjs\`. The program`,
     `address on \`main\` is a placeholder, \`${idl.address}\`; the devnet address is on the [Networks](/networks/) page.`,
     "",
-    `${idl.instructions.length} instructions, ${(idl.accounts ?? []).length} account types and ${(idl.errors ?? []).length} errors.`,
+    `${idl.instructions.length} instructions, ${(idl.accounts ?? []).length} account types, ${(idl.events ?? []).length} events and ${(idl.errors ?? []).length} errors.`,
     "",
     "## Instructions",
     "",
@@ -178,6 +178,35 @@ async function programReference(idlPath, route, title, programDir, order) {
       lines.push("");
     }
   }
+  const accountNames = new Set((idl.accounts ?? []).map((account) => account.name));
+  const eventNames = new Set((idl.events ?? []).map((event) => event.name));
+  if (idl.events?.length) {
+    lines.push("## Events", "");
+    for (const event of idl.events) {
+      lines.push(`### \`${event.name}\``, "");
+      const fields = types.get(event.name)?.type?.fields ?? [];
+      if (fields.length) {
+        lines.push("| Field | Type |", "| --- | --- |");
+        for (const field of fields) lines.push(`| \`${field.name}\` | \`${cell(typeName(field.type))}\` |`);
+        lines.push("");
+      }
+    }
+  }
+  const others = (idl.types ?? []).filter((type) => !accountNames.has(type.name) && !eventNames.has(type.name));
+  if (others.length) {
+    lines.push("## Types", "", "Argument and nested types the instructions, accounts and events above refer to.", "");
+    for (const type of others) {
+      lines.push(`### \`${type.name}\``, "");
+      if (type.type.kind === "struct" && type.type.fields?.length) {
+        lines.push("| Field | Type |", "| --- | --- |");
+        for (const field of type.type.fields) lines.push(`| \`${field.name ?? ""}\` | \`${cell(typeName(field.type ?? field))}\` |`);
+      } else if (type.type.kind === "enum") {
+        lines.push("| Variant |", "| --- |");
+        for (const variant of type.type.variants) lines.push(`| \`${variant.name}\` |`);
+      } else lines.push("`" + cell(JSON.stringify(type.type)) + "`");
+      lines.push("");
+    }
+  }
   if (idl.constants?.length) {
     lines.push("## Constants", "", "| Name | Type | Value |", "| --- | --- | --- |");
     for (const constant of idl.constants) lines.push(`| \`${constant.name}\` | \`${typeName(constant.type)}\` | \`${cell(constant.value)}\` |`);
@@ -202,11 +231,12 @@ async function typescriptReference() {
   for (const [path, summary] of modules) {
     const text = await readFile(join(root, path), "utf8");
     lines.push(`## \`${posix.basename(path)}\``, "", `${summary} Source: [\`${path}\`](${source(path)}).`, "");
-    const pattern = /\/\*\*([\s\S]*?)\*\/\s*\n(export (?:async )?(?:function|const|interface|class|type) ([A-Za-z0-9_]+)[^\n]*)/g;
+    // Every export, with the doc comment directly above it when there is one.
+    const pattern = /(?:\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*\n)?^(export (?:async )?(?:function|const|interface|class|type) ([A-Za-z0-9_]+)[^\n]*)/gm;
     for (const match of text.matchAll(pattern)) {
-      const doc = match[1].split("\n").map((line) => line.replace(/^\s*\* ?/, "")).join(" ").replace(/\s+/g, " ").trim();
+      const doc = (match[1] ?? "").split("\n").map((line) => line.replace(/^\s*\* ?/, "")).join(" ").replace(/\s+/g, " ").trim();
       const signature = match[2].replace(/\s*\{\s*$/, "").replace(/\s*=\s*$/, "").trim();
-      lines.push(`### \`${match[3]}\``, "", "```ts", signature, "```", "", doc, "");
+      lines.push(`### \`${match[3]}\``, "", "```ts", signature, "```", "", doc || "No doc comment in the source.", "");
     }
   }
   pages.push({ path: "solana/client/game-kit.ts", route: "reference/typescript-api", title: "TypeScript API", body: lines.join("\n"),

@@ -4,6 +4,12 @@ This page takes you from a fresh machine to a worker mining the devnet coin r3. 
 and it takes about 20 minutes plus build time. Devnet coins have no value; this is for trying the
 system.
 
+> **Is r3 live yet?** The coordinating machine creates r3 by running `solana/tools/devnet-r3.sh`,
+> then commits the worker manifest `solana/deployments/devnet-manifest.json` to `main`. Until both
+> have happened, the worker refuses with `invalid_deployment_manifest` or `deployment_not_admitted`.
+> To check, run `node --import tsx tools/coin-check.ts` from `solana/`: it reports the mint once r3
+> exists.
+
 **What happens when you mine:**
 1. The worker computes `T = 20,000,000` squarings in a 2048-bit group, for your own recipient
    address.
@@ -18,15 +24,19 @@ your recipient address.
 
 You need:
 - Node 22.12 or later;
-- Rust, with rustup's `cargo` first on `PATH`;
-- the Agave 4.3 tools (`solana`, `cargo build-sbf`);
+- the Solana CLI (Agave 4.3), for `solana-keygen` and `solana airdrop`;
 - a C compiler with GMP: `libgmp-dev` and `make`.
+
+You do not need Rust: the programs are already deployed.
 
 ```sh
 git clone https://github.com/happybigmtn/coremine && cd coremine
 git checkout v1.1.0-devnet      # the release whose program IDs are devnet's
 make -C perp_miner               # the native miner, perp_miner/build/perp-miner
 npm --prefix solana ci --ignore-scripts
+# The r3 worker manifest, committed to main after the coordinator created r3:
+git fetch origin main
+git show origin/main:solana/deployments/devnet-manifest.json > solana/deployments/devnet-manifest.json
 ```
 
 Mine from the release tag, not `main`. The worker builds every instruction for the program IDs in

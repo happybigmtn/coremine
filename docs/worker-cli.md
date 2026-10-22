@@ -39,7 +39,7 @@ Relative paths are resolved from the config file's directory.
 | Code | Meaning | Under systemd |
 | --- | --- | --- |
 | 0 | A requested stop, the epoch limit reached, or a report | stays stopped |
-| 1 | A failure: ten failed steps in a row, a stop timeout, or a refusal that waiting cures (`rpc_unavailable`, `state_root_locked`) | restarted after 60 s |
+| 1 | A failure (`mining_failed` after ten failed steps in a row, `preflight_failed`, `stop_timeout`), or a refusal that waiting cures (`rpc_unavailable`, `state_root_locked`) | restarted after 60 s |
 | 2 | A refusal that needs an operator, or a journey paused by journey control | stays stopped (`RestartPreventExitStatus=2`) |
 
 `workerExitCode` in `worker.ts` is the one decision. Tests:
@@ -48,7 +48,10 @@ Relative paths are resolved from the config file's directory.
 
 ## Refusals
 
-A refusal prints `{"status":"refused","reason":...}` before anything is signed.
+A refusal prints `{"status":"refused","reason":...}`. Preflight refusals come before anything is
+signed. Two of them, `fee_cap_exceeded` and `insufficient_funds`, are also checked again before
+each new epoch and before each transaction, so they can end a run that has already signed
+earlier transactions.
 
 | `reason` | What failed |
 | --- | --- |
@@ -87,4 +90,5 @@ A refusal prints `{"status":"refused","reason":...}` before anything is signed.
 ```
 
 `status` is `running` while a worker holds the state root, and `stopped` otherwise. Amounts are
-decimal strings in lamports or token base units.
+decimal strings in lamports or token base units. If a collected epoch's account has been closed,
+`totals` names it in `rewardsUnavailable` instead of reporting `rewardTokens`.

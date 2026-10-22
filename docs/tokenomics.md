@@ -12,8 +12,9 @@ below.
   the currency is created, to the team wallet `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`.
 - The other half, also **6,999,999.9545 CMR3**, is **mined by the public**: 1,000 CMR3 per epoch
   at first, halving every 3,500 epochs.
-- Nobody can mint anything else. The only mint authority is a program address of the Gate, and
-  the Gate mints only these two ways.
+- Nobody can mint anything else, as long as the programs are not upgraded (see the end of this
+  page). The only mint authority is a program address of the Gate, and the Gate mints only these
+  two ways.
 
 ![The total supply: the team allocation is minted at creation; the mined half arrives epoch by
 epoch and halves every era](diagrams/supply-split.svg)
