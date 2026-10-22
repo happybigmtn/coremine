@@ -150,7 +150,9 @@ upgrade_program() { # <name> <program id> <so>
   [[ -n "${COREMINE_COMPUTE_UNIT_PRICE:-}" ]] && price=(--with-compute-unit-price "$COREMINE_COMPUTE_UNIT_PRICE")
   space=$(program_data_bytes "$2"); need=$(stat -c %s "$3")
   if (( need > space )); then   # the ProgramData account must hold the new build
-    send solana program extend "$2" $((need - space)) "${cli[@]}" >/dev/null
+    # The loader refuses an extension under 10,240 bytes (unless it reaches the maximum size).
+    local grow=$((need - space)); (( grow >= 10240 )) || grow=10240
+    send solana program extend "$2" "$grow" "${cli[@]}" >/dev/null
   fi
   [[ -f "$buffer" ]] || solana-keygen new --no-bip39-passphrase --silent -o "$buffer" >/dev/null
   chmod 600 "$buffer"
