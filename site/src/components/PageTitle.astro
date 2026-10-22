@@ -1,0 +1,6 @@
+---
+// The landing page's hero carries its own <h1>; every other page keeps Starlight's title.
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+const isLanding = Astro.locals.starlightRoute.id === "";
+---
+{!isLanding && <Default />}

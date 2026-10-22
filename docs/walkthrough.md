@@ -378,6 +378,8 @@ finalized block past the deadline is observed on every endpoint.
 
 ### The timeline, with the devnet numbers
 
+![One epoch on devnet, to scale: a 900-second work window in which miners square and commit, then an 1,800-second proof window in which they prove and admit claims, then collection](diagrams/epoch-timeline.svg)
+
 The devnet profile sets work window `W = 900 s` and proof window `P = 1800 s`.
 
 ```

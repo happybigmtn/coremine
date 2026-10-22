@@ -1,5 +1,5 @@
 # Checks that need no Solana toolchain and no chain: the native miner, the TypeScript client,
-# worker and game kit (typecheck and node:test suites, LiteSVM included). The program builds
+# worker and game kit (typecheck and node:test suites, LiteSVM included), and the docs site. The program builds
 # (cargo build-sbf), their LiteSVM tests and the Foundry suites still run locally; see README.
 name: ci
 on:
@@ -27,3 +27,17 @@ jobs:
         run: npm --prefix solana run check
       - name: Tests
         run: npm --prefix solana test
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install
+        run: npm --prefix site ci --ignore-scripts
+      - name: Build (fails on broken internal links)
+        run: npm --prefix site run build
+      - name: Generated content checks
+        run: npm --prefix site test

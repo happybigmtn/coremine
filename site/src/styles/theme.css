@@ -1,0 +1,95 @@
+/* Coremine: a mineral assay palette. Slate ink and cool paper, malachite for action, chalcopyrite
+   brass for numbers. Schibsted Grotesk carries the interface and headings; Literata carries the
+   long-form prose, which is most of this site. */
+
+:root {
+  --cm-malachite: #4fb58e;
+  --cm-brass: #d9ae52;
+  --cm-ink: #121a22;
+  --cm-rule: #2b3642;
+
+  --sl-color-accent-low: #12392d;
+  --sl-color-accent: #3fa77f;
+  --sl-color-accent-high: #b7e6d2;
+  --sl-color-white: #eef1f4;
+  --sl-color-gray-1: #d5dce3;
+  --sl-color-gray-2: #aab5c1;
+  --sl-color-gray-3: #8593a2;
+  --sl-color-gray-4: #56636f;
+  --sl-color-gray-5: #34404d;
+  --sl-color-gray-6: #1d2731;
+  --sl-color-black: #121a22;
+
+  --sl-font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --cm-font-prose: "Literata Variable", Georgia, "Times New Roman", serif;
+  --sl-text-h1: 2.4rem;
+  --sl-text-h2: 1.7rem;
+  --sl-text-h3: 1.3rem;
+  --sl-content-width: 46rem;
+}
+
+:root[data-theme="light"] {
+  --cm-malachite: #1f7a5c;
+  --cm-brass: #8f6a1f;
+  --cm-ink: #1b2430;
+  --cm-rule: #cfd6de;
+
+  --sl-color-accent-low: #d3ebe1;
+  --sl-color-accent: #1f7a5c;
+  --sl-color-accent-high: #0f3e2f;
+  --sl-color-white: #1b2430;
+  --sl-color-gray-1: #26313e;
+  --sl-color-gray-2: #3a4655;
+  --sl-color-gray-3: #556270;
+  --sl-color-gray-4: #85919e;
+  --sl-color-gray-5: #c3cbd4;
+  --sl-color-gray-6: #e3e8ed;
+  --sl-color-gray-7: #eef1f4;
+  --sl-color-black: #f7f8fa;
+}
+
+/* Prose in the serif, a little more leading than the sans would need. */
+.sl-markdown-content {
+  font-family: var(--cm-font-prose);
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+.sl-markdown-content :is(table, th, td, figcaption) {
+  font-family: var(--sl-font);
+}
+.sl-markdown-content :is(h2, h3) {
+  letter-spacing: -0.01em;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  border-top: 1px solid var(--cm-rule);
+  padding-top: 1.2rem;
+}
+.sl-markdown-content table {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+h1#_top {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Diagrams carry their own light panel; keep them full width and calm. */
+.sl-markdown-content img[src^="/diagrams/"] {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

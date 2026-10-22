@@ -29,7 +29,7 @@ Parameters:
 - a team allocation of 6,999,999.9545 CMR3, equal to the mined lifetime.
 
 The worker's pins for these programs are in
-[`solana/deployments/devnet-manifest.json`](../solana/deployments/devnet-manifest.json), which the
+`solana/deployments/devnet-manifest.json`, which the
 coordinator writes after the upgrade.
 
 ## Devnet: r2 (history)

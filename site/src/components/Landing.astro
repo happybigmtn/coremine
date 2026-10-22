@@ -1,0 +1,248 @@
+---
+import SquaringChain from "./SquaringChain.astro";
+import devnet from "../../../solana/deployments/devnet.json";
+
+const units = (value: string) => {
+  const whole = BigInt(value) / 1_000_000n;
+  const fraction = (BigInt(value) % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
+  return `${whole.toLocaleString("en-US")}${fraction ? `.${fraction}` : ""}`;
+};
+const team = units(devnet.teamAllocation.amount);
+const mined = units(devnet.minedLifetime);
+const total = units(devnet.totalSupplyCeiling);
+---
+<div class="landing">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">A coin you mine with time.</h1>
+    <p class="hero__lead">
+      Coremine pays its coin to everyone who proves they spent a fixed stretch of sequential
+      computation, and Solana checks every proof. It is the shared coin of a family of games.
+    </p>
+    <div class="hero__actions">
+      <a class="action action--primary" href="/quickstart/">Start mining on devnet</a>
+      <a class="action" href="/game-integration/">Integrate in a game</a>
+    </div>
+    <SquaringChain />
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <h2 id="why-title">Why mine with time</h2>
+    <div class="why__text">
+      <p>
+        Bitcoin-style mining is a lottery: whoever hashes fastest wins, so rewards flow to whoever
+        buys the most hardware. Coremine asks for something different: one long chain of squarings
+        that cannot be split across machines. A fast computer finishes sooner, but every miner who
+        finishes inside the window is paid the same.
+      </p>
+      <p>
+        The work is done in a group whose order nobody knows, so there is no shortcut. A short
+        Wesolowski proof lets the chain confirm twenty million squarings in 89 small steps instead
+        of repeating them. The{" "}<a href="/overview/">overview</a>{" "}builds this up from first principles.
+      </p>
+    </div>
+  </section>
+
+  <section class="epoch" aria-labelledby="epoch-title">
+    <h2 id="epoch-title">One epoch, in order</h2>
+    <ol class="epoch__steps">
+      <li><strong>The seed is fixed</strong> from a recent Solana slot hash, so nobody could start early.</li>
+      <li><strong>Miners square</strong> a number derived from the seed and their own address, twenty million times.</li>
+      <li><strong>They commit</strong> to the result before the 900-second work window closes.</li>
+      <li><strong>They prove it</strong> during the 1,800-second proof window; the program checks the proof step by step.</li>
+      <li><strong>Every admitted claim collects</strong> an equal share of the epoch's budget.</li>
+    </ol>
+    <div class="epoch__diagram" tabindex="0" role="region" aria-label="Epoch timeline diagram">
+    <img src="/diagrams/epoch-timeline.svg" width="760" height="300"
+      alt="One epoch on devnet, to scale: a 900-second work window for squaring and committing, then an 1,800-second proof window for proving and admitting claims, then collection." />
+    </div>
+  </section>
+
+  <section class="supply" aria-labelledby="supply-title">
+    <h2 id="supply-title">Where the supply goes</h2>
+    <dl class="supply__split">
+      <div>
+        <dt>Team allocation, minted once at creation</dt>
+        <dd>{team}<span class="supply__unit"> CMR3</span></dd>
+      </div>
+      <div>
+        <dt>Public mining, 1,000 CMR3 an epoch, halving every 3,500 epochs</dt>
+        <dd>{mined}<span class="supply__unit"> CMR3</span></dd>
+      </div>
+      <div>
+        <dt>Most that can ever exist</dt>
+        <dd>{total}<span class="supply__unit"> CMR3</span></dd>
+      </div>
+    </dl>
+    <p class="supply__note">
+      Half of all coins belong to the team from day one, so the team holds more than half of the
+      coins in existence at every moment unless it spends them.{" "}
+      <a href="/tokenomics/">Tokenomics</a>{" "}shows the numbers era by era and what that asks you
+      to trust.
+    </p>
+  </section>
+
+  <section class="status" aria-labelledby="status-title">
+    <h2 id="status-title">Where it stands</h2>
+    <p>
+      Coremine runs on Solana devnet, where its coins have no value. It has had internal reviews
+      and one independent review, and no external audit. Mainnet waits on the items listed
+      under{" "}<a href="/security/production-gaps/">production gaps</a>. See{" "}
+      <a href="/networks/">networks</a>{" "}for the addresses and{" "}<a href="/security/">security</a>{" "}for
+      what has and has not been checked.
+    </p>
+  </section>
+</div>
+
+<style>
+  .landing {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+  }
+  .landing section + section {
+    margin-top: 4.5rem;
+  }
+  .hero h1 {
+    font-family: var(--sl-font);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 1.5rem 0 1.25rem;
+    max-width: 12ch;
+    color: var(--sl-color-white);
+  }
+  .hero__lead {
+    font-family: var(--cm-font-prose);
+    font-size: clamp(1.1rem, 2.2vw, 1.32rem);
+    line-height: 1.6;
+    max-width: 36rem;
+    color: var(--sl-color-gray-1);
+    margin: 0;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 3rem;
+  }
+  .action {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--sl-color-accent);
+    border-radius: 6px;
+    font-family: var(--sl-font);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .action--primary {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+  }
+  :root[data-theme="light"] .action--primary {
+    color: #ffffff;
+  }
+  .action:hover {
+    border-color: var(--sl-color-accent-high);
+  }
+  .landing h2 {
+    font-family: var(--sl-font);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+    color: var(--sl-color-white);
+  }
+  .landing p, .epoch__steps {
+    font-family: var(--cm-font-prose);
+    line-height: 1.7;
+    color: var(--sl-color-gray-1);
+  }
+  .why__text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .why__text p {
+    margin: 0;
+  }
+  .epoch__steps {
+    margin: 0 0 2rem;
+    padding-left: 1.4rem;
+    max-width: 44rem;
+  }
+  .epoch__steps li + li {
+    margin-top: 0.5rem;
+  }
+  .epoch__steps li::marker {
+    font-family: var(--sl-font);
+    font-weight: 800;
+    color: var(--cm-malachite);
+  }
+  .epoch__diagram {
+    overflow-x: auto;
+  }
+  .epoch img {
+    min-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+  .supply__split {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .supply__split div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-top: 3px solid var(--cm-rule);
+    padding-top: 0.8rem;
+  }
+  .supply__split div:nth-child(1) { border-color: var(--cm-brass); }
+  .supply__split div:nth-child(2) { border-color: var(--cm-malachite); }
+  .supply__split :is(dt, dd) {
+    font-family: var(--sl-font);
+  }
+  /* Starlight's markdown rhythm adds sibling margins and dd padding; this grid sets its own. */
+  .landing .supply__split > div,
+  .landing .supply__split dd,
+  .landing .supply__split dt {
+    margin: 0;
+    padding-inline-start: 0;
+  }
+  .supply__unit {
+    font-size: 0.6em;
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+  }
+  .supply__split dt {
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+  }
+  .supply__split dd {
+    margin: 0;
+    margin-inline-start: 0;
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    color: var(--sl-color-white);
+  }
+  .supply__note, .status p {
+    max-width: 44rem;
+  }
+  @media (max-width: 50rem) {
+    .why__text, .supply__split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .landing section + section {
+      margin-top: 3.25rem;
+    }
+  }
+</style>

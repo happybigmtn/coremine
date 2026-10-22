@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d">
+<title id="t">One epoch, start to collection</title>
+<desc id="d">An epoch starts and its seed is fixed from a recent slot hash. During the 900-second work window each miner squares 20,000,000 times and commits to the result. During the 1,800-second proof window each miner uploads a proof that the chain checks in 89 steps, and admits a claim. After the proof deadline every admitted claim collects an equal share of the budget.</desc>
+<rect width="760" height="300" rx="14" fill="#F4F6F8"/>
+<text x="32" y="34" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1B2430">One epoch on devnet, to scale</text>
+<rect x="40.0" y="128" width="226.7" height="44" fill="#1F7A5C" rx="4"/>
+<rect x="266.7" y="128" width="453.3" height="44" fill="#B88A2E" rx="4"/>
+<text x="153.3" y="155" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="600">work window, 900 s</text>
+<text x="493.3" y="155" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="13" fill="#1B2430" text-anchor="middle" font-weight="600">proof window, 1,800 s</text>
+<line x1="40.0" x2="40.0" y1="110" y2="190" stroke="#1B2430" stroke-width="1.5"/>
+<text x="40.0" y="100" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1B2430" text-anchor="start">start</text>
+<text x="40.0" y="208" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#4A5868" text-anchor="start">seed fixed from a slot hash</text>
+<line x1="266.7" x2="266.7" y1="110" y2="190" stroke="#1B2430" stroke-width="1.5"/>
+<text x="266.7" y="100" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1B2430" text-anchor="middle">commit deadline</text>
+<text x="266.7" y="208" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#4A5868" text-anchor="middle">commitments close</text>
+<line x1="720.0" x2="720.0" y1="110" y2="190" stroke="#1B2430" stroke-width="1.5"/>
+<text x="720.0" y="100" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1B2430" text-anchor="end">proof deadline</text>
+<text x="720.0" y="208" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#4A5868" text-anchor="end">claims collect</text>
+<text x="48.0" y="240" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#1B2430">1. square 20,000,000 times</text>
+<text x="48.0" y="260" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#1B2430">2. commit before the deadline</text>
+<text x="274.7" y="240" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#1B2430">3. upload the proof, 89 checked steps</text>
+<text x="274.7" y="260" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#1B2430">4. admit the claim</text>
+<text x="720.0" y="240" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="12" fill="#1B2430" text-anchor="end">5. collect budget ÷ claims</text>
+</svg>
