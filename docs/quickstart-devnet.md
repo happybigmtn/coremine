@@ -1,7 +1,7 @@
 # Quickstart: mine on devnet
 
-This page takes you from a fresh machine to a worker mining the devnet coin r3. It assumes Linux,
-and it takes about 20 minutes plus build time. Devnet coins have no value; this is for trying the
+This page takes you from a fresh machine to a worker mining CORE on devnet (currency r3). It assumes Linux,
+and it takes about 20 minutes plus build time. Devnet CORE has no value; this is for trying the
 system.
 
 > **Is r3 live yet?** The coordinating machine creates r3 by running `solana/tools/devnet-r3.sh`,
@@ -17,7 +17,7 @@ system.
 3. It uploads a short proof that the chain checks in 96 small transactions.
 4. After the 1,800-second proof window, it collects an equal share of the epoch's budget.
 
-Your SOL pays the fees: about 0.0005 SOL an epoch, plus rent that is refunded. The coins go to
+Your SOL pays the fees: about 0.0005 SOL an epoch, plus rent that is refunded. The CORE goes to
 your recipient address.
 
 ## 1. Install
@@ -98,7 +98,7 @@ If the worker refuses, the JSON names a `reason`. The [worker CLI reference](wor
 lists every one. To run it under systemd, use
 [`solana/deploy/coremine-worker.service`](../solana/deploy/coremine-worker.service).
 
-## 5. See your coins
+## 5. See your CORE
 
 ```sh
 node --import tsx tools/coin-check.ts --owner <your recipient address>

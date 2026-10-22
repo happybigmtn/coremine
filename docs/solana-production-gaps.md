@@ -2,7 +2,7 @@
 
 Status on 2026-10-20, after the localnet production rehearsal and the devnet deployment of
 ticket 15 (`.scratch/autonomous-mining/issues/15-*.md`). Each item gives the gap and then the
-next action. Nothing here authorizes a mainnet deployment. That needs its own owner decision,
+next action. Nothing here authorizes a mainnet deployment. That needs its own decision by G, who runs the project,
 an independent audit and the inputs listed below.
 
 ## 1. A modulus with unknown factors
@@ -23,7 +23,7 @@ Classical attacks: the record moved to RSA-260 (862 bits) on 2026-09-03 (cogniti
 
 Sources were gathered on 2026-10-20 (research summary in the ticket's notes). The RSA Labs FAQ wording was read through Wikipedia's quotation, because the archive was unreachable from here. Checking it against an archived copy is part of the next action.
 
-**Next action (owner decision):** choose between RSA-2048 now, with its trust assumption stated in the README, and a ceremony. A ceremony needs a protocol choice (Diogenes or Chen et al. 2020), an implementation audit, recruited participants and a published transcript. Until that decision, mainnet waits on it. The devnet rehearsal shows RSA-2048 works end to end: the program accepts it, the miner proves with it and the verifier admits the proofs.
+**Next action (G's decision):** choose between RSA-2048 now, with its trust assumption stated in the README, and a ceremony. A ceremony needs a protocol choice (Diogenes or Chen et al. 2020), an implementation audit, recruited participants and a published transcript. Until that decision, mainnet waits on it. The devnet rehearsal shows RSA-2048 works end to end: the program accepts it, the miner proves with it and the verifier admits the proofs.
 
 ## 2. Independent audit
 
@@ -68,7 +68,7 @@ The mining program (about 682 KB of SBPF), the Gate program, the TypeScript clie
 
 ## 8. Cross-chain and governance
 
-The shared EVM/Solana currency (ticket 13) waits on the owner's bridge choice. Mainnet Solana is also gated by the README's trust warning: no owner, pause or repair path, and its own authorization.
+The shared EVM/Solana currency (ticket 13) waits on G's bridge choice. Mainnet Solana is also gated by the README's trust warning: no owner, pause or repair path, and its own authorization.
 
 ## 9. Found by the independent review of 2026-10-21
 
@@ -91,7 +91,7 @@ See `docs/reviews/2026-10-21-independent-review.md`.
   - Workers pin the created currency through `createdCurrencyAdmissionV1`, which accepts a
     later anchored start and nothing else.
 - **Token metadata.** The mint authority is a Gate PDA, so only the Gate can attach Metaplex
-  metadata, and wallets show the coin as unknown. **Next:** add an additive, founder-gated,
+  metadata, and wallets show CORE as unknown. **Next:** add an additive, founder-gated,
   one-shot `create_metadata` instruction to the Gate before finalizing it.
 - **Program surface.** The feasibility-harness instructions (`software_*`,
   `initialize_verification`, `write_verification`, `verify_software_chunk`,
@@ -110,11 +110,11 @@ like this:
   `claim_native_airdrop` and its staged form). This differs from the EVM `CoreToken`, which
   still closes its airdrop once the mine leaves the first era.
 
-**Trust implication.** The team controls half of all coins that can ever exist. For years it
-also controls most of the coins in circulation: after the first era, mining has issued at
-most `3,500 × 1,000 = 3,500,000` CMR3 against a 6,999,999.9545 CMR3 allocation. Holders and
+**Trust implication.** The team controls half of all CORE that can ever exist. For years it
+also controls most of the CORE in circulation: after the first era, mining has issued at
+most `3,500 × 1,000 = 3,500,000` CORE against a 6,999,999.9545 CORE allocation. Holders and
 players must trust the team's use of it. This is the opposite of the "no premine" property
-of pure proof-of-work coins, and it must be stated wherever the coin is offered.
+of pure proof-of-work coins, and it must be stated wherever CORE is offered.
 
 **Before mainnet:**
 - Make the team wallet a multisig (for example Squads), with named signers, a threshold

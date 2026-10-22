@@ -5,9 +5,10 @@ any number of **currencies**, each with its own SPL mint. The machine-readable s
 values is [`solana/deployments/`](../solana/deployments/devnet.json). A test,
 `tests/docs-sync.test.ts`, checks that every address on this page matches those files.
 
-## Devnet: r3, the games' coin (current)
+## Devnet: r3, CORE (current)
 
-Release `v1.1.0-devnet`. The coordinating machine creates the currency with
+Release `v1.1.0-devnet`. r3 is CORE, the games' coin; its on-chain name and symbol below are
+the devnet codes. The coordinating machine creates the currency with
 [`solana/tools/devnet-r3.sh`](../solana/tools/devnet-r3.sh). Until then the addresses below are
 known (they are program-derived) but empty.
 
@@ -25,8 +26,8 @@ Parameters:
 - the RSA-2048 challenge modulus;
 - `T = 20,000,000` squarings;
 - a 900 s work window and an 1,800 s proof window;
-- an epoch budget of 1,000 CMR3, halving every 3,500 epochs;
-- a team allocation of 6,999,999.9545 CMR3, equal to the mined lifetime.
+- an epoch budget of 1,000 CORE, halving every 3,500 epochs;
+- a team allocation of 6,999,999.9545 CORE, equal to the mined lifetime.
 
 The worker's pins for these programs are in
 `solana/deployments/devnet-manifest.json`, which the
@@ -35,7 +36,7 @@ coordinator writes after the upgrade.
 ## Devnet: r2 (history)
 
 Release `solana-devnet-r2` and `v1.0.0-devnet`, live from 2026-10-20 until the r3 upgrade. Its
-currency still exists, but it is not the games' coin, and its worker pins
+currency still exists, but it is not CORE, and its worker pins
 ([`devnet-r2-manifest.json`](../solana/deployments/devnet-r2-manifest.json)) stop matching once
 the programs are upgraded.
 

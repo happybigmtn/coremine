@@ -4,6 +4,14 @@ Coremine distinguishes entitlement to a mining reward, permission to compute pai
 
 ## Language
 
+**Coremine**:
+The open-source engine: this repository, its programs and clients, and its documentation site.
+_Avoid_: using it as the name of a coin
+
+**CORE**:
+The casino games' coin, a currency launched with Coremine. Balances, amounts, mining rewards, deposits and the team allocation are counted in CORE. On devnet it is r3 (on-chain symbol `CMR3`).
+_Avoid_: COREMINE, CHIPS, "the Coremine coin"
+
 **Reward recipient**:
 The participant entitled to an epoch's mining reward before an authorized tip is deducted.
 _Avoid_: Fee payer, sponsor

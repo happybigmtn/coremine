@@ -36,7 +36,8 @@ how to redo the arithmetic). File and function names were checked against `main`
 
 Coremine is a kit for launching a coin whose supply is created only by *sequential work*. The
 same coin design runs on two chain families: EVM and Solana. Each deployment is its own
-currency with its own supply.
+currency with its own supply. The casino games' coin, **CORE**, is one such currency (r3 on
+devnet, Part 15).
 
 | Directory | What it is | Language |
 | --- | --- | --- |
@@ -909,12 +910,12 @@ On public devnet RPC each proof step took about 12–15 s, so the 96-step proof 
 
 ## 11. The game kit
 
-`solana/client/game-kit.ts` is the consumer surface for games that use the coin, documented in
+`solana/client/game-kit.ts` is the consumer surface for games that use CORE, documented in
 `docs/game-integration.md`. A game never mints; it moves existing coins.
 
 | Function | What it does |
 | --- | --- |
-| `COREMINE_DEVNET`, `COREMINE_DEVNET_TEAM_ALLOCATION`, `COREMINE_DEVNET_R2` | the games' devnet coin r3 and its 50/50 split (`solana/deployments/devnet.json`), and the first coin r2 as history |
+| `COREMINE_DEVNET`, `COREMINE_DEVNET_TEAM_ALLOCATION`, `COREMINE_DEVNET_R2` | CORE on devnet (r3) and its 50/50 split (`solana/deployments/devnet.json`), and the first coin r2 as history |
 | `rpcAccountReader` | reads accounts at finalized commitment |
 | `verifyCoin` | checks the currency, the mint, that the mint authority is the Gate's supply PDA (`nativeSupplyAddress`), decimals and token program; throws `CoinMismatch` |
 | `toBaseUnits`, `formatBaseUnits` | exact conversion: `toBaseUnits("2.5", 6) = 2,500,000n`; refuses `"1e3"`, negatives, too many decimals and values above u64 |
@@ -924,7 +925,7 @@ On public devnet RPC each proof step took about 12–15 s, so the 96-step proof 
 
 `solana/tools/coin-check.ts` runs `verifyCoin` from the shell.
 
-The games' devnet coin is r3: mint `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (CMR3),
+CORE on devnet is r3: mint `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (on-chain symbol `CMR3`),
 classic SPL Token, 6 decimals. Its mint authority is the Gate supply PDA
 `53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p`, and it has no freeze authority. The first coin,
 r2 (mint `81ocvU88…`), stays on chain as history.
@@ -1099,11 +1100,12 @@ These are optional extensions; the direct, untipped path above is the default.
 
 ### What r3 is
 
-Release **v1.1.0-devnet** creates a new devnet currency, **r3** ("Coremine Devnet r3", CMR3), in
+Release **v1.1.0-devnet** creates a new devnet currency, **r3**, which is CORE (on-chain name "Coremine Devnet r3",
+symbol `CMR3`), in
 which **50% of the total supply is a team allocation and 50% is publicly mined**.
 
 The public mining schedule is the devnet profile's, unchanged:
-- epoch budget 1,000 tokens (6 decimals);
+- epoch budget 1,000 CORE (6 decimals);
 - era length 3,500;
 - 76 eras;
 - work window 900 s and proof window 1,800 s;
@@ -1278,7 +1280,7 @@ The same `lifetime` formula reproduces the PRRP figure in `docs/native-solana.md
 - `docs/native-solana.md`, `docs/native-token-gate.md`, `docs/native-solana-client.md`: the
   Solana programs and client in depth.
 - `docs/solana-verifier-feasibility.md`: how the verifier's cost was measured.
-- `docs/game-integration.md`: using the coin in a game.
+- `docs/game-integration.md`: using CORE in a game.
 - `docs/reviews/2026-10-21-independent-review.md`: the findings referred to above (S-1, G-1,
   T-1 to T-6, P1 to P7, C1, C2).
 - `docs/adr/0001-native-pda-prework-authorization.md`, `docs/adr/0002-staged-native-commitment-membership.md`.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-10-22: the token is now called CORE; Coremine names the engine. The docs,
+  the README and the documentation site say CORE for the games' coin and its amounts.
+  No code identifier, on-chain name, symbol (`CMR3`) or address changes. Entries below
+  keep their original wording.
 - EVM and Python miner architecture deepening (2026-10-20 review, candidates
   13, 10 and 11). `perp_services/sending_chains.py` is the one locality rule:
   `allowed(address, role, admission)` for endpoints, aggregators and listening
