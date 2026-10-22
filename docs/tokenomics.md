@@ -1,16 +1,16 @@
 # Tokenomics: 50% team allocation, 50% public mining
 
-This page explains where every Coremine coin comes from, using the numbers of the games' devnet
-coin, **r3** (CMR3, 6 decimals). Every figure can be recomputed from
+This page explains where every CORE comes from, using the numbers of CORE on devnet: the
+currency **r3** (on-chain symbol `CMR3`, 6 decimals), created with the Coremine programs. Every figure can be recomputed from
 [`solana/configs/devnet-r3.json`](../solana/configs/devnet-r3.json) and the program code linked
 below.
 
 ## The short version
 
-- The total supply can never exceed **13,999,999.909 CMR3**.
-- Half of it, **6,999,999.9545 CMR3**, is the **team allocation**. It is minted once, right after
+- The total supply can never exceed **13,999,999.909 CORE**.
+- Half of it, **6,999,999.9545 CORE**, is the **team allocation**. It is minted once, right after
   the currency is created, to the team wallet `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`.
-- The other half, also **6,999,999.9545 CMR3**, is **mined by the public**: 1,000 CMR3 per epoch
+- The other half, also **6,999,999.9545 CORE**, is **mined by the public**: 1,000 CORE per epoch
   at first, halving every 3,500 epochs.
 - Nobody can mint anything else, as long as the programs are not upgraded (see the end of this
   page). The only mint authority is a program address of the Gate, and the Gate mints only these
@@ -19,11 +19,11 @@ below.
 ![The total supply: the team allocation is minted at creation; the mined half arrives epoch by
 epoch and halves every era](diagrams/supply-split.svg)
 
-## Where coins come from
+## Where CORE comes from
 
 ### 1. The team allocation, once
 
-A currency is created with an **airdrop ceiling**: a number of coins reserved, at creation, for
+A currency is created with an **airdrop ceiling**: an amount reserved, at creation, for
 a fixed list of recipients. The list is committed to as a Merkle root, so the chain stores 32
 bytes, not the list. For r3 the list has exactly one entry: the team wallet, for the whole
 ceiling. With one entry, the root is simply the hash of that entry
@@ -50,7 +50,7 @@ two windows:
 The budget follows a halving schedule ([`emission.rs`](../solana/programs/solana/src/emission.rs)):
 
 ```
-budget(era) = 1,000,000,000 base units >> era      (1,000 CMR3 in era 0)
+budget(era) = 1,000,000,000 base units >> era      (1,000 CORE in era 0)
 era         = epochs seeded so far / 3,500
 ```
 
@@ -60,7 +60,7 @@ Adding up every era gives the mined lifetime:
 ```
 mined lifetime = 3,500 × Σ (1,000,000,000 >> era), era = 0 … 75
                = 3,500 × 1,999,999,987
-               = 6,999,999,954,500 base units  =  6,999,999.9545 CMR3
+               = 6,999,999,954,500 base units  =  6,999,999.9545 CORE
 ```
 
 **Equal split.** If seven miners prove an epoch in era 0, each receives
@@ -72,7 +72,7 @@ Rounding always goes down, so the supply never overshoots.
 An epoch cannot be shorter than its windows, and epochs start only when someone starts them. So
 these are the earliest dates; a quiet network is slower.
 
-| After | Mined so far | Team's share of all coins in existence | At the earliest |
+| After | Mined so far | Team's share of all CORE in existence | At the earliest |
 | --- | --- | --- | --- |
 | creation | 0 | 100% | day 0 |
 | era 0 (3,500 epochs) | 3,500,000 | 66.67% | about 36 days |
@@ -83,11 +83,11 @@ these are the earliest dates; a quiet network is slower.
 | era 29 (the last that pays) | 6,999,999.9545 | 50.00% | about 3 years |
 
 The team's share approaches one half but never falls below it, unless the team spends or gives
-away coins.
+away CORE.
 
 ## The ceilings that hold all this
 
-Three independent limits stand between the programs and an over-issued coin.
+Three independent limits stand between the programs and over-issued CORE.
 
 1. **The Mine's schedule.** The mining program pays an epoch at most its budget, and the total
    mined at most the mined lifetime (`Schedule::mined_ceiling` in
@@ -112,10 +112,10 @@ Together they mean the supply can never exceed `mined lifetime + airdrop ceiling
 
 ## What this asks you to trust
 
-- **The team.** Whoever holds the team wallet's key holds half of all coins that will ever exist,
-  and more than half of the coins in existence at every moment, unless they spend. They can sell,
+- **The team.** Whoever holds the team wallet's key holds half of all CORE that will ever exist,
+  and more than half of the CORE in existence at every moment, unless they spend. They can sell,
   lend or give them away at will. This is the opposite of a "no premine" coin, and anyone offered
-  the coin should be told.
+  CORE should be told.
   - On devnet, the coordinating machine holds the key.
   - **For mainnet, the team wallet should be a multisig:** named signers, a threshold no single
     person meets, and keys on separate hardware. There should also be a published vesting and

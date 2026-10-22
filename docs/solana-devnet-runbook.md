@@ -86,7 +86,7 @@ Mining, per miner:
 | Minimum: programs and currency (4.13), one miner at the refusal floor plus 10 epochs (0.032 + 10 × (0.0005 + 0.002)) | **about 4.19** |
 | Recommended: programs and currency (4.13); 9 miners × 0.15 (1.35); headroom for one upgrade buffer of the mining program (3.47, refunded); a reserve (0.5) | **about 9.45** |
 
-The owner funded 9.9 SOL. That covers the recommendation. One rule matters: never start a
+G funded 9.9 SOL. That covers the recommendation. One rule matters: never start a
 second upgrade while a buffer from the first is still open, because each buffer holds 3.47
 SOL until it is closed.
 

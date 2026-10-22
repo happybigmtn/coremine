@@ -222,7 +222,7 @@ async function programReference(idlPath, route, title, programDir, order) {
 // --- the TypeScript API reference --------------------------------------------------------------
 async function typescriptReference() {
   const modules = [
-    ["solana/client/game-kit.ts", "The game kit: what a game needs to use the coin."],
+    ["solana/client/game-kit.ts", "The game kit: what a game needs to use CORE."],
     ["solana/client/worker.ts", "The worker, as a library: the command runner and its exit codes."],
     ["solana/client/deployment.ts", "Preparing a currency deployment and pinning the created currency."],
   ];

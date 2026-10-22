@@ -12,7 +12,8 @@ The same coin design runs on two chain families:
 - **EVM**: the `CoreMine` and `CoreToken` contracts.
 - **Solana**: the mining program and the token supply gate.
 
-Each deployment is its own currency with its own supply. Miners run a worker
+Each deployment is its own currency with its own supply. The casino games' coin,
+**CORE**, is one such currency. Miners run a worker
 with their own key and RPC endpoints. It mines epoch after epoch and pays its own
 fees. No coordinator, hosted API or aggregator is involved.
 
@@ -26,29 +27,30 @@ fees. No coordinator, hosted API or aggregator is involved.
 > authorization. Nothing in this repository authorizes signing or deploying
 > with real funds.
 
-## Using the coin in a game
+## Using CORE in a game
 
-The games' coin is **devnet r3** (release `v1.1.0-devnet`): mint
-`BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes`, classic SPL Token, 6 decimals, symbol CMR3.
+The games' coin is **CORE**. On devnet it is **r3** (release `v1.1.0-devnet`): mint
+`BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes`, classic SPL Token, 6 decimals, on-chain
+symbol `CMR3`.
 The coordinating machine creates it with `solana/tools/devnet-r3.sh`.
 
 **Supply: 50% team allocation, 50% public mining.** The total supply is the mined lifetime
-plus the airdrop ceiling, and r3 sets them equal (6,999,999.9545 CMR3 each, 13,999,999.909
-in all).
+plus the airdrop ceiling, and r3 sets them equal (6,999,999.9545 CORE each, 13,999,999.909
+CORE in all).
 - The team half is minted once, right after creation, to the team wallet
   `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, through the Gate's creation-time
   allocation: a single Merkle leaf.
-- The public half is mined on the same schedule as before: 1,000 CMR3 an epoch, halving
+- The public half is mined on the same schedule as before: 1,000 CORE an epoch, halving
   each era.
-- **Trust:** whoever controls the team wallet controls half of all coins that can ever
-  exist, and early on, most of the coins in circulation. For mainnet, the team wallet should
+- **Trust:** whoever controls the team wallet controls half of all CORE that can ever
+  exist, and early on, most of the CORE in circulation. For mainnet, the team wallet should
   be a multisig.
 
 Games start with [docs/game-integration.md](docs/game-integration.md) and the TypeScript
 game kit `solana/client/game-kit.ts`. The kit checks the mint, reads balances, builds vault
 deposits and payouts, and starts the mining worker. The deployed addresses are in
 `solana/deployments/devnet.json`; the first devnet coin, r2 (`81ocvU88…`), is kept as
-history in `devnet-r2.json`. Read the trust warning above before you treat the coin as
+history in `devnet-r2.json`. Read the trust warning above before you treat CORE as
 having value.
 
 - Release notes: [v1.1.0-devnet](docs/releases/v1.1.0-devnet.md) and

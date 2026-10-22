@@ -1,21 +1,21 @@
-# Using the Coremine coin in a Solana game
+# Using CORE in a Solana game
 
-This guide is for a game (a casino game, for example) that accepts and pays out the
-Coremine coin. All games share **one** coin: one SPL mint whose supply only the Coremine
-programs can create, by mining. A game never mints. It moves existing coins between
+This guide is for a game (a casino game, for example) that accepts and pays out
+**CORE**, the coin launched with Coremine. All games share **one** coin: one SPL mint whose
+supply only the Coremine programs can create, by mining. A game never mints. It moves existing coins between
 players and its own vault, as it would with any SPL token.
 
 The TypeScript helpers are in `solana/client/game-kit.ts`. The tests in
 `solana/tests/game-kit.test.ts` run them against LiteSVM.
 
-## 1. The coin on devnet
+## 1. CORE on devnet
 
 | What | Value |
 | --- | --- |
-| Release | tag `v1.1.0-devnet`: coin **r3**, created by the coordinator with `solana/tools/devnet-r3.sh` |
-| Mint | `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (symbol CMR3) |
+| Release | tag `v1.1.0-devnet`: CORE is coin **r3**, created by the coordinator with `solana/tools/devnet-r3.sh` |
+| Mint | `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (on-chain symbol `CMR3`) |
 | Token program | classic SPL Token, `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` |
-| Decimals | 6 (1 CMR3 = 1,000,000 base units) |
+| Decimals | 6 (1 CORE = 1,000,000 base units) |
 | Mint authority | the Gate's supply PDA `53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p` (`["native-supply", currency]` under the Gate) |
 | Freeze authority | none |
 | Mining program | `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` |
@@ -30,16 +30,15 @@ game code.
 The currency and mint addresses are PDAs of the founder, the identity and the genesis, so
 they are known before creation. Until the coordinator runs `devnet-r3.sh`, `verifyCoin`
 refuses with `currency` (the account does not exist yet). The first devnet coin, r2 (mint
-`81ocvU88…`, CMDEV), stays on chain as history in `COREMINE_DEVNET_R2`. It is not the
-games' coin.
+`81ocvU88…`, CMDEV), stays on chain as history in `COREMINE_DEVNET_R2`. It is not CORE.
 
 ### Supply: 50% team allocation, 50% public mining
 
 The total supply is the mined lifetime plus the airdrop ceiling:
-- **Mined lifetime:** 6,999,999.9545 CMR3 in all, mined by the public over 76 halving eras
-  at 1,000 CMR3 per epoch in the first era. This schedule is unchanged from r2.
-- **Team allocation:** 6,999,999.9545 CMR3, the same amount.
-- **Total supply ceiling:** 13,999,999.909 CMR3.
+- **Mined lifetime:** 6,999,999.9545 CORE in all, mined by the public over 76 halving eras
+  at 1,000 CORE per epoch in the first era. This schedule is unchanged from r2.
+- **Team allocation:** 6,999,999.9545 CORE, the same amount.
+- **Total supply ceiling:** 13,999,999.909 CORE.
 
 How the team allocation is issued:
 - It is one Merkle leaf in the Gate's creation-time allocation, so the root is that leaf. It
@@ -51,33 +50,34 @@ How the team allocation is issued:
 
 What a game can rely on:
 
-- **Nobody can freeze or seize a player's coins.** The mint has no freeze authority, and
+- **Nobody can freeze or seize a player's CORE.** The mint has no freeze authority, and
   token accounts belong to their owners.
 - **Nobody outside the programs can mint.** The only mint authority is a PDA of the Gate.
   The Gate mints only when the mining program signs, and only within two limits: the team
   allocation (once) and the mining schedule.
 - **After the team claim, supply grows only through mining:** at most one epoch budget
-  (1,000 CMR3 on devnet, halving each era) per epoch. It is split equally among the miners
+  (1,000 CORE on devnet, halving each era) per epoch. It is split equally among the miners
   who proved that epoch. The Gate's own clock ceiling is anchored at the currency's creation,
   so even a faulty mining program cannot mint ahead of the schedule.
 
 What a game must **not** assume on devnet:
 
 - **The team controls half the supply.** Whoever holds the team wallet's key holds half of
-  all coins that can ever exist. For years they also hold most of the coins in circulation:
+  all CORE that can ever exist. For years they also hold most of the CORE in circulation:
   after the first era (about 36 days at 900-second epochs, 3,500 epochs), mining has issued
-  3,500,000 CMR3 against the team's 6,999,999.9545. They can sell, lend or give coins away
-  at any time, which moves the coin's price and the coins available to players. Tell your
+  3,500,000 CORE against the team's 6,999,999.9545. They can sell, lend or give CORE away
+  at any time, which moves its price and the CORE available to players. Tell your
   players this. For mainnet, the team wallet should be a multisig with named signers and a
   published policy.
 - **The programs are upgradeable.** The upgrade authority, `F3nmZ6pB...`, can change what
   the programs do. That includes minting, by way of the mining program. The programs become
   trustworthy in this respect only once the authority is set to none (finalized) after an
   audit. That is a mainnet step (`docs/solana-production-gaps.md`).
-- **The devnet coin has no value.** It uses the RSA-2048 challenge modulus (see the README's
+- **Devnet CORE has no value.** It uses the RSA-2048 challenge modulus (see the README's
   trust warning), and the programs have not been audited.
-- **Wallets show it without a name.** The mint has no Metaplex metadata. Show the symbol
-  from `COREMINE_DEVNET.symbol` in your own UI.
+- **Wallets show it without a name.** The mint has no Metaplex metadata. Show the name CORE
+  in your own UI. The kit's `COREMINE_DEVNET.symbol` is the devnet on-chain code `CMR3`, not
+  the display name.
 
 Check the mint once at startup. Every TypeScript sample on this page is a region of
 [`solana/examples/game-kit-example.ts`](../solana/examples/game-kit-example.ts), which
@@ -90,7 +90,7 @@ const read = rpcAccountReader(createSolanaRpc(rpcUrl)); // reads at finalized co
 
 <!-- sample: solana/examples/game-kit-example.ts#check -->
 ```ts
-// At startup: refuse to run against a mint that is not the Coremine coin.
+// At startup: refuse to run against a mint that is not CORE.
 const { decimals, supply } = await verifyCoin(read, coin); // throws CoinMismatch
 console.log(`${coin.symbol}: ${formatBaseUnits(supply, decimals)} in existence`);
 ```
@@ -134,7 +134,7 @@ of vault owner.
    associated token account. The vault authority is your PDA, signed with its seeds, and the
    decimals come from the mint, so the token program rejects a wrong mint or a wrong scale.
 
-   Constrain `mint` to the Coremine mint address, and `token_program` to the classic token
+   Constrain `mint` to the CORE mint address, and `token_program` to the classic token
    program, in your accounts struct. A game program that accepts any mint would accept
    worthless look-alike tokens.
 
@@ -173,7 +173,7 @@ about 0.002 SOL.
 - Where you can, use a game program instruction that moves the stake and records the bet
   in the same transaction. That is better than watching an operator vault for transfers.
 
-## 5. Mining the coin (optional)
+## 5. Mining CORE (optional)
 
 A game operator can mine too. The worker mints the operator's share of each epoch to a
 recipient address. The worker never needs that address's key.
