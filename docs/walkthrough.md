@@ -594,7 +594,7 @@ position's bits pick left or right (`token-gate/src/airdrop.rs`). A permanent re
 `airdropped_total ≤ airdrop_ceiling` and `mined_total + airdropped_total ≤ mined_lifetime +
 airdrop_ceiling`. Long paths are uploaded in steps through `staged_airdrop.rs`.
 
-Today the Mine closes the airdrop when the second era begins: `claim_native_airdrop` requires
+Before r3 the Mine closed the airdrop when the second era begins: `claim_native_airdrop` requires
 `seeded_count ≤ era_length`. Part 15 explains how r3 changes this.
 
 ### What could go wrong
@@ -608,7 +608,7 @@ Today the Mine closes the airdrop when the second era begins: `claim_native_aird
 - **Airdrop abuse.** `native_airdrop.rs` covers duplicates, the ceiling, burns, wrong roots and
   domains (`airdrop_permissionless_recipient_duplicate_ceiling_burn_and_conservation`,
   `airdrop_wrong_root_full_deployment_domains_and_zero_entitlement`) and the closing rule
-  (`airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows`). Finding **G-2**: the
+  (`airdrop_stays_open_after_the_first_era_and_on_any_later_clock`). Finding **G-2**: the
   receipt is keyed by recipient, so a recipient listed twice can claim only once; the tree
   builder must enforce one leaf per recipient.
 - **The upgrade authority.** Until the programs are made final, whoever holds the upgrade
@@ -752,7 +752,7 @@ mint supply, the destination balance and the counters all moved by exactly the r
   SIMD-0500 will stop deploying v2 programs once active (production gaps §3).
 - **Finding S-1 (medium): reassigned token accounts.** Under classic SPL Token, the owner of an
   associated token account (ATA) can be changed with `SetAuthority(AccountOwner)`, and the
-  address stays occupied. Collection on `main` checks the destination's **current owner**
+  address stays occupied. Before v1.1.0, collection checked the destination's **current owner**
   (`associated_token::authority = recipient` in `CollectNativeClaimAccountConstraints`, and
   `destination.owner() == claim.recipient` in `settle`'s tipped route). A recipient or payee
   who reassigns their ATA blocks collection for good, so `collected_count < count` forever and
