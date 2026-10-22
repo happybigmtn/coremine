@@ -55,6 +55,7 @@ having value.
   [v1.0.0-devnet](docs/releases/v1.0.0-devnet.md).
 - New to the code? Read [docs/walkthrough.md](docs/walkthrough.md), a first-principles
   tour of the whole repository.
+- Documentation site: https://coremine.prrp.fun, built from `docs/` by [`site/`](site/README.md).
 
 ## Install
 

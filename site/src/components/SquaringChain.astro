@@ -1,0 +1,97 @@
+---
+// The walkthrough's worked example, computed here rather than typed: g = 4 squared T = 10 times
+// modulo N = 253 (11 × 23) gives y = 234. Each value can only come from the one before it.
+const N = 253n;
+const T = 10;
+const values: bigint[] = [4n];
+for (let step = 0; step < T; step++) values.push((values.at(-1)! * values.at(-1)!) % N);
+---
+<figure class="chain" aria-labelledby="chain-caption">
+  <ol class="chain__values">
+    {values.map((value, index) => (
+      <li class:list={["chain__value", { "chain__value--start": index === 0, "chain__value--end": index === T }]}
+        style={`--i: ${index}`}>
+        <span class="chain__number">{value.toString()}</span>
+        <span class="chain__label">{index === 0 ? "g" : index === T ? "y" : `g^(2^${index})`}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption id="chain-caption">
+    Ten squarings modulo 253, each from the one before. Coremine asks for twenty million, modulo a
+    617-digit number, and no amount of parallel hardware does them faster than one after another.
+  </figcaption>
+</figure>
+
+<style>
+  .chain {
+    margin: 0;
+  }
+  .chain__values {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .chain__value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.7rem 0 0.55rem;
+    border-bottom: 3px solid var(--sl-color-gray-5);
+    opacity: 0;
+    animation: chain-in 360ms ease-out forwards;
+    animation-delay: calc(var(--i) * 140ms + 200ms);
+  }
+  .chain__value--start {
+    border-color: var(--cm-malachite);
+  }
+  .chain__value--end {
+    border-color: var(--cm-brass);
+  }
+  .chain__number {
+    font-family: var(--sl-font);
+    font-weight: 800;
+    font-size: clamp(1.05rem, 2.6vw, 1.7rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--sl-color-white);
+  }
+  .chain__value--end .chain__number {
+    color: var(--cm-brass);
+  }
+  .chain__label {
+    font-family: var(--sl-font);
+    font-size: 0.72rem;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+  figcaption {
+    margin-top: 1rem;
+    max-width: 38rem;
+    color: var(--sl-color-gray-2);
+    font-family: var(--cm-font-prose);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  @keyframes chain-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 40rem) {
+    .chain__values {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      row-gap: 0.6rem;
+    }
+    .chain__label {
+      font-size: 0.66rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chain__value {
+      opacity: 1;
+      animation: none;
+    }
+  }
+</style>

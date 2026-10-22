@@ -79,14 +79,20 @@ What a game must **not** assume on devnet:
 - **Wallets show it without a name.** The mint has no Metaplex metadata. Show the symbol
   from `COREMINE_DEVNET.symbol` in your own UI.
 
-Check the mint once at startup:
+Check the mint once at startup. Every TypeScript sample on this page is a region of
+[`solana/examples/game-kit-example.ts`](../solana/examples/game-kit-example.ts), which
+`tests/game-kit-example.test.ts` runs against LiteSVM.
 
+<!-- sample: solana/examples/game-kit-example.ts#reader -->
 ```ts
-import { createSolanaRpc } from "@solana/kit";
-import { COREMINE_DEVNET, rpcAccountReader, verifyCoin } from "./solana/client/game-kit.js";
+const read = rpcAccountReader(createSolanaRpc(rpcUrl)); // reads at finalized commitment
+```
 
-const read = rpcAccountReader(createSolanaRpc(process.env.RPC_URL!)); // finalized reads
-await verifyCoin(read, COREMINE_DEVNET); // throws CoinMismatch (reason: currency, mint_authority, decimals, ...)
+<!-- sample: solana/examples/game-kit-example.ts#check -->
+```ts
+// At startup: refuse to run against a mint that is not the Coremine coin.
+const { decimals, supply } = await verifyCoin(read, coin); // throws CoinMismatch
+console.log(`${coin.symbol}: ${formatBaseUnits(supply, decimals)} in existence`);
 ```
 
 `node --import tsx solana/tools/coin-check.ts [--rpc <url>] [--owner <address>] [--coin r3|r2]`
@@ -96,16 +102,17 @@ runs the same check from the shell. It is read-only.
 
 Keep every amount as a `bigint` of base units. Convert only at the UI edge:
 
+<!-- sample: solana/examples/game-kit-example.ts#amounts -->
 ```ts
-import { toBaseUnits, formatBaseUnits } from "./solana/client/game-kit.js";
-toBaseUnits("2.5", 6);          // 2_500_000n; refuses "1e3", "-1", 7+ decimals and > u64
-formatBaseUnits(333_333_333n, 6); // "333.333333"
+const stake = toBaseUnits("2.5", 6);       // 2_500_000n; refuses "1e3", "-1", 7+ decimals
+const shown = formatBaseUnits(333_333_333n, 6); // "333.333333"
 ```
 
 ## 3. Balances
 
+<!-- sample: solana/examples/game-kit-example.ts#balance -->
 ```ts
-const units = await playerBalance(read, COREMINE_DEVNET, playerWallet); // 0n when the player has no account
+const units = await playerBalance(read, coin, player); // 0n when the player has no account
 ```
 
 This reads the player's associated token account (ATA). If the account at that address is
@@ -123,18 +130,9 @@ of vault owner.
    spend the whole vault. Use it for prototypes and keep the balance small.
 2. **A PDA of your game program** (recommended). Only your program can move the vault's
    coins, so the payout rules live on chain. Deposits are the same transfer. Payouts happen
-   inside your program, as a `transfer_checked` CPI signed with the PDA's seeds:
-
-   ```rust
-   // Anchor: pay `amount` from the program-owned vault to the player's ATA.
-   let seeds: &[&[u8]] = &[b"vault", game.key().as_ref(), &[game.vault_bump]];
-   token_interface::transfer_checked(
-       CpiContext::new_with_signer(token_program.to_account_info(), TransferChecked {
-           from: vault.to_account_info(), mint: mint.to_account_info(),
-           to: player_ata.to_account_info(), authority: vault_authority.to_account_info(),
-       }, &[seeds]),
-       amount, mint.decimals)?;
-   ```
+   inside your program, as a `transfer_checked` CPI from the vault to the player's
+   associated token account. The vault authority is your PDA, signed with its seeds, and the
+   decimals come from the mint, so the token program rejects a wrong mint or a wrong scale.
 
    Constrain `mint` to the Coremine mint address, and `token_program` to the classic token
    program, in your accounts struct. A game program that accepts any mint would accept
@@ -142,10 +140,12 @@ of vault owner.
 
 Deposit (the player signs):
 
+<!-- sample: solana/examples/game-kit-example.ts#deposit -->
 ```ts
-const instructions = await depositInstructions({ coin: COREMINE_DEVNET, player: playerSigner,
-  vaultOwner: gameVaultOwner, amount: toBaseUnits("10", 6) });
-// Add them to your transaction message; the player signs and pays (or pass `payer`).
+// The player stakes 2.5 coins into the game's vault (the vault owner's token account).
+const instructions = await depositInstructions({ coin, player, vaultOwner,
+  amount: toBaseUnits("2.5", coin.decimals) });
+await send(player, instructions); // the player signs and pays
 ```
 
 The first instruction creates the vault account idempotently. The second is a
@@ -153,9 +153,12 @@ The first instruction creates the vault account idempotently. The second is a
 
 Payout from an operator vault (the operator signs):
 
+<!-- sample: solana/examples/game-kit-example.ts#payout -->
 ```ts
-const instructions = await payoutInstructions({ coin: COREMINE_DEVNET, vaultAuthority: operatorSigner,
-  player: winnerWallet, amount: 1_000_000n });
+// An operator-held vault pays 1 coin to a winner, creating their token account if needed.
+const instructions = await payoutInstructions({ coin, vaultAuthority: operator, player: winner,
+  amount: toBaseUnits("1", coin.decimals) });
+await send(operator, instructions);
 ```
 
 This creates the winner's account if they never held the coin. The operator pays its rent,
@@ -175,18 +178,17 @@ about 0.002 SOL.
 A game operator can mine too. The worker mints the operator's share of each epoch to a
 recipient address. The worker never needs that address's key.
 
+<!-- sample: solana/examples/game-kit-example.ts#mine -->
 ```ts
-import { writeWorkerConfig, spawnWorker, workerStatus, stopWorker, COREMINE_DEVNET } from "./solana/client/game-kit.js";
-
-await writeWorkerConfig("miner/worker.json", { coin: COREMINE_DEVNET,
-  rpcUrls: ["https://<provider-a>", "https://<provider-b>"], // two operators, ideally keyed
-  keypairPath: "id.json",             // fee payer, mode 0600, a few days of fees and rent
-  recipient: treasuryWallet,          // rewards go here
-  deploymentManifest: "../solana/deployments/devnet-manifest.json", // program pins (see below)
+await writeWorkerConfig(`${directory}/worker.json`, { coin,
+  rpcUrls: ["https://api.devnet.solana.com", "https://devnet.rpcpool.com"],
+  keypairPath: "id.json",                  // the fee payer, mode 0600
+  recipient,                               // rewards go here; its key is never needed
+  deploymentManifest: "../solana/deployments/devnet-manifest.json",
   minerExecutable: "../perp_miner/build/perp-miner", stateRoot: "state" });
-await spawnWorker("miner/worker.json", "miner/worker.log"); // detached; survives your process
-(await workerStatus("miner/worker.json")).output;           // epochs, totals, budget left
-await stopWorker("miner/worker.json");                      // stops between steps
+await spawnWorker(`${directory}/worker.json`, `${directory}/worker.log`); // detached
+const { output } = await workerStatus(`${directory}/worker.json`);      // epochs, totals, budget
+await stopWorker(`${directory}/worker.json`);                           // stops between steps
 ```
 
 Things to know before you start the worker:
