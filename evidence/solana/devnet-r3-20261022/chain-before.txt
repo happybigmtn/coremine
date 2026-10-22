@@ -1,0 +1,28 @@
+# chain state before r3, 2026-10-22T13:35:33Z
+Error: Dynamic program error: No default signer found, run "solana-keygen new -o /home/r/.config/solana/id.json" to create a new one
+Error: Dynamic program error: No default signer found, run "solana-keygen new -o /home/r/.config/solana/id.json" to create a new one
+account GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT: Error: AccountNotFound: pubkey=GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT
+account BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes: Error: AccountNotFound: pubkey=BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes
+account 27CRZ5N4ZZSJ5WrPhRHSaajp3EY5NJwmMf24Xcrz9uCz: Error: AccountNotFound: pubkey=27CRZ5N4ZZSJ5WrPhRHSaajp3EY5NJwmMf24Xcrz9uCz
+r2 mint supply: 187999.999969
+buffers: 
+Buffer Address                               | Authority                                    | Balance
+genesis: EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG
+{
+  "programId": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+  "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "programdataAddress": "4PVePNTJRcXrE38pghsgo8cfqtYug89BLxqNUr7EUHwF",
+  "authority": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
+  "lastDeploySlot": 513280579,
+  "dataLen": 682456,
+  "lamports": 3467755320
+}
+{
+  "programId": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+  "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "programdataAddress": "BAvqsJzcZVTdDtt8ZbvWzFNzdwJo8nS25x8bgjApRcQY",
+  "authority": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
+  "lastDeploySlot": 513058590,
+  "dataLen": 127264,
+  "lamports": 647379960
+}

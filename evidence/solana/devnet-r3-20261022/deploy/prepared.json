@@ -1,0 +1,94 @@
+{
+  "format": "coremine-solana-unsigned-deployment-v1",
+  "label": "Devnet r3 (RSA-2048 challenge modulus; 50% team allocation, 50% mined; devnet only, no value)",
+  "mode": "independent-native",
+  "program": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+  "tokenGateProgram": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+  "founder": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
+  "mint": "BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes",
+  "currency": "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT",
+  "supply": "53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p",
+  "airdrop": "EA6efXqfxg5WMdrwUcRzEGpqr3zqNk6VzZxpXyxMWD8p",
+  "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "airdropRoot": "0x4094bf8f7319cd63635eae4c12773532ebfb64b91c34fd5f12bd74cc5a8a6798",
+  "units": {
+    "decimals": 6,
+    "minedLifetime": "6999999954500",
+    "airdropCeiling": "6999999954500",
+    "combinedCeiling": "13999999909000"
+  },
+  "windows": {
+    "workSeconds": "900",
+    "proofSeconds": "1800",
+    "declaredWorkBudgetSeconds": "210",
+    "declaredProofBudgetSeconds": "1620",
+    "proofInclusions": 96,
+    "interveningFinalizedDependencies": 95,
+    "declaredFinalizedStepSeconds": "12",
+    "latestDeploymentTimestamp": "2000000000",
+    "earliestStart": "0",
+    "finalityPolicy": "finalized-with-durable-same-bank-read-fences",
+    "liveQualification": "UNQUALIFIED",
+    "collectionExpiry": null
+  },
+  "admission": {
+    "version": 1,
+    "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "currency": "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT",
+    "mint": "BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes",
+    "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "decimals": 6,
+    "immutableCurrencySha256": "0x41b3f7cdfaefe42853c03c0e4eb4e2e09c3e402001ccbabe9ac9c4077ae4130b"
+  },
+  "instruction": {
+    "programAddress": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+    "accounts": [
+      {
+        "address": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
+        "role": 3
+      },
+      {
+        "address": "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT",
+        "role": 1
+      },
+      {
+        "address": "BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes",
+        "role": 1
+      },
+      {
+        "address": "53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p",
+        "role": 1
+      },
+      {
+        "address": "EA6efXqfxg5WMdrwUcRzEGpqr3zqNk6VzZxpXyxMWD8p",
+        "role": 1
+      },
+      {
+        "address": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+        "role": 0
+      },
+      {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "role": 0
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "role": 0
+      },
+      {
+        "address": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+        "role": 0
+      }
+    ],
+    "dataBase64": "lNzTesWg1ORjb3JlbWluZS1kZXZuZXQtcjMtMDAwMQAAAAAAAAAAAM5Z21CA/CxtO898qQcS08Ll5sKPJ/Dfu5lTvbCJTAOrQ29yZW1pbmUgRGV2bmV0IHIzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAENNUjMAAAAAAAAAAAAAAADHlwzu3MOwdUSQIBp6phPNc5EQgceQ9fGocm9GNVC7W3/w244eoRiexy+T0WUAEb1yGu6swqzeMqBBB/BkjCgTox9bC3dl/4tEtLb/yTOEtkbrCcfPXoWS1A6jPIADnzW08UoEtR97/Xgb5NFnMWS6jrmRwsTXMLu+NfWSve9SSvfo2u/SbGb8AsR5r4nWTTc/RCcJQ53mbOuVXz6jfVFZ9hNYCfhTNLXLGBOt3IDNBWCfEKxqla1lhyyQlSW9rTK8cpWSZCkg8kxh3Fs8O3kj5WsWpNnTc9hyHySj/A8bMTH1VhUXKGa8zDD5UFTIJOczpetoF/e8FjmdSMY2HMflBgDKmjsAAAAArA0AAAAAAAAALTEBAAAAAIQDAAAAAAAACAcAAAAAAAAAAAAAAAAAAES+gtBdBgAAQJS/j3MZzWNjXq5MEnc1Muv7ZLkcNP1fEr10zFqKZ5g="
+  },
+  "remainingAdmission": [
+    "actual chain genesis and deployment Clock",
+    "production modulus ceremony and work-length qualification",
+    "owned program/mint identities and exact ELF/loader admission",
+    "program immutability/code-version admission",
+    "live work/proof scheduling and finality qualification",
+    "required independent reviews and separate public-operation authority"
+  ],
+  "sha256": "fd6dd920fb49d49c42b8ea35adab1102e0aa2ee0e1be45f89efc540e93f721dd"
+}
