@@ -90,7 +90,7 @@ const read = rpcAccountReader(createSolanaRpc(rpcUrl)); // reads at finalized co
 
 <!-- sample: solana/examples/game-kit-example.ts#check -->
 ```ts
-// At startup: refuse to run against a mint that is not the Coremine coin.
+// At startup: refuse to run against a mint that is not CORE.
 const { decimals, supply } = await verifyCoin(read, coin); // throws CoinMismatch
 console.log(`${coin.symbol}: ${formatBaseUnits(supply, decimals)} in existence`);
 ```
