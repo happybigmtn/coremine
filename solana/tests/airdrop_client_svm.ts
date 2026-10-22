@@ -168,6 +168,8 @@ if(phase === "setup") {
   const vector=JSON.parse(await readFile(resolve("../docs/specs/perp-mining-vectors/vectors.json"),"utf8")) as {modulus:{N:string}};
   const name=new Array<number>(64).fill(0), symbol=new Array<number>(16).fill(0);
   name.splice(0,7,...new TextEncoder().encode("Airdrop"));symbol.splice(0,3,...new TextEncoder().encode("AIR"));
+  // Created at the scenario's own clock: create_currency anchors a past earliest start at its clock (G-1).
+  await request("testWarp",[99]);
   await submit(program.instruction.createCurrencyV3({identity:new Array<number>(32).fill(45),genesis:Array.from(domain.genesis),
     name,symbol,modulus:Array.from(Buffer.from(vector.modulus.N.replace(/^0x/,""),"hex")),decimals:6,
     epochBudget:5n,eraLength:2n,squarings:1000n,workWindow:10n,proofWindow:14n,earliestStart:100n,airdropCeiling:17n},
@@ -267,13 +269,15 @@ if(phase === "setup") {
         previous=epoch;
       }
       assert.equal((await program.account.nativeCurrency.fetch(currency)).data.seededCount,3n);
-      const before=broadcasts;
-      assert.equal(await client.tick(),"waiting-finality","a provisional second-era seed must not terminally expire a claim");
-      assert.equal(broadcasts,before);
       await request("testFinalizeCurrent");
-      assert.equal(await client.tick(),"expired");
-      const saved=JSON.parse(await readFile(join(clientDirectory,"airdrop-v3.json"),"utf8")) as {minimumContextSlot:string};
-      assert.ok(BigInt(saved.minimumContextSlot)>0n);
+      // r3: an allocation never expires; a claim begun after the first era completes.
+      let state="";
+      for (let round=0;round<40&&state!=="complete";round++) {
+        state=await client.tick();
+        assert.notEqual(state,"expired");
+        if (state==="submitted"||state==="waiting-finality"||state==="pending") await request("testFinalizeCurrent");
+      }
+      assert.equal(state,"complete");
     } else if(phase === "claim-resume") {
       // The lost ATA+claim response must reconcile to the same receipt, never mint again.
       assert.equal(await client.tick(),"complete");

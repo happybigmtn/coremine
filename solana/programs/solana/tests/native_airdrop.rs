@@ -236,7 +236,9 @@ fn airdrop_wrong_root_full_deployment_domains_and_zero_entitlement() {
     }
 }
 #[test]
-fn airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows() {
+// r3: an allocation stays claimable for the currency's whole life. It used to close once the
+// second era's first epoch was seeded, which would forfeit an unclaimed team allocation.
+fn airdrop_stays_open_after_the_first_era_and_on_any_later_clock() {
     for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
         let mut f=fixture(token,7,|p,c,m,r,_|gate::leaf_v3(&p.genesis,&c,&m,&r,7,p.decimals));
         let mut previous=None;
@@ -265,7 +267,8 @@ fn airdrop_closes_on_first_seed_of_second_era_not_elapsed_clock_windows() {
             }
         }
         assert_eq!(state::<solana::NativeCurrency>(&f.svm,f.currency).seeded_count,3);
-        let closed=claim(&f,f.founder.pubkey(),7,0,vec![]);refused(&mut f,closed);
+        let open=claim(&f,f.founder.pubkey(),7,0,vec![]);accepted(&mut f,open);
+        assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,7);
         // Without any seed, even a late clock remains first era; no wall-clock airdrop expiry.
         let mut idle=fixture(token,7,|p,c,m,r,_|gate::leaf_v3(&p.genesis,&c,&m,&r,7,p.decimals));
         time(&mut idle.svm,10_000,10_000);let good=claim(&idle,idle.founder.pubkey(),7,0,vec![]);accepted(&mut idle,good);
@@ -451,7 +454,7 @@ fn staged_checked_counter_overflow_reports_ceiling_not_alias_failure() {
 }
 
 #[test]
-fn staged_complete_proof_rechecks_open_time_and_final_seeded_era() {
+fn staged_complete_proof_rechecks_open_time_and_stays_open_after_the_first_era() {
     for token in [anchor_spl::token::Token::id(),anchor_spl::token_2022::Token2022::id()] {
         let mut f=fixture(token,7,|p,c,m,_,recipient|gate::leaf_v3(&p.genesis,&c,&m,&recipient,3,p.decimals));
         let recipient=f.relayer.pubkey();
@@ -473,9 +476,9 @@ fn staged_complete_proof_rechecks_open_time_and_final_seeded_era() {
                 currency:f.currency,epoch,slot_hashes:solana_sdk_ids::sysvar::slot_hashes::id()});accepted(&mut f,fix);
             previous=Some(epoch);
         }
-        let closed=finalize_proof(&f,proof,recipient);refused_with_code(&mut f,closed,Some(6006));
-        assert!(f.svm.get_account(&receipt(&f,recipient)).is_none());
-        assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,0);
+        let open=finalize_proof(&f,proof,recipient);accepted(&mut f,open);
+        assert!(f.svm.get_account(&receipt(&f,recipient)).is_some());
+        assert_eq!(state::<gate::NativeAirdropV3>(&f.svm,f.airdrop).airdropped_total,3);
         close_proof(&mut f,proof);
     }
 }

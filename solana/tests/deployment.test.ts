@@ -13,7 +13,7 @@ import {
 import example from "../configs/example-local-profile.json" with { type: "json" };
 import idl from "../idl/coremine.json" with { type: "json" };
 import type { Solana } from "../idl/coremine.js";
-import { prepareNativeDeployment } from "../client/deployment.js";
+import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/deployment.js";
 import { PROGRAM, TOKEN_GATE, nativeDeploymentCurrencyHashV1 } from "../client/native-client.js";
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -235,4 +235,35 @@ test("the named PRRP and Copper profiles each prepare an independent unsigned de
     ["PRRP", "PRRP"]);
   assert.deepEqual([text(parameters(copper.instruction.dataBase64).name), text(parameters(copper.instruction.dataBase64).symbol)],
     ["Copper Mining", "COPR"]);
+});
+
+test("a currency created after its profile's earliest start is admitted with the anchored start, and nothing else", async () => {
+  const prepared = await prepareNativeDeployment(example);
+  assert.equal(prepared.windows.earliestStart, "0");
+  const [, bump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [seed("native-currency"), getAddressEncoder().encode(prepared.founder), Buffer.from(example.identity.slice(2), "hex")] });
+  const padded = (text: string, size: number) => {
+    const bytes = new Array<number>(size).fill(0);
+    bytes.splice(0, text.length, ...new TextEncoder().encode(text));
+    return bytes;
+  };
+  const predicted = {
+    founder: address(example.founder), identity: new Array<number>(32).fill(0x2a),
+    genesis: Array.from(getBase58Encoder().encode(example.genesis)), mint: prepared.mint, supply: prepared.supply,
+    name: padded("Example local planning", 64), symbol: padded("EXMPL", 16),
+    modulus: Array.from(Buffer.from(example.modulus.slice(2), "hex")),
+    epochBudget: 41666666666n, eraLength: 3500n, squarings: 1000n, workWindow: 3600n, proofWindow: 7200n,
+    earliestStart: 0n, airdropCeiling: 15350877192982n, minedLifetime: 291666666602500n,
+    minedTotal: 0n, latestEpoch: 0n, seededCount: 0n, lastSeededEpoch: 0n,
+    bump, decimals: 6, padding: new Array<number>(6).fill(0),
+  } as Parameters<typeof nativeDeploymentCurrencyHashV1>[0];
+  // Created exactly as predicted: the prepared pin stands.
+  assert.equal(createdCurrencyAdmissionV1(prepared, predicted), prepared.admission.immutableCurrencySha256);
+  // create_currency anchored the earliest start at its own clock (G-1): the pin is the chain's.
+  const anchored = { ...predicted, earliestStart: 1_790_000_000n };
+  assert.equal(createdCurrencyAdmissionV1(prepared, anchored), nativeDeploymentCurrencyHashV1(anchored));
+  // Any other difference, or a start earlier than the profile's, is another currency.
+  assert.throws(() => createdCurrencyAdmissionV1(prepared, { ...anchored, epochBudget: 1n }), /not the prepared currency/);
+  const later = await prepareNativeDeployment({ ...example, earliestStart: "1800000000" });
+  assert.throws(() => createdCurrencyAdmissionV1(later, { ...predicted, earliestStart: 1_790_000_000n }), /not the prepared currency/);
 });

@@ -306,6 +306,8 @@ export async function prepareNativeDeployment(input: unknown) {
       interveningFinalizedDependencies: Number(FINALIZED_DEPENDENCIES),
       declaredFinalizedStepSeconds: budget.finalizedStepSeconds.toString(),
       latestDeploymentTimestamp: latestDeploymentTimestamp.toString(),
+      // The profile's; create_currency stores max(this, its own clock), see createdCurrencyAdmissionV1.
+      earliestStart: earliestStart.toString(),
       finalityPolicy: "finalized-with-durable-same-bank-read-fences",
       liveQualification: "UNQUALIFIED",
       collectionExpiry: null,
@@ -338,4 +340,21 @@ export async function prepareNativeDeployment(input: unknown) {
     ...artifact,
     sha256: createHash("sha256").update(JSON.stringify(artifact)).digest("hex"),
   };
+}
+
+/** The deployment pin of a created currency. create_currency stores earliest_start as
+ * max(the profile's, its own clock) (review finding G-1), so a currency created after its
+ * profile's earliest start differs from the prepared prediction in that one field. Every other
+ * field must be exactly as prepared, and the stored start may only be later than the profile's;
+ * the pin is then the created currency's own. */
+export function createdCurrencyAdmissionV1(prepared: { admission: { immutableCurrencySha256: string };
+  windows: { earliestStart?: string } }, created: IdlAccounts<Solana>["nativeCurrency"]): string {
+  const pinned = prepared.admission.immutableCurrencySha256;
+  const actual = nativeDeploymentCurrencyHashV1(created);
+  if (actual === pinned) return pinned;
+  const profileStart = prepared.windows.earliestStart;
+  if (profileStart === undefined || created.earliestStart <= BigInt(profileStart)
+    || nativeDeploymentCurrencyHashV1({ ...created, earliestStart: BigInt(profileStart) }) !== pinned)
+    throw new Error("the created currency is not the prepared currency");
+  return actual;
 }

@@ -1,20 +1,30 @@
 {
   "version": 1,
   "cluster": "devnet",
-  "release": "solana-devnet-r2",
+  "release": "v1.1.0-devnet",
+  "coin": "r3",
   "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
   "miningProgram": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
   "gate": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
-  "currency": "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF",
-  "mint": "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn",
+  "currency": "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT",
+  "mint": "BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes",
   "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   "decimals": 6,
-  "name": "Coremine Devnet Rehearsal",
-  "symbol": "CMDEV",
+  "name": "Coremine Devnet r3",
+  "symbol": "CMR3",
+  "founder": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
   "upgradeAuthority": "F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ",
+  "profile": "solana/configs/devnet-r3.json",
   "modulus": "RSA-2048 challenge number",
   "squarings": "20000000",
   "workWindowSeconds": 900,
   "proofWindowSeconds": 1800,
-  "epochBudget": "1000000000"
+  "epochBudget": "1000000000",
+  "minedLifetime": "6999999954500",
+  "teamAllocation": {
+    "recipient": "4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT",
+    "amount": "6999999954500",
+    "airdropRoot": "0x4094bf8f7319cd63635eae4c12773532ebfb64b91c34fd5f12bd74cc5a8a6798"
+  },
+  "totalSupplyCeiling": "13999999909000"
 }

@@ -474,8 +474,10 @@ fn native_token_lifecycle_with_airdrop(
     svm.expire_blockhash();
     let wrong_transaction = transaction(&svm, &founder, None, wrong_collection);
     let failure = svm.send_transaction(wrong_transaction).unwrap_err();
+    // The mint's `mint::token_program` constraint refuses the other program
+    // before any associated-token creation is attempted.
     assert!(
-        format!("{:?}", failure.err).contains("IncorrectProgramId"),
+        format!("{:?}", failure.err).contains("IllegalOwner"),
         "{failure:?}"
     );
     println!(

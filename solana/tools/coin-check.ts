@@ -1,13 +1,14 @@
 // Read-only: checks a deployed coin's mint against the game kit's expectations and prints
 // its supply, and optionally an owner's balance. Signs and sends nothing.
-//   node --import tsx tools/coin-check.ts [--rpc <url>] [--owner <address>]
+//   node --import tsx tools/coin-check.ts [--rpc <url>] [--owner <address>] [--coin r3|r2]
 import { parseArgs } from "node:util";
 import { address, createSolanaRpc } from "@solana/kit";
-import { COREMINE_DEVNET, formatBaseUnits, playerBalance, rpcAccountReader, verifyCoin } from "../client/game-kit.js";
+import { COREMINE_DEVNET, COREMINE_DEVNET_R2, formatBaseUnits, playerBalance, rpcAccountReader, verifyCoin } from "../client/game-kit.js";
 
 const { values } = parseArgs({ options: { rpc: { type: "string", default: "https://api.devnet.solana.com" },
-  owner: { type: "string" } } });
-const coin = COREMINE_DEVNET;
+  owner: { type: "string" }, coin: { type: "string", default: "r3" } } });
+if (values.coin !== "r3" && values.coin !== "r2") throw new Error("--coin is r3 (the games' coin) or r2 (history)");
+const coin = values.coin === "r2" ? COREMINE_DEVNET_R2 : COREMINE_DEVNET;
 const read = rpcAccountReader(createSolanaRpc(values.rpc!));
 const mint = await verifyCoin(read, coin);
 const report: Record<string, unknown> = { cluster: coin.cluster, mint: coin.mint, symbol: coin.symbol,

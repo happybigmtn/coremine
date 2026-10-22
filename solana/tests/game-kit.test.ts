@@ -10,7 +10,10 @@ import {
   appendTransactionMessageInstructions,
   createTransactionMessage,
   generateKeyPairSigner,
+  getAddressEncoder,
+  getBase58Encoder,
   getProgramDerivedAddress,
+  address,
   pipe,
   setTransactionMessageFeePayerSigner,
   signTransactionMessageWithSigners,
@@ -22,6 +25,8 @@ import { getMintEncoder, getTokenEncoder, TOKEN_PROGRAM_ADDRESS, AccountState } 
 import { LiteSVM, FailedTransactionMetadata } from "litesvm";
 import {
   COREMINE_DEVNET,
+  COREMINE_DEVNET_R2,
+  COREMINE_DEVNET_TEAM_ALLOCATION,
   CoinMismatch,
   depositInstructions,
   formatBaseUnits,
@@ -90,13 +95,29 @@ async function chain(coin: CoremineCoin, options: { mintAuthority?: Address; fre
   return { svm, player, operator };
 }
 
-test("the devnet coin names the deployed addresses and the classic token program", () => {
-  assert.equal(COREMINE_DEVNET.mint, "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn");
-  assert.equal(COREMINE_DEVNET.currency, "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF");
+test("the devnet coin is r3 on the deployed programs, with r2 kept as history", async () => {
+  assert.equal(COREMINE_DEVNET.mint, "BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes");
+  assert.equal(COREMINE_DEVNET.currency, "GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT");
   assert.equal(COREMINE_DEVNET.gate, "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU");
   assert.equal(COREMINE_DEVNET.miningProgram, "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm");
   assert.equal(COREMINE_DEVNET.tokenProgram, TOKEN_PROGRAM_ADDRESS);
-  assert.equal(COREMINE_DEVNET.decimals, 6);
+  assert.deepEqual([COREMINE_DEVNET.decimals, COREMINE_DEVNET.symbol], [6, "CMR3"]);
+  // The r3 currency and mint are the PDAs of its founder, identity and genesis (configs/devnet-r3.json).
+  const profile = (await import("../configs/devnet-r3.json", { with: { type: "json" } })).default;
+  const [currency] = await getProgramDerivedAddress({ programAddress: COREMINE_DEVNET.miningProgram, seeds: [
+    new TextEncoder().encode("native-currency"), getAddressEncoder().encode(address(profile.founder)),
+    Buffer.from(profile.identity.slice(2), "hex")] });
+  assert.equal(currency, COREMINE_DEVNET.currency);
+  const [mint] = await getProgramDerivedAddress({ programAddress: COREMINE_DEVNET.gate, seeds: [
+    new TextEncoder().encode("native-mint-v2"), getAddressEncoder().encode(currency), getBase58Encoder().encode(profile.genesis)] });
+  assert.equal(mint, COREMINE_DEVNET.mint);
+  // Half team allocation, half mined.
+  assert.equal(COREMINE_DEVNET_TEAM_ALLOCATION.recipient, "4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT");
+  assert.equal(COREMINE_DEVNET_TEAM_ALLOCATION.amount, COREMINE_DEVNET_TEAM_ALLOCATION.minedLifetime);
+  assert.equal(COREMINE_DEVNET_TEAM_ALLOCATION.amount, BigInt(profile.airdropCeiling));
+  assert.equal(COREMINE_DEVNET_TEAM_ALLOCATION.totalSupplyCeiling, 2n * COREMINE_DEVNET_TEAM_ALLOCATION.minedLifetime);
+  assert.equal(COREMINE_DEVNET_R2.mint, "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn");
+  assert.equal(COREMINE_DEVNET_R2.currency, "DXk9VqY689srKkEAKDje1HkH8JTZVYszLA8qunNXZZoF");
 });
 
 test("the supply PDA is the Gate's native-supply address of the currency", async () => {
@@ -209,7 +230,7 @@ test("worker control: a written config is private, start refuses bad inputs, sto
     await assert.rejects(writeWorkerConfig(join(directory, "devnet.json"), { coin: COREMINE_DEVNET,
       rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
       recipient: COREMINE_DEVNET.mint, deploymentManifest: "d.json", minerExecutable: "m", stateRoot: "s" }),
-    /v1.0.0-devnet/);
+    /v1.1.0-devnet/);
   await writeWorkerConfig(configPath, { coin: local,
     rpcUrls: ["https://rpc-a.invalid", "https://rpc-b.invalid"], keypairPath: "id.json",
     recipient: "81ocvU88sg5DBLCH4GXifTJXtWNxCk7CpzY6Sk8FGuLn" as Address, deploymentManifest: "deployment.json",

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "release": "v1.1.0-devnet",
+  "build": "cargo build-sbf --arch v2 (cargo-build-sbf 4.3.0, platform-tools v1.57, rustc 1.95.0) from the release tag, whose IDLs carry the devnet program IDs",
+  "reproduced": "the same toolchain rebuilt solana-devnet-r2 byte for byte (solana.so f869c1dd..., coremine_token_gate.so 474cdff0...)",
+  "mining": {
+    "programId": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+    "sha256": "4d52ac1bcb26ec8dad2350df882c262fc4ed757a661e8725ec8be2691595ef51",
+    "bytes": 667648,
+    "devnetCodeSpace": 682456
+  },
+  "gate": {
+    "programId": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+    "sha256": "a2a1e24a55fecf9d5e5f9d6f505f05514046b96ac4b68632c5979c9baf99d89f",
+    "bytes": 127424,
+    "devnetCodeSpace": 127264,
+    "extendBytes": 10240,
+    "extendNote": "the build needs 160 more bytes; the loader extends by at least 10,240"
+  }
+}

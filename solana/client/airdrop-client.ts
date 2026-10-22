@@ -40,7 +40,8 @@ export function airdropCheckpointBindingV3(plan: PreparedAirdropProofV3,
   return createHash("sha256").update(JSON.stringify({ kind: "airdrop-v3", plan,
     tokenProgram, payer }, (_, v: unknown) => typeof v === "bigint" ? v.toString() : v)).digest("hex");
 }
-export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "expired" | "waiting-start" | "waiting-finality";
+// An allocation never expires (r3): the Mine no longer closes claims after the first era.
+export type AirdropClientStateV3 = "pending" | "submitted" | "complete" | "waiting-start" | "waiting-finality";
 export interface AirdropClientOptionsV3 {
   rpc: NativeRpc;
   signer: TransactionSigner;
@@ -201,13 +202,6 @@ export class NativeAirdropClientV3 {
       return "complete";
     }
     const clock = await fetchSysvarClock(this.options.rpc, this.readOptions());
-    if (config.currency.seededCount > config.currency.eraLength) {
-      const finalizedConfig = await this.configuration("finalized");
-      if (finalizedConfig.currency.seededCount <= finalizedConfig.currency.eraLength)
-        return "waiting-finality";
-      await this.retainFinalizedFence(finalizedConfig.slot);
-      return "expired";
-    }
     if (clock.unixTimestamp < config.currency.earliestStart) return "waiting-start";
     const progress = await this.gate.account.nativeAirdropProofV3.fetchNullable(this.plan.proof, this.readOptions());
     if (!progress.exists) {

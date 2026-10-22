@@ -72,23 +72,24 @@ The shared EVM/Solana currency (ticket 13) waits on the owner's bridge choice. M
 
 ## 9. Found by the independent review of 2026-10-21
 
-See `docs/reviews/2026-10-21-independent-review.md`. These items change program behaviour, so
-the coordinator holds them for the next devnet upgrade or the mainnet build:
+See `docs/reviews/2026-10-21-independent-review.md`.
 
-- **S-1: collection must not depend on a token account's current owner.** Under classic SPL
-  Token, `SetAuthority(AccountOwner)` reassigns an associated token account. Collection
-  checks the owner field (`settlement.rs` on the tipped route, `native.rs` through
-  `associated_token::authority`). A payee or recipient who reassigns their account therefore
-  blocks the claim for good, together with the epoch's close and its rent. **Next:** upgrade
-  to the fix on branch `program/ata-owner-reassignment`, which binds collection to the
-  canonical address, the mint and the token program.
-- **G-1: anchor the Gate's clock ceiling at creation.** `mined_ceiling` counts windows from
-  `earliest_start`, and every profile sets that to 0, so the Gate's independent ceiling is
-  already the whole mined lifetime. **Next:**
-  - In the program, store `max(earliest_start, creation time)` as the anchor. The devnet
-    currency's value cannot change.
-  - Until then, set a mainnet profile's `earliestStart` to the planned launch time, and send
-    `create_currency_v3` just before it.
+- **S-1: collection no longer depends on a token account's current owner.** Under classic SPL
+  Token, `SetAuthority(AccountOwner)` reassigns an associated token account. A payee or
+  recipient who reassigned theirs used to block a claim for good, together with the epoch's
+  close and its rent.
+  - **Fixed in v1.1.0-devnet:** collection is bound to the canonical address, the mint and
+    the token program.
+  - **Devnet:** live after the coordinator runs `solana/tools/devnet-r3.sh upgrade`.
+- **G-1: the Gate's clock ceiling is now anchored at creation.**
+  - `create_currency` stores `earliest_start = max(the profile's, its own clock)`, in both
+    the Mine and the Gate.
+  - Before this, every profile set 0, which left the Gate's independent ceiling at the whole
+    mined lifetime from the first second.
+  - **Fixed in v1.1.0-devnet** for currencies created after the upgrade. The r2 currency
+    keeps the value it was created with.
+  - Workers pin the created currency through `createdCurrencyAdmissionV1`, which accepts a
+    later anchored start and nothing else.
 - **Token metadata.** The mint authority is a Gate PDA, so only the Gate can attach Metaplex
   metadata, and wallets show the coin as unknown. **Next:** add an additive, founder-gated,
   one-shot `create_metadata` instruction to the Gate before finalizing it.
@@ -97,5 +98,35 @@ the coordinator holds them for the next devnet upgrade or the mainnet build:
   `measure_modexp`) ship in the production program. **Next:** put them behind a cargo
   feature in the mainnet build.
 
-The worker pins for the current devnet programs (release `solana-devnet-r2`) are in
-`solana/deployments/devnet-manifest.json`. Publish a new manifest with every upgrade.
+## 10. The team allocation (r3 and later)
+
+From r3 on, half of a currency's total supply is a **team allocation**. The supply works
+like this:
+- **Total:** `mined_lifetime + airdrop_ceiling`, with `airdrop_ceiling == mined_lifetime`.
+- **Team half:** the ceiling is one Merkle leaf that pays everything to the team wallet,
+  claimed once, right after creation.
+- **Public half:** the mining schedule is unchanged.
+- **No expiry:** claims no longer close after the first era (the Mine's
+  `claim_native_airdrop` and its staged form). This differs from the EVM `CoreToken`, which
+  still closes its airdrop once the mine leaves the first era.
+
+**Trust implication.** The team controls half of all coins that can ever exist. For years it
+also controls most of the coins in circulation: after the first era, mining has issued at
+most `3,500 × 1,000 = 3,500,000` CMR3 against a 6,999,999.9545 CMR3 allocation. Holders and
+players must trust the team's use of it. This is the opposite of the "no premine" property
+of pure proof-of-work coins, and it must be stated wherever the coin is offered.
+
+**Before mainnet:**
+- Make the team wallet a multisig (for example Squads), with named signers, a threshold
+  that no single person meets, and keys on separate hardware.
+- Publish an allocation policy: vesting or lock-ups, what the team may use coins for, and
+  how spending is disclosed.
+- Consider claiming into a vesting or escrow program, which the Gate's leaf can pay to (its
+  ATA), instead of a hot wallet.
+
+On devnet the team wallet is `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, whose key is
+held by the coordinating machine.
+
+The worker pins for the current devnet programs are in
+`solana/deployments/devnet-manifest.json`, written by `devnet-r3.sh manifest`. The r2 pins are
+kept in `devnet-r2-manifest.json`. Publish a new manifest with every upgrade.

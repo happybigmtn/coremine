@@ -28,6 +28,7 @@ import {
   getTransferCheckedInstruction,
 } from "@solana-program/token";
 import devnet from "../deployments/devnet.json" with { type: "json" };
+import devnetR2 from "../deployments/devnet-r2.json" with { type: "json" };
 import { runNativeWorkerCommandV1, type NativeWorkerCommandResultV1 } from "./worker.js";
 import { PROGRAM, TOKEN_GATE } from "./admitted-deployment.js";
 
@@ -46,17 +47,29 @@ export interface CoremineCoin {
   symbol: string;
 }
 
-/** The coin live on Solana devnet (release `solana-devnet-r2`), from deployments/devnet.json. */
-export const COREMINE_DEVNET: CoremineCoin = Object.freeze({
-  cluster: devnet.cluster,
-  miningProgram: address(devnet.miningProgram),
-  gate: address(devnet.gate),
-  currency: address(devnet.currency),
-  mint: address(devnet.mint),
-  tokenProgram: address(devnet.tokenProgram),
-  decimals: devnet.decimals,
-  symbol: devnet.symbol,
+const coin = (deployment: typeof devnetR2): CoremineCoin => Object.freeze({
+  cluster: deployment.cluster,
+  miningProgram: address(deployment.miningProgram),
+  gate: address(deployment.gate),
+  currency: address(deployment.currency),
+  mint: address(deployment.mint),
+  tokenProgram: address(deployment.tokenProgram),
+  decimals: deployment.decimals,
+  symbol: deployment.symbol,
 });
+
+/** The games' coin on Solana devnet, r3 (release `v1.1.0-devnet`), from deployments/devnet.json:
+ * half its total supply is the team allocation, half is mined. */
+export const COREMINE_DEVNET: CoremineCoin = coin(devnet);
+/** The r3 team allocation: one claim of the whole airdrop ceiling to the team wallet. */
+export const COREMINE_DEVNET_TEAM_ALLOCATION = Object.freeze({
+  recipient: address(devnet.teamAllocation.recipient),
+  amount: BigInt(devnet.teamAllocation.amount),
+  minedLifetime: BigInt(devnet.minedLifetime),
+  totalSupplyCeiling: BigInt(devnet.totalSupplyCeiling),
+});
+/** The first devnet coin (release `solana-devnet-r2`), kept as history; games use COREMINE_DEVNET. */
+export const COREMINE_DEVNET_R2: CoremineCoin = coin(devnetR2);
 
 /** An account as the chain holds it, or null when there is none. */
 export type AccountReader = (key: Address) => Promise<{ owner: Address; data: Uint8Array } | null>;
@@ -222,7 +235,7 @@ export interface WorkerConfigOptions {
 }
 
 /** The worker builds every instruction for the program IDs of this source tree (its IDLs).
- * `main` carries placeholder IDs; a release tag such as `v1.0.0-devnet` carries the devnet ones. */
+ * `main` carries placeholder IDs; a release tag such as `v1.1.0-devnet` carries the devnet ones. */
 export function workerSupports(coin: CoremineCoin): boolean {
   return coin.miningProgram === PROGRAM && coin.gate === TOKEN_GATE;
 }
@@ -232,7 +245,7 @@ export function workerSupports(coin: CoremineCoin): boolean {
 export async function writeWorkerConfig(path: string, options: WorkerConfigOptions): Promise<void> {
   if (!workerSupports(options.coin))
     throw new RangeError(`this source tree's worker is built for mining program ${PROGRAM}, not ${options.coin.miningProgram}; `
-      + "mine from the coin's release tag (v1.0.0-devnet for devnet)");
+      + "mine from the coin's release tag (v1.1.0-devnet for devnet)");
   const [first, second] = options.rpcUrls;
   if (first === second) throw new RangeError("rpcUrls must be two distinct endpoints");
   const budget = options.budget ?? { maximumFeeLamports: 10_000n, maximumRentLamports: 30_000_000n,
