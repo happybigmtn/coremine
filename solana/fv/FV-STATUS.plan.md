@@ -1,83 +1,132 @@
 
-## Plan: where vest-with-mining lands in the mainnet program (G, 2026-10-27 11:44 ET)
+## Plan: vesting for team and investors on mainnet (final rule, G 2026-10-27 12:42 ET)
 
-G's decision: on **mainnet** the 50% team allocation vests gradually as public mining happens and is
-**not minted at token creation**. Devnet CMR3 is unchanged (in-place upgrade keeps the pre-minted team
-half). Final percentages, recipient list and the on/off decision for mainnet stay G's; every such value
-below is a **placeholder**.
+G's final allocation rule: **15% team / 35% investors / 50% public**. When X% of the public share has
+been mined, X% of the team share and X% of the investor share are vested. Neither team nor investor
+coins are minted at creation on mainnet; there is no separate cliff or linear schedule for investors.
+Devnet CMR3 is unchanged (the in-place upgrade keeps its pre-minted team half), and nothing here touches
+the devnet deploy branch or any mainnet state. Earlier 11:44 ET version was 50/50 team/public; it is the
+special case `investor_alloc = 0`, `team_alloc = public_alloc`, which is what Bend's receipt 35d6a5c models.
 
-### What r3 does today (read from `fc02629`)
+In base units, with `P = mined_lifetime` (public, 50% of max supply), `T = 0.3 * P` (team, 15% of max
+supply), `I = 0.7 * P` (investors, 35%), `T + I = P`, max supply `M = P + T + I = 2P`, and
+`mined = supply.mined_total`:
 
-* `create_currency_v3` CPIs the Gate's `initialize_airdrop_v3(genesis, root)`; the root is a single
-  Merkle leaf paying the team wallet `airdrop_ceiling` (r3 sets it equal to `mined_lifetime`).
-* `claim_native_airdrop` -> Gate `claim_airdrop_v3` / `issue_claim_v3` mints the **whole** ceiling to the
-  team wallet at once (`tests/team_allocation.rs`: "the team claims exactly the ceiling once right after
-  creation"). That is the pre-mint Bend's receipt flags (6 expected mismatches).
-* `mint_mined` mints public rewards bounded by the clock ceiling and `mined_lifetime`; the mint authority
-  is the supply PDA `["native-supply", currency]`.
+* `team_vested(mined) = floor(T * mined / P)`, `investor_vested(mined) = floor(I * mined / P)` (u128 math).
 
-### Design: pull-based vesting in the Gate, no per-claim cost
+### What r3 does today (read from the deployed tree, `1248a9e`; logic identical to `fc02629`)
 
-1. **Feature flag.** Cargo feature `mainnet-vesting` on `coremine-token-gate` and `solana`, off by
-   default. The devnet deploy branch never enables it; mainnet builds a fresh program id with it on.
-   The prototype of the rule is `solana/fv/src/vesting.rs` (`Rule::VestWithMining`, `ACTIVE_RULE`).
-2. **Remove from the genesis / init path (under the flag):**
-   * `create_currency_v3`: drop the `airdrop_root` argument, the `InitializeAirdropV3` CPI and the
-     `airdrop` account; add an `initialize_team_vest` CPI instead. Creation must leave
-     `mint.supply() == 0`.
-   * `claim_native_airdrop`, `claim_airdrop_v3` and the staged-proof instructions
-     (`begin_airdrop_proof_v3`, `append_airdrop_proof_v3`, `claim_staged_airdrop_v3`,
-     `close_airdrop_proof_v3`): compile out, or return a new `AirdropDisabled` error, so no instruction can
-     mint team coins at creation. `NativeAirdropV3` / `NativeAirdropClaimV3` become unused.
-   * Replace the team test "claims the whole ceiling at creation" with "creation mints 0; claim of 1 at
-     mined 0 is refused".
-3. **Accounts / PDAs.**
-   * New account `NativeTeamVest`, PDA seeds `["native-team-vest", supply]` (a separate account type, as
-     r3 did for the airdrop, so every `NativeSupply` byte and discriminator is unchanged). Fields:
-     `currency, supply, mint, team_alloc` (= `airdrop_ceiling`; creation requires it to equal
-     `mined_lifetime`, Bend's `TeamNotPublic` refusal), `team_vested_total: u64` (the `claimed` of Bend's
-     model, starts 0), `recipients_commitment: [u8;32]` (PLACEHOLDER: hash of the team recipients and
-     their basis-point shares, provisional kept share 20-40% per Bend, G decides), `bump`.
-   * No new mint authority: the supply PDA still signs every mint.
-4. **Where the team share accrues: nowhere, it is derived.** `mint_mined` already increments
-   `supply.mined_total` on every reward, so the vested cap
-   `floor(mined_total * team_alloc / mined_lifetime)` (= `mined_total` when team == public) is a pure
-   function of an existing counter. A miner's claim gains **no** extra account, CPI or compute, which
-   matters for the 68-tx claim-gas budget. Rejected alternative: minting the team delta alongside each
-   reward (an extra `mint_to` CPI and a hot writable account on every claim, plus per-claim rounding).
-5. **New Gate instruction `claim_team_vest(amount)`** (pull; anyone may pay, coins go only to the ATA of
-   the committed recipient). It requires `team_vested_total + amount <= cap` (else `OverClaim`), checks
-   `mint.supply() == mined_total + team_vested_total` before and the exact `+amount` on mint and
-   destination after (the same conservation pattern as `issue_claim_v3`), then
-   `team_vested_total += amount`. Per-supporter splits use Bend's rule (floor per supporter, remainder to
-   the kept share): prototype `vesting::split`.
-6. **How `team minted <= 50% of total minted` is enforced at all times.** Only two instructions can
-   mint. `mint_mined` raises `mined_total` (the cap only grows). `claim_team_vest` can raise
-   `team_vested_total` only up to the cap, i.e. up to `mined_total`. So `team_vested_total <= mined_total`
-   is inductive, hence `2 * team <= team + mined = total minted`, and `mined + team <= P + T`. Defence in
-   depth on chain: the explicit `require!(2 * team_after <= mined_total + team_after)` and the
-   mint-supply equality. Proved on the prototype state machine by Kani
-   (`team_never_exceeds_half_of_total_minted_inductive`, `claim_beyond_vested_is_refused`,
-   `full_vesting_equals_team_allocation`) and replayed on Bend's stages by
-   `state_machine_replays_bend_stages_with_the_invariant_at_every_step`. If G ever picks team != public
-   the invariant generalises to `team * P <= mined * T` (the formula is already general).
-7. **Rounding.** Floor everywhere; at `mined_total == mined_lifetime` the cap is exactly `team_alloc`, so
-   nothing is lost.
-8. **Not decided here (G / Security):** the recipient list and shares, the kept-share range, who may call
-   `claim_team_vest`, upgrade-authority revocation, mainnet deploy, whether EDGE and the pool need the
-   team's circulating share to start at zero (on devnet the team wallet holds ~95% of circulating Core).
+* `create_currency_v3` CPIs the Gate's `initialize_airdrop_v3(genesis, root)`; the root is one Merkle leaf
+  paying the team wallet `airdrop_ceiling` (r3 sets it equal to `mined_lifetime`).
+* `claim_native_airdrop` -> Gate `claim_airdrop_v3` / `issue_claim_v3` mints the **whole** ceiling at once
+  (`solana/programs/solana/tests/team_allocation.rs`). `airdrop_ceiling` is therefore a pre-mint allowance. This is the pre-mint
+  behind Bend's 6 expected mismatches.
+* `mint_mined` mints public rewards bounded by the clock ceiling and `mined_lifetime`; the Mine's create path
+  (`instructions/native.rs`, `lifetime` check) requires `mined_lifetime + airdrop_ceiling <= u64::MAX`.
 
-**Status: prototype only.** The rule, the invariant proofs and the Bend differential exist in the FV
-crate. Nothing is wired into `token-gate` or `solana` yet, and nothing here touches the devnet deploy
-branch. Wiring is a separate mainnet-only change after G confirms the placeholders.
+### (a) Mint authority
 
-## Bend differential (receipt 35d6a5c)
+Stays the **supply PDA** `["native-supply", currency]` owned by the Gate, exactly as in r3. Vested shares
+are minted only by Gate instructions that sign with that PDA (`mint_mined` for the public, the new
+`claim_vested` for team and investors). No external minter, no freeze authority, no authority-transfer
+instruction; the mainnet test suite must assert `mint.mint_authority == supply PDA` after creation and
+that `mint.supply() == 0`.
+
+### (b) Where vesting is computed and enforced
+
+In the Gate, in one new **permissionless** instruction `claim_vested(amount)` (pull model). Not per
+claim or per collect: `mint_mined` already increments `supply.mined_total` on every reward, so the vested
+cap is a pure function of an existing counter and a miner's claim gains **no** extra account, CPI or
+compute (important for the claim-gas change, `docs/native-claim-gas.md`). `claim_vested` computes
+`cap = floor(alloc_cap * supply.mined_total / supply.mined_lifetime)` in u128, requires
+`minted + amount <= cap` (else `OverClaim`; checked in the division-free form
+`(minted + amount) * mined_lifetime <= mined_total * alloc_cap`), checks `mint.supply() == mined_total +
+team_minted + investor_minted` before, mints with the supply PDA signing, and re-checks the exact
+`+amount` on the mint and destination after (the conservation pattern of `issue_claim_v3`). The
+rejected alternative is minting the team/investor delta alongside every reward: an extra `mint_to` CPI and
+two hot writable accounts on every claim, plus per-claim rounding.
+
+### (c) Accounts and PDAs
+
+* `NativeVestAllocation`, PDA seeds `["native-vest", supply, class]` with `class = 0` team, `1` investor
+  (a separate account type so every `NativeSupply` byte and discriminator is unchanged, as r3 did for the
+  airdrop). Fields: `currency, supply, mint`, `class: u8`, `alloc_cap: u64` (`T` or `I`),
+  `minted: u64` (class total minted, starts 0), `beneficiary: Address` (team: the treasury owner; investors:
+  zero when a root is used) and `root: [u8;32]` (investors: Merkle root of recipients; team: zero), `bump`.
+  Created in `create_currency` under the flag with `minted = 0`; creation requires `T + I == P`
+  (refusal `AllocationNotPublic`) and `P > 0`.
+* Investors with many recipients: a per-recipient permanent receipt PDA
+  `["native-vest-claim", allocation, recipient]` with `leaf_cap: u64` and `minted: u64`. The leaf is
+  `hash(genesis, currency, mint, recipient, leaf_cap, decimals)` (same domain binding as `leaf_v3`). Each
+  recipient vests pro rata, `floor(leaf_cap * mined_total / mined_lifetime) - receipt.minted`, with the
+  class cap enforced as well. The sum of leaf caps must equal `I`; that cannot be checked on chain from a
+  root, so the profile tool verifies and publishes it, and a root that over-commits can only starve the last
+  claimers: the class cap still bounds total minted.
+* Who can claim: **anyone may pay and submit**; the coins can only go to the beneficiary's (or leaf
+  recipient's) token account, so there is no theft vector and no signer requirement on the recipient.
+* All counters u64 on chain, all products u128.
+
+### (d) Rounding and invariants
+
+Rounding is always **down** (floor). Dust is not lost: at `mined_total == mined_lifetime` the cap is
+exactly `alloc_cap`. At all times, enforced by the only two mint sites:
+
+* `team_minted <= floor(0.15 * M * mined / P)` i.e. `team_minted * P <= T * mined`,
+* `investor_minted <= floor(0.35 * M * mined / P)` i.e. `investor_minted * P <= I * mined`,
+* `team_minted + investor_minted <= mined_total` (so non-public <= 50% of everything minted),
+* `mined_total + team_minted + investor_minted <= P + T + I = M`.
+
+Inductive: `mint_mined` only raises `mined_total` (caps only grow); `claim_vested` can raise a class only to
+its cap. On-chain defence in depth: the division-free product check and the mint-supply equality.
+**Proved** (Kani, `src/proofs_vesting.rs`, u8 amounts from the same macro body as the u64 code):
+`vesting_invariants_are_inductive`, `vested_cap_rounds_down_pro_rata`, `vested_cap_is_monotone_in_mining`,
+`claim_beyond_vested_is_refused`, `full_vesting_equals_each_allocation`,
+`classes_vest_in_proportion_within_rounding`, `creation_mints_no_team_or_investor_coins`. At u64 width:
+`profile_15_35_50_random_sequences_keep_the_invariants_at_u64` and boundary tests.
+
+### (e) What to remove from the genesis / airdrop path (under feature `mainnet-vesting`)
+
+* `create_currency_v3`: drop the `airdrop_root` argument, the `InitializeAirdropV3` CPI and the `airdrop`
+  account; add `initialize_vest` for the two allocation accounts. Creation must leave `mint.supply() == 0`.
+* `SupplySchedule.airdrop_ceiling` and `NativeSupply.airdrop_ceiling` (a pre-mint allowance today): replace
+  by `team_alloc` and `investor_alloc` with `team_alloc + investor_alloc == mined_lifetime`. The Mine's
+  `native.rs` lifetime check becomes `mined_lifetime + team_alloc + investor_alloc <= u64::MAX` (max supply).
+* Compile out, or return `AirdropDisabled` from, `initialize_airdrop_v3`, `claim_airdrop_v3`,
+  `begin_airdrop_proof_v3`, `append_airdrop_proof_v3`, `claim_staged_airdrop_v3`, `close_airdrop_proof_v3`
+  and the Mine's `claim_native_airdrop`; `NativeAirdropV3` / `NativeAirdropClaimV3` become unused.
+  Nothing may be able to mint a non-public coin except `claim_vested`.
+* Replace the team test "claims the whole ceiling at creation" with: creation mints 0; `claim_vested(1)`
+  at `mined_total == 0` is refused; after one epoch the vested amounts equal the formula.
+
+### (f) Replacing `solana/tools/team-allocation.ts` (described only, not built)
+
+Today it writes a 50/50 profile whose single Merkle leaf pays `minedLifetime` to one `--team` address and
+sets `airdropCeiling = minedLifetime`. The replacement (`vesting-profile.ts`, v2) would: take `--profile`,
+`--team <address>` and either `--investor <address>` or `--investors <recipients file>`; **set
+`airdropCeiling = 0` and `airdropRoot = 0x00..00`** (no creation-time allowance); compute `teamAlloc =
+0.3 * minedLifetime` and `investorAlloc = minedLifetime - teamAlloc` and refuse unless they are exact
+(minedLifetime divisible by 10); for an investor list compute each `leaf_cap` from basis points, refuse
+unless the caps sum to `investorAlloc`, and output the Merkle root and each recipient's leaf, position and
+path; derive and print the two `["native-vest", supply, class]` PDAs and the receipt PDAs; write the
+profile and a separate allocation manifest; sign and send nothing. All percentages, the recipient list and
+the kept share stay G's (placeholders: 30/70 within the non-public half, list file path, kept range).
+
+### Status
+
+**Prototype only.** The rule, invariant proofs and Bend differential live in the FV crate
+(`vesting.rs`, feature `mainnet-vesting`). Nothing is wired into `token-gate` or `solana`, nothing is
+deployed, and the devnet deploy branch is untouched. Wiring is a separate mainnet-only change after G
+confirms the placeholders.
+
+## Bend differential
 
 Reference: `happybigmtn/bendgames`, branch `coremine-economy`, commit `35d6a5c` ("Add the vesting and
-emission differential receipt"), receipt `economy/receipts/receipt-vesting-2026-10-27.json`
-(schema `vestdiff-receipt/1`; model spec at `68a9c3c`). Found and read; vectors copied verbatim into
-`vectors/bend-35d6a5c/` (pinned by `SHA256SUMS`). The `coremine-rewards` branch (`b18e8ae`, the reward
-split) is a different model and is not used here.
+emission differential receipt"), `economy/receipts/receipt-vesting-2026-10-27.json` (schema
+`vestdiff-receipt/1`; model spec at `68a9c3c`). Found and read; vectors copied verbatim into
+`vectors/bend-35d6a5c/` (pinned by `SHA256SUMS`). `coremine-rewards` (`b18e8ae`, reward split) is a
+different model and not used. **This receipt is the 50/50 model.** Bend is moving it to 15/35/50 by 2 PM
+(order g-7ae77b9b819b); when that receipt lands, replace `vectors/bend-35d6a5c/` with it and re-run (the
+harness currently asserts 68 + 9 cases).
 
 77 cases = 68 emission + 9 team allocation (3 specs x zero / mid / end stage). A case matches when this
 crate's output equals Bend's.
@@ -85,11 +134,143 @@ crate's output equals Bend's.
 | Rule | match | mismatch |
 |---|---|---|
 | **Before**: r3, team half minted at creation (`Rule::MintAtCreation`, default build) | **71 / 77** | **6**: `small-5-2-zero`, `small-5-2-mid`, `small-3-3-zero`, `small-3-3-mid`, `small-1-4-zero`, `small-1-4-mid` (team balance 16/12/4 vs Bend's 0/10, 0/6, 0/2) |
-| **After**: vest with mining (`Rule::VestWithMining`, `--features mainnet-vesting`) | **77 / 77** | **0** |
+| **After**: vest with mining, 50/50 (`Rule::VestWithMining`, `--features mainnet-vesting`) | **77 / 77** | **0** |
 
-The 71 are the same under both rules (68 emission + the three `end` stages, where both rules reach the
-full team total). Under the vesting rule the whole Bend line is compared, not only the balance:
-`claimable`, per-supporter `vested_shares` and `kept_vested`. The "before" column also reproduces the
-r3 binary's recorded `r3_team` for every case. Tests: `tests/vesting_differential.rs` (7 tests).
-Caveat: the emission side compares this crate's port of `emission.rs` (hash-pinned by the drift check)
-with Bend's output; Bend vs the executed r3 binary is the receipt's own result (68 / 68).
+The 71 are identical under both rules (68 emission + the three `end` stages). Under the vesting rule the
+whole Bend line is compared: `claimable`, `vested_shares`, `kept_vested`. The "before" column reproduces the
+r3 binary's recorded `r3_team` for every case.
+
+**15/35/50 against the current receipt.** Bend's stage sizes (public 16, 12, 4) do not divide into 3/10, so
+the 9 stages are scaled by 10 and run through the three-class state machine with team = 0.3 P and
+investors = 0.7 P: at every stage `team_vested + investor_vested` equals Bend's `vested_team x 10`
+**exactly**, in exact 3:7 proportion (test `profile_15_35_50_matches_bend_aggregate_and_splits_3_to_7`,
+9 / 9, so 77 / 77 with the 68 emission cases). Unscaled, floors lose at most one unit per class and nothing
+at the zero and end stages (`profile_15_35_50_rounding_is_down_within_one_unit_per_class`). This is a
+consistency check on the aggregate, not Bend's own 15/35/50 reference, which does not exist yet.
+
+## Answers to the 12:57 ET plan questions (code refs are to this worktree = deployed tip `1248a9e` logic)
+
+Paths: Mine = `solana/programs/solana/src/`, Gate = `solana/programs/token-gate/src/`.
+
+### (2) "Public mined": admitted supply or claimed supply? **Claimed (= minted) supply.**
+
+* **The only supply counter on chain is the minted one.** `NativeSupply.mined_total` (Gate `state.rs:23`) is
+  written at exactly one place, `mint_mined` (Gate `instructions.rs:117-133`): `after = mined_total + amount`,
+  required `<= mined_ceiling(now)` and `<= mined_lifetime` (`:128`), stored (`:133`), then `mint_to_checked`
+  (`:140`). The Mine mirrors it in `NativeCurrency.mined_total` (`state/native.rs:39`), written at
+  `settlement.rs:154-162` and cross-checked equal to the Gate's after the mint (`settlement.rs:181`). Both
+  use `checked_add` only, so the counter is **monotone non-decreasing**, bounded by the clock ceiling
+  (`emission.rs:82`) and by `mined_lifetime` (`emission.rs:68`).
+* **"Admitted" is not a supply.** `NativeClaim.admitted` (`state/native.rs:116`, set at `native.rs:704`) is a
+  per-claim kind flag (1 whole, 2 tipped), not an amount. The only admitted aggregate is
+  `epoch.count` (`native.rs:695`), a number of claims. Its reward is `epoch.budget / epoch.count`
+  (`settlement.rs:117-118`), so what an admission is worth is not known until the epoch is final
+  (`settlement.rs:109`), and admitted-but-never-collected claims mint nothing.
+* **Manipulation.** Counting admissions would let sybil admissions (cost: one proof each) advance vesting
+  against coins that are never minted (the claim is not collected, or the epoch seeds nothing), so team and
+  investors could end above X% of what the public really got. Counting minted supply cannot be pushed up:
+  an attacker's collections only mint what the schedule already allowed (`settlement.rs:159`), so vesting
+  can run no faster than emission. What an actor can do is **delay** collecting (or collect for someone
+  else, `native.rs:852` lets the payer differ from the recipient), which only delays or advances the same
+  already-allowed mint; delay is conservative for the lab. Recommendation: **`supply.mined_total` (Gate)**,
+  read by `claim_vested` in the same program that holds the counter; require it equals the Mine's counter.
+
+### (3) How the vest mint works and where each share is held
+
+* `create_currency` (mainnet profile) mints **nothing**: `mint.supply() == 0` after the transaction (add as a
+  hard `require!` and as a test). The mint authority stays the supply PDA `["native-supply", currency]`
+  (`mint::authority=supply`, Gate `instructions.rs:201`); the only mint calls are `mint_mined` and the new
+  `claim_vested`, both Gate instructions that the supply PDA signs.
+* `claim_vested` is permissionless (anyone pays). Coins do **not** sit in a vesting account first: unvested
+  coins do not exist (an unminted share is a counter, `alloc_cap - minted`, not a balance), and a vested coin
+  is minted straight into the beneficiary's token account, bound by its canonical associated token
+  address, the pattern already used at `native.rs:874` and Gate `airdrop.rs:148`. A PDA-owned vault in
+  between adds a second transfer and a custody point and no extra safety, because the cap is enforced at mint.
+* **Team (15%)**: one `NativeVestAllocation` PDA `["native-vest", supply, 0]`, `beneficiary` fixed at creation
+  (the lab treasury, ideally a multisig); mints go to its ATA.
+* **Investors (35%), terms undecided; options (all use the same class cap, so none can exceed 35%):**
+
+| Option | Held as | Pros | Cons |
+|---|---|---|---|
+| **A. Pooled** | one class PDA `["native-vest", supply, 1]`, `beneficiary` = an investor pool wallet (multisig); lab distributes | smallest change, no per-investor data on chain, terms can stay off chain until decided | custody by the pool wallet; the program enforces only the class total |
+| **B. Merkle root** | class PDA with `root` plus per-recipient receipt PDA `["native-vest-claim", class_pda, recipient]` (`leaf_cap`, `minted`); leaf hash binds genesis, currency, mint, recipient, cap | investors self-claim pro rata, no custody, verifiable | the root is immutable once created, so the list and caps must be final before the mainnet currency exists; proofs cost compute (`airdrop.rs` pattern) |
+| **C. Per-investor PDAs** | N class PDAs `["native-vest", supply, 1, investor]`, each with its own cap | simplest on chain, no Merkle code, individually auditable | N accounts created at setup (rent), the list is fixed at creation, and `sum(caps) == I` must be checked at creation |
+
+  Recommendation: **A at creation if terms are still open** (lets the list change without a program change),
+  **B** if the final list is known before mainnet creation and investors must self-claim. Either way
+  `sum(leaf caps) == I` is checked by the profile tool, and the on-chain class cap bounds the total.
+
+### (4) Rounding, sums, and whether everything releases
+
+* **Cumulative, not incremental.** `claim_vested` never accumulates deltas: it computes
+  `cap_class(m) = floor(alloc_class * m / P)` from the current counter `m` (u128) and allows
+  `minted_class + amount <= cap_class`. A skipped, repeated or reordered claim cannot change the cap, so
+  floors never drift (**proved**: `vested_cap_is_monotone_in_mining`, `claim_beyond_vested_is_refused`).
+* **Sum.** `cap_T(m) + cap_I(m) <= floor((T+I) * m / P) = m` (floors of parts never exceed the floor of the
+  whole), and it falls short of `m` by **at most 1 base unit per class** (`classes_vest_in_proportion_within_rounding`,
+  test `profile_15_35_50_rounding_is_down_within_one_unit_per_class`). Hence
+  `total_minted(m) = m + cap_T + cap_I <= 2m`, and at `m == P` the three shares are exactly `P`, `T`, `I`:
+  total `2P` = max supply (**proved**: `full_vesting_equals_each_allocation`).
+* **Does `m` ever reach `P`? Not in general.** Public minting is `epoch.budget / epoch.count` per claim
+  (`settlement.rs:117-118`), floored, so each epoch mints `count * floor(budget / count) <= budget`; an
+  epoch with `count == 0` mints nothing (`checked_div` by zero is an error, nothing settles); epochs that are
+  never seeded or never collected mint nothing. Meanwhile `mined_lifetime = sum(era budgets) * era_length`
+  (`emission.rs:68`, 76 eras). So `mined_total < mined_lifetime` for any real run, by at least the sum of
+  `budget mod count` plus all uncollected rewards. **Under the strict rule neither share fully releases.**
+  At the end the deficit per class is `alloc * (P - m) / P`, i.e. exactly the same percentage as the public
+  shortfall.
+* **Final-epoch true-up, options for G:**
+  1. **Strict (recommended, literal "X% mined => X% vests")**: no true-up. Total supply ends below `2P` by the
+     same factor for all three shares, nobody is over-issued, and no one can claim the team was paid for
+     coins that were never mined.
+  2. **Schedule-end release**: once `now >= earliest_start + work_window * era_length * 76 + proof_window`
+     plus a grace period (no epoch can seed after that, and every earlier one is final), `claim_vested`
+     uses `m_eff = mined_lifetime` so each class can claim its whole `alloc`. Monotone and still bounded by
+     `alloc` and by max supply `2P`, but team and investors then receive their full 15% and 35% of a supply
+     where the public got slightly less than 50%, which breaks the proportional promise by the dust. If G
+     wants "both shares fully release", this is the rule; it needs a `mined_ceiling`-style time check (the
+     schedule math exists in `emission.rs`) and one more Kani harness (monotone step, cap `<= alloc`, total
+     `<= 2P`).
+  Both options keep `team_minted + investor_minted + mined_total <= 2P`.
+
+### (5) Does "the CM-102 lock" cover the investor share?
+
+**I could not find a lock called CM-102 in code or docs; I will not guess.** The only CM-102 I found is
+`edge-worktrees/cm-102/.scratch/coremine/issues/102-reconcile-cr-02-and-cr-18-records.md`
+("Reconcile CR-02's and CR-18's CM-91 records so the global change-request check reports 0"; "changes no
+product code"). It is a records ticket, not a lock on team or investor coins. Nothing named CM-102 appears
+in this repo, in `coremine-alloc` (`78785e2`), in `edge-alloc` (`78164da`) or in Bend `coremine-economy`.
+So no existing lock covers the investor share, and under this plan **the vesting cap is the lock** for both
+classes: nothing exists to move before it vests, and what has vested is an ordinary coin. Recommendation:
+if CM-102 means a post-vest transfer lock or lockup, key it on the class (team and investor) so one switch
+covers both; do not write it into the Gate (any lock beyond the vest curve needs a token-extension or a
+program the coins pass through, which is a different design). Send the CM-102 definition and I will map it
+to code.
+
+### CR-21 addition: house escrow funding on mainnet
+
+The repo's `CR-21.md` (edge-worktrees `.scratch/coremine/change-requests/CR-21.md`, "part A / D147") is the
+holder split of the close, not house funding, so the new rule below is an addition to it. The house is an
+edge-core account (`onchain/programs/edge-core/src/epoch_close/accounts.rs:5`, `House`); I did not read its
+funding path in this task. Rule: **the house escrow may be funded only from already-vested team Core, or
+from the lab's own funds until then; nothing is pre-funded at creation.**
+
+What can and cannot be enforced on chain: Core is fungible, so no program can tell team-vested coins from
+lab-wallet coins once they sit in a wallet. What is enforceable and checkable:
+
+1. **Nothing at creation.** `mint.supply() == 0` and the house escrow token balance `== 0` in the creation
+   transaction (hard `require!`), plus a test that a mainnet currency's house funding before the first
+   `claim_vested` is refused or zero.
+2. **Provenance by path, not by tracing.** Funding from the team class goes through one instruction that
+   reads the team `NativeVestAllocation`: either `claim_vested_to_house`, which mints the vested amount
+   directly into the house escrow token account (so the cap `team_minted <= floor(0.15 * M * m / P)`
+   applies to it), or an edge-core funding instruction that takes the team allocation as a read-only
+   account and keeps `house.team_funded` with `house.team_funded + amount <= team.minted`.
+3. **Lab funds** are by definition a signed transfer from the lab wallet: unrestricted, and not counted in
+   `team_funded`.
+4. **Invariant to monitor** (and a Kani/LiteSVM check once edge-core is wired): `house.team_funded <=
+   team.minted <= floor(0.15 * M * m / P)` at every step, and `house escrow balance == 0` until the later of
+   the first team vest and the first lab transfer. The check is accounting, not coin tracing, and it is
+   stated as such.
+
+Not built, not verified against edge-core's funding code; this is a plan.

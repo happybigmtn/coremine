@@ -169,48 +169,85 @@ fn active_rule_follows_the_feature_flag() {
     }
 }
 
-/// End-to-end through the prototype state machine: replay the same stages, mint
-/// public rewards, claim the vested team share, and check the Bend numbers and the
-/// invariant at every step (team minted <= mined, so team <= 50% of all minted).
+/// End-to-end through the prototype state machine, 50/50 profile (investor 0):
+/// replay Bend's stages, mint public rewards, claim the vested team share, and check
+/// the invariant at every step (team minted <= mined, so team <= 50% of all minted).
 #[test]
 fn state_machine_replays_bend_stages_with_the_invariant_at_every_step() {
     for case in lines("team_cases.jsonl") {
         let (mined, public, t) = (u(&case, "mined_public"), u(&case, "public_alloc"), u(&case, "team_alloc"));
-        let mut s = Supply::create(public, t).unwrap();
-        assert_eq!(s.claimable(), 0); // nothing minted for the team at creation
-        // Mine in 1-coin steps with a claim after each, to the stage's mined total.
+        let mut s = Supply::create(public, t, 0).unwrap();
+        assert_eq!(s.claimable(Class::Team), 0); // nothing minted for the team at creation
         for _ in 0..mined {
             s.mine(1).unwrap();
-            assert!(u128::from(s.team_minted) * 2 <= s.total_minted());
-            let c = s.claimable();
-            s.claim_team_vest(c).unwrap();
-            assert!(s.team_minted <= s.mined_total);
-            assert!(u128::from(s.team_minted) * 2 <= s.total_minted());
+            assert!(s.invariant());
+            let c = s.claimable(Class::Team);
+            s.claim_vested(Class::Team, c).unwrap();
+            assert!(s.invariant() && s.team_minted <= s.mined_total);
+            assert!(s.team_minted as u128 * 2 <= s.total_minted());
         }
         assert_eq!(s.team_minted, vested_cap(mined, public, t).unwrap());
-        assert_eq!(s.claim_team_vest(1), Err(Refusal::OverClaim));
+        assert_eq!(s.claim_vested(Class::Team, 1), Err(Refusal::OverClaim));
     }
 }
 
-/// 64-bit boundary values for the cap formula (the Kani harness proves the
-/// identity at 16 bits; u64 x u64 always fits u128): `vested_cap(m, P, P) == m`.
+/// FINAL profile (G 12:42 ET): 15% team / 35% investors / 50% public, i.e. team =
+/// 3/10 and investors = 7/10 of the public allocation. Each Bend stage is scaled by
+/// 10 so the shares are whole numbers (Bend's own cases have public allocations 16, 12
+/// and 4, which do not divide into 3/10). Result: team vested == 3 x Bend's vested
+/// amount x ... i.e. the aggregate team + investors equals Bend's vested_team x 10
+/// EXACTLY at every stage, in the exact 3:7 proportion. Run through the state machine
+/// with the invariants checked at every step.
 #[test]
-fn cap_equals_formula_at_u64_boundaries() {
-    let ps = [1u64, 2, 3, 15, 16, 12, 1 << 32, (1 << 63) - 1, 1 << 63, u64::MAX - 1, u64::MAX];
-    for &p in &ps {
-        for m in [0, 1, 2, p / 3, p / 2, p.saturating_sub(1), p] {
-            if m <= p {
-                assert_eq!(vested_cap(m, p, p), Ok(m));
-                let mut s = Supply { public_alloc: p, team_alloc: p, mined_total: m, team_minted: 0 };
-                assert_eq!(s.claimable(), m);
-                assert!(s.claim_team_vest(m).is_ok());
-                assert_eq!(s.claim_team_vest(1), Err(Refusal::OverClaim));
+fn profile_15_35_50_matches_bend_aggregate_and_splits_3_to_7() {
+    let mut matched = 0;
+    let cases = lines("team_cases.jsonl");
+    let bend: HashMap<String, Value> = lines("bend-team.jsonl")
+        .into_iter().filter(|v| v.get("id").is_some()).map(|v| (v["id"].as_str().unwrap().to_string(), v)).collect();
+    for case in &cases {
+        let id = case["id"].as_str().unwrap();
+        let (mined, public) = (u(case, "mined_public") * 10, u(case, "public_alloc") * 10);
+        let (team_alloc, investor_alloc) = (public * 3 / 10, public * 7 / 10);
+        let mut s = Supply::create(public, team_alloc, investor_alloc).unwrap();
+        assert_eq!((s.team_minted, s.investor_minted), (0, 0));
+        // mine in steps of 7 (and a remainder) with both classes claiming each time
+        let mut left = mined;
+        while left > 0 {
+            let step = left.min(7);
+            s.mine(step).unwrap();
+            left -= step;
+            for class in [Class::Team, Class::Investor] {
+                let c = s.claimable(class);
+                s.claim_vested(class, c).unwrap();
             }
+            assert!(s.invariant());
+            assert!(s.team_minted + s.investor_minted <= s.mined_total);
+        }
+        let vested_bend = u(&bend[id], "vested_team") * 10;
+        assert_eq!(s.team_minted + s.investor_minted, vested_bend, "{id}: aggregate vs Bend x10");
+        assert_eq!((s.team_minted * 10, s.investor_minted * 10), (mined * 3, mined * 7), "{id}: 3:7");
+        matched += 1;
+    }
+    assert_eq!(matched, 9);
+}
+
+/// Unscaled Bend stages under 15/35 (public 16, 12, 4: shares are fractions): floors,
+/// so team + investors <= Bend's aggregate, short by at most one unit per class, and
+/// exactly equal at the `zero` and `end` stages. This is the rounding the plan states.
+#[test]
+fn profile_15_35_50_rounding_is_down_within_one_unit_per_class() {
+    for case in lines("team_cases.jsonl") {
+        let (mined, public) = (u(&case, "mined_public"), u(&case, "public_alloc"));
+        let t = public * 3 / 10;
+        let i = public - t; // integer split of the public allocation, remainder to investors
+        let mut s = Supply::create(public, t, i).unwrap();
+        s.mine(mined).unwrap();
+        let (ct, ci) = (s.vested_cap(Class::Team), s.vested_cap(Class::Investor));
+        assert!(ct + ci <= mined && mined - (ct + ci) <= 2);
+        if mined == 0 || mined == public {
+            assert_eq!(ct + ci, mined);
         }
     }
-    assert_eq!(vested_cap(1, 0, 0), Err(Refusal::ZeroAlloc));
-    assert_eq!(vested_cap(5, 4, 4), Err(Refusal::MinedAboveAlloc));
-    assert_eq!(vested_cap(1, 4, 5), Err(Refusal::TeamNotPublic));
 }
 
 /// `split` at u64 width: parts + kept == vested for boundary amounts, and the
@@ -230,4 +267,61 @@ fn split_conserves_and_small_matches_wide() {
         assert_eq!(a.iter().map(|&x| x as u8).collect::<Vec<_>>(), b);
         assert_eq!(ak as u8, bk);
     }
+}
+
+/// 15/35/50 at production width and boundary values: max supply = 2 x public. The
+/// invariants hold for random operation sequences (deterministic xorshift), and at the
+/// end team = 30% and investors = 70% of the public allocation exactly.
+#[test]
+fn profile_15_35_50_random_sequences_keep_the_invariants_at_u64() {
+    let mut x = 0x9E3779B97F4A7C15u64;
+    let mut next = move || { x ^= x << 13; x ^= x >> 7; x ^= x << 17; x };
+    for &public in &[10u64, 1_000_000, 1u64 << 40, (u64::MAX / 10) * 10 - 10] {
+        let team = public / 10 * 3;
+        let mut s = Supply::create(public, team, public - team).unwrap();
+        for _ in 0..2000 {
+            match next() % 3 {
+                0 => { let r = next() % (public / 50 + 1); let _ = s.mine(r); }
+                1 => { let c = s.claimable(Class::Team); let a = if next() % 2 == 0 { c } else { next() % (c + 1) }; s.claim_vested(Class::Team, a).unwrap(); }
+                _ => { let c = s.claimable(Class::Investor); let a = next() % (c + 1); s.claim_vested(Class::Investor, a).unwrap(); }
+            }
+            assert!(s.invariant());
+            // one over the cap is always refused
+            let mut probe = s;
+            let c = probe.claimable(Class::Team);
+            assert_eq!(probe.claim_vested(Class::Team, c + 1), Err(Refusal::OverClaim));
+            assert!(s.team_minted as u128 + s.investor_minted as u128 <= s.mined_total as u128);
+            assert!(s.total_minted() <= 2 * public as u128);
+        }
+        let rest = public - s.mined_total;
+        s.mine(rest).unwrap();
+        for class in [Class::Team, Class::Investor] {
+            let c = s.claimable(class);
+            s.claim_vested(class, c).unwrap();
+        }
+        assert_eq!((s.team_minted, s.investor_minted), (team, public - team));
+        assert_eq!(s.total_minted(), 2 * public as u128);
+    }
+}
+
+/// 64-bit boundary values for the 50/50 cap formula (the Kani harness proves the
+/// identity at 8 bits; u64 x u64 always fits u128): `vested_cap(m, P, P) == m`.
+#[test]
+fn cap_equals_formula_at_u64_boundaries() {
+    let ps = [1u64, 2, 3, 15, 16, 12, 1 << 32, (1 << 63) - 1, 1 << 63, u64::MAX - 1, u64::MAX];
+    for &p in &ps {
+        for m in [0, 1, 2, p / 3, p / 2, p.saturating_sub(1), p] {
+            if m <= p {
+                assert_eq!(vested_cap(m, p, p), Ok(m));
+                let mut s = Supply { public_alloc: p, team_alloc: p, investor_alloc: 0, mined_total: m, team_minted: 0, investor_minted: 0 };
+                assert_eq!(s.claimable(Class::Team), m);
+                assert!(s.claim_vested(Class::Team, m).is_ok());
+                assert_eq!(s.claim_vested(Class::Team, 1), Err(Refusal::OverClaim));
+                assert_eq!(s.claimable(Class::Investor), 0);
+            }
+        }
+    }
+    assert_eq!(vested_cap(1, 0, 0), Err(Refusal::ZeroAlloc));
+    assert_eq!(vested_cap(5, 4, 4), Err(Refusal::MinedAboveAlloc));
+    assert_eq!(vested_cap(1, 4, 5), Err(Refusal::TeamNotPublic));
 }

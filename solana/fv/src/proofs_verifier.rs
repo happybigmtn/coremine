@@ -164,6 +164,7 @@ macro_rules! universal_harness {
     };
 }
 universal_harness!(straus_chain_computes_pi_l_times_g_r_universal_eb8, 8, 12);
+universal_harness!(straus_chain_computes_pi_l_times_g_r_universal_eb16, 16, 20);
 universal_harness!(straus_chain_computes_pi_l_times_g_r_universal_eb32, 32, 36);
 universal_harness!(straus_chain_computes_pi_l_times_g_r_universal_eb64, 64, 68);
 
