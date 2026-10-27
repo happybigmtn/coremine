@@ -4,6 +4,7 @@ import { deriveNativeRootV1, deriveNativeRootPathV1, nativeRootPathBindingV1, bu
 import { buildNativeTipConsentV1 } from "./tip-v1.js";
 import { createHash } from "node:crypto";
 import { epochRaceWonByAnotherV1 } from "./refusals.js";
+import { advanceModeFromEnv, nextAdvanceStep } from "./advance-planner.js";
 import { NATIVE_PROOF_BYTES, NATIVE_PROOF_STEP_COMPUTE_UNITS, NATIVE_PROOF_UPLOAD_BYTES } from "./native-constants.js";
 import { CLEANUP_ACCOUNT_TYPES, CLOSE_ACTIONS, cleanupAccountsV1, journeyKindV1, nextCloseV1,
   type NativeCleanupAccountV1, type NativeJourneyKindV1 } from "./cleanup.js";
@@ -1751,18 +1752,20 @@ export class NativeMiningClient {
         ),
       );
     }
-    if (current.data.core.verified === 0n)
+    if (current.data.core.verified === 0n) {
+      // CLAIM_ADVANCE_MODE=batched (default) packs each verifier transaction up to the
+      // per-step envelope by the measured cost model (advance-planner.ts); `legacy` sends the
+      // default 3-round / 8-bit steps. Both run the same proven phase machine.
+      const accounts = { instructions: INSTRUCTIONS, currency: this.options.currency,
+        epoch: this.options.epoch, verification };
+      const step = nextAdvanceStep(current.data.core, advanceModeFromEnv());
       return this.submit(
         `advance:${current.data.sequence}`,
-        this.program.instruction.advanceNativeProof(current.data.sequence, {
-          accounts: {
-            instructions: INSTRUCTIONS,
-            currency: this.options.currency,
-            epoch: this.options.epoch,
-            verification,
-          },
-        }),
+        step.work === undefined
+          ? this.program.instruction.advanceNativeProof(current.data.sequence, { accounts })
+          : this.program.instruction.advanceNativeProofBatch(current.data.sequence, BigInt(step.work), { accounts }),
       );
+    }
     if(this.#aggregatePlan) {
       const path=await this.aggregatePath(config,epoch,verification);
       const membership=await this.program.account.nativeRootPath.fetchNullable(path.membership,this.readOptions());
