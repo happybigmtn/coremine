@@ -8,7 +8,7 @@ hard-blocked until MT-114.** Nits N-a..N-g folded in (§11.1). The
 cadence-v1 signed template (§3) is **frozen**: no rewording, the `Network:` line included.
 Owner: rsociety Crypto (assigned by the CEO, 2026-10-27 15:44 ET). Written 2026-10-27.
 Base: coremine `1248a9e8`. Companion to `docs/claim-cadence-design.md`
-(`crypto/claim-cadence-design-20261027` @ `f51485bc`; this file does not edit it).
+(`crypto/claim-cadence-design-20261027` @ `590bbb1f`; this file does not edit it).
 Fills the `{{API: claim-schedule endpoint and auth (Terra/Crypto)}}` placeholder of
 `mining-tab-spec.md` MT-160 / §7f (edge `design/browser-miner-amendments-20261027` @ `9af4787d`).
 
