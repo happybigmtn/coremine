@@ -344,6 +344,12 @@ cannot invent a setting. The setting comes from the signed text, never from the 
 | 3 | Server says none (404), or the record is voided (revoked helper) | `none` | Browser: F0, Start stays disabled until Confirm (MT-160). Native: applies the §1.1 default `every_epoch` and reports `none` |
 | 4 | Local files | `local` | **Only** when `cadenceApi` is absent (fleet/headless miners, today's behavior): `cadence-v1.json` > `worker.json` |
 
+`local` means the worker's **own file only, never browser storage** (C7): the browser miner has no
+`local` source and holds the schedule in memory only. The same label set
+(`server | server-cached | none | local`) is used in `claim-cadence-design.md` §1.1 and in
+`claim-cost.ts` (`CadenceSource`); a voided record (revoked helper, F5) is always `none`, never
+`server-cached`.
+
 When `cadenceApi` is set, `worker.json.cadence` and `cadence-v1.json` are ignored and logged once as
 `{"cadence_local_ignored": ...}`. Browser with no record and no last good (P1): no new round starts;
 an in-flight claim finishes. A verification failure logs `{"cadence_refused": {"revision", "reason"}}`
