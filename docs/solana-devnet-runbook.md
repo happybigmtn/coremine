@@ -223,6 +223,10 @@ but its epoch earns nothing.
 
 ## 7. Record of the 2026-10-20 devnet deployment
 
+This is the record of r2 (CMDEV, the retired mint). The same two programs, `268W6Tk…` and
+`B1kRq3cp…`, now serve the current CMR3 mint `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes`;
+see [networks](networks.md).
+
 Deployed from branch `deploy/solana-devnet-20261020`: the rehearsal branch plus one commit
 that sets the program IDs. The builds are the ones rehearsed on localnet (same SHA-256). The
 evidence is in `evidence/solana/devnet-20261020/`: every signature, the manifest, the hosts,
