@@ -24,6 +24,7 @@ user sees the gas cost of each choice.
 | Design C8: `shareForfeited = 1 − n_d / epochsPerDay` (measured), so `every_epoch` gives 0. | §2.2, §4.6 |
 | Design C2, C6: UI only; the quote still returns `UNPRICED` and `PRIORITY_CAPPED`. | §2.6 |
 | **Security review of the API sketch (2026-10-27, CHANGES-REQUIRED on `889901dc`), mirrored here:** F1 mainnet-beta writes and applies hard-blocked in code (C1 ships to devnet-configured workers only); F2 derived, never-resetting `revision`; F5 revoked helper voids its write (`none`), expired keeps it; F6 one strict verifier; F7 `signCadence` only; N5 operator CLI is the native write source. Full rulings S1–S8 and F3/F4: API sketch §11–§13. | §1.1, §3.10–11, §4, §5 |
+| **Security sign-off (2026-10-27): SIGN-OFF-WITH-NITS, devnet only**, against sketch `e64a46e5` and this design `a020a22d`; `mainnet-beta` hard-blocked until MT-114. The cadence-v1 signed template is **frozen** (no rewording, the `Network:` line included). Nits folded in: per-cluster constant table and mixed-message `wrong_cluster` test; N-a mainnet-beta runs `every_epoch` read-only; N-b helper-check limits; N-c checked u64 revision; N-d `96` refused in signed text; N-e in-page key still needs the PDA, RPC failure keeps last good; N-f noble pin and shared test vectors; N-g pointers. | §1.1, §4.1, §4.10, §6 |
 
 The Design spec this answers is `edge` @ `2464dc24` (`.scratch/coremine/spec.md:510`,
 `.scratch/coremine/adr/0009-server-held-wallets.md:43`), whose open points were "cadence
@@ -67,15 +68,25 @@ message format, nonce/TTL rules and the signer → recipient binding check are i
 worker signs with its payer key under the same rules; its only write source is the operator CLI on
 that miner (e.g. `coremine cadence set <value>`), run by the operator, never the worker loop (N5).
 No generic `sign()` is exposed: only `signCadence({...})`, which builds the template itself (F7).
-Every verifier (server, browser, native worker) uses pinned `@noble/ed25519` with `zip215: false`
-plus explicit small-order `A`/`R` and `S ≥ L` rejects; WebCrypto signs only (F6).
+`signCadence` takes **no network argument**: `Network`, `Genesis`, `Mine program` and `Currency`
+all come from **one per-cluster constant table** (API sketch §3.1), one row per cluster, the row
+selected by the genesis hash the miner reads from its RPC, never by a config label (N-a). A
+message that mixes rows (the devnet genesis with the mainnet `Network:` label, or the reverse) is
+rejected by the server **and** by every worker, failing closed with `wrong_cluster`. The signed
+cadence-v1 template itself is frozen (Security sign-off); this design does not restate or reword it.
+Every verifier (server, browser, native worker) uses `@noble/ed25519` pinned to an **exact
+version** (proposed `3.2.0`, no range) with its lockfile integrity hash checked (API sketch §13),
+`zip215: false`, plus explicit small-order `A`/`R` and `S ≥ L` rejects; WebCrypto signs only (F6,
+S8). All three verifiers run one **shared edge-case test-vector file** (N-f).
 
-**Mainnet-beta hard block (Security F1, enforced in code).** A worker configured for `mainnet-beta`
-refuses to apply any schedule record (logs `cadence_refused` with reason `cluster_blocked`) and runs
-`every_epoch`, today's behavior; the server refuses every `mainnet-beta` write (403
-`cluster_blocked`). This covers the self path and the helper path, and holds even after mainnet-beta
-program and currency ids exist, until Security clears MT-114. The quote may still show the
-claims-per-day options for `mainnet-beta`.
+**Mainnet-beta hard block (Security F1, N-a, enforced in code).** The cluster is decided from the
+**genesis hash**, not from a config label. On `mainnet-beta` the browser miner **and** the native
+worker both run `every_epoch` with writes blocked: neither applies any schedule record (logs
+`cadence_refused` with reason `cluster_blocked`), and the browser shows `every_epoch` **read-only**
+instead of sitting at F0. The server refuses every `mainnet-beta` write (403 `cluster_blocked`) and
+**refuses to start** with a `mainnet-beta` configuration. This covers the self path and the helper
+path, and holds even after mainnet-beta program and currency ids exist, until Security clears
+MT-114. The quote may still show the claims-per-day options for `mainnet-beta`.
 
 Record fields the worker consumes:
 
@@ -83,9 +94,9 @@ Record fields the worker consumes:
 |---|---|---|---|
 | `cluster` | `"devnet" \| "mainnet-beta"` | — | must equal the deployment's cluster (genesis pinned) |
 | `recipient` | base58 address | — | must equal the worker's `recipient` |
-| `claimsPerDay` | `"every_epoch" \| "paused" \| "1".."96"` | `"every_epoch"` | canonical decimal 1..96; `"96"` → `every_epoch`; `"0"`, `"97"`, `"01"`, floats → refused. A valid value on every network; **applied only on devnet** while F1 holds. |
+| `claimsPerDay` | `"every_epoch" \| "paused" \| "1".."95"` (signed text) | `"every_epoch"` | one spelling per meaning (N-d): the signed text says `every_epoch`, never `96`; every signed-message verifier (server, browser, native) **refuses `"96"`** (`parseSignedClaimsPerDay`). `96` exists only in the UI and local files, where `normalizeClaimsPerDay` maps it to `every_epoch` before signing. `"0"`, `"97"`, `"01"`, floats → refused. A valid value on every network; **applied only on devnet** while F1 holds. |
 | `phaseSeconds` | `"auto" \| "0".."86399"` | `"auto"` | chain-day offset; `auto` = §1.2 hash |
-| `revision` | u64 decimal string | — | **not signed** (F2): the reader derives `revision := signed Previous revision + 1`, rejects a record whose JSON `revision` differs, and persists the derived value. Never apply a lower revision, or an equal one with different bytes. The persisted revision never resets, including after a restore from backup |
+| `revision` | u64 decimal string | — | **not signed** (F2): the reader derives `revision := signed Previous revision + 1`, rejects a record whose JSON `revision` differs, and persists the derived value. Never apply a lower revision, or an equal one with different bytes. The persisted revision never resets, including after a restore from backup. `Previous revision + 1` is **checked u64** arithmetic (overflow → refuse, never wrap); TS readers hold it as `BigInt` (`parseRevision`, `nextRevision`) or reject values ≥ 2^53 (N-c) |
 | `signed` | `{ message, signature, signer }` | — | the exact signed bytes; the setting is read from `message`, re-verified offline before use (API sketch §7.2) |
 
 Source order, reported in status as `cadenceSource` (Design ruling 16:04: the API sketch's label
@@ -103,6 +114,10 @@ set, `server | server-cached | none | local`, used everywhere; sketch §7.3 has 
 `cadenceApi` is set, `worker.json`'s `cadence` block and `cadence-v1.json` are ignored and logged
 once as `{"cadence_local_ignored": ...}`.
 
+**On `mainnet-beta` (F1, N-a) no row applies:** browser and native both run `every_epoch` with
+writes blocked; `cadenceSource` is `none` with reason `cluster_blocked`, and the UI shows
+`every_epoch` read-only, not F0.
+
 Mapping from rev 2's names: old `local-fallback` → `server-cached` (the last verified server
 record); old `default` → `none` (F0, must confirm). A voided record always reads as `none`, never as
 `server-cached` (F5).
@@ -112,13 +127,19 @@ record signed by a helper whose PDA has been **closed** (`revoke_helper`) is **v
 applied and never used as the last saved setting; the source becomes `none`. A record signed by an
 **expired** helper (PDA still present) stays in force until overwritten. Accepted residual:
 re-registering a revoked helper restores its old write. On `mainnet-beta` nothing is applied (F1).
+N-e: a record signed by the reader's **own in-page key** still needs that key's live `NativeHelper`
+PDA unless the key **is** the recipient; there is no "my own key" shortcut. A record is voided only
+when the PDA is read as absent; if the PDA-check RPC fails (or the two providers disagree), the
+reader **keeps the last good record** (`server-cached`) and does not void it. "Keeps the previous
+setting" on a verification failure never applies to a voided record: voided is always `none`.
 
 `worker.json` gains an optional `cadenceApi` URL; without it the worker uses `local`. `cadence` is not part of the state-root binding (`worker.ts:324-338`), so a change
 never invalidates journals.
 
 UI-facing setting type (exported from `claim-cost.ts`):
 `type ClaimsPerDay = "every_epoch" | "paused" | number /* 1..95 */` and
-`normalizeClaimsPerDay(value)`.
+`normalizeClaimsPerDay(value)` (UI and local files; accepts `96`), `parseSignedClaimsPerDay(value)`
+(signed text; refuses `96`), and checked u64 revisions `parseRevision` / `nextRevision` (bigint, N-c).
 
 ### 1.2 Schedule (chain day authoritative)
 
@@ -156,7 +177,8 @@ Properties (tested, §4): at most one claim per round; at most N per chain day; 
 a change and the next round; after a change, claims in the spanning chain day ≤ max(0, N' − used);
 a phase change also starts at the next round of the new grid and the new chain day's count
 includes claims made before the change; deterministic and restart-safe; no random jitter (the
-per-recipient φ spreads miners). `96` is normalized to `every_epoch`.
+per-recipient φ spreads miners). `96` (UI and local files only) is normalized to `every_epoch`;
+signed text never carries `96` (N-d).
 
 ### 1.3 How the worker skips (lane work)
 
@@ -314,7 +336,7 @@ price: the source's `asOfMs`, stale after 15 min → null; schedule record: each
 ## 4. Acceptance tests
 
 Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + tsx:
-`claim-cost` + `advance-planner` + `docs-sync` 29/29 pass, `tsc --noEmit` clean on the full tree) are marked ✅; the rest are lane work.
+`claim-cost` + `advance-planner` + `docs-sync` 30/30 pass, `tsc --noEmit` clean on the full tree) are marked ✅; the rest are lane work.
 
 1. ✅ Setting values: `every_epoch`, `paused`, 1..95 are valid values on every network; `96` →
    `every_epoch`; `"0"`, `"97"`, `"01"`, floats, empty refused. (Lane, F1: a devnet worker with a
@@ -336,13 +358,23 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
 7. ✅ Planner: legacy advance = IDL 56; batched DP mean within 0.3 of a 400-sample `planAdvance`
    Monte Carlo, DP max ≥ every sample and ≤ the all-ones plan.
 8. ✅ Pause stops new work immediately; record `revision`s apply monotonically (equal or lower ignored).
+   ✅ Signed text: `parseSignedClaimsPerDay` refuses `"96"`, `"0"`, `"01"`, `"97"` (N-d); revisions
+   are checked u64 bigints: `2^64−1` parses, `2^64` and non-canonical forms are refused, values above
+   2^53 stay exact, `nextRevision(2^64−1)` throws (N-c).
 9. Lane: skipping does nothing (no miner spawn, no send, no journey dir); `cadence-wait` race.
 10. Lane: server record verification, rollback refusal, `server-cached` on outage, `none` without a
     record, `local` only without `cadenceApi` (and never from browser storage), `cadenceSource` in status. Security cases: derived revision ≠ JSON revision →
     refused (F2); persisted revision survives a state restore (F2); helper PDA closed → voided →
     `none`, not `server-cached` (F5); expired helper's record still applied (F5); small-order
     `A`/`R`, `S ≥ L` and non-ASCII messages refused by the noble `zip215: false` verifier (F6, N2);
-    no code path signs anything but `signCadence` output (F7).
+    no code path signs anything but `signCadence` output (F7). Sign-off nits (required): a
+    **mixed message** (devnet genesis with the mainnet `Network:` label, or the reverse) is
+    rejected by the server **and** the worker, failing closed with `wrong_cluster`; `signCadence`
+    has no network parameter and reads one per-cluster constant row; a record signed by the
+    reader's own non-recipient in-page key with no live PDA is refused (N-e); a PDA-check RPC
+    failure keeps the last good record, unvoided (N-e); the server refuses to start with a
+    `mainnet-beta` config, and a `mainnet-beta` browser runs `every_epoch` read-only, not F0 (N-a);
+    the three verifiers pass one shared edge-case test-vector file (N-f).
 11. Lane: devnet read-only integration of `loadClaimCostInputs` (λ 5,000, p 0, rent 15,036,800,
     B 1e9) with an RPC spy proving no send; never miner-09; not miner-01 during the canary.
 12. Lane: after the miner-01 batched canary, planner mean within ±2 of the measured count.
@@ -416,6 +448,8 @@ The only change splits the old `require_helper(.., count)` into `check_helper` (
 quota) and `require_helper` (check, then `used += 1`), and moves the admission-time check into
 `admit` itself (`Authority::Gift { helper }`, `admission.rs`); the quota is still taken only at `begin`
 (`native.rs:550`). Revoke closes the PDA in both. No semantic difference for register or revoke.
+The other changes in `03bfe178..1248a9e8`, the `verifier.rs` phase renumbering and the program-id
+change, are out of scope here and **not reviewed by Security**.
 
 ## 7. Reconciling 66 transactions with the older 97
 

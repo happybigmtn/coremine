@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { leBigInt, planAdvance } from "../client/advance-planner.js";
 import { NATIVE_PROOF_STEPS } from "../client/native-constants.js";
 import {
-  CADENCE_SOURCES, CHAIN_DAY_SECONDS, applySettingChange, cadencePhase, chainDayStart, claimsUsedInChainDay, estimateTxsPerClaim,
+  CADENCE_SOURCES, CHAIN_DAY_SECONDS, U64_MAX, applySettingChange, nextRevision, parseRevision, parseSignedClaimsPerDay, cadencePhase, chainDayStart, claimsUsedInChainDay, estimateTxsPerClaim,
   initialCadenceState, nextChainDayBoundary, normalizeClaimsPerDay, quoteCadence, quoteCadenceOptions, recordWorked,
   shouldWork, type CadenceState, type ClaimCostInputsV1, type ClaimsPerDay,
 } from "../client/claim-cost.js";
@@ -160,4 +160,19 @@ test("pause stops new work at once; record revisions apply monotonically", () =>
   const next = applySettingChange(s, 24, 0n, 300n, 4n);
   assert.equal(next.revision, 4n);
   assert.equal(next.setting, 24);
+});
+
+test("signed text refuses 96; revisions are checked u64 bigints (N-c, N-d)", () => {
+  assert.equal(normalizeClaimsPerDay("96"), "every_epoch"); // UI / local only
+  assert.equal(parseSignedClaimsPerDay("every_epoch"), "every_epoch");
+  assert.equal(parseSignedClaimsPerDay("paused"), "paused");
+  assert.equal(parseSignedClaimsPerDay("95"), 95);
+  for (const bad of ["96", "0", "01", "97", "1.5", " 24", "EVERY_EPOCH"]) assert.throws(() => parseSignedClaimsPerDay(bad), bad);
+  assert.equal(parseRevision("0"), 0n);
+  assert.equal(parseRevision("18446744073709551615"), U64_MAX);
+  assert.equal(parseRevision("9007199254740993"), 9007199254740993n); // > 2^53, exact as bigint
+  for (const bad of ["18446744073709551616", "01", "-1", "1e3", ""]) assert.throws(() => parseRevision(bad), bad);
+  assert.equal(nextRevision(9007199254740992n), 9007199254740993n);
+  assert.throws(() => nextRevision(U64_MAX));
+  assert.throws(() => applySettingChange(initialCadenceState("every_epoch", 0n), 24, 0n, 0n, U64_MAX + 1n));
 });

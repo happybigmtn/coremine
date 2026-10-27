@@ -29,8 +29,9 @@ export const CHAIN_DAY_SECONDS = 86_400n;
 export const EVERY_EPOCH_GRID = 96;
 export type ClaimsPerDay = "every_epoch" | "paused" | number; // number: integer 1..95
 
-/** Accepts "every_epoch", "paused", an integer 1..96 or its canonical decimal string; 96 is
- * every_epoch. Anything else throws. Valid on every network. */
+/** UI and local-file input only (N-d): accepts "every_epoch", "paused", an integer 1..96 or its
+ * canonical decimal string; 96 is every_epoch. Anything else throws. Valid on every network.
+ * Never use this on signed cadence-v1 text; use `parseSignedClaimsPerDay`, which refuses "96". */
 export function normalizeClaimsPerDay(value: unknown): ClaimsPerDay {
   if (value === "every_epoch" || value === "paused") return value;
   let n: number | undefined;
@@ -38,6 +39,29 @@ export function normalizeClaimsPerDay(value: unknown): ClaimsPerDay {
   else if (typeof value === "string" && /^[1-9][0-9]?$/.test(value)) n = Number(value);
   if (n === undefined || n < 1 || n > 96) throw new Error(`claimsPerDay must be "every_epoch", "paused" or 1..96, not ${JSON.stringify(value)}`);
   return n === 96 ? "every_epoch" : n;
+}
+
+/** The `Claims per day:` value of a signed cadence-v1 message (N-d): exactly "every_epoch",
+ * "paused" or canonical 1..95. "96" is refused, so one meaning has one signed spelling. */
+export function parseSignedClaimsPerDay(value: string): ClaimsPerDay {
+  if (value === "every_epoch" || value === "paused") return value;
+  if (/^[1-9][0-9]?$/.test(value) && Number(value) <= 95) return Number(value);
+  throw new Error(`signed claimsPerDay must be "every_epoch", "paused" or 1..95, not ${JSON.stringify(value)}`);
+}
+
+/** Revisions are u64 (N-c). Kept as bigint; a JS number is never used for a revision. */
+export const U64_MAX = (1n << 64n) - 1n;
+/** Canonical u64 decimal ("0" or no leading zero, ≤ 2^64−1) → bigint; anything else throws. */
+export function parseRevision(value: string): bigint {
+  if (!/^(0|[1-9][0-9]{0,19})$/.test(value)) throw new Error(`revision must be a canonical u64 decimal, not ${JSON.stringify(value)}`);
+  const r = BigInt(value);
+  if (r > U64_MAX) throw new Error(`revision exceeds u64: ${value}`);
+  return r;
+}
+/** Checked `Previous revision + 1` (F2, N-c): throws instead of wrapping at 2^64. */
+export function nextRevision(previous: bigint): bigint {
+  if (previous < 0n || previous >= U64_MAX) throw new Error(`revision overflow: Previous revision ${previous}`);
+  return previous + 1n;
 }
 
 const floorDiv = (a: bigint, b: bigint) => (a >= 0n ? a / b : -((-a + b - 1n) / b));
@@ -88,6 +112,7 @@ export function initialCadenceState(setting: ClaimsPerDay, phase: bigint): Caden
  * record's `revision`, a revision not above the applied one is ignored (monotonic revision). */
 export function applySettingChange(state: CadenceState, setting: ClaimsPerDay, phase: bigint, now: bigint,
   revision?: bigint): CadenceState {
+  if (revision !== undefined && (revision < 0n || revision > U64_MAX)) throw new Error(`revision outside u64: ${revision}`);
   if (revision !== undefined && state.revision !== null && revision <= state.revision) return state;
   const applied = revision ?? state.revision;
   if (setting === state.setting && phase === state.phase) return { ...state, revision: applied };
