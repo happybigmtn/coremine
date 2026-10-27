@@ -61,12 +61,18 @@ export const nextSlotBoundary = (t: bigint, n: number, phase: bigint) => slotSta
 export const chainDayStart = (t: bigint, phase: bigint) => phase + floorDiv(t - phase, CHAIN_DAY_SECONDS) * CHAIN_DAY_SECONDS;
 export const nextChainDayBoundary = (t: bigint, phase: bigint) => chainDayStart(t, phase) + CHAIN_DAY_SECONDS;
 
+/** Where the applied setting came from (Design ruling 16:04; API sketch §7.3). `local` is the
+ * worker's own file only (no `cadenceApi`), never browser storage (C7). A voided record (signed by a
+ * revoked helper, F5) reads as `none`, never `server-cached`. */
+export type CadenceSource = "server" | "server-cached" | "none" | "local";
+export const CADENCE_SOURCES: readonly CadenceSource[] = ["server", "server-cached", "none", "local"];
+
 /** Persisted per state root (worker state `cadence`). Times are chain unix seconds (epoch
  * `start_time`), never the miner's wall clock. */
 export interface CadenceState {
   setting: ClaimsPerDay;
   phase: bigint;
-  /** `revision` of the applied server schedule record (null: none applied, e.g. default/local). */
+  /** `revision` of the applied server schedule record (null: none applied, e.g. source `none` or `local`). */
   revision: bigint | null;
   /** The first epoch start at which `setting` may work (the round after the last change). */
   effectiveFrom: bigint;

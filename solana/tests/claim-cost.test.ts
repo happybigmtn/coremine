@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { leBigInt, planAdvance } from "../client/advance-planner.js";
 import { NATIVE_PROOF_STEPS } from "../client/native-constants.js";
 import {
-  CHAIN_DAY_SECONDS, applySettingChange, cadencePhase, chainDayStart, claimsUsedInChainDay, estimateTxsPerClaim,
+  CADENCE_SOURCES, CHAIN_DAY_SECONDS, applySettingChange, cadencePhase, chainDayStart, claimsUsedInChainDay, estimateTxsPerClaim,
   initialCadenceState, nextChainDayBoundary, normalizeClaimsPerDay, quoteCadence, quoteCadenceOptions, recordWorked,
   shouldWork, type CadenceState, type ClaimCostInputsV1, type ClaimsPerDay,
 } from "../client/claim-cost.js";
@@ -24,6 +24,7 @@ test("setting accepts every network's values and normalizes 96", () => {
   assert.equal(normalizeClaimsPerDay("96"), "every_epoch");
   assert.equal(normalizeClaimsPerDay("paused"), "paused");
   assert.equal(normalizeClaimsPerDay("24"), 24);
+  assert.deepEqual(CADENCE_SOURCES, ["server", "server-cached", "none", "local"]);
   for (const bad of ["0", "97", "01", "1.5", 0, 97, 1.5, "", null]) assert.throws(() => normalizeClaimsPerDay(bad));
 });
 

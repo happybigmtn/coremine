@@ -20,7 +20,7 @@ user sees the gas cost of each choice.
 | CEO 5: `claim-cost.ts` is a working reference implementation; tests run on miner-06 (29/29 with advance-planner and docs-sync; tsc clean). | §2, §4 |
 | CEO 6: helper `max_claims` mapping. | §6 |
 | CEO 7: 66 vs 97 reconciliation. | §7 |
-| Design C7: the worker reads the server-side schedule record (by recipient pubkey; writes signed by the in-page mining key, the recipient or a live helper, per the CEO 15:44 ruling and A.5; public reads) instead of `worker.json` / `cadence-v1.json`, reports `server | local-fallback | default`, falls back to the last verified record. | §1.1, §1.4 |
+| Design C7: the worker reads the server-side schedule record (by recipient pubkey; writes signed by the in-page mining key, the recipient or a live helper, per the CEO 15:44 ruling and A.5; public reads) instead of `worker.json` / `cadence-v1.json`, reports `cadenceSource` as `server | server-cached | none | local` (Design ruling 16:04, the API sketch's set), falls back to the last verified server record. | §1.1, §1.4 |
 | Design C8: `shareForfeited = 1 − n_d / epochsPerDay` (measured), so `every_epoch` gives 0. | §2.2, §4.6 |
 | Design C2, C6: UI only; the quote still returns `UNPRICED` and `PRIORITY_CAPPED`. | §2.6 |
 | **Security review of the API sketch (2026-10-27, CHANGES-REQUIRED on `889901dc`), mirrored here:** F1 mainnet-beta writes and applies hard-blocked in code (C1 ships to devnet-configured workers only); F2 derived, never-resetting `revision`; F5 revoked helper voids its write (`none`), expired keeps it; F6 one strict verifier; F7 `signCadence` only; N5 operator CLI is the native write source. Full rulings S1–S8 and F3/F4: API sketch §11–§13. | §1.1, §3.10–11, §4, §5 |
@@ -88,27 +88,32 @@ Record fields the worker consumes:
 | `revision` | u64 decimal string | — | **not signed** (F2): the reader derives `revision := signed Previous revision + 1`, rejects a record whose JSON `revision` differs, and persists the derived value. Never apply a lower revision, or an equal one with different bytes. The persisted revision never resets, including after a restore from backup |
 | `signed` | `{ message, signature, signer }` | — | the exact signed bytes; the setting is read from `message`, re-verified offline before use (API sketch §7.2) |
 
-Source order, reported in status as `cadenceSource`:
-1. `server`: a fresh record that verifies (strict Ed25519 signature by `signer`, `signer` =
-   recipient or a helper whose `NativeHelper` PDA still exists, matching cluster, genesis, program,
-   currency and domain, derived `revision` ≥ last applied).
-2. `local-fallback`: the server is unreachable or returns an unverifiable record → the **last
-   verified record**, cached atomically at `<stateRoot>/cadence-record-v1.json` (raw signed bytes,
-   re-verified on load, including the PDA-exists check). The worker logs
-   `{"cadence_fallback": {reason}}` once per outage and keeps polling the server each round (with
-   back-off, at most once per 60 s).
-3. `default`: no verified record ever seen, the server says none, **or the record is voided** →
-   `every_epoch` (today's worker behavior). The browser miner treats this as unconfirmed (F0) and
-   does not start (Design's rule).
+Source order, reported in status as `cadenceSource` (Design ruling 16:04: the API sketch's label
+set, `server | server-cached | none | local`, used everywhere; sketch §7.3 has the same table):
+
+| Order | `cadenceSource` | Used when | Worker behavior | UI (Design) |
+|---|---|---|---|---|
+| 1 | `server` | a fresh record that verifies: strict Ed25519 signature by `signer`, `signer` = recipient or a helper whose `NativeHelper` PDA still exists, matching cluster, genesis, program, currency and domain, derived `revision` ≥ last applied; GET 200/304 within the last 5 min | applies it | no notice |
+| 2 | `server-cached` | the server is unreachable, 5xx, or returns a record that fails verification → the **last verified server record** (browser: memory only; native: the signed blob at `<stateRoot>/cadence-server-v1.json`, re-verified on load including the PDA-exists check). The worker logs `{"cadence_fallback": {reason}}` once per outage and keeps polling (at most once per 60 s). **Never** used when the record was voided | applies it | quiet notice: "Showing your last saved setting. We couldn't refresh it." |
+| 3 | `none` | the server says no schedule (404), **or the record is voided** (signed by a revoked helper, F5), or no verified record was ever seen while `cadenceApi` is set | browser: nothing runs until Confirm; native worker with `cadenceApi`: runs `every_epoch` and reports `none` (Security F5 ruling for native) | F0: not yet confirmed; nothing runs until Confirm |
+| 4 | `local` | **only** when `cadenceApi` is absent (fleet and headless miners, today's behavior): the worker's own files, `<stateRoot>/cadence-v1.json` over the `cadence` block of `worker.json`; neither present → `every_epoch` | applies it | quiet notice that the miner is running a local setting that may differ from the saved one |
+
+`local` means the worker's **own file only, never browser storage** (C7): the browser miner has no
+`local` source; it holds the schedule in memory and reads it only through the API. When
+`cadenceApi` is set, `worker.json`'s `cadence` block and `cadence-v1.json` are ignored and logged
+once as `{"cadence_local_ignored": ...}`.
+
+Mapping from rev 2's names: old `local-fallback` → `server-cached` (the last verified server
+record); old `default` → `none` (F0, must confirm). A voided record always reads as `none`, never as
+`server-cached` (F5).
 
 **Revoked vs expired helper (Security F5/S3; the worker does exactly what the server does).** A
 record signed by a helper whose PDA has been **closed** (`revoke_helper`) is **voided**: it is never
-applied and never used as "last good"; the worker falls to `default`. A record signed by an
+applied and never used as the last saved setting; the source becomes `none`. A record signed by an
 **expired** helper (PDA still present) stays in force until overwritten. Accepted residual:
 re-registering a revoked helper restores its old write. On `mainnet-beta` nothing is applied (F1).
 
-`worker.json` gains only an optional `cadenceApi` URL (and nothing else); a missing URL means
-`default`. `cadence` is not part of the state-root binding (`worker.ts:324-338`), so a change
+`worker.json` gains an optional `cadenceApi` URL; without it the worker uses `local`. `cadence` is not part of the state-root binding (`worker.ts:324-338`), so a change
 never invalidates journals.
 
 UI-facing setting type (exported from `claim-cost.ts`):
@@ -300,8 +305,8 @@ price: the source's `asOfMs`, stale after 15 min → null; schedule record: each
 7. **Cleanup fallback**: 3 closes instead of 1, worst case only.
 8. **Epochs slower than 900 s**: `epochsPerDay < 96`; every_epoch still forfeits 0.
 9. **Era boundary**: budget halves every 3,500 seeded epochs.
-10. **Server unreachable**: last verified record (`local-fallback`); never an unverified one, and
-    never a voided one (revoked helper → `default`, F5).
+10. **Server unreachable**: the last verified server record (`server-cached`); never an unverified
+    one, and never a voided one (revoked helper → `none`, F5).
 11. **Mainnet-beta**: no schedule is applied (F1); the worker runs `every_epoch` and reports
     `cadence_refused` / `cluster_blocked` once.
 11. **Helper quota**: §6.
@@ -332,10 +337,10 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
    Monte Carlo, DP max ≥ every sample and ≤ the all-ones plan.
 8. ✅ Pause stops new work immediately; record `revision`s apply monotonically (equal or lower ignored).
 9. Lane: skipping does nothing (no miner spawn, no send, no journey dir); `cadence-wait` race.
-10. Lane: server record verification, rollback refusal, `local-fallback` on outage, `default`
-    without a record, `cadenceSource` in status. Security cases: derived revision ≠ JSON revision →
+10. Lane: server record verification, rollback refusal, `server-cached` on outage, `none` without a
+    record, `local` only without `cadenceApi` (and never from browser storage), `cadenceSource` in status. Security cases: derived revision ≠ JSON revision →
     refused (F2); persisted revision survives a state restore (F2); helper PDA closed → voided →
-    `default`, not `local-fallback` (F5); expired helper's record still applied (F5); small-order
+    `none`, not `server-cached` (F5); expired helper's record still applied (F5); small-order
     `A`/`R`, `S ≥ L` and non-ASCII messages refused by the noble `zip215: false` verifier (F6, N2);
     no code path signs anything but `signCadence` output (F7).
 11. Lane: devnet read-only integration of `loadClaimCostInputs` (λ 5,000, p 0, rent 15,036,800,
@@ -355,7 +360,7 @@ Spec: docs/claim-cadence-design.md (rev 2) on crypto/claim-cadence-design-202610
       Schedule-record endpoint: API sketch on crypto/cadence-api-sketch-20261027.
 Scope (client only; no Rust, IDL or artifact change):
   1. worker.ts: cadenceApi URL; fetch + verify the server schedule record; cached last verified
-     record and local-fallback; cadenceSource; cadence gate before a journey opens; persisted
+     server record (server-cached); cadenceSource server | server-cached | none | local; cadence gate before a journey opens; persisted
      state.cadence (setting, phase, revision, effectiveFrom, lastWorkedStart, workedStarts); helper quota
      gate; status fields of §1.4; read-only `quote` action.
   2. stepNativeEpochV1/openNativeMiningV1: optional admitEpoch -> cadence-wait.
