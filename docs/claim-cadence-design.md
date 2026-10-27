@@ -74,10 +74,19 @@ selected by the genesis hash the miner reads from its RPC, never by a config lab
 message that mixes rows (the devnet genesis with the mainnet `Network:` label, or the reverse) is
 rejected by the server **and** by every worker, failing closed with `wrong_cluster`. The signed
 cadence-v1 template itself is frozen (Security sign-off); this design does not restate or reword it.
-Every verifier (server, browser, native worker) uses `@noble/ed25519` pinned to an **exact
-version** (proposed `3.2.0`, no range) with its lockfile integrity hash checked (API sketch §13),
-`zip215: false`, plus explicit small-order `A`/`R` and `S ≥ L` rejects; WebCrypto signs only (F6,
-S8). All three verifiers run one **shared edge-case test-vector file** (N-f).
+Every verifier (server, browser, native worker) uses `@noble/ed25519` pinned to **exactly
+`3.2.0`** (no range), lockfile integrity
+`sha512-criDgRlnUA09hchYrTy/JUWPIEap5rZxQe6wDWzRx51oWWpDRcUpuNzlgPxDJaOK6AsW9c0wKcj3rKRv6t+bPQ==`
+checked (**confirmed by Security 2026-10-27**; API sketch §13), with `zip215: false`, plus explicit
+small-order `A`/`R` and `S ≥ L` rejects; WebCrypto signs only (F6, S8). Pin conditions (Security):
+**C1** the library defaults to `zip215: true` (also for `{}` and `{zip215: undefined}`), so
+`{zip215: false}` is passed explicitly on every call; **C2** (load-bearing) `zip215: false` does not
+reject a small-order `R` (noble only cofactor-checks `A`), so our own code rejects small-order `R`
+explicitly; **C3** noble's cofactored check can diverge from dalek `verify_strict` on mixed-torsion
+`R`, so only noble verifiers are used for cadence and any Rust or on-chain verifier needs a new
+Security review; **C4** sync `verify` throws unless `hashes.sha512` is set, so use `verifyAsync` or
+configure `hashes.sha512`. All three verifiers run one **shared edge-case test-vector file** (N-f),
+which keeps an `R` = identity, `S = k·a` vector (C2).
 
 **Mainnet-beta hard block (Security F1, N-a, enforced in code).** The cluster is decided from the
 **genesis hash**, not from a config label. On `mainnet-beta` the browser miner **and** the native
@@ -374,7 +383,11 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
     reader's own non-recipient in-page key with no live PDA is refused (N-e); a PDA-check RPC
     failure keeps the last good record, unvoided (N-e); the server refuses to start with a
     `mainnet-beta` config, and a `mainnet-beta` browser runs `every_epoch` read-only, not F0 (N-a);
-    the three verifiers pass one shared edge-case test-vector file (N-f).
+    the three verifiers pass one shared edge-case test-vector file (N-f). Pin conditions: every
+    verify call passes `{zip215: false}` and a test shows the library default (`{}` /
+    `{zip215: undefined}`) would accept the strict-reject vectors (C1); the `R` = identity,
+    `S = k·a` vector is refused by our explicit small-order-`R` reject (C2); no non-noble verifier
+    in any cadence path (C3); verification uses `verifyAsync` or a configured `hashes.sha512` (C4).
 11. Lane: devnet read-only integration of `loadClaimCostInputs` (λ 5,000, p 0, rent 15,036,800,
     B 1e9) with an RPC spy proving no send; never miner-09; not miner-01 during the canary.
 12. Lane: after the miner-01 batched canary, planner mean within ±2 of the measured count.
