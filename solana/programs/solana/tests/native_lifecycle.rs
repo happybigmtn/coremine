@@ -2,6 +2,41 @@
 mod common;
 use common::*;
 
+// Legacy v1 artifacts from commit ba87dc0, produced by
+// solana/scripts/build-legacy-ba87.sh into the untracked target/legacy-ba87/.
+// build.rs sets cfg(legacy_ba87) only when all three files exist.
+#[cfg(legacy_ba87)]
+mod legacy_ba87 {
+    pub fn gate_so() -> &'static [u8] {
+        include_bytes!("../../../target/legacy-ba87/coremine_token_gate.so")
+    }
+    pub fn solana_so() -> &'static [u8] {
+        include_bytes!("../../../target/legacy-ba87/solana.so")
+    }
+    pub fn idl() -> &'static str {
+        include_str!("../../../target/legacy-ba87/coremine.json")
+    }
+}
+#[cfg(not(legacy_ba87))]
+mod legacy_ba87 {
+    fn missing() -> ! {
+        panic!(
+            "legacy-ba87 fixtures missing: solana/target/legacy-ba87/{{solana.so,\
+             coremine_token_gate.so,coremine.json}}. Run solana/scripts/build-legacy-ba87.sh \
+             (see its header), then re-run cargo test."
+        )
+    }
+    pub fn gate_so() -> &'static [u8] {
+        missing()
+    }
+    pub fn solana_so() -> &'static [u8] {
+        missing()
+    }
+    pub fn idl() -> &'static str {
+        missing()
+    }
+}
+
 #[test]
 fn native_currency_creates_real_spl_mint_with_independent_u64_supply_units() {
     for token_program in [
@@ -185,7 +220,7 @@ fn native_token_lifecycle_with_airdrop(
     svm.add_program(
         coremine_token_gate::ID,
         if legacy {
-            include_bytes!("../../../target/legacy-ba87/coremine_token_gate.so").as_slice()
+            legacy_ba87::gate_so()
         } else {
             include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice()
         },
@@ -194,7 +229,7 @@ fn native_token_lifecycle_with_airdrop(
     svm.add_program(
         solana::id(),
         if legacy {
-            include_bytes!("../../../target/legacy-ba87/solana.so").as_slice()
+            legacy_ba87::solana_so()
         } else {
             include_bytes!("../../../target/deploy/solana.so").as_slice()
         },
@@ -217,7 +252,7 @@ fn native_token_lifecycle_with_airdrop(
     if let Some(legacy_mint) = legacy_mint.as_ref() {
         // Use the retained actual generated v1 ABI, not a fabricated state image.
         let old_idl: Value =
-            serde_json::from_str(include_str!("../../../target/legacy-ba87/coremine.json"))
+            serde_json::from_str(legacy_ba87::idl())
                 .unwrap();
         let entry = old_idl["instructions"]
             .as_array()
