@@ -42,7 +42,7 @@ File:line references are to the branch head unless noted.
 | Epochs are created on demand as `latest_epoch + 1` once the previous commit window is over (or its unseeded hash expired); `start_time` is the chain clock. | `native.rs:226-306` (`:300`) |
 | Budget = `epochBudget >> floor(seeded_count / eraLength)`, 0 from era 76. Devnet 1e9 base units, eraLength 3,500. | `native.rs:291-295`; `emission.rs:13, 46-65`; `devnet-r3.json:12-14` |
 | Legacy claim = 66 txs (commit, begin, 5 uploads, 56 advance, admit, collect, cleanup). | `native-constants.ts:13-25`; IDL `NATIVE_PROOF_STEPS = 56` |
-| Batched advance: planner packs steps to the 1.3M CU envelope. Exact DP over the planner's limits: advance 34..50, **mean 47.2**, p95 48 → claim **mean 57.2, p95 58, max 60** (+2 starter, +2 cleanup fallback). | `advance-planner.ts:44-154`; `claim-cost.ts` `advanceTxDistribution` |
+| Batched advance: planner packs steps to the 1.3M CU envelope. **Model** (exact DP over the planner's limits): advance 34..50, **mean 47.2**, p95 48 → claim **mean 57.2, p95 58, max 60** (+2 starter, +2 cleanup fallback). **Measured** on devnet miners 01-05, 2026-10-27 at 4:44 PM ET, epochs 375-378, `crypto/claim-batch-advance-20261027` @ `3e15e3a`: **57-58 txs per full claim** (59 when cleanup falls back to three closes), **47-48 advances**, worst **1,245,415 CU**, under the 1.3M envelope. **Estimates use 57.5 txs.** | model: `advance-planner.ts:44-154`; `claim-cost.ts` `advanceTxDistribution`. Measured: `r:~/crypto-ops/claim-gas/memos/claim-batch-canary-20261027.md` |
 | Priority = p75 of `getRecentPrioritizationFees`, capped; CU limit 1.3M for advance, else measured × 1.1 ≤ 1.4M. | `transactions.ts:265-274, 312-321`; `native-client.ts:1160` |
 | 5,000 lamports per signature, 1 signature, devnet cap `"0"`. | devnet epoch-366 claim; `worker.json` budget |
 | Refundable rent per claim 15,036,800 = proof 12,232,640 + claim 1,503,680 + commitment 1,300,480. | `docs/native-solana.md:122-125` |
@@ -278,7 +278,12 @@ function quoteCadenceOptions(inputs, schedule, settings = ["every_epoch",48,24,1
 - **One-off.** ATA rent (165-byte token account, 2,039,280 lamports) only if missing.
 
 Devnet today (p = 0): legacy 330,000 lamports/claim, 31,680,000/day at 96 (0.0317 SOL);
-batched ≈ 286,000/claim (57.2 txs), ≈ 0.0275 SOL/day at 96, ≈ 0.0069 at 24.
+batched **model** ≈ 286,000/claim (57.2 txs), ≈ 0.0275 SOL/day at 96, ≈ 0.0069 at 24;
+batched **measured** (devnet miners 01-05, 2026-10-27 4:44 PM ET, epochs 375-378, `3e15e3a`;
+canary memo `r:~/crypto-ops/claim-gas/memos/claim-batch-canary-20261027.md`): 57-58 txs per claim
+(59 with the cleanup fallback), **about 287,500 lamports a claim at the 57.5-tx estimate, about
+0.0276 SOL/day per miner at 96 claims**. Use 57.5 txs for estimates; `claim-cost.ts` still computes
+the model (57.2 mean) from the planner DP.
 Cost and reward per claim do not depend on N; N changes total spend and compute only.
 
 ### 2.3 Data sources
@@ -391,6 +396,7 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
 11. Lane: devnet read-only integration of `loadClaimCostInputs` (λ 5,000, p 0, rent 15,036,800,
     B 1e9) with an RPC spy proving no send; never miner-09; not miner-01 during the canary.
 12. Lane: after the miner-01 batched canary, planner mean within ±2 of the measured count.
+    Measured 2026-10-27 (miners 01-05, epochs 375-378): 57-58 per claim vs model mean 57.2, within ±2.
 13. Lane: helper quota gate (§6).
 
 ## 5. Lane ticket
@@ -486,7 +492,7 @@ pre-2026-10-27 verifier with **89** advance steps (`docs/walkthrough.md:720-724`
 | start + seed epoch | 2 | 2 | 2 | only when this payer starts the epoch (`walkthrough.md:723`: 103); `starterExtra` |
 | register_helper | — | 1 per registration | 1 per registration | helper path only, paid by the recipient, amortized over `max_claims` |
 
-Which applies: **66 (legacy) / ≈57 (batched)** is the per-claim steady state for every payer
+Which applies: **66 (legacy) / ≈57.5 (batched, measured 57-58; model 57.2)** is the per-claim steady state for every payer
 path (self-paying or helper; the helper adds no per-claim tx, `docs/native-claim-gas.md`
 "Relayer"). Add 2 when the miner starts the epoch, 2 when cleanup falls back to three closes,
 and 1 per helper registration. **97** was commit-through-admit under the retired 89-step
