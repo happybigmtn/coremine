@@ -1,6 +1,7 @@
 # Claim-schedule API sketch (claims per day)
 
-Status: **sketch for Security review. Not code, not deployed, nothing provisioned.**
+Status: **sketch; Security review 2026-10-27 (CHANGES-REQUIRED on `889901dc`) folded in (§12, §13).
+Not code, not deployed, nothing provisioned.**
 Owner: rsociety Crypto (assigned by the CEO, 2026-10-27 15:44 ET). Written 2026-10-27.
 Base: coremine `1248a9e8`. Companion to `docs/claim-cadence-design.md`
 (`crypto/claim-cadence-design-20261027` @ `02c5fdf`, being revised in parallel; this file does not edit it).
@@ -21,7 +22,13 @@ Inputs read for this sketch:
 - IDL at `1248a9e8`: `NativeHelper { currency, recipient, helper, expires, max_claims, used, bump }`,
   PDA seeds `"native-helper", currency, recipient, helper`; `revoke_helper` closes it.
 
-Rulings applied (CEO 15:30 / 15:40): allowed on devnet **and mainnet-beta** (C1); default `every_epoch`;
+**Mainnet-beta is hard-blocked (Security F1/S4, enforced in code).** The server refuses every write
+and every worker refuses to apply any record when `cluster=mainnet-beta`, for the self path and the
+helper path alike, and even after mainnet-beta program and currency ids exist, until Security clears
+MT-114. `claimsPerDay` remains a mainnet-beta concept (the quote may show the options), but no signed
+schedule is written or applied there. There is no mainnet-beta deployment of this API until then.
+
+Rulings applied (CEO 15:30 / 15:40): the setting is a devnet **and mainnet-beta** concept (C1; mainnet-beta writes blocked as above); default `every_epoch`;
 the chain day is authoritative, the UI shows reset times in local time (C3); a new value applies
 **from the next round, no extra claim** (C4); pause lets an in-flight claim finish; stored server-side,
 read/written only through this API, never browser storage (C7); no reward comparison without a price,
@@ -31,6 +38,10 @@ the mainnet-beta price source is reserved for G (so `rewardPrice` is **not** a f
 
 One record per **(cluster genesis, recipient)**. The recipient is the reward wallet (base58 Ed25519 pubkey).
 
+**Invariant (N1):** each deployment of this API pins exactly one Mine program and one currency, so
+`(genesis, recipient)` identifies the record. If one deployment ever serves several currencies, the
+key must be extended to `(genesis, program, currency, recipient)` (and the used-nonce key likewise).
+
 | Field | Type | Notes |
 |---|---|---|
 | `recipient` | base58 pubkey (32 bytes) | key |
@@ -39,9 +50,9 @@ One record per **(cluster genesis, recipient)**. The recipient is the reward wal
 | `setting.version` | `1` | schema version of the setting |
 | `setting.claimsPerDay` | `"every_epoch" \| "paused" \| "1".."95"` | canonical decimal `^[1-9][0-9]?$`, 1..95; `"96"` is refused at the API (the UI maps 96 → `every_epoch`, MT-160) so the signed text has one spelling per meaning |
 | `setting.phaseSeconds` | `"auto" \| "0".."86399"` | design §1.2 |
-| `revision` | u64 decimal string | 1 for the first write, +1 per accepted write |
+| `revision` | u64 decimal string | **not signed**; must equal the signed `Previous revision` + 1 (F2). Readers derive it as `Previous revision + 1` from the signed text, reject a record whose JSON `revision` differs, and persist the derived value |
 | `signed` | `{ message, signature, signer }` | the exact bytes the writer signed; anyone can re-verify |
-| `acceptedAt` | unix seconds (server clock) | informational, not signed |
+| `acceptedAt` | unix seconds (server clock) | not signed; **server-side only** (audit), removed from public responses (S5); wherever an operator UI shows it, it is labelled untrusted (N4) |
 
 Not in the record: `rewardPrice` (G's call), `trailingEpochs` (a local quote parameter), helper
 terms (on chain), anything secret. No record = "no confirmed schedule" (F0).
@@ -65,13 +76,15 @@ deployment per cluster; mismatch → `wrong_cluster`).
   "revision": "3",
   "setting": { "version": 1, "claimsPerDay": "24", "phaseSeconds": "auto" },
   "signed": { "message": "<exact text, \\n line ends>", "signature": "<base58, 64 bytes>", "signer": "<base58>" },
-  "acceptedAt": 1793131200,
   "serverTime": 1793131260
 }
 ```
 Headers: `ETag: "<revision>"`, `Cache-Control: public, max-age=15`, supports `If-None-Match` → 304.
-404 `{"error":"no_schedule","serverTime":...}` when nothing was ever confirmed (UI state F0;
-worker see §7.3). `setting` is a convenience copy; **clients must derive the setting from
+The edge cache key includes the `?cluster=` query (N3). The current-record GET stays public with the
+full signed text (S5).
+404 `{"error":"no_schedule","serverTime":...}` when nothing was ever confirmed, and also when the
+current record is **voided** because its helper signer was revoked (PDA closed; §4.3, F5):
+`{"error":"no_schedule","voided":true,...}` (UI state F0; worker see §7.3). `setting` is a convenience copy; **clients must derive the setting from
 `signed.message`**, never from `setting` (§7.2).
 
 ### 2.2 `PUT /v1/cadence/{recipient}?cluster=devnet` — signed write (the MT-160 Confirm)
@@ -96,10 +109,10 @@ there are no duplicate JSON fields that could disagree with the signed text.
 
 200: the new record (same shape as GET). 
 
-### 2.3 `GET /v1/cadence/{recipient}/history?cluster=devnet&before=<revision>&limit=<1..50>` — public, optional
+### 2.3 History — **not public** (S6)
 
-Returns `{ "entries": [ <record>, ... ], "next": "<revision>|null" }`, newest first, each with its
-full `signed` blob (self-verifying audit trail). Retention TBD (open question S6).
+There is no public history endpoint. The audit log stays server-side (§5). Only the daily hash-chain
+head is published.
 
 ### 2.4 `GET /v1/time` — public
 
@@ -116,7 +129,8 @@ Errors are `{ "error": "<code>", "detail": "<short text, no secrets>", "serverTi
 | 400 | `malformed` | bad JSON, unknown key, over-long field, bad base58, non-canonical signature encoding, message not byte-equal to the template rebuilt from its parsed fields |
 | 400 | `invalid_setting` | `claimsPerDay` not in `every_epoch`/`paused`/`1..95` canonical, `phaseSeconds` out of range, `Setting version` ≠ 1 |
 | 400 | `recipient_mismatch` | path recipient ≠ `Recipient:` line |
-| 400 | `wrong_cluster` | query cluster, `Network:` or `Genesis:` ≠ this deployment |
+| 400 | `wrong_cluster` | query cluster not `devnet`/`mainnet-beta`, or query cluster, `Network:` or `Genesis:` ≠ this deployment |
+| 403 | `cluster_blocked` | `cluster=mainnet-beta` (F1; until Security clears MT-114) |
 | 400 | `wrong_origin` | `Site:` or `API:` line ≠ the pinned values |
 | 401 | `bad_signature` | Ed25519 verify fails over the exact bytes |
 | 401 | `expired` | `Valid until` ≤ server now |
@@ -128,6 +142,7 @@ Errors are `{ "error": "<code>", "detail": "<short text, no secrets>", "serverTi
 | 409 | `stale_revision` | `Previous revision` ≠ current revision (lost update); body includes the current record |
 | 413 | `too_large` | body > 4 KiB |
 | 429 | `rate_limited` | §6; `Retry-After` set |
+| 429 | `rpc_budget` | the global helper-check RPC budget is spent (F4; 429, not 503) |
 | 503 | `chain_unavailable` | helper check needed but the two RPC providers fail or disagree (fail closed) |
 | 5xx | `internal` | anything else; nothing was written |
 
@@ -164,20 +179,28 @@ Valid until: {unix seconds}
 ```
 `mainnet-beta` variant: `Network: Solana mainnet (chain=mainnet-beta)`, the mainnet-beta genesis, and the
 mainnet-beta program/currency ids once they exist (the mainnet-beta Mine deployment is gated, MT-114).
-`Site:` is the mining origin for the browser; a native worker (terminal) signs with
-`Site: native-worker` (an allowed constant), so a browser-origin signature can't be confused with a
-CLI one in the audit log. `{domain}` and `{api_host}` are pinned per deployment (open S1).
+`Site:` and `API:` are **exact pinned strings, no wildcards** (S1): `Site: https://mine.<domain>`
+(scheme and host only) and `API: https://<api_host>/v1/cadence`. The server accepts only
+`{pinned Site, native-worker}` for `Site:`. A native worker signs with `Site: native-worker`, which
+is an **audit label only**, not an authorization. The pinned Site stops cross-deployment and
+phishing replay; it does not stop same-origin XSS on the mining page (residual, §8).
+The template is tagged by its full first line `Rsociety Core mining: set claim schedule (cadence-v1)`;
+a new version means a new tag and a new Security review (S2).
 
 **Server verification, in this order (mirrors MT-153 a–e):**
-1. Strict parse with length limits; every pubkey well-formed base58 of 32 bytes; numbers canonical
-   decimal (no leading zeros, no sign); nonce exactly 32 lowercase hex.
-2. Rebuild the template from the parsed fields and require **byte equality** with `message`.
+1. Strict parse with length limits; **reject any non-ASCII byte** first; every pubkey well-formed
+   base58 of 32 bytes; numbers canonical decimal (no leading zeros, no sign); nonce exactly 32
+   lowercase hex.
+2. Rebuild the template from the parsed fields, **re-encoding every base58 value from its decoded
+   bytes** (N2), and require **byte equality** with `message`.
 3. Domain checks: `Network`/`Genesis`/`Mine program`/`Currency`/`Site`/`API` equal this
    deployment's pinned values; `Recipient` = path; `Signer` = body `signer`.
 4. Time checks (§4.4) and setting checks (§1).
-5. Ed25519 verify of `signature` over `UTF-8(message)` with `signer`; reject non-canonical `S`
-   (S ≥ L) and small-order keys (libsodium/`@noble/ed25519` strict mode or WebCrypto Ed25519).
-6. Signer binding (§4.3).
+5. Ed25519 verify of `signature` over `UTF-8(message)` with `signer`, using the **pinned
+   `@noble/ed25519` with `zip215: false`** on every verifier (server, browser, native worker), plus an
+   explicit reject of small-order `A` (public key) and `R`, and of `S ≥ L` (F6/S8). WebCrypto is used
+   **for signing only**, never to verify, so all verifiers agree on edge cases.
+6. `cluster` gate: `mainnet-beta` → 403 `cluster_blocked` (F1). Signer binding (§4.3).
 7. In one transaction: check the nonce is unused and insert it (durable); compare-and-swap on
    `Previous revision`; write the record and the audit entry. If the nonce insert fails, refuse
    (fail closed). Nothing becomes visible to readers before the commit.
@@ -189,6 +212,16 @@ CLI one in the audit log. `{domain}` and `{api_host}` are pinned per deployment 
 The **in-page mining key** (non-extractable WebCrypto Ed25519 in the mining page's worker, MT-111/123),
 the same key that pays claim fees. No wallet adapter is involved, and nothing is stored in browser
 storage for the schedule (C7). A headless native worker (`worker.ts`) signs with its payer key.
+
+**No generic sign (F7).** Neither the browser worker nor the native worker exposes a generic
+`sign(bytes)`. The only signing entry point is `signCadence({ claimsPerDay, phaseSeconds,
+previousRevision, nonce, issuedAt, validUntil })`; the signing code builds the §3 template itself from
+its own pinned constants (network, genesis, program, currency, Site, API, recipient, signer) and signs
+that, so a caller cannot get arbitrary bytes signed.
+
+**Native write intent (N5).** For a native worker, the only source of a write is the operator CLI on
+that miner (e.g. `coremine cadence set <value>`), run by the operator; the worker loop itself never
+initiates a schedule write.
 
 ### 4.2 Why not a fresh wallet signature per change
 
@@ -207,8 +240,15 @@ A write is authorized iff **either**
   required (a quota-exhausted helper may still pause). Read at `confirmed` from **two RPC providers
   that must agree** (MT-137 pattern); disagreement or failure → 503 `chain_unavailable`.
 
-A revoked helper (record closed) can no longer write. Its earlier writes stay in force until the
-recipient or another live key writes again (open S3).
+**Revoked vs expired helper (F5/S3; identical on server and every worker).**
+- **Revoked** (PDA closed by `revoke_helper`): its write **stops being honored**. Both the server
+  (when serving the current record) and every worker (at apply) check that the signer's PDA still
+  exists; if not, the record is **voided** and readers treat it as `none` (browser F0 / must confirm;
+  native: default `every_epoch`), **never** as "last good".
+- **Expired** (PDA exists, `expires` ≤ chain time): it can no longer write, but its last write
+  **stays in force** until overwritten.
+- Self-signed records (`signer == recipient`) need no PDA and are never voided this way.
+- Accepted residual: re-registering a revoked helper (same PDA address) restores its old write.
 
 ### 4.4 Nonce, replay, clock skew, TTL
 
@@ -226,37 +266,46 @@ recipient or another live key writes again (open S3).
 - Cross-protocol replay: the first line differs from the MT-143 handoff text and from any Solana
   transaction message (which starts with a binary header, never ASCII "Rsociety"), so a schedule
   signature cannot be reused as a handoff or a transaction and vice versa. The mining key's closed
-  allowlist (MT-106/117) must add exactly this one message type (open S2).
+  allowlist (MT-106/117) adds exactly this one message type (S2 ruling, §11).
 
 ## 5. Storage, consistency, audit
 
 - Store: one row per (genesis, recipient): current record. Plus `cadence_audit` (append-only:
   revision, signed blob, acceptedAt, signer-binding kind `self|helper`, the helper PDA and the slot
-  it was read at) and `cadence_nonces` (genesis, recipient, nonce, valid_until).
+  it was read at, **`prev_entry_sha256` mandatory**) and `cadence_nonces` (genesis, recipient, nonce,
+  valid_until).
 - Consistency: linearizable per key (single row update with `WHERE revision = prev`, or a
   per-recipient Durable Object). Reads may be cached 15 s at the edge; the worker tolerates that
   (it applies changes from the next round anyway, C4).
-- Audit: every accepted write is self-verifying (signed blob), so the log can be audited without
-  trusting the server. Optional: hash-chain entries (`prev_entry_sha256`) and publish the head daily.
-  Rejected writes are counted per error code and recipient (no bodies kept).
+- Audit (S6): every accepted write is self-verifying (signed blob). The log is **server-side only**,
+  kept **90 days on devnet**, hash-chained (`prev_entry_sha256` mandatory), and only the **daily
+  hash-chain head is published**. Rejected writes are counters per error code and recipient with
+  **no bodies**; IP addresses are kept only for the rate-limit window (**≤ 24 h**).
+- Revision (F2): the stored revision is always the signed `Previous revision + 1`. It **never
+  resets**, including on restore from backup: a restore must bring back the audit chain head and
+  the latest revision per key; readers that already applied a higher revision refuse anything lower
+  (§7.2), so a stale restore is visible as a stall, never as a rollback.
 - No secrets stored. Backups: the record is reconstructible from the latest audit entry.
 
 ## 6. Abuse limits
 
 | Limit | Value (proposal) |
 |---|---|
-| Writes per recipient | 10 / hour, 50 / day (a player confirms rarely; 429 after) |
-| Writes per IP | 60 / hour |
+| Writes per (recipient, signer) | 10 / hour, 50 / day (F3); only **accepted** writes count toward recipient buckets |
+| Reserved bucket for `signer == recipient` | its own 10 / hour, 50 / day, so a helper cannot exhaust the recipient's own budget (F3) |
+| Writes per IP | 60 / hour; **failed auth (401/403) counts against the IP only** (F3) |
 | Reads per IP | 600 / minute, edge-cached |
 | History page | ≤ 50 entries |
 | Body | ≤ 4 KiB; message ≤ 2 KiB |
-| RPC helper checks | only after steps 1–5 pass (no unauthenticated RPC amplification); cache a positive helper check ≤ 60 s, never a negative one |
+| RPC helper checks | only after steps 1–5 pass (no unauthenticated RPC amplification); positive cache ≤ 60 s; negative cache by PDA ≈ 10 s (F4, §13) |
 | Unknown recipients | GET of a never-written key is a cheap 404 from an index; no RPC on reads |
 
 ## 7. How the worker consumes it
 
-Folds in Design's `followup11-crypto-worker-changes.md`: **C1** the setting is accepted off devnet
-(the `cadence_devnet_only` gate goes); **C3** the chain day stays authoritative and the worker exposes
+Folds in Design's `followup11-crypto-worker-changes.md`: **C1** the worker's `cadence_devnet_only`
+gate goes **only for devnet-configured workers** (F1): a worker configured for `mainnet-beta` refuses
+to apply any record (`cadence_refused` reason `cluster_blocked`) and keeps today's `every_epoch` until
+Security clears MT-114; **C3** the chain day stays authoritative and the worker exposes
 the next chain-day boundary (unix seconds) and the claims used in the current chain day in
 `status`/`quote`; **C4** a new value applies from the next round and never adds a claim beyond N in
 the chain day spanning the change; **C7** the worker reads this record instead of `worker.json` /
@@ -276,8 +325,13 @@ Before applying any record the worker repeats §3 steps 1–5 itself (exact byte
 genesis/program/currency/origin, recipient = its configured recipient, Ed25519 strict verify) and §4.3
 (signer = recipient, or signer = its own in-page key, or a live `NativeHelper` read through its own two
 RPC providers). Expiry is **not** re-checked at apply time (a stored record outlives its write window);
-instead it requires `Valid until − Issued at ≤ 300` and **monotonic revision**: never apply a record
-with `revision` lower than the last applied, or an equal revision with different bytes. A server can
+instead it requires `Valid until − Issued at ≤ 300` and **monotonic revision**: the reader derives
+`revision := signed Previous revision + 1`, rejects a record whose JSON `revision` differs, persists
+the derived value, and never applies a revision lower than the last applied, or an equal revision
+with different bytes. The persisted revision never resets (F2). A helper-signed record is applied only
+if the signer's `NativeHelper` PDA still exists (revoked → voided → `none`, F5); expiry alone does not
+void it. Verification uses pinned `@noble/ed25519` `zip215: false` with the explicit small-order and
+`S ≥ L` rejects (F6). A server can
 therefore withhold or delay updates, or serve an older genuine record to a worker with no memory, but
 cannot invent a setting. The setting comes from the signed text, never from the JSON `setting` copy.
 
@@ -286,8 +340,8 @@ cannot invent a setting. The setting comes from the signed text, never from the 
 | Order | Source | `cadenceSource` | Used when |
 |---|---|---|---|
 | 1 | Fresh verified server record | `server` | GET 200/304 within the last 5 min |
-| 2 | Last good verified record | `server-cached` | API unreachable / 5xx / record fails verification. Browser: memory only. Native: persisted as the signed blob in `<stateRoot>/cadence-server-v1.json` (re-verified on load) |
-| 3 | Server says none (404) | `none` | Browser: F0, Start stays disabled until Confirm (MT-160). Native: applies the §1.1 default `every_epoch` and reports `none` |
+| 2 | Last good verified record | `server-cached` | API unreachable / 5xx / record fails verification. Browser: memory only. Native: persisted as the signed blob in `<stateRoot>/cadence-server-v1.json` (re-verified on load, including the PDA-exists check). **Not** used when the record was voided |
+| 3 | Server says none (404), or the record is voided (revoked helper) | `none` | Browser: F0, Start stays disabled until Confirm (MT-160). Native: applies the §1.1 default `every_epoch` and reports `none` |
 | 4 | Local files | `local` | **Only** when `cadenceApi` is absent (fleet/headless miners, today's behavior): `cadence-v1.json` > `worker.json` |
 
 When `cadenceApi` is set, `worker.json.cadence` and `cadence-v1.json` are ignored and logged once as
@@ -309,20 +363,22 @@ claim finish; a raised N takes effect from the next round with no extra claim (C
 | Replay of a captured PUT | durable used-nonce set + 300 s TTL + revision CAS | none within the model |
 | Cross-cluster replay | genesis, network, program, currency in the text; per-cluster pinned deployments | — |
 | Cross-protocol replay (handoff, tx, other apps) | distinct domain line; readable text, never a digest | the allowlist must include exactly this template (S2) |
-| Griefing by forced pause / N=1 | needs a key bound to that recipient; recipient can overwrite at any time; audit shows signer | a compromised or forgotten helper can keep re-pausing until `revoke_helper`; revoked helpers' last write persists (S3) |
+| Griefing by forced pause / N=1 | needs a key bound to that recipient; recipient can overwrite at any time; audit shows signer | a compromised or forgotten helper can keep re-pausing until `revoke_helper`, which voids its write (F5); an expired helper's last write persists until overwritten (S3) |
 | Malicious or compromised server | clients re-verify (§7.2); monotonic revision | withholding/rollback to an older genuine record for a stateless client; it cannot forge |
 | Lost update between two tabs/devices | `Previous revision` CAS → 409 | — |
-| Privacy of public reads | only public keys and a schedule; recipient and helper are already public on chain | reveals predictable claim slots (phase), which helper keys a wallet uses, and change times (timezone/activity inference) — open S5/S6 |
-| DoS / RPC amplification | rate limits; RPC only after signature passes; positive-cache only | — |
+| Privacy of public reads | only public keys and a schedule; recipient and helper are already public on chain; no `acceptedAt` and no public history (S5/S6) | reveals predictable claim slots (phase) and which helper key a wallet uses (accepted, S5) |
+| DoS / RPC amplification | rate limits keyed (recipient, signer) (F3); RPC only after signature passes; negative cache ~10 s by PDA, per-IP/per-recipient helper-check limits, global RPC budget → 429 (F4) | — |
 | Clock-skew lockout | server-time-based `Issued at`, 30 s skew | — |
-| `mainnet-beta` | same auth; on mainnet-beta the helper path is gated (MT-114), so in practice only `signer == recipient` writes until Security clears on-chain binding | S4 |
+| `mainnet-beta` | **enforced block**: server 403 `cluster_blocked` on every write, every worker refuses to apply, self and helper paths, even after mainnet-beta ids exist; no mainnet-beta deployment of this API until Security clears MT-114 (F1/S4) | none while blocked |
+| Revoked helper's write | PDA-exists check at serve and at apply; voided → `none` (F5) | re-registering the same helper restores its old write (accepted) |
+| Verifier disagreement on edge-case signatures | one verifier everywhere: pinned `@noble/ed25519` `zip215: false` + small-order and `S ≥ L` rejects; WebCrypto signs only (F6) | — |
+| Same-origin XSS on the mining page | pinned Site stops cross-deployment/phishing replay only; `signCadence` only, no generic sign (F7) | an XSS can still write a valid schedule for that key (same blast radius as row 1) |
 
 ## 9. Helper `max_claims` and the schedule (for MT-166)
 
-`NativeHelper.used` counts admitted claims by that helper; with N claims per chain day the helper
-needs `max_claims ≥ N × days until expires` (`every_epoch`: up to 96 × days). The API does not
-enforce it; the UI computes "covers {m} more claims, until {date}" from the on-chain record
-(`max_claims − used`, `expires`). Tracked in the cadence design, not here.
+`max_claims ≥ ceil(N_max × days × 1.1)`, where `N_max` is the highest claims-per-day the player may
+pick during the registration (96 for `every_epoch`); a registration lasts at most 30 days. Details
+(`used` counts begins, not admissions) in `claim-cadence-design.md` §6.
 
 ## 10. Hosting (TBD, nothing provisioned)
 
@@ -334,19 +390,46 @@ enforce it; the UI computes "covers {m} more claims, until {date}" from the on-c
 Any option must be added to `connect-src` of the mining page (A.1) and worker (A.3) as
 `https://<api-endpoint>`, which those header sets already reserve. Terra decides with Crypto.
 
-## 11. Open questions for Security
+## 11. Security rulings 2026-10-27
 
-- **S1** Pin `Site:`/`API:` hosts per deployment; is `Site: native-worker` acceptable for CLI writes?
-- **S2** Adding one readable message type to the in-page key's closed signing allowlist (MT-117 allows
-  exactly one readable wallet authorization; this is the mining key, not the wallet). OK?
-- **S3** Should a write by a now-revoked/expired helper stop being honored (readers re-check binding
-  at apply time), or persist until overwritten? Persisting is simpler; re-checking lets a revoke
-  reset a griefing pause but makes the setting flap when a helper merely expires.
-- **S4** `mainnet-beta`: accept helper-signed writes only after on-chain binding is Security-reviewed, or
-  allow them now since a schedule moves no funds?
-- **S5** Public read exposes phase/claim slots and helper keys — acceptable, or serve only
-  `claimsPerDay` publicly and the full signed blob to the signer?
-- **S6** History retention and whether it is public at all (activity-time inference).
-- **S7** TTL 300 s / skew 30 s / limits in §6 — sign off or adjust.
-- **S8** Ed25519 strictness: require WebCrypto or `@noble/ed25519` strict (`zip215: false`) on both
-  server and client so all verifiers agree on edge-case signatures.
+Security reviewed `889901dc`: CHANGES-REQUIRED. Rulings recorded here replace the open questions.
+
+- **S1** Exact pinned strings, no wildcards: `Site: https://mine.<domain>` (scheme and host only),
+  `API: https://<api_host>/v1/cadence`. Accepted `Site:` values are exactly {pinned Site,
+  `native-worker`}. The pinned Site stops cross-deployment and phishing replay, not same-origin XSS;
+  `native-worker` is an audit label only (§3).
+- **S2** MT-117 gets exactly one new message type, tagged by its full first line
+  `Rsociety Core mining: set claim schedule (cadence-v1)`. A new version is a new tag and a new review.
+- **S3** As F5: revoked helper (PDA closed) → its write stops being honored, checked identically by the
+  server and every worker at apply; expired helper keeps its last write; a voided record reads as
+  `none`, never "last good"; re-registering a revoked helper restores its old write (accepted) (§4.3).
+- **S4** As F1: no mainnet-beta writes and no mainnet-beta deployment until MT-114 is cleared,
+  enforced in code on the server and in every worker.
+- **S5** The current-record GET stays public with the full signed text; `acceptedAt` is removed from
+  public responses.
+- **S6** `/history` is not public. The audit log is server-side, 90 days on devnet; only the daily
+  hash-chain head is published; `prev_entry_sha256` is mandatory; rejected-write counters keep no
+  bodies, and IPs only for the rate-limit window (≤ 24 h).
+- **S7** 300 s TTL and 30 s skew approved, together with F3 and F4.
+- **S8** As F6: WebCrypto for signing only; every verifier uses pinned `@noble/ed25519` with
+  `zip215: false` plus explicit small-order `A`/`R` and `S ≥ L` rejects.
+
+## 12. Security must-fix items (folded in)
+
+| Item | Where |
+|---|---|
+| F1 mainnet-beta hard block (server and every worker; C1 only for devnet-configured workers) | header, §2.5, §3 step 6, §7, §8 |
+| F2 revision outside signed bytes → derived `Previous revision + 1`, JSON must match, persisted, never resets (incl. backup restore) | §1, §5, §7.2 |
+| F3 rate limits keyed on (recipient, signer); reserved self bucket; only accepted writes count to recipient buckets; failed auth → IP only | §6 |
+| F5 revoked vs expired helper, voided → `none` | §2.1, §4.3, §7.2, §7.3 |
+| F6 noble `zip215: false` verify everywhere, small-order and `S ≥ L` rejects; WebCrypto signs only | §3 step 5, §7.2 |
+| N1–N5 | §1, §3 steps 1–2, §2.1, §1/§2.1, §4.1 |
+
+## 13. Required before devnet go-live
+
+- **F4** Cache negative helper lookups about 10 s, keyed by PDA address. Per-IP and per-recipient
+  limits on helper checks. A global RPC budget for helper checks that returns **429** `rpc_budget`
+  when spent (not 503). 403 responses count against the IP.
+- **F7** No generic `sign()` anywhere; the browser and native workers expose only
+  `signCadence({...})`, which builds the §3 template itself (§4.1).
+- F1–F3, F5, F6 and N1–N5 above implemented and tested on devnet before any player write.
