@@ -22,6 +22,14 @@
 #   solana/scripts/build-legacy-ba87.sh            # build + verify
 #   LEGACY_BA87_FROM=/srv/coremine-artifacts/legacy-ba87 \
 #     solana/scripts/build-legacy-ba87.sh          # copy a cached set + verify
+# Then, to run the tests from a clean tree (current programs must also be
+# --arch v2; the default arch fails 8 tests with ProgramFailedToComplete):
+#   for m in programs/token-gate programs/solana test-programs/advance-proxy \
+#            test-programs/faulty-mine; do
+#     cargo build-sbf --arch v2 --manifest-path $m/Cargo.toml --sbf-out-dir target/deploy
+#   done
+#   (cd .. && uv sync --frozen)   # repo-root .venv used by tests/common/fixture.rs
+#   cargo test -p solana --test native_lifecycle
 # Env: CARGO_BUILD_SBF (default: cargo build-sbf), KEEP_WORKTREE=1.
 set -euo pipefail
 
@@ -41,6 +49,7 @@ mkdir -p "$out"
 if [[ -n "${LEGACY_BA87_FROM:-}" ]]; then
   echo "copying legacy-ba87 artifacts from $LEGACY_BA87_FROM"
   verify "$LEGACY_BA87_FROM"
+  [[ "$(realpath "$LEGACY_BA87_FROM")" == "$(realpath "$out")" ]] && exit 0
   install -m 0644 "$LEGACY_BA87_FROM"/{coremine.json,solana.so,coremine_token_gate.so} "$out/"
   verify "$out"
   exit 0
