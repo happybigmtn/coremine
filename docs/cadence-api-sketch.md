@@ -2,12 +2,13 @@
 
 Status: **sketch; Security review 2026-10-27 (CHANGES-REQUIRED on `889901dc`) folded in (§12, §13).
 Not code, not deployed, nothing provisioned.**
-**Security sign-off: SIGN-OFF-WITH-NITS, devnet only, 2026-10-27, against `e64a46e5` and
-`a020a22d`; `mainnet-beta` hard-blocked until MT-114.** Nits N-a..N-g folded in (§11.1). The
+**Security sign-off: SIGN-OFF-WITH-NITS, devnet only, 2026-10-27: reviewed at `d7cd1570`/`f73b2dd8`,
+cleared through `e64a46e5`/`a020a22d` to `b54cc276`/`87bf95fb` (sketch/design); `mainnet-beta`
+hard-blocked until MT-114.** Nits N-a..N-g folded in (§11.1). The
 cadence-v1 signed template (§3) is **frozen**: no rewording, the `Network:` line included.
 Owner: rsociety Crypto (assigned by the CEO, 2026-10-27 15:44 ET). Written 2026-10-27.
 Base: coremine `1248a9e8`. Companion to `docs/claim-cadence-design.md`
-(`crypto/claim-cadence-design-20261027` @ `87bf95fb`; this file does not edit it).
+(`crypto/claim-cadence-design-20261027` @ `f51485bc`; this file does not edit it).
 Fills the `{{API: claim-schedule endpoint and auth (Terra/Crypto)}}` placeholder of
 `mining-tab-spec.md` MT-160 / §7f (edge `design/browser-miner-amendments-20261027` @ `9af4787d`).
 
@@ -121,7 +122,8 @@ there are no duplicate JSON fields that could disagree with the signed text.
 
 There is no public history endpoint. The audit log stays server-side (§5). Only the daily hash-chain
 head is published. There is no history or audit-log query API at all, public or internal, so §6 has no
-history-page limit; operators and Security read `cadence_audit` directly in the store.
+history-page limit; operators and Security read `cadence_audit` directly in the store. If a history
+or audit query API is ever added, restore a page limit (≤ 50 entries per page) in §6.
 
 ### 2.4 `GET /v1/time` — public
 
@@ -223,7 +225,9 @@ reject it, failing closed with `wrong_cluster`. Required test in §13.
 4. Time checks (§4.4) and setting checks (§1).
 5. Ed25519 verify of `signature` over `UTF-8(message)` with `signer`, using **`@noble/ed25519`
    pinned to an exact version with its lockfile integrity hash** (§13, N-f) **with `zip215: false`** on every verifier (server, browser, native worker), plus an
-   explicit reject of small-order `A` (public key) and `R`, and of `S ≥ L` (F6/S8). WebCrypto is used
+   explicit reject of small-order `A` (public key) and `R`, and of `S ≥ L` (F6/S8). `{zip215: false}` is
+   passed explicitly on every call (the library default is `true`, C1). The small-order `R` reject is
+   **our own code** (noble only cofactor-checks `A`, C2) and is required. WebCrypto is used
    **for signing only**, never to verify, so all verifiers agree on edge cases.
 6. `cluster` gate: `mainnet-beta` → 403 `cluster_blocked` (F1). Signer binding (§4.3).
 7. In one transaction: check the nonce is unused and insert it (durable); compare-and-swap on
@@ -495,10 +499,24 @@ The signed template is frozen; none of these changes touch it.
   `wrong_cluster` (§3.1). `signCadence` has no network parameter (test asserts its signature).
 - **N-a** The server refuses to start with a `mainnet-beta` configuration (test); a `mainnet-beta`
   browser runs `every_epoch` read-only, not F0.
-- **N-f** `@noble/ed25519` pinned to an **exact version** (no `^`/`~`) with the lockfile `integrity`
-  checked in CI. Proposed: `3.2.0`, `sha512-criDgRlnUA09hchYrTy/JUWPIEap5rZxQe6wDWzRx51oWWpDRcUpuNzlgPxDJaOK6AsW9c0wKcj3rKRv6t+bPQ==`
-  (npm registry, 2026-10-27; supports `zip215: false`; Security to confirm when the dependency lands).
-  One **shared edge-case test-vector file** (small-order `A`/`R`, `S ≥ L`, non-canonical encodings,
-  non-ASCII, `"96"`, revision overflow, mixed cluster) run by all three verifiers (server, browser,
-  native worker), all of which must agree.
+- **N-f** `@noble/ed25519` pinned to **exactly `3.2.0`** (no `^`/`~`), lockfile `integrity`
+  `sha512-criDgRlnUA09hchYrTy/JUWPIEap5rZxQe6wDWzRx51oWWpDRcUpuNzlgPxDJaOK6AsW9c0wKcj3rKRv6t+bPQ==`
+  (npm shasum prefix `b653400f`) checked in CI; **confirmed by Security 2026-10-27**. Conditions of
+  the pin:
+  - **C1** The library defaults to `zip215: true`, including for `{}` and `{zip215: undefined}`.
+    Pass `{zip215: false}` explicitly on every call, and a test proves the default would **accept**
+    the strict-reject vectors (so a dropped option is caught).
+  - **C2 (load-bearing)** `zip215: false` does **not** reject a small-order `R`; noble only
+    cofactor-checks `A`. Our own code must explicitly reject small-order `R` (§3 step 5). Impact is
+    malleability only, but the reject is required.
+  - **C3** noble's check is cofactored and can diverge from dalek `verify_strict` on mixed-torsion
+    `R`. Only noble verifiers may be used for cadence; any Rust or on-chain verifier needs a new
+    Security review.
+  - **C4** Sync `verify` throws unless `hashes.sha512` is set. Use `verifyAsync`, or configure
+    `hashes.sha512` explicitly.
+  One **shared edge-case test-vector file** (small-order `A`/`R`, including an **`R` = identity,
+  `S = k·a` vector** (C2), `S ≥ L`, non-canonical encodings, mixed-torsion `R` (C3), non-ASCII,
+  `"96"`, revision overflow, mixed cluster) run by all three verifiers (server, browser, native
+  worker), all of which must agree; the file also runs once with the library default to show it
+  would accept the strict-reject vectors (C1).
 - F1–F3, F5, F6 and N1–N5 above implemented and tested on devnet before any player write.
