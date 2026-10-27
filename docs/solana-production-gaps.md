@@ -100,7 +100,20 @@ See `docs/reviews/2026-10-21-independent-review.md`.
 
 ## 10. The team allocation (r3 and later)
 
-From r3 on, half of a currency's total supply is a **team allocation**. The supply works
+**Gap: the mainnet profile needs the final 15/35/50 allocation.** G decided on 2026-10-27
+(12:42 PM ET): 15% team, 35% investors, 50% public mining. Not yet built:
+- a mainnet currency profile whose allocation is 50% of supply (15% team + 35% investors)
+  against a 50% mined lifetime;
+- **vesting in proportion to public emission** for both team (15%) and investors (35%) (G,
+  11:44 AM and 12:42 PM ET): when X% of the public 50% has been mined, X% of the team share
+  and X% of the investor share are vested. No cliff, no linear schedule, nothing minted at
+  creation, so r3's mint-at-creation team claim must not carry into mainnet;
+- recipient lists are reserved for G;
+- `solana/tools/team-allocation.ts` builds only the 50/50 profile with one Merkle leaf to the
+  team wallet; it needs a 15/35 vest-with-emission mode (or replacement) before mainnet.
+
+The rest of this section describes the devnet r3 test profile (50/50), not the final
+allocation. From r3 on, half of a currency's total supply is a **team allocation**. The supply works
 like this:
 - **Total:** `mined_lifetime + airdrop_ceiling`, with `airdrop_ceiling == mined_lifetime`.
 - **Team half:** the ceiling is one Merkle leaf that pays everything to the team wallet,

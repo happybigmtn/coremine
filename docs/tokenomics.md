@@ -1,11 +1,31 @@
-# Tokenomics: 50% team allocation, 50% public mining
+# Tokenomics: final allocation 15% team, 35% investors, 50% public mining
+
+## Final allocation (mainnet): 15% team, 35% investors, 50% public mining
+
+G decided the final Coremine allocation on 2026-10-27 (12:42 PM ET):
+
+| Share | Of total supply | How it is issued |
+| --- | --- | --- |
+| Team | 15% | Vests in proportion to public emission; **not** minted at creation |
+| Investors | 35% | Vests in proportion to public emission; **not** minted at creation |
+| Public mining | 50% | The halving mining schedule |
+
+When X% of the public 50% has been mined, X% of the team share and X% of the investor share
+are vested. There is no cliff and no linear time schedule.
+
+Recipients and the mainnet deployment are reserved for G. The programs do not
+hardcode percentages: the split comes from the currency profile (the airdrop ceiling against the
+mined lifetime). No mainnet profile with this split exists yet; see
+[production gaps §10](solana-production-gaps.md).
+
+Everything below describes the **devnet r3 test profile (50/50), not the final allocation**.
 
 This page explains where every CORE comes from, using the numbers of CORE on devnet: the
 currency **r3** (on-chain symbol `CMR3`, 6 decimals), created with the Coremine programs. Every figure can be recomputed from
 [`solana/configs/devnet-r3.json`](../solana/configs/devnet-r3.json) and the program code linked
 below.
 
-## The short version
+## The short version (devnet r3 test profile, 50/50)
 
 - The total supply can never exceed **13,999,999.909 CORE**.
 - Half of it, **6,999,999.9545 CORE**, is the **team allocation**. It is minted once, right after
@@ -67,7 +87,7 @@ mined lifetime = 3,500 × Σ (1,000,000,000 >> era), era = 0 … 75
 `1,000,000,000 / 7 = 142,857,142` base units, and the remainder of 6 base units is never minted.
 Rounding always goes down, so the supply never overshoots.
 
-## How fast the mined half arrives
+## How fast the mined half arrives (devnet r3 test profile)
 
 An epoch cannot be shorter than its windows, and epochs start only when someone starts them. So
 these are the earliest dates; a quiet network is slower.
@@ -82,8 +102,9 @@ these are the earliest dates; a quiet network is slower.
 | era 9 | 6,993,164.0625 | 50.02% | about 1 year |
 | era 29 (the last that pays) | 6,999,999.9545 | 50.00% | about 3 years |
 
-The team's share approaches one half but never falls below it, unless the team spends or gives
-away CORE.
+On devnet r3 the team's share approaches one half but never falls below it, unless the team
+spends or gives away CORE. This table is the devnet r3 test profile (50/50), not the final
+allocation: on mainnet the team's 15% vests with mining rather than existing at creation.
 
 ## The ceilings that hold all this
 
@@ -112,7 +133,7 @@ Together they mean the supply can never exceed `mined lifetime + airdrop ceiling
 
 ## What this asks you to trust
 
-- **The team.** Whoever holds the team wallet's key holds half of all CORE that will ever exist,
+- **The team (devnet r3).** Whoever holds the devnet team wallet's key holds half of all CORE that will ever exist,
   and more than half of the CORE in existence at every moment, unless they spend. They can sell,
   lend or give them away at will. This is the opposite of a "no premine" coin, and anyone offered
   CORE should be told.
@@ -120,6 +141,8 @@ Together they mean the supply can never exceed `mined lifetime + airdrop ceiling
   - **For mainnet, the team wallet should be a multisig:** named signers, a threshold no single
     person meets, and keys on separate hardware. There should also be a published vesting and
     spending policy ([production gaps §10](solana-production-gaps.md)).
+  - On mainnet the team share is 15% and vests in proportion to public emission, as does the
+    investors' 35%.
 - **The upgrade authority.** Until the programs are made final, whoever holds the upgrade
   authority can change them, including how they mint.
 - **The modulus.** Mining is fair only if nobody knows the factors of the RSA-2048 number the work

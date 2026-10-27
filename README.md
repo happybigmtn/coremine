@@ -34,7 +34,13 @@ The games' coin is **CORE**. On devnet it is **r3** (release `v1.1.0-devnet`): m
 symbol `CMR3`.
 The coordinating machine creates it with `solana/tools/devnet-r3.sh`.
 
-**Supply: 50% team allocation, 50% public mining.** The total supply is the mined lifetime
+**Final allocation (mainnet, decided by G 2026-10-27): 15% team, 35% investors, 50% public
+mining.** Team and investor shares both vest in proportion to public emission:
+when X% of the public 50% has been mined, X% of each is vested. No cliff, no linear schedule,
+and neither is minted at creation on mainnet. See [docs/tokenomics.md](docs/tokenomics.md).
+
+**Devnet r3 supply: 50% team allocation, 50% public mining** (devnet r3 test profile (50/50),
+not the final allocation). The total supply is the mined lifetime
 plus the airdrop ceiling, and r3 sets them equal (6,999,999.9545 CORE each, 13,999,999.909
 CORE in all).
 - The team half is minted once, right after creation, to the team wallet

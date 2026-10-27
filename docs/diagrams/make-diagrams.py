@@ -17,12 +17,12 @@ def supply_split():
     width, height, left, base, top = 720, 420, 70, 330, 70
     scale = (base - top) / (2 * team)                                    # pixels per coin
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">',
-           '<title id="t">Coins in existence, era by era</title>',
+           '<title id="t">Coins in existence, era by era (devnet r3 test profile, 50/50, not the final allocation)</title>',
            '<desc id="d">The team allocation of 6,999,999.95 coins exists from creation. Mining adds 3,500,000 coins in '
            'era 0, then half as many each era, approaching another 6,999,999.95. The team share falls from 100% to '
            '66.7% after era 0 and approaches 50%.</desc>',
            f'<rect width="{width}" height="{height}" rx="14" fill="{PANEL}"/>',
-           f'<text x="{left}" y="34" {FONT} font-size="15" font-weight="600" fill="{INK}">Coins in existence after each era (millions of CMR3)</text>']
+           f'<text x="{left}" y="34" {FONT} font-size="15" font-weight="600" fill="{INK}">Devnet r3 test profile (50/50, not final): coins after each era (millions)</text>']
     for value in (0, 3.5, 7, 10.5, 14):
         y = base - value * UNIT * scale
         out.append(f'<line x1="{left}" x2="{width - 30}" y1="{y:.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')

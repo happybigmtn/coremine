@@ -9,7 +9,7 @@ The open-source engine: this repository, its programs and clients, and its docum
 _Avoid_: using it as the name of a coin
 
 **CORE**:
-The casino games' coin, a currency launched with Coremine. Balances, amounts, mining rewards, deposits and the team allocation are counted in CORE. On devnet it is r3 (on-chain symbol `CMR3`).
+The casino games' coin, a currency launched with Coremine. Balances, amounts, mining rewards, deposits and the team allocation are counted in CORE. On devnet it is r3 (on-chain symbol `CMR3`). Final allocation: 15% team and 35% investors, both vesting in proportion to public emission (none minted at creation), and 50% public mining; devnet r3 uses a 50/50 test profile, not the final allocation.
 _Avoid_: COREMINE, CHIPS, "the Coremine coin"
 
 **Reward recipient**:
