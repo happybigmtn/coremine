@@ -9,6 +9,7 @@ pub mod state;
 pub mod verifier;
 pub use instructions::advance::*;
 pub use instructions::airdrop::*;
+pub use instructions::helper::*;
 pub use instructions::native::*;
 pub use instructions::pda_tip::*;
 pub use instructions::pda_prework::*;
@@ -126,6 +127,24 @@ pub mod solana {
         expected_sequence: u64,
     ) -> Result<()> {
         instructions::native::advance_native_proof(context, expected_sequence)
+    }
+    pub fn register_helper(
+        context: &mut Context<RegisterHelperAccountConstraints>,
+        helper: Address,
+        expires: u64,
+        max_claims: u64,
+    ) -> Result<()> {
+        instructions::helper::register_helper(context, helper, expires, max_claims)
+    }
+    pub fn revoke_helper(context: &mut Context<RevokeHelperAccountConstraints>) -> Result<()> {
+        instructions::helper::revoke_helper(context)
+    }
+    pub fn advance_native_proof_batch(
+        context: &mut Context<AdvanceNativeProofAccountConstraints>,
+        expected_sequence: u64,
+        work: u64,
+    ) -> Result<()> {
+        instructions::native::advance_native_proof_batch(context, expected_sequence, work)
     }
     pub fn admit_native_proof(
         context: &mut Context<AdmitNativeProofAccountConstraints>,
@@ -362,4 +381,8 @@ pub enum MiningError {
     TipNotAuthorized,
     InvalidTipRoute,
     InvalidPdaTipConsent,
+    HelperNotAuthorized,
+    HelperExpired,
+    HelperQuotaExhausted,
+    HelperTermsInvalid,
 }

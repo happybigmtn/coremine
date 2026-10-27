@@ -307,6 +307,13 @@
           "writable": true
         },
         {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "optional": true
+        },
+        {
           "name": "system_program",
           "address": "11111111111111111111111111111111"
         },
@@ -354,6 +361,13 @@
         {
           "name": "claim",
           "writable": true
+        },
+        {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "optional": true
         },
         {
           "name": "system_program",
@@ -653,6 +667,48 @@
       "args": [
         {
           "name": "expected_sequence",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "advance_native_proof_batch",
+      "discriminator": [
+        161,
+        153,
+        141,
+        222,
+        106,
+        30,
+        212,
+        104
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification",
+          "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expected_sequence",
+          "type": "u64"
+        },
+        {
+          "name": "work",
           "type": "u64"
         }
       ]
@@ -1112,6 +1168,14 @@
               }
             ]
           }
+        },
+        {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "writable": true,
+          "optional": true
         },
         {
           "name": "system_program",
@@ -2476,6 +2540,113 @@
       ]
     },
     {
+      "name": "register_helper",
+      "discriminator": [
+        190,
+        255,
+        216,
+        112,
+        18,
+        201,
+        129,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "recipient",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  104,
+                  101,
+                  108,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "account",
+                "path": "recipient"
+              },
+              {
+                "kind": "arg",
+                "path": "helper"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "helper",
+          "type": "pubkey"
+        },
+        {
+          "name": "expires",
+          "type": "u64"
+        },
+        {
+          "name": "max_claims",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "revoke_helper",
+      "discriminator": [
+        104,
+        136,
+        61,
+        110,
+        236,
+        85,
+        192,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "recipient",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "record"
+          ]
+        },
+        {
+          "name": "record",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "software_multiply",
       "discriminator": [
         34,
@@ -2865,6 +3036,19 @@
       ]
     },
     {
+      "name": "NativeHelper",
+      "discriminator": [
+        201,
+        56,
+        40,
+        190,
+        109,
+        25,
+        102,
+        142
+      ]
+    },
+    {
       "name": "NativePdaTipConsent",
       "discriminator": [
         228,
@@ -3124,6 +3308,22 @@
     {
       "code": 6021,
       "name": "InvalidPdaTipConsent"
+    },
+    {
+      "code": 6022,
+      "name": "HelperNotAuthorized"
+    },
+    {
+      "code": 6023,
+      "name": "HelperExpired"
+    },
+    {
+      "code": 6024,
+      "name": "HelperQuotaExhausted"
+    },
+    {
+      "code": 6025,
+      "name": "HelperTermsInvalid"
     }
   ],
   "types": [
@@ -3728,6 +3928,58 @@
                 32
               ]
             }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NativeHelper",
+      "docs": [
+        "A recipient's authorization of one fee-paying helper key (see `instructions::helper`)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "helper",
+            "type": "pubkey"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "max_claims",
+            "type": "u64"
+          },
+          {
+            "name": "used",
+            "type": "u64"
           },
           {
             "name": "bump",
@@ -4527,7 +4779,7 @@
     {
       "name": "NATIVE_PROOF_STEPS",
       "type": "u64",
-      "value": "89"
+      "value": "56"
     },
     {
       "name": "NATIVE_PROOF_STEP_COMPUTE_UNITS",

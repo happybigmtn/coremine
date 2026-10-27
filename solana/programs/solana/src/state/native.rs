@@ -77,6 +77,19 @@ pub struct NativeCommitment {
     pub padding: [u8; 7],
 }
 
+/// A recipient's authorization of one fee-paying helper key (see `instructions::helper`).
+#[account]
+pub struct NativeHelper {
+    pub currency: Address,
+    pub recipient: Address,
+    pub helper: Address,
+    pub expires: u64,
+    pub max_claims: u64,
+    pub used: u64,
+    pub bump: u8,
+    pub padding: [u8; 7],
+}
+
 #[account]
 pub struct NativeVerification {
     pub core: Verification,

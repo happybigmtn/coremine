@@ -547,6 +547,13 @@ pub fn begin_native_proof(
         MiningError::WrongDomain
     );
     require!(recipient != Address::default(), MiningError::WrongDomain);
+    super::helper::require_helper(
+        context.accounts.helper.as_mut(),
+        context.accounts.currency.address(),
+        context.accounts.payer.address(),
+        &recipient,
+        true,
+    )?;
     proof_window(&context.accounts.epoch)?;
     let state = &mut context.accounts.verification;
     state.core.authority = *context.accounts.payer.address();
@@ -600,6 +607,23 @@ pub fn advance_native_proof(
     context: &mut Context<AdvanceNativeProofAccountConstraints>,
     expected_sequence: u64,
 ) -> Result<()> {
+    advance_native_proof_with(context, expected_sequence, None)
+}
+/// One step of `work` rounds or exponent bits (see `verifier::advance_batch`):
+/// the client packs a transaction up to the compute limit it can compute for
+/// itself, because it holds both exponents.
+pub fn advance_native_proof_batch(
+    context: &mut Context<AdvanceNativeProofAccountConstraints>,
+    expected_sequence: u64,
+    work: u64,
+) -> Result<()> {
+    advance_native_proof_with(context, expected_sequence, Some(work))
+}
+fn advance_native_proof_with(
+    context: &mut Context<AdvanceNativeProofAccountConstraints>,
+    expected_sequence: u64,
+    work: Option<u64>,
+) -> Result<()> {
     super::prefix::require_advance(
         context.accounts.currency.address(),
         &context.accounts.instructions,
@@ -625,7 +649,7 @@ pub fn advance_native_proof(
             &epoch_address,
         )?;
     } else {
-        verifier::advance(&mut state.core)?;
+        verifier::advance_batch(&mut state.core, work)?;
     }
     state.sequence = state
         .sequence
@@ -685,6 +709,13 @@ pub(crate) fn register_claim(
 
 pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstraints>) -> Result<()> {
     let accounts = &mut context.accounts;
+    super::helper::require_helper(
+        accounts.helper.as_mut(),
+        accounts.currency.address(),
+        accounts.payer.address(),
+        &accounts.verification.recipient,
+        false,
+    )?;
     admit(
         Work {
             payer: &accounts.payer,
@@ -771,6 +802,9 @@ pub struct BeginNativeProofAccountConstraints {
     pub epoch: Account<NativeEpoch>,
     #[account(init,payer=payer,seeds=[b"native-proof",currency.address().as_ref(),epoch.address().as_ref(),payer.address().as_ref(),&transcript],bump)]
     pub verification: Account<NativeVerification>,
+    /// The recipient's authorization of this payer; required when payer != recipient.
+    #[account(mut)]
+    pub helper: Option<Account<NativeHelper>>,
     pub system_program: Program<System>,
     /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
     #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]
@@ -812,6 +846,8 @@ pub struct AdmitNativeProofAccountConstraints {
     pub commitment: Account<NativeCommitment>,
     #[account(init_if_needed,payer=payer,seeds=[b"native-claim",epoch.address().as_ref(),verification.recipient.as_ref()],bump)]
     pub claim: Account<NativeClaim>,
+    /// The recipient's authorization of this payer; required when payer != recipient.
+    pub helper: Option<Account<NativeHelper>>,
     pub system_program: Program<System>,
     /// CHECK: canonical runtime instructions authenticate the adjacent epoch step.
     #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]

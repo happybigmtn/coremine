@@ -1,5 +1,7 @@
 //! The actual Kit client sends signed wire transactions to a persistent local
 //! SVM. This is an IPC test transport, not a claim about public RPC or latency.
+#[allow(dead_code, unused_imports)]
+mod common;
 use anchor_lang::{Discriminator, Id};
 use anchor_v2_testing::{litesvm::LiteSVM, Keypair, Signer, VersionedTransaction};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -148,7 +150,7 @@ fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: a
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
         "programs":{
             "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-                include_bytes!("../../../target/deploy/solana.so"),"7d06e21031308fc57e5be69d6f25e969d92fe9fa7f2e5718a1591d16941f3d0b"),
+                include_bytes!("../../../target/deploy/solana.so"),"38b014c9f38d95cae9b839997ad2175d3c365f950c74b17c7e2be6ec991cb121"),
             "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
                 include_bytes!("../../../target/deploy/coremine_token_gate.so"),"b411e7cd461aa8887a977d2d3739eb4a1aac5df8d6119aeb0dd313c6360cbdec"),
             "token":native_admission_program_input(bank,token,token_loader,&token_code,token_sha),
@@ -441,9 +443,9 @@ impl Scenario {
     /// plus staged membership, minus atomic cleanup's saving, plus a competitor's start.
     fn mining_transactions(&self) -> u64 {
         let base = match self.authority {
-            Authority::Pda => 107,
-            Authority::Key | Authority::Detached => 105,
-            Authority::Gift => 104,
+            Authority::Pda => 74,
+            Authority::Key | Authority::Detached => 72,
+            Authority::Gift => 71,
         };
         let membership = match self.evidence {
             Evidence::Direct => 0,
@@ -966,6 +968,29 @@ fn run_native_client_scenario(scenario: Scenario) {
                         "actual Kit signed packet exceeds limit"
                     );
                     let tx: VersionedTransaction = wincode::deserialize(&bytes).unwrap();
+                    // A client that mines for a recipient it does not sign for holds a
+                    // record the recipient authorized with `register_helper`; the bridge
+                    // writes that record (the signed path is covered in helper.rs).
+                    {
+                        let keys = tx.message.static_account_keys();
+                        for instruction in tx.message.instructions() {
+                            let data = &instruction.data;
+                            let disc = solana::instruction::BeginNativeProof::DISCRIMINATOR;
+                            if data.starts_with(disc) && instruction.accounts.len() > 4 {
+                                let at = disc.len();
+                                let recipient = anchor_lang::Address::try_from(&data[at + 32..at + 64]).unwrap();
+                                let payer_key = keys[usize::from(instruction.accounts[0])];
+                                if recipient != payer_key {
+                                    let currency = keys[usize::from(instruction.accounts[1])];
+                                    let record = keys[usize::from(instruction.accounts[4])];
+                                    if record != solana::id() {
+                                        let made = common::install_helper_record(&mut svm, currency, recipient, payer_key);
+                                        assert_eq!(made, record, "client derives the same helper record");
+                                    }
+                                }
+                            }
+                        }
+                    }
                     let signature = tx.signatures[0].to_string();
                     if method == "simulateTransaction" {
                         assert_eq!(params[1]["sigVerify"], false);
@@ -1188,7 +1213,7 @@ fn run_native_client_scenario(scenario: Scenario) {
         assert_eq!(lost, scenario.lost_responses());
         assert!(held.is_none());
         // Currency creation, then exactly one transaction per worker journal action (the first
-        // epoch's start and seed, then per epoch its commitment, 96 proof-phase submissions,
+        // epoch's start and seed, then per epoch its commitment, 63 proof-phase submissions,
         // collection and one atomic cleanup); refused preflights, the kill and resume add none.
         assert_eq!(committed, 1 + worker_committed.unwrap(),
             "only currency creation and the worker's journal actions commit");

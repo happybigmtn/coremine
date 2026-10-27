@@ -448,6 +448,13 @@ pub fn admit_native_root_proof(
     context: &mut Context<AdmitNativeRootProofAccountConstraints>,
 ) -> Result<()> {
     let accounts = &mut context.accounts;
+    super::helper::require_helper(
+        accounts.helper.as_mut(),
+        accounts.currency.address(),
+        accounts.payer.address(),
+        &accounts.verification.recipient,
+        false,
+    )?;
     admit(
         Work {
             payer: &accounts.payer,
@@ -504,6 +511,8 @@ pub struct AdmitNativeRootProofAccountConstraints {
     pub membership: Account<NativeRootPath>,
     #[account(init_if_needed,payer=payer,seeds=[b"native-claim",epoch.address().as_ref(),verification.recipient.as_ref()],bump)]
     pub claim: Account<NativeClaim>,
+    /// The recipient's authorization of this payer; required when payer != recipient.
+    pub helper: Option<Account<NativeHelper>>,
     pub system_program: Program<System>,
     /// CHECK: canonical runtime instructions only.
     #[account(address=address!("Sysvar1nstructions1111111111111111111111111"))]

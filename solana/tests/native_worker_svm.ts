@@ -384,7 +384,7 @@ for (;;) {
     assert.equal((status.currentEpoch as Record<string, unknown>).journey, "0001");
     assert.equal((status.currentEpoch as Record<string, unknown>).epochNumber, "1");
     assert.deepEqual(status.budget, { balanceLamports: "50000000", reserveLamports: "1000000",
-      budgetLeftLamports: "49000000", epochRequirementLamports: "111300000", newEpochFunded: false });
+      budgetLeftLamports: "49000000", epochRequirementLamports: "108000000", newEpochFunded: false });
     // Funds return: the running worker opens the next epoch's journey, whose miner is held.
     await writeFile(join(worker, "hold-miner"), "", { mode: 0o600 });
     payerCeiling = undefined; stage = "sigterm";
@@ -433,7 +433,7 @@ for (let number = 1n; number <= EPOCHS; number++) {
   const completed = await completedActions(join(journeys, name, "mining", "journey.json"));
   for (const action of ["commit", "begin", "admit", "collect", "close-direct-v1"])
     assert.equal(completed.filter((item) => item === action).length, 1, `${action} of epoch ${number}`);
-  assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 89);
+  assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 56);
   assert.equal(new Set(completed).size, completed.length, `no action of epoch ${number} repeats`);
   const bootstrap = await completedActions(join(journeys, name, "bootstrap", "epoch-bootstrap-v1.json"));
   // The first epoch is started and seeded by the worker; later ones by the advance that the
@@ -484,7 +484,7 @@ assert.deepEqual(status.epochs, expectedEpochs);
 assert.deepEqual(status.totals, { epochsCollected: 2, epochsExpired: 0, transactions: committed, failedTransactions: 0,
   feeLamports: fees.toString(), rewardTokens: tokens.amount.toString() });
 assert.deepEqual(status.budget, { balanceLamports: balanceAfter.toString(), reserveLamports: "1000000",
-  budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "111300000",
+  budgetLeftLamports: (balanceAfter - 1_000_000n).toString(), epochRequirementLamports: "108000000",
   newEpochFunded: true });
 
 // Resuming a finished state root mines nothing more and sends nothing.

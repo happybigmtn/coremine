@@ -1257,7 +1257,7 @@ for (let ticks = 0; ticks < 400; ticks++) {
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
     break;
   if (phase === "collect-only" && checkpoint.completedActions.includes("collect")) break;
-  if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===89)break;
+  if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===56)break;
   if(aggregate && phase==="membership-resume") {
     const state=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
     const prepared=prepareNativeAggregateV1(aggregatePlan,Uint8Array.from(Buffer.from(state.commitment.replace(/^0x/,""),"hex")));
@@ -1346,14 +1346,14 @@ if (phase === "collect" || phase === "closed-restart") {
     );
   assert.equal(
     checkpoint.completedActions.filter((a) => a.startsWith("advance:")).length,
-    89,
+    56,
   );
   const extra=aggregate?2+Math.ceil((aggregatePlan.kind==="root"?aggregatePlan.siblings.length:Math.ceil(Math.log2(aggregatePlan.commitments.length)))/8):0;
   // Direct PDA fixtures retire approval outside the worker. Aggregate fixtures
   // leave it live, so the worker must journal its one rent-refund transaction.
   const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
   assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
-  assert.equal(checkpoint.completedActions.length, (paid?102:101)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic" || coldMode?2:0));
+  assert.equal(checkpoint.completedActions.length, (paid?69:68)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic" || coldMode?2:0));
   if(cleanupMode === "atomic" || cleanupMode === "budget-atomic" || coldMode) {
     for(const action of ["close-progress","close-claim","close-commitment"])
       assert.equal(checkpoint.completedActions.includes(action),false,"one bundle is journaled without inventing per-item transactions");

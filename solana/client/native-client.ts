@@ -1726,6 +1726,7 @@ export class NativeMiningClient {
               currency: this.options.currency,
               epoch: this.options.epoch,
               verification,
+              helper: await this.helperAccount(),
               systemProgram: SYSTEM,
             },
           },
@@ -1784,7 +1785,7 @@ export class NativeMiningClient {
         return this.submit(`root-path:${stored.cursor}`,writes[0]);
       }
       const accounts={payer:this.options.signer.address,currency:this.options.currency,epoch:this.options.epoch,
-        verification,membership:path.membership,claim,systemProgram:SYSTEM,instructions:INSTRUCTIONS};
+        verification,membership:path.membership,claim,helper:await this.helperAccount(),systemProgram:SYSTEM,instructions:INSTRUCTIONS};
       if(this.paidTip?.pdaAuthorization)return this.submitPdaRootAdmission(config,epoch,{...accounts,
         tipTerms:await deriveNativeTipV1(claim,PROGRAM),consent:await deriveNativePdaTipConsentV1(claim,PROGRAM)});
       if(this.paidTip) {
@@ -1825,9 +1826,26 @@ export class NativeMiningClient {
           verification,
           commitment,
           claim,
+          helper: await this.helperAccount(),
           systemProgram: SYSTEM,
         },
       }),
+    );
+  }
+
+  /**
+   * The recipient's helper record for this payer, or the program ID (an absent
+   * optional account) when the payer is the recipient and needs none. A payer
+   * that is not the recipient must hold a record the recipient signed with
+   * `register_helper`; the program refuses the proof without it.
+   */
+  private async helperAccount(): Promise<Address> {
+    if (this.options.signer.address === this.options.recipient) return PROGRAM;
+    return this.pda(
+      "native-helper",
+      addrBytes(this.options.currency),
+      addrBytes(this.options.recipient),
+      addrBytes(this.options.signer.address),
     );
   }
 }

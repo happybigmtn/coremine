@@ -4,6 +4,14 @@
 //! (mod N)` with `r = 2^T mod ℓ`, after 64 Miller-Rabin rounds on the
 //! hash-derived prime `ℓ`.
 //!
+//! The two powers are evaluated together (Straus/Shamir interleaving): one
+//! shared squaring chain over the 256 exponent bits of `ℓ` and `r`, with at most
+//! one multiplication per bit by `π`, `g` or the precomputed `π·g`. That halves
+//! the squarings and drops the multiplications from about one per set bit of each
+//! exponent to about three per four bits, so the RSA work is 32 steps, not 64.
+//! The accumulator is kept in Montgomery form between steps. The predicate is the
+//! same, so every proof, commitment and claim already accepted stays valid.
+//!
 //! Two adapters drive it. The native proof path (`advance_native_proof`) binds
 //! the payload to its currency, epoch and recipient; the retained feasibility
 //! harness (`verify_software_chunk`) binds it to a published EVM context. On the
@@ -77,9 +85,12 @@ pub const PRIMALITY_ROUNDS: u64 = 64;
 pub const ROUNDS_PER_STEP: u64 = 3;
 /// Bits of each RSA exponent (`ℓ`, then `r`), processed most significant first.
 pub const EXPONENT_BITS: u64 = 256;
-/// Exponent bits per RSA step: one modular squaring each, plus one modular
-/// multiplication per set bit.
+/// Exponent bits per RSA step: one modular squaring each, plus at most one
+/// modular multiplication (by `π`, `g` or `π·g`).
 pub const BITS_PER_STEP: u64 = 8;
+/// The most rounds or exponent bits one batched step may ask for; the runtime's
+/// compute limit, not this bound, is what refuses an oversized step.
+pub const MAXIMUM_STEP_WORK: u64 = 256;
 
 /// Verifier phases, as stored in `Verification::phase`.
 pub mod phase {
@@ -89,23 +100,19 @@ pub mod phase {
     pub const PRIMALITY: u64 = 1;
     /// The residual `r = 2^T mod ℓ`.
     pub const RESIDUAL: u64 = 2;
-    /// `π^ℓ mod N`.
-    pub const PROOF_POWER: u64 = 3;
-    /// `g^r mod N`.
-    pub const BASE_POWER: u64 = 4;
-    /// The final comparison with `±y`.
-    pub const CHECK: u64 = 5;
+    /// `π^ℓ · g^r mod N` by one shared squaring chain; its last step compares
+    /// the product with `±y`.
+    pub const COMBINED_POWER: u64 = 3;
     /// The predicate holds.
-    pub const VERIFIED: u64 = 6;
+    pub const VERIFIED: u64 = 4;
 }
 
-/// Every verifier step of one proof: binding, primality, residual, the two RSA
-/// powers and the check (89).
+/// Every verifier step of one proof at the default step sizes: binding,
+/// primality, residual and the combined RSA power with its check (56).
 pub const STEPS: u64 = 1
     + PRIMALITY_ROUNDS.div_ceil(ROUNDS_PER_STEP)
     + 1
-    + 2 * EXPONENT_BITS.div_ceil(BITS_PER_STEP)
-    + 1;
+    + EXPONENT_BITS.div_ceil(BITS_PER_STEP);
 
 /// The compute-unit envelope of one verifier step's whole transaction: compute
 /// budget, epoch-advance prefix and the step. The heaviest is an RSA step whose
@@ -141,8 +148,11 @@ pub fn primality_slice(candidate: &[u8], first_round: u64, end_round: u64) -> Re
         let witness = U512::from_le_slice(&wide)
             .rem_vartime(&divisor)
             .wrapping_add(&U256::from_u64(2));
+        // The base, exponent and modulus are public, so the variable-time
+        // exponentiation leaks nothing and costs far fewer compute units than
+        // the constant-time ladder.
         let result = FixedMontyForm::new(&witness, &params)
-            .pow(&exponent)
+            .pow_vartime(&exponent)
             .retrieve();
         require!(
             result == U256::ONE || result == minus_one,
@@ -188,7 +198,6 @@ fn check_operands(state: &Verification) -> Result<()> {
 fn start(state: &mut Verification) {
     state.phase = phase::PRIMALITY;
     state.accumulator = [0; 256];
-    state.accumulator[0] = 1;
 }
 
 /// The first step: an unverified, completely uploaded payload with valid
@@ -208,15 +217,30 @@ pub(crate) fn begin(state: &mut Verification) -> Result<()> {
     Ok(())
 }
 
-/// One verifier step after binding. Fails, leaving the state unchanged, when
-/// the predicate does not hold.
+/// One verifier step after binding, at the default step size. Fails, leaving the
+/// state unchanged, when the predicate does not hold.
 pub(crate) fn advance(state: &mut Verification) -> Result<()> {
+    advance_batch(state, None)
+}
+
+/// One verifier step that does `work` units: Miller-Rabin rounds in the
+/// primality phase, exponent bits in the combined-power phase (`None` is the
+/// default step size, and the other phases ignore it). A larger step is the same
+/// state machine run further in one transaction, so it changes no result, only
+/// how many transactions carry it.
+pub(crate) fn advance_batch(state: &mut Verification, work: Option<u64>) -> Result<()> {
     require!(state.verified == 0, MiningError::AlreadyVerified);
+    if let Some(work) = work {
+        require!(
+            work > 0 && work <= MAXIMUM_STEP_WORK,
+            MiningError::InvalidOperand
+        );
+    }
     match state.phase {
         phase::PRIMALITY => {
             let end = state
                 .next_round
-                .checked_add(ROUNDS_PER_STEP)
+                .checked_add(work.unwrap_or(ROUNDS_PER_STEP))
                 .ok_or(MiningError::InvalidOperand)?
                 .min(PRIMALITY_ROUNDS);
             primality_slice(&state.data[layout::PRIME], state.next_round, end)?;
@@ -225,91 +249,95 @@ pub(crate) fn advance(state: &mut Verification) -> Result<()> {
                 state.phase = phase::RESIDUAL;
             }
         }
-        phase::RESIDUAL => {
-            let ell = U256::from_le_slice(&state.data[layout::PRIME]);
-            let params =
-                FixedMontyParams::new_vartime(Odd::new(ell).expect("verified candidate is odd"));
-            let work = squarings(&state.data);
-            let residual = FixedMontyForm::new(&U256::from_u64(2), &params)
-                .pow_bounded_exp(&U256::from_u64(work), 64)
-                .retrieve();
-            state.residual.copy_from_slice(&residual.to_le_bytes());
-            state.phase = phase::PROOF_POWER;
-        }
-        phase::PROOF_POWER | phase::BASE_POWER => rsa_step(state)?,
-        phase::CHECK => {
-            let n = U2048::from_le_slice(&state.data[layout::MODULUS]);
-            let params =
-                FixedMontyParams::new_vartime(Odd::new(n).expect("verified modulus is odd"));
-            let left = FixedMontyForm::new(&U2048::from_le_slice(&state.first_power), &params);
-            let right = FixedMontyForm::new(&U2048::from_le_slice(&state.accumulator), &params);
-            let mut result = left.mul(&right).retrieve();
-            if result > n.shr_vartime(1) {
-                result = n.wrapping_sub(&result);
-            }
-            require!(
-                result == U2048::from_le_slice(&state.data[layout::RESULT]),
-                MiningError::InvalidProof
-            );
-            state.verified = 1;
-            state.phase = phase::VERIFIED;
-        }
+        phase::RESIDUAL => residual(state)?,
+        phase::COMBINED_POWER => combined_step(state, work.unwrap_or(BITS_PER_STEP))?,
         _ => return Err(MiningError::InvalidOperand.into()),
     }
     Ok(())
 }
 
+/// `r = 2^T mod ℓ`, then the start of the combined power: the accumulator is one
+/// and `first_power` holds `π·g`, both in Montgomery form.
 #[inline(never)]
-fn rsa_step(state: &mut Verification) -> Result<()> {
+fn residual(state: &mut Verification) -> Result<()> {
+    let ell = U256::from_le_slice(&state.data[layout::PRIME]);
+    let ell_params =
+        FixedMontyParams::new_vartime(Odd::new(ell).expect("verified candidate is odd"));
+    let work = squarings(&state.data);
+    let residual = FixedMontyForm::new(&U256::from_u64(2), &ell_params)
+        .pow_bounded_exp(&U256::from_u64(work), 64)
+        .retrieve();
+    state.residual.copy_from_slice(&residual.to_le_bytes());
     let n = U2048::from_le_slice(&state.data[layout::MODULUS]);
     let params = FixedMontyParams::new_vartime(Odd::new(n).expect("verified modulus is odd"));
-    let (base_bytes, exponent) = if state.phase == phase::PROOF_POWER {
-        (
-            &state.data[layout::PROOF],
-            U256::from_le_slice(&state.data[layout::PRIME]),
-        )
-    } else {
-        (
-            &state.data[layout::BASE],
-            U256::from_le_slice(&state.residual),
-        )
-    };
-    let base = FixedMontyForm::new(&U2048::from_le_slice(base_bytes), &params);
-    let mut accumulator = FixedMontyForm::new(&U2048::from_le_slice(&state.accumulator), &params);
+    let proof = FixedMontyForm::new(&U2048::from_le_slice(&state.data[layout::PROOF]), &params);
+    let base = FixedMontyForm::new(&U2048::from_le_slice(&state.data[layout::BASE]), &params);
+    state
+        .first_power
+        .copy_from_slice(&proof.mul(&base).as_montgomery().to_le_bytes());
+    state
+        .accumulator
+        .copy_from_slice(&FixedMontyForm::one(&params).as_montgomery().to_le_bytes());
+    state.processed_bits = 0;
+    state.phase = phase::COMBINED_POWER;
+    Ok(())
+}
+
+/// `bits` more bits of the shared squaring chain for `π^ℓ · g^r`, most
+/// significant first: square, then multiply by `π·g` when both exponent bits are
+/// set, by `π` when only `ℓ`'s is, by `g` when only `r`'s is. The step that
+/// reaches the last bit compares the product, folded to at most `N/2`, with `y`.
+#[inline(never)]
+fn combined_step(state: &mut Verification, bits: u64) -> Result<()> {
+    let n = U2048::from_le_slice(&state.data[layout::MODULUS]);
+    let params = FixedMontyParams::new_vartime(Odd::new(n).expect("verified modulus is odd"));
+    let proof = FixedMontyForm::new(&U2048::from_le_slice(&state.data[layout::PROOF]), &params);
+    let base = FixedMontyForm::new(&U2048::from_le_slice(&state.data[layout::BASE]), &params);
+    let both = FixedMontyForm::from_montgomery(U2048::from_le_slice(&state.first_power), &params);
+    let mut accumulator =
+        FixedMontyForm::from_montgomery(U2048::from_le_slice(&state.accumulator), &params);
+    let ell = U256::from_le_slice(&state.data[layout::PRIME]);
+    let residual = U256::from_le_slice(&state.residual);
     let end = state
         .processed_bits
-        .checked_add(BITS_PER_STEP)
+        .checked_add(bits)
         .ok_or(MiningError::InvalidOperand)?
         .min(EXPONENT_BITS);
     for position in state.processed_bits..end {
+        let bit = u32::try_from(
+            (EXPONENT_BITS - 1)
+                .checked_sub(position)
+                .ok_or(MiningError::InvalidOperand)?,
+        )
+        .map_err(|_| MiningError::InvalidOperand)?;
         accumulator = accumulator.square();
-        if exponent.bit_vartime(
-            u32::try_from(
-                (EXPONENT_BITS - 1)
-                    .checked_sub(position)
-                    .ok_or(MiningError::InvalidOperand)?,
-            )
-            .map_err(|_| MiningError::InvalidOperand)?,
-        ) {
-            accumulator = accumulator.mul(&base);
+        match (ell.bit_vartime(bit), residual.bit_vartime(bit)) {
+            (true, true) => accumulator = accumulator.mul(&both),
+            (true, false) => accumulator = accumulator.mul(&proof),
+            (false, true) => accumulator = accumulator.mul(&base),
+            (false, false) => {}
         }
     }
-    state
-        .accumulator
-        .copy_from_slice(&accumulator.retrieve().to_le_bytes());
     state.processed_bits = end;
-    if end == EXPONENT_BITS {
-        state.processed_bits = 0;
-        if state.phase == phase::PROOF_POWER {
-            state.first_power = state.accumulator;
-            state.accumulator = [0; 256];
-            state.accumulator[0] = 1;
-        }
-        state.phase = state
-            .phase
-            .checked_add(1)
-            .ok_or(MiningError::InvalidOperand)?;
+    if end < EXPONENT_BITS {
+        state
+            .accumulator
+            .copy_from_slice(&accumulator.as_montgomery().to_le_bytes());
+        return Ok(());
     }
+    let mut result = accumulator.retrieve();
+    if result > n.shr_vartime(1) {
+        result = n.wrapping_sub(&result);
+    }
+    require!(
+        result == U2048::from_le_slice(&state.data[layout::RESULT]),
+        MiningError::InvalidProof
+    );
+    state.accumulator = [0; 256];
+    state.first_power = [0; 256];
+    state.processed_bits = 0;
+    state.verified = 1;
+    state.phase = phase::VERIFIED;
     Ok(())
 }
 

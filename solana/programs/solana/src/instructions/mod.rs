@@ -3,6 +3,7 @@ pub(crate) mod admission;
 pub(crate) mod prefix;
 pub(crate) mod epoch_hash;
 pub mod native;
+pub mod helper;
 
 pub mod airdrop;
 

@@ -120,6 +120,7 @@ pub fn automatic_prefix(
         (solana::instruction::BeginNativeProof::DISCRIMINATOR, 1),
         (solana::instruction::WriteNativeProof::DISCRIMINATOR, 3),
         (solana::instruction::AdvanceNativeProof::DISCRIMINATOR, 0),
+        (solana::instruction::AdvanceNativeProofBatch::DISCRIMINATOR, 0),
         (solana::instruction::AdmitNativeProof::DISCRIMINATOR, 1),
         (solana::instruction::CollectNativeClaim::DISCRIMINATOR, 1),
         (solana::instruction::AdmitNativeTip::DISCRIMINATOR, 1),
@@ -181,6 +182,7 @@ pub fn send(
     // Each submitted transaction has a fresh recent blockhash. Arithmetic resume
     // additionally checks an onchain sequence rather than relying on signatures.
     svm.expire_blockhash();
+    let instruction = with_helper_record(svm, payer, instruction);
     let stage = [
         (
             solana::instruction::CreateCurrencyV2::DISCRIMINATOR,
@@ -293,6 +295,7 @@ pub fn send(
 }
 pub fn refuses(svm: &mut LiteSVM, payer: &Keypair, instruction: Instruction, code: u32) {
     svm.expire_blockhash();
+    let instruction = with_helper_record(svm, payer, instruction);
     let tx = transaction(svm, payer, None, instruction);
     let failure = svm.send_transaction(tx).unwrap_err();
     println!(
@@ -486,6 +489,16 @@ pub fn commitment(
     commitment
 }
 pub fn begin(payer: &Keypair, currency: Address, epoch: Address, p: &Proof) -> Instruction {
+    begin_with(payer, currency, epoch, p, None)
+}
+/// `begin` naming the recipient's helper record, when the payer is not the recipient.
+pub fn begin_with(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    helper: Option<Address>,
+) -> Instruction {
     ix(
         solana::instruction::BeginNativeProof {
             transcript: p.transcript,
@@ -493,6 +506,7 @@ pub fn begin(payer: &Keypair, currency: Address, epoch: Address, p: &Proof) -> I
             hint: p.hint,
         },
         solana::accounts::BeginNativeProofAccountConstraints {
+            helper,
             instructions: solana_sdk_ids::sysvar::instructions::id(),
             payer: payer.pubkey(),
             currency,
@@ -503,7 +517,17 @@ pub fn begin(payer: &Keypair, currency: Address, epoch: Address, p: &Proof) -> I
     )
 }
 pub fn upload(svm: &mut LiteSVM, payer: &Keypair, currency: Address, epoch: Address, p: &Proof) {
-    send(svm, payer, None, begin(payer, currency, epoch, p));
+    upload_with(svm, payer, currency, epoch, p, None);
+}
+pub fn upload_with(
+    svm: &mut LiteSVM,
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    helper: Option<Address>,
+) {
+    send(svm, payer, None, begin_with(payer, currency, epoch, p, helper));
     let account = svm.get_account(&p.address).unwrap();
     println!(
         "{}",
@@ -547,9 +571,21 @@ pub fn admit(
     p: &Proof,
     commitment: Address,
 ) -> Instruction {
+    admit_with(payer, currency, epoch, p, commitment, None)
+}
+/// `admit` naming the recipient's helper record, when the payer is not the recipient.
+pub fn admit_with(
+    payer: &Keypair,
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    commitment: Address,
+    helper: Option<Address>,
+) -> Instruction {
     ix(
         solana::instruction::AdmitNativeProof {},
         solana::accounts::AdmitNativeProofAccountConstraints {
+            helper,
             instructions: solana_sdk_ids::sysvar::instructions::id(),
             payer: payer.pubkey(),
             currency,
@@ -1059,3 +1095,146 @@ pub fn pda_work_call(
 
 /// The fixed address tests install the advance proxy controller at.
 pub const ADVANCE_PROXY: Address = Address::new_from_array([37; 32]);
+
+pub fn helper_address(currency: Address, recipient: Address, helper: Address) -> Address {
+    Address::find_program_address(
+        &[
+            b"native-helper",
+            currency.as_ref(),
+            recipient.as_ref(),
+            helper.as_ref(),
+        ],
+        &solana::id(),
+    )
+    .0
+}
+pub fn register_helper_instruction(
+    recipient: &Keypair,
+    currency: Address,
+    helper: Address,
+    expires: u64,
+    max_claims: u64,
+) -> Instruction {
+    ix(
+        solana::instruction::RegisterHelper {
+            helper,
+            expires,
+            max_claims,
+        },
+        solana::accounts::RegisterHelperAccountConstraints {
+            recipient: recipient.pubkey(),
+            currency,
+            record: helper_address(currency, recipient.pubkey(), helper),
+            system_program: System::id(),
+        },
+    )
+}
+pub fn revoke_helper_instruction(recipient: Address, record: Address) -> Instruction {
+    ix(
+        solana::instruction::RevokeHelper {},
+        solana::accounts::RevokeHelperAccountConstraints { recipient, record },
+    )
+}
+
+/// One batched verifier step of `work` rounds or exponent bits.
+pub fn advance_batch(
+    currency: Address,
+    epoch: Address,
+    p: &Proof,
+    expected_sequence: u64,
+    work: u64,
+) -> Instruction {
+    ix(
+        solana::instruction::AdvanceNativeProofBatch {
+            expected_sequence,
+            work,
+        },
+        solana::accounts::AdvanceNativeProofAccountConstraints {
+            instructions: solana_sdk_ids::sysvar::instructions::id(),
+            currency,
+            epoch,
+            verification: p.address,
+        },
+    )
+}
+
+thread_local! {
+    /// When set, `send` and `refuses` do not provide a missing helper record, so a
+    /// test sees exactly the account list it built.
+    static STRICT_HELPER: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+/// Opts the current test out of the legacy convenience below.
+pub fn strict_helper() {
+    STRICT_HELPER.with(|flag| flag.set(true));
+}
+/// Scenarios written before helper records had a payer other than the recipient
+/// begin and admit proofs for someone else. For those, and only when the
+/// instruction left its optional `helper` account empty, this installs a record
+/// as if the recipient had signed `register_helper` for the payer (a test
+/// shortcut that writes the account directly; the signed path is tested in
+/// `helper.rs`) and points the instruction at it.
+pub fn with_helper_record(svm: &mut LiteSVM, payer: &Keypair, mut instruction: Instruction) -> Instruction {
+    if STRICT_HELPER.with(|flag| flag.get()) {
+        return instruction;
+    }
+    // (instruction, the helper's position in its account list, the verification's)
+    let (helper_at, recipient) = if instruction
+        .data
+        .starts_with(solana::instruction::BeginNativeProof::DISCRIMINATOR)
+    {
+        // transcript (32), recipient (32), hint (2) follow the discriminator.
+        let at = solana::instruction::BeginNativeProof::DISCRIMINATOR.len();
+        (4, Address::try_from(&instruction.data[at + 32..at + 64]).unwrap())
+    } else if instruction
+        .data
+        .starts_with(solana::instruction::AdmitNativeProof::DISCRIMINATOR)
+        || instruction
+            .data
+            .starts_with(solana::instruction::AdmitNativeRootProof::DISCRIMINATOR)
+    {
+        let verification = instruction.accounts[3].pubkey;
+        let Some(account) = svm.get_account(&verification) else {
+            return instruction;
+        };
+        let state: solana::NativeVerification = *bytemuck::from_bytes(&account.data[8..]);
+        (6, state.recipient)
+    } else {
+        return instruction;
+    };
+    if instruction.accounts[helper_at].pubkey != solana::id() || recipient == payer.pubkey() {
+        return instruction;
+    }
+    let currency = instruction.accounts[1].pubkey;
+    let record = install_helper_record(svm, currency, recipient, payer.pubkey());
+    instruction.accounts[helper_at].pubkey = record;
+    instruction.accounts[helper_at].is_writable = helper_at == 4;
+    instruction
+}
+
+/// Write a generous helper record for (`currency`, `recipient`, `helper`) as if the
+/// recipient had signed `register_helper`, unless one exists; returns its address.
+/// Test-only shortcut for bridges that drive full client flows with a relayer.
+pub fn install_helper_record(svm: &mut LiteSVM, currency: Address, recipient: Address, helper: Address) -> Address {
+    let record = helper_address(currency, recipient, helper);
+    if svm.get_account(&record).is_none() {
+        let mut state: solana::NativeHelper = bytemuck::Zeroable::zeroed();
+        state.currency = currency;
+        state.recipient = recipient;
+        state.helper = helper;
+        state.expires = u64::MAX / 2;
+        state.max_claims = u64::MAX / 2;
+        state.bump = Address::find_program_address(
+            &[b"native-helper", currency.as_ref(), recipient.as_ref(), helper.as_ref()],
+            &solana::id(),
+        )
+        .1;
+        let mut data = solana::NativeHelper::DISCRIMINATOR.to_vec();
+        data.extend_from_slice(bytemuck::bytes_of(&state));
+        let mut account = svm.get_account(&helper).unwrap_or_default();
+        account.owner = solana::id();
+        account.lamports = svm.minimum_balance_for_rent_exemption(data.len());
+        account.data = data;
+        svm.set_account(record, account).unwrap();
+    }
+    record
+}

@@ -37,25 +37,28 @@ fn every_native_proof_step_stays_under_the_verifier_compute_envelope() {
         mine.open_proof_window(epoch);
         mine.upload(epoch, &proof);
         let units = mine.verify(epoch, &proof);
-        // One binding step, 22 primality steps (64 rounds, 3 per step), the
-        // residual, 32 + 32 RSA steps (256 exponent bits, 8 per step), the check.
-        assert_eq!(units.len(), 89);
+        // One binding step, the primality steps (64 rounds, ROUNDS_PER_STEP per step),
+        // the residual and 32 combined-power steps (256 exponent bits, 8 per step;
+        // the last also checks the result).
         assert_eq!(units.len() as u64, STEPS);
 
-        // RSA steps cost one squaring per exponent bit plus one multiplication
-        // per set bit, so an exponent byte of all ones is the worst case, which
-        // a given proof's exponents (ℓ, then r) may not contain. Extrapolate
-        // each measured RSA step to eight set bits with the fitted cost of one
-        // multiplication.
+        // Combined-power steps cost one squaring per exponent bit plus one
+        // multiplication per bit where ℓ or r has a set bit, so a window where
+        // every bit position has one is the worst case, which a given proof's
+        // exponents may not contain. Extrapolate each measured step to eight
+        // multiplications with the fitted cost of one multiplication.
         let first_rsa = (1 + PRIMALITY_ROUNDS.div_ceil(ROUNDS_PER_STEP) + 1) as usize;
         let per_power = (EXPONENT_BITS / BITS_PER_STEP) as usize;
         let state: solana::NativeVerification = mine.state(proof.address);
-        let exponents = [&proof.data[layout::PRIME], &state.core.residual[..]];
-        let rsa: Vec<(u32, u64)> = (0..2 * per_power)
+        // The state's residual is cleared at the end, so recompute r = 2^T mod ℓ.
+        let _ = &state;
+        let residual = residual_of(&proof.data);
+        let exponents = [&proof.data[layout::PRIME], &residual[..]];
+        let rsa: Vec<(u32, u64)> = (0..per_power)
             .map(|index| {
-                let exponent = exponents[index / per_power];
                 // Bits are processed most significant first; integers are little-endian.
-                let set = exponent[exponent.len() - 1 - index % per_power].count_ones();
+                let at = exponents[0].len() - 1 - index;
+                let set = (exponents[0][at] | exponents[1][at]).count_ones();
                 (set, units[first_rsa + index])
             })
             .collect();
@@ -131,4 +134,16 @@ fn every_native_proof_step_stays_under_the_verifier_compute_envelope() {
              {worst} CU, above the {STEP_COMPUTE_UNITS} CU envelope"
         );
     }
+}
+
+/// `r = 2^T mod ℓ` as 32 little-endian bytes, from a proof payload.
+fn residual_of(data: &[u8]) -> [u8; 32] {
+    use num_bigint::BigUint;
+    let ell = BigUint::from_bytes_le(&data[layout::PRIME]);
+    let work = u64::from_le_bytes(data[layout::SQUARINGS].try_into().unwrap());
+    let r = BigUint::from(2u8).modpow(&BigUint::from(work), &ell);
+    let mut out = [0u8; 32];
+    let bytes = r.to_bytes_le();
+    out[..bytes.len()].copy_from_slice(&bytes);
+    out
 }

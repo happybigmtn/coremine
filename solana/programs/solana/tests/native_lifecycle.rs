@@ -349,7 +349,7 @@ fn native_token_lifecycle_with_airdrop(
         sequence += 1;
         assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 0);
     }
-    assert_eq!(sequence, 89);
+    assert_eq!(sequence, 56);
     assert_eq!(
         state::<solana::NativeVerification>(&svm, b.address)
             .core
@@ -407,7 +407,7 @@ fn native_token_lifecycle_with_airdrop(
         a.data.clone(),
     );
     upload(&mut svm, &second, currency, epoch, &replay);
-    for sequence in 0..89 {
+    for sequence in 0..56 {
         send(
             &mut svm,
             &second,
@@ -917,7 +917,7 @@ fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
         data,
     );
     upload(&mut svm, &payer, currency, epoch, &bad);
-    for sequence in 0..88 {
+    for sequence in 0..55 {
         send(
             &mut svm,
             &payer,
@@ -931,7 +931,7 @@ fn native_configured_domain_and_equation_mutations_cannot_register_claims() {
             .next_round,
         64
     );
-    refuses(&mut svm, &payer, advance(currency, epoch, &bad, 88), 6004);
+    refuses(&mut svm, &payer, advance(currency, epoch, &bad, 55), 6004);
     refuses(
         &mut svm,
         &payer,

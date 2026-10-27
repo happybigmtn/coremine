@@ -313,6 +313,13 @@ export type Solana = {
           "writable": true
         },
         {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "optional": true
+        },
+        {
           "name": "systemProgram",
           "address": "11111111111111111111111111111111"
         },
@@ -360,6 +367,13 @@ export type Solana = {
         {
           "name": "claim",
           "writable": true
+        },
+        {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "optional": true
         },
         {
           "name": "systemProgram",
@@ -659,6 +673,48 @@ export type Solana = {
       "args": [
         {
           "name": "expectedSequence",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "advanceNativeProofBatch",
+      "discriminator": [
+        161,
+        153,
+        141,
+        222,
+        106,
+        30,
+        212,
+        104
+      ],
+      "accounts": [
+        {
+          "name": "currency"
+        },
+        {
+          "name": "epoch"
+        },
+        {
+          "name": "verification",
+          "writable": true
+        },
+        {
+          "name": "instructions",
+          "docs": [
+            "CHECK: canonical runtime instructions authenticate the adjacent epoch step."
+          ],
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "expectedSequence",
+          "type": "u64"
+        },
+        {
+          "name": "work",
           "type": "u64"
         }
       ]
@@ -1118,6 +1174,14 @@ export type Solana = {
               }
             ]
           }
+        },
+        {
+          "name": "helper",
+          "docs": [
+            "The recipient's authorization of this payer; required when payer != recipient."
+          ],
+          "writable": true,
+          "optional": true
         },
         {
           "name": "systemProgram",
@@ -2482,6 +2546,113 @@ export type Solana = {
       ]
     },
     {
+      "name": "registerHelper",
+      "discriminator": [
+        190,
+        255,
+        216,
+        112,
+        18,
+        201,
+        129,
+        125
+      ],
+      "accounts": [
+        {
+          "name": "recipient",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "currency"
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  97,
+                  116,
+                  105,
+                  118,
+                  101,
+                  45,
+                  104,
+                  101,
+                  108,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "currency"
+              },
+              {
+                "kind": "account",
+                "path": "recipient"
+              },
+              {
+                "kind": "arg",
+                "path": "helper"
+              }
+            ]
+          }
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "helper",
+          "type": "pubkey"
+        },
+        {
+          "name": "expires",
+          "type": "u64"
+        },
+        {
+          "name": "maxClaims",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "revokeHelper",
+      "discriminator": [
+        104,
+        136,
+        61,
+        110,
+        236,
+        85,
+        192,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "recipient",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "record"
+          ]
+        },
+        {
+          "name": "record",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "softwareMultiply",
       "discriminator": [
         34,
@@ -2871,6 +3042,19 @@ export type Solana = {
       ]
     },
     {
+      "name": "nativeHelper",
+      "discriminator": [
+        201,
+        56,
+        40,
+        190,
+        109,
+        25,
+        102,
+        142
+      ]
+    },
+    {
       "name": "nativePdaTipConsent",
       "discriminator": [
         228,
@@ -3130,6 +3314,22 @@ export type Solana = {
     {
       "code": 6021,
       "name": "invalidPdaTipConsent"
+    },
+    {
+      "code": 6022,
+      "name": "helperNotAuthorized"
+    },
+    {
+      "code": 6023,
+      "name": "helperExpired"
+    },
+    {
+      "code": 6024,
+      "name": "helperQuotaExhausted"
+    },
+    {
+      "code": 6025,
+      "name": "helperTermsInvalid"
     }
   ],
   "types": [
@@ -3734,6 +3934,58 @@ export type Solana = {
                 32
               ]
             }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nativeHelper",
+      "docs": [
+        "A recipient's authorization of one fee-paying helper key (see `instructions::helper`)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "currency",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "helper",
+            "type": "pubkey"
+          },
+          {
+            "name": "expires",
+            "type": "u64"
+          },
+          {
+            "name": "maxClaims",
+            "type": "u64"
+          },
+          {
+            "name": "used",
+            "type": "u64"
           },
           {
             "name": "bump",
@@ -4533,7 +4785,7 @@ export type Solana = {
     {
       "name": "nativeProofSteps",
       "type": "u64",
-      "value": "89"
+      "value": "56"
     },
     {
       "name": "nativeProofStepComputeUnits",

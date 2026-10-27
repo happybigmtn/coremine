@@ -101,6 +101,7 @@ fn root_send(
     call: Instruction,
 ) -> anchor_v2_testing::litesvm::types::TransactionMetadata {
     svm.expire_blockhash();
+    let call = with_helper_record(svm, payer, call);
     let c: solana::NativeCurrency = state(svm, currency);
     let prefix = advance_epoch_instruction(
         payer,
@@ -379,7 +380,7 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
                 send(&mut svm, &payer, None, advance(currency, epoch, &p, steps));
                 steps += 1;
             }
-            assert_eq!(steps, 89);
+            assert_eq!(steps, 56);
             let config: solana::NativeCurrency = state(&svm, currency);
             let verification: solana::NativeVerification = state(&svm, p.address);
             let path_hash = solana_keccak_hasher::hash(
@@ -432,7 +433,7 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
             );
             if mode == 0 {
                 native_root_staged_controls(
-                    &svm, &payer, currency, epoch, &p, root, membership, binding, position, &path,
+                    &mut svm, &payer, currency, epoch, &p, root, membership, binding, position, &path,
                     path_hash,
                 );
             }
@@ -462,6 +463,7 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
                 ix(
                     solana::instruction::AdmitNativeRootProof {},
                     solana::accounts::AdmitNativeRootProofAccountConstraints {
+                        helper: None,
                         payer: payer.pubkey(),
                         currency,
                         epoch,
@@ -579,11 +581,12 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
             }
             assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 1);
             if let Some(direct) = direct {
+                let direct_admission = with_helper_record(&mut svm, &payer, admit(&payer, currency, epoch, &p, direct));
                 root_refused(
                     &svm,
                     &payer,
                     currency,
-                    admit(&payer, currency, epoch, &p, direct),
+                    direct_admission,
                     "direct/root shared recipient claim",
                     Some(6011),
                 );
@@ -705,7 +708,7 @@ fn root_refused(
     );
 }
 fn native_root_staged_controls(
-    svm: &LiteSVM,
+    svm: &mut LiteSVM,
     payer: &Keypair,
     currency: Address,
     epoch: Address,
@@ -819,6 +822,7 @@ fn native_root_staged_controls(
     let admission = ix(
         solana::instruction::AdmitNativeRootProof {},
         solana::accounts::AdmitNativeRootProofAccountConstraints {
+            helper: None,
             payer: payer.pubkey(),
             currency,
             epoch,
@@ -829,6 +833,8 @@ fn native_root_staged_controls(
             instructions: solana_sdk_ids::sysvar::instructions::id(),
         },
     );
+    // The payer holds the recipient's helper record, so the refusal under test is the membership.
+    let admission = with_helper_record(svm, payer, admission);
     root_refused(
         svm,
         payer,
