@@ -13,7 +13,7 @@ user sees the gas cost of each choice.
 
 | Ruling | Where |
 |---|---|
-| CEO 1 / Design C1: the setting is allowed on mainnet-beta too; `every_epoch` stays the default; `cadence_devnet_only` removed. | §1.1, §4.1 |
+| CEO 1 / Design C1: `claimsPerDay` is a mainnet-beta concept too; `every_epoch` stays the default; `cadence_devnet_only` removed **for devnet-configured workers only**: signed writes and applies on `mainnet-beta` are hard-blocked until Security clears MT-114 (Security F1). | §1.1, §4.1 |
 | CEO 2 / Design C4: a new N applies from the next round, never an immediate extra claim, never a claim beyond N in the chain day that spans the change. | §1.2, §3.4, §4.3 |
 | CEO 3 / Design C3: the 86,400 s chain day with a per-recipient offset is authoritative; the UI only localizes. Quote, quote type and status expose `nextChainDayBoundary`, `nextRoundBoundary`, `roundBoundariesThisChainDay` (unix s) and `claimsUsedThisChainDay`. Supersedes "reset at local midnight". | §1.2, §1.4, §2.1 |
 | CEO 4 / Design C5: no reward comparison without a price; the mainnet-beta price source is **reserved for G** (pluggable, no default); devnet is gas only; the mainnet-beta warning is advisory, in Core units, never blocks. | §2.2, §2.6 |
@@ -23,6 +23,7 @@ user sees the gas cost of each choice.
 | Design C7: the worker reads the server-side schedule record (by recipient pubkey; writes signed by the in-page mining key, the recipient or a live helper, per the CEO 15:44 ruling and A.5; public reads) instead of `worker.json` / `cadence-v1.json`, reports `server | local-fallback | default`, falls back to the last verified record. | §1.1, §1.4 |
 | Design C8: `shareForfeited = 1 − n_d / epochsPerDay` (measured), so `every_epoch` gives 0. | §2.2, §4.6 |
 | Design C2, C6: UI only; the quote still returns `UNPRICED` and `PRIORITY_CAPPED`. | §2.6 |
+| **Security review of the API sketch (2026-10-27, CHANGES-REQUIRED on `889901dc`), mirrored here:** F1 mainnet-beta writes and applies hard-blocked in code (C1 ships to devnet-configured workers only); F2 derived, never-resetting `revision`; F5 revoked helper voids its write (`none`), expired keeps it; F6 one strict verifier; F7 `signCadence` only; N5 operator CLI is the native write source. Full rulings S1–S8 and F3/F4: API sketch §11–§13. | §1.1, §3.10–11, §4, §5 |
 
 The Design spec this answers is `edge` @ `2464dc24` (`.scratch/coremine/spec.md:510`,
 `.scratch/coremine/adr/0009-server-held-wallets.md:43`), whose open points were "cadence
@@ -63,7 +64,18 @@ domain-separated and carries the domain (site and API origin, cluster, genesis, 
 recipient, signer, setting, previous revision, a nonce, `Issued at` and `Valid until`. The exact
 message format, nonce/TTL rules and the signer → recipient binding check are in the API sketch
 (§3 canonical signed message, §4 auth); this design does not restate them. A headless native
-worker signs with its payer key under the same rules.
+worker signs with its payer key under the same rules; its only write source is the operator CLI on
+that miner (e.g. `coremine cadence set <value>`), run by the operator, never the worker loop (N5).
+No generic `sign()` is exposed: only `signCadence({...})`, which builds the template itself (F7).
+Every verifier (server, browser, native worker) uses pinned `@noble/ed25519` with `zip215: false`
+plus explicit small-order `A`/`R` and `S ≥ L` rejects; WebCrypto signs only (F6).
+
+**Mainnet-beta hard block (Security F1, enforced in code).** A worker configured for `mainnet-beta`
+refuses to apply any schedule record (logs `cadence_refused` with reason `cluster_blocked`) and runs
+`every_epoch`, today's behavior; the server refuses every `mainnet-beta` write (403
+`cluster_blocked`). This covers the self path and the helper path, and holds even after mainnet-beta
+program and currency ids exist, until Security clears MT-114. The quote may still show the
+claims-per-day options for `mainnet-beta`.
 
 Record fields the worker consumes:
 
@@ -71,21 +83,29 @@ Record fields the worker consumes:
 |---|---|---|---|
 | `cluster` | `"devnet" \| "mainnet-beta"` | — | must equal the deployment's cluster (genesis pinned) |
 | `recipient` | base58 address | — | must equal the worker's `recipient` |
-| `claimsPerDay` | `"every_epoch" \| "paused" \| "1".."96"` | `"every_epoch"` | canonical decimal 1..96; `"96"` → `every_epoch`; `"0"`, `"97"`, `"01"`, floats → refused. **Valid on every network.** |
+| `claimsPerDay` | `"every_epoch" \| "paused" \| "1".."96"` | `"every_epoch"` | canonical decimal 1..96; `"96"` → `every_epoch`; `"0"`, `"97"`, `"01"`, floats → refused. A valid value on every network; **applied only on devnet** while F1 holds. |
 | `phaseSeconds` | `"auto" \| "0".."86399"` | `"auto"` | chain-day offset; `auto` = §1.2 hash |
-| `revision` | u64 decimal string | — | 1 for the first write, +1 per accepted write; never apply a lower revision, or an equal one with different bytes |
+| `revision` | u64 decimal string | — | **not signed** (F2): the reader derives `revision := signed Previous revision + 1`, rejects a record whose JSON `revision` differs, and persists the derived value. Never apply a lower revision, or an equal one with different bytes. The persisted revision never resets, including after a restore from backup |
 | `signed` | `{ message, signature, signer }` | — | the exact signed bytes; the setting is read from `message`, re-verified offline before use (API sketch §7.2) |
 
 Source order, reported in status as `cadenceSource`:
-1. `server`: a fresh record that verifies (Ed25519 signature by `signer`, `signer` = recipient or a
-   live helper for it, matching cluster, genesis, program, currency and domain, `revision` ≥ last
-   applied).
+1. `server`: a fresh record that verifies (strict Ed25519 signature by `signer`, `signer` =
+   recipient or a helper whose `NativeHelper` PDA still exists, matching cluster, genesis, program,
+   currency and domain, derived `revision` ≥ last applied).
 2. `local-fallback`: the server is unreachable or returns an unverifiable record → the **last
    verified record**, cached atomically at `<stateRoot>/cadence-record-v1.json` (raw signed bytes,
-   re-verified on load). The worker logs `{"cadence_fallback": {reason}}` once per outage and
-   keeps polling the server each round (with back-off, at most once per 60 s).
-3. `default`: no verified record ever seen → `every_epoch` (today's worker behavior). The
-   browser miner treats "no record" as unconfirmed and does not start (Design's rule).
+   re-verified on load, including the PDA-exists check). The worker logs
+   `{"cadence_fallback": {reason}}` once per outage and keeps polling the server each round (with
+   back-off, at most once per 60 s).
+3. `default`: no verified record ever seen, the server says none, **or the record is voided** →
+   `every_epoch` (today's worker behavior). The browser miner treats this as unconfirmed (F0) and
+   does not start (Design's rule).
+
+**Revoked vs expired helper (Security F5/S3; the worker does exactly what the server does).** A
+record signed by a helper whose PDA has been **closed** (`revoke_helper`) is **voided**: it is never
+applied and never used as "last good"; the worker falls to `default`. A record signed by an
+**expired** helper (PDA still present) stays in force until overwritten. Accepted residual:
+re-registering a revoked helper restores its old write. On `mainnet-beta` nothing is applied (F1).
 
 `worker.json` gains only an optional `cadenceApi` URL (and nothing else); a missing URL means
 `default`. `cadence` is not part of the state-root binding (`worker.ts:324-338`), so a change
@@ -280,7 +300,10 @@ price: the source's `asOfMs`, stale after 15 min → null; schedule record: each
 7. **Cleanup fallback**: 3 closes instead of 1, worst case only.
 8. **Epochs slower than 900 s**: `epochsPerDay < 96`; every_epoch still forfeits 0.
 9. **Era boundary**: budget halves every 3,500 seeded epochs.
-10. **Server unreachable**: last verified record (`local-fallback`); never an unverified one.
+10. **Server unreachable**: last verified record (`local-fallback`); never an unverified one, and
+    never a voided one (revoked helper → `default`, F5).
+11. **Mainnet-beta**: no schedule is applied (F1); the worker runs `every_epoch` and reports
+    `cadence_refused` / `cluster_blocked` once.
 11. **Helper quota**: §6.
 
 ## 4. Acceptance tests
@@ -288,9 +311,10 @@ price: the source's `asOfMs`, stale after 15 min → null; schedule record: each
 Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + tsx:
 `claim-cost` + `advance-planner` + `docs-sync` 29/29 pass, `tsc --noEmit` clean on the full tree) are marked ✅; the rest are lane work.
 
-1. ✅ Setting values: `every_epoch`, `paused`, 1..95 accepted on **every network**; `96` →
-   `every_epoch`; `"0"`, `"97"`, `"01"`, floats, empty refused. (Lane: a mainnet-beta-genesis worker
-   with `paused` or `24` starts normally.)
+1. ✅ Setting values: `every_epoch`, `paused`, 1..95 are valid values on every network; `96` →
+   `every_epoch`; `"0"`, `"97"`, `"01"`, floats, empty refused. (Lane, F1: a devnet worker with a
+   verified `paused` or `24` record applies it; a `mainnet-beta` worker refuses to apply any record,
+   self- or helper-signed, logs `cluster_blocked` and runs `every_epoch`.)
 2. ✅ Schedule: N ∈ {1, 2, 4, 7, 24, 48, 95} over 4 days of 900..960 s epochs: ≤ N per chain day,
    identical runs identical. Distinct recipients get distinct phases.
 3. ✅ N change 4→24, 24→4, 1→95, 48→2: no claim between the change and the next round; claims
@@ -309,7 +333,11 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
 8. ✅ Pause stops new work immediately; record `revision`s apply monotonically (equal or lower ignored).
 9. Lane: skipping does nothing (no miner spawn, no send, no journey dir); `cadence-wait` race.
 10. Lane: server record verification, rollback refusal, `local-fallback` on outage, `default`
-    without a record, `cadenceSource` in status.
+    without a record, `cadenceSource` in status. Security cases: derived revision ≠ JSON revision →
+    refused (F2); persisted revision survives a state restore (F2); helper PDA closed → voided →
+    `default`, not `local-fallback` (F5); expired helper's record still applied (F5); small-order
+    `A`/`R`, `S ≥ L` and non-ASCII messages refused by the noble `zip215: false` verifier (F6, N2);
+    no code path signs anything but `signCadence` output (F7).
 11. Lane: devnet read-only integration of `loadClaimCostInputs` (λ 5,000, p 0, rent 15,036,800,
     B 1e9) with an RPC spy proving no send; never miner-09; not miner-01 during the canary.
 12. Lane: after the miner-01 batched canary, planner mean within ±2 of the measured count.
@@ -334,7 +362,8 @@ Scope (client only; no Rust, IDL or artifact change):
   3. A ClaimCostReader on NativeRpc + Program for loadClaimCostInputs.
   4. transactions.ts: journal the chosen computeUnitLimit (no behavior change).
   5. Tests §4.9-4.13 on top of the existing claim-cost tests.
-Rules: setting valid on all networks, default every_epoch; mainnet-beta price source reserved for G
+Rules: setting applied on devnet only; mainnet-beta writes/applies hard-blocked until Security
+  clears MT-114 (F1); default every_epoch; mainnet-beta price source reserved for G
   (leave null); never miner-09; do not touch miner-01 or the batch branch during its canary;
   no keys printed or committed; builds/tests on miner-06; r is control plane only.
 Done: tests green, diff limited to solana/client, solana/tests, docs; report SHA and a devnet
@@ -360,7 +389,8 @@ in-page mining key, a relayer). Record `NativeHelper { expires, max_claims, used
 - Payer = recipient needs no record (`helper.rs:82-84`), so a self-paying miner ignores all of this.
 
 Mapping to `claimsPerDay`:
-- Required: `max_claims ≥ n_d × days_until_expires + margin`, with `n_d` = 96 for every_epoch.
+- Rule: `max_claims ≥ ceil(N_max × days × 1.1)`, registration at most 30 days (same text in the API
+  sketch §9). Underlying requirement: `max_claims ≥ n_d × days_until_expires + margin`, with `n_d` = 96 for every_epoch.
   Recommended value: `ceil(N_max × days × 1.1)` where `N_max` is the highest N the user may pick
   during the record's life (96 if every_epoch is allowed). For 29 days: every_epoch 3,063;
   N = 24 → 766; N = 4 → 128; N = 1 → 32. The tool default 100,000 covers any N for 30 days.
@@ -372,6 +402,15 @@ Mapping to `claimsPerDay`:
   otherwise be paid for nothing.
 - The register transaction is paid by the recipient (1 tx, 5,000 lamports + record rent,
   refundable), once per registration, not per claim.
+
+Validation for Security (needs-validation item): `helper.rs` and its callers diffed between
+`03bfe178` (what Security reviewed) and `1248a9e8` (this base) in a clone on miner-06.
+`register_helper`, `revoke_helper`, their account constraints (`init_if_needed`, payer = recipient;
+`close = recipient`), `MAXIMUM_HELPER_SECONDS` and the expiry rule (`expires > now`) are byte-identical.
+The only change splits the old `require_helper(.., count)` into `check_helper` (terms and expiry, no
+quota) and `require_helper` (check, then `used += 1`), and moves the admission-time check into
+`admit` itself (`Authority::Gift { helper }`, `admission.rs`); the quota is still taken only at `begin`
+(`native.rs:550`). Revoke closes the PDA in both. No semantic difference for register or revoke.
 
 ## 7. Reconciling 66 transactions with the older 97
 
