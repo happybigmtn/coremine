@@ -4280,6 +4280,19 @@ export type Solana = {
     },
     {
       "name": "nativeTipCollected",
+      "docs": [
+        "A tipped claim was collected.",
+        "",
+        "Accounting: `recipient_paid + tip_paid` is always the whole reward minted.",
+        "`recipient_paid` is the **principal** (reward less the paid tip), not",
+        "necessarily the amount credited to the recipient's account:",
+        "* `paid_to != recipient`: the recipient's account is credited `recipient_paid`",
+        "  and `paid_to`'s account `tip_paid`;",
+        "* `paid_to == recipient` (self-tip): the recipient's account is credited the",
+        "  whole reward, `recipient_paid + tip_paid`, in one mint.",
+        "",
+        "Net credit to the recipient = `recipient_paid + (paid_to == recipient ? tip_paid : 0)`."
+      ],
       "type": {
         "kind": "struct",
         "fields": [
@@ -4297,10 +4310,16 @@ export type Solana = {
           },
           {
             "name": "recipientPaid",
+            "docs": [
+              "The principal: reward less the paid tip. See the struct docs for the self-tip case."
+            ],
             "type": "u64"
           },
           {
             "name": "tipPaid",
+            "docs": [
+              "The tip, capped at the reward; credited to `paid_to` (the recipient on a self-tip)."
+            ],
             "type": "u64"
           },
           {

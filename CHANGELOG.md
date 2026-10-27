@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-10-27: `NativeTipCollected.recipient_paid` is documented as the principal; on a
+  self-tip the recipient is credited `recipient_paid + tip_paid`. A test asserts it, and
+  the IDL gains the docs (layout and discriminator unchanged).
 - 2026-10-22: the token is now called CORE; Coremine names the engine. The docs,
   the README and the documentation site say CORE for the games' coin and its amounts.
   No code identifier, on-chain name, symbol (`CMR3`) or address changes. Entries below
