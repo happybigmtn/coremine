@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- 2026-10-27 (branch `crypto/claim-gas-20261027`, devnet only, not deployed): a native claim
+  takes about 68 transactions instead of about 100 (Straus combined proof chain, 56
+  verifier steps, batched `advance_native_proof_batch`); `register_helper` and
+  `revoke_helper` bind a non-recipient payer to the recipient, which only partially
+  mitigates recipient hijack (payer == recipient needs no authorization, so a
+  compromised page can still mine to the attacker's own wallet; origin isolation and
+  CSP stay the app-layer control). Fresh phase numbers keep in-flight state
+  recoverable. See [native claim gas](docs/native-claim-gas.md).
 - 2026-10-22: the token is now called CORE; Coremine names the engine. The docs,
   the README and the documentation site say CORE for the games' coin and its amounts.
   No code identifier, on-chain name, symbol (`CMR3`) or address changes. Entries below

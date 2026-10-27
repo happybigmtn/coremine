@@ -37,6 +37,12 @@ The details are in
 
 ## What has not been checked
 
+- **Recipient hijack is partially mitigated** (branch `crypto/claim-gas-20261027`, devnet only). A
+  non-recipient payer needs the recipient's signed `register_helper` record. A payer that is the
+  recipient needs none, so a compromised page can still mine to the attacker's own wallet; origin
+  isolation and a content security policy remain the app-layer control. See
+  [native claim gas](native-claim-gas.md).
+
 - **No external audit.** No security firm has reviewed the programs, the verifier or the client.
   An audit is a precondition for mainnet.
 - **The modulus.** Mining is sound only if nobody knows the factors of the RSA-2048 challenge

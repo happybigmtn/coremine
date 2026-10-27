@@ -6,6 +6,11 @@ only what Coremine is, deploying a coin and starting the worker. The statements
 below are dated by the work they describe and are not re-verified here; the
 guides they link and the [changelog](../CHANGELOG.md) are the current reference.
 
+The [native claim gas branch](native-claim-gas.md) (2026-10-27, devnet only, not deployed) cuts a claim to
+about 68 transactions and binds a non-recipient payer to the recipient with `register_helper`. Recipient
+hijack is **partially mitigated**: payer == recipient needs no authorization, so a compromised page can
+still mine to the attacker's own wallet; that remains an app-layer control (origin isolation and CSP).
+
 The additive [native root/published-leaf slice](native-root-membership.md)
 preserves full24-level ordered membership through staged program verification.
 Its root/leaf program slice has bounded local results and affected reviews.

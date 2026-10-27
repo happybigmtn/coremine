@@ -323,7 +323,7 @@ fn full_chunked_software_proof_with_default_features_and_client_restart() {
         }
         if state.verified == 1 {
             assert_eq!(state.next_round, 64);
-            assert_eq!(state.phase, 4);
+            assert_eq!(state.phase, 6);
             assert!(resumed_cursor.unwrap().0 >= 1);
             println!(
                 "{}",
@@ -518,7 +518,7 @@ fn bounded_full_predicate_invalid_proofs_domains_primes_and_resume() {
             Ok(()) => assert_eq!(cursor(&svm, address).3, 0),
             Err(error) => {
                 assert!(error.contains("Custom(6004)"), "{error}");
-                assert_eq!(cursor(&svm, address), (3, 64, 248, 0));
+                assert_eq!(cursor(&svm, address), (7, 64, 248, 0));
                 println!("{}", json!({"refused_equation_after64_rounds":error}));
                 failed = true;
                 break;
@@ -589,7 +589,7 @@ fn independent_progress_and_same_state_serialization_are_explicit() {
         }
         step(&mut svm, &a, &a, left).unwrap();
     }
-    assert_eq!(cursor(&svm, left), (4, 64, 0, 1));
+    assert_eq!(cursor(&svm, left), (6, 64, 0, 1));
     let before = svm.get_account(&left).unwrap();
     let error = step(&mut svm, &a, &a, left).unwrap_err();
     assert!(error.contains("Custom(6001)"));

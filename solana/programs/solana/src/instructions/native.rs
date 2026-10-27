@@ -552,7 +552,6 @@ pub fn begin_native_proof(
         context.accounts.currency.address(),
         context.accounts.payer.address(),
         &recipient,
-        true,
     )?;
     proof_window(&context.accounts.epoch)?;
     let state = &mut context.accounts.verification;
@@ -709,13 +708,6 @@ pub(crate) fn register_claim(
 
 pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstraints>) -> Result<()> {
     let accounts = &mut context.accounts;
-    super::helper::require_helper(
-        accounts.helper.as_mut(),
-        accounts.currency.address(),
-        accounts.payer.address(),
-        &accounts.verification.recipient,
-        false,
-    )?;
     admit(
         Work {
             payer: &accounts.payer,
@@ -727,7 +719,9 @@ pub fn admit_native_proof(context: &mut Context<AdmitNativeProofAccountConstrain
             instructions: &accounts.instructions,
         },
         Evidence::Direct(&accounts.commitment),
-        Authority::Gift,
+        Authority::Gift {
+            helper: accounts.helper.as_ref(),
+        },
     )
 }
 

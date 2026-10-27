@@ -60,8 +60,12 @@ pub(crate) struct Tip<'a> {
 
 /// Who authorizes the reward's route.
 pub(crate) enum Authority<'a> {
-    /// No tip: the reward recipient receives the whole reward.
-    Gift,
+    /// No tip: the reward recipient receives the whole reward. A payer that is
+    /// not the recipient must hold the recipient's helper record, which `admit`
+    /// checks itself.
+    Gift {
+        helper: Option<&'a Account<NativeHelper>>,
+    },
     /// The recipient key: the payer, a co-signer, or a real Ed25519 signature
     /// over the exact terms just before the epoch prefix.
     Key {
@@ -84,7 +88,15 @@ pub(crate) fn admit(work: Work<'_>, evidence: Evidence<'_>, authority: Authority
     let proof = work.verification;
     // A tip and its logical submitter, whose address an open route pays.
     let tip = match authority {
-        Authority::Gift => None,
+        Authority::Gift { helper } => {
+            super::helper::check_helper(
+                helper,
+                currency.address(),
+                work.payer.address(),
+                &proof.recipient,
+            )?;
+            None
+        }
         Authority::Key { co_signer, tip } => {
             require_tip_bound(currency, tip.tip)?;
             // A distinct recipient co-signs the actual admission transaction. If

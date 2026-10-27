@@ -577,6 +577,19 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
                 ))
                 .unwrap();
             } else {
+                if mode == 0 || mode == 5 {
+                    // A gift admission whose payer is not the recipient needs the
+                    // recipient's helper record; the harness supplies it below.
+                    assert_ne!(payer.pubkey(), recipient);
+                    root_refused(
+                        &svm,
+                        &payer,
+                        currency,
+                        root_admission.clone(),
+                        "root gift admission without a helper record",
+                        Some(6022),
+                    );
+                }
                 root_send(&mut svm, &payer, currency, root_admission.clone());
             }
             assert_eq!(state::<solana::NativeEpoch>(&svm, epoch).count, 1);

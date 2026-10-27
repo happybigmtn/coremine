@@ -100,11 +100,20 @@ pub mod phase {
     pub const PRIMALITY: u64 = 1;
     /// The residual `r = 2^T mod ℓ`.
     pub const RESIDUAL: u64 = 2;
+    /// Retired by the combined chain: `π^ℓ mod N`. A proof left here by the
+    /// earlier verifier cannot advance (it is closable and refunds its rent).
+    pub const RETIRED_PROOF_POWER: u64 = 3;
+    /// Retired: `g^r mod N`. Same treatment as [`RETIRED_PROOF_POWER`].
+    pub const RETIRED_BASE_POWER: u64 = 4;
+    /// Retired: the final comparison with `±y`. Same treatment.
+    pub const RETIRED_CHECK: u64 = 5;
+    /// The predicate holds. Unchanged from the earlier verifier, so a proof that
+    /// was already verified stays admissible after an in-place upgrade.
+    pub const VERIFIED: u64 = 6;
     /// `π^ℓ · g^r mod N` by one shared squaring chain; its last step compares
-    /// the product with `±y`.
-    pub const COMBINED_POWER: u64 = 3;
-    /// The predicate holds.
-    pub const VERIFIED: u64 = 4;
+    /// the product with `±y`. A fresh number, so no earlier in-flight state is
+    /// ever read as a state of this chain.
+    pub const COMBINED_POWER: u64 = 7;
 }
 
 /// Every verifier step of one proof at the default step sizes: binding,
@@ -115,10 +124,12 @@ pub const STEPS: u64 = 1
     + EXPONENT_BITS.div_ceil(BITS_PER_STEP);
 
 /// The compute-unit envelope of one verifier step's whole transaction: compute
-/// budget, epoch-advance prefix and the step. The heaviest is an RSA step whose
-/// eight exponent bits are all set and whose prefix starts the next epoch, about
-/// 1,257,000 CU on LiteSVM's mainnet feature set. The envelope leaves 100,000 CU
-/// below the runtime's 1,400,000 CU transaction limit.
+/// budget, epoch-advance prefix and the step. The heaviest default step is an RSA
+/// step whose eight exponent bits each multiply and whose prefix starts the next
+/// epoch: 1,215,558 CU measured in LiteSVM by `verifier_steps`, and 1,242,615 CU
+/// on devnet (`advance_native_proof`, fixture
+/// `tests/verifier_steps.rs`). The envelope leaves 100,000 CU below the runtime's
+/// 1,400,000 CU transaction limit.
 pub const STEP_COMPUTE_UNITS: u64 = 1_300_000;
 
 pub fn primality_slice(candidate: &[u8], first_round: u64, end_round: u64) -> Result<()> {

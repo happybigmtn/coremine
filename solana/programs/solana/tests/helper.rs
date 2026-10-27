@@ -274,3 +274,150 @@ fn register_terms_are_bounded_and_only_the_recipient_revokes() {
     assert!(w.mine.svm.get_account(&record).map_or(true, |a| a.lamports == 0));
     assert!(w.mine.svm.get_balance(&w.wallet.pubkey()).unwrap() > before);
 }
+
+const WRONG_DOMAIN: u32 = 6007;
+const TIP_NOT_AUTHORIZED: u32 = 6019;
+
+#[test]
+fn revoking_a_helper_stops_the_admission_of_an_already_begun_proof() {
+    let mut w = world(100);
+    let record = register(&mut w, 3600, 2);
+    let (p, committed) = helper_proof(&mut w);
+    let (currency, epoch) = (w.mine.currency, w.epoch);
+    upload_with(&mut w.mine.svm, &w.helper, currency, epoch, &p, Some(record));
+    w.mine.verify(epoch, &p);
+    // The wallet changes its mind between begin and admit.
+    send(
+        &mut w.mine.svm,
+        &w.wallet,
+        None,
+        revoke_helper_instruction(w.wallet.pubkey(), record),
+    );
+    // Without the record the payer is no longer authorized...
+    refuses(
+        &mut w.mine.svm,
+        &w.helper,
+        admit_with(&w.helper, currency, epoch, &p, committed, None),
+        NOT_AUTHORIZED,
+    );
+    // ...and the closed record cannot be presented in its place.
+    w.mine.svm.expire_blockhash();
+    let tx = transaction(
+        &w.mine.svm,
+        &w.helper,
+        None,
+        admit_with(&w.helper, currency, epoch, &p, committed, Some(record)),
+    );
+    assert!(w.mine.svm.send_transaction(tx).is_err());
+    assert!(w.mine.svm.get_account(&claim_address(epoch, w.wallet.pubkey())).is_none());
+}
+
+#[test]
+fn a_helper_cannot_admit_a_tipped_claim_without_the_recipients_consent() {
+    let mut w = world(110);
+    let record = register(&mut w, 3600, 2);
+    let (p, committed) = helper_proof(&mut w);
+    let (currency, epoch) = (w.mine.currency, w.epoch);
+    upload_with(&mut w.mine.svm, &w.helper, currency, epoch, &p, Some(record));
+    w.mine.verify(epoch, &p);
+    // The record covers only an untipped gift. A tip routes part of the
+    // recipient's reward, so it needs the recipient's own authorization: the
+    // helper as payer, with no co-signature or signed terms, is refused.
+    for (tip, payee) in [(1, None), (1, Some(w.helper.pubkey()))] {
+        refuses(
+            &mut w.mine.svm,
+            &w.helper,
+            admit_tip(&w.helper, None, currency, epoch, &p, committed, tip, payee),
+            TIP_NOT_AUTHORIZED,
+        );
+    }
+    assert!(w.mine.svm.get_account(&claim_address(epoch, w.wallet.pubkey())).is_none());
+}
+
+#[test]
+fn a_helper_cannot_be_the_recipient_or_the_default_key() {
+    let mut w = world(120);
+    let currency = w.mine.currency;
+    let t = now(&w.mine.svm);
+    for helper in [w.wallet.pubkey(), Address::default()] {
+        refuses(
+            &mut w.mine.svm,
+            &w.wallet,
+            register_helper_instruction(&w.wallet, currency, helper, t + 3600, 1),
+            WRONG_DOMAIN,
+        );
+    }
+}
+
+#[test]
+fn registering_again_replaces_the_terms_and_resets_the_count() {
+    let mut w = world(130);
+    let record = register(&mut w, 3600, 3);
+    let (p, _) = helper_proof(&mut w);
+    let (currency, epoch) = (w.mine.currency, w.epoch);
+    send(
+        &mut w.mine.svm,
+        &w.helper,
+        None,
+        begin_with(&w.helper, currency, epoch, &p, Some(record)),
+    );
+    let before: solana::NativeHelper = w.mine.state(record);
+    assert_eq!((before.used, before.max_claims), (1, 3));
+    let again = register(&mut w, 7200, 5);
+    assert_eq!(again, record);
+    let after: solana::NativeHelper = w.mine.state(record);
+    assert_eq!((after.used, after.max_claims), (0, 5));
+    assert!(after.expires > before.expires);
+}
+
+/// A program-derived recipient cannot sign a top-level transaction, so nothing
+/// can authorize a helper for it unless its controlling program calls
+/// `register_helper` by CPI with the PDA as signer (`invoke_signed`). Until it
+/// does, mining for it by a sponsor fails closed; it never silently succeeds.
+#[test]
+fn program_derived_recipients_fail_closed_without_a_cpi_registration() {
+    let mut w = world(140);
+    let (currency, epoch) = (w.mine.currency, w.epoch);
+    let controller = Address::new_from_array([77; 32]);
+    let pda = Address::find_program_address(&[b"treasury"], &controller).0;
+    assert!(!pda.is_on_curve(), "a PDA has no private key");
+    let p = proof(&w.mine.svm, &w.helper, currency, epoch, pda);
+    commitment(&mut w.mine.svm, &w.helper, currency, epoch, &p);
+    w.mine.open_proof_window(epoch);
+    // The sponsor cannot begin: there is no record for the PDA.
+    refuses(
+        &mut w.mine.svm,
+        &w.helper,
+        begin(&w.helper, currency, epoch, &p),
+        NOT_AUTHORIZED,
+    );
+    // Nor can anyone register one from outside: the recipient must sign, and no
+    // transaction signature can stand for the PDA.
+    let register = ix(
+        solana::instruction::RegisterHelper {
+            helper: w.helper.pubkey(),
+            expires: now(&w.mine.svm) + 3600,
+            max_claims: 1,
+        },
+        solana::accounts::RegisterHelperAccountConstraints {
+            recipient: pda,
+            currency,
+            record: helper_address(currency, pda, w.helper.pubkey()),
+            system_program: System::id(),
+        },
+    );
+    w.mine.svm.expire_blockhash();
+    // Building the transaction already fails: the PDA's signature cannot be made.
+    let (svm, wallet) = (&w.mine.svm, &w.wallet);
+    let signed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        transaction(svm, wallet, None, register)
+    }));
+    assert!(signed.is_err(), "no keypair can sign for a program-derived recipient");
+    assert!(w
+        .mine
+        .svm
+        .get_account(&helper_address(currency, pda, w.helper.pubkey()))
+        .is_none());
+    // The proof was never begun.
+    assert!(w.mine.svm.get_account(&p.address).is_none());
+}

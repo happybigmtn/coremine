@@ -448,13 +448,6 @@ pub fn admit_native_root_proof(
     context: &mut Context<AdmitNativeRootProofAccountConstraints>,
 ) -> Result<()> {
     let accounts = &mut context.accounts;
-    super::helper::require_helper(
-        accounts.helper.as_mut(),
-        accounts.currency.address(),
-        accounts.payer.address(),
-        &accounts.verification.recipient,
-        false,
-    )?;
     admit(
         Work {
             payer: &accounts.payer,
@@ -466,7 +459,9 @@ pub fn admit_native_root_proof(
             instructions: &accounts.instructions,
         },
         Evidence::Root(&accounts.membership),
-        Authority::Gift,
+        Authority::Gift {
+            helper: accounts.helper.as_ref(),
+        },
     )
 }
 pub fn admit_native_root_tip(
