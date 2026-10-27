@@ -2542,12 +2542,25 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
                 );
             }
             time(&mut svm, e.proof_deadline as i64, 20);
-            send(
+            let recipient_before = token_amount(&svm, destination_for_token(mint, recipient, token));
+            let logs = send_logs(
                 &mut svm,
                 &sponsor,
-                None,
                 collect_tip(&sponsor, currency, epoch, mint, recipient, paid_to, token),
             );
+            // NativeTipCollected accounting (296bf542): `recipient_paid` is the
+            // principal (reward - tip). On a self-tip (paid_to == recipient) the
+            // recipient's account is credited recipient_paid + tip_paid = the whole
+            // reward; otherwise exactly recipient_paid.
+            let credited = token_amount(&svm, destination_for_token(mint, recipient, token)) - recipient_before;
+            let events = tip_collected_events(&logs);
+            assert_eq!(events.len(), 1, "{logs:?}");
+            let (event_recipient, recipient_paid, tip_paid, event_paid_to) = events[0];
+            assert_eq!((event_recipient, event_paid_to), (recipient, paid_to));
+            assert_eq!((recipient_paid, tip_paid), (3, 2));
+            let self_tip = if event_paid_to == event_recipient { tip_paid } else { 0 };
+            assert_eq!(recipient_paid + self_tip, credited, "recipient_paid + self-tip == credited");
+            println!("{}", json!({"tip_event_accounting":{"self_tip":paid_to == recipient,"recipient_paid":recipient_paid,"tip_paid":tip_paid,"credited":credited}}));
             let principal = if paid_to == recipient { 5 } else { 3 };
             assert_eq!(
                 token_amount(&svm, destination_for_token(mint, recipient, token)),

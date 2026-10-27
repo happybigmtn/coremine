@@ -102,6 +102,8 @@ pub fn collect_native_tip(context: &mut Context<CollectNativeTipAccountConstrain
         currency: *accounts.currency.address(),
         epoch: *accounts.epoch.address(),
         recipient: accounts.claim.recipient,
+        // The principal, also on a self-tip, where the recipient is credited
+        // principal + tip (see `NativeTipCollected`).
         recipient_paid: settled.principal,
         tip_paid: settled.tip_paid,
         paid_to: accounts.tip_terms.paid_to,
@@ -192,12 +194,25 @@ pub struct NativeTipVerified {
     pub paid_to: Address,
     pub submitter: Address,
 }
+/// A tipped claim was collected.
+///
+/// Accounting: `recipient_paid + tip_paid` is always the whole reward minted.
+/// `recipient_paid` is the **principal** (reward less the paid tip), not
+/// necessarily the amount credited to the recipient's account:
+/// * `paid_to != recipient`: the recipient's account is credited `recipient_paid`
+///   and `paid_to`'s account `tip_paid`;
+/// * `paid_to == recipient` (self-tip): the recipient's account is credited the
+///   whole reward, `recipient_paid + tip_paid`, in one mint.
+///
+/// Net credit to the recipient = `recipient_paid + (paid_to == recipient ? tip_paid : 0)`.
 #[event]
 pub struct NativeTipCollected {
     pub currency: Address,
     pub epoch: Address,
     pub recipient: Address,
+    /// The principal: reward less the paid tip. See the struct docs for the self-tip case.
     pub recipient_paid: u64,
+    /// The tip, capped at the reward; credited to `paid_to` (the recipient on a self-tip).
     pub tip_paid: u64,
     pub paid_to: Address,
     pub collector: Address,
