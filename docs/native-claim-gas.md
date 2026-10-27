@@ -61,3 +61,17 @@ and refuses to take `--arch v2` or `--tools-version`, so it cannot produce the
 repository's v2 release artifact. Use `solana/tools/build-sbf.sh`, which runs
 `cargo build-sbf --arch v2 --tools-version v1.57` with rustup's `cargo` first on
 `PATH`. Use `anchor idl build` only for the IDL.
+
+## Client-side batched advance (claim-gas option (a))
+
+Branch `crypto/claim-batch-advance-20261027`, client only; the program is unchanged.
+The worker sends `advance_native_proof_batch` with the largest `work` whose modelled
+compute stays within the 1,300,000 CU per-step envelope (`solana/client/advance-planner.ts`):
+4 Miller-Rabin rounds per primality step (16 steps instead of 22) and, in the combined
+power, as many exponent bits as fit, costed per transaction from the public bits of `ℓ`
+and `r` (one Montgomery squaring per bit, plus one multiplication when either bit is set;
+at most 16 operations, so 8-16 bits, about 9 on average). A random proof takes about 47
+verifier transactions instead of 56. Binding and the residual keep `advance_native_proof`.
+
+`CLAIM_ADVANCE_MODE=legacy` in the worker's environment restores the default steps;
+`batched` (or unset) is the default. Any other value is refused.
