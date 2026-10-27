@@ -1,0 +1,10 @@
+{"schema":"bend-vesting/1","coremine":"296bf542cb7ed14d65ad94f633ad43ecc8b49ec0","binary":"vestdiff LiteSVM"}
+{"id":"small-5-2-zero","mined_public":"0","public_alloc":"16","team_alloc":"16","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 mints the whole team half at creation."}
+{"id":"small-5-2-mid","mined_public":"10","public_alloc":"16","team_alloc":"16","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 team balance does not wait for public mining."}
+{"id":"small-5-2-end","mined_public":"16","public_alloc":"16","team_alloc":"16","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"Both rules must agree on the final team total."}
+{"id":"small-3-3-zero","mined_public":"0","public_alloc":"12","team_alloc":"12","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 mints the whole team half at creation."}
+{"id":"small-3-3-mid","mined_public":"6","public_alloc":"12","team_alloc":"12","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 team balance does not wait for public mining."}
+{"id":"small-3-3-end","mined_public":"12","public_alloc":"12","team_alloc":"12","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"Both rules must agree on the final team total."}
+{"id":"small-1-4-zero","mined_public":"0","public_alloc":"4","team_alloc":"4","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 mints the whole team half at creation."}
+{"id":"small-1-4-mid","mined_public":"2","public_alloc":"4","team_alloc":"4","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"r3 team balance does not wait for public mining."}
+{"id":"small-1-4-end","mined_public":"4","public_alloc":"4","team_alloc":"4","claimed":"0","shares":[3500,3500],"expected":"fail-r3","reason":"Both rules must agree on the final team total."}
