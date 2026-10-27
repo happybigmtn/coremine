@@ -38,6 +38,14 @@ import { NativeBudgetRefusal, type NativeRpc } from "./transactions.js";
 import { createWorkerRpc, WORKER_RPC_RETRY } from "./rpc.js";
 import { EPOCH_TRANSACTIONS as NATIVE_EPOCH_TRANSACTIONS } from "./native-constants.js";
 import { CheckpointFile, JourneyLockedError, type JourneyLease, type TransactionJournal } from "./checkpoint.js";
+import { fetchSysvarClock } from "@solana/sysvars";
+import { PROGRAM } from "./admitted-deployment.js";
+import { advanceModeFromEnv } from "./advance-planner.js";
+import { loadClaimCostInputs, quoteCadence, quoteCadenceOptions } from "./claim-cost.js";
+import { createClaimCostReader, claimEpochAddress, helperTerms, readClaimJournalProfile } from "./claim-cost-reader.js";
+import { decodeCadenceState, parseCadence, type CadenceConfig } from "./cadence.js";
+import { CadenceRecordReader, type CadenceApi } from "./cadence-record.js";
+import { WorkerCadence, runWorkerCadenceRound, type CadenceWorkerState, type CadenceCandidate } from "./worker-cadence.js";
 
 const U64_MAX = (1n << 64n) - 1n;
 /** Transactions of one measured direct epoch journey (native-constants.ts, from the IDL:
@@ -64,6 +72,8 @@ export interface NativeWorkerStatusV1 {
 export interface NativeWorkerCommandResultV1 { exitCode: 0 | 1 | 2; output: NativeWorkerStatusV1 }
 
 interface NativeWorkerConfigV1 {
+  cadence?: CadenceConfig;
+  cadenceApi?: CadenceApi;
   rpcUrls: readonly [string, string];
   keypairPath: string;
   currency: Address;
@@ -87,9 +97,9 @@ class Refused extends Error {
   }
 }
 
-const USAGE = "usage: worker.ts start|resume|status|stop --config <file>";
-type WorkerAction = "start" | "resume" | "status" | "stop";
-const ACTIONS: ReadonlyArray<string> = ["start", "resume", "status", "stop"];
+const USAGE = "usage: worker.ts start|resume|status|stop|quote --config <file>";
+type WorkerAction = "start" | "resume" | "status" | "stop" | "quote";
+const ACTIONS: ReadonlyArray<string> = ["start", "resume", "status", "stop", "quote"];
 function parseWorkerArguments(argv: ReadonlyArray<string>): { action: WorkerAction; config: string } {
   let parsed;
   try {
@@ -120,7 +130,7 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     for (const key of required) if (!keys.includes(key)) throw invalid(`missing field ${key}`);
     return item as Record<string, unknown>;
   };
-  const config = record(value, CONFIG_FIELDS, ["pollIntervalMs", "epochLimit", "requestBudget"]);
+  const config = record(value, CONFIG_FIELDS, ["pollIntervalMs", "epochLimit", "requestBudget", "cadence", "cadenceApi"]);
   if (config.version !== 1) throw invalid("version must be 1");
   const text = (field: string) => {
     const item = config[field];
@@ -162,6 +172,23 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     : decimal(config.epochLimit, "epochLimit", 1_000_000_000n);
   if (epochLimit === 0n) throw invalid("epochLimit must be positive");
   let requestBudget: NativeWorkerConfigV1["requestBudget"];
+  let cadence: CadenceConfig | undefined;
+  try { if (config.cadence !== undefined) cadence = parseCadence(config.cadence); }
+  catch (error) { throw invalid(message(error)); }
+  let cadenceApi: CadenceApi | undefined;
+  if (config.cadenceApi !== undefined) {
+    const api = typeof config.cadenceApi === "string" ? { url: config.cadenceApi } : record(config.cadenceApi, ["url"], ["cluster", "site"]);
+    if (typeof api.url !== "string") throw invalid("cadenceApi.url must be a URL");
+    let url: URL;
+    try { url = new URL(api.url); } catch { throw invalid("cadenceApi.url must be a URL"); }
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash
+      || api.url.endsWith("/")) throw invalid("cadenceApi.url must be an http(s) endpoint without credentials or query");
+    const cluster = "cluster" in api ? api.cluster : "devnet";
+    const site = "site" in api ? api.site : "native-worker";
+    if ((cluster !== "devnet" && cluster !== "mainnet-beta") || typeof site !== "string" || !site || /[\r\n]/.test(site))
+      throw invalid("cadenceApi cluster or site is invalid");
+    cadenceApi = { url: api.url, cluster, site };
+  }
   if (config.requestBudget !== undefined) {
     const item = record(config.requestBudget, ["requests", "intervalMs"]);
     const requests = decimal(item.requests, "requestBudget.requests", 1_000_000n);
@@ -176,6 +203,7 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     minerExecutable: local("minerExecutable"), stateRoot: local("stateRoot"), pollIntervalMs: Number(poll),
     ...(epochLimit === undefined ? {} : { epochLimit: Number(epochLimit) }),
     ...(requestBudget ? { requestBudget } : {}),
+    ...(cadence ? { cadence } : {}), ...(cadenceApi ? { cadenceApi } : {}),
   };
 }
 
@@ -308,7 +336,7 @@ interface NativeWorkerEpochV1 { journey: string; epoch: Address; epochNumber: st
  * epoch, and its own journals make a restarted journey continue from its last durable step.
  * This file records which journeys are open and which have finished; a journey moves from
  * `active` to `epochs` only after it has finished. */
-interface NativeWorkerStateV1 extends TransactionJournal {
+interface NativeWorkerStateV1 extends TransactionJournal, CadenceWorkerState {
   version: 1;
   binding: string;
   kind: "native-worker-v1";
@@ -339,6 +367,11 @@ function decodeWorkerState(text: string, binding: string): NativeWorkerStateV1 {
     throw new Refused("state_root_mismatch",
       "the state root belongs to another currency, payer, recipient, deployment manifest or budget");
   const { epochs, active, next } = state;
+  if (state.cadence !== undefined) {
+    try { decodeCadenceState(state.cadence); } catch { throw invalid(); }
+  }
+  if (state.recordSequence !== undefined && state.recordSequence !== null
+    && (typeof state.recordSequence !== "string" || !/^[1-9][0-9]*$/.test(state.recordSequence))) throw invalid();
   if (!Number.isSafeInteger(next) || Number(next) < 1 || !Array.isArray(epochs) || !Array.isArray(active)
     || !Array.isArray(state.completedActions) || state.completedActions.length !== 0
     || state.pending !== undefined || state.failure !== undefined
@@ -401,13 +434,44 @@ async function openWorkerState(config: NativeWorkerConfigV1, binding: string, ac
  * "committed" waits out the work window once the commitment has landed: up to the whole
  * window, which must not be spent polling back to back. */
 const WAITING = new Set(["pending", "committed", "waiting-start", "waiting-starting-block", "waiting-starting-hash",
-  "waiting-boundary", "waiting-finality"]);
+  "waiting-boundary", "waiting-finality", "cadence-wait"]);
 /** Whether a journey in `observed` only waited on the chain this round; the worker sleeps
  * pollIntervalMs after a round in which every journey did. */
 export const waitsOnChain = (observed: string) => WAITING.has(observed);
 /** Per-transaction states; progress reports the others once each. */
 const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
+
+function createCadenceController(config: NativeWorkerConfigV1, state: CadenceWorkerState, rpc: NativeRpc,
+  payer: Address, genesis: string, save: () => Promise<void>, boundaryRpcs: NativeRpc[] = [rpc], readOnly = false) {
+  const program = new Program<Solana>(idl as Solana, { rpc });
+  const candidate = async (selectedStart?: bigint): Promise<CadenceCandidate> => {
+    const [{ data: currency }, clock] = await Promise.all([
+      program.account.nativeCurrency.fetch(config.currency, { commitment: "confirmed" }),
+      fetchSysvarClock(rpc, { commitment: "confirmed" }),
+    ]);
+    const latest = currency.latestEpoch > 0n ? await program.account.nativeEpoch.fetchNullable(
+      await claimEpochAddress(config.currency, currency.latestEpoch), { commitment: "confirmed" }) : null;
+    const current = latest?.exists ? latest.data : null;
+    const start = selectedStart ?? (current && current.commitDeadline - clock.unixTimestamp > 120n
+      ? current.startTime : clock.unixTimestamp);
+    const proofDeadline = current && current.startTime === start ? current.proofDeadline : start + currency.workWindow + currency.proofWindow;
+    return { now: clock.unixTimestamp, start, proofDeadline,
+      commitDeadline: current?.commitDeadline ?? start + currency.workWindow,
+      helper: payer === config.recipient ? null : await helperTerms(rpc, config.currency, config.recipient, payer) };
+  };
+  const server = config.cadenceApi ? new CadenceRecordReader({ api: config.cadenceApi,
+    genesis, program: PROGRAM, currency: config.currency, recipient: config.recipient, payer,
+    authorizeHelper: async (helper) => {
+      if (boundaryRpcs.length < 2) return false;
+      const [clock, terms] = await Promise.all([fetchSysvarClock(rpc, { commitment: "confirmed" }),
+        Promise.all(boundaryRpcs.map((item) => helperTerms(item, config.currency, config.recipient, helper)))] as const);
+      return terms.every((term) => term !== null && term.expires > clock.unixTimestamp)
+        && new Set(terms.map((term) => JSON.stringify(term, (_, v: unknown) => typeof v === "bigint" ? String(v) : v))).size === 1;
+    } }, config.stateRoot, fetch, undefined, !readOnly) : undefined;
+  return new WorkerCadence({ genesis, currency: config.currency, recipient: config.recipient,
+    config: config.cadence, stateRoot: config.stateRoot, state, save, candidate, server, selfPaying: payer === config.recipient });
+}
 async function start(action: "start" | "resume", configPath: string): Promise<NativeWorkerCommandResultV1> {
   // SIGTERM or SIGINT, like a `stop` request, ends the run after the current step.
   const stopping = new AbortController();
@@ -450,6 +514,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   try { worker ??= await openWorkerState(config, binding, action); }
   catch (thrown) { if (thrown instanceof Refused) throw thrown; return failed(thrown); }
   const { store, state, release } = worker;
+  const cadence = createCadenceController(config, state, preflight.rpc, signer.address, preflight.genesis,
+    () => store.save(state), preflight.deployment.boundaryRpcs.map((entry) => entry.rpc));
   // A `stop` request is a file in the held state root; finding it ends the run like SIGTERM.
   const watcher = setInterval(() => {
     lstat(join(config.stateRoot, STOP_REQUEST)).then(() => stopping.abort(), () => undefined);
@@ -463,6 +529,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
     miningBudget: { maximumFeeLamports: config.budget.maximumFeeLamports,
       maximumRentLamports: config.budget.maximumRentLamports, reserveLamports: config.budget.reserveLamports },
     recoverRent: true, cleanupMode: "atomic-direct-v1" as const,
+    admitEpoch: (start: bigint) => cadence.allows(start),
+    onEpochSelected: (start: bigint, epoch: Address) => cadence.selected(start, epoch),
     abortSignal: stopping.signal });
   type Opened = Extract<Awaited<ReturnType<typeof openNativeMiningV1>>, { phase: "mining" }>;
   /** What this process knows about an open journey; its journals hold the durable part. */
@@ -546,7 +614,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
     }
   };
   const finished = () => ({ ...identity, epochs: state.epochs, active: state.active,
-    rpcRequests: preflight.deployment.requests });
+    rpcRequests: preflight.deployment.requests, ...(cadence.enabled ? { cadence: cadence.status() } : {}) });
   try {
     // Journeys overlap: once the newest one has its proof admitted and only waits for the
     // proof deadline to collect, the next epoch's journey opens. The worker state changes
@@ -559,19 +627,23 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
         return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", reason: "epoch_limit_reached",
           ...finished() } };
       const newest = state.active.at(-1);
-      if (!limited(state.epochs.length + state.active.length)
-        && (newest === undefined || journeys.get(newest)?.observed === "waiting-finality") && await mayOpen()) {
-        state.active.push(journeyName(state.next));
-        state.next += 1;
-        await store.save(state);
-      }
-      if (state.active.length === 0 && refusing)
-        return { exitCode: 2, output: { version: 1, family: "solana", status: "refused", reason: refusing.reason,
-          detail: refusing.detail, ...refusing.fields, ...finished() } };
+      const round = runWorkerCadenceRound(state, {
+        openNew: !limited(state.epochs.length + state.active.length)
+          && (newest === undefined || journeys.get(newest)?.observed === "waiting-finality"),
+        allows: async () => {
+          if (!await cadence.allows()) { refusing = undefined; return false; }
+          return mayOpen();
+        }, save: () => store.save(state), step, stopped: () => stopping.signal.aborted,
+      });
       let waiting = true;
-      for (const name of [...state.active]) {
-        if (stopping.signal.aborted) break;
-        const observed = await step(name);
+      for await (const event of round) {
+        if (event.kind === "admission") {
+          if (state.active.length === 0 && refusing)
+            return { exitCode: 2, output: { version: 1, family: "solana", status: "refused", reason: refusing.reason,
+              detail: refusing.detail, ...refusing.fields, ...finished() } };
+          continue;
+        }
+        const { name, observed } = event;
         if (observed === undefined || waitsOnChain(observed)) continue;
         waiting = false;
         const selected = journeys.get(name)?.selected;
@@ -589,7 +661,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
         journeys.delete(name);
         process.stderr.write(`${JSON.stringify({ epoch_finished: record, rpcRequests: preflight.deployment.requests })}\n`);
       }
-      if (waiting && !stopping.signal.aborted) await sleep(config.pollIntervalMs);
+      if (waiting && !stopping.signal.aborted) await sleep(state.active.length > 0
+        ? config.pollIntervalMs : cadence.sleepMilliseconds(config.pollIntervalMs));
     }
   } catch (thrown) {
     if (thrown instanceof Refused)
@@ -639,6 +712,63 @@ async function readJourney(stateRoot: string, name: string) {
   }
   return { journey: name, ...(selection ? { epoch: selection.epoch, epochNumber: selection.number } : {}),
     transactions, failedTransactions, feeLamports, pending: pendingSignatures.length > 0, pendingSignatures };
+}
+
+const jsonNumbers = (value: Record<string, unknown>): Record<string, unknown> => JSON.parse(JSON.stringify(value,
+  (_, item: unknown) => typeof item === "bigint" ? item.toString() : item));
+
+async function workerCost(config: NativeWorkerConfigV1, rpc: NativeRpc, genesis: string,
+  payer: Address, state?: NativeWorkerStateV1, programHash?: string) {
+  const profile = await readClaimJournalProfile(config.stateRoot,
+    state ? [...state.epochs.map((epoch) => epoch.journey), ...state.active] : []);
+  const reader = createClaimCostReader({ rpc, network: genesis === "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG" ? "devnet" : "mainnet",
+    currency: config.currency, recipient: config.recipient, payer,
+    minedEpochs: () => new Set([...(state?.epochs.filter((epoch) => epoch.outcome === "collected").map((epoch) => epoch.epochNumber) ?? []),
+      ...profile.minedEpochs]), starterFraction: async () => profile.starterFraction });
+  const program = new Program<Solana>(idl as Solana, { rpc });
+  const { data: currency } = await program.account.nativeCurrency.fetch(config.currency, { commitment: "confirmed" });
+  const [inputs, now] = await Promise.all([loadClaimCostInputs(reader, { mode: advanceModeFromEnv(),
+    capMicroLamports: config.budget.maximumPriorityMicroLamports, workWindow: Number(currency.workWindow),
+    proofWindow: Number(currency.proofWindow), sequentialWorkSeconds: Math.min(120, Number(currency.workWindow)), seedFinalitySeconds: 30,
+    nonAdvanceComputeUnits: profile.nonAdvanceComputeUnits, latestEpoch: currency.latestEpoch, programHash }), reader.nowSeconds()]);
+  const cadenceState: CadenceWorkerState = structuredClone(state ?? {});
+  const cadence = createCadenceController(config, cadenceState, rpc, payer, genesis, async () => {},
+    config.rpcUrls.map((url) => createWorkerRpc(url)), true);
+  const cadenceStatus = await cadence.snapshot(now);
+  const scheduleState = decodeCadenceState(cadenceState.cadence);
+  const schedule = { now, phase: scheduleState.phase, state: scheduleState };
+  const costQuote = quoteCadence(inputs, scheduleState.setting, schedule);
+  const terms = payer === config.recipient ? null : await helperTerms(rpc, config.currency, config.recipient, payer);
+  const remaining = terms ? terms.maxClaims > terms.used ? terms.maxClaims - terms.used : 0n : null;
+  return jsonNumbers({ cadence: cadenceStatus, costQuote,
+    cadenceOptions: quoteCadenceOptions(inputs, schedule), costInputs: inputs,
+    ...(terms ? { helperQuota: { ...terms, remaining, estimatedDaysRemaining:
+      costQuote.claimsPerDay > 0 ? Number(remaining) / costQuote.claimsPerDay : null } } : {}),
+    measured: { lambda: inputs.lamportsPerSignature, p: inputs.priority.effectiveMicroLamports,
+      rent: inputs.rent.refundablePerClaimLamports, B: inputs.reward.nextEpochBudget,
+      claimantMean: inputs.reward.meanClaimants, T: inputs.txs.total } });
+}
+
+/** Public account reads only: no signer is loaded and no miner or journey is opened. */
+async function quote(configPath: string): Promise<NativeWorkerCommandResultV1> {
+  const config = await loadConfig(configPath);
+  const manifest = await loadManifest(config.deploymentManifest, config.currency);
+  const rpc = createWorkerRpc(config.rpcUrls[0]);
+  const genesis = await rpc.getGenesisHash().send();
+  if (genesis !== manifest.genesis) throw new Refused("genesis_mismatch", "quote RPC differs from the deployment manifest");
+  let state: NativeWorkerStateV1 | undefined;
+  if (await checkStateRoot(config.stateRoot)) {
+    try {
+      const text = await readFile(join(config.stateRoot, WORKER_STATE), "utf8");
+      const raw: unknown = JSON.parse(text);
+      if (typeof raw !== "object" || raw === null || !("binding" in raw) || typeof raw.binding !== "string")
+        throw new Error("invalid worker state");
+      state = decodeWorkerState(text, raw.binding);
+    } catch (error) { if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error; }
+  }
+  const result = await workerCost(config, rpc, genesis, config.recipient, state, manifest.programs.mining.codeSha256);
+  return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", action: "quote",
+    currency: config.currency, recipient: config.recipient, ...result } };
 }
 
 /** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */
@@ -700,6 +830,10 @@ async function status(configPath: string): Promise<NativeWorkerCommandResultV1> 
       budgetLeftLamports: (balance > config.budget.reserveLamports ? balance - config.budget.reserveLamports : 0n).toString(),
       epochRequirementLamports: required.toString(), newEpochFunded: balance >= required };
   } catch (thrown) { errors.push(message(thrown)); }
+  try {
+    const quote = await workerCost(config, rpc, manifest.genesis, signer.address, state, manifest.programs.mining.codeSha256);
+    chain = { ...chain, ...quote };
+  } catch (thrown) { chain.costQuoteError = message(thrown); }
   if (errors.length > 0) chain = { ...chain, chainError: errors[0] };
   return { exitCode: 0, output: { version: 1, family: "solana", status: release ? "stopped" : "running",
     currency: config.currency, recipient: config.recipient, payer: signer.address, stateRoot: config.stateRoot,
@@ -758,6 +892,7 @@ async function runCommand(argv: ReadonlyArray<string>): Promise<NativeWorkerComm
     const { action, config } = parseWorkerArguments(argv);
     if (action === "status") return await status(config);
     if (action === "stop") return await stop(config);
+    if (action === "quote") return await quote(config);
     return await start(action, config);
   } catch (thrown) {
     if (thrown instanceof Refused)

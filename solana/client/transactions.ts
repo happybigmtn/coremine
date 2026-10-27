@@ -342,11 +342,13 @@ export class DurableTransactions<State extends TransactionJournal = JourneyCheck
       throw new Error("Signed transaction exceeds packet limit");
     this.state.pending = {
       action,
+      computeUnitLimit: Math.max(1, limit),
       signature: getSignatureFromTransaction(signed),
       wireBase64: wire,
       lastValidBlockHeight: blockhash.lastValidBlockHeight.toString(),
       ...(fee === undefined ? {} : { feeLamports: fee.toString() }),
     };
+    this.state.computeUnitLimits = { ...this.state.computeUnitLimits, [action]: Math.max(1, limit) };
     await this.store.save(this.state);
     // Just signed and journaled: it has no status yet, its blockhash is fresh and its budget
     // was enforced above, so it is sent at once; later ticks reconcile it.

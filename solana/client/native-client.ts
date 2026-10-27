@@ -281,6 +281,8 @@ function immutableMiningBudgetOptions(options: NativeClientOptions): NativeClien
   }) });
 }
 export interface NativeEpochStepOptionsV1 {
+  /** Read-only admission before start/seed; omitted preserves the original behavior. */
+  admitEpoch?: (start: bigint) => boolean | Promise<boolean>;
   rpc: NativeRpc;
   signer: TransactionPartialSigner;
   currency: Address;
@@ -296,7 +298,7 @@ export interface NativeEpochStepOptionsV1 {
   deployment?: NativeAdmittedDeploymentV1;
 }
 export interface NativeEpochStepResultV1 {
-  state: "pending" | "waiting-start" | "waiting-starting-block" | "waiting-starting-hash" | "seeded-epoch";
+  state: "pending" | "waiting-start" | "waiting-starting-block" | "waiting-starting-hash" | "seeded-epoch" | "cadence-wait";
   nextAction: "refresh" | "retry-later" | "open-single-epoch";
   ready_to_mine: false;
   epoch?: Address;
@@ -379,6 +381,10 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
       // A start or seed another miner landed first is retired for a reread, not retained.
       const tx = new DurableTransactions(options.rpc, options.signer, store, state, options.maximumPriorityMicroLamports);
       if (await tx.reconcile(false) !== "pending") return result("pending", "refresh");
+      if (options.admitEpoch) {
+        const clock = await fetchSysvarClock(options.rpc, { commitment: "finalized", minContextSlot: floor });
+        if (!await options.admitEpoch(clock.unixTimestamp)) return result("cadence-wait", "retry-later");
+      }
       const rent = state.pending?.action.startsWith("epoch-start:") ? await epochRent() : 0n;
       await new DurableTransactions(options.rpc, options.signer, store, state,
         options.maximumPriorityMicroLamports, budget(rent), beforeSend).reconcile();
@@ -421,6 +427,7 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
         throw new Error("Canonical latest epoch belongs to another currency/number");
       state.minimumContextSlot = clock.slot.toString();
       if (clock.unixTimestamp < stored.commitDeadline && new Uint8Array(stored.seed).some(Boolean)) {
+        if (options.admitEpoch && !await options.admitEpoch(stored.startTime)) return result("cadence-wait", "retry-later");
         await store.save(state);
         return result("seeded-epoch", "open-single-epoch", latest, stored.number);
       }
@@ -466,6 +473,8 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
     }
     await store.save(state);
     const starting = !stored || clock.unixTimestamp >= stored.commitDeadline || expiredStartingHash;
+    if (options.admitEpoch && !await options.admitEpoch(starting ? clock.unixTimestamp : stored!.startTime))
+      return result("cadence-wait", "retry-later");
     const number = starting ? currency.latestEpoch + 1n : currency.latestEpoch;
     if (number > (1n << 64n) - 1n) throw new Error("Next epoch exceeds u64");
     const epoch = starting ? await deriveEpoch(number) : latest;
@@ -504,6 +513,9 @@ export async function stepNativeEpochV1(options: NativeEpochStepOptionsV1, minim
 }
 
 export interface NativeMiningStepOptionsV1 extends Omit<NativeClientOptions, "epoch" | "miningBudget"> {
+  admitEpoch?: (start: bigint) => boolean | Promise<boolean>;
+  /** Called after the selection journal is durable and before mining or signing. */
+  onEpochSelected?: (start: bigint, epoch: Address, number: string) => void | Promise<void>;
   expectedGenesis: string;
   miningBudget: NativeMiningBudgetV1;
 }
@@ -514,6 +526,8 @@ interface NativeActiveEpochV1 {
   epoch: Address;
   number: string;
   seed: string;
+  /** Retained so a worker can recover its selection even after the epoch account closes. */
+  startTime?: string;
 }
 interface NativeSelectionCheckpointV1 extends JourneyCheckpoint {
   kind: "native-active-epoch-v1";
@@ -564,7 +578,7 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
       const selected: unknown = Reflect.get(decoded, "selected");
       if (selected !== undefined) {
         if (typeof selected !== "object" || selected === null || Array.isArray(selected)
-          || Object.keys(selected).sort().join(" ") !== "epoch number seed"
+          || Object.keys(selected).filter((key) => key !== "startTime").sort().join(" ") !== "epoch number seed"
           || !("epoch" in selected) || typeof selected.epoch !== "string"
           || !("number" in selected) || typeof selected.number !== "string" || !/^[1-9][0-9]*$/.test(selected.number)
           || BigInt(selected.number) > (1n << 64n) - 1n
@@ -572,6 +586,9 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
           || /^0+$/.test(selected.seed))
           throw new Error("Invalid active epoch identity");
         address(selected.epoch);
+        if ("startTime" in selected && (typeof selected.startTime !== "string"
+          || !/^(0|[1-9][0-9]*)$/.test(selected.startTime) || selected.startTime.trim() !== selected.startTime
+          || BigInt(selected.startTime) > (1n << 64n) - 1n)) throw new Error("Invalid selected epoch start time");
       }
       return decoded as NativeSelectionCheckpointV1;
     },
@@ -622,6 +639,7 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
       }
       const bootstrap = await stepNativeEpochV1({ rpc: copied.rpc, signer: copied.signer, currency: copied.currency,
         expectedGenesis, directory: join(copied.directory, "bootstrap"),
+        admitEpoch: supplied.admitEpoch,
         ...(deployment ? { deployment } : {}),
         maximumPriorityMicroLamports: copied.maximumPriorityMicroLamports,
         maximumTransactionFeeLamports: policy.maximumFeeLamports,
@@ -646,6 +664,8 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
       await retainFence(selectedView.slot);
       if (serialize(configuration(selectedView.currency)) !== immutable)
         throw new Error("Finalized currency configuration differs");
+      if (state.selected.startTime !== undefined)
+        await supplied.onEpochSelected?.(BigInt(state.selected.startTime), selected.epoch, selected.number);
       const client = await NativeMiningClient.open({ ...copied, directory: join(copied.directory, "mining"),
         epoch: selected.epoch }, fence, { number, seed: raw(state.selected.seed) });
       return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number, value: await use(client) };
@@ -656,7 +676,8 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
     await retainFence(epoch.context.slot);
     const seed = hex(new Uint8Array(epoch.account.data.seed));
     if (epoch.account.data.currency !== copied.currency || epoch.account.data.number !== BigInt(selected.number)
-      || /^0+$/.test(seed) || (state.selected && seed !== state.selected.seed))
+      || /^0+$/.test(seed) || (state.selected && seed !== state.selected.seed)
+      || (state.selected?.startTime !== undefined && BigInt(state.selected.startTime) !== epoch.account.data.startTime))
       throw new Error("Finalized selected epoch domain or seed differs");
     const currency = selectedView ? snapshotContext(selectedView)
       : await program.account.nativeCurrency.fetchAndContext(copied.currency, { commitment: "finalized", minContextSlot: fence });
@@ -673,9 +694,13 @@ async function selectNativeMiningV1<T>(supplied: NativeMiningStepOptionsV1,
           minimumContextSlot: fence.toString() }, ready_to_mine: false };
       // Persist before opening the miner. Even a failed consent/funds check cannot
       // switch a later call to another epoch and abandon an existing journey.
-      state.selected = { ...selected, seed };
+      if (supplied.admitEpoch && !await supplied.admitEpoch(epoch.account.data.startTime))
+        return { phase: "bootstrap", bootstrap: { state: "cadence-wait", nextAction: "retry-later",
+          ready_to_mine: false, minimumContextSlot: fence.toString() }, ready_to_mine: false };
+      state.selected = { ...selected, seed, startTime: String(epoch.account.data.startTime) };
       await store.save(state);
     }
+    await supplied.onEpochSelected?.(epoch.account.data.startTime, selected.epoch, selected.number);
     const client = await NativeMiningClient.open({ ...copied, directory: join(copied.directory, "mining"),
       epoch: selected.epoch }, fence);
     return { phase: "mining", epoch: selected.epoch, epochNumber: selected.number, value: await use(client) };

@@ -1,11 +1,11 @@
 # Worker CLI reference
 
-The Solana mining worker is one command with four actions. Every run prints exactly one JSON
+The Solana mining worker is one command with five actions. Every run prints exactly one JSON
 document on stdout, and progress lines on stderr. The source is
 [`solana/client/worker.ts`](../solana/client/worker.ts).
 
 ```sh
-node --import tsx client/worker.ts start|resume|status|stop --config <worker.json>
+node --import tsx client/worker.ts start|resume|status|stop|quote --config <worker.json>
 ```
 
 | Action | What it does |
@@ -14,6 +14,7 @@ node --import tsx client/worker.ts start|resume|status|stop --config <worker.jso
 | `resume` | Like `start`, but only over a state root that an earlier `start` left. |
 | `status` | Reports the state root's epochs, totals and budget. It runs while a worker is running too. |
 | `stop` | Asks the running worker to stop between steps and waits up to two minutes for it to exit. |
+| `quote` | Reads fees, rent and finished epochs, then reports cadence options. Loads no keypair, signs nothing and opens no journey. |
 
 ## Config
 
@@ -31,8 +32,33 @@ node --import tsx client/worker.ts start|resume|status|stop --config <worker.jso
 | `pollIntervalMs` (optional) | the wait between rounds while only waiting on the chain; default 2000 |
 | `epochLimit` (optional) | stop after this many finished epochs |
 | `requestBudget` (optional) | `{ requests, intervalMs }`, to pace RPC use under a provider's limit |
+| `cadence` (optional) | `{ "claimsPerDay": "24", "phaseSeconds": "auto" }`; defaults to `every_epoch`. Valid on every cluster. |
+| `cadenceApi` (optional) | A public schedule endpoint URL, or `{ "url": "https://…/v1/cadence", "cluster": "devnet", "site": "native-worker" }`. Cluster can also be `mainnet-beta`; site pins the signed origin. |
 
 Relative paths are resolved from the config file's directory.
+
+`claimsPerDay` accepts `every_epoch`, `paused` and canonical decimals `1` through `96`;
+`96` means `every_epoch`. Phase is `auto` or a decimal offset `0` through `86399` seconds.
+With no API, `<stateRoot>/cadence-v1.json` overrides the config and is read each round.
+When `cadenceApi` is set, local settings are ignored: the worker verifies the API sketch's
+exact Ed25519 message, deployment, recipient and revision, and caches the last verified record
+at `<stateRoot>/cadence-record-v1.json`. It reports `server`, `local-fallback` or `default`;
+local configuration reports `local`. An outage logs once and is retried at most once a minute.
+
+Scheduling uses epoch `start_time` and an offset chain day of 86,400 seconds. A rate or phase
+change applies at the next round on the new grid. Claims already selected count toward the
+new day's cap, including failed or expired claims. `paused` prevents new journeys immediately;
+selected journeys continue through collection and cleanup. Helpers also need a remaining
+lifetime claim quota and registration expiry at or after the epoch's proof deadline.
+
+The quote derives advance counts from the planner: a steady legacy claim has 66 transactions,
+and a batched claim averages about 57. Starter and cleanup fallback transactions are separate.
+Refundable rent and a missing recipient ATA's one-off rent are reported separately from gas.
+Devnet and unpriced mainnet quotes show gas only, with no reward comparison or reward warnings.
+Mainnet's price source remains unset; priced warnings are advisory.
+
+The rent hold estimate uses up to 120 seconds of sequential work and 30 seconds of seed finality.
+Unmeasured non-advance transactions use a 1.4M CU bound; journaled chosen limits replace it.
 
 ## Exit codes
 
@@ -92,3 +118,15 @@ earlier transactions.
 `status` is `running` while a worker holds the state root, and `stopped` otherwise. Amounts are
 decimal strings in lamports or token base units. If a collected epoch's account has been closed,
 `totals` names it in `rewardsUnavailable` instead of reporting `rewardTokens`.
+
+Status also returns `cadence`, `costQuote`, `cadenceOptions` and `costInputs`. Cadence includes
+the source and record sequence, effective time, last selected epoch/start, claims used in the
+chain day, and the next chain-day/round boundaries plus all rounds in that day. Boundaries
+are Unix seconds; the `…Local` display strings use the host timezone without changing the
+schedule. If quote reads fail, `costQuoteError` explains why; existing totals remain available.
+
+The separate read-only devnet check is `node --import tsx tests/claim-cost-devnet.ts` from
+`solana/`. Run it on miner-06 with network access. Its transport rejects every RPC method
+outside the read allowlist and spies on signing. It writes measured fees, rent, budget,
+claimants, transaction estimates and quotes to a new receipt under `docs/evidence/`.
+For another run, set `COREMINE_QUOTE_RECEIPT` to a fresh path; existing receipts are preserved.

@@ -70,7 +70,7 @@ test("priority cap and mainnet reward warnings are advisory and need a price", (
   assert.equal(q.lamportsPerClaim.expected, 330_000n + 56n * 1_300n + 10n * 1_400n);
   const mainnet = inputs({ network: "mainnet" });
   const unpriced = quoteCadence(mainnet, 24, schedule);
-  assert.equal(unpriced.rewardPerClaimBaseUnits, 125_000_000n);
+  assert.equal(unpriced.rewardPerClaimBaseUnits, null);
   assert.ok(unpriced.warnings.some((w) => w.code === "UNPRICED"));
   assert.ok(!unpriced.warnings.some((w) => w.code.startsWith("REWARD_BELOW_GAS")));
   // 1 Core = 1,000 lamports: gas 330,000 lamports = 330 Core > 125 Core reward.

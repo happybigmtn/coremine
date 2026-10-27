@@ -1,0 +1,80 @@
+{
+  "base_commit": "f4c83e9b180aecc2d1948848b4f407c80d76ef99",
+  "branch": "crypto/claim-cadence-20261027",
+  "scope": {
+    "status": "passed",
+    "allowed": [
+      "solana/client",
+      "solana/tests",
+      "docs"
+    ],
+    "paths": [
+      "docs/PROGRESS.md",
+      "docs/evidence/claim-cadence-local.json",
+      "docs/worker-cli.md",
+      "solana/client/cadence-record.ts",
+      "solana/client/cadence.ts",
+      "solana/client/checkpoint.ts",
+      "solana/client/claim-cost-reader.ts",
+      "solana/client/claim-cost.ts",
+      "solana/client/native-client.ts",
+      "solana/client/transactions.ts",
+      "solana/client/worker-cadence.ts",
+      "solana/client/worker.ts",
+      "solana/tests/cadence-native.test.ts",
+      "solana/tests/cadence-record.test.ts",
+      "solana/tests/cadence-rulings.test.ts",
+      "solana/tests/claim-cost-cache.test.ts",
+      "solana/tests/claim-cost-devnet.ts",
+      "solana/tests/claim-cost-reader.test.ts",
+      "solana/tests/claim-cost.test.ts",
+      "solana/tests/docs-sync.test.ts",
+      "solana/tests/transactions.test.ts"
+    ]
+  },
+  "whitespace": "passed",
+  "source_emission": {
+    "status": "passed",
+    "method": "Cached TypeScript 7.0.2, --noCheck, emitted to /tmp/claim-cadence-verify. This is syntax/emission verification, not a successful type check."
+  },
+  "focused_behavior": {
+    "status": "passed",
+    "method": "Node test runner over emitted advance-planner, claim-cost, cadence-rulings and claim-cost-cache tests",
+    "log": "/tmp/claim-cadence-pure-tests.tap",
+    "final_rulings_log": "/tmp/claim-cadence-final-rulings.tap"
+  },
+  "npm_test": {
+    "status": "blocked",
+    "reason": "Pinned dependencies are absent; tsx cannot be loaded. Offline npm ci could not find the pinned packages.",
+    "log": "/tmp/claim-cadence-npm-test.log"
+  },
+  "npm_run_check": {
+    "status": "blocked",
+    "reason": "Project-local tsc is absent. A cached compiler confirms SDK/type dependencies are also missing; no successful full type check is claimed.",
+    "log": "/tmp/claim-cadence-npm-check.log",
+    "additional_diagnostics": "/tmp/claim-cadence-types.log"
+  },
+  "devnet_read_only": {
+    "status": "pending_external_execution",
+    "reason": "Shell DNS/network is unavailable and this session has no outside-sandbox execution channel.",
+    "command": "cd solana && node --import tsx tests/claim-cost-devnet.ts",
+    "guard": "Explicit RPC read allowlist, signing spy, receipt uses exclusive creation. No keypair is loaded.",
+    "receipt": "docs/evidence/claim-cadence-devnet.json"
+  },
+  "api_protocol": {
+    "branch": "crypto/cadence-api-sketch-20261027",
+    "path": "docs/cadence-api-sketch.md",
+    "blob": "1e0af1fbb6a3576cae12a8e2d8827610f320adbc"
+  },
+  "git_object_recovery": {
+    "objects": "/tmp/claim-cadence-source/.git/objects",
+    "note": "The supplied Git database lacked blobs. Tracked base files were restored and verified against the pinned tree hashes. Use this alternate object directory for review; the wrapper must hydrate/use these blobs before committing."
+  },
+  "delivery": {
+    "commit_and_result_json": "wrapper-owned; no git metadata writes",
+    "pushes": "none",
+    "rpc_writes": "none",
+    "new_keypair_files": "none",
+    "existing_evidence": "preserved"
+  }
+}

@@ -520,10 +520,15 @@ test("a proof step runs at the IDL's compute envelope; a measured step above it 
   try {
     await fixture.transactions.submitInstructions("commit", [upload]);
     assert.equal(limitOf(fixture.control.sent.at(-1)!), 1100, "other transactions: the measured units and 10%");
+    assert.equal(fixture.state.pending?.computeUnitLimit, 1100);
+    assert.equal(fixture.state.computeUnitLimits?.commit, 1100);
     fixture.state.pending = undefined;
     fixture.control.unitsConsumed = 1_257_000;
     await fixture.transactions.submitInstructions("advance:0", [upload], { computeUnitLimit: 1_300_000 });
     assert.equal(limitOf(fixture.control.sent.at(-1)!), 1_300_000, "a proof step: the step envelope");
+    const saved = await fixture.store.load(fixture.state.binding);
+    assert.equal(saved.pending?.computeUnitLimit, 1_300_000);
+    assert.equal(fixture.state.computeUnitLimits?.["advance:0"], 1_300_000);
     fixture.state.pending = undefined;
     fixture.control.unitsConsumed = 1_300_001;
     const signs = fixture.signCalls();

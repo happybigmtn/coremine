@@ -24,6 +24,8 @@ export interface PendingTransaction {
   lastValidBlockHeight: string;
   /** The exact fee quoted for this budgeted message before it was signed. */
   feeLamports?: string;
+  /** Compute budget selected for this exact signed transaction. */
+  computeUnitLimit?: number;
 }
 export interface TransactionJournal {
   pending?: PendingTransaction;
@@ -33,6 +35,7 @@ export interface TransactionJournal {
   failedActions?: Array<string>;
   /** Fees of this journal's landed budgeted transactions, succeeded or failed. */
   feeLamports?: string;
+  computeUnitLimits?: Record<string, number>;
   minimumContextSlot?: string;
 }
 export interface JourneyCheckpoint extends TransactionJournal {
@@ -88,12 +91,16 @@ export function decodeCheckpoint(
         (k) => typeof pending[k] === "string",
       ) ||
       !/^(0|[1-9][0-9]*)$/.test(String(pending.lastValidBlockHeight)) ||
-      (pending.feeLamports !== undefined && !lamports(pending.feeLamports))
+      (pending.feeLamports !== undefined && !lamports(pending.feeLamports)) ||
+      (pending.computeUnitLimit !== undefined && !computeLimit(pending.computeUnitLimit))
     )
       throw new Error("Invalid pending transaction");
   }
   if (parsed.feeLamports !== undefined && !lamports(parsed.feeLamports))
     throw new Error("Invalid journal fee total");
+  if (parsed.computeUnitLimits !== undefined && (!object(parsed.computeUnitLimits)
+    || Object.values(parsed.computeUnitLimits).some((units) => !computeLimit(units))))
+    throw new Error("Invalid journal compute limits");
   if (parsed.failedActions !== undefined && (!Array.isArray(parsed.failedActions)
     || parsed.failedActions.some((action: unknown) => typeof action !== "string")))
     throw new Error("Invalid failed actions");
@@ -109,6 +116,10 @@ export function decodeCheckpoint(
   )
     throw new Error("Invalid finalized read fence");
   return parsed as unknown as JourneyCheckpoint;
+}
+
+function computeLimit(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 1 && value <= 1_400_000;
 }
 
 /** Owner-only files, fsync-before-rename, and one live local process per journey. */

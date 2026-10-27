@@ -12,7 +12,6 @@
 // shareForfeited = 1 - n_d / measured epochs per day; no reward comparison without a price,
 // the mainnet price source is reserved for G (no default), the devnet view is gas only, and
 // warnings are advisory (never block).
-import { createHash } from "node:crypto";
 import {
   EXPONENT_BITS, LEGACY_BITS_PER_STEP, LEGACY_ROUNDS_PER_STEP, MEASURED_COST_MODEL, PRIMALITY_ROUNDS,
   primalityWork, type AdvanceCostModel, type AdvanceMode,
@@ -24,81 +23,12 @@ import {
 // ---------------------------------------------------------------------------------------------
 // Setting and schedule (§1)
 
-export const CHAIN_DAY_SECONDS = 86_400n;
-/** The round grid used for `every_epoch` boundaries: 96 rounds of 900 s. */
-export const EVERY_EPOCH_GRID = 96;
-export type ClaimsPerDay = "every_epoch" | "paused" | number; // number: integer 1..95
-
-/** Accepts "every_epoch", "paused", an integer 1..96 or its canonical decimal string; 96 is
- * every_epoch. Anything else throws. Valid on every network. */
-export function normalizeClaimsPerDay(value: unknown): ClaimsPerDay {
-  if (value === "every_epoch" || value === "paused") return value;
-  let n: number | undefined;
-  if (typeof value === "number" && Number.isInteger(value)) n = value;
-  else if (typeof value === "string" && /^[1-9][0-9]?$/.test(value)) n = Number(value);
-  if (n === undefined || n < 1 || n > 96) throw new Error(`claimsPerDay must be "every_epoch", "paused" or 1..96, not ${JSON.stringify(value)}`);
-  return n === 96 ? "every_epoch" : n;
-}
-
-const floorDiv = (a: bigint, b: bigint) => (a >= 0n ? a / b : -((-a + b - 1n) / b));
+export * from "./cadence.js";
+import { EVERY_EPOCH_GRID, chainDayStart, slotOf, slotStart, nextChainDayBoundary, nextSlotBoundary,
+  claimsUsedInChainDay, normalizeClaimsPerDay, type ClaimsPerDay, type CadenceState } from "./cadence.js";
+const gridOf = (setting: ClaimsPerDay) => typeof setting === "number" ? setting : EVERY_EPOCH_GRID;
+const floorDiv = (a: bigint, b: bigint) => a >= 0n ? a / b : -((-a + b - 1n) / b);
 const ceilDiv = (a: bigint, b: bigint) => -floorDiv(-a, b);
-const gridOf = (setting: ClaimsPerDay) => (typeof setting === "number" ? setting : EVERY_EPOCH_GRID);
-
-/** The per-recipient chain-day offset: sha256("coremine-cadence-v1" ‖ genesis ‖ currency ‖
- * recipient), first 8 bytes big-endian, mod 86,400. Spreads miners across rounds and fixes
- * where each recipient's chain day starts. */
-export function cadencePhase(genesis: string, currency: string, recipient: string): bigint {
-  const digest = createHash("sha256").update("coremine-cadence-v1").update(genesis).update(currency)
-    .update(recipient).digest();
-  return digest.readBigUInt64BE(0) % CHAIN_DAY_SECONDS;
-}
-/** Slot index of unix time `t` on the N-per-day grid with offset `phase`. */
-export const slotOf = (t: bigint, n: number, phase: bigint) => floorDiv((t - phase) * BigInt(n), CHAIN_DAY_SECONDS);
-/** First unix second of slot `s`. */
-export const slotStart = (s: bigint, n: number, phase: bigint) => phase + ceilDiv(s * CHAIN_DAY_SECONDS, BigInt(n));
-/** The next round boundary strictly after `t`. */
-export const nextSlotBoundary = (t: bigint, n: number, phase: bigint) => slotStart(slotOf(t, n, phase) + 1n, n, phase);
-export const chainDayStart = (t: bigint, phase: bigint) => phase + floorDiv(t - phase, CHAIN_DAY_SECONDS) * CHAIN_DAY_SECONDS;
-export const nextChainDayBoundary = (t: bigint, phase: bigint) => chainDayStart(t, phase) + CHAIN_DAY_SECONDS;
-
-/** Persisted per state root (worker state `cadence`). Times are chain unix seconds (epoch
- * `start_time`), never the miner's wall clock. */
-export interface CadenceState {
-  setting: ClaimsPerDay;
-  phase: bigint;
-  /** The first epoch start at which `setting` may work (the round after the last change). */
-  effectiveFrom: bigint;
-  lastWorkedStart: bigint | null;
-  /** Start times of the epochs selected in the last two chain days (for the per-day cap). */
-  workedStarts: bigint[];
-}
-export function initialCadenceState(setting: ClaimsPerDay, phase: bigint): CadenceState {
-  return { setting, phase, effectiveFrom: 0n, lastWorkedStart: null, workedStarts: [] };
-}
-/** A confirmed change at chain time `now`: it applies from the next round of the new grid
- * (no immediate claim); pause applies at once. Unchanged settings are a no-op. */
-export function applySettingChange(state: CadenceState, setting: ClaimsPerDay, phase: bigint, now: bigint): CadenceState {
-  if (setting === state.setting && phase === state.phase) return state;
-  return { ...state, setting, phase, effectiveFrom: setting === "paused" ? now : nextSlotBoundary(now, gridOf(setting), phase) };
-}
-export function claimsUsedInChainDay(state: CadenceState, t: bigint): number {
-  const day = chainDayStart(t, state.phase);
-  return state.workedStarts.filter((s) => s >= day && s < day + CHAIN_DAY_SECONDS).length;
-}
-/** Whether the epoch that started at `start` is worked (§1.2). */
-export function shouldWork(state: CadenceState, start: bigint): boolean {
-  const { setting } = state;
-  if (setting === "paused" || start < state.effectiveFrom) return false;
-  if (setting === "every_epoch") return true;
-  if (state.lastWorkedStart !== null && slotOf(start, setting, state.phase) <= slotOf(state.lastWorkedStart, setting, state.phase))
-    return false;
-  return claimsUsedInChainDay(state, start) < setting;
-}
-/** Records a selection (before any commit), pruning starts older than two chain days. */
-export function recordWorked(state: CadenceState, start: bigint): CadenceState {
-  const keep = start - 2n * CHAIN_DAY_SECONDS;
-  return { ...state, lastWorkedStart: start, workedStarts: [...state.workedStarts.filter((s) => s >= keep), start] };
-}
 
 // ---------------------------------------------------------------------------------------------
 // Transactions per claim (§2.2), derived from the advance planner and the IDL constants
@@ -158,12 +88,18 @@ export function advanceTxDistribution(mode: AdvanceMode, model: AdvanceCostModel
   }
   return dist;
 }
+const countEstimates = new Map<string, TxCountEstimate>();
 export function estimateTxsPerClaim(mode: AdvanceMode, model: AdvanceCostModel = MEASURED_COST_MODEL): TxCountEstimate {
+  const key = JSON.stringify([mode, model]);
+  const cached = countEstimates.get(key);
+  if (cached) return structuredClone(cached);
   const advance = summarize(advanceTxDistribution(mode, model));
   const shift = (s: CountSummary): CountSummary =>
     ({ min: s.min + FIXED_TXS_PER_CLAIM, mean: s.mean + FIXED_TXS_PER_CLAIM, p95: s.p95 + FIXED_TXS_PER_CLAIM, max: s.max + FIXED_TXS_PER_CLAIM });
-  return { fixed: FIXED_TXS_PER_CLAIM, advance, total: shift(advance), starterExtra: 2, cleanupFallbackExtra: 2,
+  const result: TxCountEstimate = { fixed: FIXED_TXS_PER_CLAIM, advance, total: shift(advance), starterExtra: 2, cleanupFallbackExtra: 2,
     source: mode === "legacy" ? "legacy-constants" : "planner" };
+  countEstimates.set(key, result);
+  return structuredClone(result);
 }
 /** Legacy advance count must equal the IDL's step count. */
 export const LEGACY_ADVANCE_STEPS = NATIVE_PROOF_STEPS;
@@ -203,7 +139,7 @@ export interface CadenceQuoteV1 {
   lamportsPerClaim: LamportRange;
   lamportsPerDay: LamportRange;
   oneOffLamports: bigint;
-  /** Core base units; null on devnet (gas-only view). */
+  /** Core base units; null on devnet or without a price (gas-only view). */
   rewardPerClaimBaseUnits: bigint | null;
   rewardPerDayBaseUnits: bigint | null;
   /** Gas expressed in Core base units at the configured price; null without a price. */
@@ -223,7 +159,26 @@ export interface CadenceQuoteV1 {
 }
 
 const priorityLamports = (cu: number, micro: bigint) => (BigInt(cu) * micro + 999_999n) / 1_000_000n;
-const ceilBig = (x: number) => BigInt(Math.ceil(x - 1e-9));
+function ratio(value: number): [bigint, bigint] {
+  if (!Number.isFinite(value) || value < 0) throw new Error("cost factors must be finite and nonnegative");
+  const [text, exponent = "0"] = value.toString().split("e");
+  const [whole, fraction = ""] = text!.split(".");
+  const scale = fraction.length - Number(exponent);
+  const n = BigInt(whole! + fraction);
+  return scale >= 0 ? [n, 10n ** BigInt(scale)] : [n * 10n ** BigInt(-scale), 1n];
+}
+function scaled(amount: bigint, factor: number, roundUp = true): bigint {
+  const [n, d] = ratio(factor);
+  return roundUp ? ceilDiv(amount * n, d) : amount * n / d;
+}
+function weighted(parts: [bigint, number][]): bigint {
+  let n = 0n, d = 1n;
+  for (const [amount, factor] of parts) {
+    const [a, b] = ratio(factor);
+    n = n * b + amount * a * d; d *= b;
+  }
+  return ceilDiv(n, d);
+}
 
 /** Expected and worst lamports for one claim. */
 export function lamportsPerClaim(inputs: ClaimCostInputsV1): LamportRange {
@@ -232,9 +187,8 @@ export function lamportsPerClaim(inputs: ClaimCostInputsV1): LamportRange {
   const p = priority.effectiveMicroLamports, cap = priority.capMicroLamports;
   const nonAdvance = (micro: bigint) => cu.nonAdvance.reduce((sum, units) => sum + priorityLamports(units, micro), 0n);
   const starter = inputs.starterFraction * txs.starterExtra;
-  const expected = ceilBig((txs.total.mean + starter) * Number(perSig)
-    + txs.advance.mean * Number(priorityLamports(cu.advance, p)) + Number(nonAdvance(p))
-    + starter * Number(priorityLamports(cu.extraTx, p)));
+  const expected = weighted([[perSig, txs.total.mean + starter],
+    [priorityLamports(cu.advance, p), txs.advance.mean], [nonAdvance(p), 1], [priorityLamports(cu.extraTx, p), starter]]);
   const extras = txs.starterExtra + txs.cleanupFallbackExtra;
   const worst = BigInt(txs.total.max + extras) * perSig + BigInt(txs.advance.max) * priorityLamports(cu.advance, cap)
     + nonAdvance(cap) + BigInt(extras) * priorityLamports(cu.extraTx, cap);
@@ -246,24 +200,25 @@ export function quoteCadence(inputs: ClaimCostInputsV1, setting: ClaimsPerDay, s
   const epochsPerDay = Math.max(0, Math.min(EVERY_EPOCH_GRID, inputs.reward.epochsPerDay));
   const claimsPerDay = setting === "paused" ? 0 : setting === "every_epoch" ? epochsPerDay : Math.min(setting, epochsPerDay);
   const perClaim = lamportsPerClaim(inputs);
-  const scale = (x: bigint) => ceilBig(Number(x) * claimsPerDay);
+  const scale = (x: bigint) => scaled(x, claimsPerDay);
   const { reward, rent, price } = inputs;
   const devnet = inputs.network === "devnet";
-  const rewardPerClaim = BigInt(Math.floor(Number(reward.nextEpochBudget) / Math.max(1, reward.meanClaimants)));
-  const rewardPerClaimBaseUnits = devnet ? null : rewardPerClaim;
-  const rewardPerDayBaseUnits = devnet ? null : BigInt(Math.floor(Number(rewardPerClaim) * claimsPerDay));
+  const [claimants, claimantScale] = ratio(Math.max(1, reward.meanClaimants));
+  const rewardPerClaim = reward.nextEpochBudget * claimantScale / claimants;
+  const rewardPerClaimBaseUnits = devnet || !price ? null : rewardPerClaim;
+  const rewardPerDayBaseUnits = devnet || !price ? null : scaled(rewardPerClaim, claimsPerDay, false);
   const unit = 10n ** BigInt(reward.decimals);
   const toCore = (lamports: bigint) => (price && !devnet ? ceilDiv(lamports * unit, price.lamportsPerWholeToken) : null);
   const gasPerClaimCore = toCore(perClaim.expected), gasWorstCore = toCore(perClaim.worst);
   const warnings: CostWarning[] = [];
   const warn = (code: CostWarningCode, level: "warn" | "info", detail: string) => warnings.push({ code, level, blocking: false, detail });
-  if (!price || devnet) warn("UNPRICED", "info", devnet ? "devnet: gas only, no value" : "no reward price set; reward in Core units and gas in SOL are shown separately");
+  if (!price || devnet) warn("UNPRICED", "info", devnet ? "devnet: gas only, no value" : "no reward price set; gas only, no reward comparison");
   else if (reward.nextEpochBudget > 0n) {
     if (gasPerClaimCore! > rewardPerClaim) warn("REWARD_BELOW_GAS", "warn", `expected gas ${gasPerClaimCore} > expected reward ${rewardPerClaim} ${reward.symbol} base units per claim`);
     else if (gasWorstCore! > rewardPerClaim) warn("REWARD_BELOW_GAS_AT_CAP", "info", `gas at the priority cap ${gasWorstCore} > reward ${rewardPerClaim} base units per claim`);
   }
-  if (!devnet && reward.nextEpochBudget === 0n) warn("NO_REWARD", "warn", "the emission schedule pays nothing in this era");
-  if (!devnet && reward.claimantsSource === "none") warn("CLAIMANTS_UNKNOWN", "info", "no finished epoch to average; reward is an upper bound");
+  if (!devnet && price && reward.nextEpochBudget === 0n) warn("NO_REWARD", "warn", "the emission schedule pays nothing in this era");
+  if (!devnet && price && reward.claimantsSource === "none") warn("CLAIMANTS_UNKNOWN", "info", "no finished epoch to average; reward is an upper bound");
   if (inputs.priority.capped) warn("PRIORITY_CAPPED", "info", `recent p75 ${inputs.priority.p75MicroLamports} µlamports/CU is above the cap ${inputs.priority.capMicroLamports}`);
   if (rent.ataOneOffLamports > 0n) warn("ATA_ONE_OFF", "info", `first collection creates the recipient token account (${rent.ataOneOffLamports} lamports, once)`);
   const spacing = claimsPerDay > 0 ? Math.max(86_400 / claimsPerDay, 900) : Infinity;
@@ -278,9 +233,9 @@ export function quoteCadence(inputs: ClaimCostInputsV1, setting: ClaimsPerDay, s
     oneOffLamports: rent.ataOneOffLamports,
     rewardPerClaimBaseUnits, rewardPerDayBaseUnits,
     gasPerClaimInRewardUnits: gasPerClaimCore,
-    gasPerDayInRewardUnits: gasPerClaimCore === null ? null : ceilBig(Number(gasPerClaimCore) * claimsPerDay),
-    shareForfeited: epochsPerDay > 0 ? 1 - claimsPerDay / epochsPerDay : 0,
-    computeSavedFraction: epochsPerDay > 0 ? 1 - claimsPerDay / epochsPerDay : 0,
+    gasPerDayInRewardUnits: toCore(scale(perClaim.expected)),
+    shareForfeited: epochsPerDay > 0 ? 1 - claimsPerDay / epochsPerDay : setting === "paused" ? 1 : 0,
+    computeSavedFraction: epochsPerDay > 0 ? 1 - claimsPerDay / epochsPerDay : setting === "paused" ? 1 : 0,
     rentHeldPerClaimLamports: rent.refundablePerClaimLamports, rentHoldSeconds: rent.holdSeconds,
     peakRentHeldLamports: rent.refundablePerClaimLamports * BigInt(concurrent),
     nextChainDayBoundary: nextChainDayBoundary(now, phase),
@@ -318,25 +273,62 @@ export interface ClaimCostReader {
   starterFraction(): Promise<number>;
 }
 export const LAST_ERA = 76n;
-export async function loadClaimCostInputs(reader: ClaimCostReader, options: {
+export interface ClaimCostLoadOptions {
   mode: AdvanceMode; capMicroLamports: bigint; workWindow: number; proofWindow: number;
   sequentialWorkSeconds: number; seedFinalitySeconds: number; trailingEpochs?: number;
   priceSource?: PriceSource; nonAdvanceComputeUnits?: number[];
-}): Promise<ClaimCostInputsV1> {
+  /** Testable cache clock; production uses Date.now. */
+  nowMs?: number;
+  /** Invalidates currency and trailing reads as soon as the worker sees a new epoch. */
+  latestEpoch?: bigint;
+  programHash?: string;
+}
+interface CachedRead { until: number; value: Promise<unknown> }
+const readerCaches = new WeakMap<ClaimCostReader, Map<string, CachedRead>>();
+const rentCaches = new Map<string, Map<string, CachedRead>>();
+function cached<T>(cache: Map<string, CachedRead>, key: string, now: number, ttl: number, read: () => Promise<T>): Promise<T> {
+  const old = cache.get(key);
+  // The cache key is owned by its typed call site below.
+  if (old && old.until > now) return old.value as Promise<T>;
+  const value = read();
+  const entry = { until: now + ttl, value };
+  cache.set(key, entry);
+  void value.catch(() => { if (cache.get(key) === entry) cache.delete(key); });
+  return value;
+}
+export async function loadClaimCostInputs(reader: ClaimCostReader, options: ClaimCostLoadOptions): Promise<ClaimCostInputsV1> {
   const k = options.trailingEpochs ?? 8;
+  if (!Number.isSafeInteger(k) || k < 1 || k > 128 || options.capMicroLamports < 0n)
+    throw new Error("invalid claim cost options");
+  const ms = options.nowMs ?? Date.now();
+  const cache = readerCaches.get(reader) ?? new Map<string, CachedRead>();
+  readerCaches.set(reader, cache);
+  const rentKey = options.programHash ? `${reader.network}:${options.programHash}` : undefined;
+  const rentCache = rentKey ? rentCaches.get(rentKey) ?? new Map<string, CachedRead>() : cache;
+  if (rentKey) rentCaches.set(rentKey, rentCache);
   const [now, lamportsPerSignature, fees, currency, ataExists, starterFraction] = await Promise.all([
-    reader.nowSeconds(), reader.lamportsPerSignature(), reader.recentPrioritizationFees(), reader.currency(),
-    reader.recipientTokenAccountExists(), reader.starterFraction()]);
+    reader.nowSeconds(), cached(cache, "fee", ms, 3_600_000, () => reader.lamportsPerSignature()),
+    cached(cache, "priority", ms, 60_000, () => reader.recentPrioritizationFees()),
+    cached(cache, `currency:${options.latestEpoch ?? "unknown"}`, ms, 300_000, () => reader.currency()),
+    cached(cache, "ata", ms, Infinity, async () => {
+      const exists = await reader.recipientTokenAccountExists();
+      if (!exists) queueMicrotask(() => cache.delete("ata"));
+      return exists;
+    }), reader.starterFraction()]);
   const sorted = [...fees].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const p75 = sorted[Math.floor(sorted.length * 0.75)] ?? 0n;            // transactions.ts:265-270
   const effective = p75 > options.capMicroLamports ? options.capMicroLamports : p75;
   const sizes = reader.accountSizes();
   const [commitment, verification, claim, tokenAccount] = await Promise.all([
-    reader.rentExempt(sizes.commitment), reader.rentExempt(sizes.verification), reader.rentExempt(sizes.claim),
-    reader.rentExempt(sizes.tokenAccount)]);
+    ...[sizes.commitment, sizes.verification, sizes.claim, sizes.tokenAccount]
+      .map((size) => cached(rentCache, `rent:${size}`, ms, 86_400_000, () => reader.rentExempt(size)))]);
   const finished: EpochRead[] = [];
   for (let n = currency.latestEpoch; n > 0n && finished.length < k && currency.latestEpoch - n < BigInt(4 * k); n--) {
-    const epoch = await reader.epoch(n);
+    const epoch = await cached(cache, `epoch:${n}`, ms, Infinity, async () => {
+      const value = await reader.epoch(n);
+      if (!value || value.proofDeadline > now) queueMicrotask(() => cache.delete(`epoch:${n}`));
+      return value;
+    });
     if (epoch && epoch.proofDeadline <= now) finished.push(epoch);
   }
   const meanClaimants = finished.length === 0 ? 1
@@ -344,12 +336,18 @@ export async function loadClaimCostInputs(reader: ClaimCostReader, options: {
   const starts = finished.map((e) => Number(e.startTime)).sort((a, b) => a - b);
   const gap = starts.length > 1 ? (starts.at(-1)! - starts[0]!) / (starts.length - 1) : 900;
   const era = currency.seededCount / currency.eraLength;
+  if (!Number.isFinite(starterFraction) || starterFraction < 0 || starterFraction > 1)
+    throw new Error("starter fraction must be between zero and one");
   const nonAdvance = options.nonAdvanceComputeUnits ?? Array(FIXED_TXS_PER_CLAIM).fill(1_400_000);
+  if (nonAdvance.length !== FIXED_TXS_PER_CLAIM || nonAdvance.some((u) => !Number.isSafeInteger(u) || u < 1 || u > 1_400_000))
+    throw new Error("non-advance profile must cover every fixed transaction");
+  let price = reader.network === "devnet" || !options.priceSource ? null : await options.priceSource();
+  if (price && (ms - price.asOfMs > 900_000 || price.asOfMs > ms || price.lamportsPerWholeToken <= 0n)) price = null;
   return {
     version: 1, network: reader.network, mode: options.mode,
     txs: estimateTxsPerClaim(options.mode), signaturesPerTx: 1, lamportsPerSignature,
     priority: { p75MicroLamports: p75, capMicroLamports: options.capMicroLamports, effectiveMicroLamports: effective,
-      capped: p75 > options.capMicroLamports, sampledAtMs: Date.now() },
+      capped: p75 > options.capMicroLamports, sampledAtMs: cache.get("priority")!.until - 60_000 },
     cu: { advance: NATIVE_PROOF_STEP_COMPUTE_UNITS, nonAdvance, extraTx: 1_400_000,
       source: options.nonAdvanceComputeUnits ? "journal" : "upper-bound" },
     rent: { refundablePerClaimLamports: commitment + verification + claim, parts: { commitment, verification, claim },
@@ -358,7 +356,7 @@ export async function loadClaimCostInputs(reader: ClaimCostReader, options: {
     reward: { nextEpochBudget: era < LAST_ERA ? currency.epochBudget >> era : 0n, era, decimals: currency.decimals,
       symbol: currency.symbol, meanClaimants, claimantsSource: finished.length ? "trailing" : "none",
       epochsPerDay: Math.min(EVERY_EPOCH_GRID, 86_400 / Math.max(900, gap)) },
-    price: options.priceSource ? await options.priceSource() : null,
+    price,
     starterFraction,
   };
 }
