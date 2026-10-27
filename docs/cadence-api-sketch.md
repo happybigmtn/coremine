@@ -21,11 +21,11 @@ Inputs read for this sketch:
 - IDL at `1248a9e8`: `NativeHelper { currency, recipient, helper, expires, max_claims, used, bump }`,
   PDA seeds `"native-helper", currency, recipient, helper`; `revoke_helper` closes it.
 
-Rulings applied (CEO 15:30 / 15:40): allowed on devnet **and mainnet** (C1); default `every_epoch`;
+Rulings applied (CEO 15:30 / 15:40): allowed on devnet **and mainnet-beta** (C1); default `every_epoch`;
 the chain day is authoritative, the UI shows reset times in local time (C3); a new value applies
 **from the next round, no extra claim** (C4); pause lets an in-flight claim finish; stored server-side,
 read/written only through this API, never browser storage (C7); no reward comparison without a price,
-the mainnet price source is reserved for G (so `rewardPrice` is **not** a field of this API).
+the mainnet-beta price source is reserved for G (so `rewardPrice` is **not** a field of this API).
 
 ## 1. Model
 
@@ -35,7 +35,7 @@ One record per **(cluster genesis, recipient)**. The recipient is the reward wal
 |---|---|---|
 | `recipient` | base58 pubkey (32 bytes) | key |
 | `cluster` | `"devnet" \| "mainnet-beta"` | key, with `genesis` |
-| `genesis` | base58 genesis hash | devnet `EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG` (`devnet-r3.json:7`); mainnet `5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d` |
+| `genesis` | base58 genesis hash | devnet `EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG` (`devnet-r3.json:7`); mainnet-beta `5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d` |
 | `setting.version` | `1` | schema version of the setting |
 | `setting.claimsPerDay` | `"every_epoch" \| "paused" \| "1".."95"` | canonical decimal `^[1-9][0-9]?$`, 1..95; `"96"` is refused at the API (the UI maps 96 → `every_epoch`, MT-160) so the signed text has one spelling per meaning |
 | `setting.phaseSeconds` | `"auto" \| "0".."86399"` | design §1.2 |
@@ -50,8 +50,9 @@ terms (on chain), anything secret. No record = "no confirmed schedule" (F0).
 
 Base URL TBD (§10). All JSON is UTF-8, `Content-Type: application/json`, max request body 4 KiB.
 `{recipient}` must be a well-formed base58 32-byte key (on-curve or not; an off-curve
-recipient can only be written by a helper). `cluster` is a required query parameter and must equal the
-deployment's cluster (one deployment per cluster; mismatch → `wrong_cluster`).
+recipient can only be written by a helper). `cluster` is a required query parameter with values `devnet | mainnet-beta` (Solana's canonical
+cluster names; anything else → 400 `wrong_cluster`) and must equal the deployment's cluster (one
+deployment per cluster; mismatch → `wrong_cluster`).
 
 ### 2.1 `GET /v1/cadence/{recipient}?cluster=devnet` — public read
 
@@ -161,8 +162,8 @@ Nonce: {32 lowercase hex = 16 random bytes}
 Issued at: {unix seconds}
 Valid until: {unix seconds}
 ```
-Mainnet variant: `Network: Solana mainnet (chain=mainnet-beta)`, the mainnet genesis, and the
-mainnet program/currency ids once they exist (the mainnet Mine deployment is gated, MT-114).
+`mainnet-beta` variant: `Network: Solana mainnet (chain=mainnet-beta)`, the mainnet-beta genesis, and the
+mainnet-beta program/currency ids once they exist (the mainnet-beta Mine deployment is gated, MT-114).
 `Site:` is the mining origin for the browser; a native worker (terminal) signs with
 `Site: native-worker` (an allowed constant), so a browser-origin signature can't be confused with a
 CLI one in the audit log. `{domain}` and `{api_host}` are pinned per deployment (open S1).
@@ -221,7 +222,7 @@ recipient or another live key writes again (open S3).
   `Issued at` from `serverTime` (GET or `/v1/time`) plus its monotonic elapsed time, so a wrong device
   clock doesn't break saving.
 - Cross-cluster replay: the genesis hash, program id, currency and network are in the signed text, and
-  each cluster's deployment pins its own; a devnet signature fails on mainnet at step 3.
+  each cluster's deployment pins its own; a devnet signature fails on mainnet-beta at step 3.
 - Cross-protocol replay: the first line differs from the MT-143 handoff text and from any Solana
   transaction message (which starts with a binary header, never ASCII "Rsociety"), so a schedule
   signature cannot be reused as a handoff or a transaction and vice versa. The mining key's closed
@@ -314,7 +315,7 @@ claim finish; a raised N takes effect from the next round with no extra claim (C
 | Privacy of public reads | only public keys and a schedule; recipient and helper are already public on chain | reveals predictable claim slots (phase), which helper keys a wallet uses, and change times (timezone/activity inference) — open S5/S6 |
 | DoS / RPC amplification | rate limits; RPC only after signature passes; positive-cache only | — |
 | Clock-skew lockout | server-time-based `Issued at`, 30 s skew | — |
-| Mainnet | same auth; on mainnet the helper path is gated (MT-114), so in practice only `signer == recipient` writes until Security clears on-chain binding | S4 |
+| `mainnet-beta` | same auth; on mainnet-beta the helper path is gated (MT-114), so in practice only `signer == recipient` writes until Security clears on-chain binding | S4 |
 
 ## 9. Helper `max_claims` and the schedule (for MT-166)
 
@@ -341,7 +342,7 @@ Any option must be added to `connect-src` of the mining page (A.1) and worker (A
 - **S3** Should a write by a now-revoked/expired helper stop being honored (readers re-check binding
   at apply time), or persist until overwritten? Persisting is simpler; re-checking lets a revoke
   reset a griefing pause but makes the setting flap when a helper merely expires.
-- **S4** Mainnet: accept helper-signed writes only after on-chain binding is Security-reviewed, or
+- **S4** `mainnet-beta`: accept helper-signed writes only after on-chain binding is Security-reviewed, or
   allow them now since a schedule moves no funds?
 - **S5** Public read exposes phase/claim slots and helper keys — acceptable, or serve only
   `claimsPerDay` publicly and the full signed blob to the signer?
