@@ -112,7 +112,8 @@ there are no duplicate JSON fields that could disagree with the signed text.
 ### 2.3 History — **not public** (S6)
 
 There is no public history endpoint. The audit log stays server-side (§5). Only the daily hash-chain
-head is published.
+head is published. There is no history or audit-log query API at all, public or internal, so §6 has no
+history-page limit; operators and Security read `cadence_audit` directly in the store.
 
 ### 2.4 `GET /v1/time` — public
 
@@ -295,7 +296,6 @@ A write is authorized iff **either**
 | Reserved bucket for `signer == recipient` | its own 10 / hour, 50 / day, so a helper cannot exhaust the recipient's own budget (F3) |
 | Writes per IP | 60 / hour; **failed auth (401/403) counts against the IP only** (F3) |
 | Reads per IP | 600 / minute, edge-cached |
-| History page | ≤ 50 entries |
 | Body | ≤ 4 KiB; message ≤ 2 KiB |
 | RPC helper checks | only after steps 1–5 pass (no unauthenticated RPC amplification); positive cache ≤ 60 s; negative cache by PDA ≈ 10 s (F4, §13) |
 | Unknown recipients | GET of a never-written key is a cheap 404 from an index; no RPC on reads |
