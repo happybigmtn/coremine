@@ -13,6 +13,8 @@
 # 2026-10-27 on miner-06: all three files match fixtures/legacy-ba87.SHA256SUMS).
 #   cargo-build-sbf 4.4.0 (Agave CLI), platform-tools v1.57 (rustc 1.95.0),
 #   host rust per solana/rust-toolchain.toml (1.97.1), Cargo.lock at ba87dc0.
+# Each program is built from its own manifest (as in /root/fv/cg/cg.sh); a
+# workspace-wide `cargo build-sbf --arch v2` emits a stub gate .so.
 # Another cargo-build-sbf / platform-tools version will likely produce
 # different bytes; the script then fails the checksum check.
 #
@@ -63,7 +65,7 @@ git -C "$repo" worktree add --detach "$wt" "$COMMIT" >/dev/null
 
 cd "$wt/solana"
 for m in programs/token-gate programs/solana; do
-  "${sbf[@]}" --arch v2 --manifest-path "$m/Cargo.toml" --sbf-out-dir target/deploy --locked
+  "${sbf[@]}" --arch v2 --manifest-path "$m/Cargo.toml" --sbf-out-dir target/deploy
 done
 install -m 0644 idl/coremine.json "$out/coremine.json"
 install -m 0644 target/deploy/solana.so target/deploy/coremine_token_gate.so "$out/"
