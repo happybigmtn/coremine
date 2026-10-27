@@ -10,7 +10,7 @@
 // claim beyond N within the chain day that spans the change; the chain day (86,400 s offset
 // per recipient) is authoritative and the UI only localizes the unix boundaries returned here;
 // shareForfeited = 1 - n_d / measured epochs per day; no reward comparison without a price,
-// the mainnet price source is reserved for G (no default), the devnet view is gas only, and
+// the mainnet-beta price source is reserved for G (no default), the devnet view is gas only, and
 // warnings are advisory (never block).
 import { createHash } from "node:crypto";
 import {
@@ -66,6 +66,8 @@ export const nextChainDayBoundary = (t: bigint, phase: bigint) => chainDayStart(
 export interface CadenceState {
   setting: ClaimsPerDay;
   phase: bigint;
+  /** `revision` of the applied server schedule record (null: none applied, e.g. default/local). */
+  revision: bigint | null;
   /** The first epoch start at which `setting` may work (the round after the last change). */
   effectiveFrom: bigint;
   lastWorkedStart: bigint | null;
@@ -73,13 +75,18 @@ export interface CadenceState {
   workedStarts: bigint[];
 }
 export function initialCadenceState(setting: ClaimsPerDay, phase: bigint): CadenceState {
-  return { setting, phase, effectiveFrom: 0n, lastWorkedStart: null, workedStarts: [] };
+  return { setting, phase, revision: null, effectiveFrom: 0n, lastWorkedStart: null, workedStarts: [] };
 }
 /** A confirmed change at chain time `now`: it applies from the next round of the new grid
- * (no immediate claim); pause applies at once. Unchanged settings are a no-op. */
-export function applySettingChange(state: CadenceState, setting: ClaimsPerDay, phase: bigint, now: bigint): CadenceState {
-  if (setting === state.setting && phase === state.phase) return state;
-  return { ...state, setting, phase, effectiveFrom: setting === "paused" ? now : nextSlotBoundary(now, gridOf(setting), phase) };
+ * (no immediate claim); pause applies at once. Unchanged settings are a no-op. With a server
+ * record's `revision`, a revision not above the applied one is ignored (monotonic revision). */
+export function applySettingChange(state: CadenceState, setting: ClaimsPerDay, phase: bigint, now: bigint,
+  revision?: bigint): CadenceState {
+  if (revision !== undefined && state.revision !== null && revision <= state.revision) return state;
+  const applied = revision ?? state.revision;
+  if (setting === state.setting && phase === state.phase) return { ...state, revision: applied };
+  return { ...state, setting, phase, revision: applied,
+    effectiveFrom: setting === "paused" ? now : nextSlotBoundary(now, gridOf(setting), phase) };
 }
 export function claimsUsedInChainDay(state: CadenceState, t: bigint): number {
   const day = chainDayStart(t, state.phase);
@@ -171,7 +178,8 @@ export const LEGACY_ADVANCE_STEPS = NATIVE_PROOF_STEPS;
 // ---------------------------------------------------------------------------------------------
 // Cost model inputs and quote (§2)
 
-export type Network = "devnet" | "mainnet";
+/** Solana cluster names (as the schedule API's `cluster`). */
+export type Network = "devnet" | "mainnet-beta";
 export interface PriorityQuote { p75MicroLamports: bigint; capMicroLamports: bigint; effectiveMicroLamports: bigint; capped: boolean; sampledAtMs: number }
 export interface ComputeUnitProfile { advance: number; nonAdvance: number[]; extraTx: number; source: "journal" | "upper-bound" }
 export interface RewardQuote {

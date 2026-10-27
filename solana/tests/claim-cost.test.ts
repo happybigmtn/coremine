@@ -63,12 +63,12 @@ test("golden devnet quotes (gas only, shareForfeited over measured epochs)", () 
   assert.equal(quoteCadenceOptions(inputs(), schedule).length, 9);
 });
 
-test("priority cap and mainnet reward warnings are advisory and need a price", () => {
+test("priority cap and mainnet-beta reward warnings are advisory and need a price", () => {
   const capped = inputs({ priority: { p75MicroLamports: 5_000n, capMicroLamports: 1_000n, effectiveMicroLamports: 1_000n, capped: true, sampledAtMs: 0 } });
   const q = quoteCadence(capped, 24, schedule);
   assert.ok(q.warnings.some((w) => w.code === "PRIORITY_CAPPED"));
   assert.equal(q.lamportsPerClaim.expected, 330_000n + 56n * 1_300n + 10n * 1_400n);
-  const mainnet = inputs({ network: "mainnet" });
+  const mainnet = inputs({ network: "mainnet-beta" });
   const unpriced = quoteCadence(mainnet, 24, schedule);
   assert.equal(unpriced.rewardPerClaimBaseUnits, 125_000_000n);
   assert.ok(unpriced.warnings.some((w) => w.code === "UNPRICED"));
@@ -148,8 +148,15 @@ test("phase change: next round on the new grid, 0 extra in the new chain day", (
   for (const [, count] of perDay(worked, 40_000n)) assert.ok(count <= 6, `new-grid chain day has ${count}`);
 });
 
-test("pause stops new work at once", () => {
+test("pause stops new work at once; record revisions apply monotonically", () => {
   let s = initialCadenceState(24, 0n);
-  s = applySettingChange(s, "paused", 0n, 100n);
+  assert.equal(s.revision, null);
+  s = applySettingChange(s, "paused", 0n, 100n, 3n);
   assert.equal(shouldWork(s, 200n), false);
+  assert.equal(s.revision, 3n);
+  assert.equal(applySettingChange(s, 24, 0n, 300n, 3n), s, "an equal revision is ignored");
+  assert.equal(applySettingChange(s, 24, 0n, 300n, 2n), s, "a lower revision is ignored");
+  const next = applySettingChange(s, 24, 0n, 300n, 4n);
+  assert.equal(next.revision, 4n);
+  assert.equal(next.setting, 24);
 });

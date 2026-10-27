@@ -13,14 +13,14 @@ user sees the gas cost of each choice.
 
 | Ruling | Where |
 |---|---|
-| CEO 1 / Design C1: the setting is allowed on mainnet too; `every_epoch` stays the default; `cadence_devnet_only` removed. | §1.1, §4.1 |
+| CEO 1 / Design C1: the setting is allowed on mainnet-beta too; `every_epoch` stays the default; `cadence_devnet_only` removed. | §1.1, §4.1 |
 | CEO 2 / Design C4: a new N applies from the next round, never an immediate extra claim, never a claim beyond N in the chain day that spans the change. | §1.2, §3.4, §4.3 |
 | CEO 3 / Design C3: the 86,400 s chain day with a per-recipient offset is authoritative; the UI only localizes. Quote, quote type and status expose `nextChainDayBoundary`, `nextRoundBoundary`, `roundBoundariesThisChainDay` (unix s) and `claimsUsedThisChainDay`. Supersedes "reset at local midnight". | §1.2, §1.4, §2.1 |
-| CEO 4 / Design C5: no reward comparison without a price; the mainnet price source is **reserved for G** (pluggable, no default); devnet is gas only; the mainnet warning is advisory, in Core units, never blocks. | §2.2, §2.6 |
+| CEO 4 / Design C5: no reward comparison without a price; the mainnet-beta price source is **reserved for G** (pluggable, no default); devnet is gas only; the mainnet-beta warning is advisory, in Core units, never blocks. | §2.2, §2.6 |
 | CEO 5: `claim-cost.ts` is a working reference implementation; tests run on miner-06 (29/29 with advance-planner and docs-sync; tsc clean). | §2, §4 |
 | CEO 6: helper `max_claims` mapping. | §6 |
 | CEO 7: 66 vs 97 reconciliation. | §7 |
-| Design C7: the worker reads the server-side schedule record (by recipient pubkey; signed writes; public reads) instead of `worker.json` / `cadence-v1.json`, reports `server | local-fallback | default`, falls back to the last verified record. | §1.1, §1.4 |
+| Design C7: the worker reads the server-side schedule record (by recipient pubkey; writes signed by the in-page mining key, the recipient or a live helper, per the CEO 15:44 ruling and A.5; public reads) instead of `worker.json` / `cadence-v1.json`, reports `server | local-fallback | default`, falls back to the last verified record. | §1.1, §1.4 |
 | Design C8: `shareForfeited = 1 − n_d / epochsPerDay` (measured), so `every_epoch` gives 0. | §2.2, §4.6 |
 | Design C2, C6: UI only; the quote still returns `UNPRICED` and `PRIORITY_CAPPED`. | §2.6 |
 
@@ -53,22 +53,33 @@ File:line references are to the branch head unless noted.
 The worker reads the **server-side schedule record** for its recipient instead of a local
 file. Endpoint, auth and payload details: the API sketch on
 `crypto/cadence-api-sketch-20261027` (written separately). Properties this design relies on:
-keyed by recipient pubkey, writes signed by the recipient, reads public.
+keyed by `(cluster, recipient)`, reads public, writes signed.
+
+**Signer (CEO 15:44 ruling, Security A.5 pattern).** A write is signed by the **in-page mining key**
+(the key that pays claim fees): either the recipient itself (`signer == recipient`) or a key that is a
+**live on-chain helper for that recipient** (`NativeHelper` PDA `["native-helper", currency, recipient,
+signer]` exists under the pinned Mine program and `expires` > chain time; §6). The signed text is
+domain-separated and carries the domain (site and API origin, cluster, genesis, program, currency),
+recipient, signer, setting, previous revision, a nonce, `Issued at` and `Valid until`. The exact
+message format, nonce/TTL rules and the signer → recipient binding check are in the API sketch
+(§3 canonical signed message, §4 auth); this design does not restate them. A headless native
+worker signs with its payer key under the same rules.
 
 Record fields the worker consumes:
 
 | Field | Type | Default | Validation |
 |---|---|---|---|
+| `cluster` | `"devnet" \| "mainnet-beta"` | — | must equal the deployment's cluster (genesis pinned) |
 | `recipient` | base58 address | — | must equal the worker's `recipient` |
 | `claimsPerDay` | `"every_epoch" \| "paused" \| "1".."96"` | `"every_epoch"` | canonical decimal 1..96; `"96"` → `every_epoch`; `"0"`, `"97"`, `"01"`, floats → refused. **Valid on every network.** |
 | `phaseSeconds` | `"auto" \| "0".."86399"` | `"auto"` | chain-day offset; `auto` = §1.2 hash |
-| `sequence` | u64 | — | strictly greater than the last applied record's (no rollback) |
-| `confirmedAt` | unix s | — | when the user confirmed |
-| `signature` | recipient's signature over the domain-separated record | — | verified offline before use |
+| `revision` | u64 decimal string | — | 1 for the first write, +1 per accepted write; never apply a lower revision, or an equal one with different bytes |
+| `signed` | `{ message, signature, signer }` | — | the exact signed bytes; the setting is read from `message`, re-verified offline before use (API sketch §7.2) |
 
 Source order, reported in status as `cadenceSource`:
-1. `server`: a fresh record that verifies (signature by `recipient`, matching currency and
-   genesis, `sequence` ≥ last applied).
+1. `server`: a fresh record that verifies (Ed25519 signature by `signer`, `signer` = recipient or a
+   live helper for it, matching cluster, genesis, program, currency and domain, `revision` ≥ last
+   applied).
 2. `local-fallback`: the server is unreachable or returns an unverifiable record → the **last
    verified record**, cached atomically at `<stateRoot>/cadence-record-v1.json` (raw signed bytes,
    re-verified on load). The worker logs `{"cadence_fallback": {reason}}` once per outage and
@@ -97,7 +108,8 @@ slot(t)          = floor((t − φ)·grid/86400)               slotStart(s) = φ
 nextRoundBoundary(t) = slotStart(slot(t) + 1)
 ```
 
-State persisted per state root (worker state `cadence`): `setting`, `phase`, `effectiveFrom`,
+State persisted per state root (worker state `cadence`): `setting`, `phase`, `revision` (of the
+applied server record; a lower or equal revision is never applied), `effectiveFrom`,
 `lastWorkedStart`, `workedStarts` (selections in the last two chain days).
 
 ```
@@ -138,7 +150,7 @@ per-recipient φ spreads miners). `96` is normalized to `every_epoch`.
 
 ### 1.4 Status
 
-`worker.ts status` adds `cadence: { claimsPerDay, phase, cadenceSource, recordSequence,
+`worker.ts status` adds `cadence: { claimsPerDay, phase, cadenceSource, revision,
 effectiveFrom, lastWorkedEpoch, lastWorkedStart, claimsUsedThisChainDay, nextChainDayBoundary,
 nextRoundBoundary }` and `costQuote` (§2). A read-only `worker.ts quote` prints
 `quoteCadenceOptions`; it signs and sends nothing.
@@ -155,7 +167,7 @@ existence, starter fraction). The worker supplies a reader built on its `NativeR
 ### 2.1 Types (as implemented)
 
 ```ts
-type Network = "devnet" | "mainnet";
+type Network = "devnet" | "mainnet-beta";   // Solana cluster names
 interface TxCountEstimate { fixed: number; advance: CountSummary; total: CountSummary;
   starterExtra: number; cleanupFallbackExtra: number; source: "planner" | "legacy-constants" }
 interface PriorityQuote { p75MicroLamports; capMicroLamports; effectiveMicroLamports: bigint; capped: boolean; sampledAtMs: number }
@@ -163,7 +175,7 @@ interface ComputeUnitProfile { advance: number; nonAdvance: number[]; extraTx: n
 interface RewardQuote { nextEpochBudget: bigint; era: bigint; decimals: number; symbol: string;
   meanClaimants: number; claimantsSource: "trailing" | "none"; epochsPerDay: number }
 interface RentQuote { refundablePerClaimLamports: bigint; parts: {commitment; verification; claim}; holdSeconds: number; ataOneOffLamports: bigint }
-interface PriceQuote { lamportsPerWholeToken: bigint; source: string; asOfMs: number }   // mainnet source RESERVED FOR G
+interface PriceQuote { lamportsPerWholeToken: bigint; source: string; asOfMs: number }   // mainnet-beta source RESERVED FOR G
 type PriceSource = () => Promise<PriceQuote | null>;
 interface ScheduleContext { now: bigint; phase: bigint; state?: CadenceState }
 interface ClaimCostInputsV1 { version: 1; network; mode; txs; signaturesPerTx; lamportsPerSignature;
@@ -200,10 +212,10 @@ function quoteCadenceOptions(inputs, schedule, settings = ["every_epoch",48,24,1
 - **Per day.** `n_d · C`.
 - **Share forfeited (C8).** `1 − n_d / epochsPerDay` (every_epoch → 0, paused → 1). Same value
   as `computeSavedFraction`.
-- **Reward (mainnet only; null on devnet).** `B = epochBudget >> era` (0 from era 76),
+- **Reward (mainnet-beta only; null on devnet).** `B = epochBudget >> era` (0 from era 76),
   `R = floor(B / max(1, Ĉ))` Core base units per claim, `n_d·R` per day.
   `Ĉ` = mean over the last K (8) finished epochs of `count + (minedByUs ? 0 : 1)`.
-- **Gas in Core units (only with a price, mainnet).** `G = ceil(C · 10^decimals / lamportsPerWholeToken)`.
+- **Gas in Core units (only with a price, mainnet-beta).** `G = ceil(C · 10^decimals / lamportsPerWholeToken)`.
 - **Rent.** `H = 15,036,800` measured (sum of rent-exempt minima of commitment, verification,
   claim); `holdSeconds = workWindow + proofWindow − sequentialWorkSeconds − seedFinalitySeconds + 30`
   (≈ 2,580 s devnet); `peak = H · min(3, ceil(holdSeconds / max(86400/n_d, 900)))`.
@@ -226,13 +238,13 @@ Cost and reward per claim do not depend on N; N changes total spend and compute 
 | count, start_time, proof_deadline | `nativeEpoch` PDAs for the last K..4K numbers (`state/native.rs:49-66`) |
 | Rent | `getMinimumBalanceForRentExemption(program.account.X.size)` (`native-client.ts:1014-1022`) |
 | ATA exists | `getAccountInfo(ATA)` |
-| Price | `PriceSource`; devnet none; **mainnet reserved for G, no default** |
+| Price | `PriceSource`; devnet none; **mainnet-beta reserved for G, no default** |
 | Schedule | server schedule record (§1.1) and worker state `cadence` |
 
 ### 2.4 Claimant count
 
 Only finished epochs (proof deadline passed) are averaged, never the live epoch's partial count.
-None found → `claimantsSource: "none"`, Ĉ = 1, `CLAIMANTS_UNKNOWN` (mainnet).
+None found → `claimantsSource: "none"`, Ĉ = 1, `CLAIMANTS_UNKNOWN` (mainnet-beta).
 
 ### 2.5 Caching
 
@@ -243,12 +255,12 @@ price: the source's `asOfMs`, stale after 15 min → null; schedule record: each
 
 ### 2.6 Warnings (advisory; `blocking: false` on every warning)
 
-- `UNPRICED` (info): devnet always ("gas only, no value"); mainnet when no price is set. No
+- `UNPRICED` (info): devnet always ("gas only, no value"); mainnet-beta when no price is set. No
   reward comparison is computed without a price.
-- `REWARD_BELOW_GAS` (warn, mainnet, price set): `G_exp > R`, both in Core base units.
-- `REWARD_BELOW_GAS_AT_CAP` (info, mainnet, price set): `G_exp ≤ R < G_worst`.
-- `NO_REWARD` (warn, mainnet): `B = 0`.
-- `CLAIMANTS_UNKNOWN` (info, mainnet).
+- `REWARD_BELOW_GAS` (warn, mainnet-beta, price set): `G_exp > R`, both in Core base units.
+- `REWARD_BELOW_GAS_AT_CAP` (info, mainnet-beta, price set): `G_exp ≤ R < G_worst`.
+- `NO_REWARD` (warn, mainnet-beta): `B = 0`.
+- `CLAIMANTS_UNKNOWN` (info, mainnet-beta).
 - `PRIORITY_CAPPED` (info): `p75 > cap`.
 - `ATA_ONE_OFF` (info): first collection creates the token account.
 
@@ -277,7 +289,7 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
 `claim-cost` + `advance-planner` + `docs-sync` 29/29 pass, `tsc --noEmit` clean on the full tree) are marked ✅; the rest are lane work.
 
 1. ✅ Setting values: `every_epoch`, `paused`, 1..95 accepted on **every network**; `96` →
-   `every_epoch`; `"0"`, `"97"`, `"01"`, floats, empty refused. (Lane: a mainnet-genesis worker
+   `every_epoch`; `"0"`, `"97"`, `"01"`, floats, empty refused. (Lane: a mainnet-beta-genesis worker
    with `paused` or `24` starts normally.)
 2. ✅ Schedule: N ∈ {1, 2, 4, 7, 24, 48, 95} over 4 days of 900..960 s epochs: ≤ N per chain day,
    identical runs identical. Distinct recipients get distinct phases.
@@ -289,12 +301,12 @@ Implemented in `solana/tests/claim-cost.test.ts` (run on miner-06, node 22.23 + 
 6. ✅ Golden (devnet, p = 0): legacy `T = 66`, 330,000/claim, 31,680,000/day at every_epoch,
    **shareForfeited 0** (also 0 at measured 90 epochs/day), N = 24 → 7,920,000/day and
    shareForfeited 0.75; paused → 0; reward fields null; `UNPRICED`. Priority 5,000 capped at
-   1,000 → `+56·1,300 + 10·1,400` and `PRIORITY_CAPPED`. Mainnet without price: reward
+   1,000 → `+56·1,300 + 10·1,400` and `PRIORITY_CAPPED`. `mainnet-beta` without price: reward
    125,000,000 base units (1e9/8), `UNPRICED`, no `REWARD_BELOW_GAS*`; with price 1,000
    lamports/Core: `REWARD_BELOW_GAS`, `blocking: false`.
 7. ✅ Planner: legacy advance = IDL 56; batched DP mean within 0.3 of a 400-sample `planAdvance`
    Monte Carlo, DP max ≥ every sample and ≤ the all-ones plan.
-8. ✅ Pause stops new work immediately.
+8. ✅ Pause stops new work immediately; record `revision`s apply monotonically (equal or lower ignored).
 9. Lane: skipping does nothing (no miner spawn, no send, no journey dir); `cadence-wait` race.
 10. Lane: server record verification, rollback refusal, `local-fallback` on outage, `default`
     without a record, `cadenceSource` in status.
@@ -316,13 +328,13 @@ Spec: docs/claim-cadence-design.md (rev 2) on crypto/claim-cadence-design-202610
 Scope (client only; no Rust, IDL or artifact change):
   1. worker.ts: cadenceApi URL; fetch + verify the server schedule record; cached last verified
      record and local-fallback; cadenceSource; cadence gate before a journey opens; persisted
-     state.cadence (setting, phase, effectiveFrom, lastWorkedStart, workedStarts); helper quota
+     state.cadence (setting, phase, revision, effectiveFrom, lastWorkedStart, workedStarts); helper quota
      gate; status fields of §1.4; read-only `quote` action.
   2. stepNativeEpochV1/openNativeMiningV1: optional admitEpoch -> cadence-wait.
   3. A ClaimCostReader on NativeRpc + Program for loadClaimCostInputs.
   4. transactions.ts: journal the chosen computeUnitLimit (no behavior change).
   5. Tests §4.9-4.13 on top of the existing claim-cost tests.
-Rules: setting valid on all networks, default every_epoch; mainnet price source reserved for G
+Rules: setting valid on all networks, default every_epoch; mainnet-beta price source reserved for G
   (leave null); never miner-09; do not touch miner-01 or the batch branch during its canary;
   no keys printed or committed; builds/tests on miner-06; r is control plane only.
 Done: tests green, diff limited to solana/client, solana/tests, docs; report SHA and a devnet
