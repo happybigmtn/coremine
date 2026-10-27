@@ -7,8 +7,7 @@ import { parseCadence, type CadenceConfig } from "./cadence.js";
 
 export interface CadenceApi { url: string; cluster: "devnet" | "mainnet-beta"; site: string }
 export interface CadenceRecordContext {
-  api: CadenceApi; genesis: string; program: Address; currency: Address; recipient: Address; payer: Address;
-  authorizeHelper?: (signer: Address) => Promise<boolean>;
+  api: CadenceApi; genesis: string; program: Address; currency: Address; recipient: Address;
 }
 export interface VerifiedCadenceRecord {
   revision: bigint; config: CadenceConfig; message: string; signature: string; signer: Address;
@@ -70,7 +69,7 @@ export async function verifyCadenceRecord(raw: unknown, context: CadenceRecordCo
   if (scalar >= (1n << 252n) + 27742317777372353535851937790883648493n
     || !await verifySignature(await getPublicKeyFromAddress(signer), bytes, new TextEncoder().encode(message)))
     throw new Error("invalid cadence signature");
-  if (signer !== context.recipient && signer !== context.payer && !await context.authorizeHelper?.(signer))
+  if (signer !== context.recipient)
     throw new Error("cadence signer is not authorized");
   return { revision, config, message, signature, signer, raw };
 }

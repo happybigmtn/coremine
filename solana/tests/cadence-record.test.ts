@@ -13,7 +13,7 @@ function signerFixture() {
   const keys = generateKeyPairSync("ed25519");
   const recipient = address(getBase58Decoder().decode(keys.publicKey.export({ format: "der", type: "spki" }).subarray(-32)));
   const context: CadenceRecordContext = { api: { url: "https://schedule.example/v1/cadence", cluster: "devnet", site: "native-worker" },
-    recipient, payer: recipient, genesis: "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    recipient, genesis: "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
     program: address("268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm"), currency: address("GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT") };
   const record = (revision = 1n, setting = "4") => {
     const message = ["Rsociety Core mining: set claim schedule (cadence-v1)", "",
@@ -40,6 +40,17 @@ test("server cadence verifies exact signed bytes, domain and monotonic revision"
   const next = await verifyCadenceRecord(f.record(2n, "24"), f.context, verified);
   await assert.rejects(verifyCadenceRecord(f.record(), f.context, next), /rollback/);
   assert.equal((await verifyCadenceRecord(f.record(), f.context, verified)).revision, 1n);
+});
+
+test("a fee payer cannot change the recipient's cadence without the recipient's signature", async () => {
+  const f = signerFixture();
+  const payer = generateKeyPairSync("ed25519");
+  const payerAddress = address(getBase58Decoder().decode(payer.publicKey.export({ format: "der", type: "spki" }).subarray(-32)));
+  const record = f.record();
+  const message = record.signed.message.replace(`Signer: ${f.context.recipient}`, `Signer: ${payerAddress}`);
+  record.signed = { message, signer: payerAddress,
+    signature: getBase58Decoder().decode(sign(null, Buffer.from(message), payer.privateKey)) };
+  await assert.rejects(verifyCadenceRecord(record, f.context));
 });
 
 test("server outage re-verifies the cached record, logs once and retries after backoff", async () => {

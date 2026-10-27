@@ -443,7 +443,7 @@ const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
 
 function createCadenceController(config: NativeWorkerConfigV1, state: CadenceWorkerState, rpc: NativeRpc,
-  payer: Address, genesis: string, save: () => Promise<void>, boundaryRpcs: NativeRpc[] = [rpc], readOnly = false) {
+  payer: Address, genesis: string, save: () => Promise<void>, readOnly = false) {
   const program = new Program<Solana>(idl as Solana, { rpc });
   const candidate = async (selectedStart?: bigint): Promise<CadenceCandidate> => {
     const [{ data: currency }, clock] = await Promise.all([
@@ -461,14 +461,8 @@ function createCadenceController(config: NativeWorkerConfigV1, state: CadenceWor
       helper: payer === config.recipient ? null : await helperTerms(rpc, config.currency, config.recipient, payer) };
   };
   const server = config.cadenceApi ? new CadenceRecordReader({ api: config.cadenceApi,
-    genesis, program: PROGRAM, currency: config.currency, recipient: config.recipient, payer,
-    authorizeHelper: async (helper) => {
-      if (boundaryRpcs.length < 2) return false;
-      const [clock, terms] = await Promise.all([fetchSysvarClock(rpc, { commitment: "confirmed" }),
-        Promise.all(boundaryRpcs.map((item) => helperTerms(item, config.currency, config.recipient, helper)))] as const);
-      return terms.every((term) => term !== null && term.expires > clock.unixTimestamp)
-        && new Set(terms.map((term) => JSON.stringify(term, (_, v: unknown) => typeof v === "bigint" ? String(v) : v))).size === 1;
-    } }, config.stateRoot, fetch, undefined, !readOnly) : undefined;
+    genesis, program: PROGRAM, currency: config.currency, recipient: config.recipient },
+    config.stateRoot, fetch, undefined, !readOnly) : undefined;
   return new WorkerCadence({ genesis, currency: config.currency, recipient: config.recipient,
     config: config.cadence, stateRoot: config.stateRoot, state, save, candidate, server, selfPaying: payer === config.recipient });
 }
@@ -515,7 +509,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   catch (thrown) { if (thrown instanceof Refused) throw thrown; return failed(thrown); }
   const { store, state, release } = worker;
   const cadence = createCadenceController(config, state, preflight.rpc, signer.address, preflight.genesis,
-    () => store.save(state), preflight.deployment.boundaryRpcs.map((entry) => entry.rpc));
+    () => store.save(state));
   // A `stop` request is a file in the held state root; finding it ends the run like SIGTERM.
   const watcher = setInterval(() => {
     lstat(join(config.stateRoot, STOP_REQUEST)).then(() => stopping.abort(), () => undefined);
@@ -732,8 +726,7 @@ async function workerCost(config: NativeWorkerConfigV1, rpc: NativeRpc, genesis:
     proofWindow: Number(currency.proofWindow), sequentialWorkSeconds: Math.min(120, Number(currency.workWindow)), seedFinalitySeconds: 30,
     nonAdvanceComputeUnits: profile.nonAdvanceComputeUnits, latestEpoch: currency.latestEpoch, programHash }), reader.nowSeconds()]);
   const cadenceState: CadenceWorkerState = structuredClone(state ?? {});
-  const cadence = createCadenceController(config, cadenceState, rpc, payer, genesis, async () => {},
-    config.rpcUrls.map((url) => createWorkerRpc(url)), true);
+  const cadence = createCadenceController(config, cadenceState, rpc, payer, genesis, async () => {}, true);
   const cadenceStatus = await cadence.snapshot(now);
   const scheduleState = decodeCadenceState(cadenceState.cadence);
   const schedule = { now, phase: scheduleState.phase, state: scheduleState };

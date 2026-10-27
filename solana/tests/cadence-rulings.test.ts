@@ -4,7 +4,8 @@ import { mkdtemp, readdir, rm, writeFile, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { applySettingChange, cadenceDisplay, cadencePhase, chainDayStart, decodeCadenceState,
-  encodeCadenceState, initialCadenceState, nextDueTime, parseCadence, recordWorked, shouldWork, slotOf } from "../client/cadence.js";
+  encodeCadenceState, initialCadenceState, nextDueTime, parseCadence, recordWorked, shouldWork, slotOf,
+  type HelperTerms } from "../client/cadence.js";
 import { estimateTxsPerClaim, quoteCadence, type ClaimCostInputsV1 } from "../client/claim-cost.js";
 import { openWorkerJourney, runWorkerCadenceRound, WorkerCadence, type CadenceWorkerState } from "../client/worker-cadence.js";
 
@@ -39,13 +40,26 @@ test("cadence display converts reset times to local time", () => {
   assert.equal(chainDayStart(now, state.phase), 1_793_145_600n);
 });
 
-test("cadence accepted on every cluster", () => {
-  for (const genesis of ["devnet", "mainnet-beta", "localnet", "testnet"]) {
-    const config = parseCadence({ claimsPerDay: "4", phaseSeconds: "0" });
-    const state = initialCadenceState(config.claimsPerDay, 0n);
-    assert.equal(shouldWork(state, 21_600n), true, genesis);
-    assert.equal(shouldWork(recordWorked(state, 21_600n), 22_500n), false, genesis);
-  }
+test("cadence accepted on every cluster", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "cadence-clusters-"));
+  try {
+    const results: boolean[][] = [];
+    for (const genesis of ["EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+      "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N", "local-genesis", "test-genesis"]) {
+      let now = 21_600n;
+      const worker = new WorkerCadence({ genesis, currency: "currency", recipient: "recipient", stateRoot: directory,
+        config: parseCadence({ claimsPerDay: "4", phaseSeconds: "0" }), state: {}, selfPaying: true, save: async () => {},
+        candidate: async (start) => ({ now, start: start ?? now, proofDeadline: now + 2_700n, helper: null }) });
+      const first = await worker.allows();
+      if (first) await worker.selected(now, "epoch-1");
+      now = 22_500n;
+      const sameRound = await worker.allows();
+      now = 43_200n;
+      const nextRound = await worker.allows();
+      results.push([first, sameRound, nextRound]);
+    }
+    assert.deepEqual(results, Array.from({ length: 4 }, () => [true, false, true]));
+  } finally { await rm(directory, { recursive: true, force: true }); }
   assert.equal(parseCadence({ claimsPerDay: "96" }).claimsPerDay, "every_epoch");
   assert.deepEqual(parseCadence(), { claimsPerDay: "every_epoch", phaseSeconds: "auto" });
   for (const bad of ["0", "97", "01", "1.5", "1\n", "", 0, 1.5]) assert.throws(() => parseCadence({ claimsPerDay: bad }));
@@ -76,7 +90,8 @@ test("quote without price is gas only", () => {
   assert.ok(quote.warnings.every((w) => !w.blocking));
 });
 
-async function gateFixture(claimsPerDay: string, terms = { used: 0n, maxClaims: 100n, expires: 200_000n }, selfPaying = false) {
+async function gateFixture(claimsPerDay: string, terms: HelperTerms | null = { used: 0n, maxClaims: 100n, expires: 200_000n },
+  selfPaying = false) {
   const directory = await mkdtemp(join(tmpdir(), "cadence-ruling-"));
   const state: CadenceWorkerState & { next: number; active: string[] } = { next: 1, active: [] };
   let reads = 0, saved = 0;
@@ -144,6 +159,24 @@ test("skip epoch when helper registration expires before the proof deadline", as
   const self = await gateFixture("4", { used: 99n, maxClaims: 1n, expires: 0n }, true);
   try { assert.equal(await self.open(), true); }
   finally { await rm(self.directory, { recursive: true, force: true }); }
+});
+
+test("helper can use the last claim when expiry reaches the proof deadline", async () => {
+  const fixture = await gateFixture("4", { used: 9n, maxClaims: 10n, expires: 89_100n });
+  try {
+    assert.equal(await fixture.open(), true);
+    assert.deepEqual(fixture.state.active, ["0001"]);
+  } finally { await rm(fixture.directory, { recursive: true, force: true }); }
+});
+
+test("an unregistered helper cannot open a journey", async () => {
+  const fixture = await gateFixture("every_epoch", null);
+  try {
+    assert.equal(await fixture.open(), false);
+    assert.equal(fixture.state.next, 1);
+    assert.deepEqual(fixture.state.active, []);
+    assert.deepEqual(await readdir(fixture.directory), []);
+  } finally { await rm(fixture.directory, { recursive: true, force: true }); }
 });
 
 test("selection race returns to cadence wait without consuming a round", async () => {

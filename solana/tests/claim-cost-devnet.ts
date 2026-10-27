@@ -35,11 +35,16 @@ test("devnet quote uses only RPC reads and never signs", async (t) => {
   const quotes = quoteCadenceOptions(inputs, { now, phase: cadencePhase(deployment.genesisHash, deployment.currency, recipient) });
   assert.equal(inputs.lamportsPerSignature, 5_000n);
   assert.equal(inputs.priority.effectiveMicroLamports, 0n);
-  assert.equal(inputs.rent.refundablePerClaimLamports, 15_036_800n);
+  const sizes = reader.accountSizes();
+  const [commitment, verification, claim] = await Promise.all(
+    [sizes.commitment, sizes.verification, sizes.claim].map((size) => rpc.getMinimumBalanceForRentExemption(BigInt(size)).send()));
+  assert.deepEqual(inputs.rent.parts, { commitment, verification, claim });
+  assert.equal(inputs.rent.refundablePerClaimLamports, commitment + verification + claim);
   assert.deepEqual(refused, []); assert.equal(signingCalls, 0);
   const receipt = { version: 1, genesis: deployment.genesisHash, currency: deployment.currency, measuredAt: now,
     lambda: inputs.lamportsPerSignature, p: inputs.priority.effectiveMicroLamports,
-    rent: inputs.rent.refundablePerClaimLamports, B: inputs.reward.nextEpochBudget,
+    rent: inputs.rent.refundablePerClaimLamports, rentParts: inputs.rent.parts, accountSizes: sizes,
+    designRentBaseline: 15_036_800n, B: inputs.reward.nextEpochBudget,
     claimantMean: inputs.reward.meanClaimants, T: inputs.txs.total, rpcMethods: [...new Set(methods)].sort(),
     refusedRpcMethods: refused, signingCalls, quotes };
   const output = resolve(process.env.COREMINE_QUOTE_RECEIPT ?? "../docs/evidence/claim-cadence-devnet.json");

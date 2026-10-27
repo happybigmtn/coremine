@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
-import { address } from "@solana/kit";
-import { createClaimCostReader, readClaimJournalProfile } from "../client/claim-cost-reader.js";
+import { address, getProgramDerivedAddress } from "@solana/kit";
+import { createClaimCostReader, helperTerms, readClaimJournalProfile } from "../client/claim-cost-reader.js";
 import { loadClaimCostInputs, quoteCadenceOptions } from "../client/claim-cost.js";
-import { admissionFixture } from "./admission-fixture.js";
+import { admissionFixture, addressBytes } from "./admission-fixture.js";
 import { runNativeWorkerCommandV1 } from "../client/worker.js";
+import { PROGRAM } from "../client/native-client.js";
 
 test("production quote reader only reads RPC accounts and fees and has no signer", async (t) => {
   const f = await admissionFixture(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"), false);
@@ -16,6 +17,7 @@ test("production quote reader only reads RPC accounts and fees and has no signer
   t.mock.method(crypto.subtle, "sign", () => { signatures++; throw new Error("quote signed"); });
   const reader = createClaimCostReader({ rpc: f.rpc, network: "devnet", currency: f.currency,
     recipient: address("11111111111111111111111111111112") });
+  assert.deepEqual(reader.accountSizes(), { commitment: 160, verification: 2280, claim: 168, tokenAccount: 165 });
   const inputs = await loadClaimCostInputs(reader, { mode: "legacy", capMicroLamports: 0n,
     workWindow: 10, proofWindow: 14, sequentialWorkSeconds: 1, seedFinalitySeconds: 1 });
   assert.equal(inputs.lamportsPerSignature, 5000n);
@@ -28,6 +30,23 @@ test("production quote reader only reads RPC accounts and fees and has no signer
   assert.equal(signatures, 0); assert.deepEqual(f.sent, []);
   assert.ok(f.requests.every((method) => ["getAccountInfo", "getMultipleAccounts", "getLatestBlockhash",
     "getFeeForMessage", "getRecentPrioritizationFees", "getMinimumBalanceForRentExemption"].includes(method)));
+});
+
+test("helper terms come from the recipient and payer's registered account", async () => {
+  const f = await admissionFixture(address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"), false);
+  f.serveChain();
+  const recipient = address("11111111111111111111111111111112");
+  const payer = address("11111111111111111111111111111113");
+  const [key, bump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+    seeds: [new TextEncoder().encode("native-helper"), addressBytes(f.currency), addressBytes(recipient), addressBytes(payer)] });
+  assert.equal(await helperTerms(f.rpc, f.currency, recipient, payer), null);
+  const record = { currency: f.currency, recipient, helper: payer, used: 9n, maxClaims: 10n,
+    expires: 2_700n, bump, padding: new Array<number>(7).fill(0) };
+  f.setAccount(key, PROGRAM, false, new Uint8Array(await f.program.coder.accounts.encode("nativeHelper", record)));
+  assert.deepEqual(await helperTerms(f.rpc, f.currency, recipient, payer), { used: 9n, maxClaims: 10n, expires: 2_700n });
+  f.setAccount(key, PROGRAM, false, new Uint8Array(await f.program.coder.accounts.encode("nativeHelper", { ...record, recipient: payer })));
+  await assert.rejects(helperTerms(f.rpc, f.currency, recipient, payer), /domain/);
+  assert.deepEqual(f.sent, []);
 });
 
 test("journal cost profile uses chosen limits, starter share and actual admissions", async () => {

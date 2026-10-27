@@ -65,3 +65,17 @@ test("selection is durable and recorded before any mining client can open", asyn
     assert.ok(!f.chain.requests.includes("sendTransaction"));
   } finally { await f.dispose(); }
 });
+
+test("an already selected journey reopens while new admissions are paused", async () => {
+  const f = await fixture();
+  let pausedAdmissions = 0;
+  try {
+    const opened = await openNativeMiningV1({ ...f.options, admitEpoch: async () => true });
+    assert.equal(opened.phase, "mining");
+    const resumed = await openNativeMiningV1({ ...f.options, admitEpoch: async () => { pausedAdmissions++; return false; } });
+    assert.equal(resumed.phase, "mining");
+    assert.equal(pausedAdmissions, 0);
+    assert.equal(f.signing(), 0);
+    assert.deepEqual(f.chain.sent, []);
+  } finally { await f.dispose(); }
+});

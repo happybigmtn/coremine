@@ -143,4 +143,3 @@ export interface HelperTerms { used: bigint; maxClaims: bigint; expires: bigint 
 export function helperAllowsEpoch(terms: HelperTerms | null, proofDeadline: bigint): boolean {
   return terms !== null && terms.used < terms.maxClaims && terms.expires >= proofDeadline;
 }
-
