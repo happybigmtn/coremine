@@ -7,7 +7,7 @@ import { verifyCadenceSignature } from "../client/cadence-verifier.js";
 
 const vectors = JSON.parse(await readFile(new URL("./cadence-verifier-vectors.json", import.meta.url), "utf8")) as {
   message: string;
-  signatures: Array<{ name: string; publicKey: string; signature: string; defaultZip215Accepts?: boolean }>;
+  signatures: Array<{ name: string; publicKey: string; signature: string; defaultZip215Accepts?: boolean; zip215FalseAccepts?: boolean }>;
   records: string[];
 };
 const hex = (value: string) => Uint8Array.from(Buffer.from(value, "hex"));
@@ -20,6 +20,10 @@ test("shared strict Ed25519 vectors reject small-order A/R and noncanonical S", 
     const message = new TextEncoder().encode(vectors.message);
     const publicKey = hex(vector.publicKey), signature = hex(vector.signature);
     await assert.rejects(verifyCadenceSignature(vectors.message, base58(signature), address(base58(publicKey))), vector.name);
+    if (vector.zip215FalseAccepts) {
+      assert.equal(await verifyAsync(signature, message, publicKey, { zip215: false }), true,
+        `${vector.name}: explicit small-order R rejection is required`);
+    }
     if (vector.defaultZip215Accepts) {
       assert.equal(await verifyAsync(signature, message, publicKey), true, `${vector.name}: dropped zip215 option would pass`);
       assert.equal(await verifyAsync(signature, message, publicKey, {}), true);
