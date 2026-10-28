@@ -1,0 +1,1710 @@
+{
+  "schema": "vestdiff-receipt/1",
+  "date": "2026-10-27",
+  "coremine_sha": "03bfe1784b76bb505f1db727aefbc17008003112",
+  "coremine_base_sha": "296bf542cb7ed14d65ad94f633ad43ecc8b49ec0",
+  "bend_commit": "68a9c3c6807b7471997f21344f06835fcae59885",
+  "executed_sbf_sha256": {
+    "solana.so": "38b014c9f38d95cae9b839997ad2175d3c365f950c74b17c7e2be6ec991cb121",
+    "coremine_token_gate.so": "b411e7cd461aa8887a977d2d3739eb4a1aac5df8d6119aeb0dd313c6360cbdec"
+  },
+  "artifacts": {
+    "programs": {
+      "solana.so": {
+        "path": "/home/r/bend-ops/vestdiff/coremine/solana/target/deploy/solana.so",
+        "sha256": "38b014c9f38d95cae9b839997ad2175d3c365f950c74b17c7e2be6ec991cb121"
+      },
+      "coremine_token_gate.so": {
+        "path": "/home/r/bend-ops/vestdiff/coremine/solana/target/deploy/coremine_token_gate.so",
+        "sha256": "b411e7cd461aa8887a977d2d3739eb4a1aac5df8d6119aeb0dd313c6360cbdec"
+      }
+    },
+    "compile_time_fixtures": {
+      "coremine_advance_proxy.so": {
+        "path": "/home/r/bend-ops/vestdiff/coremine/solana/target/deploy/coremine_advance_proxy.so",
+        "sha256": "b23b91f08966eecfd470ea36f867e1e389cc0d7927785ec7bd8fedffe1ca09a2"
+      }
+    },
+    "bend_sources": {
+      "coremine.bend": {
+        "path": "/home/r/bend-ops/vestdiff/coremine.bend",
+        "sha256": "a6822a57e02f4d6104938f52a9b05f4259b6e2b3931ec2123750e862a1c44356"
+      },
+      "decimal.bend": {
+        "path": "/home/r/bend-ops/vestdiff/decimal.bend",
+        "sha256": "d91289b75477bba17940a2dbfb338b57103858ae29e552a804a3c80ee813d53e"
+      },
+      "emission_run.bend": {
+        "path": "/home/r/bend-ops/vestdiff/emission_run.bend",
+        "sha256": "e5c1d0e445edfd74ca7321eee3cab64a845d8cbe529a19ac96761a210804cdf3"
+      },
+      "vesting_run.bend": {
+        "path": "/home/r/bend-ops/vestdiff/vesting_run.bend",
+        "sha256": "73d5aed1875573e0811220cafa205652a0c1ba18522df12c456c5285be6b5a7b"
+      }
+    }
+  },
+  "emission": {
+    "cases": [
+      {
+        "case": {
+          "id": "small-lifetime",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000"
+        },
+        "rust": {
+          "id": "small-lifetime",
+          "lifetime": "16"
+        },
+        "bend": {
+          "id": "small-lifetime",
+          "lifetime": "16"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era0-first",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "1"
+        },
+        "rust": {
+          "id": "small-era0-first",
+          "budget": "5"
+        },
+        "bend": {
+          "id": "small-era0-first",
+          "budget": "5"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era0-last",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "2"
+        },
+        "rust": {
+          "id": "small-era0-last",
+          "budget": "5"
+        },
+        "bend": {
+          "id": "small-era0-last",
+          "budget": "5"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era1-first",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "3"
+        },
+        "rust": {
+          "id": "small-era1-first",
+          "budget": "2"
+        },
+        "bend": {
+          "id": "small-era1-first",
+          "budget": "2"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era1-last",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "4"
+        },
+        "rust": {
+          "id": "small-era1-last",
+          "budget": "2"
+        },
+        "bend": {
+          "id": "small-era1-last",
+          "budget": "2"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era2-first",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "5"
+        },
+        "rust": {
+          "id": "small-era2-first",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "small-era2-first",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era2-last",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "6"
+        },
+        "rust": {
+          "id": "small-era2-last",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "small-era2-last",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era3-zero",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "7"
+        },
+        "rust": {
+          "id": "small-era3-zero",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "small-era3-zero",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era74",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "149"
+        },
+        "rust": {
+          "id": "small-era74",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "small-era74",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era75-first",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "151"
+        },
+        "rust": {
+          "id": "small-era75-first",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "small-era75-first",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era75-last",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "152"
+        },
+        "rust": {
+          "id": "small-era75-last",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "small-era75-last",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era76-first",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "place": "153"
+        },
+        "rust": {
+          "id": "small-era76-first",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "small-era76-first",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-before-start",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "999"
+        },
+        "rust": {
+          "id": "small-before-start",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "small-before-start",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-at-start",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1000"
+        },
+        "rust": {
+          "id": "small-at-start",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "small-at-start",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-before-first-window",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1009"
+        },
+        "rust": {
+          "id": "small-before-first-window",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "small-before-first-window",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-first-window",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1010"
+        },
+        "rust": {
+          "id": "small-first-window",
+          "mined_ceiling": "5"
+        },
+        "bend": {
+          "id": "small-first-window",
+          "mined_ceiling": "5"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-first-window-last-second",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1019"
+        },
+        "rust": {
+          "id": "small-first-window-last-second",
+          "mined_ceiling": "5"
+        },
+        "bend": {
+          "id": "small-first-window-last-second",
+          "mined_ceiling": "5"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era0-end",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1020"
+        },
+        "rust": {
+          "id": "small-era0-end",
+          "mined_ceiling": "10"
+        },
+        "bend": {
+          "id": "small-era0-end",
+          "mined_ceiling": "10"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era1-mid",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1030"
+        },
+        "rust": {
+          "id": "small-era1-mid",
+          "mined_ceiling": "12"
+        },
+        "bend": {
+          "id": "small-era1-mid",
+          "mined_ceiling": "12"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era1-end",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1040"
+        },
+        "rust": {
+          "id": "small-era1-end",
+          "mined_ceiling": "14"
+        },
+        "bend": {
+          "id": "small-era1-end",
+          "mined_ceiling": "14"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era2-mid",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1050"
+        },
+        "rust": {
+          "id": "small-era2-mid",
+          "mined_ceiling": "15"
+        },
+        "bend": {
+          "id": "small-era2-mid",
+          "mined_ceiling": "15"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-all-paid",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "1060"
+        },
+        "rust": {
+          "id": "small-all-paid",
+          "mined_ceiling": "16"
+        },
+        "bend": {
+          "id": "small-all-paid",
+          "mined_ceiling": "16"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era75-start-time",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "2500"
+        },
+        "rust": {
+          "id": "small-era75-start-time",
+          "mined_ceiling": "16"
+        },
+        "bend": {
+          "id": "small-era75-start-time",
+          "mined_ceiling": "16"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era75-last-second",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "2519"
+        },
+        "rust": {
+          "id": "small-era75-last-second",
+          "mined_ceiling": "16"
+        },
+        "bend": {
+          "id": "small-era75-last-second",
+          "mined_ceiling": "16"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-era76-start-time",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "work_window": "10",
+          "earliest_start": "1000",
+          "time": "2520"
+        },
+        "rust": {
+          "id": "small-era76-start-time",
+          "mined_ceiling": "16"
+        },
+        "bend": {
+          "id": "small-era76-start-time",
+          "mined_ceiling": "16"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-lifetime",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50"
+        },
+        "rust": {
+          "id": "one-lifetime",
+          "lifetime": "3"
+        },
+        "bend": {
+          "id": "one-lifetime",
+          "lifetime": "3"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-era0-first",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "place": "1"
+        },
+        "rust": {
+          "id": "one-era0-first",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "one-era0-first",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-era0-last",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "place": "3"
+        },
+        "rust": {
+          "id": "one-era0-last",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "one-era0-last",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-era1-zero",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "place": "4"
+        },
+        "rust": {
+          "id": "one-era1-zero",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "one-era1-zero",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-era75",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "place": "226"
+        },
+        "rust": {
+          "id": "one-era75",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "one-era75",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-era76",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "place": "229"
+        },
+        "rust": {
+          "id": "one-era76",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "one-era76",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-before-start",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "time": "49"
+        },
+        "rust": {
+          "id": "one-before-start",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "one-before-start",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-first-window",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "time": "57"
+        },
+        "rust": {
+          "id": "one-first-window",
+          "mined_ceiling": "1"
+        },
+        "bend": {
+          "id": "one-first-window",
+          "mined_ceiling": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "one-end",
+          "epoch_budget": "1",
+          "era_length": "3",
+          "work_window": "7",
+          "earliest_start": "50",
+          "time": "71"
+        },
+        "rust": {
+          "id": "one-end",
+          "mined_ceiling": "3"
+        },
+        "bend": {
+          "id": "one-end",
+          "mined_ceiling": "3"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-lifetime",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0"
+        },
+        "rust": {
+          "id": "r3-lifetime",
+          "lifetime": "6999999954500"
+        },
+        "bend": {
+          "id": "r3-lifetime",
+          "lifetime": "6999999954500"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era0-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "1"
+        },
+        "rust": {
+          "id": "r3-era0-first",
+          "budget": "1000000000"
+        },
+        "bend": {
+          "id": "r3-era0-first",
+          "budget": "1000000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era0-last",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "3500"
+        },
+        "rust": {
+          "id": "r3-era0-last",
+          "budget": "1000000000"
+        },
+        "bend": {
+          "id": "r3-era0-last",
+          "budget": "1000000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era1-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "3501"
+        },
+        "rust": {
+          "id": "r3-era1-first",
+          "budget": "500000000"
+        },
+        "bend": {
+          "id": "r3-era1-first",
+          "budget": "500000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era1-last",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "7000"
+        },
+        "rust": {
+          "id": "r3-era1-last",
+          "budget": "500000000"
+        },
+        "bend": {
+          "id": "r3-era1-last",
+          "budget": "500000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era2-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "7001"
+        },
+        "rust": {
+          "id": "r3-era2-first",
+          "budget": "250000000"
+        },
+        "bend": {
+          "id": "r3-era2-first",
+          "budget": "250000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era29-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "101501"
+        },
+        "rust": {
+          "id": "r3-era29-first",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "r3-era29-first",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era29-last",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "105000"
+        },
+        "rust": {
+          "id": "r3-era29-last",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "r3-era29-last",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era30-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "105001"
+        },
+        "rust": {
+          "id": "r3-era30-first",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "r3-era30-first",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era75-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "262501"
+        },
+        "rust": {
+          "id": "r3-era75-first",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "r3-era75-first",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era76-first",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "place": "266001"
+        },
+        "rust": {
+          "id": "r3-era76-first",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "r3-era76-first",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-at-start",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "0"
+        },
+        "rust": {
+          "id": "r3-at-start",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "r3-at-start",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-before-first-window",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "899"
+        },
+        "rust": {
+          "id": "r3-before-first-window",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "r3-before-first-window",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-first-window",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "900"
+        },
+        "rust": {
+          "id": "r3-first-window",
+          "mined_ceiling": "1000000000"
+        },
+        "bend": {
+          "id": "r3-first-window",
+          "mined_ceiling": "1000000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-mid-era0",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "1575000"
+        },
+        "rust": {
+          "id": "r3-mid-era0",
+          "mined_ceiling": "1750000000000"
+        },
+        "bend": {
+          "id": "r3-mid-era0",
+          "mined_ceiling": "1750000000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era0-end",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "3150000"
+        },
+        "rust": {
+          "id": "r3-era0-end",
+          "mined_ceiling": "3500000000000"
+        },
+        "bend": {
+          "id": "r3-era0-end",
+          "mined_ceiling": "3500000000000"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era29-end",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "94500000"
+        },
+        "rust": {
+          "id": "r3-era29-end",
+          "mined_ceiling": "6999999954500"
+        },
+        "bend": {
+          "id": "r3-era29-end",
+          "mined_ceiling": "6999999954500"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era75-start-time",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "236250000"
+        },
+        "rust": {
+          "id": "r3-era75-start-time",
+          "mined_ceiling": "6999999954500"
+        },
+        "bend": {
+          "id": "r3-era75-start-time",
+          "mined_ceiling": "6999999954500"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-era76-start-time",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "239400000"
+        },
+        "rust": {
+          "id": "r3-era76-start-time",
+          "mined_ceiling": "6999999954500"
+        },
+        "bend": {
+          "id": "r3-era76-start-time",
+          "mined_ceiling": "6999999954500"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "r3-latest-deployment",
+          "epoch_budget": "1000000000",
+          "era_length": "3500",
+          "work_window": "900",
+          "earliest_start": "0",
+          "time": "2000000000"
+        },
+        "rust": {
+          "id": "r3-latest-deployment",
+          "mined_ceiling": "6999999954500"
+        },
+        "bend": {
+          "id": "r3-latest-deployment",
+          "mined_ceiling": "6999999954500"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-lifetime",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0"
+        },
+        "rust": {
+          "id": "u64-max-lifetime",
+          "lifetime": "36893488147419103166"
+        },
+        "bend": {
+          "id": "u64-max-lifetime",
+          "lifetime": "36893488147419103166"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era0",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "1"
+        },
+        "rust": {
+          "id": "u64-max-era0",
+          "budget": "18446744073709551615"
+        },
+        "bend": {
+          "id": "u64-max-era0",
+          "budget": "18446744073709551615"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era1",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "2"
+        },
+        "rust": {
+          "id": "u64-max-era1",
+          "budget": "9223372036854775807"
+        },
+        "bend": {
+          "id": "u64-max-era1",
+          "budget": "9223372036854775807"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era62",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "63"
+        },
+        "rust": {
+          "id": "u64-max-era62",
+          "budget": "3"
+        },
+        "bend": {
+          "id": "u64-max-era62",
+          "budget": "3"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era63",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "64"
+        },
+        "rust": {
+          "id": "u64-max-era63",
+          "budget": "1"
+        },
+        "bend": {
+          "id": "u64-max-era63",
+          "budget": "1"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era64",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "65"
+        },
+        "rust": {
+          "id": "u64-max-era64",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "u64-max-era64",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era75",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "76"
+        },
+        "rust": {
+          "id": "u64-max-era75",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "u64-max-era75",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-era76",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "place": "77"
+        },
+        "rust": {
+          "id": "u64-max-era76",
+          "budget": "0"
+        },
+        "bend": {
+          "id": "u64-max-era76",
+          "budget": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-ceiling-0",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "time": "0"
+        },
+        "rust": {
+          "id": "u64-max-ceiling-0",
+          "mined_ceiling": "0"
+        },
+        "bend": {
+          "id": "u64-max-ceiling-0",
+          "mined_ceiling": "0"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-ceiling-1",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "time": "1"
+        },
+        "rust": {
+          "id": "u64-max-ceiling-1",
+          "mined_ceiling": "18446744073709551615"
+        },
+        "bend": {
+          "id": "u64-max-ceiling-1",
+          "mined_ceiling": "18446744073709551615"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-max-two-era-lifetime",
+          "epoch_budget": "18446744073709551615",
+          "era_length": "2",
+          "work_window": "1",
+          "earliest_start": "0"
+        },
+        "rust": {
+          "id": "u64-max-two-era-lifetime",
+          "lifetime": "73786976294838206332"
+        },
+        "bend": {
+          "id": "u64-max-two-era-lifetime",
+          "lifetime": "73786976294838206332"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-pow63-lifetime",
+          "epoch_budget": "9223372036854775808",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0"
+        },
+        "rust": {
+          "id": "u64-pow63-lifetime",
+          "lifetime": "18446744073709551615"
+        },
+        "bend": {
+          "id": "u64-pow63-lifetime",
+          "lifetime": "18446744073709551615"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-pow63-ceiling-63",
+          "epoch_budget": "9223372036854775808",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "time": "63"
+        },
+        "rust": {
+          "id": "u64-pow63-ceiling-63",
+          "mined_ceiling": "18446744073709551614"
+        },
+        "bend": {
+          "id": "u64-pow63-ceiling-63",
+          "mined_ceiling": "18446744073709551614"
+        },
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "u64-pow63-ceiling-64",
+          "epoch_budget": "9223372036854775808",
+          "era_length": "1",
+          "work_window": "1",
+          "earliest_start": "0",
+          "time": "64"
+        },
+        "rust": {
+          "id": "u64-pow63-ceiling-64",
+          "mined_ceiling": "18446744073709551615"
+        },
+        "bend": {
+          "id": "u64-pow63-ceiling-64",
+          "mined_ceiling": "18446744073709551615"
+        },
+        "verdict": "agree"
+      }
+    ],
+    "counts": {
+      "total": 68,
+      "agree": 68,
+      "disagree": 0,
+      "expected-fail": 0
+    }
+  },
+  "team_allocation": {
+    "rule": "r3_team = public_alloc immediately; Bend vested_team = mined_public",
+    "cases": [
+      {
+        "case": {
+          "id": "small-5-2-zero",
+          "mined_public": "0",
+          "public_alloc": "16",
+          "team_alloc": "16",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 mints the whole team half at creation."
+        },
+        "rust": {
+          "id": "small-5-2-zero",
+          "stage": "zero",
+          "expected": "fail-r3",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "mined_public": "0",
+          "public_alloc": "16",
+          "r3_team": "16",
+          "bend_team": "0"
+        },
+        "bend": {
+          "id": "small-5-2-zero",
+          "vested_team": "0",
+          "claimable": "0",
+          "vested_shares": [
+            "0",
+            "0"
+          ],
+          "kept_vested": "0"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-5-2-mid",
+          "mined_public": "10",
+          "public_alloc": "16",
+          "team_alloc": "16",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 team balance does not wait for public mining."
+        },
+        "rust": {
+          "id": "small-5-2-mid",
+          "stage": "mid",
+          "expected": "fail-r3",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "mined_public": "10",
+          "public_alloc": "16",
+          "r3_team": "16",
+          "bend_team": "10"
+        },
+        "bend": {
+          "id": "small-5-2-mid",
+          "vested_team": "10",
+          "claimable": "10",
+          "vested_shares": [
+            "3",
+            "3"
+          ],
+          "kept_vested": "4"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-5-2-end",
+          "mined_public": "16",
+          "public_alloc": "16",
+          "team_alloc": "16",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "Both rules must agree on the final team total."
+        },
+        "rust": {
+          "id": "small-5-2-end",
+          "stage": "end",
+          "expected": "fail-r3",
+          "epoch_budget": "5",
+          "era_length": "2",
+          "mined_public": "16",
+          "public_alloc": "16",
+          "r3_team": "16",
+          "bend_team": "16"
+        },
+        "bend": {
+          "id": "small-5-2-end",
+          "vested_team": "16",
+          "claimable": "16",
+          "vested_shares": [
+            "5",
+            "5"
+          ],
+          "kept_vested": "6"
+        },
+        "expected": "fail-r3",
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-3-3-zero",
+          "mined_public": "0",
+          "public_alloc": "12",
+          "team_alloc": "12",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 mints the whole team half at creation."
+        },
+        "rust": {
+          "id": "small-3-3-zero",
+          "stage": "zero",
+          "expected": "fail-r3",
+          "epoch_budget": "3",
+          "era_length": "3",
+          "mined_public": "0",
+          "public_alloc": "12",
+          "r3_team": "12",
+          "bend_team": "0"
+        },
+        "bend": {
+          "id": "small-3-3-zero",
+          "vested_team": "0",
+          "claimable": "0",
+          "vested_shares": [
+            "0",
+            "0"
+          ],
+          "kept_vested": "0"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-3-3-mid",
+          "mined_public": "6",
+          "public_alloc": "12",
+          "team_alloc": "12",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 team balance does not wait for public mining."
+        },
+        "rust": {
+          "id": "small-3-3-mid",
+          "stage": "mid",
+          "expected": "fail-r3",
+          "epoch_budget": "3",
+          "era_length": "3",
+          "mined_public": "6",
+          "public_alloc": "12",
+          "r3_team": "12",
+          "bend_team": "6"
+        },
+        "bend": {
+          "id": "small-3-3-mid",
+          "vested_team": "6",
+          "claimable": "6",
+          "vested_shares": [
+            "2",
+            "2"
+          ],
+          "kept_vested": "2"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-3-3-end",
+          "mined_public": "12",
+          "public_alloc": "12",
+          "team_alloc": "12",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "Both rules must agree on the final team total."
+        },
+        "rust": {
+          "id": "small-3-3-end",
+          "stage": "end",
+          "expected": "fail-r3",
+          "epoch_budget": "3",
+          "era_length": "3",
+          "mined_public": "12",
+          "public_alloc": "12",
+          "r3_team": "12",
+          "bend_team": "12"
+        },
+        "bend": {
+          "id": "small-3-3-end",
+          "vested_team": "12",
+          "claimable": "12",
+          "vested_shares": [
+            "4",
+            "4"
+          ],
+          "kept_vested": "4"
+        },
+        "expected": "fail-r3",
+        "verdict": "agree"
+      },
+      {
+        "case": {
+          "id": "small-1-4-zero",
+          "mined_public": "0",
+          "public_alloc": "4",
+          "team_alloc": "4",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 mints the whole team half at creation."
+        },
+        "rust": {
+          "id": "small-1-4-zero",
+          "stage": "zero",
+          "expected": "fail-r3",
+          "epoch_budget": "1",
+          "era_length": "4",
+          "mined_public": "0",
+          "public_alloc": "4",
+          "r3_team": "4",
+          "bend_team": "0"
+        },
+        "bend": {
+          "id": "small-1-4-zero",
+          "vested_team": "0",
+          "claimable": "0",
+          "vested_shares": [
+            "0",
+            "0"
+          ],
+          "kept_vested": "0"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-1-4-mid",
+          "mined_public": "2",
+          "public_alloc": "4",
+          "team_alloc": "4",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "r3 team balance does not wait for public mining."
+        },
+        "rust": {
+          "id": "small-1-4-mid",
+          "stage": "mid",
+          "expected": "fail-r3",
+          "epoch_budget": "1",
+          "era_length": "4",
+          "mined_public": "2",
+          "public_alloc": "4",
+          "r3_team": "4",
+          "bend_team": "2"
+        },
+        "bend": {
+          "id": "small-1-4-mid",
+          "vested_team": "2",
+          "claimable": "2",
+          "vested_shares": [
+            "0",
+            "0"
+          ],
+          "kept_vested": "2"
+        },
+        "expected": "fail-r3",
+        "verdict": "expected-fail"
+      },
+      {
+        "case": {
+          "id": "small-1-4-end",
+          "mined_public": "4",
+          "public_alloc": "4",
+          "team_alloc": "4",
+          "claimed": "0",
+          "shares": [
+            3500,
+            3500
+          ],
+          "expected": "fail-r3",
+          "reason": "Both rules must agree on the final team total."
+        },
+        "rust": {
+          "id": "small-1-4-end",
+          "stage": "end",
+          "expected": "fail-r3",
+          "epoch_budget": "1",
+          "era_length": "4",
+          "mined_public": "4",
+          "public_alloc": "4",
+          "r3_team": "4",
+          "bend_team": "4"
+        },
+        "bend": {
+          "id": "small-1-4-end",
+          "vested_team": "4",
+          "claimable": "4",
+          "vested_shares": [
+            "1",
+            "1"
+          ],
+          "kept_vested": "2"
+        },
+        "expected": "fail-r3",
+        "verdict": "agree"
+      }
+    ],
+    "counts": {
+      "total": 9,
+      "agree": 3,
+      "disagree": 0,
+      "expected-fail": 6
+    },
+    "expected_annotations": 9,
+    "end_cases_agree": true
+  },
+  "counts": {
+    "total": 77,
+    "agree": 71,
+    "disagree": 0,
+    "expected-fail": 6
+  },
+  "raw_outputs": {
+    "rust_emission_log": "/tmp/claude-1000/-home-r-Projects/ef18e8d9-be3d-4062-b852-2afa6eb5814d/scratchpad/kimi/tmp/vestdiff/rust-emission.log",
+    "bend_emission_jsonl": "/tmp/claude-1000/-home-r-Projects/ef18e8d9-be3d-4062-b852-2afa6eb5814d/scratchpad/kimi/tmp/vestdiff/bend-emission.jsonl",
+    "rust_team_log": "/tmp/claude-1000/-home-r-Projects/ef18e8d9-be3d-4062-b852-2afa6eb5814d/scratchpad/kimi/tmp/vestdiff/rust-team.log",
+    "bend_team_jsonl": "/tmp/claude-1000/-home-r-Projects/ef18e8d9-be3d-4062-b852-2afa6eb5814d/scratchpad/kimi/tmp/vestdiff/bend-team.jsonl"
+  }
+}

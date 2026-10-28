@@ -1,0 +1,22 @@
+[package]
+name = "coremine-gas-fv"
+version = "0.1.0"
+edition = "2021"
+description = "Kani models and proofs for the Coremine claim-gas change (batched Straus verifier, helper PDA binding)"
+publish = false
+
+[features]
+default = []
+# Prototype of G's mainnet rule: the team half vests as mining happens and is NOT
+# minted at creation. Selects `vesting::ACTIVE_RULE`. Never part of the devnet build.
+mainnet-vesting = []
+
+[dev-dependencies]
+serde_json = "1"
+
+# Standalone on purpose: no dependencies, not a member of the program workspace,
+# never built into the program or its .so.
+[workspace]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
