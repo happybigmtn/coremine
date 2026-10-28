@@ -44,6 +44,7 @@ import { deriveNativePdaWorkConsentV1, buildNativePdaWorkConsentCpiV1 } from "..
 import { buildNativePdaTipConsentCpiV1, type NativePdaTipAccountsV1 } from "../client/pda-tip-v1.js";
 import { deriveNativeMintV2 } from "../client/mint-v2.js";
 import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/deployment.js";
+import { advanceModeFromEnv, leBigInt, planAdvance, PRIME_RANGE } from "../client/advance-planner.js";
 import { fetchSysvarClock } from "@solana/sysvars";
 import exampleProfile from "../configs/example-local-profile.json" with { type: "json" };
 import {
@@ -204,7 +205,7 @@ const payee:Address|null=pdaMode && tokenProgram===address("TokenkegQfeZyiNwAJbN
 type TrustedAdmissionInputs = {
   version: number; payer: string; genesis: string;
   programs: Record<"mining" | "gate" | "token" | "associated", {
-    program: string; owner: string; artifactSha256: string; codeBase64: string; accountBase64: string;
+    program: string; owner: string; artifactSha256?: string; artifact?: string; codeBase64: string; accountBase64: string;
     programData?: { address: string; accountBase64: string; upgradeAuthority: null };
   }>;
 };
@@ -218,19 +219,28 @@ async function trustedAdmissionFixture(): Promise<{ payer: string; fileSha256: s
   assert.equal(input.version,1); address(input.payer);
   assert.equal(input.genesis,getBase58Decoder().decode(new Uint8Array(32).fill(7)));
   const sha = (value: Uint8Array) => `0x${createHash("sha256").update(value).digest("hex")}`;
-  const programPin = (role: keyof TrustedAdmissionInputs["programs"], expected: Address): NativeExecutablePinV1 => {
+  // LiteSVM's embedded programs carry fixed artifact hashes. The locally built programs name the
+  // exact-source build artifact the bank fixture installed; this process reads and hashes it itself.
+  const artifactSha256 = async (selected: TrustedAdmissionInputs["programs"]["mining"]): Promise<string> => {
+    assert.ok((selected.artifact === undefined) !== (selected.artifactSha256 === undefined),"exactly one artifact pin source");
+    if (selected.artifactSha256 !== undefined) return selected.artifactSha256;
+    assert.match(selected.artifact!,/^target\/deploy\/[a-z_]+\.so$/);
+    return createHash("sha256").update(await readFile(resolve(selected.artifact!))).digest("hex");
+  };
+  const programPin = async (role: keyof TrustedAdmissionInputs["programs"], expected: Address): Promise<NativeExecutablePinV1> => {
     const selected = input.programs[role]; assert.equal(selected.program,expected);
-    assert.match(selected.artifactSha256,/^[0-9a-f]{64}$/);
+    const artifact = await artifactSha256(selected);
+    assert.match(artifact,/^[0-9a-f]{64}$/);
     const code = Buffer.from(selected.codeBase64,"base64");
-    assert.equal(sha(code),`0x${selected.artifactSha256}`,"installed input must match independent pinned artifact SHA256 before any RPC");
+    assert.equal(sha(code),`0x${artifact}`,"installed input must match independent pinned artifact SHA256 before any RPC");
     const data = selected.programData;
     if(data) assert.equal(data.upgradeAuthority,null);
     return { owner:address(selected.owner), accountSha256:sha(Buffer.from(selected.accountBase64,"base64")),
-      codeSha256:`0x${selected.artifactSha256}`,...(data?{programData:{address:address(data.address),
+      codeSha256:`0x${artifact}`,...(data?{programData:{address:address(data.address),
         accountSha256:sha(Buffer.from(data.accountBase64,"base64")),upgradeAuthority:null}}:{}) };
   };
-  const programs = { mining:programPin("mining",PROGRAM),gate:programPin("gate",TOKEN_GATE),
-    token:programPin("token",tokenProgram),associated:programPin("associated",address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL")) };
+  const programs = { mining:await programPin("mining",PROGRAM),gate:await programPin("gate",TOKEN_GATE),
+    token:await programPin("token",tokenProgram),associated:await programPin("associated",address("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL")) };
   const founder = address(input.payer), identity = new Uint8Array(32).fill(42);
   const [currency,bump] = await getProgramDerivedAddress({programAddress:PROGRAM,
     seeds:[new TextEncoder().encode("native-currency"),new Uint8Array(getAddressEncoder().encode(founder)),identity]});
@@ -1196,6 +1206,20 @@ if(phase === "boundary-retry") {
   await request("testResult",[{phase,result:{retried:[6017,6007],action:resumed.completedActions.at(-1)}}]);
   input.close();process.stdin.unref();process.exit(0);
 }
+// The verifier transactions this journey's actual proof needs: the planner's schedule for the
+// uploaded payload's ℓ and r = 2^T mod ℓ, in the mode the client runs (batched by default;
+// legacy is the program's 56 default steps).
+async function plannedAdvances(): Promise<number> {
+  const saved=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8")) as {proofData?:string};
+  assert.ok(saved.proofData,"the journal holds the uploaded proof payload");
+  const data=Buffer.from(saved.proofData,"hex");
+  const ell=leBigInt(data.subarray(PRIME_RANGE[0],PRIME_RANGE[1]));
+  let residual=1n;
+  for(let base=2n%ell,exponent=data.readBigUInt64LE(PRIME_RANGE[1]);exponent>0n;exponent>>=1n,base=base*base%ell)
+    if((exponent&1n)===1n)residual=residual*base%ell;
+  return planAdvance(ell,residual,advanceModeFromEnv()).length;
+}
+const planned = phase === "verify-resume" || phase === "collect" || phase === "closed-restart" ? await plannedAdvances() : undefined;
 let final = "";
 if (phase === "upload") {
   const epoch = (await program.account.nativeEpoch.fetch(addresses.epoch)).data;
@@ -1257,7 +1281,7 @@ for (let ticks = 0; ticks < 400; ticks++) {
   if (phase === "upload" && checkpoint.completedActions.includes("upload:256"))
     break;
   if (phase === "collect-only" && checkpoint.completedActions.includes("collect")) break;
-  if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===56)break;
+  if((paid || aggregate) && phase==="verify-resume" && checkpoint.completedActions.filter(action=>action.startsWith("advance:")).length===planned)break;
   if(aggregate && phase==="membership-resume") {
     const state=JSON.parse(await readFile(join(journeyDirectory,checkpointFilename),"utf8"));
     const prepared=prepareNativeAggregateV1(aggregatePlan,Uint8Array.from(Buffer.from(state.commitment.replace(/^0x/,""),"hex")));
@@ -1346,14 +1370,16 @@ if (phase === "collect" || phase === "closed-restart") {
     );
   assert.equal(
     checkpoint.completedActions.filter((a) => a.startsWith("advance:")).length,
-    56,
+    planned,
   );
   const extra=aggregate?2+Math.ceil((aggregatePlan.kind==="root"?aggregatePlan.siblings.length:Math.ceil(Math.log2(aggregatePlan.commitments.length)))/8):0;
   // Direct PDA fixtures retire approval outside the worker. Aggregate fixtures
   // leave it live, so the worker must journal its one rent-refund transaction.
   const workerPreworkClose = aggregate && pdaMode ? 1 : 0;
   assert.equal(checkpoint.completedActions.filter(action=>action==="close-prework").length, workerPreworkClose);
-  assert.equal(checkpoint.completedActions.length, (paid?69:68)+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic" || coldMode?2:0));
+  // Commit, begin, five uploads, admit, collect and three closes (and close-tip when paid),
+  // around the planned verifier steps.
+  assert.equal(checkpoint.completedActions.length, (paid?13:12)+planned!+extra+workerPreworkClose-(cleanupMode==="atomic" || cleanupMode==="budget-atomic" || coldMode?2:0));
   if(cleanupMode === "atomic" || cleanupMode === "budget-atomic" || coldMode) {
     for(const action of ["close-progress","close-claim","close-commitment"])
       assert.equal(checkpoint.completedActions.includes(action),false,"one bundle is journaled without inventing per-item transactions");
@@ -1363,7 +1389,7 @@ if (phase === "collect" || phase === "closed-restart") {
 if (phase === "expired-new-worker") {
   assert.equal((await fetchMint(rpc, addresses.mint)).data.supply, 5n);
 }
-await request("testResult", [{ phase, result: final }]);
+await request("testResult", [{ phase, result: final, ...(planned === undefined ? {} : { plannedAdvances: planned }) }]);
 input.close();
 process.stdin.unref();
 

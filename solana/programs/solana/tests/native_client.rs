@@ -100,13 +100,25 @@ fn native_bank_accounts(bank: &LiteSVM, params: &Value) -> Result<Value, Value> 
 // against the constructor policy separately from actual bank/RPC observations.
 const ADMISSION_INSTALLATION_SLOT: u64 = 447_552_000;
 
+/// The independent source of a program's code pin: a fixed hash identifying a LiteSVM-embedded
+/// artifact, or the path (under solana/) of the exact-source build artifact this fixture installed,
+/// which the client process reads and hashes itself before any RPC.
+enum ArtifactPin {
+    Fixed(&'static str),
+    Built(&'static str),
+}
+
 // Expected byte inputs are provided out-of-band BEFORE any Node RPC request.
 // These expected loader bytes are never installed as fabricated bank state.
 fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
-    loader: anchor_lang::Address, code: &[u8], artifact_sha256: &str) -> Value {
+    loader: anchor_lang::Address, code: &[u8], artifact: ArtifactPin) -> Value {
     use solana_loader_v3_interface::state::UpgradeableLoaderState;
     let mut input = json!({"program":program.to_string(),"owner":loader.to_string(),
-        "artifactSha256":artifact_sha256,"codeBase64":STANDARD.encode(code)});
+        "codeBase64":STANDARD.encode(code)});
+    match artifact {
+        ArtifactPin::Fixed(sha256) => input["artifactSha256"] = json!(sha256),
+        ArtifactPin::Built(path) => input["artifact"] = json!(path),
+    }
     let expected = if loader == solana_sdk_ids::bpf_loader_upgradeable::id() {
         let (data_address, _) = anchor_lang::Address::find_program_address(&[program.as_ref()], &loader);
         let metadata = wincode::serialize(&UpgradeableLoaderState::ProgramData {
@@ -125,6 +137,14 @@ fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
     assert_eq!(actual.owner,loader); assert!(actual.executable); assert_eq!(actual.data,expected);
     input["accountBase64"] = json!(STANDARD.encode(expected));
     input
+}
+
+/// Whether a transaction's last instruction is a verifier step, at the default or a batched size.
+fn verifier_step(transaction: &VersionedTransaction) -> bool {
+    transaction.message.instructions().last().is_some_and(|instruction| {
+        instruction.data.starts_with(solana::instruction::AdvanceNativeProof::DISCRIMINATOR)
+            || instruction.data.starts_with(solana::instruction::AdvanceNativeProofBatch::DISCRIMINATOR)
+    })
 }
 
 fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: anchor_lang::Address) -> Value {
@@ -150,12 +170,12 @@ fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: a
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
         "programs":{
             "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-                include_bytes!("../../../target/deploy/solana.so"),"77ef93cda9bfd9b826f2a1b12805fe69e63e8d03229aa150598b34c80477d0cf"),
+                include_bytes!("../../../target/deploy/solana.so"),ArtifactPin::Built("target/deploy/solana.so")),
             "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
-                include_bytes!("../../../target/deploy/coremine_token_gate.so"),"a2a1e24a55fecf9d5e5f9d6f505f05514046b96ac4b68632c5979c9baf99d89f"),
-            "token":native_admission_program_input(bank,token,token_loader,&token_code,token_sha),
+                include_bytes!("../../../target/deploy/coremine_token_gate.so"),ArtifactPin::Built("target/deploy/coremine_token_gate.so")),
+            "token":native_admission_program_input(bank,token,token_loader,&token_code,ArtifactPin::Fixed(token_sha)),
             "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
-                "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d")
+                ArtifactPin::Fixed("6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"))
         }})
 }
 
@@ -439,14 +459,17 @@ impl Scenario {
             }
         }
     }
-    /// Transactions a mining journey commits: shared setup and the full proof,
-    /// plus staged membership, minus atomic cleanup's saving, plus a competitor's start.
-    fn mining_transactions(&self) -> u64 {
+    /// Transactions a mining journey commits: shared setup and the full proof with its
+    /// `advances` verifier transactions, plus staged membership, minus atomic cleanup's
+    /// saving, plus a competitor's start.
+    fn mining_transactions(&self, advances: u64) -> u64 {
+        // Currency, epoch start and seed; commit, begin, five uploads, admit, collect and
+        // three closes; close-tip when paid; a PDA's pre-work consent and its retirement.
         let base = match self.authority {
-            Authority::Pda => 74,
-            Authority::Key | Authority::Detached => 72,
-            Authority::Gift => 71,
-        };
+            Authority::Pda => 18,
+            Authority::Key | Authority::Detached => 16,
+            Authority::Gift => 15,
+        } + advances;
         let membership = match self.evidence {
             Evidence::Direct => 0,
             Evidence::Root => 5,
@@ -736,6 +759,9 @@ fn run_native_client_scenario(scenario: Scenario) {
     let mut held: Option<(String, VersionedTransaction)> = None;
     let mut lost = 0;
     let mut committed = 0;
+    // Committed verifier transactions, and the schedule the client planned for its actual proof.
+    let mut verifier_transactions: u64 = 0;
+    let mut planned_advances: Option<u64> = None;
     // Fees and net rent moved from the payer by every committed send, for exact reconciliation.
     let mut fee_lamports: u64 = 0;
     let mut rent_held_lamports: i128 = 0;
@@ -830,9 +856,11 @@ fn run_native_client_scenario(scenario: Scenario) {
                     // Deliver the in-flight wire into a finalized block now.
                     let (signature, transaction) = held.take().unwrap();
                     let before_payer = svm.get_account(&payer.pubkey()).unwrap().lamports;
+                    let step = verifier_step(&transaction);
                     match svm.send_transaction(transaction) {
                         Ok(_) => {
                             committed += 1;
+                            verifier_transactions += u64::from(step);
                             statuses.insert(signature,json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
                             Value::Null
                         }
@@ -1097,9 +1125,11 @@ fn run_native_client_scenario(scenario: Scenario) {
                         let started_epoch = if epochs && stage == "epoch-start" {
                             Some(tx.message.static_account_keys()[usize::from(tx.message.instructions().last().unwrap().accounts[2])])
                         } else { None };
+                        let step = verifier_step(&tx);
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
                                 committed += 1;
+                                verifier_transactions += u64::from(step);
                                 if epochs && stage == "epoch-start" {
                                     epoch_start_hash = Some(svm.latest_blockhash());
                                 }
@@ -1174,6 +1204,11 @@ fn run_native_client_scenario(scenario: Scenario) {
                 }
                 "testResult" => {
                     assert_eq!(params[0]["phase"], phase);
+                    if let Some(planned) = params[0]["plannedAdvances"].as_u64() {
+                        assert!(planned_advances.is_none_or(|reported| reported == planned),
+                            "one actual proof has one verifier schedule");
+                        planned_advances = Some(planned);
+                    }
                     if worker && phase == "worker-run" {
                         worker_committed = Some(params[0]["result"]["committed"].as_u64().unwrap());
                     }
@@ -1213,8 +1248,9 @@ fn run_native_client_scenario(scenario: Scenario) {
         assert_eq!(lost, scenario.lost_responses());
         assert!(held.is_none());
         // Currency creation, then exactly one transaction per worker journal action (the first
-        // epoch's start and seed, then per epoch its commitment, 63 proof-phase submissions,
-        // collection and one atomic cleanup); refused preflights, the kill and resume add none.
+        // epoch's start and seed, then per epoch its commitment, begin, uploads, the planned
+        // verifier steps and admission, collection and one atomic cleanup); refused preflights,
+        // the kill and resume add none.
         assert_eq!(committed, 1 + worker_committed.unwrap(),
             "only currency creation and the worker's journal actions commit");
         std::fs::remove_dir_all(&directory).unwrap();
@@ -1232,6 +1268,8 @@ fn run_native_client_scenario(scenario: Scenario) {
         "each uncertain submission actually committed before response loss"
     );
     assert!(held.is_none(), "every in-flight wire was delivered");
-    assert_eq!(committed,scenario.mining_transactions(),"shared setup and the original full proof remain included; cleanup changes only its send count");
+    let planned = planned_advances.expect("collection reports the verifier schedule of its actual proof");
+    assert_eq!(verifier_transactions, planned, "each committed verifier transaction is one planned step of the actual proof");
+    assert_eq!(committed,scenario.mining_transactions(planned),"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }

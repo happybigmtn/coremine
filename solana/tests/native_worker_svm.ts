@@ -35,6 +35,7 @@ import type { Solana } from "../idl/coremine.js";
 import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/deployment.js";
 import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
 import { executablePinFromChainV1 } from "../client/executable-pin.js";
+import { advanceModeFromEnv, leBigInt, planAdvance, PRIME_RANGE } from "../client/advance-planner.js";
 
 const [phase, directory, tokenArgument] = process.argv.slice(2) as [string, string, string];
 // The named profile under configs/ that the run deploys; the example profile unless the driver names another.
@@ -89,8 +90,16 @@ const epochAddress = async (number: bigint) => (await getProgramDerivedAddress({
 const worker = join(directory, "worker");
 const stateRoot = join(worker, "state");
 
-type TrustedProgram = { program: string; owner: string; artifactSha256: string; codeBase64: string;
+type TrustedProgram = { program: string; owner: string; artifactSha256?: string; artifact?: string; codeBase64: string;
   accountBase64: string; programData?: { address: string; accountBase64: string; upgradeAuthority: null } };
+/** LiteSVM's embedded programs carry fixed artifact hashes; the locally built ones name the exact-source
+ * build artifact the bank fixture installed, which this process reads and hashes itself. */
+async function artifactSha256(item: TrustedProgram): Promise<string> {
+  assert.ok((item.artifact === undefined) !== (item.artifactSha256 === undefined), "exactly one artifact pin source");
+  if (item.artifactSha256 !== undefined) return item.artifactSha256;
+  assert.match(item.artifact!, /^target\/deploy\/[a-z_]+\.so$/);
+  return createHash("sha256").update(await readFile(join(process.cwd(), item.artifact!))).digest("hex");
+}
 /** Executable pins from the host-provisioned artifact inputs, never from the RPC being admitted. */
 async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"]> {
   const path = join(directory, "trusted-deployment-inputs.json");
@@ -106,13 +115,15 @@ async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"
   const pin = async (role: keyof typeof inputs.programs, expected: Address): Promise<NativeExecutablePinV1> => {
     const item = inputs.programs[role];
     assert.equal(item.program, expected);
-    assert.equal(sha(item.codeBase64), `0x${item.artifactSha256}`, "installed code matches its pinned artifact");
+    const artifact = await artifactSha256(item);
+    assert.match(artifact, /^[0-9a-f]{64}$/);
+    assert.equal(sha(item.codeBase64), `0x${artifact}`, "installed code matches its pinned artifact");
     const owner = address(item.owner);
     const { pin: computed } = await executablePinFromChainV1(expected, { program: { owner, executable: true,
       bytes: bytes(item.accountBase64) }, ...(item.programData ? { programData: { address: address(item.programData.address),
       owner, executable: false, bytes: bytes(item.programData.accountBase64) } } : {}) },
     item.programData ? { code: bytes(item.codeBase64), upgradeAuthority: null } : undefined);
-    assert.equal(computed.codeSha256, `0x${item.artifactSha256}`, "the computed code pin is the artifact's hash");
+    assert.equal(computed.codeSha256, `0x${artifact}`, "the computed code pin is the artifact's hash");
     return computed;
   };
   return { mining: await pin("mining", PROGRAM), gate: await pin("gate", TOKEN_GATE),
@@ -265,6 +276,18 @@ const journeys = join(worker, "mining-state", "journeys");
 const readJson = <T>(path: string) => readFile(path, "utf8").then((text) => JSON.parse(text) as T, () => undefined);
 const completedActions = async (path: string) =>
   (await readJson<{ completedActions: Array<string> }>(path))?.completedActions ?? [];
+/** The verifier transactions a journey's actual proof needs: the planner's schedule for its uploaded
+ * payload's ℓ and r = 2^T mod ℓ, in the mode the worker runs (batched by default; legacy is 56). */
+async function plannedAdvances(path: string): Promise<number> {
+  const proofData = (await readJson<{ proofData?: string }>(path))?.proofData;
+  assert.ok(proofData, `${path} holds the uploaded proof payload`);
+  const data = Buffer.from(proofData, "hex");
+  const ell = leBigInt(data.subarray(PRIME_RANGE[0], PRIME_RANGE[1]));
+  let residual = 1n;
+  for (let base = 2n % ell, exponent = data.readBigUInt64LE(PRIME_RANGE[1]); exponent > 0n; exponent >>= 1n, base = base * base % ell)
+    if ((exponent & 1n) === 1n) residual = residual * base % ell;
+  return planAdvance(ell, residual, advanceModeFromEnv()).length;
+}
 /** The journey directory that selected epoch `number`, from its own selection record. */
 async function journeyOf(number: bigint): Promise<string | undefined> {
   for (const name of await readdir(journeys).catch(() => [] as Array<string>)) {
@@ -433,7 +456,8 @@ for (let number = 1n; number <= EPOCHS; number++) {
   const completed = await completedActions(join(journeys, name, "mining", "journey.json"));
   for (const action of ["commit", "begin", "admit", "collect", "close-direct-v1"])
     assert.equal(completed.filter((item) => item === action).length, 1, `${action} of epoch ${number}`);
-  assert.equal(completed.filter((item) => item.startsWith("advance:")).length, 56);
+  assert.equal(completed.filter((item) => item.startsWith("advance:")).length,
+    await plannedAdvances(join(journeys, name, "mining", "journey.json")), `verifier steps of epoch ${number}`);
   assert.equal(new Set(completed).size, completed.length, `no action of epoch ${number} repeats`);
   const bootstrap = await completedActions(join(journeys, name, "bootstrap", "epoch-bootstrap-v1.json"));
   // The first epoch is started and seeded by the worker; later ones by the advance that the
