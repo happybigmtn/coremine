@@ -39,9 +39,15 @@ pub mod coremine_advance_proxy {
             record: accounts.record.try_to_cpi_handle_mut()?,
             system_program: accounts.system_program.to_cpi_handle(),
         };
-        let data = coremine_program::instruction::RegisterHelper { helper, expires, max_claims }.data();
+        let data = coremine_program::instruction::RegisterHelper {
+            helper,
+            expires,
+            max_claims,
+        }
+        .data();
         if sign_recipient {
-            CpiContext::new_with_signer(&coremine_program::ID, cpi_accounts, &[&seeds[..]]).invoke(&data)
+            CpiContext::new_with_signer(&coremine_program::ID, cpi_accounts, &[&seeds[..]])
+                .invoke(&data)
         } else {
             CpiContext::new(&coremine_program::ID, cpi_accounts).invoke(&data)
         }

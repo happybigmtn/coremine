@@ -123,17 +123,26 @@ mod legacy_ba87_current_id {
         let gate = read("coremine_token_gate.so");
         let mining = read("solana.so");
         let fixture_hashes = [sha256_hex(&mining), sha256_hex(&gate)];
-        assert_eq!(fixture_hashes, [MINING_SHA256, GATE_SHA256], "normalized fixture ELF differs from its committed pin");
+        assert_eq!(
+            fixture_hashes,
+            [MINING_SHA256, GATE_SHA256],
+            "normalized fixture ELF differs from its committed pin"
+        );
         let current_hashes = [
             sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
-            sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
+            sha256_hex(include_bytes!(
+                "../../../target/deploy/coremine_token_gate.so"
+            )),
         ];
-        println!("{}", serde_json::json!({"native_artifact_sha256":{
-            "normalized_legacy_solana.so":fixture_hashes[0],
-            "normalized_legacy_coremine_token_gate.so":fixture_hashes[1],
-            "current_solana.so":current_hashes[0],
-            "current_coremine_token_gate.so":current_hashes[1]
-        }}));
+        println!(
+            "{}",
+            serde_json::json!({"native_artifact_sha256":{
+                "normalized_legacy_solana.so":fixture_hashes[0],
+                "normalized_legacy_coremine_token_gate.so":fixture_hashes[1],
+                "current_solana.so":current_hashes[0],
+                "current_coremine_token_gate.so":current_hashes[1]
+            }})
+        );
         (gate, mining)
     }
 }
@@ -318,8 +327,7 @@ fn legacy_creation(
         &ids.mining,
     )
     .0;
-    let supply =
-        Address::find_program_address(&[b"native-supply", currency.as_ref()], &ids.gate).0;
+    let supply = Address::find_program_address(&[b"native-supply", currency.as_ref()], &ids.gate).0;
     let current_currency = currency_address(founder, &params);
     let current_supply = supply_address(current_currency);
     let mut creation = create_for_token(founder, &mint, params, token_program);
@@ -400,8 +408,16 @@ fn legacy_ba87_elfs_execute_only_at_the_program_ids_they_declare() {
     ] {
         assert!(normalized != historical && normalized != current);
     }
-    let historical = ("historical", legacy_ba87::gate_so(), legacy_ba87::solana_so());
-    let normalized = ("identity_normalized", gate_elf.as_slice(), mine_elf.as_slice());
+    let historical = (
+        "historical",
+        legacy_ba87::gate_so(),
+        legacy_ba87::solana_so(),
+    );
+    let normalized = (
+        "identity_normalized",
+        gate_elf.as_slice(),
+        mine_elf.as_slice(),
+    );
     let current = current_ids();
     // (installed at, Gate ELF, Mine ELF, the program refusing to run if any)
     for (ids, gate, mine, refused_by) in [
@@ -488,8 +504,20 @@ fn legacy_ba87_historical_creation_matches_identity_normalized_creation() {
         let (normalized, currency, supply) =
             create(current, gate_elf.as_slice(), mine_elf.as_slice());
         for (label, historical_address, address, historical_owner, owner) in [
-            ("currency", historical_currency, currency, BA87_IDS.mining, current.mining),
-            ("supply", historical_supply, supply, BA87_IDS.gate, current.gate),
+            (
+                "currency",
+                historical_currency,
+                currency,
+                BA87_IDS.mining,
+                current.mining,
+            ),
+            (
+                "supply",
+                historical_supply,
+                supply,
+                BA87_IDS.gate,
+                current.gate,
+            ),
             ("mint", mint, mint, token_program, token_program),
         ] {
             let historical_account = historical.get_account(&historical_address).unwrap();
@@ -541,7 +569,10 @@ fn legacy_ba87_historical_creation_matches_identity_normalized_creation() {
         assert_eq!(normalized_gate.currency, currency);
         assert_eq!(
             historical_gate.bump,
-            canonical_bump(&[b"native-supply", historical_currency.as_ref()], &BA87_IDS.gate)
+            canonical_bump(
+                &[b"native-supply", historical_currency.as_ref()],
+                &BA87_IDS.gate
+            )
         );
         assert_eq!(
             normalized_gate.bump,
@@ -608,7 +639,11 @@ fn legacy_ba87_historical_creation_matches_identity_normalized_creation() {
         );
         let refusal = format!("Program {} failed: ", current.mining);
         assert!(
-            failure.meta.logs.iter().any(|line| line.starts_with(&refusal)),
+            failure
+                .meta
+                .logs
+                .iter()
+                .any(|line| line.starts_with(&refusal)),
             "{failure:?}"
         );
         let after = historical.get_account(&historical_currency).unwrap();
@@ -1487,17 +1522,40 @@ fn native_proof_upload_retried_chunk_cannot_append_twice() {
     let e: solana::NativeEpoch = state(&svm, epoch);
     time(&mut svm, e.commit_deadline as i64, 12);
     send(&mut svm, &payer, None, begin(&payer, currency, epoch, &p));
-    send(&mut svm, &payer, None, write_chunk(&payer, currency, &p, 0, &p.data[..256]));
-    refuses(&mut svm, &payer, write_chunk(&payer, currency, &p, 0, &p.data[..256]), 6000);
+    send(
+        &mut svm,
+        &payer,
+        None,
+        write_chunk(&payer, currency, &p, 0, &p.data[..256]),
+    );
+    refuses(
+        &mut svm,
+        &payer,
+        write_chunk(&payer, currency, &p, 0, &p.data[..256]),
+        6000,
+    );
     let stored: solana::NativeVerification = state(&svm, p.address);
-    assert_eq!(stored.core.length, 256, "a retried chunk is not appended twice");
+    assert_eq!(
+        stored.core.length, 256,
+        "a retried chunk is not appended twice"
+    );
     assert_eq!(&stored.core.data[..256], &p.data[..256]);
     // A chunk for a later offset than the bytes written so far is refused too.
-    refuses(&mut svm, &payer, write_chunk(&payer, currency, &p, 512, &p.data[512..768]), 6000);
+    refuses(
+        &mut svm,
+        &payer,
+        write_chunk(&payer, currency, &p, 512, &p.data[512..768]),
+        6000,
+    );
     // The upload continues at the stored offset and completes exactly once.
     for offset in (256..p.data.len()).step_by(256) {
         let end = (offset + 256).min(p.data.len());
-        send(&mut svm, &payer, None, write_chunk(&payer, currency, &p, offset as u64, &p.data[offset..end]));
+        send(
+            &mut svm,
+            &payer,
+            None,
+            write_chunk(&payer, currency, &p, offset as u64, &p.data[offset..end]),
+        );
     }
     let stored: solana::NativeVerification = state(&svm, p.address);
     assert_eq!(stored.core.length as usize, p.data.len());
@@ -3000,7 +3058,8 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
                 );
             }
             time(&mut svm, e.proof_deadline as i64, 20);
-            let recipient_before = token_amount(&svm, destination_for_token(mint, recipient, token));
+            let recipient_before =
+                token_amount(&svm, destination_for_token(mint, recipient, token));
             let logs = send_logs(
                 &mut svm,
                 &sponsor,
@@ -3010,15 +3069,27 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
             // principal (reward - tip). On a self-tip (paid_to == recipient) the
             // recipient's account is credited recipient_paid + tip_paid = the whole
             // reward; otherwise exactly recipient_paid.
-            let credited = token_amount(&svm, destination_for_token(mint, recipient, token)) - recipient_before;
+            let credited = token_amount(&svm, destination_for_token(mint, recipient, token))
+                - recipient_before;
             let events = tip_collected_events(&logs);
             assert_eq!(events.len(), 1, "{logs:?}");
             let (event_recipient, recipient_paid, tip_paid, event_paid_to) = events[0];
             assert_eq!((event_recipient, event_paid_to), (recipient, paid_to));
             assert_eq!((recipient_paid, tip_paid), (3, 2));
-            let self_tip = if event_paid_to == event_recipient { tip_paid } else { 0 };
-            assert_eq!(recipient_paid + self_tip, credited, "recipient_paid + self-tip == credited");
-            println!("{}", json!({"tip_event_accounting":{"self_tip":paid_to == recipient,"recipient_paid":recipient_paid,"tip_paid":tip_paid,"credited":credited}}));
+            let self_tip = if event_paid_to == event_recipient {
+                tip_paid
+            } else {
+                0
+            };
+            assert_eq!(
+                recipient_paid + self_tip,
+                credited,
+                "recipient_paid + self-tip == credited"
+            );
+            println!(
+                "{}",
+                json!({"tip_event_accounting":{"self_tip":paid_to == recipient,"recipient_paid":recipient_paid,"tip_paid":tip_paid,"credited":credited}})
+            );
             let principal = if paid_to == recipient { 5 } else { 3 };
             assert_eq!(
                 token_amount(&svm, destination_for_token(mint, recipient, token)),
@@ -3493,12 +3564,11 @@ fn native_pda_prework_authority_domain_and_refund_refusals() {
     }
 }
 
-
 #[test]
 fn native_pda_helper_requires_real_controller_cpi_not_funding_or_an_unsigned_call() {
     strict_helper();
-    let mut mine = Mine::currency([141; 32], anchor_spl::token::Token::id(), |_| {})
-        .with_advance_proxy();
+    let mut mine =
+        Mine::currency([141; 32], anchor_spl::token::Token::id(), |_| {}).with_advance_proxy();
     let recipient = Address::find_program_address(&[b"tip-recipient"], &ADVANCE_PROXY).0;
     mine.svm.airdrop(&recipient, 5_000_000).unwrap();
     let epoch = mine.seeded_epoch();

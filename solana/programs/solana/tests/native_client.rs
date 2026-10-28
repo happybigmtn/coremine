@@ -25,8 +25,10 @@ fn native_bank_observation(bank: &LiteSVM, method: &str, params: &Value) -> Resu
     if let Some(minimum) = config.and_then(|value| value.get("minContextSlot")) {
         let minimum = minimum.as_u64().ok_or_else(invalid)?;
         if clock.slot < minimum {
-            return Err(json!({"code":-32016,"message":"Minimum context slot has not been reached",
-                "data":{"contextSlot":clock.slot}}));
+            return Err(
+                json!({"code":-32016,"message":"Minimum context slot has not been reached",
+                "data":{"contextSlot":clock.slot}}),
+            );
         }
     }
     match method {
@@ -35,18 +37,21 @@ fn native_bank_observation(bank: &LiteSVM, method: &str, params: &Value) -> Resu
                 .map_err(|_| invalid())?;
             // RPC balance of an absent account is zero; this comes from actual
             // bank absence, not an invented balance for unavailable observations.
-            Ok(json!({"context":{"slot":clock.slot},"value":bank.get_balance(&address).unwrap_or(0)}))
+            Ok(
+                json!({"context":{"slot":clock.slot},"value":bank.get_balance(&address).unwrap_or(0)}),
+            )
         }
         "getMinimumBalanceForRentExemption" => {
-            let length = usize::try_from(params[0].as_u64().ok_or_else(invalid)?)
-                .map_err(|_| invalid())?;
+            let length =
+                usize::try_from(params[0].as_u64().ok_or_else(invalid)?).map_err(|_| invalid())?;
             Ok(json!(bank.minimum_balance_for_rent_exemption(length)))
         }
         "getFeeForMessage" => {
-            let bytes = STANDARD.decode(params[0].as_str().ok_or_else(invalid)?)
+            let bytes = STANDARD
+                .decode(params[0].as_str().ok_or_else(invalid)?)
                 .map_err(|_| invalid())?;
-            let message: solana_message::VersionedMessage = wincode::deserialize(&bytes)
-                .map_err(|_| invalid())?;
+            let message: solana_message::VersionedMessage =
+                wincode::deserialize(&bytes).map_err(|_| invalid())?;
             let message = solana_message::SanitizedVersionedMessage::try_from(message)
                 .map_err(|_| invalid())?;
             if message.message.recent_blockhash() != &bank.latest_blockhash() {
@@ -55,14 +60,20 @@ fn native_bank_observation(bank: &LiteSVM, method: &str, params: &Value) -> Resu
             // Reserved write-lock demotion does not enter either fee calculation
             // or compute-budget parsing. Actual lookup tables use this bank.
             let message = solana_message::SanitizedMessage::try_new(
-                message, bank.accounts_db(), &std::collections::HashSet::new(),
-            ).map_err(|_| invalid())?;
+                message,
+                bank.accounts_db(),
+                &std::collections::HashSet::new(),
+            )
+            .map_err(|_| invalid())?;
             let config = solana_runtime_transaction::transaction_meta::TransactionConfiguration
                 ::try_from_sanitized_message(&message, bank.get_feature_set_ref())
                 .map_err(|_| invalid())?;
-            let fee = solana_fee::calculate_fee(&message,
+            let fee = solana_fee::calculate_fee(
+                &message,
                 bank.get_fee_structure().lamports_per_signature,
-                config.priority_fee_lamports, solana_fee::FeeFeatures {});
+                config.priority_fee_lamports,
+                solana_fee::FeeFeatures {},
+            );
             Ok(json!({"context":{"slot":clock.slot},"value":fee}))
         }
         _ => Err(invalid()),
@@ -80,8 +91,10 @@ fn native_bank_accounts(bank: &LiteSVM, params: &Value) -> Result<Value, Value> 
     if let Some(minimum) = params[1].get("minContextSlot") {
         let minimum = minimum.as_u64().ok_or_else(invalid)?;
         if clock.slot < minimum {
-            return Err(json!({"code":-32016,"message":"Minimum context slot has not been reached",
-                "data":{"contextSlot":clock.slot}}));
+            return Err(
+                json!({"code":-32016,"message":"Minimum context slot has not been reached",
+                "data":{"contextSlot":clock.slot}}),
+            );
         }
     }
     let mut values = Vec::with_capacity(addresses.len());
@@ -110,8 +123,13 @@ enum ArtifactPin {
 
 // Expected byte inputs are provided out-of-band BEFORE any Node RPC request.
 // These expected loader bytes are never installed as fabricated bank state.
-fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
-    loader: anchor_lang::Address, code: &[u8], artifact: ArtifactPin) -> Value {
+fn native_admission_program_input(
+    bank: &LiteSVM,
+    program: anchor_lang::Address,
+    loader: anchor_lang::Address,
+    code: &[u8],
+    artifact: ArtifactPin,
+) -> Value {
     use solana_loader_v3_interface::state::UpgradeableLoaderState;
     let mut input = json!({"program":program.to_string(),"owner":loader.to_string(),
         "codeBase64":STANDARD.encode(code)});
@@ -120,63 +138,104 @@ fn native_admission_program_input(bank: &LiteSVM, program: anchor_lang::Address,
         ArtifactPin::Built(path) => input["artifact"] = json!(path),
     }
     let expected = if loader == solana_sdk_ids::bpf_loader_upgradeable::id() {
-        let (data_address, _) = anchor_lang::Address::find_program_address(&[program.as_ref()], &loader);
+        let (data_address, _) =
+            anchor_lang::Address::find_program_address(&[program.as_ref()], &loader);
         let metadata = wincode::serialize(&UpgradeableLoaderState::ProgramData {
-            slot:ADMISSION_INSTALLATION_SLOT, upgrade_authority_address:None,
-        }).unwrap();
+            slot: ADMISSION_INSTALLATION_SLOT,
+            upgrade_authority_address: None,
+        })
+        .unwrap();
         let mut data = metadata;
-        data.resize(UpgradeableLoaderState::size_of_programdata_metadata(),0);
+        data.resize(UpgradeableLoaderState::size_of_programdata_metadata(), 0);
         data.extend_from_slice(code);
         let actual = bank.get_account(&data_address).unwrap();
-        assert_eq!(actual.owner,loader); assert!(!actual.executable);
-        assert_eq!(actual.data,data,"owned installation must match independently reconstructed artifact/loader inputs");
+        assert_eq!(actual.owner, loader);
+        assert!(!actual.executable);
+        assert_eq!(
+            actual.data, data,
+            "owned installation must match independently reconstructed artifact/loader inputs"
+        );
         input["programData"] = json!({"address":data_address.to_string(),"accountBase64":STANDARD.encode(&data),"upgradeAuthority":null});
-        wincode::serialize(&UpgradeableLoaderState::Program { programdata_address:data_address }).unwrap()
-    } else { code.to_vec() };
+        wincode::serialize(&UpgradeableLoaderState::Program {
+            programdata_address: data_address,
+        })
+        .unwrap()
+    } else {
+        code.to_vec()
+    };
     let actual = bank.get_account(&program).unwrap();
-    assert_eq!(actual.owner,loader); assert!(actual.executable); assert_eq!(actual.data,expected);
+    assert_eq!(actual.owner, loader);
+    assert!(actual.executable);
+    assert_eq!(actual.data, expected);
     input["accountBase64"] = json!(STANDARD.encode(expected));
     input
 }
 
 /// Whether a transaction's last instruction is a verifier step, at the default or a batched size.
 fn verifier_step(transaction: &VersionedTransaction) -> bool {
-    transaction.message.instructions().last().is_some_and(|instruction| {
-        instruction.data.starts_with(solana::instruction::AdvanceNativeProof::DISCRIMINATOR)
-            || instruction.data.starts_with(solana::instruction::AdvanceNativeProofBatch::DISCRIMINATOR)
-    })
+    transaction
+        .message
+        .instructions()
+        .last()
+        .is_some_and(|instruction| {
+            instruction
+                .data
+                .starts_with(solana::instruction::AdvanceNativeProof::DISCRIMINATOR)
+                || instruction
+                    .data
+                    .starts_with(solana::instruction::AdvanceNativeProofBatch::DISCRIMINATOR)
+        })
 }
 
-fn native_admission_inputs(bank: &LiteSVM, payer: anchor_lang::Address, token: anchor_lang::Address) -> Value {
+fn native_admission_inputs(
+    bank: &LiteSVM,
+    payer: anchor_lang::Address,
+    token: anchor_lang::Address,
+) -> Value {
     let upgradeable = solana_sdk_ids::bpf_loader_upgradeable::id();
-    let classic = anchor_lang::Address::from_str("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA").unwrap();
-    let associated = anchor_lang::Address::from_str("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL").unwrap();
-    let replacement = bank.get_feature_set_ref().is_active(&agave_feature_set::replace_spl_token_with_p_token::ID);
+    let classic =
+        anchor_lang::Address::from_str("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA").unwrap();
+    let associated =
+        anchor_lang::Address::from_str("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL").unwrap();
+    let replacement = bank
+        .get_feature_set_ref()
+        .is_active(&agave_feature_set::replace_spl_token_with_p_token::ID);
     // Fixed hashes identify the pinned LiteSVM embedded artifact, independently
     // of either its installed account bytes or the tested IPC/RPC observations.
     let (token_loader, token_sha) = if token == classic && !replacement {
-        (solana_sdk_ids::bpf_loader::id(),"7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c")
+        (
+            solana_sdk_ids::bpf_loader::id(),
+            "7b44674b9704fa7640fbebfac68389f338b500b8c2bc29175c27ed66838b5a3c",
+        )
     } else if token == classic {
-        (upgradeable,"53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc")
+        (
+            upgradeable,
+            "53e587eee80c786bcfba1450397d92179a0f01def776d19fb4ddf690d64431cc",
+        )
     } else {
-        assert_eq!(token,anchor_spl::token_2022::Token2022::id());
-        (upgradeable,"495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad")
+        assert_eq!(token, anchor_spl::token_2022::Token2022::id());
+        (
+            upgradeable,
+            "495e9d7680dd555cb126a6a8e5464af5be9b01f02f2cd70634352722d22e3cad",
+        )
     };
     let token_code = if token_loader == upgradeable {
-        let (data,_) = anchor_lang::Address::find_program_address(&[token.as_ref()],&upgradeable);
+        let (data, _) = anchor_lang::Address::find_program_address(&[token.as_ref()], &upgradeable);
         bank.get_account(&data).unwrap().data[45..].to_vec()
-    } else { bank.get_account(&token).unwrap().data };
+    } else {
+        bank.get_account(&token).unwrap().data
+    };
     let associated_code = bank.get_account(&associated).unwrap().data;
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
-        "programs":{
-            "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-                include_bytes!("../../../target/deploy/solana.so"),ArtifactPin::Built("target/deploy/solana.so")),
-            "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
-                include_bytes!("../../../target/deploy/coremine_token_gate.so"),ArtifactPin::Built("target/deploy/coremine_token_gate.so")),
-            "token":native_admission_program_input(bank,token,token_loader,&token_code,ArtifactPin::Fixed(token_sha)),
-            "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
-                ArtifactPin::Fixed("6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"))
-        }})
+    "programs":{
+        "mining":native_admission_program_input(bank,solana::ID,upgradeable,
+            include_bytes!("../../../target/deploy/solana.so"),ArtifactPin::Built("target/deploy/solana.so")),
+        "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
+            include_bytes!("../../../target/deploy/coremine_token_gate.so"),ArtifactPin::Built("target/deploy/coremine_token_gate.so")),
+        "token":native_admission_program_input(bank,token,token_loader,&token_code,ArtifactPin::Fixed(token_sha)),
+        "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
+            ArtifactPin::Fixed("6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"))
+    }})
 }
 
 #[test]
@@ -189,12 +248,22 @@ fn native_bank_observations_match_real_fee_balance_and_rent() {
     let instructions = [
         solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_limit(100_003),
         solana_compute_budget_interface::ComputeBudgetInstruction::set_compute_unit_price(123),
-        solana_ed25519_program::new_ed25519_instruction_with_signature(&consent,
-            recipient.sign_message(&consent).as_array(), recipient.pubkey().as_array()),
-        solana_system_interface::instruction::transfer(&payer.pubkey(), &recipient.pubkey(), 1_000_000),
+        solana_ed25519_program::new_ed25519_instruction_with_signature(
+            &consent,
+            recipient.sign_message(&consent).as_array(),
+            recipient.pubkey().as_array(),
+        ),
+        solana_system_interface::instruction::transfer(
+            &payer.pubkey(),
+            &recipient.pubkey(),
+            1_000_000,
+        ),
     ];
     let message = solana_message::Message::new_with_blockhash(
-        &instructions, Some(&payer.pubkey()), &bank.latest_blockhash());
+        &instructions,
+        Some(&payer.pubkey()),
+        &bank.latest_blockhash(),
+    );
     let message = solana_message::VersionedMessage::Legacy(message);
     let wire = STANDARD.encode(wincode::serialize(&message).unwrap());
     let quote = native_bank_observation(&bank, "getFeeForMessage", &json!([wire])).unwrap();
@@ -202,39 +271,103 @@ fn native_bank_observations_match_real_fee_balance_and_rent() {
     let transaction = VersionedTransaction::try_new(message, &[&payer]).unwrap();
     let receipt = bank.send_transaction(transaction).unwrap();
     assert_eq!(quote["value"].as_u64().unwrap(), receipt.fee);
-    assert_eq!(before - bank.get_balance(&payer.pubkey()).unwrap(), 1_000_000 + receipt.fee);
-    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([payer.pubkey().to_string()])).unwrap()["value"],
-        bank.get_balance(&payer.pubkey()).unwrap());
-    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([Keypair::new().pubkey().to_string()])).unwrap()["value"],0);
+    assert_eq!(
+        before - bank.get_balance(&payer.pubkey()).unwrap(),
+        1_000_000 + receipt.fee
+    );
+    assert_eq!(
+        native_bank_observation(&bank, "getBalance", &json!([payer.pubkey().to_string()])).unwrap()
+            ["value"],
+        bank.get_balance(&payer.pubkey()).unwrap()
+    );
+    assert_eq!(
+        native_bank_observation(
+            &bank,
+            "getBalance",
+            &json!([Keypair::new().pubkey().to_string()])
+        )
+        .unwrap()["value"],
+        0
+    );
     for length in [0, 165, 4096] {
-        assert_eq!(native_bank_observation(&bank,"getMinimumBalanceForRentExemption",&json!([length])).unwrap(),
-            json!(bank.minimum_balance_for_rent_exemption(length)));
+        assert_eq!(
+            native_bank_observation(&bank, "getMinimumBalanceForRentExemption", &json!([length]))
+                .unwrap(),
+            json!(bank.minimum_balance_for_rent_exemption(length))
+        );
     }
     // Two actual transaction signatures are distinct from precompile signatures.
-    let instructions = [solana_system_interface::instruction::transfer(&payer.pubkey(), &recipient.pubkey(), 1),
-        solana_system_interface::instruction::transfer(&recipient.pubkey(), &payer.pubkey(), 1)];
-    let message = solana_message::VersionedMessage::Legacy(solana_message::Message::new_with_blockhash(
-        &instructions, Some(&payer.pubkey()), &bank.latest_blockhash()));
-    let quote = native_bank_observation(&bank,"getFeeForMessage",
-        &json!([STANDARD.encode(wincode::serialize(&message).unwrap())])).unwrap();
-    let receipt = bank.send_transaction(VersionedTransaction::try_new(message,&[&payer,&recipient]).unwrap()).unwrap();
-    assert_eq!(quote["value"].as_u64().unwrap(),receipt.fee);
+    let instructions = [
+        solana_system_interface::instruction::transfer(&payer.pubkey(), &recipient.pubkey(), 1),
+        solana_system_interface::instruction::transfer(&recipient.pubkey(), &payer.pubkey(), 1),
+    ];
+    let message =
+        solana_message::VersionedMessage::Legacy(solana_message::Message::new_with_blockhash(
+            &instructions,
+            Some(&payer.pubkey()),
+            &bank.latest_blockhash(),
+        ));
+    let quote = native_bank_observation(
+        &bank,
+        "getFeeForMessage",
+        &json!([STANDARD.encode(wincode::serialize(&message).unwrap())]),
+    )
+    .unwrap();
+    let receipt = bank
+        .send_transaction(VersionedTransaction::try_new(message, &[&payer, &recipient]).unwrap())
+        .unwrap();
+    assert_eq!(quote["value"].as_u64().unwrap(), receipt.fee);
 }
 
 #[test]
 fn native_bank_observations_refuse_invalid_and_unavailable_inputs() {
     let bank = LiteSVM::new();
-    assert_eq!(native_bank_observation(&bank,"getFeeForMessage",&json!(["not base64!"])).unwrap_err()["code"],-32602);
-    assert_eq!(native_bank_observation(&bank,"getFeeForMessage",&json!([STANDARD.encode([255;4])])).unwrap_err()["code"],-32602);
-    assert_eq!(native_bank_observation(&bank,"getBalance",&json!(["invalid address"])).unwrap_err()["code"],-32602);
-    assert_eq!(native_bank_observation(&bank,"getMinimumBalanceForRentExemption",&json!([-1])).unwrap_err()["code"],-32602);
+    assert_eq!(
+        native_bank_observation(&bank, "getFeeForMessage", &json!(["not base64!"])).unwrap_err()
+            ["code"],
+        -32602
+    );
+    assert_eq!(
+        native_bank_observation(
+            &bank,
+            "getFeeForMessage",
+            &json!([STANDARD.encode([255; 4])])
+        )
+        .unwrap_err()["code"],
+        -32602
+    );
+    assert_eq!(
+        native_bank_observation(&bank, "getBalance", &json!(["invalid address"])).unwrap_err()
+            ["code"],
+        -32602
+    );
+    assert_eq!(
+        native_bank_observation(&bank, "getMinimumBalanceForRentExemption", &json!([-1]))
+            .unwrap_err()["code"],
+        -32602
+    );
     let clock: Clock = bank.get_sysvar();
-    assert_eq!(native_bank_observation(&bank,"getBalance",&json!([solana::ID.to_string(),{"minContextSlot":clock.slot+1}]))
-        .unwrap_err()["code"],-32016);
-    let mut message = solana_message::Message::new_with_blockhash(&[],Some(&Keypair::new().pubkey()),&bank.latest_blockhash());
-    message.recent_blockhash = [99;32].into();
+    assert_eq!(
+        native_bank_observation(
+            &bank,
+            "getBalance",
+            &json!([solana::ID.to_string(),{"minContextSlot":clock.slot+1}])
+        )
+        .unwrap_err()["code"],
+        -32016
+    );
+    let mut message = solana_message::Message::new_with_blockhash(
+        &[],
+        Some(&Keypair::new().pubkey()),
+        &bank.latest_blockhash(),
+    );
+    message.recent_blockhash = [99; 32].into();
     let bytes = wincode::serialize(&solana_message::VersionedMessage::Legacy(message)).unwrap();
-    assert!(native_bank_observation(&bank,"getFeeForMessage",&json!([STANDARD.encode(bytes)])).unwrap()["value"].is_null());
+    assert!(
+        native_bank_observation(&bank, "getFeeForMessage", &json!([STANDARD.encode(bytes)]))
+            .unwrap()["value"]
+            .is_null()
+    );
 }
 
 /// The Token program a scenario's currency mints through.
@@ -275,21 +408,49 @@ impl Authority {
     }
 }
 
-fn register_client_helper(svm: &mut LiteSVM, payer: &Keypair, recipient: &Keypair,
-    recipient_address: anchor_lang::Address, authority: Authority, currency: anchor_lang::Address) {
+fn register_client_helper(
+    svm: &mut LiteSVM,
+    payer: &Keypair,
+    recipient: &Keypair,
+    recipient_address: anchor_lang::Address,
+    authority: Authority,
+    currency: anchor_lang::Address,
+) {
     if recipient_address == payer.pubkey()
-        || svm.get_account(&common::helper_address(currency, recipient_address, payer.pubkey())).is_some() {
+        || svm
+            .get_account(&common::helper_address(
+                currency,
+                recipient_address,
+                payer.pubkey(),
+            ))
+            .is_some()
+    {
         return;
     }
-    let expires = common::now(svm) + 3600;
+    let expires = u64::try_from(svm.get_sysvar::<common::Clock>().unix_timestamp)
+        .expect("fixture time must be nonnegative")
+        .checked_add(3600)
+        .expect("fixture helper expiry overflow");
     if authority == Authority::Pda {
-        let pda = anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY).0;
+        let pda =
+            anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY)
+                .0;
         assert_eq!(recipient_address, pda);
-        let register = common::register_pda_helper_instruction(currency, pda, payer.pubkey(), expires, 1000, true);
-        svm.send_transaction(common::transaction(svm, payer, None, register)).unwrap();
+        let register = common::register_pda_helper_instruction(
+            currency,
+            pda,
+            payer.pubkey(),
+            expires,
+            1000,
+            true,
+        );
+        svm.send_transaction(common::transaction(svm, payer, None, register))
+            .unwrap();
     } else {
-        let register = common::register_helper_instruction(recipient, currency, payer.pubkey(), expires, 1000);
-        svm.send_transaction(common::transaction(svm, payer, Some(recipient), register)).unwrap();
+        let register =
+            common::register_helper_instruction(recipient, currency, payer.pubkey(), expires, 1000);
+        svm.send_transaction(common::transaction(svm, payer, Some(recipient), register))
+            .unwrap();
     }
 }
 
@@ -431,34 +592,134 @@ impl Scenario {
     fn phases(&self) -> &'static [&'static str] {
         match self.journey {
             Journey::Worker => &["worker-setup", "worker-run"],
-            Journey::Admission | Journey::PreparedAdmission => &["admission-setup","admission-controls"],
-            Journey::Cold => &["cold-setup", "uncertain-cold-start", "cold-after-start", "uncertain-cold-seed", "cold-seeded",
-                "upload", "uncertain-submit", "selection-controls", "verify-resume", "collect-only", "cleanup-controls",
-                "uncertain-cleanup", "collect", "closed-restart"],
-            Journey::EpochDeadline => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
-                "uncertain-epoch-first-seed", "epoch-first-seeded", "uncertain-epoch-replace", "epoch-after-replace",
-                "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
-            Journey::EpochEarlyExpiry => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start", "epoch-hash-controls",
-                "uncertain-epoch-replace", "epoch-after-replace", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
-            Journey::EpochBootstrap => &["epoch-setup", "epoch-no-sign", "uncertain-epoch-start", "epoch-after-start",
-                "epoch-hash-controls", "uncertain-epoch-seed", "epoch-finalized-read", "epoch-idempotent"],
-            Journey::EpochBoundary => &["setup-commit", "upload", "boundary-retry", "uncertain-submit", "verify-resume", "collect",
-                "closed-restart", "expired-new-worker"],
-            Journey::Atomic | Journey::Fallback | Journey::BudgetAtomic => &["setup-commit", "upload", "uncertain-submit",
-                "verify-resume", "collect-only", "cleanup-controls", "uncertain-cleanup", "collect", "closed-restart",
-                "expired-new-worker"],
+            Journey::Admission | Journey::PreparedAdmission => {
+                &["admission-setup", "admission-controls"]
+            }
+            Journey::Cold => &[
+                "cold-setup",
+                "uncertain-cold-start",
+                "cold-after-start",
+                "uncertain-cold-seed",
+                "cold-seeded",
+                "upload",
+                "uncertain-submit",
+                "selection-controls",
+                "verify-resume",
+                "collect-only",
+                "cleanup-controls",
+                "uncertain-cleanup",
+                "collect",
+                "closed-restart",
+            ],
+            Journey::EpochDeadline => &[
+                "epoch-setup",
+                "epoch-no-sign",
+                "uncertain-epoch-start",
+                "epoch-after-start",
+                "epoch-hash-controls",
+                "uncertain-epoch-first-seed",
+                "epoch-first-seeded",
+                "uncertain-epoch-replace",
+                "epoch-after-replace",
+                "uncertain-epoch-seed",
+                "epoch-finalized-read",
+                "epoch-idempotent",
+            ],
+            Journey::EpochEarlyExpiry => &[
+                "epoch-setup",
+                "epoch-no-sign",
+                "uncertain-epoch-start",
+                "epoch-after-start",
+                "epoch-hash-controls",
+                "uncertain-epoch-replace",
+                "epoch-after-replace",
+                "uncertain-epoch-seed",
+                "epoch-finalized-read",
+                "epoch-idempotent",
+            ],
+            Journey::EpochBootstrap => &[
+                "epoch-setup",
+                "epoch-no-sign",
+                "uncertain-epoch-start",
+                "epoch-after-start",
+                "epoch-hash-controls",
+                "uncertain-epoch-seed",
+                "epoch-finalized-read",
+                "epoch-idempotent",
+            ],
+            Journey::EpochBoundary => &[
+                "setup-commit",
+                "upload",
+                "boundary-retry",
+                "uncertain-submit",
+                "verify-resume",
+                "collect",
+                "closed-restart",
+                "expired-new-worker",
+            ],
+            Journey::Atomic | Journey::Fallback | Journey::BudgetAtomic => &[
+                "setup-commit",
+                "upload",
+                "uncertain-submit",
+                "verify-resume",
+                "collect-only",
+                "cleanup-controls",
+                "uncertain-cleanup",
+                "collect",
+                "closed-restart",
+                "expired-new-worker",
+            ],
             Journey::Independent | Journey::Budget => match (self.evidence, self.authority) {
-                (Evidence::Root | Evidence::Leaves, _) => &["setup-commit","upload","uncertain-submit","verify-resume",
-                    "uncertain-membership","membership-resume","uncertain-admit","admit-resume","uncertain-collect","collect",
-                    "closed-restart","expired-new-worker"],
-                (Evidence::Direct, Authority::Pda) => &["setup-commit", "upload", "uncertain-submit", "verify-resume",
-                    "uncertain-admit", "admit-resume", "retire-prework", "uncertain-collect", "observed-route", "collect",
-                    "closed-restart", "expired-new-worker"],
-                (Evidence::Direct, Authority::Key | Authority::Detached) => &["setup-commit", "upload", "uncertain-submit",
-                    "verify-resume", "uncertain-admit", "admit-resume", "uncertain-collect", "observed-route", "collect",
-                    "closed-restart", "expired-new-worker"],
-                (Evidence::Direct, Authority::Gift) => &["setup-commit", "upload", "uncertain-submit", "verify-resume",
-                    "collect", "closed-restart", "expired-new-worker"],
+                (Evidence::Root | Evidence::Leaves, _) => &[
+                    "setup-commit",
+                    "upload",
+                    "uncertain-submit",
+                    "verify-resume",
+                    "uncertain-membership",
+                    "membership-resume",
+                    "uncertain-admit",
+                    "admit-resume",
+                    "uncertain-collect",
+                    "collect",
+                    "closed-restart",
+                    "expired-new-worker",
+                ],
+                (Evidence::Direct, Authority::Pda) => &[
+                    "setup-commit",
+                    "upload",
+                    "uncertain-submit",
+                    "verify-resume",
+                    "uncertain-admit",
+                    "admit-resume",
+                    "retire-prework",
+                    "uncertain-collect",
+                    "observed-route",
+                    "collect",
+                    "closed-restart",
+                    "expired-new-worker",
+                ],
+                (Evidence::Direct, Authority::Key | Authority::Detached) => &[
+                    "setup-commit",
+                    "upload",
+                    "uncertain-submit",
+                    "verify-resume",
+                    "uncertain-admit",
+                    "admit-resume",
+                    "uncertain-collect",
+                    "observed-route",
+                    "collect",
+                    "closed-restart",
+                    "expired-new-worker",
+                ],
+                (Evidence::Direct, Authority::Gift) => &[
+                    "setup-commit",
+                    "upload",
+                    "uncertain-submit",
+                    "verify-resume",
+                    "collect",
+                    "closed-restart",
+                    "expired-new-worker",
+                ],
             },
         }
     }
@@ -473,7 +734,13 @@ impl Scenario {
             Journey::Atomic | Journey::Fallback | Journey::BudgetAtomic => 2,
             Journey::Admission | Journey::PreparedAdmission | Journey::Worker => 0,
             Journey::Independent | Journey::Budget => {
-                if self.evidence != Evidence::Direct { 4 } else if self.paid() { 3 } else { 1 }
+                if self.evidence != Evidence::Direct {
+                    4
+                } else if self.paid() {
+                    3
+                } else {
+                    1
+                }
             }
         }
     }
@@ -521,27 +788,39 @@ fn real_kit_client_collects_token_extensions_rewards_after_restart() {
 }
 #[test]
 fn finite_paid_tip_classic_resumes_actual_admission_and_atomic_collection() {
-    Scenario::new(Token::Classic).authority(Authority::Key).run();
+    Scenario::new(Token::Classic)
+        .authority(Authority::Key)
+        .run();
 }
 #[test]
 fn finite_paid_tip_extensions_resumes_actual_admission_and_atomic_collection() {
-    Scenario::new(Token::Extensions).authority(Authority::Key).run();
+    Scenario::new(Token::Extensions)
+        .authority(Authority::Key)
+        .run();
 }
 #[test]
 fn finite_paid_tip_classic_detached_real_signature_recovery() {
-    Scenario::new(Token::Classic).authority(Authority::Detached).run();
+    Scenario::new(Token::Classic)
+        .authority(Authority::Detached)
+        .run();
 }
 #[test]
 fn finite_paid_tip_extensions_detached_real_signature_recovery() {
-    Scenario::new(Token::Extensions).authority(Authority::Detached).run();
+    Scenario::new(Token::Extensions)
+        .authority(Authority::Detached)
+        .run();
 }
 #[test]
 fn finite_pda_worker_classic_prework_and_paid_recovery() {
-    Scenario::new(Token::Classic).authority(Authority::Pda).run();
+    Scenario::new(Token::Classic)
+        .authority(Authority::Pda)
+        .run();
 }
 #[test]
 fn finite_pda_worker_extensions_prework_and_paid_recovery() {
-    Scenario::new(Token::Extensions).authority(Authority::Pda).run();
+    Scenario::new(Token::Extensions)
+        .authority(Authority::Pda)
+        .run();
 }
 #[test]
 fn aggregate_root_classic_full_depth_recovery() {
@@ -549,31 +828,51 @@ fn aggregate_root_classic_full_depth_recovery() {
 }
 #[test]
 fn aggregate_root_extensions_full_depth_recovery() {
-    Scenario::new(Token::Extensions).evidence(Evidence::Root).run();
+    Scenario::new(Token::Extensions)
+        .evidence(Evidence::Root)
+        .run();
 }
 #[test]
 fn aggregate_leaves_classic_paid_self_recovery() {
-    Scenario::new(Token::Classic).evidence(Evidence::Leaves).authority(Authority::Key).run();
+    Scenario::new(Token::Classic)
+        .evidence(Evidence::Leaves)
+        .authority(Authority::Key)
+        .run();
 }
 #[test]
 fn aggregate_leaves_extensions_paid_self_recovery() {
-    Scenario::new(Token::Extensions).evidence(Evidence::Leaves).authority(Authority::Key).run();
+    Scenario::new(Token::Extensions)
+        .evidence(Evidence::Leaves)
+        .authority(Authority::Key)
+        .run();
 }
 #[test]
 fn aggregate_root_classic_paid_detached_recovery() {
-    Scenario::new(Token::Classic).evidence(Evidence::Root).authority(Authority::Detached).run();
+    Scenario::new(Token::Classic)
+        .evidence(Evidence::Root)
+        .authority(Authority::Detached)
+        .run();
 }
 #[test]
 fn aggregate_root_extensions_paid_detached_recovery() {
-    Scenario::new(Token::Extensions).evidence(Evidence::Root).authority(Authority::Detached).run();
+    Scenario::new(Token::Extensions)
+        .evidence(Evidence::Root)
+        .authority(Authority::Detached)
+        .run();
 }
 #[test]
 fn aggregate_leaves_classic_paid_pda_recovery() {
-    Scenario::new(Token::Classic).evidence(Evidence::Leaves).authority(Authority::Pda).run();
+    Scenario::new(Token::Classic)
+        .evidence(Evidence::Leaves)
+        .authority(Authority::Pda)
+        .run();
 }
 #[test]
 fn aggregate_leaves_extensions_paid_pda_recovery() {
-    Scenario::new(Token::Extensions).evidence(Evidence::Leaves).authority(Authority::Pda).run();
+    Scenario::new(Token::Extensions)
+        .evidence(Evidence::Leaves)
+        .authority(Authority::Pda)
+        .run();
 }
 #[test]
 fn direct_cleanup_classic_atomic_lost_reply_recovery() {
@@ -581,41 +880,59 @@ fn direct_cleanup_classic_atomic_lost_reply_recovery() {
 }
 #[test]
 fn direct_cleanup_extensions_atomic_lost_reply_recovery() {
-    Scenario::new(Token::Extensions).journey(Journey::Atomic).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Atomic)
+        .run();
 }
 #[test]
 fn direct_cleanup_classic_unsigned_refusal_keeps_independent_route() {
-    Scenario::new(Token::Classic).journey(Journey::Fallback).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::Fallback)
+        .run();
 }
 #[test]
 fn direct_cleanup_extensions_unsigned_refusal_keeps_independent_route() {
-    Scenario::new(Token::Extensions).journey(Journey::Fallback).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Fallback)
+        .run();
 }
 // Finite caller controls, independent of all mining journeys.
 #[test]
 fn finite_epoch_bootstrap_classic_caller_recovery() {
-    Scenario::new(Token::Classic).journey(Journey::EpochBootstrap).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::EpochBootstrap)
+        .run();
 }
 #[test]
 fn finite_epoch_bootstrap_extensions_caller_recovery() {
-    Scenario::new(Token::Extensions).journey(Journey::EpochBootstrap).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::EpochBootstrap)
+        .run();
 }
 // Replacement acceptance; the previous eight-phase results remain historical.
 #[test]
 fn finite_epoch_replacement_early_classic() {
-    Scenario::new(Token::Classic).journey(Journey::EpochEarlyExpiry).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::EpochEarlyExpiry)
+        .run();
 }
 #[test]
 fn finite_epoch_replacement_early_extensions() {
-    Scenario::new(Token::Extensions).journey(Journey::EpochEarlyExpiry).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::EpochEarlyExpiry)
+        .run();
 }
 #[test]
 fn finite_epoch_replacement_deadline_classic() {
-    Scenario::new(Token::Classic).journey(Journey::EpochDeadline).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::EpochDeadline)
+        .run();
 }
 #[test]
 fn finite_epoch_replacement_deadline_extensions() {
-    Scenario::new(Token::Extensions).journey(Journey::EpochDeadline).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::EpochDeadline)
+        .run();
 }
 // Optional mining budget on full existing work/recovery.
 #[test]
@@ -624,42 +941,64 @@ fn budgeted_native_direct_classic_recovery() {
 }
 #[test]
 fn budgeted_native_direct_extensions_recovery() {
-    Scenario::new(Token::Extensions).journey(Journey::Budget).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Budget)
+        .run();
 }
 #[test]
 fn budgeted_native_atomic_classic_recovery() {
-    Scenario::new(Token::Classic).journey(Journey::BudgetAtomic).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::BudgetAtomic)
+        .run();
 }
 #[test]
 fn budgeted_native_atomic_extensions_recovery() {
-    Scenario::new(Token::Extensions).journey(Journey::BudgetAtomic).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::BudgetAtomic)
+        .run();
 }
 #[test]
 fn budgeted_native_root_paid_classic_recovery() {
-    Scenario::new(Token::Classic).evidence(Evidence::Root).authority(Authority::Detached).journey(Journey::Budget).run();
+    Scenario::new(Token::Classic)
+        .evidence(Evidence::Root)
+        .authority(Authority::Detached)
+        .journey(Journey::Budget)
+        .run();
 }
 #[test]
 fn budgeted_native_root_paid_extensions_recovery() {
-    Scenario::new(Token::Extensions).evidence(Evidence::Root).authority(Authority::Detached).journey(Journey::Budget).run();
+    Scenario::new(Token::Extensions)
+        .evidence(Evidence::Root)
+        .authority(Authority::Detached)
+        .journey(Journey::Budget)
+        .run();
 }
 // One bank from no epoch through finite caller and full mining recovery.
 #[test]
 fn finite_deployment_admission_classic_inputs() {
-    Scenario::new(Token::Classic).journey(Journey::Admission).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::Admission)
+        .run();
 }
 #[test]
 fn finite_deployment_admission_extensions_inputs() {
-    Scenario::new(Token::Extensions).journey(Journey::Admission).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Admission)
+        .run();
 }
 // The offline-prepared unsigned v3 instruction, signed only by the founder here,
 // creates a currency that the unchanged deployment admission check accepts.
 #[test]
 fn prepared_deployment_admission_classic_inputs() {
-    Scenario::new(Token::Classic).journey(Journey::PreparedAdmission).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::PreparedAdmission)
+        .run();
 }
 #[test]
 fn prepared_deployment_admission_extensions_inputs() {
-    Scenario::new(Token::Extensions).journey(Journey::PreparedAdmission).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::PreparedAdmission)
+        .run();
 }
 #[test]
 fn finite_cold_mining_classic_recovery() {
@@ -667,13 +1006,17 @@ fn finite_cold_mining_classic_recovery() {
 }
 #[test]
 fn finite_cold_mining_extensions_recovery() {
-    Scenario::new(Token::Extensions).journey(Journey::Cold).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Cold)
+        .run();
 }
 // Signed proof bytes land in a finalized block only after the latest epoch's
 // boundary moved. Their atomic check/advance prefix failure must not end the journey.
 #[test]
 fn epoch_boundary_prefix_failure_retries_classic() {
-    Scenario::new(Token::Classic).journey(Journey::EpochBoundary).run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::EpochBoundary)
+        .run();
 }
 // One worker command takes a fresh state root from cold start through two collected epochs
 // over real-time HTTP JSON-RPC bridged to this owned bank, resuming after a SIGKILL in the
@@ -686,24 +1029,35 @@ fn native_worker_classic_two_epochs_with_kill_and_resume() {
 }
 #[test]
 fn native_worker_extensions_two_epochs_with_kill_and_resume() {
-    Scenario::new(Token::Extensions).journey(Journey::Worker).run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Worker)
+        .run();
 }
 // The worker run over each named configuration profile (configs/<name>.json), so both named
 // configurations create a currency and mine, kill, resume and collect on the program.
 #[test]
 fn native_worker_named_prrp_profile_two_epochs_with_kill_and_resume() {
-    Scenario::new(Token::Classic).journey(Journey::Worker).profile("prrp-local").run();
+    Scenario::new(Token::Classic)
+        .journey(Journey::Worker)
+        .profile("prrp-local")
+        .run();
 }
 #[test]
 fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume() {
-    Scenario::new(Token::Extensions).journey(Journey::Worker).profile("copper-local").run();
+    Scenario::new(Token::Extensions)
+        .journey(Journey::Worker)
+        .profile("copper-local")
+        .run();
 }
 fn run_native_client_scenario(scenario: Scenario) {
-    println!("{}", json!({"native_artifact_sha256":{
-        "current_solana.so":common::sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
-        "current_coremine_token_gate.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
-        "current_coremine_advance_proxy.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_advance_proxy.so"))
-    }}));
+    println!(
+        "{}",
+        json!({"native_artifact_sha256":{
+            "current_solana.so":common::sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
+            "current_coremine_token_gate.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
+            "current_coremine_advance_proxy.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_advance_proxy.so"))
+        }})
+    );
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -716,22 +1070,34 @@ fn run_native_client_scenario(scenario: Scenario) {
     let worker = journey == Journey::Worker;
     let installed = journey.installed();
     let epochs = journey.epochs();
-    let script = if worker { "tests/native_worker_svm.ts" } else { "tests/native_client_svm.ts" };
+    let script = if worker {
+        "tests/native_worker_svm.ts"
+    } else {
+        "tests/native_client_svm.ts"
+    };
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
-    if !bootstrap && !admission { MINER_BUILD.call_once(|| {
-        assert!(Command::new("make")
-            .args(["-s", "-C", "perp_miner"])
-            .current_dir(root.parent().unwrap())
-            .status()
-            .unwrap()
-            .success());
-    }); }
+    if !bootstrap && !admission {
+        MINER_BUILD.call_once(|| {
+            assert!(Command::new("make")
+                .args(["-s", "-C", "perp_miner"])
+                .current_dir(root.parent().unwrap())
+                .status()
+                .unwrap()
+                .success());
+        });
+    }
     let mut svm = LiteSVM::new();
     let installation_clock: Clock = svm.get_sysvar();
     if installed {
-        assert_eq!(anchor_v2_testing::litesvm::MAINNET_DEFAULT_SLOT,ADMISSION_INSTALLATION_SLOT,
-            "pinned cached default installation policy");
-        assert_eq!(installation_clock.slot,ADMISSION_INSTALLATION_SLOT,"pinned default installation slot");
+        assert_eq!(
+            anchor_v2_testing::litesvm::MAINNET_DEFAULT_SLOT,
+            ADMISSION_INSTALLATION_SLOT,
+            "pinned cached default installation policy"
+        );
+        assert_eq!(
+            installation_clock.slot, ADMISSION_INSTALLATION_SLOT,
+            "pinned default installation slot"
+        );
     }
     let payer = Keypair::new();
     let recipient = Keypair::new();
@@ -762,7 +1128,11 @@ fn run_native_client_scenario(scenario: Scenario) {
         .unwrap();
     }
     let mut clock: Clock = svm.get_sysvar();
-    clock.slot = if installed { ADMISSION_INSTALLATION_SLOT } else { 100 };
+    clock.slot = if installed {
+        ADMISSION_INSTALLATION_SLOT
+    } else {
+        100
+    };
     clock.unix_timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
@@ -779,10 +1149,16 @@ fn run_native_client_scenario(scenario: Scenario) {
     std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700)).unwrap();
     if installed {
         use std::os::unix::fs::OpenOptionsExt;
-        let trusted = native_admission_inputs(&svm,payer.pubkey(),token_program);
-        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600)
-            .open(directory.join("trusted-deployment-inputs.json")).unwrap();
-        file.write_all(&serde_json::to_vec(&trusted).unwrap()).unwrap(); file.sync_all().unwrap();
+        let trusted = native_admission_inputs(&svm, payer.pubkey(), token_program);
+        let mut file = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(directory.join("trusted-deployment-inputs.json"))
+            .unwrap();
+        file.write_all(&serde_json::to_vec(&trusted).unwrap())
+            .unwrap();
+        file.sync_all().unwrap();
     }
     let mut statuses: HashMap<String, Value> = HashMap::new();
     let mut lose_next = false;
@@ -839,21 +1215,36 @@ fn run_native_client_scenario(scenario: Scenario) {
                     assert!(transaction.verify_and_hash_message().is_ok());
                     let mut bank = svm.clone();
                     let before_payer = bank.get_account(&payer.pubkey()).unwrap().lamports;
-                    let before: Vec<_> = transaction.message.static_account_keys().iter()
+                    let before: Vec<_> = transaction
+                        .message
+                        .static_account_keys()
+                        .iter()
                         .filter(|address| **address != payer.pubkey())
-                        .map(|address| (*address, bank.get_account(address))).collect();
+                        .map(|address| (*address, bank.get_account(address)))
+                        .collect();
                     let failed = bank.send_transaction(transaction).unwrap_err();
                     let failure = serde_json::to_value(&failed.err).unwrap();
-                    assert_eq!(failure["InstructionError"][0], 5,
-                        "second close must refuse after the first close was invoked");
+                    assert_eq!(
+                        failure["InstructionError"][0], 5,
+                        "second close must refuse after the first close was invoked"
+                    );
                     for (address, account) in before {
-                        assert_eq!(bank.get_account(&address), account,
-                            "failed cleanup must restore account data, owners and rent");
+                        assert_eq!(
+                            bank.get_account(&address),
+                            account,
+                            "failed cleanup must restore account data, owners and rent"
+                        );
                     }
-                    assert_eq!(before_payer - bank.get_account(&payer.pubkey()).unwrap().lamports, failed.meta.fee);
-                    println!("{}", json!({"cleanup_rollback":{"error":failure,"fee_lamports":failed.meta.fee,
+                    assert_eq!(
+                        before_payer - bank.get_account(&payer.pubkey()).unwrap().lamports,
+                        failed.meta.fee
+                    );
+                    println!(
+                        "{}",
+                        json!({"cleanup_rollback":{"error":failure,"fee_lamports":failed.meta.fee,
                         "packet_bytes":bytes.len(),"compute_units":failed.meta.compute_units_consumed,
-                        "all_nonpayer_accounts_unchanged":true,"payer_fee_only":true}}));
+                        "all_nonpayer_accounts_unchanged":true,"payer_fee_only":true}})
+                    );
                     json!({"err":failure,"logs":failed.meta.logs,"unitsConsumed":failed.meta.compute_units_consumed})
                 }
                 "testFinalizedBeforeWork" => {
@@ -896,8 +1287,11 @@ fn run_native_client_scenario(scenario: Scenario) {
                             Value::Null
                         }
                         Err(failure) => {
-                            assert_eq!(before_payer - svm.get_account(&payer.pubkey()).unwrap().lamports, failure.meta.fee,
-                                "a finalized failure charges only its fee");
+                            assert_eq!(
+                                before_payer - svm.get_account(&payer.pubkey()).unwrap().lamports,
+                                failure.meta.fee,
+                                "a finalized failure charges only its fee"
+                            );
                             let err = serde_json::to_value(&failure.err).unwrap();
                             statuses.insert(signature,json!({"slot":clock.slot,"confirmations":null,"err":err,"status":{"Err":err},"confirmationStatus":"finalized"}));
                             err
@@ -914,14 +1308,23 @@ fn run_native_client_scenario(scenario: Scenario) {
                 }
                 "testEpochHashes" => {
                     assert!(epochs);
-                    let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
-                    let epoch = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
+                    let addresses: Value = serde_json::from_slice(
+                        &std::fs::read(directory.join("addresses.json")).unwrap(),
+                    )
+                    .unwrap();
+                    let epoch =
+                        anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap())
+                            .unwrap();
                     let account = svm.get_account(&epoch).unwrap();
-                    let epoch = bytemuck::pod_read_unaligned::<solana::NativeEpoch>(&account.data[8..]);
+                    let epoch =
+                        bytemuck::pod_read_unaligned::<solana::NativeEpoch>(&account.data[8..]);
                     clock.slot += 1;
                     clock.unix_timestamp = i64::try_from(if params[0] == "deadline" {
                         epoch.commit_deadline
-                    } else { epoch.start_time + 1 }).unwrap();
+                    } else {
+                        epoch.start_time + 1
+                    })
+                    .unwrap();
                     svm.set_sysvar(&clock);
                     // LiteSVM has no consensus block producer. Retain its actual
                     // starting-bank hash and rotate its real blockhash cache;
@@ -930,7 +1333,7 @@ fn run_native_client_scenario(scenario: Scenario) {
                     svm.expire_blockhash();
                     let entries = match params[0].as_str().unwrap() {
                         "missing" => vec![(epoch.start_slot.checked_sub(1).unwrap(), hash)],
-                        "zero-equality" => vec![(epoch.start_slot, [0u8;32].into())],
+                        "zero-equality" => vec![(epoch.start_slot, [0u8; 32].into())],
                         "empty" | "deadline" => vec![],
                         "expired" => vec![(clock.slot - 1, hash)],
                         "available" => vec![(epoch.start_slot, hash)],
@@ -955,20 +1358,35 @@ fn run_native_client_scenario(scenario: Scenario) {
                     // Match the actual finalized fork selected by account reads.
                     // Balance filtering is account-specific; fees/rent use that
                     // same snapshot when a finalized-fork control is active.
-                    let finalized = params.get(1).and_then(|value| value.get("commitment"))
+                    let finalized = params
+                        .get(1)
+                        .and_then(|value| value.get("commitment"))
                         .is_none_or(|value| value == "finalized");
                     let balance_address = if method == "getBalance" {
-                        params[0].as_str().and_then(|value| anchor_lang::Address::from_str(value).ok())
-                    } else { None };
+                        params[0]
+                            .as_str()
+                            .and_then(|value| anchor_lang::Address::from_str(value).ok())
+                    } else {
+                        None
+                    };
                     let bank = if finalized && finalized_before_prework {
                         before_prework.as_ref().unwrap()
-                    } else if finalized && finalized_before_collection
-                        && (method != "getBalance" || finalized_filter.is_none_or(|filter| Some(filter) == balance_address)) {
+                    } else if finalized
+                        && finalized_before_collection
+                        && (method != "getBalance"
+                            || finalized_filter
+                                .is_none_or(|filter| Some(filter) == balance_address))
+                    {
                         before_collection.as_ref().unwrap()
-                    } else { &svm };
-                    match native_bank_observation(bank,method,params) {
+                    } else {
+                        &svm
+                    };
+                    match native_bank_observation(bank, method, params) {
                         Ok(value) => value,
-                        Err(failure) => { error = Some(failure); Value::Null }
+                        Err(failure) => {
+                            error = Some(failure);
+                            Value::Null
+                        }
                     }
                 }
                 "getRecentPrioritizationFees" => json!([]),
@@ -976,17 +1394,34 @@ fn run_native_client_scenario(scenario: Scenario) {
                     json!({"blockhash":solana_keccak_hasher::Hash::new_from_array([19;32]).to_string(),"previousBlockhash":solana_keccak_hasher::Hash::new_from_array([18;32]).to_string(),"parentSlot":clock.slot-1,"blockTime":clock.unix_timestamp,"blockHeight":clock.slot})
                 }
                 "getMultipleAccounts" => {
-                    let finalized = params[1].get("commitment").is_none_or(|value| value == "finalized");
-                    let includes_filter = params[0].as_array().is_some_and(|addresses| finalized_filter
-                        .is_none_or(|filter| addresses.iter().any(|value| value.as_str().and_then(|text| anchor_lang::Address::from_str(text).ok()) == Some(filter))));
+                    let finalized = params[1]
+                        .get("commitment")
+                        .is_none_or(|value| value == "finalized");
+                    let includes_filter = params[0].as_array().is_some_and(|addresses| {
+                        finalized_filter.is_none_or(|filter| {
+                            addresses.iter().any(|value| {
+                                value
+                                    .as_str()
+                                    .and_then(|text| anchor_lang::Address::from_str(text).ok())
+                                    == Some(filter)
+                            })
+                        })
+                    });
                     // A filtered old-fork observation selects the WHOLE batch;
                     // never mix old and current account state under one context.
-                    let bank = if finalized && finalized_before_prework { before_prework.as_ref().unwrap() }
-                        else if finalized && finalized_before_collection && includes_filter { before_collection.as_ref().unwrap() }
-                        else { &svm };
-                    match native_bank_accounts(bank,params) {
+                    let bank = if finalized && finalized_before_prework {
+                        before_prework.as_ref().unwrap()
+                    } else if finalized && finalized_before_collection && includes_filter {
+                        before_collection.as_ref().unwrap()
+                    } else {
+                        &svm
+                    };
+                    match native_bank_accounts(bank, params) {
                         Ok(value) => value,
-                        Err(failure) => { error = Some(failure); Value::Null }
+                        Err(failure) => {
+                            error = Some(failure);
+                            Value::Null
+                        }
                     }
                 }
                 "getAccountInfo" => {
@@ -1010,12 +1445,20 @@ fn run_native_client_scenario(scenario: Scenario) {
                     };
                     let value=bank.get_account(&address).map(|a|json!({"data":[STANDARD.encode(&a.data),"base64"],"owner":a.owner.to_string(),"lamports":a.lamports,"executable":a.executable,"rentEpoch":0,"space":a.data.len()}));
                     let bank_clock: Clock = bank.get_sysvar();
-                    if epochs && params[1].get("minContextSlot").and_then(Value::as_u64)
-                        .is_some_and(|minimum| bank_clock.slot < minimum) {
-                        error = Some(json!({"code":-32016,"message":"Minimum context slot has not been reached",
-                            "data":{"contextSlot":bank_clock.slot}}));
+                    if epochs
+                        && params[1]
+                            .get("minContextSlot")
+                            .and_then(Value::as_u64)
+                            .is_some_and(|minimum| bank_clock.slot < minimum)
+                    {
+                        error = Some(
+                            json!({"code":-32016,"message":"Minimum context slot has not been reached",
+                            "data":{"contextSlot":bank_clock.slot}}),
+                        );
                         Value::Null
-                    } else { json!({"context":{"slot":bank_clock.slot},"value":value}) }
+                    } else {
+                        json!({"context":{"slot":bank_clock.slot},"value":value})
+                    }
                 }
                 "getSignatureStatuses" => {
                     json!({"context":{"slot":clock.slot},"value":params[0].as_array().unwrap().iter().map(|s|statuses.get(s.as_str().unwrap()).cloned().unwrap_or(Value::Null)).collect::<Vec<_>>()})
@@ -1037,9 +1480,22 @@ fn run_native_client_scenario(scenario: Scenario) {
                             if data.starts_with(disc) && instruction.accounts.len() > 4 {
                                 let currency = keys[usize::from(instruction.accounts[1])];
                                 let record = keys[usize::from(instruction.accounts[4])];
-                                register_client_helper(&mut svm, &payer, &recipient, recipient_address,
-                                    scenario.authority, currency);
-                                assert_eq!(record, common::helper_address(currency, recipient_address, payer.pubkey()));
+                                register_client_helper(
+                                    &mut svm,
+                                    &payer,
+                                    &recipient,
+                                    recipient_address,
+                                    scenario.authority,
+                                    currency,
+                                );
+                                assert_eq!(
+                                    record,
+                                    common::helper_address(
+                                        currency,
+                                        recipient_address,
+                                        payer.pubkey()
+                                    )
+                                );
                             }
                         }
                     }
@@ -1065,7 +1521,10 @@ fn run_native_client_scenario(scenario: Scenario) {
                             }
                         }
                     } else if statuses.contains_key(&signature)
-                        || held.as_ref().is_some_and(|(pending, _)| *pending == signature) {
+                        || held
+                            .as_ref()
+                            .is_some_and(|(pending, _)| *pending == signature)
+                    {
                         json!(signature)
                     } else if hold_next {
                         hold_next = false;
@@ -1104,9 +1563,13 @@ fn run_native_client_scenario(scenario: Scenario) {
                             })
                             .collect();
                         let data = tx.message.instructions().last().unwrap().data.as_slice();
-                        let stage = if epochs && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR) {
+                        let stage = if epochs
+                            && data.starts_with(solana::instruction::StartEpoch::DISCRIMINATOR)
+                        {
                             "epoch-start"
-                        } else if epochs && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR) {
+                        } else if epochs
+                            && data.starts_with(solana::instruction::FixSeed::DISCRIMINATOR)
+                        {
                             "epoch-seed"
                         } else if data
                             .starts_with(solana::instruction::AdmitNativeTip::DISCRIMINATOR)
@@ -1114,18 +1577,32 @@ fn run_native_client_scenario(scenario: Scenario) {
                                 .starts_with(solana::instruction::AdmitNativePdaTip::DISCRIMINATOR)
                         {
                             "admit_native_tip"
-                        } else if data.starts_with(solana::instruction::AdmitNativeRootTip::DISCRIMINATOR)
-                            || data.starts_with(solana::instruction::AdmitNativePdaRootTip::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::AdmitNativeRootTip::DISCRIMINATOR)
+                            || data.starts_with(
+                                solana::instruction::AdmitNativePdaRootTip::DISCRIMINATOR,
+                            )
+                        {
                             "admit_native_root_tip"
-                        } else if data.starts_with(solana::instruction::RecordNativeLeaves::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::RecordNativeLeaves::DISCRIMINATOR)
+                        {
                             "record_native_leaves"
-                        } else if data.starts_with(solana::instruction::RecordNativeRoot::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::RecordNativeRoot::DISCRIMINATOR)
+                        {
                             "record_native_root"
-                        } else if data.starts_with(solana::instruction::BeginNativeRootPath::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::BeginNativeRootPath::DISCRIMINATOR)
+                        {
                             "begin_native_root_path"
-                        } else if data.starts_with(solana::instruction::WriteNativeRootPath::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::WriteNativeRootPath::DISCRIMINATOR)
+                        {
                             "write_native_root_path"
-                        } else if data.starts_with(solana::instruction::CloseNativePdaWork::DISCRIMINATOR) {
+                        } else if data
+                            .starts_with(solana::instruction::CloseNativePdaWork::DISCRIMINATOR)
+                        {
                             "close_native_pda_work"
                         } else if data
                             .starts_with(solana::instruction::CollectNativeTip::DISCRIMINATOR)
@@ -1147,8 +1624,14 @@ fn run_native_client_scenario(scenario: Scenario) {
                             before_collection = Some(svm.clone());
                         }
                         let started_epoch = if epochs && stage == "epoch-start" {
-                            Some(tx.message.static_account_keys()[usize::from(tx.message.instructions().last().unwrap().accounts[2])])
-                        } else { None };
+                            Some(
+                                tx.message.static_account_keys()[usize::from(
+                                    tx.message.instructions().last().unwrap().accounts[2],
+                                )],
+                            )
+                        } else {
+                            None
+                        };
                         let step = verifier_step(&tx);
                         match svm.send_transaction(tx) {
                             Ok(meta) => {
@@ -1171,35 +1654,75 @@ fn run_native_client_scenario(scenario: Scenario) {
                                 rent_held_lamports += other_delta;
                                 if epochs && stage == "epoch-start" {
                                     let epoch_address = started_epoch.unwrap();
-                                    assert!(before_other.iter().any(|(address,lamports)| *address == epoch_address && *lamports == 0));
+                                    assert!(before_other
+                                        .iter()
+                                        .any(|(address, lamports)| *address == epoch_address
+                                            && *lamports == 0));
                                     let account = svm.get_account(&epoch_address).unwrap();
-                                    let actual_rent = svm.minimum_balance_for_rent_exemption(account.data.len());
-                                    assert_eq!(account.owner,solana::ID);
-                                    assert_eq!(account.lamports,actual_rent);
-                                    assert_eq!(other_delta,i128::from(actual_rent));
-                                    println!("{}",json!({"epoch_bootstrap_rent":{"token_program":token_program.to_string(),
+                                    let actual_rent =
+                                        svm.minimum_balance_for_rent_exemption(account.data.len());
+                                    assert_eq!(account.owner, solana::ID);
+                                    assert_eq!(account.lamports, actual_rent);
+                                    assert_eq!(other_delta, i128::from(actual_rent));
+                                    println!(
+                                        "{}",
+                                        json!({"epoch_bootstrap_rent":{"token_program":token_program.to_string(),
                                         "epoch":epoch_address.to_string(),"epoch_account_bytes":account.data.len(),
                                         "rent_lamports":actual_rent,"fee_lamports":meta.fee,
-                                        "payer_before":before_payer,"payer_after":after_payer}}));
+                                        "payer_before":before_payer,"payer_after":after_payer}})
+                                    );
                                 }
                                 if epochs && stage == "epoch-seed" {
-                                    assert_eq!(other_delta,0);
-                                    let addresses: Value = serde_json::from_slice(&std::fs::read(directory.join("addresses.json")).unwrap()).unwrap();
-                                    let epoch_address = anchor_lang::Address::from_str(addresses["epoch"].as_str().unwrap()).unwrap();
-                                    let currency_address = anchor_lang::Address::from_str(addresses["currency"].as_str().unwrap()).unwrap();
-                                    let epoch = bytemuck::pod_read_unaligned::<solana::NativeEpoch>(&svm.get_account(&epoch_address).unwrap().data[8..]);
-                                    let currency = bytemuck::pod_read_unaligned::<solana::NativeCurrency>(&svm.get_account(&currency_address).unwrap().data[8..]);
-                                    let mut number = [0u8;32];number[24..].copy_from_slice(&epoch.number.to_be_bytes());
+                                    assert_eq!(other_delta, 0);
+                                    let addresses: Value = serde_json::from_slice(
+                                        &std::fs::read(directory.join("addresses.json")).unwrap(),
+                                    )
+                                    .unwrap();
+                                    let epoch_address = anchor_lang::Address::from_str(
+                                        addresses["epoch"].as_str().unwrap(),
+                                    )
+                                    .unwrap();
+                                    let currency_address = anchor_lang::Address::from_str(
+                                        addresses["currency"].as_str().unwrap(),
+                                    )
+                                    .unwrap();
+                                    let epoch = bytemuck::pod_read_unaligned::<solana::NativeEpoch>(
+                                        &svm.get_account(&epoch_address).unwrap().data[8..],
+                                    );
+                                    let currency =
+                                        bytemuck::pod_read_unaligned::<solana::NativeCurrency>(
+                                            &svm.get_account(&currency_address).unwrap().data[8..],
+                                        );
+                                    let mut number = [0u8; 32];
+                                    number[24..].copy_from_slice(&epoch.number.to_be_bytes());
                                     let hash = epoch_start_hash.unwrap().to_bytes();
-                                    let expected = solana_keccak_hasher::hashv(&[b"Coremine-solana-seed-v1",
-                                        &currency.genesis,solana::ID.as_ref(),currency_address.as_ref(),&number,
-                                        &epoch.previous_seed,&epoch.previous_digest,&hash]).to_bytes();
+                                    let expected = solana_keccak_hasher::hashv(&[
+                                        b"Coremine-solana-seed-v1",
+                                        &currency.genesis,
+                                        solana::ID.as_ref(),
+                                        currency_address.as_ref(),
+                                        &number,
+                                        &epoch.previous_seed,
+                                        &epoch.previous_digest,
+                                        &hash,
+                                    ])
+                                    .to_bytes();
                                     assert_eq!(epoch.seed,expected,"actual handler seed binds exact starting-bank hash and native domain");
-                                    assert_eq!(currency.seeded_count,if journey == Journey::EpochDeadline || worker {epoch.number} else {1});
-                                    assert_eq!(epoch.currency,currency_address);
-                                    println!("{}",json!({"epoch_bootstrap_seed":{"token_program":token_program.to_string(),
+                                    assert_eq!(
+                                        currency.seeded_count,
+                                        if journey == Journey::EpochDeadline || worker {
+                                            epoch.number
+                                        } else {
+                                            1
+                                        }
+                                    );
+                                    assert_eq!(epoch.currency, currency_address);
+                                    println!(
+                                        "{}",
+                                        json!({"epoch_bootstrap_seed":{"token_program":token_program.to_string(),
                                         "epoch":epoch_address.to_string(),"actual_seed":epoch.seed,"starting_bank_hash":hash,
-                                        "slot":clock.slot,"fee_lamports":meta.fee,"payer_before":before_payer,"payer_after":after_payer}}));
+                                        "slot":clock.slot,"fee_lamports":meta.fee,"payer_before":before_payer,"payer_after":after_payer}})
+                                    );
                                 }
                                 statuses.insert(signature.clone(),json!({"slot":clock.slot,"confirmations":null,"err":null,"status":{"Ok":null},"confirmationStatus":"finalized"}));
                                 println!(
@@ -1229,14 +1752,18 @@ fn run_native_client_scenario(scenario: Scenario) {
                 "testResult" => {
                     assert_eq!(params[0]["phase"], phase);
                     if let Some(planned) = params[0]["plannedAdvances"].as_u64() {
-                        assert!(planned_advances.is_none_or(|reported| reported == planned),
-                            "one actual proof has one verifier schedule");
+                        assert!(
+                            planned_advances.is_none_or(|reported| reported == planned),
+                            "one actual proof has one verifier schedule"
+                        );
                         planned_advances = Some(planned);
                     }
                     if worker && phase == "worker-run" {
                         worker_committed = Some(params[0]["result"]["committed"].as_u64().unwrap());
                     }
-                    if admission { println!("{}",json!({"admission_result":params[0]})); }
+                    if admission {
+                        println!("{}", json!({"admission_result":params[0]}));
+                    }
                     json!(true)
                 }
                 _ => panic!("unsupported client method {method}"),
@@ -1265,8 +1792,13 @@ fn run_native_client_scenario(scenario: Scenario) {
         }
     }
     if admission {
-        assert_eq!(lost,scenario.lost_responses()); assert_eq!(committed,1,"only genuine currency creation; no epoch/miner/proof transaction");
-        std::fs::remove_dir_all(&directory).unwrap(); return;
+        assert_eq!(lost, scenario.lost_responses());
+        assert_eq!(
+            committed, 1,
+            "only genuine currency creation; no epoch/miner/proof transaction"
+        );
+        std::fs::remove_dir_all(&directory).unwrap();
+        return;
     }
     if worker {
         assert_eq!(lost, scenario.lost_responses());
@@ -1275,14 +1807,25 @@ fn run_native_client_scenario(scenario: Scenario) {
         // epoch's start and seed, then per epoch its commitment, begin, uploads, the planned
         // verifier steps and admission, collection and one atomic cleanup); refused preflights,
         // the kill and resume add none.
-        assert_eq!(committed, 1 + worker_committed.unwrap(),
-            "only currency creation and the worker's journal actions commit");
+        assert_eq!(
+            committed,
+            1 + worker_committed.unwrap(),
+            "only currency creation and the worker's journal actions commit"
+        );
         std::fs::remove_dir_all(&directory).unwrap();
         return;
     }
     if bootstrap {
-        assert_eq!(lost, scenario.lost_responses(), "actual finite caller operations committed before killed lost responses");
-        assert_eq!(committed, scenario.bootstrap_transactions(), "only currency setup and finite API start/seed operations commit");
+        assert_eq!(
+            lost,
+            scenario.lost_responses(),
+            "actual finite caller operations committed before killed lost responses"
+        );
+        assert_eq!(
+            committed,
+            scenario.bootstrap_transactions(),
+            "only currency setup and finite API start/seed operations commit"
+        );
         std::fs::remove_dir_all(&directory).unwrap();
         return;
     }
@@ -1292,8 +1835,12 @@ fn run_native_client_scenario(scenario: Scenario) {
         "each uncertain submission actually committed before response loss"
     );
     assert!(held.is_none(), "every in-flight wire was delivered");
-    let planned = planned_advances.expect("collection reports the verifier schedule of its actual proof");
-    assert_eq!(verifier_transactions, planned, "each committed verifier transaction is one planned step of the actual proof");
+    let planned =
+        planned_advances.expect("collection reports the verifier schedule of its actual proof");
+    assert_eq!(
+        verifier_transactions, planned,
+        "each committed verifier transaction is one planned step of the actual proof"
+    );
     assert_eq!(committed,scenario.mining_transactions(planned),"shared setup and the original full proof remain included; cleanup changes only its send count");
     std::fs::remove_dir_all(&directory).unwrap();
 }
