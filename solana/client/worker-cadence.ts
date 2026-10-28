@@ -12,6 +12,7 @@ export interface CadenceWorkerState {
   lastWorkedEpoch?: string;
 }
 export interface CadenceCandidate { now: bigint; start: bigint; proofDeadline: bigint; commitDeadline?: bigint; helper: HelperTerms | null }
+export const MAINNET_BETA_GENESIS = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d";
 export interface WorkerCadenceOptions {
   genesis: string; currency: string; recipient: string; stateRoot: string; config?: CadenceConfig;
   state: CadenceWorkerState; save(): Promise<void>; selfPaying: boolean;
@@ -36,6 +37,13 @@ export class WorkerCadence {
   }
   private async refresh() {
     this.revision = undefined;
+    if (this.options.genesis === MAINNET_BETA_GENESIS) {
+      this.setting = parseCadence();
+      this.hasOverride = false;
+      this.options.state.cadenceSource = "local";
+      process.stderr.write(`${JSON.stringify({ cadence_refused: { reason: "cluster_blocked" } })}\n`);
+      return;
+    }
     if (this.options.server) {
       const record = await this.options.server.read();
       // The worker state supplies a second durable high-water mark, even if the cache is lost.

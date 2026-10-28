@@ -40,12 +40,11 @@ test("cadence display converts reset times to local time", () => {
   assert.equal(chainDayStart(now, state.phase), 1_793_145_600n);
 });
 
-test("pure local cadence scheduling is independent of signed-record cluster permission", async () => {
+test("local cadence scheduling remains unchanged outside mainnet-beta", async () => {
   const directory = await mkdtemp(join(tmpdir(), "cadence-clusters-"));
   try {
     const results: boolean[][] = [];
-    for (const genesis of ["EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
-      "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d", "local-genesis", "test-genesis"]) {
+    for (const genesis of ["EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", "local-genesis", "test-genesis"]) {
       let now = 21_600n;
       const worker = new WorkerCadence({ genesis, currency: "currency", recipient: "recipient", stateRoot: directory,
         config: parseCadence({ claimsPerDay: "4", phaseSeconds: "0" }), state: {}, selfPaying: true, save: async () => {},
@@ -58,13 +57,47 @@ test("pure local cadence scheduling is independent of signed-record cluster perm
       const nextRound = await worker.allows();
       results.push([first, sameRound, nextRound]);
     }
-    assert.deepEqual(results, Array.from({ length: 4 }, () => [true, false, true]));
+    assert.deepEqual(results, Array.from({ length: 3 }, () => [true, false, true]));
   } finally { await rm(directory, { recursive: true, force: true }); }
   assert.equal(parseCadence({ claimsPerDay: "96" }).claimsPerDay, "every_epoch");
   assert.deepEqual(parseCadence(), { claimsPerDay: "every_epoch", phaseSeconds: "auto" });
   for (const bad of ["0", "97", "01", "1.5", "1\n", "", 0, 1.5]) assert.throws(() => parseCadence({ claimsPerDay: bad }));
   for (const phase of ["86400", "-1", "01", 0]) assert.throws(() => parseCadence({ phaseSeconds: phase }));
   assert.notEqual(cadencePhase("a", "b", "recipient-1"), cadencePhase("a", "b", "recipient-2"));
+});
+
+test("mainnet-beta genesis forces every_epoch without reading local or server schedules", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "cadence-mainnet-controller-"));
+  const genesis = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d";
+  try {
+    const fresh: CadenceWorkerState = {};
+    const withoutApi = new WorkerCadence({ genesis, currency: "currency", recipient: "recipient", stateRoot: directory,
+      config: parseCadence({ claimsPerDay: "paused", phaseSeconds: "0" }), state: fresh, selfPaying: true, save: async () => {},
+      candidate: async () => ({ now: 21_600n, start: 21_600n, proofDeadline: 24_300n, helper: null }) });
+    assert.equal(await withoutApi.allows(), true);
+    assert.equal(decodeCadenceState(fresh.cadence).setting, "every_epoch");
+
+    await writeFile(join(directory, "cadence-v1.json"), JSON.stringify({ claimsPerDay: "paused", phaseSeconds: "0" }));
+    const previous = recordWorked(initialCadenceState(4, 0n), 21_600n);
+    previous.revision = 8n;
+    const persisted: CadenceWorkerState = { cadence: encodeCadenceState(previous), cadenceSource: "server-cached", recordSequence: "9" };
+    let serverReads = 0, now = 259_200n;
+    const withApi = new WorkerCadence({ genesis, currency: "currency", recipient: "recipient", stateRoot: directory,
+      config: parseCadence({ claimsPerDay: "1", phaseSeconds: "0" }), state: persisted, selfPaying: false, save: async () => {},
+      server: { read: async () => { serverReads++; throw new Error("blocked mainnet server read"); } },
+      candidate: async () => ({ now, start: now, proofDeadline: now + 2_700n,
+        helper: { used: 9n, maxClaims: 10n, expires: now + 2_700n } }) });
+    assert.equal(await withApi.allows(), false);
+    now = 260_000n;
+    assert.equal(await withApi.allows(), true);
+    assert.equal(serverReads, 0);
+    const state = decodeCadenceState(persisted.cadence);
+    assert.equal(state.setting, "every_epoch");
+    assert.equal(state.revision, 8n);
+    assert.equal(persisted.recordSequence, "9");
+    assert.deepEqual(state.workedStarts, [21_600n]);
+    assert.equal(persisted.cadenceSource, "local");
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
 test("raised N applies from the next round with no immediate extra claim", () => {
