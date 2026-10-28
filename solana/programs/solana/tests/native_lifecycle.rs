@@ -3573,6 +3573,7 @@ fn native_pda_helper_requires_real_controller_cpi_not_funding_or_an_unsigned_cal
     mine.svm.airdrop(&recipient, 5_000_000).unwrap();
     let epoch = mine.seeded_epoch();
     let p = proof(&mine.svm, &mine.payer, mine.currency, epoch, recipient);
+    mine.open_proof_window(epoch);
     refuses(
         &mut mine.svm,
         &mine.payer,
