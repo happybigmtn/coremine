@@ -97,7 +97,9 @@ retries of a busy answer follow the endpoint's Retry-After instead; absent, unpa
 optional. The run's request count is reported as `rpcRequests` in the final status document
 and on each `epoch_finished` line. The keypair is a Solana CLI
 64-byte JSON array file that must be a regular file owned by the user with mode
-0600 or stricter. The deployment manifest is the `admission` object printed by
+0600 or stricter. The optional public `payer` must equal that keypair's address on `start` and
+`resume`; `quote` uses it to select worker history and helper quota without reading the keypair.
+The deployment manifest is the `admission` object printed by
 `npm run prepare:deployment` plus the trusted executable `programs` pins
 (`NativeDeploymentAdmissionV1`); its currency must be the configured one. The two
 RPC URLs must be distinct: the first carries reads and submissions, both supply the

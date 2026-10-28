@@ -160,7 +160,9 @@ test("worker resumes only its own state root, one worker at a time, before any R
     return output.reason;
   };
   try {
-    const path = await configured(directory);
+    let path = await configured(directory, (config) => { config.payer = "11111111111111111111111111111113"; });
+    assert.equal(await refused("start", "--config", path), "payer_mismatch");
+    path = await configured(directory);
     // resume needs a worker state left by an earlier start; it never creates one.
     assert.equal(await refused("resume", "--config", path), "no_worker_state");
     await assert.rejects(lstat(join(directory, "state")), { code: "ENOENT" });

@@ -83,7 +83,7 @@ test("every command in a shell sample names files that exist", async () => {
       for (const match of fence.body.matchAll(/make -C (\S+)/g))
         assert.ok(existsSync(join(root, match[1]!, "Makefile")), `${name}: no Makefile in ${match[1]}`);
       for (const match of fence.body.matchAll(/worker\.ts (\w+)/g))
-        assert.ok(["start", "resume", "status", "stop", "start|resume|status|stop"].includes(match[1]!) || match[1] === "start", match[1]);
+        assert.ok(["start", "resume", "status", "stop", "quote", "start|resume|status|stop"].includes(match[1]!) || match[1] === "start", match[1]);
     }
   }
 });
