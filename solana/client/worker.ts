@@ -593,6 +593,7 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   /** Why no new epoch may start now: the same fee cap and funds check as preflight. Open
    * journeys still finish; the check repeats each round, so restored funds resume new epochs. */
   let refusing: Refused | undefined;
+  let admissionError: string | undefined;
   const mayOpen = async () => {
     try {
       await checkEpochBudget(preflight.rpc, config, signer.address);
@@ -625,8 +626,16 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
         openNew: !limited(state.epochs.length + state.active.length)
           && (newest === undefined || journeys.get(newest)?.observed === "waiting-finality"),
         allows: async () => {
-          if (!await cadence.allows()) { refusing = undefined; return false; }
+          const allowed = await cadence.allows();
+          admissionError = undefined;
+          if (!allowed) { refusing = undefined; return false; }
           return mayOpen();
+        }, admissionError: (thrown) => {
+          const detail = message(thrown);
+          if (admissionError !== detail)
+            process.stderr.write(`${JSON.stringify({ admission_deferred: { detail } })}\n`);
+          admissionError = detail;
+          refusing = undefined;
         }, save: () => store.save(state), step, stopped: () => stopping.signal.aborted,
       });
       let waiting = true;
@@ -753,10 +762,7 @@ async function quote(configPath: string): Promise<NativeWorkerCommandResultV1> {
   if (await checkStateRoot(config.stateRoot)) {
     try {
       const text = await readFile(join(config.stateRoot, WORKER_STATE), "utf8");
-      const raw: unknown = JSON.parse(text);
-      if (typeof raw !== "object" || raw === null || !("binding" in raw) || typeof raw.binding !== "string")
-        throw new Error("invalid worker state");
-      state = decodeWorkerState(text, raw.binding);
+      state = decodeWorkerState(text, workerBinding(config, config.recipient, manifest));
     } catch (error) { if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error; }
   }
   const result = await workerCost(config, rpc, genesis, config.recipient, state, manifest.programs.mining.codeSha256);

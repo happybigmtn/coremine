@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
+import { createHash } from "node:crypto";
 import { address, getProgramDerivedAddress } from "@solana/kit";
 import { createClaimCostReader, helperTerms, readClaimJournalProfile } from "../client/claim-cost-reader.js";
 import { loadClaimCostInputs, quoteCadenceOptions } from "../client/claim-cost.js";
@@ -96,17 +97,33 @@ test("quote command works without keypair or miner files and never creates worke
   });
   try {
     await writeFile(join(directory, "deployment.json"), JSON.stringify(f.pins));
-    await writeFile(join(directory, "worker.json"), JSON.stringify({ version: 1,
+    const config = { version: 1,
       rpcUrls: ["http://quote.invalid/a", "http://quote.invalid/b"], keypairPath: "never-created.json",
       minerExecutable: "never-created", currency: f.currency, recipient: f.options.deploymentAdmission.currency,
       deploymentManifest: "deployment.json", stateRoot: "state",
       cadence: { claimsPerDay: "4", phaseSeconds: "0" },
-      budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "0", maximumPriorityMicroLamports: "0" } }));
+      budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "0", maximumPriorityMicroLamports: "0" } };
+    await writeFile(join(directory, "worker.json"), JSON.stringify(config));
     const result = await runNativeWorkerCommandV1(["quote", "--config", join(directory, "worker.json")]);
     assert.equal(result.output.status, "stopped", JSON.stringify(result.output));
     assert.equal(result.output.action, "quote");
     assert.ok(result.output.costQuote); assert.ok(Array.isArray(result.output.cadenceOptions));
-    assert.equal(signing, 0); assert.deepEqual(f.sent, []);
     assert.deepEqual((await readdir(directory)).sort(), ["deployment.json", "worker.json"]);
+
+    await mkdir(join(directory, "state"), { mode: 0o700 });
+    const statePath = join(directory, "state", "worker-state-v1.json");
+    const history = { version: 1, kind: "native-worker-v1", completedActions: [], next: 1, active: [], epochs: [] };
+    await writeFile(statePath, JSON.stringify({ ...history, binding: "00".repeat(32) }));
+    const unrelated = await runNativeWorkerCommandV1(["quote", "--config", join(directory, "worker.json")]);
+    assert.equal(unrelated.output.status, "refused");
+    assert.equal(unrelated.output.reason, "state_root_mismatch");
+    const binding = createHash("sha256").update(JSON.stringify({ kind: "native-worker-v1",
+      currency: config.currency, recipient: config.recipient, payer: config.recipient,
+      deploymentAdmission: f.pins, budget: config.budget })).digest("hex");
+    await writeFile(statePath, JSON.stringify({ ...history, binding }));
+    const matching = await runNativeWorkerCommandV1(["quote", "--config", join(directory, "worker.json")]);
+    assert.equal(matching.output.status, "stopped", JSON.stringify(matching.output));
+    assert.equal(matching.output.action, "quote");
+    assert.equal(signing, 0); assert.deepEqual(f.sent, []);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

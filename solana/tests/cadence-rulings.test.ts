@@ -140,6 +140,23 @@ test("pause finishes the committed claim and opens no new journey", async () => 
   } finally { await rm(fixture.directory, { recursive: true, force: true }); }
 });
 
+test("admission read failure defers new work and continues the active claim", async () => {
+  const state = { next: 2, active: ["0001"] };
+  const events: string[] = [];
+  const errors: string[] = [];
+  for await (const event of runWorkerCadenceRound(state, {
+    openNew: true,
+    allows: async () => { throw new Error("temporary RPC failure"); },
+    admissionError: (thrown) => errors.push((thrown as Error).message),
+    save: async () => { throw new Error("a deferred admission must not save"); },
+    stopped: () => false,
+    step: async (name) => { events.push(name); return "collect"; },
+  })) if (event.kind === "step") assert.equal(event.observed, "collect");
+  assert.deepEqual(events, ["0001"]);
+  assert.deepEqual(errors, ["temporary RPC failure"]);
+  assert.deepEqual(state, { next: 2, active: ["0001"] });
+});
+
 test("skip epoch when helper max_claims is exhausted", async () => {
   const fixture = await gateFixture("4", { used: 2n, maxClaims: 2n, expires: 200_000n });
   try {

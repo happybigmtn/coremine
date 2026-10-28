@@ -134,8 +134,17 @@ export async function openWorkerJourney(state: { next: number; active: string[] 
 export async function* runWorkerCadenceRound(state: { next: number; active: string[] }, options: {
   openNew: boolean; allows(): Promise<boolean>; save(): Promise<void>;
   step(name: string): Promise<string | undefined>; stopped(): boolean;
+  admissionError?(thrown: unknown): void;
 }) {
-  if (options.openNew) await openWorkerJourney(state, options.allows, options.save);
+  if (options.openNew) {
+    let allowed = false;
+    try { allowed = await options.allows(); }
+    catch (thrown) {
+      if (!options.admissionError) throw thrown;
+      options.admissionError(thrown);
+    }
+    if (allowed) await openWorkerJourney(state, async () => true, options.save);
+  }
   yield { kind: "admission" } as const;
   for (const name of [...state.active]) {
     if (options.stopped()) break;
