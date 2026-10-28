@@ -11,9 +11,34 @@ use solana_slot_hashes::SlotHashes;
 use std::{
     collections::HashMap,
     io::{BufRead, BufReader, Write},
-    process::{Command, Stdio},
+    process::{Child, Command, Stdio},
     str::FromStr,
 };
+
+struct OwnedChild {
+    child: Child,
+}
+
+impl OwnedChild {
+    fn spawn(command: &mut Command) -> std::io::Result<Self> {
+        use std::os::unix::process::CommandExt;
+        command.process_group(0);
+        Ok(Self { child: command.spawn()? })
+    }
+}
+
+impl Drop for OwnedChild {
+    fn drop(&mut self) {
+        unsafe extern "C" {
+            fn kill(pid: i32, signal: i32) -> i32;
+        }
+        let group = -i32::try_from(self.child.id()).expect("fixture child PID fits i32");
+        unsafe {
+            kill(group, 9);
+        }
+        let _ = self.child.wait();
+    }
+}
 
 // SOURCE ONLY: these bank observations and their proposed controls are UNRUN.
 // This fixture quotes only the bank's current blockhash. It does not invent a
@@ -370,6 +395,42 @@ fn native_bank_observations_refuse_invalid_and_unavailable_inputs() {
     );
 }
 
+#[test]
+fn bridge_panic_cleans_only_its_owned_process_group() {
+    let mut bridge_command = Command::new("sh");
+    bridge_command
+        .args(["-c", "sleep 60 & echo $!; wait"])
+        .stdout(Stdio::piped());
+    let bridge = OwnedChild::spawn(&mut bridge_command).unwrap();
+    let mut output = BufReader::new(bridge.child.stdout.as_ref().unwrap());
+    let mut line = String::new();
+    output.read_line(&mut line).unwrap();
+    let descendant = line.trim().parse::<u32>().unwrap();
+
+    let mut unrelated_command = Command::new("sleep");
+    unrelated_command.arg("60");
+    let mut unrelated = OwnedChild::spawn(&mut unrelated_command).unwrap();
+    let failure = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+        let _bridge = bridge;
+        panic!("intentional bridge-owner failure");
+    }));
+    assert!(failure.is_err());
+
+    for attempt in 0..100 {
+        let running = std::fs::read_to_string(format!("/proc/{descendant}/stat"))
+            .is_ok_and(|stat| stat.split_whitespace().nth(2) != Some("Z"));
+        if !running {
+            break;
+        }
+        assert!(attempt < 99, "owned bridge descendant survived cleanup");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(
+        unrelated.child.try_wait().unwrap().is_none(),
+        "bridge cleanup killed an unrelated process"
+    );
+}
+
 /// The Token program a scenario's currency mints through.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Token {
@@ -447,10 +508,35 @@ fn register_client_helper(
         svm.send_transaction(common::transaction(svm, payer, None, register))
             .unwrap();
     } else {
+        let rent = svm.minimum_balance_for_rent_exemption(
+            solana::NativeHelper::DISCRIMINATOR.len() + std::mem::size_of::<solana::NativeHelper>(),
+        );
+        let balance = svm.get_balance(&recipient.pubkey()).unwrap_or(0);
+        svm.airdrop(&recipient.pubkey(), rent.saturating_sub(balance))
+            .unwrap();
+        let before_payer = svm.get_balance(&payer.pubkey()).unwrap();
         let register =
             common::register_helper_instruction(recipient, currency, payer.pubkey(), expires, 1000);
-        svm.send_transaction(common::transaction(svm, payer, Some(recipient), register))
+        let receipt = svm
+            .send_transaction(common::transaction(svm, payer, Some(recipient), register))
             .unwrap();
+        assert_eq!(
+            before_payer - svm.get_balance(&payer.pubkey()).unwrap(),
+            receipt.fee
+        );
+        assert_eq!(
+            balance + rent.saturating_sub(balance)
+                - svm.get_balance(&recipient.pubkey()).unwrap(),
+            rent
+        );
+        let record = svm
+            .get_account(&common::helper_address(
+                currency,
+                recipient_address,
+                payer.pubkey(),
+            ))
+            .unwrap();
+        assert_eq!(record.lamports, rent);
     }
 }
 
@@ -1181,7 +1267,8 @@ fn run_native_client_scenario(scenario: Scenario) {
     let mut epoch_start_hash = None;
     let phases = scenario.phases();
     for &phase in phases {
-        let mut child = Command::new("node")
+        let mut command = Command::new("node");
+        command
             .env("COREMINE_SOLANA_PROFILE", scenario.profile)
             .args(["--import", "tsx", script, phase])
             .arg(&directory)
@@ -1192,11 +1279,10 @@ fn run_native_client_scenario(scenario: Scenario) {
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
-            .stderr(Stdio::inherit())
-            .spawn()
-            .unwrap();
-        let mut input = child.stdin.take().unwrap();
-        let output = BufReader::new(child.stdout.take().unwrap());
+            .stderr(Stdio::inherit());
+        let mut child = OwnedChild::spawn(&mut command).unwrap();
+        let mut input = child.child.stdin.take().unwrap();
+        let output = BufReader::new(child.child.stdout.take().unwrap());
         for line in output.lines() {
             let request: Value = serde_json::from_str(&line.unwrap()).unwrap();
             let method = request["method"].as_str().unwrap();
@@ -1776,7 +1862,7 @@ fn run_native_client_scenario(scenario: Scenario) {
             writeln!(input, "{response}").unwrap();
             input.flush().unwrap();
         }
-        let status = child.wait().unwrap();
+        let status = child.child.wait().unwrap();
         if phase.starts_with("uncertain-") {
             use std::os::unix::process::ExitStatusExt;
             assert_eq!(
