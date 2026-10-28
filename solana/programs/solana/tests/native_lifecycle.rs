@@ -3579,7 +3579,10 @@ fn native_pda_helper_requires_real_controller_cpi_not_funding_or_an_unsigned_cal
         begin(&mine.payer, mine.currency, epoch, &p),
         6022,
     );
-    let expires = now(&mine.svm) + 3600;
+    let expires = u64::try_from(mine.svm.get_sysvar::<Clock>().unix_timestamp)
+        .expect("fixture time must be nonnegative")
+        .checked_add(3600)
+        .expect("fixture helper expiry overflow");
     let unsigned = register_pda_helper_instruction(
         mine.currency,
         recipient,
