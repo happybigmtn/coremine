@@ -82,6 +82,17 @@ regressions. Native lifecycle18, loader1, airdrop10, mining Kit2, Gate4, verifie
 (with two original diagnostic ignores), strictTS and all21 Node tests pass. This
 is authored local evidence, not an independent review vote or public qualification.
 
+## Collection event
+
+`NativeTipCollected.recipient_paid` is the principal (reward less the paid tip),
+not always the recipient's credit. `recipient_paid + tip_paid` is the whole reward.
+When `paid_to == recipient` (a self-tip) the recipient is credited the whole
+reward in one mint, so an indexer computes the recipient's credit as
+`recipient_paid + (paid_to == recipient ? tip_paid : 0)`. The event layout and
+discriminator are unchanged; the IDL only gains these docs.
+`tests/native_lifecycle.rs::native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes`
+asserts it against the token balance for both routes.
+
 ## Required residuals
 
 - An authentic PDA/program recipient self-authorization path is OPEN: EVM contract

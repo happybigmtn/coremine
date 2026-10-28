@@ -293,6 +293,29 @@ pub fn send(
     );
     measured.compute_units_consumed
 }
+/// Sends like [`send`] (no raw-bypass probe) and returns the program logs.
+pub fn send_logs(svm: &mut LiteSVM, payer: &Keypair, instruction: Instruction) -> Vec<String> {
+    svm.expire_blockhash();
+    let tx = transaction(svm, payer, None, instruction);
+    svm.send_transaction(tx).unwrap().logs
+}
+/// The `NativeTipCollected` events in `logs`, as
+/// (recipient, recipient_paid, tip_paid, paid_to).
+pub fn tip_collected_events(logs: &[String]) -> Vec<(Address, u64, u64, Address)> {
+    use anchor_lang::Discriminator;
+    logs.iter()
+        .filter_map(|l| l.strip_prefix("Program data: "))
+        .filter_map(|v| base64::Engine::decode(&base64::engine::general_purpose::STANDARD, v).ok())
+        .filter(|v| v.starts_with(solana::NativeTipCollected::DISCRIMINATOR))
+        .map(|v| {
+            let d = &v[solana::NativeTipCollected::DISCRIMINATOR.len()..];
+            let addr = |o: usize| Address::from(<[u8; 32]>::try_from(&d[o..o + 32]).unwrap());
+            let word = |o: usize| u64::from_le_bytes(d[o..o + 8].try_into().unwrap());
+            // currency 0, epoch 32, recipient 64, recipient_paid 96, tip_paid 104, paid_to 112, collector 144
+            (addr(64), word(96), word(104), addr(112))
+        })
+        .collect()
+}
 pub fn refuses(svm: &mut LiteSVM, payer: &Keypair, instruction: Instruction, code: u32) {
     svm.expire_blockhash();
     let instruction = with_helper_record(svm, payer, instruction);
