@@ -78,6 +78,7 @@ interface NativeWorkerConfigV1 {
   keypairPath: string;
   currency: Address;
   recipient: Address;
+  payer?: Address;
   deploymentManifest: string;
   budget: { maximumFeeLamports: bigint; maximumRentLamports: bigint; reserveLamports: bigint;
     maximumPriorityMicroLamports: bigint };
@@ -130,7 +131,7 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     for (const key of required) if (!keys.includes(key)) throw invalid(`missing field ${key}`);
     return item as Record<string, unknown>;
   };
-  const config = record(value, CONFIG_FIELDS, ["pollIntervalMs", "epochLimit", "requestBudget", "cadence", "cadenceApi"]);
+  const config = record(value, CONFIG_FIELDS, ["payer", "pollIntervalMs", "epochLimit", "requestBudget", "cadence", "cadenceApi"]);
   if (config.version !== 1) throw invalid("version must be 1");
   const text = (field: string) => {
     const item = config[field];
@@ -196,9 +197,11 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     if (requests === 0n || intervalMs === 0n) throw invalid("requestBudget must be positive requests per positive milliseconds");
     requestBudget = { requests: Number(requests), intervalMs: Number(intervalMs) };
   }
+  const recipient = addressField("recipient");
   return {
     rpcUrls: [urls[0] as string, urls[1] as string], keypairPath: local("keypairPath"),
-    currency: addressField("currency"), recipient: addressField("recipient"),
+    currency: addressField("currency"), recipient,
+    ...(config.payer === undefined ? {} : { payer: addressField("payer") }),
     deploymentManifest: local("deploymentManifest"), budget: parsedBudget,
     minerExecutable: local("minerExecutable"), stateRoot: local("stateRoot"), pollIntervalMs: Number(poll),
     ...(epochLimit === undefined ? {} : { epochLimit: Number(epochLimit) }),
@@ -483,6 +486,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   Promise<NativeWorkerCommandResultV1> {
   const config = await loadConfig(configPath);
   const signer = await loadSigner(config.keypairPath);
+  if (config.payer !== undefined && signer.address !== config.payer)
+    throw new Refused("payer_mismatch", "the keypair's public key differs from the configured payer");
   await checkMiner(config.minerExecutable);
   const existing = await checkStateRoot(config.stateRoot);
   const manifest = await loadManifest(config.deploymentManifest, config.currency);
@@ -758,16 +763,17 @@ async function quote(configPath: string): Promise<NativeWorkerCommandResultV1> {
   const rpc = createWorkerRpc(config.rpcUrls[0]);
   const genesis = await rpc.getGenesisHash().send();
   if (genesis !== manifest.genesis) throw new Refused("genesis_mismatch", "quote RPC differs from the deployment manifest");
+  const payer = config.payer ?? config.recipient;
   let state: NativeWorkerStateV1 | undefined;
   if (await checkStateRoot(config.stateRoot)) {
     try {
       const text = await readFile(join(config.stateRoot, WORKER_STATE), "utf8");
-      state = decodeWorkerState(text, workerBinding(config, config.recipient, manifest));
+      state = decodeWorkerState(text, workerBinding(config, payer, manifest));
     } catch (error) { if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error; }
   }
-  const result = await workerCost(config, rpc, genesis, config.recipient, state, manifest.programs.mining.codeSha256);
+  const result = await workerCost(config, rpc, genesis, payer, state, manifest.programs.mining.codeSha256);
   return { exitCode: 0, output: { version: 1, family: "solana", status: "stopped", action: "quote",
-    currency: config.currency, recipient: config.recipient, ...result } };
+    currency: config.currency, recipient: config.recipient, payer, ...result } };
 }
 
 /** Reports the state root's epochs, totals and budget left, whether or not a worker runs. */

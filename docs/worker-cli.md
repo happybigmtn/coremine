@@ -86,6 +86,7 @@ earlier transactions.
 | `keypair_permissions` | the keypair file is not private to you |
 | `invalid_keypair` | the keypair file is not a 64-byte Solana keypair |
 | `signer_not_possessed` | the private key does not produce the file's public key |
+| `payer_mismatch` | the keypair's public key differs from the optional configured `payer` |
 | `miner_unavailable` | the miner is missing or not executable |
 | `state_root_unsafe` | the state root is not a private (0700) directory, or is a symlink |
 | `no_worker_state` | `resume` or `status` found no state left by an earlier `start` |

@@ -97,9 +97,16 @@ test("quote command works without keypair or miner files and never creates worke
   });
   try {
     await writeFile(join(directory, "deployment.json"), JSON.stringify(f.pins));
+    const recipient = f.options.deploymentAdmission.currency;
+    const payer = address("11111111111111111111111111111113");
+    const [helperAddress, bump] = await getProgramDerivedAddress({ programAddress: PROGRAM,
+      seeds: [new TextEncoder().encode("native-helper"), addressBytes(f.currency), addressBytes(recipient), addressBytes(payer)] });
+    f.setAccount(helperAddress, PROGRAM, false, new Uint8Array(await f.program.coder.accounts.encode("nativeHelper", {
+      currency: f.currency, recipient, helper: payer, used: 9n, maxClaims: 10n,
+      expires: 2_700n, bump, padding: new Array<number>(7).fill(0) })));
     const config = { version: 1,
       rpcUrls: ["http://quote.invalid/a", "http://quote.invalid/b"], keypairPath: "never-created.json",
-      minerExecutable: "never-created", currency: f.currency, recipient: f.options.deploymentAdmission.currency,
+      minerExecutable: "never-created", currency: f.currency, recipient, payer,
       deploymentManifest: "deployment.json", stateRoot: "state",
       cadence: { claimsPerDay: "4", phaseSeconds: "0" },
       budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "0", maximumPriorityMicroLamports: "0" } };
@@ -107,7 +114,10 @@ test("quote command works without keypair or miner files and never creates worke
     const result = await runNativeWorkerCommandV1(["quote", "--config", join(directory, "worker.json")]);
     assert.equal(result.output.status, "stopped", JSON.stringify(result.output));
     assert.equal(result.output.action, "quote");
+    assert.equal(result.output.payer, payer);
     assert.ok(result.output.costQuote); assert.ok(Array.isArray(result.output.cadenceOptions));
+    assert.deepEqual(result.output.helperQuota, { used: "9", maxClaims: "10", expires: "2700",
+      remaining: "1", estimatedDaysRemaining: 0.25 });
     assert.deepEqual((await readdir(directory)).sort(), ["deployment.json", "worker.json"]);
 
     await mkdir(join(directory, "state"), { mode: 0o700 });
@@ -118,7 +128,7 @@ test("quote command works without keypair or miner files and never creates worke
     assert.equal(unrelated.output.status, "refused");
     assert.equal(unrelated.output.reason, "state_root_mismatch");
     const binding = createHash("sha256").update(JSON.stringify({ kind: "native-worker-v1",
-      currency: config.currency, recipient: config.recipient, payer: config.recipient,
+      currency: config.currency, recipient: config.recipient, payer: config.payer,
       deploymentAdmission: f.pins, budget: config.budget })).digest("hex");
     await writeFile(statePath, JSON.stringify({ ...history, binding }));
     const matching = await runNativeWorkerCommandV1(["quote", "--config", join(directory, "worker.json")]);

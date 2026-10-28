@@ -29,3 +29,9 @@ The wider command `cd solana && NODE_OPTIONS='--test-skip-pattern=^worker|^creat
 Cadence admission read failures now defer only new admissions, report `admission_deferred`, and continue active journey ticks. Quote derives the expected worker binding from the requested public config and manifest instead of trusting the persisted binding. Regressions cover active-claim continuation and unrelated/matching quote histories without loading credentials.
 
 Fresh verification: `cd solana && node --import tsx --test tests/cadence-rulings.test.ts tests/claim-cost-reader.test.ts` passed; `cd solana && npm run check` passed. Full `cd solana && npm test` ran the new regressions successfully and retained only the four inherited failures documented above: two deployment-window assertions, the absent native miner executable, and the worker budget expectation. No inherited failure was changed or suppressed.
+
+## Helper payer follow-up
+
+Quote accepts an optional public `payer` config field, validates matching helper history without reading credentials, and reports helper quota even when no state exists. An explicitly configured payer is checked against the signer on start/resume; omitting it preserves existing helper-worker behavior. Regressions cover distinct payer/recipient history, mismatched public identity, quota without saved state, and signer mismatch.
+
+Targeted quote and worker-state regressions, documentation sync, and `npm run check` pass. The final full `npm test` run passes the new regressions and retains only the four inherited failures documented above. Scope and whitespace checks pass; no credentials, signing, deployment or RPC writes were used.
