@@ -939,8 +939,11 @@ r2 (mint `81ocvU88…`), stays on chain as history.
   floating point".
 - **Crediting a deposit twice or too early.** The guide: credit only at finalized commitment,
   once per signature.
-- **Mining from `main`.** `main` carries placeholder program IDs; `writeWorkerConfig` refuses a
-  coin the tree was not built for (`workerSupports`). Mine from the release tag.
+- **Mining with mismatched program IDs or artifact pins.** Current source names the devnet Mine
+  `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate
+  `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`, matching `solana/deployments/devnet.json`.
+  Read-only evidence proves executable accounts and founder upgrade authority, not the deployed
+  binary/version. `writeWorkerConfig` refuses a coin the tree was not built for (`workerSupports`).
 - **No token metadata.** Wallets show "Unknown token" until the Gate gets a `create_metadata`
   instruction (review §4, P1).
 

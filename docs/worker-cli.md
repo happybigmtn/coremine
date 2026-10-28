@@ -33,7 +33,7 @@ node --import tsx client/worker.ts start|resume|status|stop|quote --config <work
 | `epochLimit` (optional) | stop after this many finished epochs |
 | `requestBudget` (optional) | `{ requests, intervalMs }`, to pace RPC use under a provider's limit |
 | `cadence` (optional) | `{ "claimsPerDay": "24", "phaseSeconds": "auto" }`; defaults to `every_epoch`. Valid on every cluster. |
-| `cadenceApi` (optional) | A public schedule endpoint URL, or `{ "url": "https://…/v1/cadence", "cluster": "devnet", "site": "native-worker" }`. Cluster can also be `mainnet-beta`; site pins the signed origin. |
+| `cadenceApi` (optional) | A public schedule endpoint URL, or `{ "url": "https://…/v1/cadence", "site": "native-worker" }`. The signed cluster is derived from the full RPC genesis hash, never a config label; site pins the signed origin. Mainnet-beta applies no signed record until MT-114. |
 
 Relative paths are resolved from the config file's directory.
 

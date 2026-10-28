@@ -195,7 +195,7 @@ See [the Solana client guide](docs/native-solana-client.md).
 
 The smoke test installs the programs at genesis. A real network needs three things:
 
-1. `solana program deploy`, from a funded deployer, with the keypairs of the program IDs. Nobody holds the keypairs of the IDs in this repository, so set your own with `solana/tools/program-ids.ts`.
+1. `solana program deploy`, from a funded deployer, with the keypairs of the program IDs. Current source carries the existing devnet Mine `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`, matching `solana/deployments/devnet.json`; read-only queries proved those accounts executable under the unchanged founder upgrade authority, not that the current source binary is deployed. Use separate IDs for a new network with `solana/tools/program-ids.ts`.
 2. The founder's `create_currency_v3`.
 3. A deployment manifest whose pins are rebuilt from your builds.
 

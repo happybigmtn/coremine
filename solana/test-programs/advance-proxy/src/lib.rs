@@ -23,6 +23,29 @@ pub mod coremine_advance_proxy {
             },
         ).invoke(&coremine_program::instruction::RecordCommitment { value }.data())
     }
+    pub fn register_helper(
+        context: &mut Context<ForwardRegisterHelperAccountConstraints>,
+        helper: Address,
+        expires: u64,
+        max_claims: u64,
+        sign_recipient: bool,
+    ) -> Result<()> {
+        let bump = [context.bumps.recipient];
+        let seeds = [b"tip-recipient".as_ref(), bump.as_ref()];
+        let accounts = &mut context.accounts;
+        let cpi_accounts = coremine_program::instructions::helper::__cpi_accounts_registerhelperaccountconstraints::RegisterHelperAccountConstraints {
+            recipient: accounts.recipient.try_to_cpi_handle_mut()?,
+            currency: accounts.currency.to_cpi_handle(),
+            record: accounts.record.try_to_cpi_handle_mut()?,
+            system_program: accounts.system_program.to_cpi_handle(),
+        };
+        let data = coremine_program::instruction::RegisterHelper { helper, expires, max_claims }.data();
+        if sign_recipient {
+            CpiContext::new_with_signer(&coremine_program::ID, cpi_accounts, &[&seeds[..]]).invoke(&data)
+        } else {
+            CpiContext::new(&coremine_program::ID, cpi_accounts).invoke(&data)
+        }
+    }
     /// The fixture signs only its genuine recipient PDA; it cannot sign a wallet.
     pub fn admit_native_tip(
         context: &mut Context<ForwardTipAccountConstraints>,
@@ -151,6 +174,20 @@ pub mod coremine_advance_proxy {
             result
         }
     }
+}
+
+#[derive(Accounts)]
+pub struct ForwardRegisterHelperAccountConstraints {
+    /// CHECK: runtime invoke_signed authenticates this exact controller-owned PDA, which pays the helper rent.
+    #[account(mut, seeds=[b"tip-recipient"], bump)]
+    pub recipient: UncheckedAccount,
+    pub currency: Account<coremine_program::NativeCurrency>,
+    /// CHECK: the mining program validates and initializes its canonical helper PDA.
+    #[account(mut)]
+    pub record: UncheckedAccount,
+    pub system_program: Program<System>,
+    #[account(executable)]
+    pub mining_program: Program<coremine_program::NativeMiningProgram>,
 }
 
 #[derive(Accounts)]

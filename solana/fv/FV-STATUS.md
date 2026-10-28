@@ -1,6 +1,6 @@
 # FV-STATUS: Kani proofs for the Coremine claim-gas change
 
-Branch `crypto/claim-gas-kani-20261027`, based on `crypto/claim-gas-20261027` @ `fc02629` and merged up to the deployed tip `1248a9e` (the verifier, helper, native and admission sources are byte-identical to `fc02629` apart from program IDs; `check-drift.py` is in sync at 35 items).
+Branch `crypto/claim-gas-kani-20261027`, based on `crypto/claim-gas-20261027` @ `fc02629` and merged up to `1248a9e` (the verifier, helper, native and admission sources are byte-identical to `fc02629` apart from program IDs; `check-drift.py` is in sync at 35 items). Devnet read-only evidence proves the current program IDs executable under founder authority; it does not prove that `1248a9e`, or any other exact source binary, is the deployed version.
 Ordered by G via rsociety 2026-10-27 11:11 AM ET. **Mainnet gate; does not block the devnet upgrade.**
 Nothing in this directory is built into the program or its `.so`. The crate is standalone
 (`solana/fv`, no dependencies, not a workspace member) and does not touch the devnet deploy branch.
@@ -401,8 +401,9 @@ product; it is real, not hypothetical.** The r3 path can pay the whole team leaf
   (`the_team_claims_exactly_the_ceiling_once_right_after_creation...`) claims `MINED_LIFETIME` right after
   creation. The devnet leaf is in `evidence/solana/devnet-r3-20261022/deploy/team-allocation.json` (one leaf,
   position 0, amount 6999999954500). I did **not** query devnet to see whether it was already claimed.
-* CM-102's candidate is not deployed and the devnet pin stays `v1.1.0-devnet`, so today r3 can mint the
-  team half to the team wallet at any time by anyone. It is accepted only because r3 is labelled a 50/50
+* The descriptor retains the release label `v1.1.0-devnet`, but read-only evidence does not establish
+  whether CM-102's exact binary is deployed. The r3 rules described here can mint the team half to the
+  team wallet at any time by anyone. It is accepted only because r3 is labelled a 50/50
   test profile. Needed on devnet only if that behaviour must be refused; mainnet must not inherit it.
 
 **(a) On mainnet under this plan: satisfied by construction, for both classes, as long as the airdrop path

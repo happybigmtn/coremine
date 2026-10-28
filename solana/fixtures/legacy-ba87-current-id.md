@@ -117,9 +117,8 @@ A second run of the script should produce the same `SHA256SUMS`.
 
 ## Pinning
 
-The identity-normalized hashes are recorded in the fixture's `SHA256SUMS` and
-`PROVENANCE`; they are not committed. This change was written without building, so
-no hash for it is claimed. After a reviewed, reproducible build, commit that
-`SHA256SUMS` as `solana/fixtures/legacy-ba87-current-id.SHA256SUMS`. From then on the
-script refuses any build that does not match it. `legacy-ba87.SHA256SUMS` stays the
-pin for the historical bytes.
+The reviewed identity-normalized hashes are committed in
+`legacy-ba87-current-id.SHA256SUMS`. The build script and the native runtime loader both refuse any
+normalized ELF that does not match that pin, and native test output records the actual normalized
+and current-artifact SHA-256 values. `legacy-ba87.SHA256SUMS` stays byte-identical as the pin for
+the historical bytes. These normalized ABI tests are not real cross-address migration.

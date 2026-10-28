@@ -275,6 +275,24 @@ impl Authority {
     }
 }
 
+fn register_client_helper(svm: &mut LiteSVM, payer: &Keypair, recipient: &Keypair,
+    recipient_address: anchor_lang::Address, authority: Authority, currency: anchor_lang::Address) {
+    if recipient_address == payer.pubkey()
+        || svm.get_account(&common::helper_address(currency, recipient_address, payer.pubkey())).is_some() {
+        return;
+    }
+    let expires = common::now(svm) + 3600;
+    if authority == Authority::Pda {
+        let pda = anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY).0;
+        assert_eq!(recipient_address, pda);
+        let register = common::register_pda_helper_instruction(currency, pda, payer.pubkey(), expires, 1000, true);
+        svm.send_transaction(common::transaction(svm, payer, None, register)).unwrap();
+    } else {
+        let register = common::register_helper_instruction(recipient, currency, payer.pubkey(), expires, 1000);
+        svm.send_transaction(common::transaction(svm, payer, Some(recipient), register)).unwrap();
+    }
+}
+
 /// How admission proves the commitment was recorded.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Evidence {
@@ -681,6 +699,11 @@ fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume() {
     Scenario::new(Token::Extensions).journey(Journey::Worker).profile("copper-local").run();
 }
 fn run_native_client_scenario(scenario: Scenario) {
+    println!("{}", json!({"native_artifact_sha256":{
+        "current_solana.so":common::sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
+        "current_coremine_token_gate.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
+        "current_coremine_advance_proxy.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_advance_proxy.so"))
+    }}));
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()
@@ -712,7 +735,15 @@ fn run_native_client_scenario(scenario: Scenario) {
     }
     let payer = Keypair::new();
     let recipient = Keypair::new();
+    let recipient_address = if scenario.authority == Authority::Pda {
+        anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY).0
+    } else {
+        recipient.pubkey()
+    };
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
+    if scenario.authority == Authority::Pda {
+        svm.airdrop(&recipient_address, 5_000_000).unwrap();
+    }
     svm.add_program(
         coremine_token_gate::ID,
         include_bytes!("../../../target/deploy/coremine_token_gate.so"),
@@ -996,26 +1027,19 @@ fn run_native_client_scenario(scenario: Scenario) {
                         "actual Kit signed packet exceeds limit"
                     );
                     let tx: VersionedTransaction = wincode::deserialize(&bytes).unwrap();
-                    // A client that mines for a recipient it does not sign for holds a
-                    // record the recipient authorized with `register_helper`; the bridge
-                    // writes that record (the signed path is covered in helper.rs).
+                    // Authorize through the production instruction before the client's first begin.
+                    // Wallet recipients sign directly; the PDA's controller uses invoke_signed.
                     {
                         let keys = tx.message.static_account_keys();
                         for instruction in tx.message.instructions() {
                             let data = &instruction.data;
                             let disc = solana::instruction::BeginNativeProof::DISCRIMINATOR;
                             if data.starts_with(disc) && instruction.accounts.len() > 4 {
-                                let at = disc.len();
-                                let recipient = anchor_lang::Address::try_from(&data[at + 32..at + 64]).unwrap();
-                                let payer_key = keys[usize::from(instruction.accounts[0])];
-                                if recipient != payer_key {
-                                    let currency = keys[usize::from(instruction.accounts[1])];
-                                    let record = keys[usize::from(instruction.accounts[4])];
-                                    if record != solana::id() {
-                                        let made = common::install_helper_record(&mut svm, currency, recipient, payer_key);
-                                        assert_eq!(made, record, "client derives the same helper record");
-                                    }
-                                }
+                                let currency = keys[usize::from(instruction.accounts[1])];
+                                let record = keys[usize::from(instruction.accounts[4])];
+                                register_client_helper(&mut svm, &payer, &recipient, recipient_address,
+                                    scenario.authority, currency);
+                                assert_eq!(record, common::helper_address(currency, recipient_address, payer.pubkey()));
                             }
                         }
                     }

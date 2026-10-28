@@ -184,11 +184,10 @@ async function loadConfig(path: string): Promise<NativeWorkerConfigV1> {
     try { url = new URL(api.url); } catch { throw invalid("cadenceApi.url must be a URL"); }
     if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash
       || api.url.endsWith("/")) throw invalid("cadenceApi.url must be an http(s) endpoint without credentials or query");
-    const cluster = "cluster" in api ? api.cluster : "devnet";
     const site = "site" in api ? api.site : "native-worker";
-    if ((cluster !== "devnet" && cluster !== "mainnet-beta") || typeof site !== "string" || !site || /[\r\n]/.test(site))
-      throw invalid("cadenceApi cluster or site is invalid");
-    cadenceApi = { url: api.url, cluster, site };
+    if (typeof site !== "string" || !site || /[\r\n]/.test(site))
+      throw invalid("cadenceApi site is invalid");
+    cadenceApi = { url: api.url, site };
   }
   if (config.requestBudget !== undefined) {
     const item = record(config.requestBudget, ["requests", "intervalMs"]);
@@ -446,7 +445,7 @@ const QUIET = new Set(["pending", "submitted"]);
 const sleep = (milliseconds: number) => new Promise((done) => setTimeout(done, milliseconds));
 
 function createCadenceController(config: NativeWorkerConfigV1, state: CadenceWorkerState, rpc: NativeRpc,
-  payer: Address, genesis: string, save: () => Promise<void>, readOnly = false) {
+  boundaryRpc: NativeRpc, payer: Address, genesis: string, save: () => Promise<void>, readOnly = false) {
   const program = new Program<Solana>(idl as Solana, { rpc });
   const candidate = async (selectedStart?: bigint): Promise<CadenceCandidate> => {
     const [{ data: currency }, clock] = await Promise.all([
@@ -465,7 +464,12 @@ function createCadenceController(config: NativeWorkerConfigV1, state: CadenceWor
   };
   const server = config.cadenceApi ? new CadenceRecordReader({ api: config.cadenceApi,
     genesis, program: PROGRAM, currency: config.currency, recipient: config.recipient,
-    helperExists: async (helper) => await helperTerms(rpc, config.currency, config.recipient, helper) !== null },
+    helperExists: async (helper) => {
+      const observations = await Promise.all([rpc, boundaryRpc].map((provider) =>
+        helperTerms(provider, config.currency, config.recipient, helper).then((terms) => terms !== null)));
+      if (observations[0] !== observations[1]) throw new Error("cadence helper RPC providers disagree");
+      return observations[0]!;
+    } },
     config.stateRoot, fetch, undefined, !readOnly) : undefined;
   return new WorkerCadence({ genesis, currency: config.currency, recipient: config.recipient,
     config: config.cadence, stateRoot: config.stateRoot, state, save, candidate, server, selfPaying: payer === config.recipient });
@@ -514,8 +518,8 @@ async function mine(action: "start" | "resume", configPath: string, stopping: Ab
   try { worker ??= await openWorkerState(config, binding, action); }
   catch (thrown) { if (thrown instanceof Refused) throw thrown; return failed(thrown); }
   const { store, state, release } = worker;
-  const cadence = createCadenceController(config, state, preflight.rpc, signer.address, preflight.genesis,
-    () => store.save(state));
+  const cadence = createCadenceController(config, state, preflight.rpc, preflight.deployment.boundaryRpcs[1].rpc,
+    signer.address, preflight.genesis, () => store.save(state));
   // A `stop` request is a file in the held state root; finding it ends the run like SIGTERM.
   const watcher = setInterval(() => {
     lstat(join(config.stateRoot, STOP_REQUEST)).then(() => stopping.abort(), () => undefined);
@@ -741,7 +745,8 @@ async function workerCost(config: NativeWorkerConfigV1, rpc: NativeRpc, genesis:
     proofWindow: Number(currency.proofWindow), sequentialWorkSeconds: Math.min(120, Number(currency.workWindow)), seedFinalitySeconds: 30,
     nonAdvanceComputeUnits: profile.nonAdvanceComputeUnits, latestEpoch: currency.latestEpoch, programHash }), reader.nowSeconds()]);
   const cadenceState: CadenceWorkerState = structuredClone(state ?? {});
-  const cadence = createCadenceController(config, cadenceState, rpc, payer, genesis, async () => {}, true);
+  const cadence = createCadenceController(config, cadenceState, rpc, createWorkerRpc(config.rpcUrls[1]),
+    payer, genesis, async () => {}, true);
   const cadenceStatus = await cadence.snapshot(now);
   const scheduleState = decodeCadenceState(cadenceState.cadence);
   const schedule = { now, phase: scheduleState.phase, state: scheduleState };

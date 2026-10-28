@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- 2026-10-27 (branch `crypto/claim-gas-20261027`, devnet only, not deployed): a native claim
+- 2026-10-28: source and deployment descriptors consistently name devnet Mine
+  `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate
+  `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`. Independent read-only genesis/account/ProgramData
+  queries proved both accounts executable and both upgrade authorities equal the unchanged founder
+  `F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ`. They did not prove that the current source binary is
+  deployed; the deployed binary and version remain unverified. No deployment was performed here.
+- 2026-10-27 (branch `crypto/claim-gas-20261027`, devnet only): a native claim
   takes about 68 transactions instead of about 100 (Straus combined proof chain, 56
   verifier steps, batched `advance_native_proof_batch`); `register_helper` and
   `revoke_helper` bind a non-recipient payer to the recipient, which only partially

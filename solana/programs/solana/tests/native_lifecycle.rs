@@ -66,11 +66,13 @@ fn current_ids() -> ProgramIds {
 // It is not the historical ELFs; see solana/fixtures/legacy-ba87-current-id.md.
 // It is read at run time, so without it only the legacy tests fail.
 mod legacy_ba87_current_id {
-    use super::{current_ids, BA87_IDS, LEGACY_BA87_COMMIT};
+    use super::{current_ids, sha256_hex, BA87_IDS, LEGACY_BA87_COMMIT};
     use std::path::PathBuf;
 
     pub const SUBSTITUTIONS: &str =
         include_str!("../../../fixtures/legacy-ba87-current-id.substitutions");
+    const MINING_SHA256: &str = "1fd6d45c4c6de7d925a701787bdf314307836e0b2e39ce5b19838f52838419e2";
+    const GATE_SHA256: &str = "d6834b71d3a6b92039a6c09371641d5e93158c9ba376fdf1a921a5b6d4febad8";
 
     fn read(name: &str) -> Vec<u8> {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -118,7 +120,21 @@ mod legacy_ba87_current_id {
             roles.push(role);
         }
         assert!(roles.contains(&"mining") && roles.contains(&"gate"));
-        (read("coremine_token_gate.so"), read("solana.so"))
+        let gate = read("coremine_token_gate.so");
+        let mining = read("solana.so");
+        let fixture_hashes = [sha256_hex(&mining), sha256_hex(&gate)];
+        assert_eq!(fixture_hashes, [MINING_SHA256, GATE_SHA256], "normalized fixture ELF differs from its committed pin");
+        let current_hashes = [
+            sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
+            sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
+        ];
+        println!("{}", serde_json::json!({"native_artifact_sha256":{
+            "normalized_legacy_solana.so":fixture_hashes[0],
+            "normalized_legacy_coremine_token_gate.so":fixture_hashes[1],
+            "current_solana.so":current_hashes[0],
+            "current_coremine_token_gate.so":current_hashes[1]
+        }}));
+        (gate, mining)
     }
 }
 
@@ -2525,7 +2541,7 @@ fn native_pda_legacy_economic_cpi_remains_refused() {
         svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
         let controller = Address::from_str_const("3VzwJ9ENt2zPAMFn944zmPZE2snSvMQLg6fHA4fAeKwA");
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-        svm.airdrop(&recipient, 1_000_000).unwrap();
+        svm.airdrop(&recipient, 5_000_000).unwrap();
         svm.add_program(
             controller,
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -2639,7 +2655,7 @@ fn native_pda_tip_handoff_authorizes_exact_recipient_and_preserves_atomic_routes
         base.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
         let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-        base.airdrop(&recipient, 1_000_000).unwrap();
+        base.airdrop(&recipient, 5_000_000).unwrap();
         base.add_program(
             controller,
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -3034,7 +3050,7 @@ fn native_pda_prework_old_hook_cannot_authorize_without_verified_work() {
     svm.airdrop(&sponsor.pubkey(), 5_000_000_000).unwrap();
     let controller = ADVANCE_PROXY;
     let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-    svm.airdrop(&recipient, 1_000_000).unwrap();
+    svm.airdrop(&recipient, 5_000_000).unwrap();
     svm.add_program(
         controller,
         include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -3101,7 +3117,7 @@ fn native_pda_prework_receipt_authenticates_before_work_and_has_bounded_lifetime
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
         let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-        svm.airdrop(&recipient, 1_000_000).unwrap();
+        svm.airdrop(&recipient, 5_000_000).unwrap();
         svm.add_program(
             controller,
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -3296,7 +3312,7 @@ fn native_pda_prework_authority_domain_and_refund_refusals() {
         svm.airdrop(&wallet.pubkey(), 1_000_000).unwrap();
         let controller = ADVANCE_PROXY;
         let recipient = Address::find_program_address(&[b"tip-recipient"], &controller).0;
-        svm.airdrop(&recipient, 1_000_000).unwrap();
+        svm.airdrop(&recipient, 5_000_000).unwrap();
         svm.add_program(
             controller,
             include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
@@ -3475,4 +3491,59 @@ fn native_pda_prework_authority_domain_and_refund_refusals() {
             json!({"pda_prework_authority_refused":{"case":"redirected-refund","token":token.to_string(),"error":format!("{:?}",refusal.err),"fee":refusal.meta.fee}})
         );
     }
+}
+
+
+#[test]
+fn native_pda_helper_requires_real_controller_cpi_not_funding_or_an_unsigned_call() {
+    strict_helper();
+    let mut mine = Mine::currency([141; 32], anchor_spl::token::Token::id(), |_| {})
+        .with_advance_proxy();
+    let recipient = Address::find_program_address(&[b"tip-recipient"], &ADVANCE_PROXY).0;
+    mine.svm.airdrop(&recipient, 5_000_000).unwrap();
+    let epoch = mine.seeded_epoch();
+    let p = proof(&mine.svm, &mine.payer, mine.currency, epoch, recipient);
+    refuses(
+        &mut mine.svm,
+        &mine.payer,
+        begin(&mine.payer, mine.currency, epoch, &p),
+        6022,
+    );
+    let expires = now(&mine.svm) + 3600;
+    let unsigned = register_pda_helper_instruction(
+        mine.currency,
+        recipient,
+        mine.payer.pubkey(),
+        expires,
+        3,
+        false,
+    );
+    let failure = mine
+        .svm
+        .send_transaction(transaction(&mine.svm, &mine.payer, None, unsigned))
+        .unwrap_err();
+    assert!(format!("{:?}", failure.err).contains("MissingRequiredSignature"));
+    let record = helper_address(mine.currency, recipient, mine.payer.pubkey());
+    assert!(mine.svm.get_account(&record).is_none());
+    let register = register_pda_helper_instruction(
+        mine.currency,
+        recipient,
+        mine.payer.pubkey(),
+        expires,
+        3,
+        true,
+    );
+    send(&mut mine.svm, &mine.payer, None, register);
+    let authorized: solana::NativeHelper = state(&mine.svm, record);
+    assert_eq!(authorized.currency, mine.currency);
+    assert_eq!(authorized.recipient, recipient);
+    assert_eq!(authorized.helper, mine.payer.pubkey());
+    assert_eq!(authorized.max_claims, 3);
+    send(
+        &mut mine.svm,
+        &mine.payer,
+        None,
+        begin(&mine.payer, mine.currency, epoch, &p),
+    );
+    assert_eq!(state::<solana::NativeHelper>(&mine.svm, record).used, 1);
 }

@@ -197,11 +197,12 @@ await stopWorker(`${directory}/worker.json`);                           // stops
 
 Things to know before you start the worker:
 
-- **Mine from the release tag, not `main`.** The worker builds every instruction for the
-  program IDs in its source tree's IDLs. `main` carries placeholder IDs, and the release tag
-  `v1.1.0-devnet` carries the devnet ones. `writeWorkerConfig` refuses a coin whose programs
-  the tree was not built for. Reading balances and building deposits and payouts work from
-  any checkout.
+- **Use source built for the devnet IDs.** The worker builds every instruction for the program IDs
+  in its source tree's IDLs. Current source and `solana/deployments/devnet.json` name Mine
+  `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate
+  `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`. Read-only queries proved those devnet programs
+  executable with founder upgrade authority, but not that their exact binary matches this source.
+  `writeWorkerConfig` still refuses a coin whose programs the tree was not built for.
 
 - **Use the matching manifest.** The worker refuses to sign unless the programs on chain
   match the pins in the deployment manifest. For r3 that is

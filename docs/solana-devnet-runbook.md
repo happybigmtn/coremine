@@ -92,14 +92,16 @@ SOL until it is closed.
 
 ## 4. Deploy
 
-From a worktree of the release commit. The IDs must be the program keypairs' addresses:
+From a worktree of the release commit. Current source already carries the devnet IDs, which match
+`solana/deployments/devnet.json`; do not rotate them for a routine rebuild. Read-only queries proved
+those accounts executable under the unchanged founder upgrade authority, but did not establish that
+the deployed binary is the current source build. Confirm the source IDs before building:
 
 ```sh
 export PATH=$HOME/.local/share/solana/install/active_release/bin:$PATH
 cd solana
-node --import tsx tools/program-ids.ts --mining "$(solana-keygen pubkey ~/.config/coremine/devnet/mining-program.json)" \
-  --gate "$(solana-keygen pubkey ~/.config/coremine/devnet/gate-program.json)"
-git commit -am "Set the devnet program IDs"          # the deploy branch carries this one commit
+node --import tsx tools/program-ids.ts --mining 268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm \
+  --gate B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU
 cargo build-sbf --arch v2 --manifest-path programs/token-gate/Cargo.toml --sbf-out-dir target/deploy
 cargo build-sbf --arch v2 --manifest-path programs/solana/Cargo.toml --sbf-out-dir target/deploy
 make -C ../perp_miner

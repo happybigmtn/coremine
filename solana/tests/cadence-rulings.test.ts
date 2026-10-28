@@ -40,12 +40,12 @@ test("cadence display converts reset times to local time", () => {
   assert.equal(chainDayStart(now, state.phase), 1_793_145_600n);
 });
 
-test("cadence accepted on every cluster", async () => {
+test("pure local cadence scheduling is independent of signed-record cluster permission", async () => {
   const directory = await mkdtemp(join(tmpdir(), "cadence-clusters-"));
   try {
     const results: boolean[][] = [];
     for (const genesis of ["EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
-      "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N", "local-genesis", "test-genesis"]) {
+      "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d", "local-genesis", "test-genesis"]) {
       let now = 21_600n;
       const worker = new WorkerCadence({ genesis, currency: "currency", recipient: "recipient", stateRoot: directory,
         config: parseCadence({ claimsPerDay: "4", phaseSeconds: "0" }), state: {}, selfPaying: true, save: async () => {},

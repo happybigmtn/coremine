@@ -95,11 +95,11 @@ asserts it against the token balance for both routes.
 
 ## Required residuals
 
-- An authentic PDA/program recipient self-authorization path is OPEN: EVM contract
-  recipients can submit their own proofs without ERC1271, while this native API's
-  top-level restriction supports transaction-key/Ed25519 recipients. A program
-  owner/admin signature is not substituted for the PDA. Required native parity
-  needs an authenticated program-controlled path without bypassing advancement.
+- A PDA recipient cannot sign a top-level transaction. Its controlling program must call
+  `register_helper` by CPI with the PDA as recipient signer and real rent funding before a sponsor
+  can begin for it; funding alone grants no authorization. The native PDA tip and pre-work scenarios
+  exercise this genuine controller path, plus unsigned-controller refusal. Direct recipient consent
+  and helper authorization remain separate requirements.
 - Durable paid-tip/multi-epoch worker integration is OPEN. The existing mining Kit
   recovery exercises zero-tip mining; finite tip packet tests do not establish a
   durable paid-tip worker or live consent delivery.

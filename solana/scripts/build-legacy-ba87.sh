@@ -29,8 +29,8 @@
 # replaced (checked to be the only change), built with the same toolchain in a
 # fresh worktree after the historical set has reproduced its checksums. Its
 # directory also holds the applied substitutions, the source diff, the ba87 ID
-# occurrences, SHA256SUMS and PROVENANCE; when
-# fixtures/legacy-ba87-current-id.SHA256SUMS exists the build must match it.
+# occurrences, SHA256SUMS and PROVENANCE; the build must match the committed
+# fixtures/legacy-ba87-current-id.SHA256SUMS pin.
 # It is not the historical bytes and not a migration between program addresses;
 # see fixtures/legacy-ba87-current-id.md.
 #
@@ -216,15 +216,9 @@ digest() { sha256sum < "$1" | cut -d' ' -f1; }
   echo "historical_checksums_sha256: $(digest "$sums") (reproduced by this run before this build)"
   printf '%s\n' "$ver" | sed 's/^/cargo_build_sbf: /'
   echo "host_rustc: $(cd "$normalized/solana" && rustc --version)"
-  if [[ -f "$pins" ]]; then
-    echo "pinned: solana/fixtures/legacy-ba87-current-id.SHA256SUMS"
-  else
-    echo "pinned: no"
-  fi
+  echo "pinned: solana/fixtures/legacy-ba87-current-id.SHA256SUMS"
 } > "$stage/PROVENANCE"
-if [[ -f "$pins" ]]; then
-  (cd "$stage" && sha256sum --check --strict "$pins")
-fi
+(cd "$stage" && sha256sum --check --strict "$pins")
 chmod 0755 "$stage"
 if [[ -e "$normalized_out" ]]; then
   echo "replacing $normalized_out"
@@ -234,6 +228,3 @@ mv "$stage" "$normalized_out"
 stage=
 echo "legacy-ba87-current-id artifacts ready in $normalized_out:"
 cat "$normalized_out/SHA256SUMS"
-if [[ ! -f "$pins" ]]; then
-  echo "note: these hashes are recorded, not pinned; to pin a reviewed build: cp $normalized_out/SHA256SUMS $pins"
-fi

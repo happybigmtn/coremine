@@ -1,6 +1,8 @@
 # Native claim gas: fewer transactions, a bound helper
 
-Branch `crypto/claim-gas-20261027`. Devnet only; nothing here is deployed.
+Branch `crypto/claim-gas-20261027`. Devnet only. Read-only queries proved the source's current
+program IDs executable under the unchanged founder upgrade authority; they did not establish that
+this branch's exact binary or account interface is deployed. The deployed binary/version is unverified.
 
 ## What changed
 
@@ -46,7 +48,9 @@ one can register a helper for it from outside. Its controlling program calls
 with the PDA's seeds). Until it does, a sponsor mining for it is refused with
 `HelperNotAuthorized` (6022): the rule fails closed.
 `tests/helper.rs::program_derived_recipients_fail_closed_without_a_cpi_registration`
-shows that. The CPI call itself has no test in this repository yet.
+shows the closed boundary. The PDA lifecycle and client scenarios use the advance-proxy controller's
+real signed `register_helper` CPI with rent funded by the recipient; an unsigned-controller test
+refuses and funding alone does not authorize the sponsor.
 
 ## Relayer
 
@@ -74,4 +78,6 @@ at most 16 operations, so 8-16 bits, about 9 on average). A random proof takes a
 verifier transactions instead of 56. Binding and the residual keep `advance_native_proof`.
 
 `CLAIM_ADVANCE_MODE=legacy` in the worker's environment restores the default steps;
-`batched` (or unset) is the default. Any other value is refused.
+`batched` (or unset) is the default. Any other value is refused. The batched plan is deterministic:
+if its 1.3M CU model refuses a step, retries do not automatically fall back to legacy. Recovery
+requires explicitly setting `CLAIM_ADVANCE_MODE=legacy`; automatic fallback remains unimplemented.
