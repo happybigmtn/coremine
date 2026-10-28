@@ -21,7 +21,7 @@ The TypeScript helpers are in `solana/client/game-kit.ts`. The tests in
 | Mining program | `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` |
 | Gate | `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU` |
 | Currency account | `GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT` |
-| Team wallet (50% of supply) | `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, whose token account is `27CRZ5N4ZZSJ5WrPhRHSaajp3EY5NJwmMf24Xcrz9uCz` |
+| Team wallet (50% of supply, devnet r3 test profile) | `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, whose token account is `27CRZ5N4ZZSJ5WrPhRHSaajp3EY5NJwmMf24Xcrz9uCz` |
 
 The same values are in `solana/deployments/devnet.json` and in the `COREMINE_DEVNET` and
 `COREMINE_DEVNET_TEAM_ALLOCATION` constants. Read them from there; do not copy them into
@@ -31,7 +31,12 @@ The currency and mint addresses are PDAs of the founder, the identity and the ge
 been live since 2026-10-22, and `verifyCoin` admits it. The first devnet coin, r2 (mint
 `81ocvU88…`, CMDEV), stays on chain as history in `COREMINE_DEVNET_R2`. It is not CORE.
 
-### Supply: 50% team allocation, 50% public mining
+### Supply: 50% team allocation, 50% public mining (devnet r3)
+
+This is the devnet r3 test profile (50/50), not the final allocation. The final (mainnet)
+allocation is 15% team and 35% investors, both vesting in proportion to public emission (when
+X% of the public 50% is mined, X% of each is vested; nothing minted at creation), and 50%
+public mining. Do not hardcode the devnet split in a game.
 
 The total supply is the mined lifetime plus the airdrop ceiling:
 - **Mined lifetime:** 6,999,999.9545 CORE in all, mined by the public over 76 halving eras

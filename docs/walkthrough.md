@@ -1102,7 +1102,9 @@ These are optional extensions; the direct, untipped path above is the default.
 
 Release **v1.1.0-devnet** creates a new devnet currency, **r3**, which is CORE (on-chain name "Coremine Devnet r3",
 symbol `CMR3`), in
-which **50% of the total supply is a team allocation and 50% is publicly mined**.
+which **50% of the total supply is a team allocation and 50% is publicly mined**. This is the
+devnet r3 test profile (50/50), not the final allocation: the final (mainnet) split is 15% team and
+35% investors, both vesting in proportion to public emission, and 50% public mining.
 
 The public mining schedule is the devnet profile's, unchanged:
 - epoch budget 1,000 CORE (6 decimals);
@@ -1200,7 +1202,7 @@ the mined lifetime. So right after era 0 the team would hold at least about two 
 tokens in existence (6,999,999.95 of about 10,499,999.95), and only after all paying eras does
 its share approach one half. Whoever holds the team wallet's key holds that power. **For mainnet
 the team wallet should be a multisig**, with a published vesting and spending policy
-(production gaps §10).
+(production gaps §10). On mainnet the team share is 15% and vests with mining instead.
 
 ### What could go wrong
 
@@ -1233,7 +1235,7 @@ Pulling the threads together (`docs/solana-production-gaps.md`, `docs/releases/v
 | An external audit | only internal reviews so far |
 | Final programs | until the upgrade authority is set to none, its holder can change what the programs do |
 | Compute headroom | 88.7 % of the limit in the heaviest step; qualify `--arch v3` before SIMD-0500 activates |
-| The team allocation | the team controls half the supply; mainnet needs a multisig and a published policy (Part 15) |
+| The team allocation | on devnet r3 the team controls half the supply (final: 15%, vesting with mining); mainnet needs a multisig and a published policy (Part 15) |
 | Epoch rent | no sweeper; about 2.03 M lamports per epoch stay locked |
 | Keyed RPC | public RPC halves the epoch cadence |
 | Token metadata | wallets show "Unknown token" |

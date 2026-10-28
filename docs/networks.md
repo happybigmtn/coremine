@@ -19,7 +19,7 @@ the devnet codes. It has been live since 2026-10-22: the coordinating machine cr
 | Currency, "Coremine Devnet r3" | `GCmh5Aox5S63GxZ6NEUs2fmm2QvcuEXJa9oRSmv4H2xT` |
 | Mint, CMR3: classic SPL Token, 6 decimals, no freeze authority | `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` |
 | Mint authority: the Gate's supply PDA | `53rjsS7LMCkb97yFBAGieUsfsaXAwbMDYU62ozsXeN1p` |
-| Team wallet, 50% of the supply | `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT` |
+| Team wallet, 50% of the supply (devnet r3 test profile (50/50), not the final allocation) | `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT` |
 | Founder and upgrade authority | `F3nmZ6pBEpBagM8cydQJDhMV4SvtmYp4qJrvwbvUiDwJ` |
 
 Parameters:
@@ -27,7 +27,9 @@ Parameters:
 - `T = 20,000,000` squarings;
 - a 900 s work window and an 1,800 s proof window;
 - an epoch budget of 1,000 CORE, halving every 3,500 epochs;
-- a team allocation of 6,999,999.9545 CORE, equal to the mined lifetime.
+- a team allocation of 6,999,999.9545 CORE, equal to the mined lifetime. This is the devnet r3
+  test profile (50/50), not the final allocation (15% team, 35% investors, 50% public mining;
+  see [tokenomics](tokenomics.md)).
 
 The worker's pins for these programs are in
 [`solana/deployments/devnet-manifest.json`](../solana/deployments/devnet-manifest.json).
