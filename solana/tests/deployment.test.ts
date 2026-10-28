@@ -26,10 +26,12 @@ const coder = new BorshInstructionCoder(idl as Solana);
 test("unsigned v3 profile preserves exact native ABI, PDAs, supply units and finalized dependency budgets", async () => {
   const prepared = await prepareNativeDeployment(example);
   assert.equal(prepared.windows.liveQualification, "UNQUALIFIED");
-  assert.equal(prepared.windows.proofInclusions, 96);
-  assert.equal(prepared.windows.interveningFinalizedDependencies, 95);
+  // begin + ceil(1168/256) = 5 uploads + 56 verifier steps (1 + ceil(64/3) + 1 + ceil(256/8)) + admission.
+  assert.equal(prepared.windows.proofInclusions, 63);
+  assert.equal(prepared.windows.interveningFinalizedDependencies, 62);
   assert.equal(prepared.windows.declaredWorkBudgetSeconds, "420");
-  assert.equal(prepared.windows.declaredProofBudgetSeconds, "1965");
+  // 120 + 60 + 62 * 15 + 300 + 60.
+  assert.equal(prepared.windows.declaredProofBudgetSeconds, "1470");
   assert.equal(prepared.windows.collectionExpiry, null);
   assert.deepEqual(prepared.units, {
     decimals: 6,
@@ -137,17 +139,17 @@ test("profile rejects rounded/ambiguous integers, unsafe native domain, stale v2
 test("toy windows cannot pass declared finalized scheduling budget and larger numbers never grant qualification", async () => {
   await assert.rejects(
     prepareNativeDeployment({ ...example, workWindow: "10", proofWindow: "14" }),
-    /95 finalized dependencies/,
+    /62 finalized dependencies/,
   );
   await assert.rejects(
     prepareNativeDeployment({ ...example, windowBudget: { ...example.windowBudget, finalizedStepSeconds: "0" } }),
     /must be positive/,
   );
-  const exact = await prepareNativeDeployment({ ...example, workWindow: "421", proofWindow: "1966" });
+  const exact = await prepareNativeDeployment({ ...example, workWindow: "421", proofWindow: "1471" });
   assert.equal(exact.windows.liveQualification, "UNQUALIFIED");
   assert.ok(exact.remainingAdmission.some((x) => x.includes("live work/proof")));
   await assert.rejects(
-    prepareNativeDeployment({ ...example, proofWindow: "1965" }),
+    prepareNativeDeployment({ ...example, proofWindow: "1470" }),
     /must exceed declared design budgets/,
   );
   await assert.rejects(

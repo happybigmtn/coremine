@@ -211,7 +211,7 @@ export async function prepareNativeDeployment(input: unknown) {
   const budget = windowBudget(config.windowBudget);
   if (workWindow <= budget.workSeconds || proofWindow <= budget.proofSeconds)
     throw new Error(
-      `Windows must exceed declared design budgets for strict admission deadlines: work ${budget.workSeconds}s, proof ${budget.proofSeconds}s including 95 finalized dependencies`,
+      `Windows must exceed declared design budgets for strict admission deadlines: work ${budget.workSeconds}s, proof ${budget.proofSeconds}s including ${FINALIZED_DEPENDENCIES} finalized dependencies`,
     );
   const [currency, currencyBump] = await getProgramDerivedAddress({
     programAddress: PROGRAM,
