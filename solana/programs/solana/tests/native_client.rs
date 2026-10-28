@@ -1189,10 +1189,13 @@ fn run_native_client_scenario(scenario: Scenario) {
     }
     let payer = Keypair::new();
     let recipient = Keypair::new();
-    let recipient_address = if scenario.authority == Authority::Pda {
-        anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY).0
-    } else {
-        recipient.pubkey()
+    let recipient_address = match scenario.authority {
+        Authority::Gift | Authority::Key => payer.pubkey(),
+        Authority::Detached => recipient.pubkey(),
+        Authority::Pda => {
+            anchor_lang::Address::find_program_address(&[b"tip-recipient"], &common::ADVANCE_PROXY)
+                .0
+        }
     };
     svm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
     if scenario.authority == Authority::Pda {
@@ -1578,11 +1581,15 @@ fn run_native_client_scenario(scenario: Scenario) {
                                 );
                                 assert_eq!(
                                     record,
-                                    common::helper_address(
-                                        currency,
-                                        recipient_address,
-                                        payer.pubkey()
-                                    )
+                                    if recipient_address == payer.pubkey() {
+                                        solana::ID
+                                    } else {
+                                        common::helper_address(
+                                            currency,
+                                            recipient_address,
+                                            payer.pubkey(),
+                                        )
+                                    }
                                 );
                             }
                         }
