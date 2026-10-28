@@ -217,7 +217,11 @@ fn native_root_records_and_real_full_proofs_preserve_ordered_membership_and_paid
                 payer.pubkey()
             };
             if svm.get_account(&recipient).is_none() {
-                svm.airdrop(&recipient, 1_000_000).unwrap();
+                let helper_rent = svm.minimum_balance_for_rent_exemption(
+                    solana::NativeHelper::DISCRIMINATOR.len()
+                        + std::mem::size_of::<solana::NativeHelper>(),
+                );
+                svm.airdrop(&recipient, helper_rent).unwrap();
             }
             let mut p = proof(&svm, &payer, currency, epoch, recipient);
             let tip = if mode == 0 || mode == 5 { 0 } else { 2 };
