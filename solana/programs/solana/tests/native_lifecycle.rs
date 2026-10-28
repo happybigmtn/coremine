@@ -3616,7 +3616,7 @@ fn native_pda_helper_requires_real_controller_cpi_not_funding_or_an_unsigned_cal
         &mut mine.svm,
         &mine.payer,
         None,
-        begin(&mine.payer, mine.currency, epoch, &p),
+        begin_with(&mine.payer, mine.currency, epoch, &p, Some(record)),
     );
     assert_eq!(state::<solana::NativeHelper>(&mine.svm, record).used, 1);
 }
