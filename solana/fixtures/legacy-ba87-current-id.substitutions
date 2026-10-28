@@ -1,0 +1,15 @@
+# Exact program-ID literal substitutions for the identity-normalized ba87
+# fixture (solana/scripts/build-legacy-ba87.sh -> target/legacy-ba87-current-id/).
+# They are applied to a fresh worktree of ba87dc0a7a941d4aad0fe440489c2e64e4a8af38
+# before building; nothing else in the source changes. See
+# legacy-ba87-current-id.md.
+#
+# Columns: path at ba87dc0, role, ba87 literal, current literal, number of lines
+# of that file containing the ba87 literal. No other tracked file under
+# solana/programs/ at ba87dc0 may contain either ba87 literal, and neither
+# current literal may occur there before substitution.
+#
+# path                                  role    ba87 literal                                  current literal                               lines
+solana/programs/solana/src/lib.rs       mining  FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES  268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm  1
+solana/programs/token-gate/src/lib.rs   gate    3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs  B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU  1
+solana/programs/token-gate/src/lib.rs   mining  FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES  268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm  1

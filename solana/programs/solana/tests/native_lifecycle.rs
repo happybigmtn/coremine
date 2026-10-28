@@ -4,7 +4,9 @@ use common::*;
 
 // Legacy v1 artifacts from commit ba87dc0, produced by
 // solana/scripts/build-legacy-ba87.sh into the untracked target/legacy-ba87/.
-// build.rs sets cfg(legacy_ba87) only when all three files exist.
+// build.rs sets cfg(legacy_ba87) only when all three files exist. These are the
+// unchanged historical artifacts: the ELFs declare ba87's program IDs
+// (BA87_IDS), not the current ones, and run only at those IDs.
 #[cfg(legacy_ba87)]
 mod legacy_ba87 {
     pub fn gate_so() -> &'static [u8] {
@@ -34,6 +36,89 @@ mod legacy_ba87 {
     }
     pub fn idl() -> &'static str {
         missing()
+    }
+}
+
+// The Mine and Gate program IDs a set of ELFs is installed at. Anchor refuses
+// to run a program at an ID other than the one it declares.
+#[derive(Clone, Copy)]
+struct ProgramIds {
+    mining: Address,
+    gate: Address,
+}
+// ba87dc0's IDs: both declare_id!s and the Gate's MINING_PROGRAM_ID.
+const BA87_IDS: ProgramIds = ProgramIds {
+    mining: anchor_lang::address!("FrYq6RzQi1LmwNbM8HNUR7Hk8qPrDU1Napvexj6nSmES"),
+    gate: anchor_lang::address!("3ZvESShPULHcJSWHaMPv4GKzH2zebR6AEWKwDShmPfFs"),
+};
+const LEGACY_BA87_COMMIT: &str = "ba87dc0a7a941d4aad0fe440489c2e64e4a8af38";
+fn current_ids() -> ProgramIds {
+    ProgramIds {
+        mining: solana::id(),
+        gate: coremine_token_gate::ID,
+    }
+}
+
+// The identity-normalized ba87 fixture, built by the same script into the
+// untracked target/legacy-ba87-current-id/: ba87dc0's source with only the
+// program-ID literals in solana/fixtures/legacy-ba87-current-id.substitutions
+// replaced by the current IDs, so ba87's code runs at the current addresses.
+// It is not the historical ELFs; see solana/fixtures/legacy-ba87-current-id.md.
+// It is read at run time, so without it only the legacy tests fail.
+mod legacy_ba87_current_id {
+    use super::{current_ids, BA87_IDS, LEGACY_BA87_COMMIT};
+    use std::path::PathBuf;
+
+    pub const SUBSTITUTIONS: &str =
+        include_str!("../../../fixtures/legacy-ba87-current-id.substitutions");
+
+    fn read(name: &str) -> Vec<u8> {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../target/legacy-ba87-current-id")
+            .join(name);
+        std::fs::read(&path).unwrap_or_else(|error| {
+            panic!(
+                "legacy-ba87-current-id fixture {}: {error}. Run \
+                 solana/scripts/build-legacy-ba87.sh (see its header), then re-run cargo test.",
+                path.display()
+            )
+        })
+    }
+
+    /// The (Gate, Mine) ELFs, once the fixture is shown to come from ba87dc0
+    /// with exactly the committed substitutions, each mapping a ba87 ID to the
+    /// current one.
+    pub fn load() -> (Vec<u8>, Vec<u8>) {
+        assert_eq!(
+            String::from_utf8(read("substitutions")).unwrap(),
+            SUBSTITUTIONS,
+            "target/legacy-ba87-current-id was built from other substitutions; rebuild it"
+        );
+        assert!(String::from_utf8(read("PROVENANCE"))
+            .unwrap()
+            .lines()
+            .any(|line| line == format!("source_commit: {LEGACY_BA87_COMMIT}")));
+        let mut roles = Vec::new();
+        for row in SUBSTITUTIONS
+            .lines()
+            .filter(|line| !line.trim().is_empty() && !line.starts_with('#'))
+        {
+            let [_path, role, from, to, _lines]: [&str; 5] = row
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .try_into()
+                .unwrap_or_else(|_| panic!("substitution row {row:?}"));
+            let (historical, current) = match role {
+                "mining" => (BA87_IDS.mining, current_ids().mining),
+                "gate" => (BA87_IDS.gate, current_ids().gate),
+                _ => panic!("substitution role {role:?}"),
+            };
+            assert_eq!(from, historical.to_string(), "{row}");
+            assert_eq!(to, current.to_string(), "{row}");
+            roles.push(role);
+        }
+        assert!(roles.contains(&"mining") && roles.contains(&"gate"));
+        (read("coremine_token_gate.so"), read("solana.so"))
     }
 }
 
@@ -197,6 +282,335 @@ fn legacy_gate_stored_mint_continues_full_lifecycle_after_v2_program_load() {
 fn native_token_lifecycle_with_legacy_creation(token_program: Address, legacy: bool) {
     native_token_lifecycle_with_airdrop(token_program, legacy, false);
 }
+/// ba87's v1 `create_currency`, addressed to the Mine and Gate at `ids` with
+/// the currency and supply PDAs derived under those IDs. The v1 wire is the v2
+/// creation's parameters and account order, with the discriminator from the
+/// retained generated ba87 IDL and an externally signed mint.
+fn legacy_creation(
+    ids: ProgramIds,
+    founder: &Keypair,
+    mint: Address,
+    params: solana::CurrencyParameters,
+    token_program: Address,
+) -> (Instruction, Address, Address) {
+    let currency = Address::find_program_address(
+        &[
+            b"native-currency",
+            founder.pubkey().as_ref(),
+            &params.identity,
+        ],
+        &ids.mining,
+    )
+    .0;
+    let supply =
+        Address::find_program_address(&[b"native-supply", currency.as_ref()], &ids.gate).0;
+    let current_currency = currency_address(founder, &params);
+    let current_supply = supply_address(current_currency);
+    let mut creation = create_for_token(founder, &mint, params, token_program);
+    // Use the retained actual generated v1 ABI, not a fabricated state image.
+    let old_idl: Value = serde_json::from_str(legacy_ba87::idl()).unwrap();
+    let entry = old_idl["instructions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|entry| entry["name"] == "create_currency")
+        .unwrap();
+    let discriminator: Vec<u8> = entry["discriminator"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|byte| u8::try_from(byte.as_u64().unwrap()).unwrap())
+        .collect();
+    creation.data[..discriminator.len()].copy_from_slice(&discriminator);
+    creation.program_id = ids.mining;
+    for meta in &mut creation.accounts {
+        if meta.pubkey == current_currency {
+            meta.pubkey = currency;
+        } else if meta.pubkey == current_supply {
+            meta.pubkey = supply;
+        } else if meta.pubkey == coremine_token_gate::ID {
+            meta.pubkey = ids.gate;
+        } else if meta.pubkey == mint {
+            meta.is_signer = true;
+        }
+    }
+    assert!(creation
+        .accounts
+        .iter()
+        .any(|meta| meta.pubkey == mint && meta.is_signer));
+    (creation, currency, supply)
+}
+/// The legacy lifecycle's creation parameters, for creation-only checks.
+fn legacy_parameters(identity: [u8; 32]) -> solana::CurrencyParameters {
+    let mut params = parameters(identity);
+    params.epoch_budget = 5;
+    params.era_length = 2;
+    params.airdrop_ceiling = 0;
+    params.earliest_start = 100;
+    params
+}
+/// A fresh bank with the Gate and Mine ELFs installed at `ids`, at the legacy
+/// lifecycle's creation time.
+fn legacy_bank(ids: ProgramIds, gate_elf: &[u8], mine_elf: &[u8], founder: &Keypair) -> LiteSVM {
+    let mut svm = LiteSVM::new();
+    svm.airdrop(&founder.pubkey(), 5_000_000_000).unwrap();
+    svm.add_program(ids.gate, gate_elf).unwrap();
+    svm.add_program(ids.mining, mine_elf).unwrap();
+    time(&mut svm, 100, 10);
+    svm
+}
+fn canonical_bump(seeds: &[&[u8]], program: &Address) -> u8 {
+    Address::find_program_address(seeds, program).1
+}
+#[test]
+fn legacy_ba87_elfs_execute_only_at_the_program_ids_they_declare() {
+    // The retained generated v1 ABI also carries the historical Mine ID.
+    let old_idl: Value = serde_json::from_str(legacy_ba87::idl()).unwrap();
+    assert_eq!(old_idl["address"], BA87_IDS.mining.to_string());
+    let (gate_elf, mine_elf) = legacy_ba87_current_id::load();
+    // Compiled from ba87's source, the normalized ELFs are neither the
+    // historical bytes nor the current programs.
+    for (normalized, historical, current) in [
+        (
+            gate_elf.as_slice(),
+            legacy_ba87::gate_so(),
+            include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice(),
+        ),
+        (
+            mine_elf.as_slice(),
+            legacy_ba87::solana_so(),
+            include_bytes!("../../../target/deploy/solana.so").as_slice(),
+        ),
+    ] {
+        assert!(normalized != historical && normalized != current);
+    }
+    let historical = ("historical", legacy_ba87::gate_so(), legacy_ba87::solana_so());
+    let normalized = ("identity_normalized", gate_elf.as_slice(), mine_elf.as_slice());
+    let current = current_ids();
+    // (installed at, Gate ELF, Mine ELF, the program refusing to run if any)
+    for (ids, gate, mine, refused_by) in [
+        // The diagnosed configuration: the historical ELFs at the current IDs.
+        (current, historical, historical, Some(current.mining)),
+        (current, historical, normalized, Some(current.gate)),
+        (current, normalized, normalized, None),
+        (BA87_IDS, normalized, normalized, Some(BA87_IDS.mining)),
+        (BA87_IDS, normalized, historical, Some(BA87_IDS.gate)),
+        (BA87_IDS, historical, historical, None),
+    ] {
+        let founder = Keypair::new();
+        let legacy_mint = Keypair::new();
+        let mut svm = legacy_bank(ids, gate.1, mine.2, &founder);
+        let (creation, currency, supply) = legacy_creation(
+            ids,
+            &founder,
+            legacy_mint.pubkey(),
+            legacy_parameters([5; 32]),
+            anchor_spl::token::Token::id(),
+        );
+        let before = svm.get_account(&founder.pubkey()).unwrap().lamports;
+        let tx = transaction(&svm, &founder, Some(&legacy_mint), creation);
+        let result = svm.send_transaction(tx);
+        let outcome = if let Some(program) = refused_by {
+            let failure = result.unwrap_err();
+            assert_eq!(
+                format!("{:?}", failure.err),
+                "InstructionError(1, IncorrectProgramId)",
+                "{failure:?}"
+            );
+            let refusal = format!("Program {program} failed: incorrect program id for instruction");
+            assert!(failure.meta.logs.contains(&refusal), "{failure:?}");
+            for address in [currency, supply, legacy_mint.pubkey()] {
+                assert!(svm.get_account(&address).is_none());
+            }
+            assert_eq!(
+                before - svm.get_account(&founder.pubkey()).unwrap().lamports,
+                failure.meta.fee
+            );
+            format!("{:?}", failure.err)
+        } else {
+            result.unwrap();
+            assert_eq!(svm.get_account(&currency).unwrap().owner, ids.mining);
+            assert_eq!(svm.get_account(&supply).unwrap().owner, ids.gate);
+            let stored: solana::NativeCurrency = state(&svm, currency);
+            assert_eq!(stored.mint, legacy_mint.pubkey());
+            assert_eq!(stored.supply, supply);
+            "created".to_string()
+        };
+        println!(
+            "{}",
+            json!({"legacy_ba87_program_identity":{
+            "mining_id":ids.mining.to_string(),"gate_id":ids.gate.to_string(),
+            "gate_elf":gate.0,"mine_elf":mine.0,
+            "refused_by":refused_by.map(|program| program.to_string()),"outcome":outcome}})
+        );
+    }
+}
+#[test]
+fn legacy_ba87_historical_creation_matches_identity_normalized_creation() {
+    let (gate_elf, mine_elf) = legacy_ba87_current_id::load();
+    let current = current_ids();
+    for token_program in [
+        anchor_spl::token::Token::id(),
+        anchor_spl::token_2022::Token2022::id(),
+    ] {
+        let founder = Keypair::new();
+        let legacy_mint = Keypair::new();
+        let mint = legacy_mint.pubkey();
+        let params = legacy_parameters([6; 32]);
+        let create = |ids: ProgramIds, gate: &[u8], mine: &[u8]| {
+            let mut svm = legacy_bank(ids, gate, mine, &founder);
+            let (creation, currency, supply) =
+                legacy_creation(ids, &founder, mint, params.clone(), token_program);
+            let tx = transaction(&svm, &founder, Some(&legacy_mint), creation);
+            svm.send_transaction(tx).unwrap();
+            (svm, currency, supply)
+        };
+        // The unchanged historical ELFs at their own IDs, and ba87's source
+        // at the current IDs, each create the same legacy currency.
+        let (mut historical, historical_currency, historical_supply) =
+            create(BA87_IDS, legacy_ba87::gate_so(), legacy_ba87::solana_so());
+        let (normalized, currency, supply) =
+            create(current, gate_elf.as_slice(), mine_elf.as_slice());
+        for (label, historical_address, address, historical_owner, owner) in [
+            ("currency", historical_currency, currency, BA87_IDS.mining, current.mining),
+            ("supply", historical_supply, supply, BA87_IDS.gate, current.gate),
+            ("mint", mint, mint, token_program, token_program),
+        ] {
+            let historical_account = historical.get_account(&historical_address).unwrap();
+            let account = normalized.get_account(&address).unwrap();
+            assert_eq!(historical_account.owner, historical_owner, "{label}");
+            assert_eq!(account.owner, owner, "{label}");
+            assert_eq!(historical_account.lamports, account.lamports, "{label}");
+            assert_eq!(historical_account.data.len(), account.data.len(), "{label}");
+        }
+        // Apart from the identity-derived supply address and canonical bump,
+        // every stored currency byte, discriminator included, is the same.
+        let founder_address = founder.pubkey();
+        let currency_seeds: [&[u8]; 3] = [
+            b"native-currency",
+            founder_address.as_ref(),
+            &params.identity,
+        ];
+        let mut historical_state: solana::NativeCurrency = state(&historical, historical_currency);
+        let mut normalized_state: solana::NativeCurrency = state(&normalized, currency);
+        assert_eq!(historical_state.supply, historical_supply);
+        assert_eq!(normalized_state.supply, supply);
+        assert_eq!(
+            historical_state.bump,
+            canonical_bump(&currency_seeds, &BA87_IDS.mining)
+        );
+        assert_eq!(
+            normalized_state.bump,
+            canonical_bump(&currency_seeds, &current.mining)
+        );
+        assert_eq!(historical_state.mint, mint);
+        assert_eq!(normalized_state.mint, mint);
+        for record in [&mut historical_state, &mut normalized_state] {
+            record.supply = Address::new_from_array([0; 32]);
+            record.bump = 0;
+        }
+        assert_eq!(
+            bytemuck::bytes_of(&historical_state),
+            bytemuck::bytes_of(&normalized_state)
+        );
+        assert_eq!(
+            &historical.get_account(&historical_currency).unwrap().data[..8],
+            &normalized.get_account(&currency).unwrap().data[..8]
+        );
+        // Likewise for the Gate's supply record, apart from its currency and bump.
+        let mut historical_gate: coremine_token_gate::NativeSupply =
+            state(&historical, historical_supply);
+        let mut normalized_gate: coremine_token_gate::NativeSupply = state(&normalized, supply);
+        assert_eq!(historical_gate.currency, historical_currency);
+        assert_eq!(normalized_gate.currency, currency);
+        assert_eq!(
+            historical_gate.bump,
+            canonical_bump(&[b"native-supply", historical_currency.as_ref()], &BA87_IDS.gate)
+        );
+        assert_eq!(
+            normalized_gate.bump,
+            canonical_bump(&[b"native-supply", currency.as_ref()], &current.gate)
+        );
+        assert_eq!(historical_gate.mint, mint);
+        assert_eq!(normalized_gate.mint, mint);
+        for record in [&mut historical_gate, &mut normalized_gate] {
+            record.currency = Address::new_from_array([0; 32]);
+            record.bump = 0;
+        }
+        assert_eq!(
+            bytemuck::bytes_of(&historical_gate),
+            bytemuck::bytes_of(&normalized_gate)
+        );
+        assert_eq!(
+            &historical.get_account(&historical_supply).unwrap().data[..8],
+            &normalized.get_account(&supply).unwrap().data[..8]
+        );
+        // Each mint's authority is its own bank's supply PDA; the remaining
+        // mint bytes (supply, decimals, initialization, freeze authority) match.
+        let historical_mint = historical.get_account(&mint).unwrap().data;
+        let normalized_mint = normalized.get_account(&mint).unwrap().data;
+        assert_eq!(&historical_mint[4..36], historical_supply.as_ref());
+        assert_eq!(&normalized_mint[4..36], supply.as_ref());
+        assert_eq!(&historical_mint[..4], &normalized_mint[..4]);
+        assert_eq!(&historical_mint[36..], &normalized_mint[36..]);
+        // ba87's state belongs to the programs at ba87's IDs. The current
+        // programs, installed alongside at the current IDs, refuse it where
+        // they accept the same instruction for their own currency: nothing
+        // migrates between program addresses.
+        historical
+            .add_program(
+                current.gate,
+                include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+            )
+            .unwrap();
+        historical
+            .add_program(
+                current.mining,
+                include_bytes!("../../../target/deploy/solana.so"),
+            )
+            .unwrap();
+        let untouched = historical.get_account(&historical_currency).unwrap();
+        let foreign_epoch = epoch_address(historical_currency, 1);
+        let foreign_start = ix(
+            solana::instruction::StartEpoch { number: 1 },
+            solana::accounts::StartEpochAccountConstraints {
+                payer: founder.pubkey(),
+                currency: historical_currency,
+                epoch: foreign_epoch,
+                previous_epoch: None,
+                last_seeded_epoch: None,
+                slot_hashes: solana_sdk_ids::sysvar::slot_hashes::id(),
+                system_program: System::id(),
+            },
+        );
+        historical.expire_blockhash();
+        let tx = transaction(&historical, &founder, None, foreign_start);
+        let failure = historical.send_transaction(tx).unwrap_err();
+        assert!(
+            format!("{:?}", failure.err).starts_with("InstructionError(1, "),
+            "{failure:?}"
+        );
+        let refusal = format!("Program {} failed: ", current.mining);
+        assert!(
+            failure.meta.logs.iter().any(|line| line.starts_with(&refusal)),
+            "{failure:?}"
+        );
+        let after = historical.get_account(&historical_currency).unwrap();
+        assert_eq!(after.owner, untouched.owner);
+        assert_eq!(after.lamports, untouched.lamports);
+        assert_eq!(after.data, untouched.data);
+        assert!(historical.get_account(&foreign_epoch).is_none());
+        println!(
+            "{}",
+            json!({"legacy_ba87_normalized_creation_matches_historical":{
+            "token_program":token_program.to_string(),
+            "historical_ids":[BA87_IDS.mining.to_string(),BA87_IDS.gate.to_string()],
+            "normalized_ids":[current.mining.to_string(),current.gate.to_string()],
+            "identity_derived_differences":["currency.supply","currency.bump","supply.currency","supply.bump","mint.authority"],
+            "historical_state_refused_by_current_programs":format!("{:?}",failure.err)}})
+        );
+    }
+}
 #[test]
 fn native_airdrop_and_genuine_mining_preserve_separate_combined_counters() {
     for token_program in [
@@ -217,21 +631,24 @@ fn native_token_lifecycle_with_airdrop(
     for payer in [&founder, &second] {
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
     }
+    // The legacy case starts from ba87's code at the current program IDs (the
+    // identity-normalized fixture); the historical ELFs declare other IDs and
+    // run only there. Loading the v2 ELFs below replaces the programs at the
+    // same IDs.
+    let legacy_elfs = legacy.then(legacy_ba87_current_id::load);
     svm.add_program(
         coremine_token_gate::ID,
-        if legacy {
-            legacy_ba87::gate_so()
-        } else {
-            include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice()
+        match &legacy_elfs {
+            Some((gate, _)) => gate.as_slice(),
+            None => include_bytes!("../../../target/deploy/coremine_token_gate.so").as_slice(),
         },
     )
     .unwrap();
     svm.add_program(
         solana::id(),
-        if legacy {
-            legacy_ba87::solana_so()
-        } else {
-            include_bytes!("../../../target/deploy/solana.so").as_slice()
+        match &legacy_elfs {
+            Some((_, mine)) => mine.as_slice(),
+            None => include_bytes!("../../../target/deploy/solana.so").as_slice(),
         },
     )
     .unwrap();
@@ -248,31 +665,11 @@ fn native_token_lifecycle_with_airdrop(
         .map(Signer::pubkey)
         .unwrap_or_else(|| mint_address(currency, &params.genesis));
     let genesis = params.genesis;
-    let mut creation = create_for_token(&founder, &mint, params, token_program);
     if let Some(legacy_mint) = legacy_mint.as_ref() {
-        // Use the retained actual generated v1 ABI, not a fabricated state image.
-        let old_idl: Value =
-            serde_json::from_str(legacy_ba87::idl())
-                .unwrap();
-        let entry = old_idl["instructions"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|entry| entry["name"] == "create_currency")
-            .unwrap();
-        let discriminator: Vec<u8> = entry["discriminator"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|byte| u8::try_from(byte.as_u64().unwrap()).unwrap())
-            .collect();
-        creation.data[..discriminator.len()].copy_from_slice(&discriminator);
-        creation
-            .accounts
-            .iter_mut()
-            .find(|meta| meta.pubkey == mint)
-            .unwrap()
-            .is_signer = true;
+        let (creation, legacy_currency, legacy_supply) =
+            legacy_creation(current_ids(), &founder, mint, params, token_program);
+        assert_eq!(legacy_currency, currency);
+        assert_eq!(legacy_supply, supply_address(currency));
         let old_creation = transaction(&svm, &founder, Some(legacy_mint), creation);
         let packet_bytes = wincode::serialize(&old_creation).unwrap().len();
         let measured = svm.send_transaction(old_creation).unwrap();
@@ -281,6 +678,8 @@ fn native_token_lifecycle_with_airdrop(
             .into_iter()
             .map(|address| (address, svm.get_account(&address).unwrap()))
             .collect();
+        // Same program IDs as the legacy creation: a local program-cache
+        // replacement, not a move between program addresses.
         svm.add_program(
             coremine_token_gate::ID,
             include_bytes!("../../../target/deploy/coremine_token_gate.so"),
@@ -302,6 +701,9 @@ fn native_token_lifecycle_with_airdrop(
             json!({"legacy_v1_created_then_v2_loaded":{
             "token_program":token_program.to_string(), "currency":currency.to_string(),
             "stored_mint":mint.to_string(), "state_bytes_unchanged":true,
+            "legacy_fixture":"legacy-ba87-current-id", "legacy_source_commit":LEGACY_BA87_COMMIT,
+            "mining_id":solana::id().to_string(), "gate_id":coremine_token_gate::ID.to_string(),
+            "same_program_ids_before_and_after_load":true,
             "initialization_compute_units":measured.compute_units_consumed,
             "initialization_fee_lamports":measured.fee, "packet_bytes":packet_bytes}})
         );
@@ -343,7 +745,12 @@ fn native_token_lifecycle_with_airdrop(
         let tx = transaction(&svm, &founder, None, create);
         svm.send_transaction(tx).unwrap();
     } else {
-        send(&mut svm, &founder, None, creation);
+        send(
+            &mut svm,
+            &founder,
+            None,
+            create_for_token(&founder, &mint, params, token_program),
+        );
     }
     let epoch = start(&mut svm, &founder, currency, 1, None, None);
     seed(&mut svm, &founder, currency, epoch);
