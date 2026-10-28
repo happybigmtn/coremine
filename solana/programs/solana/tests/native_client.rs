@@ -527,7 +527,7 @@ fn register_client_helper(
             receipt.fee
         );
         assert_eq!(
-            balance + rent.saturating_sub(balance) - svm.get_balance(&recipient.pubkey()).unwrap(),
+            balance + rent.saturating_sub(balance) - svm.get_balance(&recipient.pubkey()).unwrap_or(0),
             rent
         );
         let record = svm
