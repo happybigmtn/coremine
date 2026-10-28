@@ -23,7 +23,9 @@ impl OwnedChild {
     fn spawn(command: &mut Command) -> std::io::Result<Self> {
         use std::os::unix::process::CommandExt;
         command.process_group(0);
-        Ok(Self { child: command.spawn()? })
+        Ok(Self {
+            child: command.spawn()?,
+        })
     }
 }
 
@@ -401,8 +403,8 @@ fn bridge_panic_cleans_only_its_owned_process_group() {
     bridge_command
         .args(["-c", "sleep 60 & echo $!; wait"])
         .stdout(Stdio::piped());
-    let bridge = OwnedChild::spawn(&mut bridge_command).unwrap();
-    let mut output = BufReader::new(bridge.child.stdout.as_ref().unwrap());
+    let mut bridge = OwnedChild::spawn(&mut bridge_command).unwrap();
+    let mut output = BufReader::new(bridge.child.stdout.take().unwrap());
     let mut line = String::new();
     output.read_line(&mut line).unwrap();
     let descendant = line.trim().parse::<u32>().unwrap();
@@ -525,8 +527,7 @@ fn register_client_helper(
             receipt.fee
         );
         assert_eq!(
-            balance + rent.saturating_sub(balance)
-                - svm.get_balance(&recipient.pubkey()).unwrap(),
+            balance + rent.saturating_sub(balance) - svm.get_balance(&recipient.pubkey()).unwrap(),
             rent
         );
         let record = svm
